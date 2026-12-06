@@ -14,7 +14,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 |---|---:|---:|
 | [Becoming pure core](lean-declarations/becoming-core.md) | 594 | 27,269 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 551 | 11,685 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 551 | 11,689 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -23,7 +23,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 | [Abstraction, applicability and constitution](lean-declarations/abstraction.md) | 45 | 981 |
 | [Concern and shared activity](lean-declarations/concern.md) | 15 | 246 |
 | [Organizational formation through revisable evaluation](lean-declarations/shared.md) | 66 | 1,480 |
-| [Generative core and relational structure](lean-declarations/core.md) | 185 | 2,232 |
+| [Generative core and relational structure](lean-declarations/core.md) | 186 | 2,243 |
 | [Other formal studies](lean-declarations/other.md) | 79 | 1,476 |
 
 <a id="按名称查找--find-by-name"></a>
@@ -1083,6 +1083,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [NormativeActivity.lean](lean-declarations/ethics-part-2.md#module-126536960f5f) | The ethics and the generative direction |
 | [Notation.lean](lean-declarations/core-part-1.md#module-f26ce2865fca) | Generative core and relational structure |
 | [Novelty.lean](lean-declarations/becoming-core-part-6.md#module-ab1be0fdd516) | Becoming pure core |
+| [Object.lean](lean-declarations/core-part-1.md#module-c8305b3cf3b8) | Generative core and relational structure |
 | [ObjectiveCollapseBounds.lean](lean-declarations/becoming-periphery-part-5.md#module-1010a9c3bace) | Becoming active periphery |
 | [ObservableContinuation.lean](lean-declarations/ethics-part-2.md#module-ad8769b9a4e0) | The ethics and the generative direction |
 | [ObservableInquiryAndException.lean](lean-declarations/becoming-periphery-part-5.md#module-fc10800c3132) | Becoming active periphery |

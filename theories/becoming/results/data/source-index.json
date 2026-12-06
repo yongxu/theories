@@ -12805,6 +12805,7 @@
     "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md": {
       "title": "Causal Recurrence, Living Dynamics, Poset Vitality (`L0–L2 × A1–A2`), and the Full Picture Five Evaluative Pairs",
       "local_links": [
+        "AGENTS.md",
         "README.md",
         "TERMINOLOGY.md",
         "THEWAY.md",
@@ -12819,6 +12820,7 @@
         "experiments/structural-recurrence-boundary-trial/RESULTS.json",
         "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
         "sources/15-codex-theory-conversations/2026-12-06-full-picture-five-pairs-and-l4-bifurcation.md",
+        "sources/15-codex-theory-conversations/2026-12-07-eight-character-dynamical-nexus-and-external-yuan.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
@@ -12829,6 +12831,7 @@
     "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md": {
       "title": "因果轮回、偏序生灵谱（`L0–L2 × A1–A2`）与全图五对统一架构（`Rows SR1–SR2`）",
       "local_links": [
+        "AGENTS.md",
         "README.zh.md",
         "TERMINOLOGY.md",
         "THEWAY.md",
@@ -12843,6 +12846,7 @@
         "experiments/structural-recurrence-boundary-trial/RESULTS.json",
         "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
         "sources/15-codex-theory-conversations/2026-12-06-full-picture-five-pairs-and-l4-bifurcation.md",
+        "sources/15-codex-theory-conversations/2026-12-07-eight-character-dynamical-nexus-and-external-yuan.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",

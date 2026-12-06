@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **3,022 `.lean` paths and 2,642 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **3,023 `.lean` paths and 2,643 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **3,022 `.lean` paths and 2,642 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,828 |
+| Working source | 1,829 |
 
-The working-source and audit entries contain **52,256 explicit theorem/lemma occurrences** and 80,351 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **52,271 explicit theorem/lemma occurrences** and 80,382 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -51,7 +51,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Abstraction, applicability and constitution](#group-abstraction) | 45 |
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
-| [Generative core and relational structure](#group-core) | 185 |
+| [Generative core and relational structure](#group-core) | 186 |
 | [Other formal studies](#group-other) | 79 |
 
 <a id="group-becoming-core"></a>
@@ -1224,7 +1224,7 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [ThreeTierBoundary](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis/ThreeTierBoundary.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-9e693cc9f6a3) | 11 | 30 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [StructuralRecurrence](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-f854ac47cada) | 0 | 0 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Core](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-6188e5b1843f) | 14 | 3 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
-| [FullPictureBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-4148de474ec1) | 13 | 2 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [FullPictureBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-4148de474ec1) | 17 | 4 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [VitalitySpectrum](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-8d266d1ceb40) | 22 | 11 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [Witnesses](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-27c14d1c7238) | 8 | 8 | [Theory](../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [SurvivalDistinguishability](../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-bb5aa3867ba2) | 16 | 8 | [Theory](../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
@@ -1824,6 +1824,7 @@ Conceptual entry: [GENERATIVE-CORE-LEAN](../history/GENERATIVE-CORE-LEAN.md) (ea
 | [DaoliDSL](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean) · [Names](lean-declarations/core-part-1.md#module-c5fd635222c6) | 0 | 44 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [Glyphs](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean) · [Names](lean-declarations/core-part-1.md#module-99ace14a3963) | 0 | 12 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [Notation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Notation.lean) · [Names](lean-declarations/core-part-1.md#module-f26ce2865fca) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [Object](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Object.lean) · [Names](lean-declarations/core-part-1.md#module-c8305b3cf3b8) | 11 | 14 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/HeadlineContracts.lean) · [Names](lean-declarations/core-part-1.md#module-1af2173c9ccb) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean) · [Names](lean-declarations/core-part-1.md#module-bef32a0fc4c0) | 0 | 0 | [Theory](../topics/COMPOSITIONAL-DEPTH.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md) |
 | [HeadlineContracts](../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/HeadlineContracts.lean) · [Names](lean-declarations/core-part-1.md#module-fff9fd59cb23) | 0 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md) |

@@ -12,11 +12,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 185 modules are listed on 2 parts of about equal size, the largest 404,408 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 186 modules are listed on 2 parts of about equal size, the largest 405,197 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 99, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,079 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 100, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
 | [Part 2 of 2](../lean-declarations/core-part-2.md) | 86, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
 
 | Module | Page | theorem/lemma |
@@ -69,6 +69,7 @@ This group's 185 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-c5fd635222c6"></a>[DaoliDSL.lean](../lean-declarations/core-part-1.md#module-c5fd635222c6) | part 1 | 0 |
 | <a id="module-99ace14a3963"></a>[Glyphs.lean](../lean-declarations/core-part-1.md#module-99ace14a3963) | part 1 | 0 |
 | <a id="module-f26ce2865fca"></a>[Notation.lean](../lean-declarations/core-part-1.md#module-f26ce2865fca) | part 1 | 0 |
+| <a id="module-c8305b3cf3b8"></a>[Object.lean](../lean-declarations/core-part-1.md#module-c8305b3cf3b8) | part 1 | 11 |
 | <a id="module-1af2173c9ccb"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-1af2173c9ccb) | part 1 | 0 |
 | <a id="module-bef32a0fc4c0"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-bef32a0fc4c0) | part 1 | 0 |
 | <a id="module-fff9fd59cb23"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fff9fd59cb23) | part 1 | 0 |
