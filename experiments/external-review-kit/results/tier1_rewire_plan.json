@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "task": "EX1-PUB_Rule9_Tier1_Caller_Rewire_Plan",
+  "slot_target": "Slot 5 (post-SS1, post-CFP7, post-CS3, post-BGK2)",
+  "execution_mode": "EXACT_LEAN=0_dry_run_audit_only",
+  "summary": {
+    "compat_shells_targeted": 2,
+    "caller_packages_count": 7,
+    "caller_packages": [
+      "CryptoClosure",
+      "DaoliL2",
+      "EndogenousDiscovery",
+      "PolyTimeOversight",
+      "ProbabilityClosure",
+      "QuantitativeTransfer",
+      "SurvivalDistinguishability"
+    ],
+    "lean_files_to_rewire": 11,
+    "import_lines_to_rewire": 11,
+    "observational_fidelity_packages": [
+      "CryptoClosure",
+      "PolyTimeOversight",
+      "ProbabilityClosure",
+      "QuantitativeTransfer"
+    ],
+    "observational_fidelity_files": 8,
+    "finite_prob_krylov_packages": [
+      "DaoliL2",
+      "EndogenousDiscovery",
+      "SurvivalDistinguishability"
+    ],
+    "finite_prob_krylov_files": 3
+  },
+  "shells": [
+    {
+      "shell_module": "ObservationalFidelity",
+      "canonical_import": "ObservationalChannels.ObservationalFidelity",
+      "shell_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
+      "canonical_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "shell_declaration_count": 0,
+      "canonical_namespaces_verified": [
+        "ObservationalFidelity"
+      ],
+      "open_namespaces_preserved": true
+    },
+    {
+      "shell_module": "FiniteProbKrylov",
+      "canonical_import": "ProbabilityCore.FiniteProbKrylov",
+      "shell_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+      "canonical_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
+      "shell_declaration_count": 0,
+      "canonical_namespaces_verified": [
+        "FiniteProb",
+        "FiniteKrylov",
+        "ProbabilityCore"
+      ],
+      "open_namespaces_preserved": true
+    }
+  ],
+  "import_rewires": [
+    {
+      "package": "CryptoClosure",
+      "lean_rel_path": "crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+      "line": 1,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "CryptoClosure",
+      "lean_rel_path": "crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "line": 1,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "PolyTimeOversight",
+      "lean_rel_path": "polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "line": 1,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "PolyTimeOversight",
+      "lean_rel_path": "polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "line": 1,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "ProbabilityClosure",
+      "lean_rel_path": "probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "line": 3,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "ProbabilityClosure",
+      "lean_rel_path": "probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "line": 1,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "ProbabilityClosure",
+      "lean_rel_path": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "line": 3,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "QuantitativeTransfer",
+      "lean_rel_path": "quantitative-transfer/QuantitativeTransfer.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
+      "line": 5,
+      "old_line": "import ObservationalFidelity",
+      "new_line": "import ObservationalChannels.ObservationalFidelity"
+    },
+    {
+      "package": "DaoliL2",
+      "lean_rel_path": "daoli-l2/DaoliL2HostBridge.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
+      "line": 2,
+      "old_line": "import FiniteProbKrylov",
+      "new_line": "import ProbabilityCore.FiniteProbKrylov"
+    },
+    {
+      "package": "EndogenousDiscovery",
+      "lean_rel_path": "endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
+      "line": 1,
+      "old_line": "import FiniteProbKrylov",
+      "new_line": "import ProbabilityCore.FiniteProbKrylov"
+    },
+    {
+      "package": "SurvivalDistinguishability",
+      "lean_rel_path": "survival-distinguishability/SurvivalDistinguishability.lean",
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
+      "line": 5,
+      "old_line": "import FiniteProbKrylov",
+      "new_line": "import ProbabilityCore.FiniteProbKrylov"
+    }
+  ],
+  "patches": [
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+      "package": "CryptoClosure",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean\n@@ -1,4 +1,4 @@\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import OperationalSpace.Base\n import ObservationalChannels.ClassicalL2\n import Becoming.Kernel.Modal\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+      "package": "CryptoClosure",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean\n@@ -1,4 +1,4 @@\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import ConstructiveSynthesis.APSSelfGeneration\n import ConstructiveSynthesis.WaldChernoffDetection\n import CryptoClosure.ZeroKnowledgeAndThreshold\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
+      "package": "DaoliL2",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean\n@@ -1,5 +1,5 @@\n import OperationalSpace.RealScale\n-import FiniteProbKrylov\n+import ProbabilityCore.FiniteProbKrylov\n import Becoming.DescriptionComplexity\n import DaoliGrammar\n \n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
+      "package": "EndogenousDiscovery",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean\n@@ -1,4 +1,4 @@\n-import FiniteProbKrylov\n+import ProbabilityCore.FiniteProbKrylov\n import EndogenousDiscovery.SemanticGrounding\n \n /-!\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "package": "PolyTimeOversight",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean\n@@ -1,4 +1,4 @@\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import CryptoClosure.ComputationalIndistinguishability\n import PolyTimeOversight.DelegatedVerification\n import Mathlib.Tactic\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "package": "PolyTimeOversight",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean\n@@ -1,4 +1,4 @@\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import CryptoClosure.ComputationalIndistinguishability\n import PolyTimeOversight.DelegatedVerification\n import PolyTimeOversight.AsymptoticIndistinguishability\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean",
+      "package": "ProbabilityClosure",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean\n@@ -1,6 +1,6 @@\n import Becoming.Kernel.Modal\n import Becoming.CausalAbstraction\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import ProbabilityClosure.CausalCore\n import Mathlib.Tactic\n \n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
+      "package": "ProbabilityClosure",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean\n@@ -1,4 +1,4 @@\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import ConstructiveSynthesis.NonStationarySGDTracking\n import Becoming.Viability\n import Mathlib.Analysis.SpecialFunctions.Log.Basic\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
+      "package": "ProbabilityClosure",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean\n@@ -1,6 +1,6 @@\n import ConstructiveSynthesis.WaldChernoffDetection\n import ConstructiveSynthesis.VilleSupermartingale\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n import FreeEnergyReals\n import Mathlib.Analysis.SpecialFunctions.Log.Basic\n import Mathlib.Tactic\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
+      "package": "QuantitativeTransfer",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean\n@@ -2,7 +2,7 @@\n import Mathlib.Topology.Order.IntermediateValue\n import Mathlib.Probability.Distributions.Gaussian.Real\n import Mathlib.Tactic\n-import ObservationalFidelity\n+import ObservationalChannels.ObservationalFidelity\n \n /-!\n # Quantitative Transfer for Four Guarded-Runtime Failure Regimes (`QuantitativeTransfer`)\n"
+    },
+    {
+      "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
+      "package": "SurvivalDistinguishability",
+      "unified_diff": "--- a/experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean\n+++ b/experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean\n@@ -2,7 +2,7 @@\n import Mathlib.LinearAlgebra.Dimension.Constructions\n import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas\n import Mathlib.Tactic\n-import FiniteProbKrylov\n+import ProbabilityCore.FiniteProbKrylov\n import Becoming.OplaxHistory\n \n /-!\n"
+    }
+  ],
+  "secondary_references": {
+    "manifest_shells": [
+      {
+        "module": "FiniteProbKrylov",
+        "role": "compat-alias",
+        "layer": "L2-continuous",
+        "source": "finite-prob-krylov/FiniteProbKrylov.lean",
+        "receipt": "finite-prob-krylov/finite-prob-krylov-verification.json",
+        "checker": "finite-prob-krylov/check_finite_prob_krylov.py"
+      },
+      {
+        "module": "ObservationalFidelity",
+        "role": "compat-alias",
+        "layer": "L2-continuous",
+        "source": "observational-fidelity/ObservationalFidelity.lean",
+        "receipt": "observational-fidelity/observational-fidelity-verification.json",
+        "checker": "observational-fidelity/check_observational_fidelity.py"
+      }
+    ],
+    "checker_and_tamper_references": [
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py",
+        "needle": "\"FiniteProbKrylov\"",
+        "lines": [
+          92
+        ],
+        "action": "rewire_required",
+        "note": "Update L2_ALLOWED_IMPORTS entry \"FiniteProbKrylov\" -> \"ProbabilityCore.FiniteProbKrylov\""
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
+        "needle": "observational-fidelity/ObservationalFidelity.lean",
+        "lines": [
+          70
+        ],
+        "action": "keep_during_rewire_update_on_shell_retire",
+        "note": "FROZEN list names shell path; keep during caller rewire, drop/update only on atomic M5 shell retirement"
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",
+        "needle": "\"ObservationalFidelity\"",
+        "lines": [
+          98
+        ],
+        "action": "keep_denylist_entry",
+        "note": "L1_FORBIDDEN_IMPORTS already blocks both ObservationalFidelity and ObservationalChannels; keep both"
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/test_probability_closure_tampers.py",
+        "needle": "AUDIT_IMPORT\\tObservationalFidelity",
+        "lines": [
+          143
+        ],
+        "action": "rewire_or_keep_audit_tamper",
+        "note": "Update tamper fixture if shell is retired; until M5 retirement, keep/verify against ObservationalChannels.ObservationalFidelity"
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
+        "needle": "import ObservationalFidelity",
+        "lines": [
+          84
+        ],
+        "action": "keep_denylist_tamper",
+        "note": "L1 negative tamper test for forbidden L2 import; keep intact"
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py",
+        "needle": "_root_.ObservationalFidelity.FinDist",
+        "lines": [
+          187,
+          189,
+          191,
+          560,
+          587,
+          609,
+          615,
+          619
+        ],
+        "action": "no_change_namespace_preserved",
+        "note": "References kernel namespace _root_.ObservationalFidelity.FinDist, preserved identically by ObservationalChannels.ObservationalFidelity"
+      },
+      {
+        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/check_quantitative_transfer.py",
+        "needle": "ObservationalFidelity",
+        "lines": [
+          6,
+          31
+        ],
+        "action": "docstring_only_optional",
+        "note": "Prose/SCOPE mention only; namespace ObservationalFidelity preserved identically"
+      }
+    ],
+    "m5_atomic_shell_retirement_targets": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean"
+    ]
+  },
+  "slot5_ordered_verification_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build CryptoClosure",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build PolyTimeOversight",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build ProbabilityClosure",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build QuantitativeTransfer",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build DaoliL2",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build EndogenousDiscovery",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build SurvivalDistinguishability",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py --with-tampers",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/check_polytime_oversight.py --with-tampers",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py --with-tampers",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/check_quantitative_transfer.py",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py --with-tampers",
+    "PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/check_survival_distinguishability.py",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale --check-tampers",
+    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest tools.research.tests.test_anti_drift_gates tools.research.tests.test_lean_manifest_sync -v"
+  ],
+  "tempdir_simulation": {
+    "simulated_lean_files": 11,
+    "rewired_import_lines": 11,
+    "leftover_legacy_shell_imports": 0,
+    "simulated_checker_allowlist_updated": true,
+    "repo_working_tree_untouched": true
+  }
+}
