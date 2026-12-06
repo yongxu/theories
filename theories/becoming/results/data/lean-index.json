@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3032,
-    "distinct_byte_contents": 2652,
+    "lean_paths": 3039,
+    "distinct_byte_contents": 2659,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1838
+      "working-source": 1845
     },
-    "working_named_theorem_lemma_occurrences": 53069,
-    "working_explicit_named_declaration_occurrences": 81890,
+    "working_named_theorem_lemma_occurrences": 53228,
+    "working_explicit_named_declaration_occurrences": 82232,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 560,
+      "becoming-periphery": 567,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -18788,6 +18788,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean",
+      "sha256": "035c54a8509dbc52a90a820467ffa59d86e79815414bb4d612faf3784159e324",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean",
+      "sha256": "db1d2e61984c183f567fe82199766c96f164f825d7612215d6891ddaa876251a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean",
+      "sha256": "f9a48fbd22e93f608c82402dce0567bea64df6787159e2dbcf3935beca4c8570",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean",
+      "sha256": "c0cb962bf3266b9800265708ddd868520c9e7c045bd43d8419958fba9573df98",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean",
       "sha256": "7725ae45abc4356c8590341e5b8bd93605d20dde267685ea112b0fbe2d10cc02",
       "role": "working-source",
@@ -26926,6 +26962,39 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
+      "sha256": "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
+      "sha256": "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
+      "sha256": "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -43608,6 +43677,53 @@
         "def": 10,
         "structure": 1,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "035c54a8509dbc52a90a820467ffa59d86e79815414bb4d612faf3784159e324": {
+      "byte_size": 7788,
+      "line_count": 122,
+      "imports": [
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CFP9DiscreteGaugeGravity.DiscreteGaugeGluing",
+        "CFP9DiscreteGaugeGravity.HolographicQEC"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CFP9aTriLayerBridge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp9a_discrete_gravity_gauge_holography_bridge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cfp9a_discrete_gravity_gauge_holography_bridge",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp9a_finite_prefix_never_certifies_eternal",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cfp9a_finite_prefix_never_certifies_eternal",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp9a_dynamics_not_entails_normative",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cfp9a_dynamics_not_entails_normative",
+          "line": 114
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 3
       },
       "textual_markers": {
         "sorry": [],
@@ -143522,6 +143638,105 @@
       "declaration_counts": {
         "abbrev": 2,
         "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "231eb1d593fd34b71cab31bb333d7ac42de1da20b9f59f06921eae84d62ee016": {
+      "byte_size": 20588,
+      "line_count": 382,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "OperationalSpace.WillemsDissipative",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "realReserveComp",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.realReserveComp",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "realDrawdownComp",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.realDrawdownComp",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "ReserveGated",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.ReserveGated",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "viable_reserve_phase",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.viable_reserve_phase",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "drawdown_deficit_breach_phase",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.drawdown_deficit_breach_phase",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_draw_renewal_phase_transition",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.bilateral_draw_renewal_phase_transition",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "targetGapComp",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.targetGapComp",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "exponential_headroom_recovery",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.exponential_headroom_recovery",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "expRecoveryState",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.expRecoveryState",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "exponential_headroom_recovery_witness",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.exponential_headroom_recovery_witness",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_plural_renewal_small_gain_phase_transition",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_phase_transition",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_plural_renewal_small_gain_concrete_witness",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness",
+          "line": 338
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -326746,6 +326961,58 @@
       "declaration_counts": {
         "def": 17,
         "theorem": 30
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "600da3500bf766b3627240f0a5fc8dcbb6b5d38c7244d270cdb06eb66e64de54": {
+      "byte_size": 11779,
+      "line_count": 206,
+      "imports": [
+        "StructuralRecurrenceDynamics.ReservePhaseTransition",
+        "ProbabilityCore.DonskerVaradhan",
+        "GenerativeViability.ContinuousFEPBridge"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "riskSensitive_margin_chain",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.riskSensitive_margin_chain",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_shifted_drawdown_bound",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.kl_shifted_drawdown_bound",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "theta_regime_split_mean_safe_tail_collapse",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.theta_regime_split_mean_safe_tail_collapse",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "theta_regime_split_bool_witness",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.theta_regime_split_bool_witness",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "riskSensitive_atTop_recovers_l1_totalBurden",
+          "qualified_name_hint": "StructuralRecurrenceDynamics.riskSensitive_atTop_recovers_l1_totalBurden",
+          "line": 178
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -622035,6 +622302,650 @@
       },
       "print_axioms_commands": 0
     },
+    "c0cb962bf3266b9800265708ddd868520c9e7c045bd43d8419958fba9573df98": {
+      "byte_size": 33053,
+      "line_count": 723,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "GF2",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GF2",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "gf2Zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Zero",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "gf2One",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2One",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "gf2Add",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "gf2Mul",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Mul",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_comm",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_comm",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_assoc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_assoc",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_self",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_self",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_zero_left",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_zero_left",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_zero_right",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_zero_right",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2Add_true_iff",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2Add_true_iff",
+          "line": 83
+        },
+        {
+          "kind": "inductive",
+          "name": "GF3",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GF3",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "gf3Eq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Eq",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Eq_true_iff",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Eq_true_iff",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "gf3Add",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "gf3Neg",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Neg",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "gf3Sub",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Sub",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "gf3Mul",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Mul",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Add_comm",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add_comm",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Add_assoc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add_assoc",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Add_zero_left",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add_zero_left",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Add_zero_right",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add_zero_right",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Add_neg_self",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Add_neg_self",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Sub_add_cancel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Sub_add_cancel",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Mul_comm",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Mul_comm",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Mul_assoc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Mul_assoc",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "gf3Mul_distrib_left",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf3Mul_distrib_left",
+          "line": 170
+        },
+        {
+          "kind": "structure",
+          "name": "StabilizerCode",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.StabilizerCode",
+          "line": 175
+        },
+        {
+          "kind": "inductive",
+          "name": "QutritSite",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.QutritSite",
+          "line": 185
+        },
+        {
+          "kind": "inductive",
+          "name": "QutritPair",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.QutritPair",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "qutritEncode",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritEncode",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "boundarySite",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundarySite",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "boundaryPair",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundaryPair",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "decodeWedge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.decodeWedge",
+          "line": 213
+        },
+        {
+          "kind": "def",
+          "name": "decodeGauge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.decodeGauge",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "qutritParityCheck",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritParityCheck",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "qutritGaugeShift",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritGaugeShift",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "qutritEncode_in_codespace",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritEncode_in_codespace",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "qutritGaugeShift_preserves_check",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritGaugeShift_preserves_check",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "qutritStabilizerCode",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritStabilizerCode",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "wedge_left_inverse",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.wedge_left_inverse",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "wedge_gauge_left_inverse",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.wedge_gauge_left_inverse",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "wedge_bulk_separation",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.wedge_bulk_separation",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "qutritEncode_injective",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.qutritEncode_injective",
+          "line": 266
+        },
+        {
+          "kind": "structure",
+          "name": "WedgeIsometryAndReconstruction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "bulk_to_boundary_isometry_and_wedge_reconstruction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bulk_to_boundary_isometry_and_wedge_reconstruction",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "singleSiteAgree",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.singleSiteAgree",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "gaugeShiftForSite",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gaugeShiftForSite",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "singleSiteAgree_witness",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.singleSiteAgree_witness",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "single_site_decoder_is_closed",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.single_site_decoder_is_closed",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "single_site_closed_cert_refuted",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.single_site_closed_cert_refuted",
+          "line": 307
+        },
+        {
+          "kind": "structure",
+          "name": "SingleSiteBlindness",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.SingleSiteBlindness",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "single_site_cannot_reconstruct_bulk",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.single_site_cannot_reconstruct_bulk",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "happyTileParity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyTileParity",
+          "line": 340
+        },
+        {
+          "kind": "def",
+          "name": "happyEncode4",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyEncode4",
+          "line": 344
+        },
+        {
+          "kind": "def",
+          "name": "happyGaugeFlipLeft",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyGaugeFlipLeft",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "happyGaugeFlipRight",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyGaugeFlipRight",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "happyGlobalFlip",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyGlobalFlip",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "happyGluedBoundaryParity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyGluedBoundaryParity",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "happyTileParity_glued",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyTileParity_glued",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "happyTileParity_flip_last",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyTileParity_flip_last",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "happyTileParity_flip_first",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.happyTileParity_flip_first",
+          "line": 375
+        },
+        {
+          "kind": "structure",
+          "name": "HappyParityWitness",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HappyParityWitness",
+          "line": 380
+        },
+        {
+          "kind": "theorem",
+          "name": "gf2_happy_parity_check",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gf2_happy_parity_check",
+          "line": 403
+        },
+        {
+          "kind": "structure",
+          "name": "HoloEdge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HoloEdge",
+          "line": 419
+        },
+        {
+          "kind": "structure",
+          "name": "HoloCutGraph",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HoloCutGraph",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "isValidCut",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.isValidCut",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "isValidCut_true_iff",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.isValidCut_true_iff",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "edgeCrosses",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.edgeCrosses",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "cutCapacity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cutCapacity",
+          "line": 448
+        },
+        {
+          "kind": "def",
+          "name": "wedgeBulkEntropy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.wedgeBulkEntropy",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "validCuts",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.validCuts",
+          "line": 466
+        },
+        {
+          "kind": "def",
+          "name": "foldNatMin",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.foldNatMin",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "foldNatMin_le_of_mem",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "le_foldNatMin_of_all",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.le_foldNatMin_of_all",
+          "line": 488
+        },
+        {
+          "kind": "def",
+          "name": "pickMinCut",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pickMinCut",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "pickMinCut_prop",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pickMinCut_prop",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "pickMinCut_capacity_eq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq",
+          "line": 517
+        },
+        {
+          "kind": "def",
+          "name": "minCutWeight",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.minCutWeight",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "optWedgeCut",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.optWedgeCut",
+          "line": 541
+        },
+        {
+          "kind": "def",
+          "name": "bulkWedgeEntropy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bulkWedgeEntropy",
+          "line": 545
+        },
+        {
+          "kind": "def",
+          "name": "cutTotalEntropy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cutTotalEntropy",
+          "line": 549
+        },
+        {
+          "kind": "def",
+          "name": "boundaryEntropy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundaryEntropy",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "ryu_takayanagi_general_upper_bound",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ryu_takayanagi_general_upper_bound",
+          "line": 556
+        },
+        {
+          "kind": "theorem",
+          "name": "map_ne_nil_of_ne_nil",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.map_ne_nil_of_ne_nil",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "ryu_takayanagi_min_cut_formula",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ryu_takayanagi_min_cut_formula",
+          "line": 577
+        },
+        {
+          "kind": "def",
+          "name": "sampleHoloGraph",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sampleHoloGraph",
+          "line": 597
+        },
+        {
+          "kind": "def",
+          "name": "sampleSubregion",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sampleSubregion",
+          "line": 607
+        },
+        {
+          "kind": "theorem",
+          "name": "sampleHoloGraph_ryu_takayanagi",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sampleHoloGraph_ryu_takayanagi",
+          "line": 609
+        },
+        {
+          "kind": "structure",
+          "name": "PageEvaporationModel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.PageEvaporationModel",
+          "line": 619
+        },
+        {
+          "kind": "def",
+          "name": "noIslandCut",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.noIslandCut",
+          "line": 629
+        },
+        {
+          "kind": "def",
+          "name": "pageEntropy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pageEntropy",
+          "line": 632
+        },
+        {
+          "kind": "def",
+          "name": "tPageEarly",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.tPageEarly",
+          "line": 635
+        },
+        {
+          "kind": "def",
+          "name": "tPage",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.tPage",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_div_le_self",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.mul_div_le_self",
+          "line": 641
+        },
+        {
+          "kind": "theorem",
+          "name": "self_lt_mul_of_div_lt",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.self_lt_mul_of_div_lt",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "page_before_tPage",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.page_before_tPage",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "page_after_tPage",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.page_after_tPage",
+          "line": 669
+        },
+        {
+          "kind": "theorem",
+          "name": "pageEntropy_bounded_always",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pageEntropy_bounded_always",
+          "line": 679
+        },
+        {
+          "kind": "structure",
+          "name": "PageSwitchingLaw",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.PageSwitchingLaw",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_page_cut_switching",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.discrete_page_cut_switching",
+          "line": 697
+        },
+        {
+          "kind": "def",
+          "name": "samplePageModel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.samplePageModel",
+          "line": 708
+        },
+        {
+          "kind": "theorem",
+          "name": "samplePageModel_switch",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.samplePageModel_switch",
+          "line": 718
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 44,
+        "inductive": 3,
+        "structure": 8,
+        "theorem": 47
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c0e261d5f6fe6b08e9f79e65db9c8e96688a40011b8c3542cd2a5f780a883850": {
       "byte_size": 20878,
       "line_count": 394,
@@ -700203,6 +701114,860 @@
         "def": 12,
         "structure": 1,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "db1d2e61984c183f567fe82199766c96f164f825d7612215d6891ddaa876251a": {
+      "byte_size": 64389,
+      "line_count": 1265,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Gluing"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bool_and_comm",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bool_and_comm",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_assoc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bool_and_assoc",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_false_and",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bool_false_and",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOver_and_left",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.oddOver_and_left",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOver_bilinear_assoc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.oddOver_bilinear_assoc",
+          "line": 79
+        },
+        {
+          "kind": "inductive",
+          "name": "LatticeDim",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.LatticeDim",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "LatticeDim.toNat",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.LatticeDim.toNat",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "LatticeDim.has3Cells",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.LatticeDim.has3Cells",
+          "line": 105
+        },
+        {
+          "kind": "structure",
+          "name": "LatticeComplex",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.LatticeComplex",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "boundary1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundary1",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "boundary2",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundary2",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "boundary3",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundary3",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "boundary_of_boundary_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.boundary_of_boundary_zero",
+          "line": 141
+        },
+        {
+          "kind": "structure",
+          "name": "GaugeGroup",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "conj",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.conj",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "Abelian",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.Abelian",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_inv_of_mul_eq_one",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.eq_inv_of_mul_eq_one",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_inv",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_inv",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_one",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_one",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_mul",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_abelian",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.conj_abelian",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_inv_head",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_head",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_mul_head",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_head",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "z2GaugeGroup",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.z2GaugeGroup",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "z2GaugeGroup_abelian",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.z2GaugeGroup_abelian",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "EdgeConn",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.EdgeConn",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "VertexGauge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.VertexGauge",
+          "line": 247
+        },
+        {
+          "kind": "inductive",
+          "name": "EdgeDir",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.EdgeDir",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "EdgeDir.flip",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.EdgeDir.flip",
+          "line": 254
+        },
+        {
+          "kind": "structure",
+          "name": "OrientedEdge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.OrientedEdge",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "OrientedEdge.rev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.OrientedEdge.rev",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "stepSrc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepSrc",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "stepDst",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepDst",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "stepSrc_rev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepSrc_rev",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "stepDst_rev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepDst_rev",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "stepTransport",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepTransport",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "stepTransport_rev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepTransport_rev",
+          "line": 293
+        },
+        {
+          "kind": "def",
+          "name": "gaugeTransform",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gaugeTransform",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "stepTransport_gaugeTransform",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.stepTransport_gaugeTransform",
+          "line": 308
+        },
+        {
+          "kind": "inductive",
+          "name": "LatticePath",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.LatticePath",
+          "line": 332
+        },
+        {
+          "kind": "def",
+          "name": "pathAppend",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathAppend",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "pathRev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathRev",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "pathHolonomy",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathHolonomy",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "pathHolonomy_append",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathHolonomy_append",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "pathHolonomy_rev",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathHolonomy_rev",
+          "line": 370
+        },
+        {
+          "kind": "def",
+          "name": "wilsonLoop",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.wilsonLoop",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "pathHolonomy_gaugeTransform",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "nonabelian_wilson_loop_conjugacy_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.nonabelian_wilson_loop_conjugacy_invariant",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "nonabelian_wilson_class_observable_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.nonabelian_wilson_class_observable_invariant",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "abelian_wilson_loop_gauge_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.abelian_wilson_loop_gauge_invariant",
+          "line": 476
+        },
+        {
+          "kind": "def",
+          "name": "plaqFlux",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.plaqFlux",
+          "line": 488
+        },
+        {
+          "kind": "def",
+          "name": "bianchiCellFlux",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bianchiCellFlux",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_bianchi_identity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.discrete_bianchi_identity",
+          "line": 500
+        },
+        {
+          "kind": "inductive",
+          "name": "CubeVertex",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CubeVertex",
+          "line": 509
+        },
+        {
+          "kind": "inductive",
+          "name": "CubeEdge",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CubeEdge",
+          "line": 512
+        },
+        {
+          "kind": "inductive",
+          "name": "CubePlaq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CubePlaq",
+          "line": 517
+        },
+        {
+          "kind": "inductive",
+          "name": "CubeCell",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CubeCell",
+          "line": 520
+        },
+        {
+          "kind": "def",
+          "name": "cubeVerts",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeVerts",
+          "line": 523
+        },
+        {
+          "kind": "def",
+          "name": "cubeEdges",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeEdges",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "cubePlaqs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubePlaqs",
+          "line": 529
+        },
+        {
+          "kind": "def",
+          "name": "cubeCells",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeCells",
+          "line": 532
+        },
+        {
+          "kind": "def",
+          "name": "cubeVertIdx",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeVertIdx",
+          "line": 534
+        },
+        {
+          "kind": "def",
+          "name": "cubeVertEq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeVertEq",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "cubeSrc",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeSrc",
+          "line": 547
+        },
+        {
+          "kind": "def",
+          "name": "cubeDst",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeDst",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "cubeD1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeD1",
+          "line": 557
+        },
+        {
+          "kind": "def",
+          "name": "cubeD2",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeD2",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "cubeD3",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeD3",
+          "line": 586
+        },
+        {
+          "kind": "theorem",
+          "name": "cube_d1_d2_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cube_d1_d2_zero",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "cube_d2_d3_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cube_d2_d3_zero",
+          "line": 594
+        },
+        {
+          "kind": "def",
+          "name": "cubeComplex",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeComplex",
+          "line": 600
+        },
+        {
+          "kind": "def",
+          "name": "cubeIn4DComplex",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeIn4DComplex",
+          "line": 615
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFz0",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFz0",
+          "line": 630
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFz1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFz1",
+          "line": 634
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFy0",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFy0",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFy1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFy1",
+          "line": 642
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFx0",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFx0",
+          "line": 646
+        },
+        {
+          "kind": "def",
+          "name": "cubeFaceFx1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeFaceFx1",
+          "line": 650
+        },
+        {
+          "kind": "def",
+          "name": "whiskerLoop",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.whiskerLoop",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomy_whisker",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.holonomy_whisker",
+          "line": 660
+        },
+        {
+          "kind": "def",
+          "name": "cubeWhiskeredFz1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeWhiskeredFz1",
+          "line": 679
+        },
+        {
+          "kind": "def",
+          "name": "cubeWhiskeredFy1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeWhiskeredFy1",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "cubeWhiskeredFx1",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cubeWhiskeredFx1",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "pull_left_2",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pull_left_2",
+          "line": 688
+        },
+        {
+          "kind": "theorem",
+          "name": "pull_left_3",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pull_left_3",
+          "line": 692
+        },
+        {
+          "kind": "theorem",
+          "name": "pull_left_4",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pull_left_4",
+          "line": 697
+        },
+        {
+          "kind": "theorem",
+          "name": "pull_left_5",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pull_left_5",
+          "line": 702
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomy_4_eq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.holonomy_4_eq",
+          "line": 707
+        },
+        {
+          "kind": "theorem",
+          "name": "conj_face4_eq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.conj_face4_eq",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "six_face_cube_cancel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.six_face_cube_cancel",
+          "line": 723
+        },
+        {
+          "kind": "theorem",
+          "name": "cube_nonabelian_bianchi_identity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cube_nonabelian_bianchi_identity",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "cube_abelian_bianchi_identity",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.cube_abelian_bianchi_identity",
+          "line": 878
+        },
+        {
+          "kind": "structure",
+          "name": "GaugePatchNet",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugePatchNet",
+          "line": 909
+        },
+        {
+          "kind": "def",
+          "name": "GaugePatchNet.toParitySystem",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GaugePatchNet.toParitySystem",
+          "line": 918
+        },
+        {
+          "kind": "def",
+          "name": "HasLocalGaugeSection",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HasLocalGaugeSection",
+          "line": 923
+        },
+        {
+          "kind": "def",
+          "name": "HasGlobalGaugeSection",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HasGlobalGaugeSection",
+          "line": 928
+        },
+        {
+          "kind": "def",
+          "name": "GribovObstruction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GribovObstruction",
+          "line": 933
+        },
+        {
+          "kind": "theorem",
+          "name": "gribov_obstruction_forbids_global_section",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gribov_obstruction_forbids_global_section",
+          "line": 939
+        },
+        {
+          "kind": "theorem",
+          "name": "gribov_iff_parity_contradiction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gribov_iff_parity_contradiction",
+          "line": 947
+        },
+        {
+          "kind": "theorem",
+          "name": "gribov_glues_iff_no_contradiction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.gribov_glues_iff_no_contradiction",
+          "line": 954
+        },
+        {
+          "kind": "inductive",
+          "name": "FrustratedCycleSite",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.FrustratedCycleSite",
+          "line": 964
+        },
+        {
+          "kind": "inductive",
+          "name": "FrustratedCyclePatch",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch",
+          "line": 969
+        },
+        {
+          "kind": "def",
+          "name": "frustratedSites",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedSites",
+          "line": 974
+        },
+        {
+          "kind": "def",
+          "name": "frustratedPatches",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedPatches",
+          "line": 976
+        },
+        {
+          "kind": "def",
+          "name": "frustratedInPatch",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedInPatch",
+          "line": 978
+        },
+        {
+          "kind": "def",
+          "name": "frustratedTarget",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedTarget",
+          "line": 989
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedSites_distinct",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedSites_distinct",
+          "line": 994
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedPatches_cover",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedPatches_cover",
+          "line": 999
+        },
+        {
+          "kind": "def",
+          "name": "frustratedZ2CycleNet",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2CycleNet",
+          "line": 1005
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedZ2Cycle_unforced",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_unforced",
+          "line": 1015
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedZ2Cycle_every_patch_has_local_section",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_every_patch_has_local_section",
+          "line": 1049
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedZ2Cycle_contradicts",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_contradicts",
+          "line": 1057
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedZ2Cycle_no_global_section",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_no_global_section",
+          "line": 1068
+        },
+        {
+          "kind": "theorem",
+          "name": "frustratedZ2Cycle_gluing_cycle_link",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_gluing_cycle_link",
+          "line": 1081
+        },
+        {
+          "kind": "structure",
+          "name": "ScaleState",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ScaleState",
+          "line": 1091
+        },
+        {
+          "kind": "def",
+          "name": "ScaleCoupledObs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ScaleCoupledObs",
+          "line": 1099
+        },
+        {
+          "kind": "def",
+          "name": "uvOnlySummary",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.uvOnlySummary",
+          "line": 1103
+        },
+        {
+          "kind": "def",
+          "name": "irOnlySummary",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.irOnlySummary",
+          "line": 1107
+        },
+        {
+          "kind": "def",
+          "name": "bilateralAnchorSummary",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateralAnchorSummary",
+          "line": 1111
+        },
+        {
+          "kind": "def",
+          "name": "uvOnlyScaleAgree",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.uvOnlyScaleAgree",
+          "line": 1115
+        },
+        {
+          "kind": "def",
+          "name": "irOnlyScaleAgree",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.irOnlyScaleAgree",
+          "line": 1119
+        },
+        {
+          "kind": "def",
+          "name": "bilateralAnchorAgree",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateralAnchorAgree",
+          "line": 1123
+        },
+        {
+          "kind": "def",
+          "name": "scaleWitnessGood",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessGood",
+          "line": 1126
+        },
+        {
+          "kind": "def",
+          "name": "scaleWitnessIrCollapsed",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed",
+          "line": 1127
+        },
+        {
+          "kind": "def",
+          "name": "scaleWitnessUvOverflow",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow",
+          "line": 1128
+        },
+        {
+          "kind": "theorem",
+          "name": "scaleWitnessGood_obs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessGood_obs",
+          "line": 1130
+        },
+        {
+          "kind": "theorem",
+          "name": "scaleWitnessIrCollapsed_not_obs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed_not_obs",
+          "line": 1133
+        },
+        {
+          "kind": "theorem",
+          "name": "scaleWitnessUvOverflow_not_obs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow_not_obs",
+          "line": 1137
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_scale_shift_blinds_observables",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.unanchored_scale_shift_blinds_observables",
+          "line": 1147
+        },
+        {
+          "kind": "theorem",
+          "name": "ir_only_scale_shift_blinds_observables",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ir_only_scale_shift_blinds_observables",
+          "line": 1161
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_scale_not_entails",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.unanchored_scale_not_entails",
+          "line": 1175
+        },
+        {
+          "kind": "theorem",
+          "name": "scaleState_eq_of_bilateral",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.scaleState_eq_of_bilateral",
+          "line": 1181
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_refines_uvOnly",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateral_refines_uvOnly",
+          "line": 1192
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_refines_irOnly",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateral_refines_irOnly",
+          "line": 1196
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_closed_obs",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateral_closed_obs",
+          "line": 1200
+        },
+        {
+          "kind": "structure",
+          "name": "BilateralAnchorSeparation",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation",
+          "line": 1206
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_scale_anchor_restores_uniqueness",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateral_scale_anchor_restores_uniqueness",
+          "line": 1224
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_readout_unique_on_fiber",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.bilateral_readout_unique_on_fiber",
+          "line": 1254
+        }
+      ],
+      "declaration_counts": {
+        "def": 64,
+        "inductive": 9,
+        "structure": 6,
+        "theorem": 59
       },
       "textual_markers": {
         "sorry": [],
@@ -797485,6 +799250,511 @@
       },
       "print_axioms_commands": 26
     },
+    "f9a48fbd22e93f608c82402dce0567bea64df6787159e2dbcf3935beca4c8570": {
+      "byte_size": 66553,
+      "line_count": 1330,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CausalPoset",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalPoset",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "CausalPoset.prec",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalPoset.prec",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "pastCone",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.pastCone",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "causalPast",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.causalPast",
+          "line": 73
+        },
+        {
+          "kind": "structure",
+          "name": "SeqGrowthStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.SeqGrowthStep",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "seqGrowthProcess",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.seqGrowthProcess",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "birthRel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.birthRel",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "birthPoset",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.birthPoset",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "birthPoset_step",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.birthPoset_step",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "past_cone_invariant_under_future_growth_step",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth_step",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "past_cone_invariant_trace",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.past_cone_invariant_trace",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "past_cone_invariant_under_future_growth",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_past_invariant_under_future_growth",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.causal_past_invariant_under_future_growth",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "alexandrovInterval",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrovInterval",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "alexandrovIntervalBool",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrovIntervalBool",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrovIntervalBool_true_iff",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrovIntervalBool_true_iff",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "sumUpTo",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_congr",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_congr",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_zero_of_false",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_toggle",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_toggle",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_bij",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_bij",
+          "line": 435
+        },
+        {
+          "kind": "def",
+          "name": "alexandrovIntervalCard",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrovIntervalCard",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "intervalCountForX",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.intervalCountForX",
+          "line": 519
+        },
+        {
+          "kind": "def",
+          "name": "intervalCount",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.intervalCount",
+          "line": 523
+        },
+        {
+          "kind": "def",
+          "name": "discreteCurvature",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.discreteCurvature",
+          "line": 529
+        },
+        {
+          "kind": "structure",
+          "name": "CausalIso",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalIso",
+          "line": 533
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalIso.reflects_rel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalIso.reflects_rel",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrov_interval_order_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrov_interval_order_invariant",
+          "line": 553
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_ones",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_ones",
+          "line": 562
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_size_eq",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.causalIso_size_eq",
+          "line": 567
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrovIntervalCard_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrovIntervalCard_invariant",
+          "line": 577
+        },
+        {
+          "kind": "theorem",
+          "name": "intervalCountForX_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.intervalCountForX_invariant",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "intervalCount_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.intervalCount_invariant",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrov_curvature_order_invariant",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.alexandrov_curvature_order_invariant",
+          "line": 662
+        },
+        {
+          "kind": "structure",
+          "name": "CausalHorizon",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalHorizon",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "CausalHorizon.visible",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CausalHorizon.visible",
+          "line": 682
+        },
+        {
+          "kind": "structure",
+          "name": "ObservedSpacetime",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ObservedSpacetime",
+          "line": 686
+        },
+        {
+          "kind": "def",
+          "name": "ObservedSpacetime.globallyViable",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.ObservedSpacetime.globallyViable",
+          "line": 691
+        },
+        {
+          "kind": "def",
+          "name": "HorizonAgree",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.HorizonAgree",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "beyond_horizon_invisible_to_local_observer",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.beyond_horizon_invisible_to_local_observer",
+          "line": 705
+        },
+        {
+          "kind": "def",
+          "name": "antichainPoset",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichainPoset",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "spacelike_beyond_horizon_witness",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.spacelike_beyond_horizon_witness",
+          "line": 729
+        },
+        {
+          "kind": "structure",
+          "name": "GrowthTrajectory",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.GrowthTrajectory",
+          "line": 755
+        },
+        {
+          "kind": "def",
+          "name": "growthPrefix",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.growthPrefix",
+          "line": 760
+        },
+        {
+          "kind": "theorem",
+          "name": "growthPrefix_eq_of_le",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le",
+          "line": 765
+        },
+        {
+          "kind": "def",
+          "name": "EternalCurvatureViable",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.EternalCurvatureViable",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "antichain_seqGrowthStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichain_seqGrowthStep",
+          "line": 780
+        },
+        {
+          "kind": "def",
+          "name": "antichainTrajectory",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichainTrajectory",
+          "line": 788
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_const_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.sumUpTo_const_zero",
+          "line": 793
+        },
+        {
+          "kind": "theorem",
+          "name": "antichainPoset_intervalCount_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichainPoset_intervalCount_zero",
+          "line": 806
+        },
+        {
+          "kind": "theorem",
+          "name": "antichainPoset_curvature_nonneg",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichainPoset_curvature_nonneg",
+          "line": 815
+        },
+        {
+          "kind": "theorem",
+          "name": "antichainTrajectory_eternal_viable",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.antichainTrajectory_eternal_viable",
+          "line": 830
+        },
+        {
+          "kind": "def",
+          "name": "fanRel",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanRel",
+          "line": 834
+        },
+        {
+          "kind": "def",
+          "name": "fanPoset",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanPoset",
+          "line": 838
+        },
+        {
+          "kind": "def",
+          "name": "spikeStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.spikeStep",
+          "line": 912
+        },
+        {
+          "kind": "theorem",
+          "name": "spike_seqGrowthStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.spike_seqGrowthStep",
+          "line": 918
+        },
+        {
+          "kind": "def",
+          "name": "spikeTrajectory",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.spikeTrajectory",
+          "line": 982
+        },
+        {
+          "kind": "theorem",
+          "name": "fanPoset_alexandrovCard_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanPoset_alexandrovCard_zero",
+          "line": 987
+        },
+        {
+          "kind": "theorem",
+          "name": "fanPoset_intervalCount_succ_zero",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanPoset_intervalCount_succ_zero",
+          "line": 1021
+        },
+        {
+          "kind": "theorem",
+          "name": "fanPoset_linkCount_for_x",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanPoset_linkCount_for_x",
+          "line": 1037
+        },
+        {
+          "kind": "theorem",
+          "name": "fanPoset_linkCount",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.fanPoset_linkCount",
+          "line": 1073
+        },
+        {
+          "kind": "theorem",
+          "name": "spikeTrajectory_breaks_at_T_add_3",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.spikeTrajectory_breaks_at_T_add_3",
+          "line": 1105
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_growth_prefix_never_certifies_eternal",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.causal_growth_prefix_never_certifies_eternal",
+          "line": 1140
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledMatterGeom",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CoupledMatterGeom",
+          "line": 1171
+        },
+        {
+          "kind": "def",
+          "name": "CoupledViable",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.CoupledViable",
+          "line": 1178
+        },
+        {
+          "kind": "inductive",
+          "name": "BackreactionAct",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.BackreactionAct",
+          "line": 1184
+        },
+        {
+          "kind": "def",
+          "name": "backreactionDrive",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.backreactionDrive",
+          "line": 1189
+        },
+        {
+          "kind": "def",
+          "name": "matterDriveGain",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.matterDriveGain",
+          "line": 1194
+        },
+        {
+          "kind": "def",
+          "name": "isolatedBirthPoset",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.isolatedBirthPoset",
+          "line": 1199
+        },
+        {
+          "kind": "def",
+          "name": "coupledBackreactionStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupledBackreactionStep",
+          "line": 1207
+        },
+        {
+          "kind": "def",
+          "name": "frozenBackgroundStep",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.frozenBackgroundStep",
+          "line": 1215
+        },
+        {
+          "kind": "def",
+          "name": "coupledAdmissible",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupledAdmissible",
+          "line": 1220
+        },
+        {
+          "kind": "def",
+          "name": "coupledProcess",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupledProcess",
+          "line": 1226
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_backreaction_step_preserves",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupled_backreaction_step_preserves",
+          "line": 1231
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_backreaction_preserves_viability",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupled_backreaction_preserves_viability",
+          "line": 1264
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_backreaction_run_viable",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.coupled_backreaction_run_viable",
+          "line": 1277
+        },
+        {
+          "kind": "def",
+          "name": "blindFixedBgController",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.blindFixedBgController",
+          "line": 1284
+        },
+        {
+          "kind": "def",
+          "name": "blindWitnessState",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.blindWitnessState",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "blind_fixed_background_breaks_under_backreaction",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.blind_fixed_background_breaks_under_backreaction",
+          "line": 1296
+        },
+        {
+          "kind": "theorem",
+          "name": "blind_fixed_background_general_breach",
+          "qualified_name_hint": "CFP9DiscreteGaugeGravity.blind_fixed_background_general_breach",
+          "line": 1308
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "inductive": 1,
+        "structure": 7,
+        "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "f9dec2bb3d26097f7b8f3232e0820602e8f237611f3f74b3b0a0852b09c67d9d": {
       "byte_size": 17915,
       "line_count": 359,
@@ -809494,6 +811764,24 @@
         "inductive": 1,
         "theorem": 34
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "fc61b7d58faa015b83da767fa0127af0a12183a9f9289905b2f74a428866d559": {
+      "byte_size": 1790,
+      "line_count": 26,
+      "imports": [
+        "StructuralRecurrenceDynamics.ReservePhaseTransition",
+        "StructuralRecurrenceDynamics.RiskSensitiveRecurrence"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
