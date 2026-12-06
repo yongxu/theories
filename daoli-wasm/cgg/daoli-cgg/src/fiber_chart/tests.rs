@@ -1046,3 +1046,165 @@ fn interactive_open_locus_prompts_disambiguation_pin_and_wen_prelude_roundtrip()
     assert_eq!(r_wen_s3_smuggle.get("ok").and_then(|v| v.as_bool()), Some(false));
     assert_eq!(r_wen_s3_smuggle.str("status"), Some("REJECTED_FW2"));
 }
+
+#[test]
+fn audit_130_fw2_overlay_downgrade_unmapped_yet_and_prelude_regressions() {
+    fn assert_fw2_rejected(resp: &Value, label: &str) {
+        assert_eq!(
+            resp.get("ok").and_then(|v| v.as_bool()),
+            Some(false),
+            "{label}: expected ok=false, got {resp:?}"
+        );
+        assert_eq!(
+            resp.str("status"),
+            Some("REJECTED_FW2"),
+            "{label}: expected REJECTED_FW2, got {resp:?}"
+        );
+        assert_eq!(
+            resp.get("kernel_admissible").and_then(|v| v.as_bool()),
+            Some(false),
+            "{label}: expected kernel_admissible=false, got {resp:?}"
+        );
+        let has_code = resp
+            .get("error_codes")
+            .and_then(|v| v.as_array())
+            .is_some_and(|arr| arr.iter().any(|x| x.as_str() == Some("E-FW2-SMUGGLE")));
+        assert!(has_code, "{label}: expected E-FW2-SMUGGLE in error_codes, got {resp:?}");
+    }
+
+    // 1. Exact #130 P0-1 triggers: custom_entries downgrade (S1 & omitted->S2), Wen prelude downgrade, X者Y也 overwrite.
+    let trig_s1 = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_entries":[{"glyph":"义","stratum":"S1"}]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_s1), "custom_entries yi S1");
+
+    let trig_omit = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_entries":[{"glyph":"义"}]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_omit), "custom_entries yi omitted stratum");
+
+    let trig_wen_yi = Value::object(&[(
+        "text",
+        Value::from("[S1 CARRIER] 义者，物也。\n律推义。"),
+    )]);
+    assert_fw2_rejected(&op15(&trig_wen_yi), "wen prelude S1 yi");
+
+    let trig_wen_ss = Value::object(&[(
+        "text",
+        Value::from("[S1 CARRIER] 生生者，物也。\n律推生生。"),
+    )]);
+    assert_fw2_rejected(&op15(&trig_wen_ss), "wen prelude S1 shengsheng");
+
+    let trig_def_yi = Value::object(&[("text", Value::from("义者，愿也。\n律推义。"))]);
+    assert_fw2_rejected(&op15(&trig_def_yi), "X者Y也 overwrite static S3 yi");
+
+    // Other static S3 glyphs & binding/custom_lexicon_keys/verb_registry_overlay vectors.
+    for g in ["愿", "应", "宜", "勿", "欲", "敢", "向", "生生", "应当"] {
+        let req = json::parse(&format!(
+            r#"{{"text":"律推{g}","lexicon_overlay":{{"custom_entries":[{{"glyph":"{g}","stratum":"S1"}}]}}}}"#
+        ))
+        .unwrap();
+        assert_fw2_rejected(&op15(&req), g);
+    }
+    let trig_binding = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"binding":{"entity_map":[["义","yi","S1"]]}}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_binding), "binding entity_map yi S1");
+
+    let trig_custom_key = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"custom_lexicon_keys":["义"]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_custom_key), "custom_lexicon_keys yi");
+
+    let trig_verb_reg = json::parse(
+        r#"{"text":"律推义","lexicon_overlay":{"verb_registry_overlay":["义"]}}"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&trig_verb_reg), "verb_registry_overlay yi");
+
+    // 2. X者，Y也 must NOT overwrite existing S2/S3 interactive_overlay entries.
+    let keep_s2_ov = json::parse(
+        r#"{
+            "text": "鲲者，物也。\n甲观鲲。",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "鲲", "category": "CARRIER", "stratum": "S2", "provenance": "interactive_overlay"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r_s2 = op15(&keep_s2_ov);
+    assert_eq!(r_s2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_s2:?}");
+    assert_eq!(r_s2.str("stratum"), Some("S2"), "X者Y也 must not downgrade S2 interactive_overlay");
+
+    let keep_s3_ov = json::parse(
+        r#"{
+            "text": "仁者，愿也。\n律推仁。",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "provenance": "interactive_overlay"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&keep_s3_ov), "X者Y也 must not overwrite S3 interactive_overlay");
+
+    // 3. Defense-in-depth in OverlayLexicon::lookup: direct downgraded map insertion cannot lower static S3/forbid_lean_anchors.
+    let mut manual_ov = super::lex::OverlayLexicon::default();
+    let mut forged = super::lex::lookup_static("物", None).expect("static 物");
+    forged.glyph = String::from("义");
+    forged.stratum = Stratum::S1;
+    forged.forbid_lean_anchors = false;
+    forged.offer_id = None;
+    forged.offer_tag = None;
+    manual_ov.entries.insert(String::from("义"), forged);
+    let looked_up = manual_ov.lookup("义");
+    assert_eq!(looked_up.stratum, Stratum::S3);
+    assert!(looked_up.forbid_lean_anchors);
+    assert!(looked_up.offer_id.is_some());
+    assert!(looked_up.offer_tag.is_some());
+
+    // 4. [P1-3] Rule 2 UNMAPPED_YET preserved in Wen prelude.
+    let r_unmapped_wen = op15(&Value::object(&[(
+        "text",
+        Value::from("[S2 UNMAPPED_YET] 鲲者，物也。\n甲观鲲。"),
+    )]));
+    assert_eq!(r_unmapped_wen.get("has_open_locus").and_then(|v| v.as_bool()), Some(true), "{r_unmapped_wen:?}");
+    assert_eq!(r_unmapped_wen.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{r_unmapped_wen:?}");
+    assert!(contains_unmapped(&r_unmapped_wen, "鲲"), "{r_unmapped_wen:?}");
+    assert_eq!(r_unmapped_wen.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false), "{r_unmapped_wen:?}");
+
+    // 5. [P2-6] Non-empty string lean_anchors on S3 custom_entry rejected with E-FW2-SMUGGLE.
+    let req_str_anchor = json::parse(
+        r#"{
+            "text": "仁",
+            "lexicon_overlay": {
+                "custom_entries": [
+                    {"glyph": "仁", "category": "CARRIER", "stratum": "S3", "lean_anchors": "Becoming.Fake"}
+                ]
+            }
+        }"#,
+    )
+    .unwrap();
+    assert_fw2_rejected(&op15(&req_str_anchor), "string lean_anchors on S3");
+
+    // 6. [P2-6] Unknown Wen prelude header tokens rejected cleanly (no silent fallback to Carrier).
+    for bad_wen in [
+        "[S2 VERB_ACTION BOGUS] 鲲者，物也。\n甲观鲲。",
+        "[S2:BOGUS] 鲲者，物也。\n甲观鲲。",
+    ] {
+        let r_bad = op15(&Value::object(&[("text", Value::from(bad_wen))]));
+        assert_eq!(r_bad.get("ok").and_then(|v| v.as_bool()), Some(false), "{bad_wen}: {r_bad:?}");
+        assert_eq!(
+            r_bad.get("error").and_then(|e| e.str("code")),
+            Some("E-CGG-SYNTAX"),
+            "{bad_wen}: {r_bad:?}"
+        );
+    }
+}

@@ -210,6 +210,64 @@ class TestOverlayEntryAndStratumSafety(unittest.TestCase):
         self.assertTrue(res.ok, res.diagnostics)
         self.assertIs(res.projected_triggered, True)
 
+    def test_audit_130_fw2_static_s3_downgrade_blocked_in_python_and_wasm(self) -> None:
+        # 1. Python OverlayEntry rejects downgrading static S3/normative glyphs below S3.
+        for g in ("义", "愿", "应", "宜", "勿", "欲", "敢", "向", "生生", "应当", "当@应", "常@纲"):
+            with self.subTest(glyph=g):
+                with self.assertRaises(ValueError):
+                    OverlayEntry(glyph=g, category="CARRIER", stratum="S1")
+                with self.assertRaises(ValueError):
+                    OverlayEntry(glyph=g, category="CARRIER", stratum="S2")
+                with self.assertRaises(ValueError):
+                    OverlayEntry(glyph=g, category="CARRIER")  # default S2 < S3
+                # Preserving S3 succeeds.
+                kept = OverlayEntry(glyph=g, category="CARRIER", stratum="S3")
+                self.assertEqual(kept.stratum, "S3")
+
+        # 2. Exact #130 Op 15 triggers via compile_chinese_sentence ALL reject with REJECTED_FW2 + E-FW2-SMUGGLE.
+        r_raw_s1 = compile_chinese_sentence(
+            "律推义",
+            lexicon_overlay={"custom_entries": [{"glyph": "义", "stratum": "S1"}]},
+        )
+        r_raw_omit = compile_chinese_sentence(
+            "律推义",
+            lexicon_overlay={"custom_entries": [{"glyph": "义"}]},
+        )
+        r_wen_yi = compile_chinese_sentence("[S1 CARRIER] 义者，物也。\n律推义。")
+        r_wen_ss = compile_chinese_sentence("[S1 CARRIER] 生生者，物也。\n律推生生。")
+        r_def_yi = compile_chinese_sentence("义者，愿也。\n律推义。")
+
+        for label, res in (
+            ("raw_s1", r_raw_s1),
+            ("raw_omit", r_raw_omit),
+            ("wen_yi", r_wen_yi),
+            ("wen_ss", r_wen_ss),
+            ("def_yi", r_def_yi),
+        ):
+            with self.subTest(trigger=label):
+                self.assertFalse(res.ok, res.diagnostics)
+                self.assertEqual(res.status, "REJECTED_FW2")
+                self.assertIs(res.kernel_admissible, False)
+                self.assertTrue(
+                    any(d.code == "E-FW2-SMUGGLE" for d in res.diagnostics),
+                    res.diagnostics,
+                )
+
+    def test_audit_130_unmapped_yet_wen_prelude_and_unknown_header_token(self) -> None:
+        # [P1-3] `[S2 UNMAPPED_YET]` Wen prelude MUST preserve open locus!
+        r_unmapped = compile_chinese_sentence("[S2 UNMAPPED_YET] 鲲者，物也。\n甲观鲲。")
+        self.assertIs(r_unmapped.has_open_locus, True)
+        self.assertEqual(r_unmapped.status, "UNDECIDED_UNMAPPED_YET")
+        self.assertIn("鲲", r_unmapped.unmapped_glyphs)
+        self.assertIs(r_unmapped.kernel_admissible, False)
+
+        # [P2-6] Unknown Wen prelude header tokens rejected in both Python parser and Rust Op 15.
+        self.assertIsNone(parse_wen_prelude_line("[S2 VERB_ACTION BOGUS] 鲲者，物也。"))
+        self.assertIsNone(parse_wen_prelude_line("[S2:BOGUS] 鲲者，物也。"))
+        r_bad_hdr = compile_chinese_sentence("[S2 VERB_ACTION BOGUS] 鲲者，物也。\n甲观鲲。")
+        self.assertFalse(r_bad_hdr.ok)
+        self.assertIs(r_bad_hdr.kernel_admissible, False)
+
 
 class TestOpenLocusPromptsWenRoundtripAndDisambiguationPin(unittest.TestCase):
     """Open-locus prompts, materialize_overlay_to_wen round-trip, and honest disambiguation pin."""

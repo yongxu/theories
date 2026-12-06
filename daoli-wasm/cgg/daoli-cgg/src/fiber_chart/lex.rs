@@ -960,21 +960,91 @@ fn op_and_comb_for_cat(cat: LexCategory) -> (&'static str, &'static str, Combina
     }
 }
 
-pub fn parse_overlay_category(cat_str: &str) -> LexCategory {
-    match cat_str {
-        "PRED" | "PREDICATE" => LexCategory::Pred,
-        "PROPERTY" | "ADJ" => LexCategory::Property,
-        "VERB_ACTION" | "VERB" => LexCategory::VerbAction,
-        "DO_INTERVENE" => LexCategory::DoIntervene,
-        "OBSERVE" => LexCategory::Observe,
-        "QUOTIENT" | "QUOTIENT_REL" => LexCategory::QuotientRel,
-        "FW2_OFFER" | "MODAL_DEONTIC" => LexCategory::ModalDeontic,
-        "ADVERB" | "ADV_DEGREE" => LexCategory::AdvDegree,
-        "ASPECT_TIME" => LexCategory::AspectTime,
-        "PARTICLE_COMP" => LexCategory::CompareOp,
-        "UNMAPPED_YET" => LexCategory::UnmappedYet,
-        _ => LexCategory::Carrier,
+pub fn parse_overlay_category_strict(cat_str: &str) -> Option<LexCategory> {
+    let up = cat_str.trim().to_ascii_uppercase();
+    match up.as_str() {
+        "CARRIER" => Some(LexCategory::Carrier),
+        "PRED" | "PREDICATE" => Some(LexCategory::Pred),
+        "PROPERTY" | "ADJ" => Some(LexCategory::Property),
+        "VERB_ACTION" | "VERB" => Some(LexCategory::VerbAction),
+        "DO_INTERVENE" => Some(LexCategory::DoIntervene),
+        "OBSERVE" => Some(LexCategory::Observe),
+        "QUOTIENT" | "QUOTIENT_REL" => Some(LexCategory::QuotientRel),
+        "FW2_OFFER" | "MODAL_DEONTIC" => Some(LexCategory::ModalDeontic),
+        "ADVERB" | "ADV_DEGREE" => Some(LexCategory::AdvDegree),
+        "ASPECT_TIME" => Some(LexCategory::AspectTime),
+        "PARTICLE_COMP" => Some(LexCategory::CompareOp),
+        "UNMAPPED_YET" => Some(LexCategory::UnmappedYet),
+        _ => None,
     }
+}
+
+pub fn parse_overlay_category(cat_str: &str) -> LexCategory {
+    parse_overlay_category_strict(cat_str).unwrap_or(LexCategory::Carrier)
+}
+
+fn stratum_rank(s: Stratum) -> u8 {
+    match s {
+        Stratum::S1 => 1,
+        Stratum::S2 => 2,
+        Stratum::S3 => 3,
+        Stratum::U => 4,
+    }
+}
+
+fn has_nonempty_lean_anchors(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) => false,
+        Some(Value::Array(arr)) => !arr.is_empty(),
+        Some(Value::String(s)) => !s.trim().is_empty(),
+        Some(_) => true,
+    }
+}
+
+fn lookup_static_any(token: &str, context_school: Option<&str>) -> Option<LexTokenMeta> {
+    if let Some(safe) = lookup_safe_compound(token) {
+        return Some(safe);
+    }
+    if let Some(split) = lookup_split_tag(token) {
+        return Some(split);
+    }
+    lookup_static(token, context_school)
+}
+
+fn static_fw2_floor(token: &str, context_school: Option<&str>) -> Option<LexTokenMeta> {
+    if let Some(st) = lookup_static_any(token, context_school) {
+        if matches!(st.stratum, Stratum::S3 | Stratum::U) || st.forbid_lean_anchors {
+            return Some(st);
+        }
+    }
+    if NORMATIVE_COMPOUNDS.contains(&token) {
+        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+        return Some(LexTokenMeta {
+            glyph: String::from(token),
+            cat: LexCategory::ModalDeontic,
+            operator_kind: op_kind,
+            cgg_kind,
+            combinator: comb,
+            stratum: Stratum::S3,
+            offer_id: Some(1),
+            offer_tag: Some(format!("fw2:{token}")),
+            forbid_lean_anchors: true,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("normative_compound")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: None,
+        });
+    }
+    None
 }
 
 pub fn parse_overlay_stratum(raw: Option<&str>, default: Stratum) -> Result<Stratum, Diagnostic> {
@@ -1024,7 +1094,7 @@ impl OverlayLexicon {
             if let Some(keys) = ov.get("custom_lexicon_keys").and_then(|x| x.as_array()) {
                 for item in keys {
                     if let Some(k) = item.as_str() {
-                        out.insert_custom_key(k);
+                        out.insert_custom_key(k)?;
                     }
                 }
             }
@@ -1036,16 +1106,64 @@ impl OverlayLexicon {
             if let Some(verbs) = ov.get("verb_registry_overlay").and_then(|x| x.as_array()) {
                 for item in verbs {
                     if let Some(vb) = item.as_str() {
+                        out.check_no_fw2_downgrade(vb, Stratum::S1)?;
                         if !out.entries.contains_key(vb)
                             && lookup_static(vb, out.context_school.as_deref()).is_none_or(|m| m.is_unmapped)
                         {
-                            out.register_defined_verb(vb);
+                            out.register_defined_verb(vb)?;
                         }
                     }
                 }
             }
         }
         Ok(out)
+    }
+
+    pub fn is_statically_fw2_locked(&self, key: &str) -> bool {
+        static_fw2_floor(key, self.context_school.as_deref()).is_some()
+    }
+
+    fn check_no_fw2_downgrade(&self, key: &str, proposed_stratum: Stratum) -> Result<(), Diagnostic> {
+        if key.is_empty() {
+            return Ok(());
+        }
+        if let Some(st) = static_fw2_floor(key, self.context_school.as_deref()) {
+            let required_min = if st.stratum == Stratum::U {
+                Stratum::U
+            } else {
+                Stratum::S3
+            };
+            if stratum_rank(proposed_stratum) < stratum_rank(required_min) {
+                return Err(Diagnostic::err(
+                    "E-FW2-SMUGGLE",
+                    format!(
+                        "E-FW2-SMUGGLE: cannot downgrade statically {} glyph `{key}` to stratum {}",
+                        st.stratum.as_str(),
+                        proposed_stratum.as_str()
+                    ),
+                ));
+            }
+        }
+        if let Some(existing) = self.entries.get(key) {
+            if matches!(existing.stratum, Stratum::S3 | Stratum::U) || existing.forbid_lean_anchors {
+                let required_min = if existing.stratum == Stratum::U {
+                    Stratum::U
+                } else {
+                    Stratum::S3
+                };
+                if stratum_rank(proposed_stratum) < stratum_rank(required_min) {
+                    return Err(Diagnostic::err(
+                        "E-FW2-SMUGGLE",
+                        format!(
+                            "E-FW2-SMUGGLE: cannot downgrade FW2-locked overlay glyph `{key}` from {} to {}",
+                            existing.stratum.as_str(),
+                            proposed_stratum.as_str()
+                        ),
+                    ));
+                }
+            }
+        }
+        Ok(())
     }
 
     fn insert_overlay_entry(
@@ -1055,24 +1173,32 @@ impl OverlayLexicon {
         triggers_projected: bool,
         stratum: Stratum,
         offer_tag: Option<String>,
-    ) {
+    ) -> Result<(), Diagnostic> {
         if key.is_empty() {
-            return;
+            return Ok(());
         }
+        self.check_no_fw2_downgrade(key, stratum)?;
+        let static_floor = static_fw2_floor(key, self.context_school.as_deref());
         let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
-        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U);
+        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U)
+            || static_floor.as_ref().is_some_and(|st| st.forbid_lean_anchors);
         let eff_offer_tag = if is_fw2_locked {
             offer_tag
                 .filter(|s| !s.is_empty())
+                .or_else(|| static_floor.as_ref().and_then(|st| st.offer_tag.clone()))
                 .or_else(|| Some(format!("fw2:{key}")))
         } else {
             offer_tag.filter(|s| !s.is_empty())
         };
         let offer_id = if is_fw2_locked || eff_offer_tag.is_some() {
-            Some(1)
+            static_floor
+                .as_ref()
+                .and_then(|st| st.offer_id)
+                .or(Some(1))
         } else {
             None
         };
+        let is_unmapped = matches!(cat, LexCategory::UnmappedYet);
         let meta = LexTokenMeta {
             glyph: String::from(key),
             cat,
@@ -1088,8 +1214,12 @@ impl OverlayLexicon {
             triggers_projected: triggers_projected || RELATIONAL_QUOTIENT_OPERATORS.contains(&key),
             is_fw1_monitor: stratum == Stratum::S2,
             is_eternal_claim: false,
-            is_unmapped: false,
-            unmapped_parts: Vec::new(),
+            is_unmapped,
+            unmapped_parts: if is_unmapped {
+                vec![String::from(key)]
+            } else {
+                Vec::new()
+            },
             exact_rat: None,
             cmp_op: None,
             sense_tag: Some(String::from("overlay")),
@@ -1101,6 +1231,7 @@ impl OverlayLexicon {
             self.binding_keys.push(String::from(key));
         }
         self.entries.insert(String::from(key), meta);
+        Ok(())
     }
 
     fn ingest_custom_entry(&mut self, item: &Value) -> Result<(), Diagnostic> {
@@ -1114,19 +1245,18 @@ impl OverlayLexicon {
         let cat = parse_overlay_category(cat_str);
         // Stratum-safe default: omitted `"stratum"` defaults to `"S2"` (never silently promoted to `"S1"`).
         let stratum = parse_overlay_stratum(item.str("stratum"), Stratum::S2)?;
-        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U);
-        if is_fw2_locked {
-            if let Some(anchors) = item.get("lean_anchors").and_then(|v| v.as_array()) {
-                if !anchors.is_empty() {
-                    return Err(Diagnostic::err(
-                        "E-FW2-SMUGGLE",
-                        format!(
-                            "E-FW2-SMUGGLE: Stratum {} custom entry `{glyph}` cannot declare lean_anchors",
-                            stratum.as_str()
-                        ),
-                    ));
-                }
-            }
+        self.check_no_fw2_downgrade(glyph, stratum)?;
+        let static_floor = static_fw2_floor(glyph, self.context_school.as_deref());
+        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U)
+            || static_floor.as_ref().is_some_and(|st| st.forbid_lean_anchors);
+        if is_fw2_locked && has_nonempty_lean_anchors(item.get("lean_anchors")) {
+            return Err(Diagnostic::err(
+                "E-FW2-SMUGGLE",
+                format!(
+                    "E-FW2-SMUGGLE: Stratum {} custom entry `{glyph}` cannot declare lean_anchors",
+                    stratum.as_str()
+                ),
+            ));
         }
         let is_unmapped = matches!(cat, LexCategory::UnmappedYet);
         let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
@@ -1143,12 +1273,17 @@ impl OverlayLexicon {
             .filter(|s| !s.is_empty())
             .map(String::from);
         let offer_tag = if is_fw2_locked {
-            raw_offer_tag.or_else(|| Some(format!("fw2:{glyph}")))
+            raw_offer_tag
+                .or_else(|| static_floor.as_ref().and_then(|st| st.offer_tag.clone()))
+                .or_else(|| Some(format!("fw2:{glyph}")))
         } else {
             raw_offer_tag
         };
         let offer_id = if is_fw2_locked || offer_tag.is_some() {
-            Some(1)
+            static_floor
+                .as_ref()
+                .and_then(|st| st.offer_id)
+                .or(Some(1))
         } else {
             None
         };
@@ -1214,21 +1349,29 @@ impl OverlayLexicon {
         offer_tag: Option<String>,
         triggers_projected: bool,
         sense_tag: Option<String>,
-    ) {
+    ) -> Result<(), Diagnostic> {
         if glyph.is_empty() {
-            return;
+            return Ok(());
         }
-        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U);
+        self.check_no_fw2_downgrade(glyph, stratum)?;
+        let static_floor = static_fw2_floor(glyph, self.context_school.as_deref());
+        let is_fw2_locked = matches!(stratum, Stratum::S3 | Stratum::U)
+            || static_floor.as_ref().is_some_and(|st| st.forbid_lean_anchors);
+        let is_unmapped = matches!(cat, LexCategory::UnmappedYet);
         let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
         let eff_offer_tag = if is_fw2_locked {
             offer_tag
                 .filter(|s| !s.is_empty())
+                .or_else(|| static_floor.as_ref().and_then(|st| st.offer_tag.clone()))
                 .or_else(|| Some(format!("fw2:{glyph}")))
         } else {
             offer_tag.filter(|s| !s.is_empty())
         };
         let offer_id = if is_fw2_locked || eff_offer_tag.is_some() {
-            Some(1)
+            static_floor
+                .as_ref()
+                .and_then(|st| st.offer_id)
+                .or(Some(1))
         } else {
             None
         };
@@ -1257,8 +1400,12 @@ impl OverlayLexicon {
             triggers_projected: triggers_projected || RELATIONAL_QUOTIENT_OPERATORS.contains(&glyph),
             is_fw1_monitor: stratum == Stratum::S2,
             is_eternal_claim: false,
-            is_unmapped: false,
-            unmapped_parts: Vec::new(),
+            is_unmapped,
+            unmapped_parts: if is_unmapped {
+                vec![String::from(glyph)]
+            } else {
+                Vec::new()
+            },
             exact_rat: None,
             cmp_op: None,
             sense_tag: sense_tag.or_else(|| Some(String::from("wen_definition"))),
@@ -1267,10 +1414,11 @@ impl OverlayLexicon {
             provenance: Some(String::from("wen_definition")),
         };
         self.entries.insert(String::from(glyph), meta);
+        Ok(())
     }
 
-    fn insert_custom_key(&mut self, key: &str) {
-        self.insert_custom_key_with_stratum(key, Stratum::S1, None);
+    fn insert_custom_key(&mut self, key: &str) -> Result<(), Diagnostic> {
+        self.insert_custom_key_with_stratum(key, Stratum::S1, None)
     }
 
     fn insert_custom_key_with_stratum(
@@ -1278,10 +1426,10 @@ impl OverlayLexicon {
         key: &str,
         stratum: Stratum,
         offer_tag: Option<String>,
-    ) {
+    ) -> Result<(), Diagnostic> {
+        self.check_no_fw2_downgrade(key, stratum)?;
         if RELATIONAL_QUOTIENT_OPERATORS.contains(&key) {
-            self.insert_overlay_entry(key, LexCategory::QuotientRel, true, stratum, offer_tag);
-            return;
+            return self.insert_overlay_entry(key, LexCategory::QuotientRel, true, stratum, offer_tag);
         }
         if stratum == Stratum::S1 && offer_tag.is_none() {
             if let Some(static_meta) = lookup_static(key, self.context_school.as_deref()) {
@@ -1289,11 +1437,11 @@ impl OverlayLexicon {
                     if !self.binding_keys.iter().any(|x| x == key) {
                         self.binding_keys.push(String::from(key));
                     }
-                    return;
+                    return Ok(());
                 }
             }
         }
-        self.insert_overlay_entry(key, LexCategory::Carrier, false, stratum, offer_tag);
+        self.insert_overlay_entry(key, LexCategory::Carrier, false, stratum, offer_tag)
     }
 
     fn ingest_binding(&mut self, b: &Value) -> Result<(), Diagnostic> {
@@ -1349,7 +1497,7 @@ impl OverlayLexicon {
                     if let Some((k, st, offer_tag)) =
                         extract_entry_spec(item, &entry_strata, binding_default_stratum)?
                     {
-                        self.insert_custom_key_with_stratum(k, st, offer_tag);
+                        self.insert_custom_key_with_stratum(k, st, offer_tag)?;
                     }
                 }
             }
@@ -1359,7 +1507,7 @@ impl OverlayLexicon {
                 if let Some((k, st, offer_tag)) =
                     extract_entry_spec(item, &entry_strata, binding_default_stratum)?
                 {
-                    self.insert_overlay_entry(k, LexCategory::VerbAction, false, st, offer_tag);
+                    self.insert_overlay_entry(k, LexCategory::VerbAction, false, st, offer_tag)?;
                 }
             }
         }
@@ -1377,7 +1525,7 @@ impl OverlayLexicon {
                 if let Some((k, st, offer_tag)) =
                     extract_entry_spec(item, &entry_strata, binding_default_stratum)?
                 {
-                    self.insert_overlay_entry(k, LexCategory::Carrier, false, st, offer_tag);
+                    self.insert_overlay_entry(k, LexCategory::Carrier, false, st, offer_tag)?;
                 }
             }
         }
@@ -1391,7 +1539,7 @@ impl OverlayLexicon {
                     } else {
                         LexCategory::Pred
                     };
-                    self.insert_overlay_entry(k, cat, is_quot, st, None);
+                    self.insert_overlay_entry(k, cat, is_quot, st, None)?;
                 } else if let Some((k, st, offer_tag)) =
                     extract_entry_spec(item, &entry_strata, binding_default_stratum)?
                 {
@@ -1401,7 +1549,7 @@ impl OverlayLexicon {
                     } else {
                         LexCategory::Pred
                     };
-                    self.insert_overlay_entry(k, cat, is_quot, st, offer_tag);
+                    self.insert_overlay_entry(k, cat, is_quot, st, offer_tag)?;
                 }
             }
         }
@@ -1424,15 +1572,19 @@ impl OverlayLexicon {
                 } else {
                     LexCategory::Pred
                 };
-                self.insert_overlay_entry(k, cat, is_quot, st, offer_tag);
+                self.insert_overlay_entry(k, cat, is_quot, st, offer_tag)?;
             }
         }
         Ok(())
     }
 
-    pub fn register_defined_verb(&mut self, verb: &str) {
+    pub fn register_defined_verb(&mut self, verb: &str) -> Result<(), Diagnostic> {
         if verb.is_empty() {
-            return;
+            return Ok(());
+        }
+        self.check_no_fw2_downgrade(verb, Stratum::S1)?;
+        if self.entries.get(verb).is_some_and(|m| m.stratum == Stratum::S2) {
+            return Ok(());
         }
         if !self.defined_verbs.iter().any(|v| v == verb) {
             self.defined_verbs.push(String::from(verb));
@@ -1465,6 +1617,7 @@ impl OverlayLexicon {
                 provenance: Some(String::from("wen_definition")),
             },
         );
+        Ok(())
     }
 
     pub fn lookup(&self, token: &str) -> LexTokenMeta {
@@ -1626,7 +1779,30 @@ impl OverlayLexicon {
         }
 
         // 7. Dynamic request overlay (`SituationBinding`, `VerbRegistry`, `custom_lexicon_keys`)
+        // Defense-in-depth: never return an overlay entry that downgrades a static `S3`/`U`/`forbid_lean_anchors`
+        // entry or drops its `offer_id`/`offer_tag`/`forbid_lean_anchors`.
         if let Some(ov) = self.entries.get(token) {
+            if let Some(st) = static_fw2_floor(token, self.context_school.as_deref()) {
+                let required_min = if st.stratum == Stratum::U {
+                    Stratum::U
+                } else {
+                    Stratum::S3
+                };
+                if stratum_rank(ov.stratum) < stratum_rank(required_min) {
+                    return st;
+                }
+                let mut merged = ov.clone();
+                if st.forbid_lean_anchors {
+                    merged.forbid_lean_anchors = true;
+                }
+                if merged.offer_id.is_none() {
+                    merged.offer_id = st.offer_id.or(Some(1));
+                }
+                if merged.offer_tag.is_none() {
+                    merged.offer_tag = st.offer_tag.or_else(|| Some(format!("fw2:{token}")));
+                }
+                return merged;
+            }
             return ov.clone();
         }
 
@@ -1694,8 +1870,10 @@ fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
     if ch == "如" || ch == "依然未知" {
         return true;
     }
-    if overlay.entries.contains_key(ch)
-        || GUARD1_NEUTRAL_CARRIERS.contains(&ch)
+    if let Some(ov) = overlay.entries.get(ch) {
+        return ov.is_unmapped;
+    }
+    if GUARD1_NEUTRAL_CARRIERS.contains(&ch)
         || COMPARE_CARRIERS.contains(&ch)
         || F5_TEMPORAL_ALL.iter().any(|(g, _, _, _)| *g == ch)
     {

@@ -21,10 +21,42 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from daoli.canonical_lexicon import (
+    CANONICAL_LEX_ENTRIES,
+    CHANG_SPLIT_TAGS,
+    DANG_SPLIT_TAGS,
+    NORMATIVE_MARKERS,
+)
+
 from .algebra import FirewallError, Stratum
 from .parser import ParseResult, compile_chinese_sentence
 
 VALID_STRATA: frozenset[str] = frozenset({"S1", "S2", "S3", "U"})
+_STRATUM_RANK: dict[str, int] = {"S1": 1, "S2": 2, "S3": 3, "U": 4}
+
+
+def _build_static_fw2_floors() -> dict[str, str]:
+    floors: dict[str, str] = {"生生": "S3"}
+    for entry in CANONICAL_LEX_ENTRIES:
+        st = entry.stratum.value if isinstance(entry.stratum, Stratum) else str(entry.stratum)
+        if st in ("S3", "U"):
+            floors[entry.glyph] = st
+    for marker in NORMATIVE_MARKERS:
+        prev = floors.get(marker)
+        if prev is None or _STRATUM_RANK["S3"] > _STRATUM_RANK[prev]:
+            floors[marker] = "S3"
+    for tag, spec in DANG_SPLIT_TAGS.items():
+        st = str(spec.get("stratum", ""))
+        if st in ("S3", "U"):
+            floors[f"当@{tag}"] = st
+    for tag, spec in CHANG_SPLIT_TAGS.items():
+        st = str(spec.get("stratum", ""))
+        if st in ("S3", "U"):
+            floors[f"常@{tag}"] = st
+    return floors
+
+
+_STATIC_FW2_FLOORS: dict[str, str] = _build_static_fw2_floors()
 VALID_PROVENANCES: frozenset[str] = frozenset({"interactive_overlay", "wen_definition"})
 VALID_CATEGORIES: frozenset[str] = frozenset({
     "CARRIER",
@@ -123,6 +155,12 @@ class OverlayEntry:
         glyph_clean = self.glyph.strip()
         cat_clean = _normalize_category(self.category)
         stratum_clean = _normalize_stratum(self.stratum)
+
+        static_floor = _STATIC_FW2_FLOORS.get(glyph_clean)
+        if static_floor is not None and _STRATUM_RANK[stratum_clean] < _STRATUM_RANK[static_floor]:
+            raise ValueError(
+                f"E-FW2-SMUGGLE: cannot downgrade statically {static_floor} glyph `{glyph_clean}` to stratum `{stratum_clean}`"
+            )
 
         if not isinstance(self.provenance, str) or self.provenance not in VALID_PROVENANCES:
             raise ValueError(
@@ -272,7 +310,12 @@ def parse_wen_prelude_line(sentence: str) -> OverlayEntry | None:
     if ":" in first:
         first_parts = first.split(":", 2)
         stratum_tok = first_parts[0]
-        cat_tok = first_parts[1] if len(first_parts) >= 2 and first_parts[1] else "CARRIER"
+        if len(first_parts) >= 2 and first_parts[1]:
+            if first_parts[1].upper() not in VALID_CATEGORIES:
+                return None
+            cat_tok = first_parts[1].upper()
+        else:
+            cat_tok = "CARRIER"
         tail_tok = first_parts[2] if len(first_parts) == 3 else ""
     else:
         stratum_tok = first
@@ -304,6 +347,8 @@ def parse_wen_prelude_line(sentence: str) -> OverlayEntry | None:
             triggers_projected = True
         elif tok.upper() in VALID_CATEGORIES:
             cat_tok = tok.upper()
+        else:
+            return None
 
     return OverlayEntry(
         glyph=glyph,

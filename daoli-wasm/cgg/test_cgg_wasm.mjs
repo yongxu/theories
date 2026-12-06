@@ -806,4 +806,30 @@ assert.equal(r15Proj.projected_triggered, true);
 assert.equal(r15Proj.fate, 'PROJECTED');
 assert.equal(r15Proj.parse_count_saturated, false);
 
+// #130 regressions: FW2 overlay/Wen-prelude/X者Y也 downgrade rejection, UNMAPPED_YET preservation, unknown prelude token
+for (const [label, payload] of [
+  ['custom_s1', { text: '律推义', lexicon_overlay: { custom_entries: [{ glyph: '义', stratum: 'S1' }] } }],
+  ['custom_omit', { text: '律推义', lexicon_overlay: { custom_entries: [{ glyph: '义' }] } }],
+  ['wen_yi', { text: '[S1 CARRIER] 义者，物也。\n律推义。' }],
+  ['wen_ss', { text: '[S1 CARRIER] 生生者，物也。\n律推生生。' }],
+  ['def_yi', { text: '义者，愿也。\n律推义。' }],
+  ['str_anchor', { text: '仁', lexicon_overlay: { custom_entries: [{ glyph: '仁', stratum: 'S3', lean_anchors: 'Becoming.Fake' }] } }],
+]) {
+  const r = callOp(15, payload);
+  assert.equal(r.ok, false, label);
+  assert.equal(r.status, 'REJECTED_FW2', label);
+  assert.equal(r.kernel_admissible, false, label);
+  assert.ok(Array.isArray(r.error_codes) && r.error_codes.includes('E-FW2-SMUGGLE'), label);
+}
+
+const r15UnmappedWen = callOp(15, { text: '[S2 UNMAPPED_YET] 鲲者，物也。\n甲观鲲。' });
+assert.equal(r15UnmappedWen.has_open_locus, true);
+assert.equal(r15UnmappedWen.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r15UnmappedWen.kernel_admissible, false);
+assert.ok(r15UnmappedWen.unmapped_glyphs.includes('鲲'));
+
+const r15BadHdr = callOp(15, { text: '[S2 VERB_ACTION BOGUS] 鲲者，物也。\n甲观鲲。' });
+assert.equal(r15BadHdr.ok, false);
+assert.equal(r15BadHdr.error?.code, 'E-CGG-SYNTAX');
+
 console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..15 + E2/E4/E5/F5 + Op14/Op15 hardened passed)`);

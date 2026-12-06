@@ -2631,7 +2631,9 @@ fn select_fiber_table<'a, T>(
     couplings: &'a [T],
     get_table: impl Fn(&'a T) -> Option<&'a FiberTableSpec>,
     get_tgt_idx: impl Fn(&'a T) -> usize,
+    get_has_disturbance: impl Fn(&'a T) -> bool,
 ) -> Option<(&'a FiberTableSpec, FiberTableOutcome, usize)> {
+    let any_disturbed = couplings.iter().any(|c| get_has_disturbance(c));
     let mut best: Option<(&'a FiberTableSpec, FiberTableOutcome, usize, u8)> = None;
     for c in couplings {
         if let Some(ft) = get_table(c) {
@@ -2647,7 +2649,16 @@ fn select_fiber_table<'a, T>(
             }
         }
     }
-    best.map(|(ft, out, tgt, _)| (ft, out, tgt))
+    match best {
+        Some((ft, outcome, tgt, _)) => {
+            if outcome == FiberTableOutcome::Clean && any_disturbed {
+                None
+            } else {
+                Some((ft, outcome, tgt))
+            }
+        }
+        None => None,
+    }
 }
 
 fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
@@ -2858,6 +2869,7 @@ fn raw_goal_locus_spec(bundle: &Value) -> Result<RawGoalLocusSpec, Diagnostic> {
         &couplings_raw,
         |c| c.3.as_ref(),
         |c| index.get(&c.1).copied().unwrap_or(0),
+        |c| c.2,
     )
     .map(|(ft, outcome, tgt)| (ft.clone(), outcome, tgt));
 
@@ -3504,9 +3516,11 @@ fn build_goal_conditional_non_disturbance(
     let h = kb.add_core_helpers();
 
     if let Some((ft, outcome, tgt_idx)) = spec.fiber_table {
-        let v = add_fiber_table_vocab(&mut kb, &h, n, tgt_idx, &ft);
-        let thm_ty = fiber_table_theorem_ty(&h, &v, outcome);
-        return encode_goal_bundle(kb, "thm_conditional_non_disturbance", stratum, thm_ty);
+        if outcome != FiberTableOutcome::Clean || !spec.has_disturbance {
+            let v = add_fiber_table_vocab(&mut kb, &h, n, tgt_idx, &ft);
+            let thm_ty = fiber_table_theorem_ty(&h, &v, outcome);
+            return encode_goal_bundle(kb, "thm_conditional_non_disturbance", stratum, thm_ty);
+        }
     }
 
     let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
@@ -6031,12 +6045,16 @@ fn build_conditional_non_disturbance_cert(
     let (locus_names, locus_idx) = build_locus_universe(bundle)?;
     let n = locus_names.len();
 
+    let has_any_disturbance = bundle.couplings.iter().any(|c| c.has_disturbance);
     if let Some((ft, outcome, tgt_idx)) = select_fiber_table(
         &bundle.couplings,
         |c| c.fiber_table.as_ref(),
         |c| locus_idx.get(&c.observed).copied().unwrap_or(0),
+        |c| c.has_disturbance,
     ) {
-        return build_fiber_table_cert(bundle, n, tgt_idx, ft, outcome);
+        if outcome != FiberTableOutcome::Clean || !has_any_disturbance {
+            return build_fiber_table_cert(bundle, n, tgt_idx, ft, outcome);
+        }
     }
 
     let disturbed_coupling = bundle.couplings.iter().find(|c| c.has_disturbance);

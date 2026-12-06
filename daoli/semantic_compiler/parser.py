@@ -587,7 +587,16 @@ def compile_chinese_sentence(
     )
     ok = bool(resp.get("ok")) and (expr is not None) and not has_blocking_diag
     if not raw_status:
-        status = "UNDECIDED_UNMAPPED_YET" if has_open_locus else ("KERNEL_ADMISSIBLE" if ok else "REJECTED_PARSE")
+        if has_open_locus:
+            status = "UNDECIDED_UNMAPPED_YET"
+        elif ok:
+            status = "KERNEL_ADMISSIBLE"
+        elif any(d.code.startswith("E-FW2") for d in diags):
+            status = "REJECTED_FW2"
+        elif any(d.code.startswith("E-READ") for d in diags):
+            status = "REJECTED_READING_U"
+        else:
+            status = "REJECTED_PARSE"
     else:
         status = raw_status
     if status == "KERNEL_ADMISSIBLE" and not ok:

@@ -1570,3 +1570,93 @@ fn op14_independent_vs_caller_goal_hashes_p2_separation() {
         Some(true)
     );
 }
+
+#[test]
+fn op14_thm3_multi_coupling_clean_table_plus_disturbed_nontable_regression() {
+    // [P1-4] Regression: Coupling 0 has a Clean string-to-string `fiber_map`,
+    // while Coupling 1 has non-empty `disturbance` with a non-table `fiber_map` (`[["open", true]]`).
+    // Both goal and cert builders MUST fall through to the disturbed-coupling refutation path!
+    let base_multi = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "export_lean": true,
+            "emit_goal_dcert": true,
+            "theorem_targets": ["thm_conditional_non_disturbance"],
+            "loci": [
+                {"id": "obs0"},
+                {"id": "tgt0"},
+                {"id": "obs1"},
+                {"id": "tgt1"}
+            ],
+            "couplings": [
+                {
+                    "observer": "obs0",
+                    "observed": "tgt0",
+                    "fiber_map": [["s0", "o0"], ["s1", "o1"]],
+                    "step_relation": [["s0", "s0"], ["s1", "s1"]],
+                    "disturbance": []
+                },
+                {
+                    "observer": "obs1",
+                    "observed": "tgt1",
+                    "fiber_map": [["open", true]],
+                    "disturbance": [["delta", "perturbed"]]
+                }
+            ]
+        }"#,
+    )
+    .unwrap();
+
+    // 1. `claim_non_disturbance: false` -> proves `performative_backaction` (NOT `zero_disturbance`),
+    // and cert verifies against independent goal bundle in `daoli-kernel`.
+    let mut no_claim = base_multi.clone();
+    no_claim.insert("claim_non_disturbance", Value::Bool(false));
+    let r_no_claim = op14(&no_claim);
+    assert_eq!(r_no_claim.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_no_claim:?}");
+    assert_eq!(r_no_claim.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{r_no_claim:?}");
+    assert_eq!(
+        r_no_claim.str("disturbance_branch"),
+        Some("performative_backaction"),
+        "{r_no_claim:?}"
+    );
+    let lean_nc = r_no_claim.str("lean4").expect("lean4");
+    assert!(lean_nc.contains("Empty"), "expected backaction refutation goal, got {lean_nc}");
+    assert!(
+        !lean_nc.contains("FiberNonCollision"),
+        "must not emit Coupling 0 Clean fiber-table proof when Coupling 1 is disturbed: {lean_nc}"
+    );
+    let (cert_nc, goal_nc) =
+        prove_theorem_dcert(&no_claim, Op14TheoremKind::ConditionalNonDisturbance).unwrap();
+    verify_dcert_against_goal_bundle(&cert_nc, &goal_nc, &mut KernelBudget::default())
+        .expect("disturbed multi-coupling cert verifies against independent goal");
+
+    // 2. `claim_non_disturbance: true` -> rejects with `REJECTED_BACKACTION_PRESENT`,
+    // `disturbance_branch: "backaction_refuted"`, and `refutation_witness` is the real backaction refutation!
+    let mut with_claim = base_multi;
+    with_claim.insert("claim_non_disturbance", Value::Bool(true));
+    let r_claim = op14(&with_claim);
+    assert_eq!(r_claim.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_claim:?}");
+    assert_eq!(r_claim.str("status"), Some("REJECTED_BACKACTION_PRESENT"), "{r_claim:?}");
+    let rw = r_claim
+        .get("refutation_witness")
+        .expect("refutation_witness must be present");
+    assert_eq!(rw.str("branch"), Some("backaction_refuted"), "{rw:?}");
+    assert_eq!(
+        r_claim.get("kernel_verified").and_then(|v| v.as_bool()),
+        Some(false),
+        "{r_claim:?}"
+    );
+    assert!(rw.str("sha256").is_some(), "{rw:?}");
+    assert!(rw.str("goal_sha256").is_some(), "{rw:?}");
+    let rw_lean = rw.str("lean4").expect("refutation_witness lean4");
+    assert!(rw_lean.contains("Empty"), "refutation_witness must refute non-disturbance: {rw_lean}");
+    assert!(
+        !rw_lean.contains("FiberNonCollision"),
+        "refutation_witness must NOT be Coupling 0's zero_disturbance proof: {rw_lean}"
+    );
+    let (cert_c, goal_c) =
+        prove_theorem_dcert(&with_claim, Op14TheoremKind::ConditionalNonDisturbance).unwrap();
+    verify_dcert_against_goal_bundle(&cert_c, &goal_c, &mut KernelBudget::default())
+        .expect("backaction_refuted cert verifies against independent goal");
+}
