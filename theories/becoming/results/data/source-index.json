@@ -3989,6 +3989,18 @@
         "theories/becoming/review/ALIGNMENT.md"
       ]
     },
+    "experiments/emergent-compositional-language-lab/README.md": {
+      "title": "Emergent Compositional Language via Discrete Channel Bottleneck (`WM3` Direction A)",
+      "local_links": [
+        "experiments/emergent-compositional-language-lab/FREEZE-SPEC.json",
+        "experiments/emergent-compositional-language-lab/PROTOCOL.md",
+        "experiments/emergent-compositional-language-lab/RESULTS.md",
+        "experiments/emergent-compositional-language-lab/TESTS_ENTRY.json",
+        "experiments/emergent-compositional-language-lab/run_lab.py",
+        "experiments/emergent-compositional-language-lab/test_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean"
+      ]
+    },
     "experiments/evidence-replay/README.md": {
       "title": "Evidence Replay & Verification Suite (`experiments/evidence-replay/`)",
       "local_links": [
@@ -4021,6 +4033,18 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/check_encounter_entry.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/encounter-entry-verification.json"
+      ]
+    },
+    "experiments/ex8-wasm-grounding-lab/README.md": {
+      "title": "EX8 WASM Grounding Lab (`experiments/ex8-wasm-grounding-lab`)",
+      "local_links": [
+        "experiments/ex8-wasm-grounding-lab/FREEZE-SPEC.json",
+        "experiments/ex8-wasm-grounding-lab/PROTOCOL.md",
+        "experiments/ex8-wasm-grounding-lab/RESULTS.md",
+        "experiments/ex8-wasm-grounding-lab/TESTS_ENTRY.json",
+        "experiments/ex8-wasm-grounding-lab/run_lab.py",
+        "experiments/ex8-wasm-grounding-lab/test_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean"
       ]
     },
     "experiments/formal-chinese-contract/README.md": {
@@ -5826,6 +5850,18 @@
         "theories/becoming/history/NONDUAL-METHOD.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md": {
+      "title": "LanguageEmergenceGrounding (`WM3`) — 语言涌现、多代更新与确定性接地桥",
+      "local_links": [
+        "experiments/emergent-compositional-language-lab/RESULTS.md",
+        "experiments/ex8-wasm-grounding-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+        "experiments/multigen-corpus-renewal-lab/RESULTS.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/learning/README.md": {
       "title": "Consequence access, selector revision and paid continuation",
       "local_links": [
@@ -7063,6 +7099,12 @@
         "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md"
       ]
     },
+    "experiments/multigen-corpus-renewal-lab/README.md": {
+      "title": "`multigen-corpus-renewal-lab` (Row `WM3` Direction B)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean"
+      ]
+    },
     "experiments/recipient-value-learning/formal/README.md": {
       "title": "Offered-choice identification bounds",
       "local_links": [
@@ -7817,6 +7859,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
@@ -7924,6 +7967,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
@@ -13768,6 +13812,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
@@ -13826,6 +13871,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
@@ -13976,6 +14022,58 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md"
+      ]
+    },
+    "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md": {
+      "title": "Language Emergence, Multi-Gen Renewal & Deterministic Grounding (`Pillar II` · `Row WM3`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "daoli/alignment_bus.py",
+        "experiments/emergent-compositional-language-lab/RESULTS.md",
+        "experiments/ex8-wasm-grounding-lab/RESULTS.md",
+        "experiments/grokking-passthrough-lab/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+        "experiments/multigen-corpus-renewal-lab/RESULTS.md",
+        "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
+        "sources/15-codex-theory-conversations/2026-12-07-wm3-language-emergence-renewal-grounding.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
+      ]
+    },
+    "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md": {
+      "title": "语言涌现、多代更新与确定性接地桥（`支柱二` · `Row WM3`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "daoli/alignment_bus.py",
+        "experiments/emergent-compositional-language-lab/RESULTS.md",
+        "experiments/ex8-wasm-grounding-lab/RESULTS.md",
+        "experiments/grokking-passthrough-lab/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+        "experiments/multigen-corpus-renewal-lab/RESULTS.md",
+        "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
+        "sources/15-codex-theory-conversations/2026-12-07-wm3-language-emergence-renewal-grounding.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+        "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md"
       ]
     },
     "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
