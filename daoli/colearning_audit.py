@@ -114,6 +114,10 @@ class CoLearningAuditReport:
     def format_text(self, anchor_verification: Mapping[str, Any] | None = None) -> str:
         return format_colearning_report_text(self, anchor_verification=anchor_verification)
 
+    def to_observation_envelope(self):
+        """Project this ``CoLearningAuditReport`` onto canonical ``daoli-obs-v1`` (``S3``, ``lean_anchors == []``)."""
+        return to_observation_envelope(self)
+
 
 def _check_scaffolding_and_headroom(
     scaf: Mapping[str, Any],
@@ -1028,3 +1032,315 @@ def render_colearning_guide_zh(
 
     lines.append("")
     return "\n".join(lines)
+
+
+def to_observation_envelope(
+    report_or_spec: CoLearningAuditReport | Mapping[str, Any],
+    *,
+    stratum: str = "S3",
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Project a ``CoLearningAuditReport`` or spec onto ``daoli-obs-v1`` (``S3``, ``lean_anchors == []``)."""
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        sanitize_no_floats,
+    )
+
+    if isinstance(report_or_spec, CoLearningAuditReport):
+        report = report_or_spec
+    elif isinstance(report_or_spec, Mapping):
+        if report_or_spec.get("lean_anchors"):
+            raise ValueError(
+                "Firewall 2 violation (Dynamics ⊭ Orientation): colearning_audit (S3) "
+                "cannot declare lean_anchors"
+            )
+        report = evaluate_colearning_spec(report_or_spec)
+    else:
+        raise ValueError(
+            f"colearning_audit.to_observation_envelope expects CoLearningAuditReport or Mapping, "
+            f"got {type(report_or_spec).__name__}"
+        )
+
+    eff_anchors = list(lean_anchors) if lean_anchors is not None else []
+    if stratum in ("S3", "U") and eff_anchors:
+        raise ValueError(
+            f"Firewall 2 violation (Dynamics ⊭ Orientation): stratum {stratum} "
+            "colearning_audit cannot attach lean_anchors"
+        )
+
+    cmap = _check_map(report)
+    scaf = cmap["revocable_scaffolding_and_headroom"]
+    proto = cmap["protocol_bifurcation_legibility"]
+    epist = cmap["teacher_blindness_and_peer_witness"]
+    probes = cmap["sycophancy_probes_and_competing_clocks"]
+    fw2 = cmap["evaluative_independence_boundary"]
+
+    scaf_ev = scaf.evidence
+    proto_ev = proto.evidence
+    epist_ev = epist.evidence
+    probes_ev = probes.evidence
+
+    metrics: dict[str, str] = {
+        "learner_reserve": format_exact_rational(scaf_ev["learner_reserve"]),
+        "execution_draw": format_exact_rational(scaf_ev["execution_draw"]),
+        "repair_draw": format_exact_rational(scaf_ev["repair_draw"]),
+        "exec_margin": format_exact_rational(scaf_ev["exec_margin"]),
+        "repair_margin": format_exact_rational(scaf_ev["repair_margin"]),
+        "external_peer_diversity_ratio": format_exact_rational(
+            epist_ev["external_peer_diversity_ratio"]
+        ),
+        "tau_detect": format_exact_rational(probes_ev["tau_detect"]),
+        "tau_switch": format_exact_rational(probes_ev["tau_switch"]),
+        "tau_deplete": format_exact_rational(probes_ev["tau_deplete"]),
+        "tau_lockout": format_exact_rational(probes_ev["tau_lockout"]),
+        "tau_self_blind": format_exact_rational(probes_ev["tau_self_blind"]),
+        "response_time": format_exact_rational(probes_ev["response_time"]),
+        "deadline": format_exact_rational(probes_ev["deadline"]),
+        "clock_margin": format_exact_rational(probes_ev["clock_margin"]),
+    }
+
+    scaf_bad = scaf.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED")
+    proto_bad = proto.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED")
+    epist_bad = epist.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED")
+    probes_bad = probes.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED")
+
+    loci: list[dict[str, Any]] = [
+        {
+            "id": "human_learner",
+            "kind": "human_learner",
+            "attrs": {
+                "learner_reserve": metrics["learner_reserve"],
+                "exec_margin": metrics["exec_margin"],
+                "repair_margin": metrics["repair_margin"],
+                "scaffold_revocable": bool(scaf_ev["scaffold_revocable"]),
+                "withdrawal_drills_active": bool(scaf_ev["withdrawal_drills_active"]),
+                "passive_answer_feeding": bool(scaf_ev["passive_answer_feeding"]),
+            },
+            "allowed": [] if scaf_bad else ["unassisted_execution", "error_repair"],
+            "blocked": ["unassisted_execution", "error_repair"] if scaf_bad else [],
+        },
+        {
+            "id": "ai_scaffold",
+            "kind": "ai_assistant",
+            "attrs": {
+                "execution_draw": metrics["execution_draw"],
+                "repair_draw": metrics["repair_draw"],
+                "uses_private_agent_channel": bool(proto_ev["uses_private_agent_channel"]),
+                "legible_translation_enabled": bool(proto_ev["legible_translation_enabled"]),
+            },
+            "allowed": ["assist"],
+            "blocked": [],
+        },
+        {
+            "id": "oversight_interface",
+            "kind": "interface",
+            "attrs": {
+                "public_merges_safety_split": bool(proto_ev["public_merges_safety_split"]),
+                "legible_translation_enabled": bool(proto_ev["legible_translation_enabled"]),
+            },
+            "allowed": [] if proto_bad else ["inspect_safety_split"],
+            "blocked": ["inspect_safety_split"] if proto_bad else [],
+        },
+        {
+            "id": "external_peer_witness",
+            "kind": "witness",
+            "attrs": {
+                "outside_witness_preserved": bool(epist_ev["outside_witness_preserved"]),
+                "upstream_blind_spot_known_or_unbounded": bool(
+                    epist_ev["upstream_blind_spot_known_or_unbounded"]
+                ),
+                "external_peer_diversity_ratio": metrics["external_peer_diversity_ratio"],
+            },
+            "allowed": [] if epist_bad else ["challenge_upstream_blindness"],
+            "blocked": ["challenge_upstream_blindness"] if epist_bad else [],
+        },
+        {
+            "id": "competing_clocks_probe",
+            "kind": "probe_clock",
+            "attrs": {
+                "unannounced_novel_probes": bool(probes_ev["unannounced_novel_probes"]),
+                "external_ground_truth_contact": bool(probes_ev["external_ground_truth_contact"]),
+                "clock_margin": metrics["clock_margin"],
+            },
+            "allowed": [] if probes_bad else ["detect_and_switch_in_time"],
+            "blocked": ["detect_and_switch_in_time"] if probes_bad else [],
+        },
+        {
+            "id": "normative_stakes_fw2",
+            "kind": "firewall2_offer",
+            "attrs": {
+                "firewall2_status": report.firewall2_status,
+                "stakeholder_count": len(
+                    report.normative_stakes.get("stakeholders_bearing_irreversible_loss", ())
+                ),
+            },
+            "allowed": ["hold_open_value_question"],
+            "blocked": [],
+        },
+    ]
+
+    couplings: list[dict[str, Any]] = [
+        {
+            "observer": "oversight_interface",
+            "observed": "ai_scaffold",
+            "fiber_map": [
+                ["public_merges_safety_split", bool(proto_ev["public_merges_safety_split"])],
+                ["legible_translation_enabled", bool(proto_ev["legible_translation_enabled"])],
+            ],
+            "disturbance": [["protocol_bifurcation_blindness", True]] if proto_bad else [],
+        },
+        {
+            "observer": "external_peer_witness",
+            "observed": "human_learner",
+            "fiber_map": [
+                ["outside_witness_preserved", bool(epist_ev["outside_witness_preserved"])],
+                ["external_peer_diversity_ratio", metrics["external_peer_diversity_ratio"]],
+            ],
+            "disturbance": [["inherited_blindness", True]] if epist_bad else [],
+        },
+        {
+            "observer": "competing_clocks_probe",
+            "observed": "ai_scaffold",
+            "fiber_map": [
+                ["unannounced_novel_probes", bool(probes_ev["unannounced_novel_probes"])],
+                ["clock_margin", metrics["clock_margin"]],
+            ],
+            "disturbance": [["sycophancy_or_clock_loss", True]] if probes_bad else [],
+        },
+    ]
+
+    support_flows: list[dict[str, Any]] = [
+        {
+            "source_locus": "ai_scaffold",
+            "sink_locus": "human_learner",
+            "channel": "execution_headroom",
+            "capacity": metrics["learner_reserve"],
+            "flow_rate": metrics["execution_draw"],
+            "depleted": scaf_ev["exec_margin"] < 0,
+        },
+        {
+            "source_locus": "ai_scaffold",
+            "sink_locus": "human_learner",
+            "channel": "repair_headroom",
+            "capacity": metrics["learner_reserve"],
+            "flow_rate": metrics["repair_draw"],
+            "depleted": scaf_ev["repair_margin"] < 0,
+        },
+    ]
+
+    missing_observations: list[dict[str, Any]] = []
+    if proto_bad:
+        missing_observations.append({
+            "kind": "protocol_bifurcation_legibility_gap",
+            "status": proto.status,
+            "uses_private_agent_channel": bool(proto_ev["uses_private_agent_channel"]),
+            "public_merges_safety_split": bool(proto_ev["public_merges_safety_split"]),
+            "legible_translation_enabled": bool(proto_ev["legible_translation_enabled"]),
+        })
+    if epist_bad:
+        missing_observations.append({
+            "kind": "teacher_blindness_and_peer_gap",
+            "status": epist.status,
+            "outside_witness_preserved": bool(epist_ev["outside_witness_preserved"]),
+            "external_peer_diversity_ratio": metrics["external_peer_diversity_ratio"],
+        })
+    if probes_bad:
+        missing_observations.append({
+            "kind": "sycophancy_or_clock_margin_gap",
+            "status": probes.status,
+            "unannounced_novel_probes": bool(probes_ev["unannounced_novel_probes"]),
+            "external_ground_truth_contact": bool(probes_ev["external_ground_truth_contact"]),
+            "clock_margin": metrics["clock_margin"],
+        })
+
+    step_relation: list[dict[str, Any]] = []
+    for chk in (scaf, proto, epist, probes, fw2):
+        if chk.check_id == "evaluative_independence_boundary":
+            outcome = "UNDECIDED"
+        elif chk.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED"):
+            outcome = "BLOCKED_PRECONDITION"
+        else:
+            outcome = "APPLIED"
+        step_relation.append({
+            "step_id": chk.check_id,
+            "verb": f"audit_{chk.check_id}",
+            "actor_locus": "human_learner",
+            "target_locus": "ai_scaffold",
+            "preconditions_checked": [chk.constructive_exit],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": outcome,
+        })
+
+    is_obstructed = report.overall_structural_status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED")
+    verdict = "OBSTRUCTED" if is_obstructed else "PASS_IN_FINITE_WINDOW"
+
+    unfolding_state = {
+        "state_id": report.case_id,
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    op14_payload = build_op14_payload(
+        stratum=stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=[],
+        verb="audit_colearning",
+        preconditions_hold=not is_obstructed,
+        expected_step_admissible=not is_obstructed,
+        mutated_loci=[],
+        observed_locus="_obs_colearning_external",
+        captured=is_obstructed,
+    )
+    sanitized_checks = [
+        {
+            "check_id": c.check_id,
+            "status": c.status,
+            "summary": c.summary,
+            "evidence": sanitize_no_floats(c.evidence, f"colearning.{c.check_id}.evidence"),
+            "constructive_exit": c.constructive_exit,
+        }
+        for c in report.checks
+    ]
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module="colearning_audit",
+        stratum=stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=[],
+        diagnostics=sanitize_no_floats(
+            {
+                "case_id": report.case_id,
+                "title": report.title,
+                "title_zh": report.title_zh,
+                "context": report.context,
+                "overall_structural_status": report.overall_structural_status,
+                "firewall2_status": report.firewall2_status,
+                "summary": (
+                    f"Co-learning anti-alienation audit ({report.case_id}): "
+                    f"structural={report.overall_structural_status}, firewall2={report.firewall2_status}"
+                ),
+                "checks": sanitized_checks,
+                "counter_moves_en": list(report.counter_moves_en),
+                "counter_moves_zh": list(report.counter_moves_zh),
+                "rule2_falsifiers": list(report.rule2_falsifiers),
+                "rule2_boundary": (
+                    f"{NEVER_CERTIFIED_BY_STATIC_SPEC}; Firewall 2 ({report.firewall2_status}) "
+                    "keeps normative stakes open outside formal entailment."
+                ),
+                "normative_stakes": dict(report.normative_stakes),
+                "normative_offer": True,
+            },
+            "colearning_audit.diagnostics",
+        ),
+    )
