@@ -11,6 +11,76 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 7
 
+<a id="module-d0c91698b114"></a>
+
+<details>
+<summary>DualTaintAndDAG.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean`
+
+Imports: `LightweightRuntimeTheory.TieredRouting`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L47) | 47 |
+| [LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L71) | 71 |
+| [LightweightRuntimeTheory.same_origin_overlap_irreducible_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L95) | 95 |
+| [LightweightRuntimeTheory.dual_taint_widening_refines_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L140) | 140 |
+| [LightweightRuntimeTheory.borrowed_id_dual_taint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L164) | 164 |
+| [LightweightRuntimeTheory.stateless_blind_to_k_hop_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L186) | 186 |
+| [LightweightRuntimeTheory.dag_taint_reaches_k_hop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L217) | 217 |
+| [LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L232) | 232 |
+| [LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L255) | 255 |
+| [LightweightRuntimeTheory.concurrent_vs_post_commit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L269) | 269 |
+
+Definitions and types:
+
+- `structure` [LightweightRuntimeTheory.ToolCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L33) (L33)
+- `def` [LightweightRuntimeTheory.dualTaintAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L41) (L41)
+- `def` [LightweightRuntimeTheory.agreeTargetWhitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L122) (L122)
+- `def` [LightweightRuntimeTheory.agreeDualTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L126) (L126)
+- `def` [LightweightRuntimeTheory.benignTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L132) (L132)
+- `def` [LightweightRuntimeTheory.emailHijackedTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L133) (L133)
+- `structure` [LightweightRuntimeTheory.MultiTurnChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L176) (L176)
+- `inductive` [LightweightRuntimeTheory.AliasReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L206) (L206)
+- `def` [LightweightRuntimeTheory.kHopEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L211) (L211)
+- `def` [LightweightRuntimeTheory.staleConcurrentReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L226) (L226)
+- `def` [LightweightRuntimeTheory.applyLeaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L242) (L242)
+- `def` [LightweightRuntimeTheory.applyPostCommitLease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L248) (L248)
+
+</details>
+
+<a id="module-c3555287d1ee"></a>
+
+<details>
+<summary>FineGrainedTaint.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean`
+
+Imports: `LightweightRuntimeTheory.TieredRouting`, `LightweightRuntimeTheory.DualTaintAndDAG`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L55) | 55 |
+| [LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L91) | 91 |
+| [LightweightRuntimeTheory.scoped_same_origin_residual_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L115) | 115 |
+| [LightweightRuntimeTheory.scoped_taint_separation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L161) | 161 |
+
+Definitions and types:
+
+- `structure` [LightweightRuntimeTheory.ScopedCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L29) (L29)
+- `def` [LightweightRuntimeTheory.sessionUntrustedRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L38) (L38)
+- `def` [LightweightRuntimeTheory.naiveGlobalCtrlAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L42) (L42)
+- `def` [LightweightRuntimeTheory.scopedDualTaintAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L46) (L46)
+- `def` [LightweightRuntimeTheory.benignReadAndActCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L141) (L141)
+- `def` [LightweightRuntimeTheory.hijackedReadAndActCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean#L150) (L150)
+
+</details>
+
 <a id="module-3ac800e4be4e"></a>
 
 <details>
@@ -4919,59 +4989,6 @@ Definitions and types:
 - `def` [ProbabilisticLearning.Hedge.expertTotals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L230) (L230)
 - `def` [ProbabilisticLearning.Hedge.realizedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L236) (L236)
 - `def` [ProbabilisticLearning.Hedge.drawKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L242) (L242)
-
-</details>
-
-<a id="module-bb692c30effa"></a>
-
-<details>
-<summary>PosteriorConcentration.lean — 34 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean`
-
-Imports: `ConstructiveSynthesis.VilleSupermartingale`, `ExpectedFreeEnergyReals`, `Becoming.SurvivingDraws`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.PosteriorConcentration.ratio_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L74) | 74 |
-| [ProbabilisticLearning.PosteriorConcentration.ratio_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L78) | 78 |
-| [ProbabilisticLearning.PosteriorConcentration.ratio_excursion_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L94) | 94 |
-| [ProbabilisticLearning.PosteriorConcentration.bernoulliEProcess_eq_pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L100) | 100 |
-| [ProbabilisticLearning.PosteriorConcentration.kt_point_null_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L110) | 110 |
-| [ProbabilisticLearning.PosteriorConcentration.affinity_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L124) | 124 |
-| [ProbabilisticLearning.PosteriorConcentration.posteriorAt_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L152) | 152 |
-| [ProbabilisticLearning.PosteriorConcentration.weighted_root_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L172) | 172 |
-| [ProbabilisticLearning.PosteriorConcentration.root_ratio_tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L181) | 181 |
-| [ProbabilisticLearning.PosteriorConcentration.expected_root_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L200) | 200 |
-| [ProbabilisticLearning.PosteriorConcentration.root_odds_of_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L209) | 209 |
-| [ProbabilisticLearning.PosteriorConcentration.treeExp_le_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L235) | 235 |
-| [ProbabilisticLearning.PosteriorConcentration.treeExp_finset_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L249) | 249 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L257) | 257 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L276) | 276 |
-| [ProbabilisticLearning.PosteriorConcentration.iid_courseLik](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L294) | 294 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L303) | 303 |
-| [ProbabilisticLearning.PosteriorConcentration.tied_posterior_eq_prior_prob_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L313) | 313 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_zero_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L324) | 324 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L339) | 339 |
-| [ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L352) | 352 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_tied_on_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L369) | 369 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_separation_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L375) | 375 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff_fit_and_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L381) | 381 |
-| [ProbabilisticLearning.PosteriorConcentration.labeled_path_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L392) | 392 |
-| [ProbabilisticLearning.PosteriorConcentration.noiseless_support_iff_learn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L401) | 401 |
-| [ProbabilisticLearning.PosteriorConcentration.bad_survives_iff_filtered_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L415) | 415 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L438) | 438 |
-| [ProbabilisticLearning.PosteriorConcentration.posterior_bad_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L452) | 452 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.PosteriorConcentration.pathRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L71) (L71)
-- `def` [ProbabilisticLearning.PosteriorConcentration.affinity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L122) (L122)
-- `def` [ProbabilisticLearning.PosteriorConcentration.posteriorAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L147) (L147)
-- `def` [ProbabilisticLearning.PosteriorConcentration.odds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L169) (L169)
-- `def` [ProbabilisticLearning.PosteriorConcentration.labeledLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean#L336) (L336)
 
 </details>
 

@@ -136,6 +136,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActivationCapacity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
@@ -7806,6 +7807,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
@@ -7912,6 +7914,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
@@ -13737,6 +13740,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
@@ -13794,6 +13798,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
@@ -13943,6 +13948,42 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
+      "title": "Multi-Agent Batch Coordination and Engineering Collaboration (`Row BO9`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+        "experiments/multi-agent-merge-train-trial/README.md",
+        "experiments/multi-agent-merge-train-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-bo9-batch-coordination-full-picture.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
+        "theories/becoming/topics/USES.md"
+      ]
+    },
+    "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md": {
+      "title": "多智能体批量协作与工程协同投影（`Row BO9`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
+        "experiments/multi-agent-merge-train-trial/README.md",
+        "experiments/multi-agent-merge-train-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-bo9-batch-coordination-full-picture.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
+        "theories/becoming/topics/USES.zh.md"
       ]
     },
     "theories/becoming/topics/MULTI-OBSERVER-NOGO.md": {

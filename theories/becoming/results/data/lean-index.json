@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3048,
-    "distinct_byte_contents": 2668,
+    "lean_paths": 3052,
+    "distinct_byte_contents": 2672,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1854
+      "working-source": 1858
     },
-    "working_named_theorem_lemma_occurrences": 53373,
-    "working_explicit_named_declaration_occurrences": 82555,
+    "working_named_theorem_lemma_occurrences": 53436,
+    "working_explicit_named_declaration_occurrences": 82666,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 576,
+      "becoming-periphery": 580,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -8464,6 +8464,49 @@
         "RESULTS.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
+      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean",
+      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
+      "sha256": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean",
+      "sha256": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
+        "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -198036,6 +198079,25 @@
       },
       "print_axioms_commands": 0
     },
+    "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53": {
+      "byte_size": 2524,
+      "line_count": 36,
+      "imports": [
+        "BatchCoordination.BatchAmortization",
+        "BatchCoordination.GroupFaultIsolation",
+        "BatchCoordination.HermeticCacheAndBackpressure"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c": {
       "byte_size": 11382,
       "line_count": 194,
@@ -213311,6 +213373,241 @@
         "def": 28,
         "structure": 3,
         "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23": {
+      "byte_size": 19576,
+      "line_count": 381,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_sub_of_add_le_bc",
+          "qualified_name_hint": "BatchCoordination.nat_le_sub_of_add_le_bc",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "SameCacheKey",
+          "qualified_name_hint": "BatchCoordination.SameCacheKey",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "hermetic_cache_sound_iff_factors",
+          "qualified_name_hint": "BatchCoordination.hermetic_cache_sound_iff_factors",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "BuildRun",
+          "qualified_name_hint": "BatchCoordination.BuildRun",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "declaredBuildKey",
+          "qualified_name_hint": "BatchCoordination.declaredBuildKey",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "BuildValid",
+          "qualified_name_hint": "BatchCoordination.BuildValid",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "undeclared_env_breaks_cache_wall",
+          "qualified_name_hint": "BatchCoordination.undeclared_env_breaks_cache_wall",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "GrowthStep",
+          "qualified_name_hint": "BatchCoordination.GrowthStep",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "atLeast",
+          "qualified_name_hint": "BatchCoordination.atLeast",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "exactCount",
+          "qualified_name_hint": "BatchCoordination.exactCount",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "atLeast_closed_under_growth",
+          "qualified_name_hint": "BatchCoordination.atLeast_closed_under_growth",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "exactCount_breaks_on_growth_witness",
+          "qualified_name_hint": "BatchCoordination.exactCount_breaks_on_growth_witness",
+          "line": 165
+        },
+        {
+          "kind": "structure",
+          "name": "BackpressureState",
+          "qualified_name_hint": "BatchCoordination.BackpressureState",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "thrashDraw",
+          "qualified_name_hint": "BatchCoordination.thrashDraw",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "BackpressureViable",
+          "qualified_name_hint": "BatchCoordination.BackpressureViable",
+          "line": 197
+        },
+        {
+          "kind": "inductive",
+          "name": "GatedStep",
+          "qualified_name_hint": "BatchCoordination.GatedStep",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "UnthrottledStep",
+          "qualified_name_hint": "BatchCoordination.UnthrottledStep",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "headroom_backpressure_gate_preserves_viability",
+          "qualified_name_hint": "BatchCoordination.headroom_backpressure_gate_preserves_viability",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "unthrottled_thrashing_cliff_collapses_wall",
+          "qualified_name_hint": "BatchCoordination.unthrottled_thrashing_cliff_collapses_wall",
+          "line": 238
+        },
+        {
+          "kind": "inductive",
+          "name": "WorkspaceStatus",
+          "qualified_name_hint": "BatchCoordination.WorkspaceStatus",
+          "line": 263
+        },
+        {
+          "kind": "inductive",
+          "name": "RecoveryStep",
+          "qualified_name_hint": "BatchCoordination.RecoveryStep",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "salvage_preserves_recovery_reach",
+          "qualified_name_hint": "BatchCoordination.salvage_preserves_recovery_reach",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "unsalvaged_destructive_clean_irreversible_wall",
+          "qualified_name_hint": "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
+          "line": 290
+        },
+        {
+          "kind": "abbrev",
+          "name": "BatchTrace",
+          "qualified_name_hint": "BatchCoordination.BatchTrace",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "EternalBatchGreen",
+          "qualified_name_hint": "BatchCoordination.EternalBatchGreen",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "BatchPrefixAgree",
+          "qualified_name_hint": "BatchCoordination.BatchPrefixAgree",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "alwaysGreenTrace",
+          "qualified_name_hint": "BatchCoordination.alwaysGreenTrace",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "lateFailTrace",
+          "qualified_name_hint": "BatchCoordination.lateFailTrace",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_green_trains_never_certify_eternal",
+          "qualified_name_hint": "BatchCoordination.finite_green_trains_never_certify_eternal",
+          "line": 315
+        },
+        {
+          "kind": "inductive",
+          "name": "BatchOrientation",
+          "qualified_name_hint": "BatchCoordination.BatchOrientation",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "BatchOrientation.preservesFuture",
+          "qualified_name_hint": "BatchCoordination.BatchOrientation.preservesFuture",
+          "line": 342
+        },
+        {
+          "kind": "structure",
+          "name": "BatchPerfMetrics",
+          "qualified_name_hint": "BatchCoordination.BatchPerfMetrics",
+          "line": 348
+        },
+        {
+          "kind": "def",
+          "name": "BatchThroughputOptimal",
+          "qualified_name_hint": "BatchCoordination.BatchThroughputOptimal",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "batchThroughputOptimal_paramIndep",
+          "qualified_name_hint": "BatchCoordination.batchThroughputOptimal_paramIndep",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "throughput_optimality_not_entails_care",
+          "qualified_name_hint": "BatchCoordination.throughput_optimality_not_entails_care",
+          "line": 366
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 15,
+        "inductive": 4,
+        "structure": 3,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -741898,6 +742195,301 @@
       },
       "print_axioms_commands": 0
     },
+    "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7": {
+      "byte_size": 23012,
+      "line_count": 518,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_add_mul",
+          "qualified_name_hint": "BatchCoordination.nat_add_mul",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_add",
+          "qualified_name_hint": "BatchCoordination.nat_mul_add",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_assoc",
+          "qualified_name_hint": "BatchCoordination.nat_mul_assoc",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel",
+          "qualified_name_hint": "BatchCoordination.nat_add_sub_cancel",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_min_eq_left",
+          "qualified_name_hint": "BatchCoordination.nat_min_eq_left",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_min_eq_right",
+          "qualified_name_hint": "BatchCoordination.nat_min_eq_right",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_min_le_left",
+          "qualified_name_hint": "BatchCoordination.nat_min_le_left",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_min_le_right",
+          "qualified_name_hint": "BatchCoordination.nat_min_le_right",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_cancel",
+          "qualified_name_hint": "BatchCoordination.nat_sub_add_cancel",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_pos_of_lt",
+          "qualified_name_hint": "BatchCoordination.nat_sub_pos_of_lt",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_lt_mul_of_pos_right",
+          "qualified_name_hint": "BatchCoordination.nat_mul_lt_mul_of_pos_right",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_mul_lt_mul_right",
+          "qualified_name_hint": "BatchCoordination.nat_lt_of_mul_lt_mul_right",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_add_right",
+          "qualified_name_hint": "BatchCoordination.nat_lt_of_add_lt_add_right",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_add_lt_add_left",
+          "qualified_name_hint": "BatchCoordination.nat_lt_of_add_lt_add_left",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "totalDraw",
+          "qualified_name_hint": "BatchCoordination.totalDraw",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "avgDrawLt",
+          "qualified_name_hint": "BatchCoordination.avgDrawLt",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "perItemWithinCap",
+          "qualified_name_hint": "BatchCoordination.perItemWithinCap",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "totalDraw_mul_expand",
+          "qualified_name_hint": "BatchCoordination.totalDraw_mul_expand",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "avgDrawLt_iff_quad",
+          "qualified_name_hint": "BatchCoordination.avgDrawLt_iff_quad",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "singleton_exceeds_cap_wall",
+          "qualified_name_hint": "BatchCoordination.singleton_exceeds_cap_wall",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "oversized_batch_exceeds_cap_wall",
+          "qualified_name_hint": "BatchCoordination.oversized_batch_exceeds_cap_wall",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "microbatch_beats_singleton_iff",
+          "qualified_name_hint": "BatchCoordination.microbatch_beats_singleton_iff",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "microbatch_beats_larger_iff",
+          "qualified_name_hint": "BatchCoordination.microbatch_beats_larger_iff",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "microbatch_viability_cone_sandwich",
+          "qualified_name_hint": "BatchCoordination.microbatch_viability_cone_sandwich",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "microbatch_cap_cone_witness",
+          "qualified_name_hint": "BatchCoordination.microbatch_cap_cone_witness",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "minCap",
+          "qualified_name_hint": "BatchCoordination.minCap",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "getCap",
+          "qualified_name_hint": "BatchCoordination.getCap",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "raiseAt",
+          "qualified_name_hint": "BatchCoordination.raiseAt",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "raiseAt_length",
+          "qualified_name_hint": "BatchCoordination.raiseAt_length",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "raiseAt_ne_nil",
+          "qualified_name_hint": "BatchCoordination.raiseAt_ne_nil",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "getCap_raiseAt_eq",
+          "qualified_name_hint": "BatchCoordination.getCap_raiseAt_eq",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "getCap_raiseAt_ne",
+          "qualified_name_hint": "BatchCoordination.getCap_raiseAt_ne",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "minCap_le",
+          "qualified_name_hint": "BatchCoordination.minCap_le",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minCap",
+          "qualified_name_hint": "BatchCoordination.exists_minCap",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_minCap_of_bounds",
+          "qualified_name_hint": "BatchCoordination.eq_minCap_of_bounds",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "raise_non_bottleneck_preserves_minCap",
+          "qualified_name_hint": "BatchCoordination.raise_non_bottleneck_preserves_minCap",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "raise_unique_bottleneck_migrates_to_second",
+          "qualified_name_hint": "BatchCoordination.raise_unique_bottleneck_migrates_to_second",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "writeShard",
+          "qualified_name_hint": "BatchCoordination.writeShard",
+          "line": 437
+        },
+        {
+          "kind": "def",
+          "name": "applyShardBatch",
+          "qualified_name_hint": "BatchCoordination.applyShardBatch",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "eagerReduceFinal",
+          "qualified_name_hint": "BatchCoordination.eagerReduceFinal",
+          "line": 448
+        },
+        {
+          "kind": "def",
+          "name": "deferredReduce",
+          "qualified_name_hint": "BatchCoordination.deferredReduce",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "eagerGlobalDraws",
+          "qualified_name_hint": "BatchCoordination.eagerGlobalDraws",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "deferredGlobalDraws",
+          "qualified_name_hint": "BatchCoordination.deferredGlobalDraws",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "disjoint_shard_updates_commute",
+          "qualified_name_hint": "BatchCoordination.disjoint_shard_updates_commute",
+          "line": 469
+        },
+        {
+          "kind": "theorem",
+          "name": "deferred_reduce_eq_eager_reduce",
+          "qualified_name_hint": "BatchCoordination.deferred_reduce_eq_eager_reduce",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "deferred_reduce_saves_global_draws",
+          "qualified_name_hint": "BatchCoordination.deferred_reduce_saves_global_draws",
+          "line": 498
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "theorem": 34
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "e6968c48c25835d2ed966f8379ebb3f0306564aa6d46dcdcf2a59e0c7a87fbcb": {
       "byte_size": 6973,
       "line_count": 153,
@@ -765382,6 +765974,206 @@
         "inductive": 1,
         "structure": 3,
         "theorem": 33
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800": {
+      "byte_size": 24463,
+      "line_count": 552,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "halfNat",
+          "qualified_name_hint": "BatchCoordination.halfNat",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "halfNat_le",
+          "qualified_name_hint": "BatchCoordination.halfNat_le",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_sub_of_le",
+          "qualified_name_hint": "BatchCoordination.nat_succ_sub_of_le",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "halfNat_bounds",
+          "qualified_name_hint": "BatchCoordination.halfNat_bounds",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "list_length_take_le",
+          "qualified_name_hint": "BatchCoordination.list_length_take_le",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "list_mem_append_iff",
+          "qualified_name_hint": "BatchCoordination.list_mem_append_iff",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "MonotoneFails",
+          "qualified_name_hint": "BatchCoordination.MonotoneFails",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "DisjunctiveSplit",
+          "qualified_name_hint": "BatchCoordination.DisjunctiveSplit",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "AdditiveFails",
+          "qualified_name_hint": "BatchCoordination.AdditiveFails",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "additiveFails_monotone",
+          "qualified_name_hint": "BatchCoordination.additiveFails_monotone",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "additiveFails_disjunctive",
+          "qualified_name_hint": "BatchCoordination.additiveFails_disjunctive",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "bisectFault",
+          "qualified_name_hint": "BatchCoordination.bisectFault",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "bisectProbes",
+          "qualified_name_hint": "BatchCoordination.bisectProbes",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "dropOnRed",
+          "qualified_name_hint": "BatchCoordination.dropOnRed",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "collectiveRollback",
+          "qualified_name_hint": "BatchCoordination.collectiveRollback",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "bisect_isolates_fault_within_log",
+          "qualified_name_hint": "BatchCoordination.bisect_isolates_fault_within_log",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "additive_all_healthy_of_false",
+          "qualified_name_hint": "BatchCoordination.additive_all_healthy_of_false",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "drop_on_red_lands_all_healthy",
+          "qualified_name_hint": "BatchCoordination.drop_on_red_lands_all_healthy",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "collective_rollback_lands_zero_witness",
+          "qualified_name_hint": "BatchCoordination.collective_rollback_lands_zero_witness",
+          "line": 407
+        },
+        {
+          "kind": "inductive",
+          "name": "PairItem",
+          "qualified_name_hint": "BatchCoordination.PairItem",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "pairItemEq",
+          "qualified_name_hint": "BatchCoordination.pairItemEq",
+          "line": 434
+        },
+        {
+          "kind": "def",
+          "name": "hasPairItem",
+          "qualified_name_hint": "BatchCoordination.hasPairItem",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "hasPairItem_of_mem",
+          "qualified_name_hint": "BatchCoordination.hasPairItem_of_mem",
+          "line": 445
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_of_hasPairItem",
+          "qualified_name_hint": "BatchCoordination.mem_of_hasPairItem",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "pairInteractionFails",
+          "qualified_name_hint": "BatchCoordination.pairInteractionFails",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "pairInteractionFails_monotone",
+          "qualified_name_hint": "BatchCoordination.pairInteractionFails_monotone",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwise_interaction_wall",
+          "qualified_name_hint": "BatchCoordination.pairwise_interaction_wall",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "soloAttribution",
+          "qualified_name_hint": "BatchCoordination.soloAttribution",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "solo_attribution_blind_to_pairwise_interaction",
+          "qualified_name_hint": "BatchCoordination.solo_attribution_blind_to_pairwise_interaction",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwise_conflict_minimal_witness",
+          "qualified_name_hint": "BatchCoordination.pairwise_conflict_minimal_witness",
+          "line": 538
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "inductive": 1,
+        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],
