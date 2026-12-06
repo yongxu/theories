@@ -99,8 +99,6 @@ FROZEN_HOTSPOT_EXACT = frozenset({
     "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
-    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
     "README.md",
     "README.zh.md",
     "papers/CATALOG.json",
@@ -117,9 +115,10 @@ FROZEN_HOTSPOT_PREFIXES = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3`) across "
-    "three zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, "
-    "`DeterministicGroundingBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) "
+    "across four zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, "
+    "`MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`) plus unified root "
+    "barrel (`LanguageEmergenceGrounding.lean`). "
     "Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic "
     "memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing "
     "(`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized "
@@ -128,9 +127,13 @@ SCOPE = (
     "(B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic "
     "extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp "
     "`delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations "
-    "archive advantage, and evaluation independence (`独 ⊭`); and (C) deterministic contract grounding "
+    "archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding "
     "separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable "
-    "gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall. "
+    "gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and "
+    "(D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, "
+    "FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, "
+    "`gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` "
+    "(`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). "
     "Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and "
     "never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or "
     "tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers "
@@ -208,6 +211,23 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "LanguageEmergenceGrounding.KernelBridge",
+        "rel": "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "leg_kernel_modal_exact_fold",
+            "leg_kernel_aliasing_fold",
+            "leg_kernel_pigeonhole_fold",
+            "leg_kernel_diagonal_self_audit_fold",
+            "leg_oracle_kernel_modal_fold",
+            "leg_wml_grounded_renewal_viable_fold",
+            "leg_wml_corpus_split_fold",
+            "leg_wml_grounded_tape_fold",
+            "leg_kernel_eval_indep_fold",
+            "leg_wml_eval_indep_fold",
+        }),
+    },
+    {
         "mod": "LanguageEmergenceGrounding",
         "rel": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
         "layer": "L1",
@@ -254,6 +274,29 @@ def resolve_becoming_olean_dir() -> Path:
     raise RuntimeError(
         "VERIFICATION FAILURE: Could not locate prebuilt Becoming .olean directory via git-common-dir or local .lake"
     )
+
+
+def ensure_wml_oleans(staging_dir: Path, becoming_olean_dir: Path) -> None:
+    """Compile Init-only `WorldModelLanguage` dependencies into `staging_dir` if absent from `becoming_olean_dir`."""
+    if (becoming_olean_dir / "WorldModelLanguage" / "LanguageToLearning.olean").is_file():
+        return
+    wml_mods = (
+        ("WorldModelLanguage.MetaPolarity", LEAN_ROOT / "world-model-language/WorldModelLanguage/MetaPolarity.lean"),
+        ("WorldModelLanguage.NeuralToLanguage", LEAN_ROOT / "world-model-language/WorldModelLanguage/NeuralToLanguage.lean"),
+        ("WorldModelLanguage.LanguageToLearning", LEAN_ROOT / "world-model-language/WorldModelLanguage/LanguageToLearning.lean"),
+    )
+    for mod_name, src_path in wml_mods:
+        require(src_path.is_file(), f"Missing WorldModelLanguage dependency {src_path}")
+        olean_path = staging_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
+        olean_path.parent.mkdir(parents=True, exist_ok=True)
+        comp = run_lean_cmd(
+            ["-o", str(olean_path), str(src_path)],
+            extra_lean_paths=[staging_dir],
+        )
+        require(
+            comp.returncode == 0,
+            f"Dependency compile failed for {mod_name}:\nSTDOUT:\n{comp.stdout}\nSTDERR:\n{comp.stderr}",
+        )
 
 
 def find_elan_bin() -> str:
@@ -725,6 +768,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="_wm3_olean_", dir=str(HERE)) as shared_td:
         shared_dir = Path(shared_td)
+        ensure_wml_oleans(shared_dir, becoming_olean_dir)
         for spec in MODULE_SPECS:
             mod_name = spec["mod"]
             src_path = LEAN_ROOT / spec["rel"]
