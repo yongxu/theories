@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from dataclasses import dataclass
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -413,11 +414,14 @@ AFFECTED_PAPER_FILES: tuple[str, ...] = (
     "papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md",
 )
 
-AFFECTED_AUTHORED_DOCS: tuple[str, ...] = (
+HC1_DEFERRED_FRONT_DOCS: tuple[str, ...] = (
     "theories/becoming/ALIGNMENT-FOUNDATION.md",
     "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
     "theories/becoming/KERNEL.md",
     "theories/becoming/KERNEL.zh.md",
+)
+
+NON_FRONT_AUTHORED_DOCS: tuple[str, ...] = (
     "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
     "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
@@ -426,6 +430,11 @@ AFFECTED_AUTHORED_DOCS: tuple[str, ...] = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
     "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
     "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
+)
+
+AFFECTED_AUTHORED_DOCS: tuple[str, ...] = (
+    *HC1_DEFERRED_FRONT_DOCS,
+    *NON_FRONT_AUTHORED_DOCS,
 )
 
 PROSE_AND_COUNT_UPDATE_DOCS: tuple[dict[str, str], ...] = (
@@ -511,6 +520,11 @@ PRESERVED_NEGATIVE_FIXTURES: tuple[dict[str, str], ...] = (
         "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py",
         "token": '"ObservationalFidelity"',
         "reason": "FORBIDDEN_ZERO_AXIOM_PREFIXES denylist (keep intact).",
+    },
+    {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/test_tier1_unified_spine_tampers.py",
+        "token": '"import ObservationalFidelity", "import FiniteProbKrylov"',
+        "reason": "Retired compatibility shell negative tamper guard in Tier1UnifiedSpine (keep intact).",
     },
 )
 
@@ -610,13 +624,28 @@ def _rewrite_lean_path(path_str: str, rewrite_table: dict[str, str]) -> str:
     return path_str
 
 
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _canonicalize_record_dict(
-    data: dict[str, Any], rewrite_table: dict[str, str]
+    data: dict[str, Any],
+    rewrite_table: dict[str, str],
+    repo_root: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Canonicalize shell paths and drop redundant shell proof_bindings in one record."""
+    """Canonicalize shell paths and drop redundant shell proof_bindings/references in one record.
+
+    Crucially, if a shell `references[]` entry maps to a canonical path that ALREADY
+    appears anywhere in `references[]` (before or after), the redundant shell entry
+    is dropped so the genuine canonical entry (with real `declarations` and `sha256`)
+    is preserved intact. For rewritten shell entries with no pre-existing canonical
+    peer (e.g. canonical checkers), `sha256` is refreshed from disk when `repo_root`
+    is provided.
+    """
     rec = json.loads(json.dumps(data))
     rewritten_fields: list[dict[str, str]] = []
     dropped_bindings: list[str] = []
+    dropped_references: list[str] = []
     lean_prefix = LEAN_REL_ROOT.as_posix() + "/"
 
     def is_shell_lean_path(val: str) -> bool:
@@ -653,6 +682,13 @@ def _canonicalize_record_dict(
                     )
 
     if isinstance(rec.get("references"), list):
+        existing_canonical_paths = {
+            ref["path"]
+            for ref in rec["references"]
+            if isinstance(ref, dict)
+            and isinstance(ref.get("path"), str)
+            and not is_shell_lean_path(ref["path"])
+        }
         new_refs: list[Any] = []
         seen_paths: set[str] = set()
         for idx, ref in enumerate(rec["references"]):
@@ -660,9 +696,19 @@ def _canonicalize_record_dict(
                 old_p = ref["path"]
                 new_p = _rewrite_lean_path(old_p, rewrite_table)
                 if new_p != old_p:
+                    if new_p in existing_canonical_paths:
+                        dropped_references.append(old_p)
+                        continue
+                    if new_p in seen_paths:
+                        dropped_references.append(old_p)
+                        continue
                     rewritten_fields.append({"field": f"references[{idx}].path", "old": old_p, "new": new_p})
                     ref = dict(ref)
                     ref["path"] = new_p
+                    if repo_root is not None and isinstance(ref.get("sha256"), str):
+                        disk_fp = repo_root / new_p
+                        if disk_fp.is_file():
+                            ref["sha256"] = _sha256_file(disk_fp)
                 if ref["path"] in seen_paths:
                     continue
                 seen_paths.add(ref["path"])
@@ -687,9 +733,11 @@ def _canonicalize_record_dict(
     summary = {
         "id": rec.get("id"),
         "rewritten_field_count": len(rewritten_fields),
+        "dropped_shell_references_count": len(dropped_references),
         "dropped_shell_proof_bindings_count": len(dropped_bindings),
         "retained_canonical_proof_bindings_count": len(rec.get("proof_bindings") or []),
         "rewritten_fields": rewritten_fields,
+        "dropped_shell_references": dropped_references,
         "dropped_shell_proof_bindings": dropped_bindings,
     }
     return rec, summary
@@ -1249,17 +1297,330 @@ def _copy_rel_file(src_root: Path, dst_root: Path, rel: str) -> None:
     shutil.copy2(src, dst)
 
 
+def detect_retirement_mode(repo_root: Path) -> str:
+    """Detect whether the 4 shell dirs are still present (`pre_m5`) or retired (`post_m5_shells_retired`)."""
+    lean_root = repo_root / LEAN_REL_ROOT
+    present = [d for d in SHELL_DIRS if (lean_root / d).exists()]
+    if not present:
+        return "post_m5_shells_retired"
+    if len(present) == len(SHELL_DIRS):
+        return "pre_m5"
+    raise RuntimeError(f"Partial M5 shell directory state detected: present={present}")
+
+
+def verify_post_m5_state(repo_root: Path) -> dict[str, Any]:
+    """Verify all post-M5 invariants directly (read-only, EXACT_LEAN=0, ZERO .lake copies)."""
+    lean_root = repo_root / LEAN_REL_ROOT
+    manifest = json.loads((lean_root / "periphery-manifest.json").read_text(encoding="utf-8"))
+    arch = json.loads((lean_root / "lean-architecture.json").read_text(encoding="utf-8"))
+    freeze = json.loads((repo_root / FREEZE_SPEC_REL).read_text(encoding="utf-8"))
+    zh_editions = json.loads((repo_root / ZH_EDITIONS_REL).read_text(encoding="utf-8"))
+    tracked_zh = set((zh_editions.get("editions") or {}).keys())
+
+    deleted_dirs_remaining = [d for d in SHELL_DIRS if (lean_root / d).exists()]
+
+    # Verify all 19 canonical mother targets exist on disk
+    canonical_target_errors: list[str] = []
+    retired_shells_summary: list[dict[str, Any]] = []
+    for item in SHELL_CANONICAL_MAP:
+        for label, rel in (
+            ("canonical_source", item.canonical_source),
+            ("canonical_checker", item.canonical_checker),
+            ("canonical_receipt", item.canonical_receipt),
+        ):
+            if not (lean_root / rel).is_file():
+                canonical_target_errors.append(f"{item.shell_module}: missing {label} {rel}")
+        retired_shells_summary.append({
+            "module": item.shell_module,
+            "retired_shell_source": (LEAN_REL_ROOT / item.shell_source).as_posix(),
+            "retired_shell_checker": (LEAN_REL_ROOT / item.shell_checker).as_posix(),
+            "retired_shell_receipt": (LEAN_REL_ROOT / item.shell_receipt).as_posix(),
+            "canonical_import": item.canonical_import,
+            "canonical_source": (LEAN_REL_ROOT / item.canonical_source).as_posix(),
+            "canonical_checker": (LEAN_REL_ROOT / item.canonical_checker).as_posix(),
+            "canonical_receipt": (LEAN_REL_ROOT / item.canonical_receipt).as_posix(),
+            "preserved_namespaces": list(item.preserved_namespaces),
+        })
+
+    # 3-way manifest sync + DAG + active Lean shell import scan (read-only on lean_root)
+    sync_report = _check_tempdir_manifest_sync_and_dag(lean_root)
+
+    modules = manifest.get("modules") or []
+    compat_remaining = [m["module"] for m in modules if m.get("role") == "compat-alias"]
+    active_total = len(modules)
+    active_mathlib = sum(1 for m in modules if m.get("mathlib") is True)
+    active_non_mathlib = active_total - active_mathlib
+    active_layers = dict(sorted(Counter(m["layer"] for m in modules).items()))
+    arch_compat_remaining = {
+        lname: list(linfo.get("compat_alias_modules") or [])
+        for lname, linfo in arch["layers"].items()
+        if linfo.get("compat_alias_modules")
+    }
+
+    # Gate 4 admission card ratchet check
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from tools.research.tests import test_anti_drift_gates as adg  # noqa: E402
+
+    missing_cards = adg.find_missing_admission_cards(lean_root)
+    invalid_compat = adg.find_invalid_compat_alias_modules(lean_root)
+    new_card_offenders = sorted(missing_cards - adg.GRANDFATHERED_ADMISSION_CARD_MODULES)
+    stale_card_entries = sorted(adg.GRANDFATHERED_ADMISSION_CARD_MODULES - missing_cards)
+
+    # Dynamic FOUNDATION-FREEZE-v1.json check
+    tier_b_cfg = next(
+        b["tier_b"] for b in freeze["freeze_bar"] if b.get("id") == "bar_3_three_tier_contracts"
+    )
+    count_mode = tier_b_cfg.get("count_mode", "at_least")
+    manifest_mod_names = {m["module"] for m in modules}
+    required_mothers = list(tier_b_cfg.get("required_mother_modules") or [])
+    missing_required_mothers = [m for m in required_mothers if m not in manifest_mod_names]
+    if count_mode == "dynamic":
+        freeze_floor_ok = (active_total > 0 and not missing_required_mothers and not compat_remaining)
+    else:
+        freeze_floor_ok = (
+            active_total >= int(tier_b_cfg["expected_entries"])
+            and active_mathlib >= int(tier_b_cfg["expected_mathlib_entries"])
+            and active_non_mathlib >= int(tier_b_cfg["expected_non_mathlib_entries"])
+            and all(active_layers.get(k, 0) >= int(v) for k, v in (tier_b_cfg.get("expected_layers") or {}).items())
+            and not missing_required_mothers
+        )
+
+    # Verify 0 shell paths in ALL live records/*.json and intact canonical bindings on the 7 canonicalized records
+    rec_dir = repo_root / "theories/becoming/results/records"
+    all_record_jsons = sorted(rec_dir.glob("*.json"))
+    leftover_record_shell_paths: list[str] = []
+    for rpath in all_record_jsons:
+        if SHELL_DIR_PATH_RE.search(rpath.read_text(encoding="utf-8")):
+            leftover_record_shell_paths.append(rpath.relative_to(repo_root).as_posix())
+
+    record_binding_errors: list[str] = []
+    for rel in AFFECTED_RECORD_FILES:
+        rpath = repo_root / rel
+        if not rpath.is_file():
+            record_binding_errors.append(f"{rel}: missing record file")
+            continue
+        rec = json.loads(rpath.read_text(encoding="utf-8"))
+        cs = rec.get("canonical_source")
+        if isinstance(cs, str) and cs.startswith(LEAN_REL_ROOT.as_posix()) and not (repo_root / cs).is_file():
+            record_binding_errors.append(f"{rel}: missing canonical_source {cs}")
+        refs_by_path = {
+            ref["path"]: ref
+            for ref in (rec.get("references") or [])
+            if isinstance(ref, dict) and isinstance(ref.get("path"), str)
+        }
+        for ref_path, ref_obj in refs_by_path.items():
+            disk_fp = repo_root / ref_path
+            if not disk_fp.is_file():
+                record_binding_errors.append(f"{rel}: missing reference file {ref_path}")
+                continue
+            pinned_sha = ref_obj.get("sha256")
+            # Enforce exact byte sha256 on Lean sources, checkers, and receipts (Markdown notes may track section hashes)
+            if (
+                ref_path.startswith(LEAN_REL_ROOT.as_posix() + "/")
+                and isinstance(pinned_sha, str)
+                and pinned_sha
+            ):
+                live_sha = _sha256_file(disk_fp)
+                if live_sha != pinned_sha:
+                    record_binding_errors.append(
+                        f"{rel}: reference sha256 drift on {ref_path} (pinned={pinned_sha[:12]} live={live_sha[:12]})"
+                    )
+        pbs = rec.get("proof_bindings") or []
+        if not pbs:
+            record_binding_errors.append(f"{rel}: 0 proof_bindings retained")
+        for pb in pbs:
+            for key in ("source", "receipt"):
+                p_val = pb.get(key)
+                if not isinstance(p_val, str) or not (repo_root / p_val).is_file():
+                    record_binding_errors.append(f"{rel}: missing proof_binding.{key} {p_val}")
+                    continue
+                if p_val not in refs_by_path:
+                    record_binding_errors.append(f"{rel}: proof_binding.{key} missing from references[] {p_val}")
+                    continue
+                if key == "source":
+                    decls = refs_by_path[p_val].get("declarations") or []
+                    if not decls:
+                        record_binding_errors.append(f"{rel}: proof_binding.source has empty declarations[] in references[] {p_val}")
+
+    # Verify 0 shell paths in all 7 affected paper files and both CITATION-MANIFEST.json files
+    leftover_paper_shell_paths: list[str] = []
+    for rel in AFFECTED_PAPER_FILES:
+        fp = repo_root / rel
+        if not fp.is_file() or SHELL_DIR_PATH_RE.search(fp.read_text(encoding="utf-8")):
+            leftover_paper_shell_paths.append(rel)
+
+    citation_manifest_checks: list[dict[str, Any]] = []
+    for cm_rel in (
+        "papers/beyond-prestated-frames/companion/CITATION-MANIFEST.json",
+        "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
+    ):
+        cm_hits = sorted(set(SHELL_DIR_PATH_RE.findall((repo_root / cm_rel).read_text(encoding="utf-8"))))
+        citation_manifest_checks.append({
+            "path": cm_rel,
+            "shell_path_hits": cm_hits,
+            "already_canonical": len(cm_hits) == 0,
+        })
+
+    # Verify 0 shell paths in all 8 non-front authored docs
+    leftover_doc_shell_paths: list[str] = []
+    for rel in NON_FRONT_AUTHORED_DOCS:
+        fp = repo_root / rel
+        if not fp.is_file() or SHELL_DIR_PATH_RE.search(fp.read_text(encoding="utf-8")):
+            leftover_doc_shell_paths.append(rel)
+
+    # Audit HC1-deferred EN/ZH front files & CS4-slimmed KERNEL.{md,zh.md} (informational; HC1 owns train-time updates)
+    hc1_deferred_front_audit: list[dict[str, Any]] = []
+    for rel in HC1_DEFERRED_FRONT_DOCS:
+        fp = repo_root / rel
+        lines = fp.read_text(encoding="utf-8").splitlines()
+        hit_lines = [i + 1 for i, ln in enumerate(lines) if SHELL_DIR_PATH_RE.search(ln)]
+        hc1_deferred_front_audit.append({
+            "path": rel,
+            "tracked_in_zh_editions": rel in tracked_zh,
+            "shell_path_line_numbers": hit_lines,
+            "status": "already_clean_post_cs4" if not hit_lines else "deferred_to_hc1_train_time",
+        })
+    for item in PROSE_AND_COUNT_UPDATE_DOCS:
+        rel = item["path"]
+        fp = repo_root / rel
+        lines = fp.read_text(encoding="utf-8").splitlines()
+        hit_lines = [i + 1 for i, ln in enumerate(lines) if item["token"] in ln]
+        hc1_deferred_front_audit.append({
+            "path": rel,
+            "tracked_in_zh_editions": rel in tracked_zh,
+            "token": item["token"],
+            "hit_line_numbers": hit_lines,
+            "status": "already_clean" if not hit_lines else "deferred_to_hc1_train_time",
+        })
+
+    # Verify 0 shell paths in M5-updated checkers, harnesses, Wall-3 algebra, and CGD artifacts
+    updated_script_targets: tuple[str, ...] = (
+        (LEAN_REL_ROOT / "crypto-closure/check_crypto_closure.py").as_posix(),
+        (LEAN_REL_ROOT / "endogenous-discovery/check_endogenous_discovery.py").as_posix(),
+        (LEAN_REL_ROOT / "probability-closure/test_probability_closure_tampers.py").as_posix(),
+        "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
+        "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
+        "experiments/cognitive-grammar-dissection/host_bridge_receipt.json",
+        "experiments/cognitive-grammar-dissection/full_set_125_dissection.json",
+        "experiments/cognitive-grammar-dissection/full_set_125_v4_dissection.json",
+        "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
+        "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
+    )
+    leftover_script_shell_paths: list[str] = []
+    for check_rel in updated_script_targets:
+        fp = repo_root / check_rel
+        if not fp.is_file():
+            leftover_script_shell_paths.append(f"{check_rel} (missing)")
+            continue
+        txt = fp.read_text(encoding="utf-8")
+        if SHELL_DIR_PATH_RE.search(txt):
+            leftover_script_shell_paths.append(check_rel)
+        if check_rel.endswith("test_probability_closure_tampers.py") and r"AUDIT_IMPORT\tObservationalFidelity" in txt:
+            leftover_script_shell_paths.append(f"{check_rel} (legacy AUDIT_IMPORT mock)")
+
+    # Verify ALL 13 preserved L1 negative tamper/denylist fixtures remain intact
+    preserved_checks: list[dict[str, Any]] = []
+    preserved_missing: list[str] = []
+    for fix in PRESERVED_NEGATIVE_FIXTURES:
+        fp = repo_root / fix["path"]
+        ok = fp.is_file() and fix["token"] in fp.read_text(encoding="utf-8")
+        if not ok:
+            preserved_missing.append(fix["path"])
+        preserved_checks.append({
+            "path": fix["path"],
+            "token": fix["token"],
+            "verified_present": ok,
+            "action": "preserve_intact_negative_guard",
+            "reason": fix["reason"],
+        })
+
+    all_clean = (
+        not deleted_dirs_remaining
+        and not canonical_target_errors
+        and not compat_remaining
+        and not arch_compat_remaining
+        and not leftover_record_shell_paths
+        and not record_binding_errors
+        and not leftover_paper_shell_paths
+        and all(cm["already_canonical"] for cm in citation_manifest_checks)
+        and not leftover_doc_shell_paths
+        and not leftover_script_shell_paths
+        and not preserved_missing
+        and not sync_report["orphan_shell_libs_in_lakefile"]
+        and not sync_report["orphan_shell_entries_in_architecture"]
+        and not sync_report["missing_from_arch"]
+        and not sync_report["missing_from_manifest"]
+        and not sync_report["unregistered_lake_dirs"]
+        and not sync_report["unregistered_manifest_dirs"]
+        and not sync_report["manifest_errors"]
+        and not sync_report["leftover_lean_shell_imports"]
+        and not sync_report["reverse_cross_layer_edges"]
+        and not sync_report["package_scc_cycles"]
+        and not new_card_offenders
+        and not stale_card_entries
+        and not invalid_compat
+        and freeze_floor_ok
+    )
+
+    result: dict[str, Any] = {
+        "mode": "post_m5_shells_retired",
+        "exact_lean_invocations": 0,
+        "dot_lake_copied": False,
+        "repo_working_tree_untouched": True,
+        "deleted_shell_dirs_remaining": deleted_dirs_remaining,
+        "canonical_mother_target_errors": canonical_target_errors,
+        "compat_alias_entries_remaining": compat_remaining,
+        "arch_compat_alias_remaining": arch_compat_remaining,
+        "total_live_records_scanned": len(all_record_jsons),
+        "leftover_record_shell_paths": leftover_record_shell_paths,
+        "record_binding_errors": record_binding_errors,
+        "leftover_paper_shell_paths": leftover_paper_shell_paths,
+        "citation_manifests_checked": citation_manifest_checks,
+        "leftover_non_front_doc_shell_paths": leftover_doc_shell_paths,
+        "hc1_deferred_front_audit": hc1_deferred_front_audit,
+        "leftover_script_shell_paths": leftover_script_shell_paths,
+        "preserved_negative_fixtures_count": len(PRESERVED_NEGATIVE_FIXTURES) - len(preserved_missing),
+        "preserved_negative_fixtures_missing": preserved_missing,
+        "l1_negative_tamper_fixtures_preserved": not preserved_missing,
+        "preserved_negative_fixtures": preserved_checks,
+        "retired_shells": retired_shells_summary,
+        "manifest_sync": sync_report,
+        "gate4_admission_cards": {
+            "missing_count": len(missing_cards),
+            "grandfathered_count": len(adg.GRANDFATHERED_ADMISSION_CARD_MODULES),
+            "new_offenders": new_card_offenders,
+            "stale_entries": stale_card_entries,
+            "invalid_compat_alias_modules": invalid_compat,
+            "passed": (not new_card_offenders and not stale_card_entries and not invalid_compat),
+        },
+        "foundation_freeze_tier_b": {
+            "count_mode": count_mode,
+            "active_total": active_total,
+            "active_mathlib": active_mathlib,
+            "active_non_mathlib": active_non_mathlib,
+            "active_layers": active_layers,
+            "missing_required_mother_modules": missing_required_mothers,
+            "floor_ok": freeze_floor_ok,
+        },
+        "all_invariants_passed": all_clean,
+    }
+    if not all_clean:
+        raise RuntimeError(f"Post-M5 verification failed invariant checks: {json.dumps(result, indent=2)}")
+    return result
+
+
 def run_tempdir_dry_run(
     repo_root: Path, *, simulate_post_ufold1_input: bool = False
 ) -> dict[str, Any]:
-    """Copy target manifests, records, papers, tools, and Lean tree into a tempdir,
-    apply UFOLD1 Slot 7 rewires (when in pre_ufold1 mode) + atomic M5 19-shell
-    retirement, and verify all invariants.
+    """Verify M5 retirement invariants (post-M5 direct read-only verification, or pre-M5 tempdir simulation).
 
-    Supports BOTH `pre_ufold1` (11 live shell imports -> rewired in Phase 0) and
-    `post_ufold1` (0 live shell imports + already-rewired checker -> 0 rewires).
-    ZERO `.lake` copies, ZERO `lean`/`lake` invocations, ZERO live checkout mutations.
+    In `post_m5_shells_retired` mode (all 4 shell directories already deleted), runs
+    `verify_post_m5_state(repo_root)` directly (ZERO `.lake` copies, ZERO `lean`/`lake`
+    invocations, ZERO live checkout mutations).
     """
+    if detect_retirement_mode(repo_root) == "post_m5_shells_retired":
+        return verify_post_m5_state(repo_root)
     lean_root = repo_root / LEAN_REL_ROOT
     rewrite_table = _build_path_rewrite_table()
 
@@ -1466,7 +1827,7 @@ def run_tempdir_dry_run(
         for rel in AFFECTED_RECORD_FILES:
             rpath = tmp_root / rel
             orig = json.loads(rpath.read_text(encoding="utf-8"))
-            canon, _ = _canonicalize_record_dict(orig, rewrite_table)
+            canon, _ = _canonicalize_record_dict(orig, rewrite_table, repo_root=tmp_root)
             serialized = json.dumps(canon, indent=2, ensure_ascii=False) + "\n"
             rpath.write_text(serialized, encoding="utf-8")
             if SHELL_DIR_PATH_RE.search(serialized):
@@ -1658,6 +2019,60 @@ def run_tempdir_dry_run(
 
 def build_retirement_manifest(repo_root: Path, run_dry_run: bool = True) -> dict[str, Any]:
     """Assemble the complete, deterministic M5 19-shell atomic retirement manifest."""
+    if detect_retirement_mode(repo_root) == "post_m5_shells_retired":
+        post_check = verify_post_m5_state(repo_root)
+        sub_report = json.loads((repo_root / SUBTRACTION_REPORT_REL).read_text(encoding="utf-8"))
+        fb = post_check["foundation_freeze_tier_b"]
+        sync = post_check["manifest_sync"]
+        payload: dict[str, Any] = {
+            "schema_version": 2,
+            "kit_name": "M5_19_Shell_Atomic_Retirement_Kit",
+            "mode": "post_m5_shells_retired",
+            "status": "executed_m5_shells_retired",
+            "all_invariants_passed": post_check["all_invariants_passed"],
+            "audit_mode": "EXACT_LEAN=0_static_stdlib",
+            "rule2_note": "All 19 verified 0-declaration compat-alias forwarding shells were retired in M5 (Rule 4); zero-hit unmapped modules remain untouched as unmapped_yet per Rule 2.",
+            "retired_shell_summary": {
+                "shell_directories_deleted": [(LEAN_REL_ROOT / d).as_posix() + "/" for d in SHELL_DIRS],
+                "shell_lake_libs_removed": list(SHELL_LAKE_LIBS),
+                "shell_modules_retired_count": len(SHELL_CANONICAL_MAP),
+                "deleted_shell_dirs_remaining": post_check["deleted_shell_dirs_remaining"],
+                "retired_shells": post_check["retired_shells"],
+            },
+            "live_post_m5_state": {
+                "active_periphery_modules": fb["active_total"],
+                "active_mathlib_modules": fb["active_mathlib"],
+                "active_non_mathlib_modules": fb["active_non_mathlib"],
+                "compat_alias_modules_remaining": len(post_check["compat_alias_entries_remaining"]),
+                "lakefile_lean_libs": sync["lake_libs_count"],
+                "active_layers": fb["active_layers"],
+                "foundation_freeze_count_mode": fb["count_mode"],
+                "foundation_freeze_floor_ok": fb["floor_ok"],
+                "historical_subtraction_report_baseline": {
+                    "before": int(sub_report["summary"]["manifest_module_count"]),
+                    "after": int(sub_report["summary"]["active_non_shell_count"]),
+                    "delta": int(sub_report["summary"]["active_non_shell_count"]) - int(sub_report["summary"]["manifest_module_count"]),
+                },
+            },
+            "canonicalized_targets": {
+                "total_live_records_scanned": post_check["total_live_records_scanned"],
+                "canonicalized_records_count": len(AFFECTED_RECORD_FILES),
+                "canonicalized_records": list(AFFECTED_RECORD_FILES),
+                "affected_papers_count": len(AFFECTED_PAPER_FILES),
+                "affected_papers": list(AFFECTED_PAPER_FILES),
+                "non_front_authored_docs_count": len(NON_FRONT_AUTHORED_DOCS),
+                "non_front_authored_docs": list(NON_FRONT_AUTHORED_DOCS),
+                "hc1_deferred_front_audit": post_check["hc1_deferred_front_audit"],
+            },
+            "preserved_negative_fixtures": post_check["preserved_negative_fixtures"],
+            "post_m5_verification": post_check,
+        }
+        serialized = json.dumps(payload, indent=2, ensure_ascii=False)
+        forbidden_home = "/" + "Users/"
+        if forbidden_home in serialized:
+            raise RuntimeError("Forbidden machine-home path literal detected in serialized M5 retirement manifest")
+        return payload
+
     audit = _audit_live_shells(repo_root)
     dry_run = run_tempdir_dry_run(repo_root) if run_dry_run else None
 
@@ -2001,6 +2416,22 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         sys.stdout.write(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        return 0
+
+    if manifest.get("mode") == "post_m5_shells_retired":
+        st = manifest["live_post_m5_state"]
+        pv = manifest["post_m5_verification"]
+        sys.stdout.write(
+            "M5_POST_RETIREMENT_OK "
+            f"mode={manifest['mode']} "
+            f"active_modules={st['active_periphery_modules']} "
+            f"mathlib={st['active_mathlib_modules']} "
+            f"non_mathlib={st['active_non_mathlib_modules']} "
+            f"compat_alias={st['compat_alias_modules_remaining']} "
+            f"lake_libs={st['lakefile_lean_libs']} "
+            f"preserved_fixtures={pv['preserved_negative_fixtures_count']} "
+            f"all_invariants_passed={manifest['all_invariants_passed']}\n"
+        )
         return 0
 
     delta = manifest["manifest_delta"]

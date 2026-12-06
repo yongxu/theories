@@ -81,7 +81,7 @@ $$\mathrm{Coord}(g, s) = \big(\text{簇} \in \{\text{化, 形, 关, 合, 界}\},
 
 | 回归 Tier B 裸字 | `v3.0` 窄领域复合别名 | 解放后的 Tier B 通用过程义（`Init 0-ax`） | 原窄领域 Lean 锚点（已在 `v3.0.0` 迁移） |
 | :---: | :---: | :--- | :--- |
-| `退` | `退相` | 通用退步 / 回撤 / 退出边界（与 `进` 对偶） | 量子退相干捏缩通道（`LayerJoins/Dephasing.lean`: `pinch`） |
+| `退` | `退相` | 通用退步 / 回撤 / 退出边界（与 `进` 对偶） | 量子退相干捏缩通道（`QuantumOperatorLayer/Dephasing.lean`: `pinch`） |
 | `聚` | `鞅聚` | 通用汇聚 / 聚集（与 `散` 对偶） | 正上鞅后验收敛（`ratio_supermartingale`） |
 | `破` | `扰破` | 通用破局 / 打破边界 | 量子不相容测扰破缺（`incompatible_implies_instrument_disturbs`） |
 | `显` | `共显` | 通用显现 / 显明（与 `隐` 对偶） | 联合 POVM 相容无扰（`JointPOVMCompatiblePair`） |

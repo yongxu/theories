@@ -1,1582 +1,400 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kit_name": "M5_19_Shell_Atomic_Retirement_Kit",
-  "status": "ready_after_ufold1_slot7",
-  "ufold1_mode_detected": "pre_ufold1",
+  "mode": "post_m5_shells_retired",
+  "status": "executed_m5_shells_retired",
+  "all_invariants_passed": true,
   "audit_mode": "EXACT_LEAN=0_static_stdlib",
-  "rule2_note": "All 19 targets are verified 0-declaration compat-alias forwarding shells explicitly subsumed by canonical mother modules (Rule 4); zero-hit unmapped modules remain untouched as unmapped_yet per Rule 2.",
-  "prerequisite": {
-    "row": "UFOLD1",
-    "slot": "Solo -j 1 Slot 7",
-    "detected_mode": "pre_ufold1",
-    "caller_packages_rewired": 7,
-    "lean_import_lines_rewired": 11,
-    "live_lean_callers_remaining": 11,
-    "checker_allowlist_rewired": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py",
-    "ed_checker_already_rewired_live": false,
-    "rewires": [
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalSCM.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/DriftCoupling.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/SequentialDetection.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
-        "old_import": "import ObservationalFidelity",
-        "new_import": "import ObservationalChannels.ObservationalFidelity"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliL2HostBridge.lean",
-        "old_import": "import FiniteProbKrylov",
-        "new_import": "import ProbabilityCore.FiniteProbKrylov"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
-        "old_import": "import FiniteProbKrylov",
-        "new_import": "import ProbabilityCore.FiniteProbKrylov"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
-        "old_import": "import FiniteProbKrylov",
-        "new_import": "import ProbabilityCore.FiniteProbKrylov"
-      }
-    ]
-  },
-  "manifest_delta": {
-    "live_head_periphery_modules": {
-      "before": 122,
-      "after": 103,
-      "delta": -19,
-      "dynamic_computation_note": "Computed dynamically from live periphery-manifest.json at runtime; pre-HC-TRAIN-68 main snapshot is 122 -> 103, and post-SS1 LivingCoexistence (#123) yields 123 -> 104 (delta always -19)."
-    },
-    "historical_subtraction_report_baseline": {
-      "before": 121,
-      "after": 102,
-      "delta": -19,
-      "reconciliation_note": "Historical subtraction_report.json baseline was 121 -> 102; live checkout at generation time is 122 -> 103 (delta -19)."
-    },
-    "compat_alias_shells": {
-      "before": 19,
-      "after": 0,
-      "delta": -19
-    },
-    "lakefile_lean_libs": {
-      "before": 104,
-      "after": 100,
-      "delta": -4,
-      "removed_libs": [
-        "FiniteProbKrylov",
-        "ObservationalFidelity",
-        "LayerJoins",
-        "PassThrough"
-      ]
-    },
-    "mathlib_split": {
-      "mathlib_before": 109,
-      "mathlib_after": 90,
-      "non_mathlib_before": 13,
-      "non_mathlib_after": 13
-    },
-    "layer_counts_before": {
-      "L0-universal": 1,
-      "L1-L3-constructive": 49,
-      "L2-continuous": 18,
-      "L3-operator": 20,
-      "bridges-domain": 32,
-      "bridges-legacy": 2
-    },
-    "layer_counts_after": {
-      "L0-universal": 1,
-      "L1-L3-constructive": 48,
-      "L2-continuous": 16,
-      "L3-operator": 4,
-      "bridges-domain": 32,
-      "bridges-legacy": 2
-    },
-    "arch_compat_alias_before": {
-      "L2-continuous": [
-        "FiniteProbKrylov",
-        "ObservationalFidelity"
-      ],
-      "L3-operator": [
-        "LayerJoins.SureSafety",
-        "LayerJoins.SharpCompatibility",
-        "LayerJoins.ContextJoin",
-        "LayerJoins.DiagonalImage",
-        "LayerJoins.ClassicalFamilies",
-        "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones",
-        "LayerJoins.FiniteSeparation",
-        "LayerJoins.FinitelyGeneratedCones",
-        "LayerJoins.DualClosed",
-        "LayerJoins.ClosedCones",
-        "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone",
-        "LayerJoins.PauliCompatibility",
-        "LayerJoins.Dephasing",
-        "LayerJoins.GlobalTables"
-      ],
-      "L1-L3-constructive": [
-        "PassThrough"
-      ]
-    },
-    "grandfathered_ratchets": {
-      "GRANDFATHERED_ADMISSION_CARD_MODULES": {
-        "historical_subtraction_report_count": 38,
-        "already_ratcheted_in_commit": "108672aeae",
-        "live_count_before_m5": 22,
-        "intersection_with_19_shells": [],
-        "live_count_after_m5": 22,
-        "note": "Commit 108672aeae already excluded role=='compat-alias' from Gate 4 and cleared all 16 LayerJoins.* entries (38 -> 22). Live intersection with the 19 shells is 0."
-      },
-      "GRANDFATHERED_UNDERSCORE_PREMISES": {
-        "live_count": 39,
-        "shell_dir_hits": []
-      },
-      "GRANDFATHERED_EMPTY_FIREWALL2": {
-        "live_count": 0,
-        "shell_dir_hits": []
-      },
-      "GRANDFATHERED_TUPLE_CONJUNCTIONS": {
-        "live_count": 200,
-        "shell_dir_hits": []
-      },
-      "GRANDFATHERED_FIREWALL_THEOREMS": {
-        "live_count": 112,
-        "shell_dir_hits": []
-      }
-    },
-    "foundation_freeze_tier_b_update": {
-      "file": "_process/FOUNDATION-FREEZE-v1.json",
-      "before": {
-        "count_mode": "at_least",
-        "expected_entries": 120,
-        "max_stale_entries": 0,
-        "expected_mathlib_entries": 107,
-        "expected_non_mathlib_entries": 13,
-        "require_unified_toolchain": true,
-        "expected_layers": {
-          "L0-universal": 1,
-          "L1-L3-constructive": 48,
-          "L2-continuous": 18,
-          "L3-operator": 20,
-          "bridges-domain": 31,
-          "bridges-legacy": 2
-        }
-      },
-      "after": {
-        "count_mode": "at_least",
-        "expected_entries": 103,
-        "max_stale_entries": 0,
-        "expected_mathlib_entries": 90,
-        "expected_non_mathlib_entries": 13,
-        "require_unified_toolchain": true,
-        "expected_layers": {
-          "L0-universal": 1,
-          "L1-L3-constructive": 48,
-          "L2-continuous": 16,
-          "L3-operator": 4,
-          "bridges-domain": 32,
-          "bridges-legacy": 2
-        }
-      }
-    }
-  },
-  "deleted_shell_inventory": {
-    "shell_directories": [
+  "rule2_note": "All 19 verified 0-declaration compat-alias forwarding shells were retired in M5 (Rule 4); zero-hit unmapped modules remain untouched as unmapped_yet per Rule 2.",
+  "retired_shell_summary": {
+    "shell_directories_deleted": [
       "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/",
       "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/",
       "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/",
       "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/"
     ],
-    "shell_modules_count": 19,
-    "deleted_lean_files_count": 23,
-    "deleted_files_total": 65,
-    "by_directory": {
-      "observational-fidelity": {
-        "total_files": 4,
-        "lean_files": 1,
-        "checker_files": 1,
-        "receipt_files": 1
-      },
-      "finite-prob-krylov": {
-        "total_files": 4,
-        "lean_files": 1,
-        "checker_files": 1,
-        "receipt_files": 1
-      },
-      "pass-through": {
-        "total_files": 6,
-        "lean_files": 4,
-        "checker_files": 1,
-        "receipt_files": 1
-      },
-      "layer-joins": {
-        "total_files": 51,
-        "lean_files": 17,
-        "checker_files": 16,
-        "receipt_files": 16
-      }
-    },
-    "deleted_lean_files": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/ContinualWeightFlow.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean"
+    "shell_lake_libs_removed": [
+      "FiniteProbKrylov",
+      "ObservationalFidelity",
+      "LayerJoins",
+      "PassThrough"
     ],
-    "deleted_all_files": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/lean-toolchain",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/lean-toolchain",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/ContinualWeightFlow.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/OperationalDichotomy.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough/WaldChernoffBridge.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/lean-toolchain",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json"
+    "shell_modules_retired_count": 19,
+    "deleted_shell_dirs_remaining": [],
+    "retired_shells": [
+      {
+        "module": "FiniteProbKrylov",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
+        "canonical_import": "ProbabilityCore.FiniteProbKrylov",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+        "preserved_namespaces": [
+          "FiniteProb",
+          "FiniteKrylov",
+          "ProbabilityCore"
+        ]
+      },
+      {
+        "module": "ObservationalFidelity",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
+        "canonical_import": "ObservationalChannels.ObservationalFidelity",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+        "preserved_namespaces": [
+          "ObservationalFidelity"
+        ]
+      },
+      {
+        "module": "PassThrough",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+        "canonical_import": "RealDynamics.OperationalDichotomy",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "preserved_namespaces": [
+          "PassThrough"
+        ]
+      },
+      {
+        "module": "LayerJoins.SureSafety",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
+        "canonical_import": "ObservationalChannels.SureSafety",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.SharpCompatibility",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+        "canonical_import": "QuantumOperatorLayer.SharpCompatibility",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ContextJoin",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
+        "canonical_import": "QuantumOperatorLayer.ContextJoin",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DiagonalImage",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
+        "canonical_import": "QuantumOperatorLayer.DiagonalImage",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ClassicalFamilies",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+        "canonical_import": "QuantumOperatorLayer.ClassicalFamilies",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.PairwiseTables",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
+        "canonical_import": "OperationalSpace.Cones.PairwiseTables",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.GeneratedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.GeneratedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.FiniteSeparation",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
+        "canonical_import": "OperationalSpace.Cones.FiniteSeparation",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.FinitelyGeneratedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.FinitelyGeneratedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DualClosed",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
+        "canonical_import": "OperationalSpace.Cones.DualClosed",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ClosedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.ClosedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DiscCone",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
+        "canonical_import": "OperationalSpace.Cones.DiscCone",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.QuantumCone",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
+        "canonical_import": "QuantumOperatorLayer.QuantumCone",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.PauliCompatibility",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+        "canonical_import": "QuantumOperatorLayer.PauliCompatibility",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.Dephasing",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+        "canonical_import": "QuantumOperatorLayer.Dephasing",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.GlobalTables",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+        "canonical_import": "QuantumOperatorLayer.GlobalTables",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      }
     ]
   },
-  "shells": [
-    {
-      "module": "FiniteProbKrylov",
-      "layer": "L2-continuous",
-      "package": "BecomingMath",
-      "mathlib": true,
-      "record": "finite-probability-and-krylov-foundation",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
-      "canonical_import": "ProbabilityCore.FiniteProbKrylov",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "FiniteProb",
-        "FiniteKrylov",
-        "ProbabilityCore"
-      ]
+  "live_post_m5_state": {
+    "active_periphery_modules": 111,
+    "active_mathlib_modules": 96,
+    "active_non_mathlib_modules": 15,
+    "compat_alias_modules_remaining": 0,
+    "lakefile_lean_libs": 108,
+    "active_layers": {
+      "L0-universal": 1,
+      "L1-L3-constructive": 53,
+      "L2-continuous": 16,
+      "L3-operator": 4,
+      "bridges-domain": 35,
+      "bridges-legacy": 2
     },
-    {
-      "module": "ObservationalFidelity",
-      "layer": "L2-continuous",
-      "package": "BecomingMath",
-      "mathlib": true,
-      "record": "observational-fidelity-and-multi-regime-error",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "canonical_import": "ObservationalChannels.ObservationalFidelity",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "ObservationalFidelity"
-      ]
-    },
-    {
-      "module": "PassThrough",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "mathlib": true,
-      "record": "universal-process-kernel-and-classicality-separations",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
-      "canonical_import": "RealDynamics.OperationalDichotomy",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "PassThrough"
-      ]
-    },
-    {
-      "module": "LayerJoins.SureSafety",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "joins-between-the-layers",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
-      "canonical_import": "ObservationalChannels.SureSafety",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.SharpCompatibility",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "joins-between-the-layers",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "canonical_import": "QuantumOperatorLayer.SharpCompatibility",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.ContextJoin",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "joins-between-the-layers",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-      "canonical_import": "QuantumOperatorLayer.ContextJoin",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.DiagonalImage",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "joins-between-the-layers",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-      "canonical_import": "QuantumOperatorLayer.DiagonalImage",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.ClassicalFamilies",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "joins-between-the-layers",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "canonical_import": "QuantumOperatorLayer.ClassicalFamilies",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.PairwiseTables",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
-      "canonical_import": "OperationalSpace.Cones.PairwiseTables",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.GeneratedCones",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
-      "canonical_import": "OperationalSpace.Cones.GeneratedCones",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.FiniteSeparation",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
-      "canonical_import": "OperationalSpace.Cones.FiniteSeparation",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.FinitelyGeneratedCones",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
-      "canonical_import": "OperationalSpace.Cones.FinitelyGeneratedCones",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.DualClosed",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
-      "canonical_import": "OperationalSpace.Cones.DualClosed",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.ClosedCones",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
-      "canonical_import": "OperationalSpace.Cones.ClosedCones",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.DiscCone",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
-      "canonical_import": "OperationalSpace.Cones.DiscCone",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.QuantumCone",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "pairwise-tables-and-independent-generating-points",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
-      "canonical_import": "QuantumOperatorLayer.QuantumCone",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.PauliCompatibility",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "dephasing-image-and-effect-compatibility",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
-      "canonical_import": "QuantumOperatorLayer.PauliCompatibility",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.Dephasing",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "dephasing-image-and-effect-compatibility",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
-      "canonical_import": "QuantumOperatorLayer.Dephasing",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
-    },
-    {
-      "module": "LayerJoins.GlobalTables",
-      "layer": "L3-operator",
-      "package": "BecomingQuantum",
-      "mathlib": true,
-      "record": "one-picture-across-contexts",
-      "shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
-      "shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
-      "canonical_import": "QuantumOperatorLayer.GlobalTables",
-      "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
-      "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
-      "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
-      "shell_declaration_count": 0,
-      "preserved_namespaces": [
-        "LayerJoins"
-      ]
+    "foundation_freeze_count_mode": "dynamic",
+    "foundation_freeze_floor_ok": true,
+    "historical_subtraction_report_baseline": {
+      "before": 121,
+      "after": 102,
+      "delta": -19
     }
-  ],
-  "record_canonicalization_targets": {
-    "total_live_records_scanned": 767,
-    "records_requiring_path_canonicalization_count": 7,
-    "records_prose_or_preserved_namespace_only_count": 11,
-    "records_prose_or_preserved_namespace_only": [
-      "theories/becoming/results/records/evaluative-independence-universal.json",
-      "theories/becoming/results/records/finite-mode-survival-distinguishability.json",
-      "theories/becoming/results/records/generative-viability-core.json",
-      "theories/becoming/results/records/open-concern.json",
-      "theories/becoming/results/records/open-ontology-and-scale-condensation.json",
-      "theories/becoming/results/records/oplax-history-comparison-and-relational-loss.json",
-      "theories/becoming/results/records/quantitative-transfer-of-four-guard-failure-regimes.json",
-      "theories/becoming/results/records/quantum-operator-layer-three-layer-architecture.json",
-      "theories/becoming/results/records/scale-irreducibility-hierarchy.json",
-      "theories/becoming/results/records/unified-structural-axes-and-scale-renormalization.json",
-      "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.json"
-    ],
-    "targets": [
-      {
-        "id": "dephasing-image-and-effect-compatibility",
-        "rewritten_field_count": 13,
-        "dropped_shell_proof_bindings_count": 4,
-        "retained_canonical_proof_bindings_count": 4,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean"
-          },
-          {
-            "field": "references[4].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[5].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[6].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean"
-          },
-          {
-            "field": "references[7].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[8].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[9].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean"
-          },
-          {
-            "field": "references[10].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[11].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean"
-        ],
-        "path": "theories/becoming/results/records/dephasing-image-and-effect-compatibility.json"
-      },
-      {
-        "id": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
-        "rewritten_field_count": 3,
-        "dropped_shell_proof_bindings_count": 1,
-        "retained_canonical_proof_bindings_count": 5,
-        "rewritten_fields": [
-          {
-            "field": "dependencies[1].interface.evidence",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
-          },
-          {
-            "field": "references[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
-          },
-          {
-            "field": "references[7].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean"
-        ],
-        "path": "theories/becoming/results/records/every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root.json"
-      },
-      {
-        "id": "finite-probability-and-krylov-foundation",
-        "rewritten_field_count": 5,
-        "dropped_shell_proof_bindings_count": 1,
-        "retained_canonical_proof_bindings_count": 1,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean"
-          },
-          {
-            "field": "counterexamples[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py"
-          },
-          {
-            "field": "references[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean"
-        ],
-        "path": "theories/becoming/results/records/finite-probability-and-krylov-foundation.json"
-      },
-      {
-        "id": "joins-between-the-layers",
-        "rewritten_field_count": 21,
-        "dropped_shell_proof_bindings_count": 5,
-        "retained_canonical_proof_bindings_count": 6,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean"
-          },
-          {
-            "field": "counterexamples[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean"
-          },
-          {
-            "field": "counterexamples[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean"
-          },
-          {
-            "field": "counterexamples[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean"
-          },
-          {
-            "field": "counterexamples[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean"
-          },
-          {
-            "field": "references[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean"
-          },
-          {
-            "field": "references[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean"
-          },
-          {
-            "field": "references[4].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean"
-          },
-          {
-            "field": "references[5].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean"
-          },
-          {
-            "field": "references[6].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py"
-          },
-          {
-            "field": "references[7].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[8].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[9].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[10].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[11].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json"
-          },
-          {
-            "field": "references[12].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[13].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[14].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          },
-          {
-            "field": "references[15].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean"
-        ],
-        "path": "theories/becoming/results/records/joins-between-the-layers.json"
-      },
-      {
-        "id": "observational-fidelity-and-multi-regime-error",
-        "rewritten_field_count": 5,
-        "dropped_shell_proof_bindings_count": 1,
-        "retained_canonical_proof_bindings_count": 2,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
-          },
-          {
-            "field": "counterexamples[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py"
-          },
-          {
-            "field": "references[4].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean"
-        ],
-        "path": "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.json"
-      },
-      {
-        "id": "one-picture-across-contexts",
-        "rewritten_field_count": 6,
-        "dropped_shell_proof_bindings_count": 1,
-        "retained_canonical_proof_bindings_count": 1,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean"
-          },
-          {
-            "field": "counterexamples[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean"
-          },
-          {
-            "field": "counterexamples[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean"
-        ],
-        "path": "theories/becoming/results/records/one-picture-across-contexts.json"
-      },
-      {
-        "id": "pairwise-tables-and-independent-generating-points",
-        "rewritten_field_count": 33,
-        "dropped_shell_proof_bindings_count": 8,
-        "retained_canonical_proof_bindings_count": 8,
-        "rewritten_fields": [
-          {
-            "field": "canonical_source",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean"
-          },
-          {
-            "field": "counterexamples[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean"
-          },
-          {
-            "field": "counterexamples[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean"
-          },
-          {
-            "field": "counterexamples[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean"
-          },
-          {
-            "field": "counterexamples[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean"
-          },
-          {
-            "field": "counterexamples[4].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean"
-          },
-          {
-            "field": "counterexamples[5].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean"
-          },
-          {
-            "field": "counterexamples[6].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean"
-          },
-          {
-            "field": "counterexamples[7].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean"
-          },
-          {
-            "field": "references[0].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean"
-          },
-          {
-            "field": "references[1].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean"
-          },
-          {
-            "field": "references[2].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean"
-          },
-          {
-            "field": "references[3].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean"
-          },
-          {
-            "field": "references[4].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean"
-          },
-          {
-            "field": "references[5].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean"
-          },
-          {
-            "field": "references[6].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean"
-          },
-          {
-            "field": "references[7].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean"
-          },
-          {
-            "field": "references[8].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[9].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[10].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[11].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[12].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[13].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[14].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py"
-          },
-          {
-            "field": "references[15].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py"
-          },
-          {
-            "field": "references[16].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[17].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[18].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[19].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[20].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[21].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[22].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json"
-          },
-          {
-            "field": "references[23].path",
-            "old": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
-            "new": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json"
-          }
-        ],
-        "dropped_shell_proof_bindings": [
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean"
-        ],
-        "path": "theories/becoming/results/records/pairwise-tables-and-independent-generating-points.json"
-      }
-    ]
   },
-  "paper_migrations": {
-    "paper_files_requiring_path_migration_count": 7,
-    "targets": [
-      {
-        "path": "papers/beyond-prestated-frames/companion/DOSSIER-FORMAL-S1-PT-FS.md",
-        "shell_path_line_numbers": [
-          18
-        ],
-        "shell_path_line_count": 1,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/beyond-prestated-frames/companion/REFEREE-GUIDE.md",
-        "shell_path_line_numbers": [
-          49,
-          50,
-          59
-        ],
-        "shell_path_line_count": 3,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md",
-        "shell_path_line_numbers": [
-          86,
-          248
-        ],
-        "shell_path_line_count": 2,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/knowing-from-within/companion/DOSSIER-EMPIRICAL-AND-COMPANIONS.md",
-        "shell_path_line_numbers": [
-          191
-        ],
-        "shell_path_line_count": 1,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/knowing-from-within/companion/DOSSIER-FORMAL.md",
-        "shell_path_line_numbers": [
-          25,
-          26,
-          27,
-          35,
-          47,
-          89,
-          96,
-          97,
-          219
-        ],
-        "shell_path_line_count": 9,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/knowing-from-within/companion/REFEREE-GUIDE.md",
-        "shell_path_line_numbers": [
-          77,
-          78,
-          79,
-          87,
-          91,
-          152,
-          156,
-          157
-        ],
-        "shell_path_line_count": 8,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      },
-      {
-        "path": "papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md",
-        "shell_path_line_numbers": [
-          27,
-          55,
-          57,
-          59,
-          101
-        ],
-        "shell_path_line_count": 5,
-        "action": "rewrite_shell_paths_to_canonical_mothers"
-      }
+  "canonicalized_targets": {
+    "total_live_records_scanned": 798,
+    "canonicalized_records_count": 7,
+    "canonicalized_records": [
+      "theories/becoming/results/records/dephasing-image-and-effect-compatibility.json",
+      "theories/becoming/results/records/every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root.json",
+      "theories/becoming/results/records/finite-probability-and-krylov-foundation.json",
+      "theories/becoming/results/records/joins-between-the-layers.json",
+      "theories/becoming/results/records/observational-fidelity-and-multi-regime-error.json",
+      "theories/becoming/results/records/one-picture-across-contexts.json",
+      "theories/becoming/results/records/pairwise-tables-and-independent-generating-points.json"
     ],
-    "citation_manifests_checked": [
-      {
-        "path": "papers/beyond-prestated-frames/companion/CITATION-MANIFEST.json",
-        "shell_path_hits": [],
-        "already_canonical": true
-      },
-      {
-        "path": "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
-        "shell_path_hits": [],
-        "already_canonical": true
-      }
+    "affected_papers_count": 7,
+    "affected_papers": [
+      "papers/beyond-prestated-frames/companion/DOSSIER-FORMAL-S1-PT-FS.md",
+      "papers/beyond-prestated-frames/companion/REFEREE-GUIDE.md",
+      "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md",
+      "papers/knowing-from-within/companion/DOSSIER-EMPIRICAL-AND-COMPANIONS.md",
+      "papers/knowing-from-within/companion/DOSSIER-FORMAL.md",
+      "papers/knowing-from-within/companion/REFEREE-GUIDE.md",
+      "papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md"
     ],
-    "verifier_scripts_note": "papers/knowing-from-within/companion/verify_paper_claims.py and papers/beyond-prestated-frames/companion/verify_paper5_claims.py reference preserved Lean namespaces (ObservationalFidelity, LayerJoins, PassThrough) and resolve receipts via CITATION-MANIFEST.json, which already contains 0 shell paths."
-  },
-  "authored_doc_and_zh_front_migrations": {
-    "authored_docs_count": 12,
-    "prose_and_count_docs_count": 4,
-    "zh_editions_refresh_targets": [
-      "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-      "theories/becoming/KERNEL.zh.md",
-      "theories/becoming/topics/CANONICAL-MAP.zh.md",
-      "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md"
+    "non_front_authored_docs_count": 8,
+    "non_front_authored_docs": [
+      "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+      "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+      "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
+      "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md",
+      "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md"
     ],
-    "targets": [
+    "hc1_deferred_front_audit": [
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "tracked_in_zh_editions": false,
         "shell_path_line_numbers": [
           21,
           24,
           47
         ],
-        "shell_path_line_count": 3,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
+        "status": "deferred_to_hc1_train_time"
       },
       {
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "tracked_in_zh_editions": true,
         "shell_path_line_numbers": [
           22,
           25,
           48
         ],
-        "shell_path_line_count": 3,
-        "tracked_in_zh_editions": true,
-        "action": "rewrite_shell_paths_and_active_counts"
+        "status": "deferred_to_hc1_train_time"
       },
       {
         "path": "theories/becoming/KERNEL.md",
-        "shell_path_line_numbers": [
-          179
-        ],
-        "shell_path_line_count": 1,
         "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
       {
         "path": "theories/becoming/KERNEL.zh.md",
-        "shell_path_line_numbers": [
-          179
-        ],
-        "shell_path_line_count": 1,
         "tracked_in_zh_editions": true,
-        "action": "rewrite_shell_paths_and_active_counts"
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
       },
-      {
-        "path": "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
-        "shell_path_line_numbers": [
-          90
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
-        "shell_path_line_numbers": [
-          84
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
-        "shell_path_line_numbers": [
-          33,
-          53,
-          54,
-          56
-        ],
-        "shell_path_line_count": 4,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md",
-        "shell_path_line_numbers": [
-          33,
-          53,
-          54,
-          56
-        ],
-        "shell_path_line_count": 4,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md",
-        "shell_path_line_numbers": [
-          62
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "shell_path_line_numbers": [
-          90
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
-        "shell_path_line_numbers": [
-          77
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      },
-      {
-        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
-        "shell_path_line_numbers": [
-          376
-        ],
-        "shell_path_line_count": 1,
-        "tracked_in_zh_editions": false,
-        "action": "rewrite_shell_paths_and_active_counts"
-      }
-    ],
-    "prose_and_count_targets": [
       {
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "tracked_in_zh_editions": false,
         "token": "LayerJoins",
         "hit_line_numbers": [
           72
         ],
-        "tracked_in_zh_editions": false,
-        "action": "update_stale_pre_m5_shell_counts_and_lists",
-        "reason": "Stale pre-M5 periphery total count, PassThrough, and 16 LayerJoins.* listing in Step 2 auditor checklist."
+        "status": "deferred_to_hc1_train_time"
       },
       {
         "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+        "tracked_in_zh_editions": true,
         "token": "LayerJoins",
         "hit_line_numbers": [
           74
         ],
-        "tracked_in_zh_editions": true,
-        "action": "update_stale_pre_m5_shell_counts_and_lists",
-        "reason": "Chinese mirror of HUMAN-AUDIT-GUIDE.md Step 2 periphery total count, PassThrough, and 16 LayerJoins.* listing (tracked in zh-editions.json)."
+        "status": "deferred_to_hc1_train_time"
       },
       {
         "path": "theories/becoming/topics/CANONICAL-MAP.md",
-        "token": "LayerJoins",
-        "hit_line_numbers": [
-          150
-        ],
         "tracked_in_zh_editions": false,
-        "action": "update_stale_pre_m5_shell_counts_and_lists",
-        "reason": "Stale pre-M5 Tier-B module count and PassThrough/FiniteProbKrylov/16 LayerJoins.* summary at L150."
+        "token": "LayerJoins",
+        "hit_line_numbers": [],
+        "status": "already_clean"
       },
       {
         "path": "theories/becoming/topics/CANONICAL-MAP.zh.md",
-        "token": "LayerJoins",
-        "hit_line_numbers": [
-          150
-        ],
         "tracked_in_zh_editions": true,
-        "action": "update_stale_pre_m5_shell_counts_and_lists",
-        "reason": "Chinese mirror of CANONICAL-MAP.md Tier-B summary at L150 (tracked in zh-editions.json)."
+        "token": "LayerJoins",
+        "hit_line_numbers": [],
+        "status": "already_clean"
       }
     ]
   },
-  "tool_checker_and_experiment_updates": [
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
-      "category": "lean_package_checker_trap",
-      "action": "remove_retired_shell_paths_from_FROZEN",
-      "details": "Drop 'observational-fidelity/ObservationalFidelity.lean' (L70) and 'layer-joins/LayerJoins' (L72) from FROZEN."
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/test_probability_closure_tampers.py",
-      "category": "lean_package_tamper_mock",
-      "action": "update_mock_import_line",
-      "details": "Update mock string 'AUDIT_IMPORT\\tObservationalFidelity' -> 'AUDIT_IMPORT\\tObservationalChannels.ObservationalFidelity' (L143)."
-    },
-    {
-      "path": "experiments/external-review-kit/tier1_rewire_plan.py",
-      "category": "experiment_audit_script_trap",
-      "action": "update_to_shells_retired_mode_or_archive",
-      "details": "_scan_shell_metadata raises RuntimeError when ObservationalFidelity.lean or FiniteProbKrylov.lean is deleted; update alongside test_tier1_rewire_plan.py (UFOLD1 Trap #3)."
-    },
-    {
-      "path": "experiments/external-review-kit/test_tier1_rewire_plan.py",
-      "category": "experiment_audit_test_trap",
-      "action": "update_alongside_tier1_rewire_plan",
-      "details": "Switch live shell existence test to verify post-M5 shells_retired status and 0 remaining shell imports."
-    },
-    {
-      "path": "experiments/cognitive-grammar-dissection/mathlib_host_bridge.py",
-      "category": "experiment_host_bridge_receipt_pin",
-      "action": "repoint_receipt_paths_to_canonical_mothers",
-      "details": "Update layer-joins/{pauli-compatibility,dephasing}-verification.json -> quantum-operator-layer/quantum-operator-layer-verification.json and pass-through/pass-through-verification.json -> real-dynamics/real-dynamics-verification.json."
-    },
-    {
-      "path": "experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py",
-      "category": "experiment_host_bridge_test",
-      "action": "repoint_tamper_source_path",
-      "details": "Update L99 layer-joins/LayerJoins/PauliCompatibility.lean -> quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean."
-    },
-    {
-      "path": "experiments/cognitive-grammar-dissection/full_set_125_v4_dissection.json",
-      "category": "experiment_host_bridge_artifact",
-      "action": "regenerate_or_repoint_receipt_paths",
-      "details": "Refresh alongside full_set_125_dissection.json and host_bridge_receipt.json after mathlib_host_bridge.py repoint."
-    },
-    {
-      "path": "experiments/continuous-ontology-lab/check_continuous_ontology_lab.py",
-      "category": "experiment_lab_checker_dir_map",
-      "action": "repoint_retired_passthrough_dir_mapping",
-      "details": "Replace L79 `\"PassThrough\": LEAN_ROOT / \"pass-through\"` with `\"RealDynamics\": LEAN_ROOT / \"real-dynamics\"` (dir deleted in M5)."
-    },
-    {
-      "path": "experiments/wall3-fixed-point/wall3_glyph_algebra.json",
-      "category": "wall3_prc10_coordinated",
-      "action": "repoint_domain_module_with_hc1_prc10",
-      "details": "Coordinate with PRC10/HC1: update L1338 'layer-joins/LayerJoins/Dephasing.lean' -> 'quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean' and run verify_wall3_fixed_point.py --write-census on lakefile.toml change (HC1 Gate #6)."
-    },
-    {
-      "path": "tools/research/tests/test_foundation_freeze.py",
-      "category": "repo_gate_test",
-      "action": "update_tier_b_floor_from_120_to_103",
-      "details": "Update L341 self.assertGreaterEqual(live_total, 120) -> 103 in lockstep with _process/FOUNDATION-FREEZE-v1.json."
-    },
-    {
-      "path": "tools/research/architecture_map.py",
-      "category": "diagram_prose_optional",
-      "action": "optional_label_refresh",
-      "details": "No shell file paths; optional SVG label cleanup from FiniteProbKrylov/ObservationalFidelity to ProbabilityCore/ObservationalChannels."
-    },
-    {
-      "path": "tools/research/daoli_glyph_dag.py",
-      "category": "diagram_prose_optional",
-      "action": "keep_L473_denylist_optional_L1945_label",
-      "details": "Keep L473 FORBIDDEN_CORE_IMPORTS intact; optional L1945 Mermaid label cleanup removing LayerJoins."
-    }
-  ],
   "preserved_negative_fixtures": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
@@ -1661,109 +479,458 @@
       "verified_present": true,
       "action": "preserve_intact_negative_guard",
       "reason": "FORBIDDEN_ZERO_AXIOM_PREFIXES denylist (keep intact)."
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/test_tier1_unified_spine_tampers.py",
+      "token": "\"import ObservationalFidelity\", \"import FiniteProbKrylov\"",
+      "verified_present": true,
+      "action": "preserve_intact_negative_guard",
+      "reason": "Retired compatibility shell negative tamper guard in Tier1UnifiedSpine (keep intact)."
     }
   ],
-  "ufold1_traps": [
-    {
-      "trap": "UFOLD1-1_crypto_closure_FROZEN",
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
-      "resolution": "Drop both 'observational-fidelity/ObservationalFidelity.lean' (L70) and 'layer-joins/LayerJoins' (L72) from FROZEN."
-    },
-    {
-      "trap": "UFOLD1-2_layer_joins_umbrella_wrapper",
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
-      "resolution": "Deleted atomically as part of removing layer-joins/ (all 17 .lean files + 16 checkers + 16 receipts + README + lean-toolchain = 51 files)."
-    },
-    {
-      "trap": "UFOLD1-3_tier1_rewire_plan_disk_assertion",
-      "path": "experiments/external-review-kit/tier1_rewire_plan.py",
-      "resolution": "Update _scan_shell_metadata & test_tier1_rewire_plan.py to post-M5 shells_retired archival state before deleting shell files."
-    },
-    {
-      "trap": "UFOLD1-4_preserve_l1_negative_tamper_fixtures",
-      "paths": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/check_alignment_frontiers.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/check_info_theory_closure.py",
-        "tools/research/tests/test_universal_kernel_tampers.py",
-        "tools/research/daoli_glyph_dag.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/check_open_frontier.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py"
-      ],
-      "resolution": "Keep all 12 L1 negative tamper/denylist fixtures intact; never delete negative guards."
-    }
-  ],
-  "hc1_coupled_gates": [
-    {
-      "gate": "HC1-1_foundation_freeze_tier_b_floor",
-      "status": "patch_required_atomically",
-      "detail": "_process/FOUNDATION-FREEZE-v1.json bar_3.tier_b has count_mode='at_least' floor 120 total / 107 Mathlib; retiring 19 shells moves live HEAD 122 -> 103 total and 109 -> 90 Mathlib. Update FOUNDATION-FREEZE-v1.json + test_foundation_freeze.py:341 atomically."
-    },
-    {
-      "gate": "HC1-2_atomic_four_way_manifest_removal",
-      "status": "verified_in_tempdir_dry_run",
-      "detail": "Remove 4 [[lean_lib]] blocks from lakefile.toml, 19 compat-alias entries from periphery-manifest.json, and 4 lake_libs + 19 modules + compat_alias_modules from lean-architecture.json in one atomic commit."
-    },
-    {
-      "gate": "HC1-3_grandfathered_admission_card_ratchet",
-      "status": "already_cleared_zero_stale",
-      "detail": "GRANDFATHERED_ADMISSION_CARD_MODULES was already ratcheted 38 -> 22 in commit 108672aeae when role=='compat-alias' was excluded from Gate 4; intersection with the 19 shells is 0, so live ratchet holds cleanly at 22 -> 22 with 0 stale entries."
-    },
-    {
-      "gate": "HC1-4_live_records_strict_fresh",
-      "status": "patch_required_for_7_of_767_records",
-      "detail": "Scanned all 767 live records: exactly 7 cite shell .lean/checker/receipt paths (and already carry canonical mother proof_bindings side-by-side); 11 additional records mention preserved Lean namespaces/prose only and require no path migration."
-    },
-    {
-      "gate": "HC1-5_en_zh_fronts_and_zh_editions",
-      "status": "patch_required_plus_zh_fronts_refresh",
-      "detail": "Update 12 shell-path authored docs + 4 stale count/prose fronts (HUMAN-AUDIT-GUIDE & CANONICAL-MAP EN/ZH); run tools/research/zh_fronts.py --revised on theories/becoming/ALIGNMENT-FOUNDATION.zh.md, theories/becoming/KERNEL.zh.md, theories/becoming/topics/CANONICAL-MAP.zh.md, theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md to refresh _process/navigation/zh-editions.json."
-    },
-    {
-      "gate": "HC1-6_wall3_census_refresh",
-      "status": "coordinate_with_hc1_prc10",
-      "detail": "Because lakefile.toml changes (104 -> 100 libs), HC1 runs verify_wall3_fixed_point.py --write-census at train time (PRC10 owns experiments/wall3-fixed-point/)."
-    }
-  ],
-  "post_cutover_commands": [
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest tools.research.tests.test_lean_manifest_sync tools.research.tests.test_anti_drift_gates tools.research.tests.test_foundation_freeze -v",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/check_periphery.py --check-stale --check-tampers",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/check_foundation_freeze.py",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research render",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research check --strict-fresh",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.research.research links",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --revised theories/becoming/ALIGNMENT-FOUNDATION.zh.md theories/becoming/KERNEL.zh.md theories/becoming/topics/CANONICAL-MAP.zh.md theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wall3-fixed-point/verify_wall3_fixed_point.py --write-census",
-    "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/cognitive-grammar-dissection/test_mathlib_host_bridge.py experiments/external-review-kit/test_tier1_rewire_plan.py -v"
-  ],
-  "tempdir_dry_run": {
-    "mode": "isolated_tempdir_atomic_simulation",
+  "post_m5_verification": {
+    "mode": "post_m5_shells_retired",
     "exact_lean_invocations": 0,
     "dot_lake_copied": false,
     "repo_working_tree_untouched": true,
-    "staged_shell_files_deleted": 65,
-    "staged_active_lean_files": 1154,
-    "ufold1_mode": "pre_ufold1",
-    "ufold1_rewires_applied": 11,
-    "ufold1_already_rewired": 0,
-    "ed_checker_rewired_in_sim": true,
     "deleted_shell_dirs_remaining": [],
+    "canonical_mother_target_errors": [],
+    "compat_alias_entries_remaining": [],
+    "arch_compat_alias_remaining": {},
+    "total_live_records_scanned": 798,
     "leftover_record_shell_paths": [],
     "record_binding_errors": [],
     "leftover_paper_shell_paths": [],
-    "leftover_doc_shell_paths": [],
+    "citation_manifests_checked": [
+      {
+        "path": "papers/beyond-prestated-frames/companion/CITATION-MANIFEST.json",
+        "shell_path_hits": [],
+        "already_canonical": true
+      },
+      {
+        "path": "papers/knowing-from-within/companion/CITATION-MANIFEST.json",
+        "shell_path_hits": [],
+        "already_canonical": true
+      }
+    ],
+    "leftover_non_front_doc_shell_paths": [],
+    "hc1_deferred_front_audit": [
+      {
+        "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "tracked_in_zh_editions": false,
+        "shell_path_line_numbers": [
+          21,
+          24,
+          47
+        ],
+        "status": "deferred_to_hc1_train_time"
+      },
+      {
+        "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "tracked_in_zh_editions": true,
+        "shell_path_line_numbers": [
+          22,
+          25,
+          48
+        ],
+        "status": "deferred_to_hc1_train_time"
+      },
+      {
+        "path": "theories/becoming/KERNEL.md",
+        "tracked_in_zh_editions": false,
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
+      },
+      {
+        "path": "theories/becoming/KERNEL.zh.md",
+        "tracked_in_zh_editions": true,
+        "shell_path_line_numbers": [],
+        "status": "already_clean_post_cs4"
+      },
+      {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+        "tracked_in_zh_editions": false,
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          72
+        ],
+        "status": "deferred_to_hc1_train_time"
+      },
+      {
+        "path": "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
+        "tracked_in_zh_editions": true,
+        "token": "LayerJoins",
+        "hit_line_numbers": [
+          74
+        ],
+        "status": "deferred_to_hc1_train_time"
+      },
+      {
+        "path": "theories/becoming/topics/CANONICAL-MAP.md",
+        "tracked_in_zh_editions": false,
+        "token": "LayerJoins",
+        "hit_line_numbers": [],
+        "status": "already_clean"
+      },
+      {
+        "path": "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "tracked_in_zh_editions": true,
+        "token": "LayerJoins",
+        "hit_line_numbers": [],
+        "status": "already_clean"
+      }
+    ],
     "leftover_script_shell_paths": [],
-    "preserved_negative_fixtures_count": 12,
+    "preserved_negative_fixtures_count": 13,
     "preserved_negative_fixtures_missing": [],
     "l1_negative_tamper_fixtures_preserved": true,
+    "preserved_negative_fixtures": [
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
+        "token": "import ObservationalFidelity",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1 negative tamper fixture asserting L1 rejects L2 imports (UFOLD1 Trap #4: keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",
+        "token": "\"ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1_FORBIDDEN_IMPORTS denylist blocking both ObservationalFidelity and ObservationalChannels (UFOLD1 Trap #4: keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/check_alignment_frontiers.py",
+        "token": "\"ObservationalFidelity\", \"FiniteProbKrylov\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "Active anti-compat-alias guard banning shell imports in AlignmentFrontiers (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/check_info_theory_closure.py",
+        "token": "\"ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1 negative forbidden-import denylist (keep intact)."
+      },
+      {
+        "path": "tools/research/tests/test_universal_kernel_tampers.py",
+        "token": "\"import ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "Downward-inversion negative test asserting L0-universal base excludes L2 imports (keep intact)."
+      },
+      {
+        "path": "tools/research/daoli_glyph_dag.py",
+        "token": "\"PassThrough\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "FORBIDDEN_CORE_IMPORTS negative denylist preventing Init-only core from importing Mathlib shells (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
+        "token": "\"LayerJoins\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1_FORBIDDEN_IMPORTS denylist preventing L1 core from importing LayerJoins (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/check_frontier_b.py",
+        "token": "\"PassThrough\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1 forbidden-import denylist preventing zero-axiom FrontierB core from importing PassThrough (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/check_open_frontier.py",
+        "token": "\"PassThrough\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "ISOLATION_RULES zero_axiom_forbidden_prefixes denylist (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/check_symbolic_flow.py",
+        "token": "\"ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "L1 zero-axiom forbidden-import denylist (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
+        "token": "\"ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "FORBIDDEN_L1_PREFIXES denylist (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/check_human_ai_colearning.py",
+        "token": "\"ObservationalFidelity\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "FORBIDDEN_ZERO_AXIOM_PREFIXES denylist (keep intact)."
+      },
+      {
+        "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/test_tier1_unified_spine_tampers.py",
+        "token": "\"import ObservationalFidelity\", \"import FiniteProbKrylov\"",
+        "verified_present": true,
+        "action": "preserve_intact_negative_guard",
+        "reason": "Retired compatibility shell negative tamper guard in Tier1UnifiedSpine (keep intact)."
+      }
+    ],
+    "retired_shells": [
+      {
+        "module": "FiniteProbKrylov",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/check_finite_prob_krylov.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/finite-prob-krylov-verification.json",
+        "canonical_import": "ProbabilityCore.FiniteProbKrylov",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/check_probability_core.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
+        "preserved_namespaces": [
+          "FiniteProb",
+          "FiniteKrylov",
+          "ProbabilityCore"
+        ]
+      },
+      {
+        "module": "ObservationalFidelity",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
+        "canonical_import": "ObservationalChannels.ObservationalFidelity",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+        "preserved_namespaces": [
+          "ObservationalFidelity"
+        ]
+      },
+      {
+        "module": "PassThrough",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/PassThrough.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/check_pass_through.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/pass-through/pass-through-verification.json",
+        "canonical_import": "RealDynamics.OperationalDichotomy",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+        "preserved_namespaces": [
+          "PassThrough"
+        ]
+      },
+      {
+        "module": "LayerJoins.SureSafety",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
+        "canonical_import": "ObservationalChannels.SureSafety",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.SharpCompatibility",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+        "canonical_import": "QuantumOperatorLayer.SharpCompatibility",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ContextJoin",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
+        "canonical_import": "QuantumOperatorLayer.ContextJoin",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DiagonalImage",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
+        "canonical_import": "QuantumOperatorLayer.DiagonalImage",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ClassicalFamilies",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+        "canonical_import": "QuantumOperatorLayer.ClassicalFamilies",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.PairwiseTables",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
+        "canonical_import": "OperationalSpace.Cones.PairwiseTables",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.GeneratedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.GeneratedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.FiniteSeparation",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
+        "canonical_import": "OperationalSpace.Cones.FiniteSeparation",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FiniteSeparation.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.FinitelyGeneratedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.FinitelyGeneratedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DualClosed",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
+        "canonical_import": "OperationalSpace.Cones.DualClosed",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DualClosed.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.ClosedCones",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
+        "canonical_import": "OperationalSpace.Cones.ClosedCones",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.DiscCone",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
+        "canonical_import": "OperationalSpace.Cones.DiscCone",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.QuantumCone",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
+        "canonical_import": "QuantumOperatorLayer.QuantumCone",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.PauliCompatibility",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
+        "canonical_import": "QuantumOperatorLayer.PauliCompatibility",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.Dephasing",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
+        "canonical_import": "QuantumOperatorLayer.Dephasing",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      },
+      {
+        "module": "LayerJoins.GlobalTables",
+        "retired_shell_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+        "retired_shell_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
+        "retired_shell_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
+        "canonical_import": "QuantumOperatorLayer.GlobalTables",
+        "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
+        "canonical_checker": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
+        "canonical_receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
+        "preserved_namespaces": [
+          "LayerJoins"
+        ]
+      }
+    ],
     "manifest_sync": {
-      "lake_libs_count": 100,
-      "manifest_modules_count": 103,
+      "lake_libs_count": 108,
+      "manifest_modules_count": 111,
       "orphan_shell_libs_in_lakefile": [],
       "orphan_shell_entries_in_architecture": [],
       "missing_from_arch": [],
@@ -1771,7 +938,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1154,
+      "scanned_active_lean_files": 1201,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []
@@ -1785,17 +952,19 @@
       "passed": true
     },
     "foundation_freeze_tier_b": {
-      "active_total": 103,
-      "active_mathlib": 90,
-      "active_non_mathlib": 13,
+      "count_mode": "dynamic",
+      "active_total": 111,
+      "active_mathlib": 96,
+      "active_non_mathlib": 15,
       "active_layers": {
         "L0-universal": 1,
-        "L1-L3-constructive": 48,
+        "L1-L3-constructive": 53,
         "L2-continuous": 16,
         "L3-operator": 4,
-        "bridges-domain": 32,
+        "bridges-domain": 35,
         "bridges-legacy": 2
       },
+      "missing_required_mother_modules": [],
       "floor_ok": true
     },
     "all_invariants_passed": true

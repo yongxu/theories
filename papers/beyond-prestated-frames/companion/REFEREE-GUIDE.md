@@ -39,15 +39,14 @@ From `experiments/integrated-correction/general-framework/generative-basis/lean/
 cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean
 
 # Direct Lean 4 build
-lake +leanprover/lean4:v4.30.0-rc2 build ResourceSpectrum Becoming PassThrough OperationalSpace ConstructiveSynthesis
+lake +leanprover/lean4:v4.30.0-rc2 build ResourceSpectrum Becoming RealDynamics OperationalSpace ConstructiveSynthesis
 
 # Re-run JSON verification checkers without mutating the repo (BECOMING_OUT=/tmp/referee-out)
 BECOMING_OUT=/tmp/referee-out python3 -B -O resource-spectrum/check_resource_spectrum.py
 python3 -B -O resource-spectrum/test_resource_spectrum_tampers.py
 
 BECOMING_OUT=/tmp/referee-out python3 -B -O becoming/check_becoming.py
-BECOMING_OUT=/tmp/referee-out python3 -B -O pass-through/check_pass_through.py
-python3 -B -O pass-through/test_pass_through_tampers.py -v
+BECOMING_OUT=/tmp/referee-out python3 -B -O real-dynamics/check_real_dynamics.py
 BECOMING_OUT=/tmp/referee-out python3 -B -O operational-space/check_operational_space.py
 BECOMING_OUT=/tmp/referee-out python3 -B -O constructive-synthesis/check_constructive_synthesis.py
 ```
@@ -56,7 +55,7 @@ BECOMING_OUT=/tmp/referee-out python3 -B -O constructive-synthesis/check_constru
 |---|---|---|---|
 | **`FS1`: `ResourceSpectrum`** | `resource-spectrum/resource-spectrum-verification.json` (`20261202T180027.804576Z`) | `153/153` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`); `CancellativeResourceOrder` (alias `ResourceOrder`) / `GluingTree` `[]` |
 | **`FS2` + `PT1` + `S1B`–`S1D` + Core `Becoming.*`** | `becoming/becoming-verification.json` (`20261202T164633.825741Z`) | `605/605` | Strictly `[]` (`0` authored axioms, `Init`-only; includes `CatalyticOpenComposition`, `OpenSiteCapDiscovery`, `FinitePrefixFirewall`, `DeadlineCore`, `Flow`, `StockFlowCore`) |
-| **`PT1`: `PassThrough.*`** | `pass-through/pass-through-verification.json` (`20261202T180027.946021Z`) | `192/192` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`), `3/3` tamper tests |
+| **`PT1`: `PassThrough.*`** | `real-dynamics/real-dynamics-verification.json` (`20261202T180027.946021Z`) | `192/192` | `Std 3` (`Classical.choice`, `Quot.sound`, `propext`), `3/3` tamper tests |
 | **`OperationalSpace` + `S1A`** | `operational-space/operational-space-verification.json` (`20261202T172559.408501Z`) | `220/220` | `Std 3` (`CommutingBroadcast` `2835` L / `66` decls: sufficiency `#L145`, Barnum necessity `#L2755,#L2810,#L2821`; `QuantumL3`, `ClassicalL2`, `WillemsDissipative`) |
 | **`ConstructiveSynthesis`** | `constructive-synthesis/constructive-synthesis-verification.json` (`20261202T175315.375986Z`) | `213/213` | `ReflectiveCaptureAndOpenFuture` `[]`; Mathlib modules `Std 3` |
 

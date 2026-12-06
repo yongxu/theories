@@ -15,7 +15,7 @@ Board row SX, claimed 30 November 2026 at Ren's word "Prove the general base-nor
 
 ## Round 4 · The quantum cone
 
-[QuantumCone.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean) checks dual closure by testing Hermitian matrices against rank-one positive matrices. An upper bound on the spectrum of a functional’s Hermitian representative bounds its value on every positive matrix by a multiple of the trace. The general theorem therefore applies. Together with row LJ’s criterion for all quantum effects to be pairwise compatible, it gives a cone- and unit-preserving classical equivalence exactly when the finite index type has at most one element, including the empty type. The module was independently read against the [fourth-round brief](BRIEF5.md).
+[QuantumCone.lean](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean) checks dual closure by testing Hermitian matrices against rank-one positive matrices. An upper bound on the spectrum of a functional’s Hermitian representative bounds its value on every positive matrix by a multiple of the trace. The general theorem therefore applies. Together with row LJ’s criterion for all quantum effects to be pairwise compatible, it gives a cone- and unit-preserving classical equivalence exactly when the finite index type has at most one element, including the empty type. The module was independently read against the [fourth-round brief](BRIEF5.md).
 
 ## How the hard direction goes
 

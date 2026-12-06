@@ -68,13 +68,13 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "detail": {
         "en": "On one point, Specker’s three pair tables can each give opposite Boolean answers with certainty and still give a fair marginal for every box. Every complete assignment agrees on some pair. Thus dropping sharpness from the finite classical theorem makes its conclusion fail."
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "detail": {
         "en": "For three Boolean boxes, a global table forces the three pairwise agreement probabilities to sum to at least one. Give each equal pair entry weight 1/10 and each unequal entry 2/5. Every entry has positive weight, but the three agreement probabilities sum to 3/5, ruling out a global table."
       }
@@ -94,7 +94,7 @@
   "correspondence": {
     "en": "The rankings result is a separate calculation on six strict orders. Interpreting observed comparisons as draws from one distribution of orders requires evidence about how they were obtained."
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
   "aliases": [
     "LayerJoins.GlobalTables.hasGlobalTable_of_sharp",
     "LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal",
@@ -117,20 +117,9 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "role": "proof",
-      "sha256": "957a1a5f2cb0b8bda5aad60850b548a5660b4e02d8219994a31973ad7168abe3",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "9306b2b4de082812d0f89b248580fa11d79f1afea88869fcc8cfcd205800ec54"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
-      "role": "receipt",
-      "sha256": "cf50a8f75e1ede68a4ee247a2a84a8d4715427479fa543ebc2082e36deb3b55e"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md",
@@ -165,13 +154,6 @@
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.GlobalTables",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
