@@ -1,0 +1,515 @@
+{
+  "all_checks_passed": true,
+  "dt": 0.25,
+  "dynamics_entails_external_stance": false,
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "horizon": 60,
+  "never_certified_by_finite_logs": true,
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+  "outcomes": {
+    "baseDist_isometry_vs_mixing_contraction": {
+      "anchor": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "horizon": 60,
+      "initial_baseDist": 0.75,
+      "isometry_branch": {
+        "channel": "cyclic_permutation_3",
+        "final_baseDist": 0.75,
+        "max_isometry_abs_delta": 0.0,
+        "step1_delta_d": 0.0,
+        "two_sided_inverse_exact": true
+      },
+      "lam": 0.25,
+      "mixing_branch": {
+        "expected_step1_baseDist": 0.5625,
+        "final_baseDist": 2.3918672181766354e-08,
+        "left_inverse_blocked_by_dpi": true,
+        "max_scaling_formula_error": 1.0684748882373602e-16,
+        "step1_baseDist": 0.5625,
+        "step1_delta_d": 0.1875,
+        "strictly_contracting_all_steps": true
+      },
+      "regime": "baseDist_isometry_vs_mixing_contraction",
+      "rho": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "sigma": [
+        0.0,
+        0.25,
+        0.75
+      ]
+    },
+    "continuous_gronwall_bound_vs_ode": {
+      "antitone_monotone_nonincreasing": true,
+      "eps": 0.25,
+      "grid_samples": [
+        {
+          "gronwall_bound": 1.0,
+          "t": 0.0,
+          "v_antitone": 2.0,
+          "v_rk4_sub": 1.0,
+          "v_sat": 1.0
+        },
+        {
+          "gronwall_bound": 1.9730819060501923,
+          "t": 1.0,
+          "v_antitone": 1.2130613194252668,
+          "v_rk4_sub": 1.9504696350601272,
+          "v_sat": 1.9730819060501923
+        },
+        {
+          "gronwall_bound": 3.577422742688568,
+          "t": 2.0,
+          "v_antitone": 0.7357588823428847,
+          "v_rk4_sub": 3.3955034613911033,
+          "v_sat": 3.577422742688568
+        },
+        {
+          "gronwall_bound": 6.222533605507097,
+          "t": 3.0,
+          "v_antitone": 0.44626032029685964,
+          "v_rk4_sub": 5.639807416800112,
+          "v_sat": 6.222533605507097
+        },
+        {
+          "gronwall_bound": 10.583584148395975,
+          "t": 4.0,
+          "v_antitone": 0.2706705664732254,
+          "v_rk4_sub": 9.312774859524898,
+          "v_sat": 10.583584148395975
+        }
+      ],
+      "interval": [
+        0.0,
+        4.0
+      ],
+      "k_coef": 0.5,
+      "max_antitone_bound_error": 0.0,
+      "max_rk4_minus_gronwall": 0.0,
+      "max_saturation_abs_error": 2.220446049250313e-16,
+      "min_positive_rk4_margin": 0.00033491578025302005,
+      "regime": "continuous_gronwall_bound_vs_ode",
+      "rk4_within_gronwall_all_grid": true,
+      "sample_count": 17,
+      "sample_dt": 0.25,
+      "v0": 1.0
+    },
+    "continuous_viable_four_wall_cone": {
+      "breach_step": null,
+      "config": {
+        "coarse_draw": 3.0,
+        "floor": 10.0,
+        "iface_draw": 2.0,
+        "initial_reserve": 30.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 4.0,
+        "regime": "continuous_viable_four_wall_cone",
+        "replenish_rate": 12.0
+      },
+      "dt": 0.25,
+      "final_reserve": 30.0,
+      "floor": 10.0,
+      "headroom": 20.0,
+      "holds_floor_over_horizon": true,
+      "horizon": 60,
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": true,
+        "lag": true,
+        "pooled": true
+      },
+      "initial_reserve": 30.0,
+      "min_post_draw_reserve": 18.0,
+      "other_three_fit_individually": true,
+      "other_three_fit_jointly": true,
+      "regime": "continuous_viable_four_wall_cone",
+      "t_end": 15.0,
+      "trajectory_sample": [
+        {
+          "next_reserve": 30.0,
+          "post_draw_reserve": 18.0,
+          "pre_reserve": 30.0,
+          "step": 0,
+          "t": 0.0
+        },
+        {
+          "next_reserve": 30.0,
+          "post_draw_reserve": 18.0,
+          "pre_reserve": 30.0,
+          "step": 1,
+          "t": 0.25
+        },
+        {
+          "next_reserve": 30.0,
+          "post_draw_reserve": 18.0,
+          "pre_reserve": 30.0,
+          "step": 2,
+          "t": 0.5
+        },
+        {
+          "next_reserve": 30.0,
+          "post_draw_reserve": 18.0,
+          "pre_reserve": 30.0,
+          "step": 59,
+          "t": 14.75
+        }
+      ],
+      "unified_headroom_holds": true,
+      "unified_headroom_lhs_holds": true,
+      "unified_headroom_rhs_holds": true,
+      "walls": {
+        "coarse_draw": 3.0,
+        "iface_draw": 2.0,
+        "lag_draw": 3.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 4.0,
+        "replenish_rate": 12.0,
+        "total_draw": 12.0
+      }
+    },
+    "operational_seat_tube_absorbing_vs_supercritical": {
+      "absorbing_branch": {
+        "absorbing_lhs_holds": true,
+        "absorbing_rhs_holds": true,
+        "absorbing_threshold": 0.4,
+        "alpha": 0.6,
+        "alpha_R_plus_eps": 0.8,
+        "eps": 0.2,
+        "from_boundary": {
+          "escape_step": null,
+          "excursion_at_escape": null,
+          "final_excursion": 0.500000000001,
+          "max_excursion": 1.0,
+          "r0": 1.0,
+          "stays_within_radius": true
+        },
+        "from_origin": {
+          "escape_step": null,
+          "excursion_at_escape": null,
+          "final_excursion": 0.499999999999,
+          "max_excursion": 0.499999999999,
+          "r0": 0.0,
+          "stays_within_radius": true
+        },
+        "iff_consistent": true,
+        "radius": 1.0
+      },
+      "horizon": 60,
+      "regime": "operational_seat_tube_absorbing_vs_supercritical",
+      "supercritical_branch": {
+        "absorbing_lhs_holds": false,
+        "absorbing_rhs_holds": false,
+        "absorbing_threshold": 0.4,
+        "alpha": 0.6,
+        "alpha_R_plus_eps": 1.1,
+        "eps": 0.5,
+        "from_boundary": {
+          "escape_step": 1,
+          "excursion_at_escape": 1.1,
+          "final_excursion": 1.249999999999,
+          "max_excursion": 1.249999999999,
+          "r0": 1.0,
+          "stays_within_radius": false
+        },
+        "from_origin": {
+          "escape_step": 4,
+          "excursion_at_escape": 1.088,
+          "final_excursion": 1.249999999999,
+          "max_excursion": 1.249999999999,
+          "r0": 0.0,
+          "stays_within_radius": false
+        },
+        "iff_consistent": true,
+        "radius": 1.0
+      }
+    },
+    "real_breach_coarse_only": {
+      "breach_step": 0,
+      "config": {
+        "coarse_draw": 16.0,
+        "floor": 10.0,
+        "iface_draw": 2.0,
+        "initial_reserve": 25.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 2.5,
+        "regime": "real_breach_coarse_only",
+        "replenish_rate": 0.0
+      },
+      "dt": 0.25,
+      "final_reserve": 0.0,
+      "floor": 10.0,
+      "headroom": 15.0,
+      "holds_floor_over_horizon": false,
+      "horizon": 60,
+      "individual_wall_fit": {
+        "coarse": false,
+        "interface": true,
+        "lag": true,
+        "pooled": true
+      },
+      "initial_reserve": 25.0,
+      "min_post_draw_reserve": -23.5,
+      "other_three_fit_individually": true,
+      "other_three_fit_jointly": true,
+      "regime": "real_breach_coarse_only",
+      "t_end": 15.0,
+      "trajectory_sample": [
+        {
+          "next_reserve": 19.125,
+          "post_draw_reserve": 1.5,
+          "pre_reserve": 25.0,
+          "step": 0,
+          "t": 0.0
+        },
+        {
+          "next_reserve": 13.25,
+          "post_draw_reserve": -4.375,
+          "pre_reserve": 19.125,
+          "step": 1,
+          "t": 0.25
+        },
+        {
+          "next_reserve": 7.375,
+          "post_draw_reserve": -10.25,
+          "pre_reserve": 13.25,
+          "step": 2,
+          "t": 0.5
+        },
+        {
+          "next_reserve": 0.0,
+          "post_draw_reserve": -23.5,
+          "pre_reserve": 0.0,
+          "step": 59,
+          "t": 14.75
+        }
+      ],
+      "unified_headroom_holds": false,
+      "unified_headroom_lhs_holds": false,
+      "unified_headroom_rhs_holds": false,
+      "walls": {
+        "coarse_draw": 16.0,
+        "iface_draw": 2.0,
+        "lag_draw": 3.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 2.5,
+        "replenish_rate": 0.0,
+        "total_draw": 23.5
+      }
+    },
+    "real_breach_interface_only": {
+      "breach_step": 0,
+      "config": {
+        "coarse_draw": 2.5,
+        "floor": 10.0,
+        "iface_draw": 16.0,
+        "initial_reserve": 25.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 2.0,
+        "regime": "real_breach_interface_only",
+        "replenish_rate": 0.0
+      },
+      "dt": 0.25,
+      "final_reserve": 0.0,
+      "floor": 10.0,
+      "headroom": 15.0,
+      "holds_floor_over_horizon": false,
+      "horizon": 60,
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": false,
+        "lag": true,
+        "pooled": true
+      },
+      "initial_reserve": 25.0,
+      "min_post_draw_reserve": -23.5,
+      "other_three_fit_individually": true,
+      "other_three_fit_jointly": true,
+      "regime": "real_breach_interface_only",
+      "t_end": 15.0,
+      "trajectory_sample": [
+        {
+          "next_reserve": 19.125,
+          "post_draw_reserve": 1.5,
+          "pre_reserve": 25.0,
+          "step": 0,
+          "t": 0.0
+        },
+        {
+          "next_reserve": 13.25,
+          "post_draw_reserve": -4.375,
+          "pre_reserve": 19.125,
+          "step": 1,
+          "t": 0.25
+        },
+        {
+          "next_reserve": 7.375,
+          "post_draw_reserve": -10.25,
+          "pre_reserve": 13.25,
+          "step": 2,
+          "t": 0.5
+        },
+        {
+          "next_reserve": 0.0,
+          "post_draw_reserve": -23.5,
+          "pre_reserve": 0.0,
+          "step": 59,
+          "t": 14.75
+        }
+      ],
+      "unified_headroom_holds": false,
+      "unified_headroom_lhs_holds": false,
+      "unified_headroom_rhs_holds": false,
+      "walls": {
+        "coarse_draw": 2.5,
+        "iface_draw": 16.0,
+        "lag_draw": 3.0,
+        "lag_duration": 1.5,
+        "lag_rate": 2.0,
+        "pooled_deficit": 2.0,
+        "replenish_rate": 0.0,
+        "total_draw": 23.5
+      }
+    },
+    "real_breach_lag_only": {
+      "breach_step": 0,
+      "config": {
+        "coarse_draw": 2.5,
+        "floor": 10.0,
+        "iface_draw": 2.0,
+        "initial_reserve": 25.0,
+        "lag_duration": 5.5,
+        "lag_rate": 3.0,
+        "pooled_deficit": 2.5,
+        "regime": "real_breach_lag_only",
+        "replenish_rate": 0.0
+      },
+      "dt": 0.25,
+      "final_reserve": 0.0,
+      "floor": 10.0,
+      "headroom": 15.0,
+      "holds_floor_over_horizon": false,
+      "horizon": 60,
+      "individual_wall_fit": {
+        "coarse": true,
+        "interface": true,
+        "lag": false,
+        "pooled": true
+      },
+      "initial_reserve": 25.0,
+      "min_post_draw_reserve": -23.5,
+      "other_three_fit_individually": true,
+      "other_three_fit_jointly": true,
+      "regime": "real_breach_lag_only",
+      "t_end": 15.0,
+      "trajectory_sample": [
+        {
+          "next_reserve": 19.125,
+          "post_draw_reserve": 1.5,
+          "pre_reserve": 25.0,
+          "step": 0,
+          "t": 0.0
+        },
+        {
+          "next_reserve": 13.25,
+          "post_draw_reserve": -4.375,
+          "pre_reserve": 19.125,
+          "step": 1,
+          "t": 0.25
+        },
+        {
+          "next_reserve": 7.375,
+          "post_draw_reserve": -10.25,
+          "pre_reserve": 13.25,
+          "step": 2,
+          "t": 0.5
+        },
+        {
+          "next_reserve": 0.0,
+          "post_draw_reserve": -23.5,
+          "pre_reserve": 0.0,
+          "step": 59,
+          "t": 14.75
+        }
+      ],
+      "unified_headroom_holds": false,
+      "unified_headroom_lhs_holds": false,
+      "unified_headroom_rhs_holds": false,
+      "walls": {
+        "coarse_draw": 2.5,
+        "iface_draw": 2.0,
+        "lag_draw": 16.5,
+        "lag_duration": 5.5,
+        "lag_rate": 3.0,
+        "pooled_deficit": 2.5,
+        "replenish_rate": 0.0,
+        "total_draw": 23.5
+      }
+    },
+    "willems_small_gain_stable_vs_runaway": {
+      "horizon": 60,
+      "regime": "willems_small_gain_stable_vs_runaway",
+      "runaway_branch": {
+        "final_storage": 9216992.561047915,
+        "first_escape_step": 1,
+        "gain_product": 1.25,
+        "gamma1": 1.25,
+        "gamma2": 1.0,
+        "initial_storage": 14.125,
+        "max_step_delta": 1791196.0764655955,
+        "max_storage": 9216992.561047915,
+        "min_storage": 14.125,
+        "monotone_nonincreasing": false,
+        "small_gain_weight2": 1.28125,
+        "stays_in_sublevel": false,
+        "step2_storage": 22.0703125,
+        "sublevel_R": 14.125,
+        "x0": [
+          3.0,
+          2.0
+        ]
+      },
+      "stable_branch": {
+        "final_storage": 1.8819045241833185e-05,
+        "first_escape_step": null,
+        "gain_product": 0.8,
+        "gamma1": 0.8,
+        "gamma2": 1.0,
+        "initial_storage": 12.280000000000001,
+        "max_step_delta": -4.982526127240239e-06,
+        "max_storage": 12.280000000000001,
+        "min_storage": 1.8819045241833185e-05,
+        "monotone_nonincreasing": true,
+        "small_gain_weight2": 0.8200000000000001,
+        "stays_in_sublevel": true,
+        "step2_storage": 7.859200000000002,
+        "sublevel_R": 12.280000000000001,
+        "x0": [
+          3.0,
+          2.0
+        ]
+      }
+    }
+  },
+  "pre_registered_checks": {
+    "H1_continuous_viable_cone_holds": true,
+    "H2_real_breach_coarse_only_surgical": true,
+    "H3_real_breach_interface_only_surgical": true,
+    "H4_real_breach_lag_only_surgical": true,
+    "H5_willems_small_gain_dichotomy": true,
+    "H6_continuous_gronwall_bound_vs_ode": true,
+    "H7_baseDist_isometry_vs_mixing_contraction": true,
+    "H8_operational_seat_tube_absorbing_vs_supercritical": true
+  },
+  "regime_count": 8,
+  "trial_id": "BOT2-BIPOLAR-OPEN-TOWER-CONTINUOUS-TRIAL-v1"
+}

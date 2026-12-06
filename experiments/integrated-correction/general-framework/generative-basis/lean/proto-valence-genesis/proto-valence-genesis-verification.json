@@ -1,0 +1,2182 @@
+{
+  "schema_version": 3,
+  "package": "ProtoValenceGenesis",
+  "bridge_module": "ProtoValenceGenesis",
+  "row": "PV1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T202806.499456Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ProtoValenceGenesis` (`Row PV1`) across four zero-axiom Init-only L1 submodules (`AutopoieticLadder`, `MultiChannelAndBudget`, `AnticipatoryPullback`, `ValenceAlienationDuality`) plus unified root barrel (`ProtoValenceGenesis.lean`). Formalizes the strict five-level autopoietic ladder separation `L0 (Stone) < L1 (Flame) < L2 (Thermostat) < L3 (Autopoietic Reflex) < L4 (Anticipatory Proto-Valence)`, multi-channel anti-scalarity via `Becoming.Kernel.Enriched.total_refutes_crossed_relations` with metabolic maintenance sweet spot (`MetabolicSweetSpot`), anticipatory world-model pullback and `Becoming.Kernel.Modal.ParamIndep` / `Becoming.FinitePrefixFirewall` walls, and valence–alienation duality showing the exact same L4 policy succeeds in coupled worlds and fails under cue-decoupled hijack (`proto_valence_genesis_unified_staircase`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real biological or AI systems (Rule 2); finite passing logs never certify eternal persistence (`验 ⊭`, `Becoming.FinitePrefixFirewall`), and coupled or hijack dynamics never entails normative orientation (`独 ⊭`, `ParamIndep.cannot_entail`).",
+  "source_paths": {
+    "ProtoValenceGenesis.AutopoieticLadder": "proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+    "ProtoValenceGenesis.MultiChannelAndBudget": "proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+    "ProtoValenceGenesis.AnticipatoryPullback": "proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+    "ProtoValenceGenesis.ValenceAlienationDuality": "proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean",
+    "ProtoValenceGenesis": "proto-valence-genesis/ProtoValenceGenesis.lean"
+  },
+  "source_sha256": {
+    "ProtoValenceGenesis.AutopoieticLadder": "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94",
+    "ProtoValenceGenesis.MultiChannelAndBudget": "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32",
+    "ProtoValenceGenesis.AnticipatoryPullback": "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767",
+    "ProtoValenceGenesis.ValenceAlienationDuality": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+    "ProtoValenceGenesis": "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c"
+  },
+  "modules": [
+    {
+      "module": "ProtoValenceGenesis.AutopoieticLadder",
+      "file": "proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+      "sha256": "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.Blanket",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 652,
+      "total_env_constants": 71,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 38,
+      "compiler_helper_count": 17,
+      "authored_theorems": {
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.closed": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.hasBranch": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.kernel": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.notPassive": [],
+        "ProtoValenceGenesis.AutopoieticLadder.autopoietic_control_requires_active_choice_and_self_coupling": [],
+        "ProtoValenceGenesis.AutopoieticLadder.autopoietic_reflex_witness_strictly_separates_L0_L1_L2": [],
+        "ProtoValenceGenesis.AutopoieticLadder.decoupled_refutes_closed": [],
+        "ProtoValenceGenesis.AutopoieticLadder.flame_dissipative_no_branch_not_autopoietic": [],
+        "ProtoValenceGenesis.AutopoieticLadder.kernel_non_passive_forces_divergence": [],
+        "ProtoValenceGenesis.AutopoieticLadder.passive_trace_in_controlled_if_agree": [],
+        "ProtoValenceGenesis.AutopoieticLadder.reflex_step_preserves_viable": [],
+        "ProtoValenceGenesis.AutopoieticLadder.stone_passive_viable_not_autopoietic": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_holds": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_step_init": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermostat_holds_target_yet_decoupled": []
+      },
+      "authored_defs": {
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.casesOn": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.mk._flat_ctor": [],
+        "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.recOn": [],
+        "ProtoValenceGenesis.AutopoieticLadder.DecoupledTarget": [],
+        "ProtoValenceGenesis.AutopoieticLadder.HasActionBranch": [],
+        "ProtoValenceGenesis.AutopoieticLadder.HasActionBranchAt": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem._sizeOf_1": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem._sizeOf_inst": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.casesOn": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.ctrlPowered": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.mk._flat_ctor": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.mk.noConfusion": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.noConfusion": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.passiveAct": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.recOn": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.sense": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.stepS": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.viable": [],
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicallyClosed": [],
+        "ProtoValenceGenesis.AutopoieticLadder.PassiveViable": [],
+        "ProtoValenceGenesis.AutopoieticLadder.closedLoopStep": [],
+        "ProtoValenceGenesis.AutopoieticLadder.controlledProcess": [],
+        "ProtoValenceGenesis.AutopoieticLadder.flameInit": [],
+        "ProtoValenceGenesis.AutopoieticLadder.flameSys": [],
+        "ProtoValenceGenesis.AutopoieticLadder.passiveProcess": [],
+        "ProtoValenceGenesis.AutopoieticLadder.passiveStep": [],
+        "ProtoValenceGenesis.AutopoieticLadder.reflexCtrl": [],
+        "ProtoValenceGenesis.AutopoieticLadder.reflexInit": [],
+        "ProtoValenceGenesis.AutopoieticLadder.reflexSys": [],
+        "ProtoValenceGenesis.AutopoieticLadder.stoneInit": [],
+        "ProtoValenceGenesis.AutopoieticLadder.stoneSys": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanket": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanketInit": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq._f": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermBrokenState": [],
+        "ProtoValenceGenesis.AutopoieticLadder.thermostatSys": []
+      },
+      "declarations": [
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.hasBranch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.notPassive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_control_requires_active_choice_and_self_coupling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_reflex_witness_strictly_separates_L0_L1_L2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.decoupled_refutes_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.flame_dissipative_no_branch_not_autopoietic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.kernel_non_passive_forces_divergence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.passive_trace_in_controlled_if_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.reflex_step_preserves_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.stone_passive_viable_not_autopoietic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_step_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermostat_holds_target_yet_decoupled",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.DecoupledTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranchAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.ctrlPowered",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.passiveAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.sense",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.stepS",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.viable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.MetabolicallyClosed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.PassiveViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.closedLoopStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.controlledProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.flameInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.flameSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.passiveProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.passiveStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.reflexCtrl",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.reflexInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.reflexSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.stoneInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.stoneSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanketInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermBrokenState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticLadder.thermostatSys",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "ProtoValenceGenesis.MultiChannelAndBudget",
+      "file": "proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+      "sha256": "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 604,
+      "total_env_constants": 194,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 96,
+      "compiler_helper_count": 80,
+      "authored_theorems": {
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.floor_pos": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.reserve_bound": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.viable_implies_floor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.budget_step_drops": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_asymm": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_irrefl": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_trans": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.compressed_proto_valence_metabolic_sweet_spot": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_monotone_aggregator_collapse": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_pullback_strictly_partial": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_refutes_scalar_utility": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.crossed_shortage_refutes_total_and_utility": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.drinkWater_crossed": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.eatFood_crossed": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.full_deliberation_starves_own_reserve": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter_preserves_spotCert": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap": []
+      },
+      "authored_defs": {
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.basalCost": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.ctrlCost": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.floor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.maxGain": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.mk._flat_ctor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.mk.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.reserve": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.step": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.viable": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelDominates": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.apply": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.fl": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.mk._flat_ctor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.mk.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.ctorElim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.ctorElimType": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.drink.elim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.eat.elim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.energy": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.horizon": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.mk._flat_ctor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.mk.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.water": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.Survives": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.ctorElim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.ctorElimType": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.drinkWater.elim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.eatFood.elim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.idle.elim": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.floor₁": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.floor₂": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.mk._flat_ctor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.mk.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState._sizeOf_1": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState._sizeOf_inst": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.casesOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.mk._flat_ctor": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.mk.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.noConfusion": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.recOn": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.r₁": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.r₂": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelViable": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.budgetProcess": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound._f": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.energyShortCtx": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.nextHorizon": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.pairViableFromDepleted": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap._f": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.reflexRouter": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotCert": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotControlledProcess": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotFullBudgetModel": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotInit": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotStep": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.spotViable": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.twoChannelSys": [],
+        "ProtoValenceGenesis.MultiChannelAndBudget.waterShortCtx": []
+      },
+      "declarations": [
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.floor_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.reserve_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.viable_implies_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.budget_step_drops",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_asymm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.compressed_proto_valence_metabolic_sweet_spot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_monotone_aggregator_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_pullback_strictly_partial",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_refutes_scalar_utility",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.crossed_shortage_refutes_total_and_utility",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.drinkWater_crossed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.eatFood_crossed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.full_deliberation_starves_own_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter_preserves_spotCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.basalCost",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.ctrlCost",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.maxGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.step",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.viable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelDominates",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.apply",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.fl",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.drink.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.eat.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.energy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.horizon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.water",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.Survives",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.drinkWater.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.eatFood.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.idle.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.floor₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.floor₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.r₁",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.r₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.budgetProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.energyShortCtx",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.nextHorizon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.pairViableFromDepleted",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.reflexRouter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotCert",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotControlledProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotFullBudgetModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.spotViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.twoChannelSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.MultiChannelAndBudget.waterShortCtx",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.MultiChannelAndBudget.SpotState.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "ProtoValenceGenesis.AnticipatoryPullback",
+      "file": "proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+      "sha256": "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.Blanket",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 670,
+      "total_env_constants": 156,
+      "authored_theorem_count": 21,
+      "authored_def_and_type_count": 82,
+      "compiler_helper_count": 53,
+      "authored_theorems": {
+        "ProtoValenceGenesis.DelayedCliffEnv.calmReflexSafe": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.calmRequiresReflex": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.calmViable": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.cliffStep1Viable": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.cliffStep2Doomed": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.cliffViableNow": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.rerouteRescues": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.sameObs": [],
+        "ProtoValenceGenesis.StrictPartialOrder.asymm": [],
+        "ProtoValenceGenesis.StrictPartialOrder.irrefl": [],
+        "ProtoValenceGenesis.StrictPartialOrder.trans": [],
+        "ProtoValenceGenesis.anticipatory_tension_rescues_delayed_cliff": [],
+        "ProtoValenceGenesis.blanketed_branch_differentiation_from_agent_through_sensory": [],
+        "ProtoValenceGenesis.cliff_fixed_trace_eq": [],
+        "ProtoValenceGenesis.cliff_pullback_separation": [],
+        "ProtoValenceGenesis.concrete_memoryless_reserve_policy_crashes": [],
+        "ProtoValenceGenesis.explicit_blanketed_l4_survivor_witness": [],
+        "ProtoValenceGenesis.l4_coupled_certificate": [],
+        "ProtoValenceGenesis.memoryless_reflex_crashes_at_delayed_cliff": [],
+        "ProtoValenceGenesis.persistent_l4_survivor_must_differentiate_precursor_internally": [],
+        "ProtoValenceGenesis.viability_pullback_induces_strict_partial_order": []
+      },
+      "authored_defs": {
+        "ProtoValenceGenesis.CliffAct": [],
+        "ProtoValenceGenesis.CliffAct._sizeOf_1": [],
+        "ProtoValenceGenesis.CliffAct._sizeOf_inst": [],
+        "ProtoValenceGenesis.CliffAct.casesOn": [],
+        "ProtoValenceGenesis.CliffAct.cruise.elim": [],
+        "ProtoValenceGenesis.CliffAct.ctorElim": [],
+        "ProtoValenceGenesis.CliffAct.ctorElimType": [],
+        "ProtoValenceGenesis.CliffAct.noConfusion": [],
+        "ProtoValenceGenesis.CliffAct.recOn": [],
+        "ProtoValenceGenesis.CliffAct.reroute.elim": [],
+        "ProtoValenceGenesis.CliffBranchExt": [],
+        "ProtoValenceGenesis.CliffBranchExt._sizeOf_1": [],
+        "ProtoValenceGenesis.CliffBranchExt._sizeOf_inst": [],
+        "ProtoValenceGenesis.CliffBranchExt.casesOn": [],
+        "ProtoValenceGenesis.CliffBranchExt.debt": [],
+        "ProtoValenceGenesis.CliffBranchExt.isCliff": [],
+        "ProtoValenceGenesis.CliffBranchExt.mk._flat_ctor": [],
+        "ProtoValenceGenesis.CliffBranchExt.mk.noConfusion": [],
+        "ProtoValenceGenesis.CliffBranchExt.noConfusion": [],
+        "ProtoValenceGenesis.CliffBranchExt.phase": [],
+        "ProtoValenceGenesis.CliffBranchExt.recOn": [],
+        "ProtoValenceGenesis.CliffBranchExt.reserve": [],
+        "ProtoValenceGenesis.CliffState": [],
+        "ProtoValenceGenesis.CliffState._sizeOf_1": [],
+        "ProtoValenceGenesis.CliffState._sizeOf_inst": [],
+        "ProtoValenceGenesis.CliffState.casesOn": [],
+        "ProtoValenceGenesis.CliffState.cue": [],
+        "ProtoValenceGenesis.CliffState.debt": [],
+        "ProtoValenceGenesis.CliffState.mk._flat_ctor": [],
+        "ProtoValenceGenesis.CliffState.mk.noConfusion": [],
+        "ProtoValenceGenesis.CliffState.noConfusion": [],
+        "ProtoValenceGenesis.CliffState.recOn": [],
+        "ProtoValenceGenesis.CliffState.reserve": [],
+        "ProtoValenceGenesis.DelayedCliffEnv": [],
+        "ProtoValenceGenesis.DelayedCliffEnv._sizeOf_1": [],
+        "ProtoValenceGenesis.DelayedCliffEnv._sizeOf_inst": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.casesOn": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.cliffTrap": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.mk._flat_ctor": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.mk.noConfusion": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.noConfusion": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.obs": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.recOn": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.reflexAct": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.rerouteAct": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.safeCalm": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.step": [],
+        "ProtoValenceGenesis.DelayedCliffEnv.viable": [],
+        "ProtoValenceGenesis.KernelSafe": [],
+        "ProtoValenceGenesis.L4State": [],
+        "ProtoValenceGenesis.L4State._sizeOf_1": [],
+        "ProtoValenceGenesis.L4State._sizeOf_inst": [],
+        "ProtoValenceGenesis.L4State.casesOn": [],
+        "ProtoValenceGenesis.L4State.mk._flat_ctor": [],
+        "ProtoValenceGenesis.L4State.mk.noConfusion": [],
+        "ProtoValenceGenesis.L4State.noConfusion": [],
+        "ProtoValenceGenesis.L4State.recOn": [],
+        "ProtoValenceGenesis.L4State.tension": [],
+        "ProtoValenceGenesis.L4State.world": [],
+        "ProtoValenceGenesis.StrictPartialOrder": [],
+        "ProtoValenceGenesis.StrictPartialOrder.casesOn": [],
+        "ProtoValenceGenesis.StrictPartialOrder.mk._flat_ctor": [],
+        "ProtoValenceGenesis.StrictPartialOrder.recOn": [],
+        "ProtoValenceGenesis.ViabilityPullbackOrder": [],
+        "ProtoValenceGenesis.branchNextExternal": [],
+        "ProtoValenceGenesis.branchNextSensory": [],
+        "ProtoValenceGenesis.calmBranchStart": [],
+        "ProtoValenceGenesis.cliffBranchStart": [],
+        "ProtoValenceGenesis.cliffContinuationProcess": [],
+        "ProtoValenceGenesis.cliffViable": [],
+        "ProtoValenceGenesis.cliff_fixed_trace_eq._f": [],
+        "ProtoValenceGenesis.concreteDelayedCliffEnv": [],
+        "ProtoValenceGenesis.coupledEnvStep": [],
+        "ProtoValenceGenesis.iterPolicy": [],
+        "ProtoValenceGenesis.iterPolicy._f": [],
+        "ProtoValenceGenesis.iterPolicy._sunfold": [],
+        "ProtoValenceGenesis.iterPolicy._unsafe_rec": [],
+        "ProtoValenceGenesis.l4ChooseAct": [],
+        "ProtoValenceGenesis.l4CoupledInvariant": [],
+        "ProtoValenceGenesis.l4CoupledProcess": [],
+        "ProtoValenceGenesis.l4StepWith": [],
+        "ProtoValenceGenesis.mkInternalBlanketedAgent": []
+      },
+      "declarations": [
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.calmReflexSafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.calmRequiresReflex",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.calmViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.cliffStep1Viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.cliffStep2Doomed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.cliffViableNow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.rerouteRescues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.sameObs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.asymm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.anticipatory_tension_rescues_delayed_cliff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.blanketed_branch_differentiation_from_agent_through_sensory",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliff_fixed_trace_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliff_pullback_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.concrete_memoryless_reserve_policy_crashes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.explicit_blanketed_l4_survivor_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4_coupled_certificate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.memoryless_reflex_crashes_at_delayed_cliff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.persistent_l4_survivor_must_differentiate_precursor_internally",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.viability_pullback_induces_strict_partial_order",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.cruise.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffAct.reroute.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.debt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.isCliff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.phase",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffBranchExt.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.cue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.debt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CliffState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.cliffTrap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.reflexAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.rerouteAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.safeCalm",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.step",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.DelayedCliffEnv.viable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.KernelSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.tension",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.L4State.world",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.StrictPartialOrder.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.ViabilityPullbackOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.branchNextExternal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.branchNextSensory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.calmBranchStart",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliffBranchStart",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliffContinuationProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliffViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.cliff_fixed_trace_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.concreteDelayedCliffEnv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.coupledEnvStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.iterPolicy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.iterPolicy._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.iterPolicy._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.iterPolicy._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4ChooseAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4CoupledInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4CoupledProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4StepWith",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.mkInternalBlanketedAgent",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "ProtoValenceGenesis.CliffBranchExt.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.CliffState.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.DelayedCliffEnv.mk.injEq": [
+          "propext"
+        ],
+        "ProtoValenceGenesis.L4State.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "ProtoValenceGenesis.ValenceAlienationDuality",
+      "file": "proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean",
+      "sha256": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.Blanket",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init",
+        "ProtoValenceGenesis.AnticipatoryPullback"
+      ],
+      "transitive_import_count": 671,
+      "total_env_constants": 58,
+      "authored_theorem_count": 14,
+      "authored_def_and_type_count": 27,
+      "compiler_helper_count": 17,
+      "authored_theorems": {
+        "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care": [],
+        "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care": [],
+        "ProtoValenceGenesis.ble_false_of_lt": [],
+        "ProtoValenceGenesis.ble_true_of_le": [],
+        "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit": [],
+        "ProtoValenceGenesis.calm_prefix_constant": [],
+        "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff": [],
+        "ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence": [],
+        "ProtoValenceGenesis.hijack_post_onset_collapse": [],
+        "ProtoValenceGenesis.hijack_preserves_sensory_cue_channel": [],
+        "ProtoValenceGenesis.l4_hijack_reserve_drain": [],
+        "ProtoValenceGenesis.onsetCueStream_ge": [],
+        "ProtoValenceGenesis.prefix_eq_of_pointwise": [],
+        "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling": []
+      },
+      "authored_defs": {
+        "ProtoValenceGenesis.AutopoieticDynamics": [],
+        "ProtoValenceGenesis.AutopoieticPersistenceLaw": [],
+        "ProtoValenceGenesis.CareStance": [],
+        "ProtoValenceGenesis.CareStance._sizeOf_1": [],
+        "ProtoValenceGenesis.CareStance._sizeOf_inst": [],
+        "ProtoValenceGenesis.CareStance.casesOn": [],
+        "ProtoValenceGenesis.CareStance.ctorElim": [],
+        "ProtoValenceGenesis.CareStance.ctorElimType": [],
+        "ProtoValenceGenesis.CareStance.indifferentExclusion.elim": [],
+        "ProtoValenceGenesis.CareStance.noConfusion": [],
+        "ProtoValenceGenesis.CareStance.recOn": [],
+        "ProtoValenceGenesis.CareStance.reciprocalCare.elim": [],
+        "ProtoValenceGenesis.EternalCoupledValence": [],
+        "ProtoValenceGenesis.NormativeCare": [],
+        "ProtoValenceGenesis.ble_false_of_lt._f": [],
+        "ProtoValenceGenesis.ble_true_of_le._f": [],
+        "ProtoValenceGenesis.calm_prefix_constant._f": [],
+        "ProtoValenceGenesis.hijackEnvStep": [],
+        "ProtoValenceGenesis.l4HijackProcess": [],
+        "ProtoValenceGenesis.l4TracePrefix": [],
+        "ProtoValenceGenesis.l4TracePrefix._f": [],
+        "ProtoValenceGenesis.l4TracePrefix._sunfold": [],
+        "ProtoValenceGenesis.l4TracePrefix._unsafe_rec": [],
+        "ProtoValenceGenesis.l4_hijack_reserve_drain._f": [],
+        "ProtoValenceGenesis.mkCueBlanketed": [],
+        "ProtoValenceGenesis.onsetCueStream": [],
+        "ProtoValenceGenesis.prefix_eq_of_pointwise._f": []
+      },
+      "declarations": [
+        {
+          "name": "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.ble_false_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.ble_true_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.calm_prefix_constant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.hijack_post_onset_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.hijack_preserves_sensory_cue_channel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4_hijack_reserve_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.onsetCueStream_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.prefix_eq_of_pointwise",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticDynamics",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.AutopoieticPersistenceLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.indifferentExclusion.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.CareStance.reciprocalCare.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.EternalCoupledValence",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.NormativeCare",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.ble_false_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.ble_true_of_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.calm_prefix_constant._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.hijackEnvStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4HijackProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4TracePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4TracePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4TracePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4TracePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.l4_hijack_reserve_drain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.mkCueBlanketed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.onsetCueStream",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.prefix_eq_of_pointwise._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "ProtoValenceGenesis",
+      "file": "proto-valence-genesis/ProtoValenceGenesis.lean",
+      "sha256": "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "ProtoValenceGenesis.AnticipatoryPullback",
+        "ProtoValenceGenesis.AutopoieticLadder",
+        "ProtoValenceGenesis.MultiChannelAndBudget",
+        "ProtoValenceGenesis.ValenceAlienationDuality"
+      ],
+      "transitive_import_count": 674,
+      "total_env_constants": 19,
+      "authored_theorem_count": 13,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.finitePrefixWall": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l0StoneNotAuto": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l1FlameNotAuto": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l2ThermostatDecoupled": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l3CrashesAtDelayedCliff": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l3ReflexSeparates": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l4BlanketedDifferentiates": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.l4SurvivesCoupled": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.metabolicSweetSpot": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.multiChannelAntiScalar": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.normativeIndependenceWall": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.sameL4PolicyHijacked": [],
+        "ProtoValenceGenesis.proto_valence_genesis_unified_staircase": []
+      },
+      "authored_defs": {
+        "ProtoValenceGenesis.UnifiedStaircaseWitness": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.casesOn": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.mk._flat_ctor": [],
+        "ProtoValenceGenesis.UnifiedStaircaseWitness.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.finitePrefixWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l0StoneNotAuto",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l1FlameNotAuto",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l2ThermostatDecoupled",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l3CrashesAtDelayedCliff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l3ReflexSeparates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l4BlanketedDifferentiates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.l4SurvivesCoupled",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.metabolicSweetSpot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.multiChannelAntiScalar",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.normativeIndependenceWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.sameL4PolicyHijacked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.proto_valence_genesis_unified_staircase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ProtoValenceGenesis.UnifiedStaircaseWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 82,
+  "total_authored_declarations": 329
+}

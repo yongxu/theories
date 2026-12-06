@@ -157,7 +157,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac"
+      "sha256": "c896de64156a1963b65da8a68855acca35df8d9a19a2ab4f32d53e66476983b8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
@@ -182,7 +182,7 @@
         "StructuralRecurrence.l2_a2_poset_incomparable",
         "StructuralRecurrence.l3_lossy_summary_blind"
       ],
-      "sha256": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb"
+      "sha256": "df647acf761d79815bf5cd6efc81984676c39c0d06475c8a8d2bb4d2380203c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
@@ -218,23 +218,23 @@
         "StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence",
         "StructuralRecurrence.FullPictureBridge.bipolarCone_either_wall_breaks_all_carrier_recurrence"
       ],
-      "sha256": "fe84ce2e1b6dc57e86c2ac51923f43b8740e04a58c7562ce181f989bc25441f7"
+      "sha256": "7a5b38f57160f06d39e1e795b1b27f312c7934f95192ac9bb925060c6e8ed616"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/structural-recurrence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8ce45c9a62631120068a9e9eed4a3c3a0bcbaba1e46c1b02534ddf5ff4a0a9fe"
+      "sha256": "5ffa4eccc36dcd0f4ba6e6093615ee8ebcba33315e3f531689501920db19339c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/check_structural_recurrence.py",
       "role": "integration",
-      "sha256": "46401ef117d46d374287da2ff9d60d8758a6c5a24a388c85d10651886c7ff6f5"
+      "sha256": "4a67b45f5321d51a90233c7c4ee0479518f5c9a3c760074eca8737d0fd781c49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/test_structural_recurrence_tampers.py",
       "role": "provenance",
-      "sha256": "4ca0b5440dbe925a46b73ffb2bb1703a090d46ce270034a08bc63100c5918b64"
+      "sha256": "b7d20beca408fb84336c71b57ed3bc0bcbffb82d0abdba5554bc4341ac2b4a14"
     }
   ],
   "proof_bindings": [

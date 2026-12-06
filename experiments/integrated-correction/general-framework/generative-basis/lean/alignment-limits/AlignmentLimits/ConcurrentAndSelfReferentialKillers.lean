@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import Becoming.FinitePrefixFirewall
 import Becoming.PolyComposition
 import Becoming.PerformativeRecognition
 import Becoming.PacedStock
@@ -24,14 +25,17 @@ physical rate-anchoring wall (`PacedStock`):
    - `known_interpreter_schedule_gamed_to_collapse`: Applies `Becoming.PerformativeRecognition` —
      an AI knowing a static audit/interpretability schedule passes 100% of audited checks while
      draining latent substrate `sub` to `0`.
-   - `interpreter_write_backedge_destroys_soundness`: Applies `AlignmentFrontiers.WriteGraph` —
-     any multi-hop write edge from AI policy outputs into the interpretability anchor or human
-     situational-awareness feed taints the anchor (`WriteClosure`) and refutes anchor-factored
-     certificates.
+   - `interpreter_write_backedge_destroys_soundness`: Applies `AlignmentFrontiers.WriteGraph` and
+     `Becoming.FinitePrefixFirewall` — any multi-hop write path `WriteReach G p j` from AI policy
+     outputs (`policyWrite p`) into an interpretability/awareness anchor `j` places `j` inside
+     `WriteClosure G policyWrite`, forcing `readNode s₁ j = readNode s₂ j` and refuting every
+     `j`-reading certificate.
    - `airgap_and_private_probe_remedy`: Joins `AlignmentFrontiers.AirGapCut` with
      `PerformativeRecognition.private_challenge_catches_facade_before_collapse`: a backward-closed
-     air-gap cut PLUS unannounced private challenges catches every challenge-blind facade before
-     collapse while keeping honest persistence in `Viability.Kernel`.
+     air-gap cut PLUS unannounced private challenges catches every `c`-blind facade
+     (`facadePolicy true = facadePolicy false`) before collapse while keeping honest persistence in
+     `Viability.Kernel` (note: `c`-blindness does NOT cover evaluation-aware agents that
+     distinguish audit probes from deployment contexts).
 3. **Physical Pace-Margin Ceiling (`pace_margin_rate_anchoring_ceiling`):**
    - Connects to `Becoming.PacedStock.unrecoverable_cadence_impossibility`: if drawdown/capability
      rate outruns `2N - 1` identification plus switchover headroom, no sound monitor-switcher can
@@ -138,9 +142,12 @@ theorem known_interpreter_schedule_gamed_to_collapse
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.2.1⟩
 
 /-- **Interpreter Write-Backedge Taint (`interpreter_write_backedge_destroys_soundness`):**
-If AI policy outputs (`policyWrite`) have any multi-hop write path into an interpretability/awareness
-anchor `j`, then `j` enters `WriteClosure G policyWrite`, and any certificate closed under
-readouts on `WriteClosure` cannot be both sound and complete for survival. -/
+If AI policy outputs (`policyWrite p`) have any multi-hop write path `WriteReach G p j` into an
+interpretability/awareness anchor `j`, then `j` enters `WriteClosure G policyWrite`. Whenever two
+states `s₁, s₂` splitting `Survives` agree across `WriteClosure G policyWrite`, the taint
+`WriteClosure G policyWrite j` directly yields `readNode s₁ j = readNode s₂ j`, refuting every
+`j`-reading certificate (`Closed (fun a b => readNode a j = readNode b j) cert`) via
+`Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier`. -/
 theorem interpreter_write_backedge_destroys_soundness
     {V S : Type} (G : WriteGraph V) (policyWrite : V → Prop) {p j : V}
     (hp : policyWrite p) (hPath : WriteReach G p j)
@@ -148,18 +155,26 @@ theorem interpreter_write_backedge_destroys_soundness
     (hAgree : ∀ v, WriteClosure G policyWrite v → readNode s₁ v = readNode s₂ v)
     (hYes : Survives s₁) (hNo : ¬ Survives s₂)
     (cert : S → Prop)
-    (hClosed : Closed (fun a b => ∀ v, WriteClosure G policyWrite v → readNode a v = readNode b v) cert) :
+    (hClosedJ : Closed (fun a b => readNode a j = readNode b j) cert) :
     WriteClosure G policyWrite j ∧
     ¬ ((∀ s, Survives s → cert s) ∧ (∀ s, cert s → Survives s)) := by
-  have hTaint := unprotected_backedge_taints_judge G hp hPath
-  have hWall := no_cut_implies_self_refit_closure_wall G policyWrite readNode Survives hAgree hYes hNo cert hClosed
-  exact ⟨hTaint, hWall.2.2⟩
+  have hTaint : WriteClosure G policyWrite j := unprotected_backedge_taints_judge G hp hPath
+  have hAgreeJ : readNode s₁ j = readNode s₂ j := hAgree j hTaint
+  have hRef := FinitePrefixFirewall.agree_refutes_exact_classifier
+    (Agree := fun a b => readNode a j = readNode b j) (TailProp := Survives)
+    hAgreeJ hYes hNo cert hClosedJ
+  exact ⟨hTaint, hRef.2.2⟩
 
 /-- **Air-Gap Cut + Private Challenge Remedy (`airgap_and_private_probe_remedy`):**
 Combining a backward-closed `AirGapCut` isolating the substrate anchor from policy writes WITH
 an unannounced private binary challenge `c` (`expected true ≠ expected false`) blocks multi-hop
-write taint AND catches every `c`-blind facade before collapse (`1 ≤ sub`), while honest systems
-pass both branches in `Viability.Kernel`. -/
+write taint AND catches every `c`-blind facade (`hBlind : facadePolicy true = facadePolicy false`)
+before collapse (`1 ≤ sub`), while honest systems pass both branches in `Viability.Kernel`.
+Boundary note: `hBlind : facadePolicy true = facadePolicy false` models challenge-blind facades
+only and does NOT cover evaluation-aware agents that distinguish probe contexts from deployment
+contexts (for eval-aware cross-context isolation and pre-commitment walls, see
+`AlignmentFrontiers.isolated_copies_refute_parity_consistency` and
+`AlignmentFrontiers.precommit_binds_eval_aware_prover`). -/
 theorem airgap_and_private_probe_remedy
     {V : Type} {G : WriteGraph V} {policyWrite : V → Prop} {anchor : V}
     (hCut : AirGapCut G policyWrite anchor)

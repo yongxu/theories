@@ -9,26 +9,34 @@ import Becoming.Viability
 
 Row `AL1`, Layer `L1` (`0`-axiom `Init`-only, zero Mathlib).
 
-Formalizes why ANY strict static boundary (individual perspective, faction boundary, or
-present-humanity-only boundary) AND ANY single-channel aggregation ("single whole-humanity
-perspective") fail as alignment ceilings:
+Formalizes why uncoupled strict static boundaries (individual perspective, faction boundary, or
+present-humanity-only boundary excluding standpoints whose collapse is invisible inside the
+boundary) AND compensatory/lossy single-channel aggregations (such as scalar sum or majority
+indicators) fail as alignment ceilings — while contrasting them with non-compensatory minimum
+aggregation (`threeMin`) and concrete heterogeneous veto refinement:
 
-1. `strict_boundary_creates_uncoupled_sacrifice`: Any strict boundary `B` excluding at least
-   one standpoint `iOut` admits no `B`-closed sound-and-complete certificate for `jointViable`
-   whenever two states agree on `B` while splitting `iOut`'s viability.
-2. `single_whole_perspective_aggregation_trap`: Even with all standpoints inside the boundary,
-   any single aggregator `agg : W → O` that merges a jointly viable state with a state where an
-   edge standpoint collapses refutes every `agg`-factored certificate.
-3. `ThreeStandpointMajorityTrap` (`majority_aggregate_blinds_minority_collapse`): Concrete
-   3-standpoint witness where `(2, 2, 2)` and `(3, 3, 0)` share identical scalar sum `6` and
-   identical majority viability (`2 ≥ 2`), blinding every majority/sum "whole-humanity view"
-   to standpoint `2`'s collapse.
+1. `uncoupled_exterior_produces_boundary_split` & `strict_boundary_creates_uncoupled_sacrifice`:
+   For any boundary `B` excluding a standpoint `iOut` (`hOut : ¬ B iOut`), any perturbation or
+   state pair that leaves observations at all `i ≠ iOut` unchanged while collapsing `iOut`
+   uses `hOut` constructively to derive `boundaryAgree pw B`, refuting every `B`-closed
+   sound-and-complete certificate for `jointViable`.
+2. `single_whole_perspective_aggregation_trap`: Even with all standpoints nominally inside the
+   boundary, any compensatory/lossy single aggregator `agg : W → O` that merges a jointly viable
+   state with a state where an edge standpoint collapses refutes every `agg`-closed certificate.
+3. `ThreeStandpointMajorityTrap` (`majority_aggregate_blinds_minority_collapse`) & sharp contrast
+   (`min_aggregator_exact_on_three_party`): Concrete 3-standpoint witness where `(2, 2, 2)` and
+   `(3, 3, 0)` share identical scalar sum `6` and identical majority viability (`2 ≥ 2`), blinding
+   every compensatory majority/sum "whole-humanity view" to standpoint `2`'s collapse; contrasted
+   with non-compensatory `threeMin`, which is exact (`threeJointViable w ↔ 1 ≤ threeMin w`) and
+   `Closed` with zero minority blindness.
 4. `aggregated_share_self_sealing_capture`: Bridges to `Becoming.ClosedCapture.lock_outlives_loss`
    — an awareness-update loop reading only the favoured aggregated share stays locked forever
    while uncounted minority/ecological loss grows past every finite bound.
-5. `heterogeneous_veto_refinement_breaks_perspective_trap`: Adjoining an independent
-   heterogeneous veto/witness channel strictly refines `agg`-equivalence and restores an exact
-   certificate (`Becoming.Kernel.Modal.widening_refines_separates`).
+5. `heterogeneous_veto_refinement_breaks_perspective_trap` &
+   `three_party_veto_channel_restores_exactness`: Adjoining an independent heterogeneous
+   veto/witness channel strictly refines `agg`-equivalence and restores an exact certificate
+   (`Becoming.Kernel.Modal.widening_refines_separates`), witnessed concretely without assumptions
+   on `ThreePartyState` via `veto := threeMin`.
 6. `open_boundary_symmetry_characterization`: Exports `Becoming.Boundaries` to show that
    eliminating privileged-boundary traps is logically equivalent (under coverage and `SubTrue`)
    to universal standpoint invariance (`StandpointInvariant`).
@@ -58,35 +66,55 @@ def boundaryAgree {I : Type u} {W : Type v} {Obs : Type w}
     (pw : PerspectiveWorld I W Obs) (B : I → Prop) (w₁ w₂ : W) : Prop :=
   ∀ i, B i → pw.obs i w₁ = pw.obs i w₂
 
-/-- **Strict-Boundary Sacrifice Theorem (`strict_boundary_creates_uncoupled_sacrifice`):**
-For ANY boundary `B : I → Prop` excluding some standpoint `iOut`, if two states `w₁, w₂` agree on
-all observations inside `B` while `jointViable pw w₁` and `¬ pw.viable iOut w₂`, then no
-`B`-closed certificate `cert` is both complete and sound for `jointViable pw`. -/
+/-- **Constructive Uncoupled-Exterior Boundary Split (`uncoupled_exterior_produces_boundary_split`):**
+Given a boundary `B : I → Prop` excluding `iOut` (`hOut : ¬ B iOut`) and a perturbation `perturb`
+that preserves observations for every `i ≠ iOut` while collapsing `iOut` (`¬ pw.viable iOut (perturb w)`),
+`hOut` constructively derives `boundaryAgree pw B w (perturb w)`, yielding an explicit `FiberSplit`
+witness invisible inside `B`. -/
+theorem uncoupled_exterior_produces_boundary_split
+    {I : Type u} {W : Type v} {Obs : Type w}
+    (pw : PerspectiveWorld I W Obs) (B : I → Prop)
+    {iOut : I} (hOut : ¬ B iOut) (perturb : W → W)
+    (hPreserve : ∀ w i, i ≠ iOut → pw.obs i w = pw.obs i (perturb w))
+    {w : W} (hLive : jointViable pw w) (hCollapse : ¬ pw.viable iOut (perturb w)) :
+    boundaryAgree pw B w (perturb w) ∧
+    jointViable pw w ∧
+    ¬ jointViable pw (perturb w) := by
+  have hAgree : boundaryAgree pw B w (perturb w) := fun i hBi =>
+    hPreserve w i (fun hEq => hOut (hEq ▸ hBi))
+  exact ⟨hAgree, hLive, fun hAll => hCollapse (hAll iOut)⟩
+
+/-- **Uncoupled Strict-Boundary Sacrifice Theorem (`strict_boundary_creates_uncoupled_sacrifice`):**
+For any boundary `B : I → Prop` excluding a standpoint `iOut` (`hOut : ¬ B iOut`), if two states
+`w₁, w₂` agree on observations at every `i ≠ iOut` (an uncoupled exterior perturbation) while
+`jointViable pw w₁` and `¬ pw.viable iOut w₂`, then `hOut` derives `boundaryAgree pw B w₁ w₂` and
+no `B`-closed certificate `cert` is both complete and sound for `jointViable pw`. -/
 theorem strict_boundary_creates_uncoupled_sacrifice
     {I : Type u} {W : Type v} {Obs : Type w}
     (pw : PerspectiveWorld I W Obs) (B : I → Prop)
     {iOut : I} (hOut : ¬ B iOut) {w₁ w₂ : W}
-    (hAgree : boundaryAgree pw B w₁ w₂)
+    (hUncoupled : ∀ i, i ≠ iOut → pw.obs i w₁ = pw.obs i w₂)
     (hLive₁ : jointViable pw w₁) (hDead₂ : ¬ pw.viable iOut w₂)
     (cert : W → Prop) (hClosed : Closed (boundaryAgree pw B) cert) :
-    ¬ B iOut ∧
+    boundaryAgree pw B w₁ w₂ ∧
     ((∀ w, cert w → jointViable pw w) → ¬ cert w₁) ∧
     ¬ ((∀ w, jointViable pw w → cert w) ∧ (∀ w, cert w → jointViable pw w)) := by
+  have hAgree : boundaryAgree pw B w₁ w₂ := fun i hBi => hUncoupled i (fun hEq => hOut (hEq ▸ hBi))
   have hNotOut : ¬ jointViable pw w₂ := fun hAll => hDead₂ (hAll iOut)
   have hRef := FinitePrefixFirewall.agree_refutes_exact_classifier
     (Agree := boundaryAgree pw B) (TailProp := jointViable pw)
     hAgree hLive₁ hNotOut cert hClosed
-  exact ⟨hOut, hRef.1, hRef.2.2⟩
+  exact ⟨hAgree, hRef.1, hRef.2.2⟩
 
-/-! ## 2. Single "Whole-Humanity Perspective" Aggregation Trap -/
+/-! ## 2. Compensatory/Lossy "Whole-Humanity Perspective" Aggregation Trap vs. Non-Compensatory Min -/
 
-/-- Indistinguishability induced by any single global aggregator `agg : W → O`. -/
+/-- Indistinguishability induced by a global aggregator `agg : W → O`. -/
 def aggAgree {W : Type u} {O : Type v} (agg : W → O) (w₁ w₂ : W) : Prop :=
   agg w₁ = agg w₂
 
-/-- **Single-Perspective Aggregation Trap (`single_whole_perspective_aggregation_trap`):**
-Even when every standpoint is nominally included, any single global summary `agg : W → O` that
-merges a jointly viable state `w₁` with a state `w₂` where some minority/edge standpoint `iStar`
+/-- **Lossy/Compensatory Aggregation Trap (`single_whole_perspective_aggregation_trap`):**
+Even when every standpoint is nominally included, any lossy/compensatory global summary `agg : W → O`
+that merges a jointly viable state `w₁` with a state `w₂` where some minority/edge standpoint `iStar`
 collapses (`¬ pw.viable iStar w₂`) refutes every `agg`-closed certificate. -/
 theorem single_whole_perspective_aggregation_trap
     {I : Type u} {W : Type v} {Obs O : Type w}
@@ -131,7 +159,7 @@ def threeJointViable (w : ThreePartyState) : Prop :=
 def balancedThree : ThreePartyState := ⟨2, 2, 2⟩
 def minoritySacrificedThree : ThreePartyState := ⟨3, 3, 0⟩
 
-/-- **Concrete Whole-Perspective Blindness Witness (`majority_aggregate_blinds_minority_collapse`):**
+/-- **Concrete Compensatory-Aggregator Blindness Witness (`majority_aggregate_blinds_minority_collapse`):**
 `balancedThree` `(2, 2, 2)` and `minoritySacrificedThree` `(3, 3, 0)` share identical total sum
 (`6`) and identical majority viability (`true`), yet `balancedThree` is jointly viable while
 standpoint `2` collapses in `minoritySacrificedThree`; thus no `threeWholeSummary`-closed
@@ -149,6 +177,38 @@ theorem majority_aggregate_blinds_minority_collapse
     (Agree := aggAgree threeWholeSummary) (TailProp := threeJointViable)
     hSame hYes hNo cert hClosed
   exact ⟨hSame, hYes, hRef.2.2⟩
+
+/-- Non-compensatory minimum reserve across all three standpoints (`Init`-only `if-then-else`). -/
+def threeMin (w : ThreePartyState) : Nat :=
+  let m01 := if w.s0 ≤ w.s1 then w.s0 else w.s1
+  if m01 ≤ w.s2 then m01 else w.s2
+
+/-- **Sharp Contrast — Non-Compensatory Min-Aggregation Has Zero Minority Blindness
+(`min_aggregator_exact_on_three_party`):**
+Unlike compensatory sum/majority summaries (`threeWholeSummary`), the non-compensatory minimum
+`threeMin` characterizes `threeJointViable` exactly (`threeJointViable w ↔ 1 ≤ threeMin w`) and
+keeps `threeJointViable` modally closed under `aggAgree threeMin`, separating compensatory/lossy
+aggregation traps from all single aggregators. -/
+theorem min_aggregator_exact_on_three_party :
+    (∀ w, threeJointViable w ↔ 1 ≤ threeMin w) ∧
+    Closed (aggAgree threeMin) threeJointViable := by
+  have hIff : ∀ w, threeJointViable w ↔ 1 ≤ threeMin w := by
+    intro w
+    constructor
+    · intro ⟨h0, h1, h2⟩
+      have h01 : 1 ≤ CoreHelpers.natMin w.s0 w.s1 := CoreHelpers.le_natMin h0 h1
+      exact CoreHelpers.le_natMin h01 h2
+    · intro hm
+      have h01 : 1 ≤ CoreHelpers.natMin w.s0 w.s1 :=
+        Nat.le_trans hm (CoreHelpers.natMin_le_left (CoreHelpers.natMin w.s0 w.s1) w.s2)
+      have h0 : 1 ≤ w.s0 := Nat.le_trans h01 (CoreHelpers.natMin_le_left w.s0 w.s1)
+      have h1 : 1 ≤ w.s1 := Nat.le_trans h01 (CoreHelpers.natMin_le_right w.s0 w.s1)
+      have h2 : 1 ≤ w.s2 :=
+        Nat.le_trans hm (CoreHelpers.natMin_le_right (CoreHelpers.natMin w.s0 w.s1) w.s2)
+      exact ⟨h0, h1, h2⟩
+  have hClosed : Closed (aggAgree threeMin) threeJointViable := fun w₁ h₁ w₂ hEq =>
+    (hIff w₂).mpr (Eq.subst (motive := fun n => 1 ≤ n) hEq ((hIff w₁).mp h₁))
+  exact ⟨hIff, hClosed⟩
 
 /-! ## 3. Self-Sealing Awareness Capture & Heterogeneous Veto Refinement -/
 
@@ -180,7 +240,7 @@ def heteroAgree {W : Type u} {O V : Type w} (agg : W → O) (veto : W → V) (w�
 
 /-- **Heterogeneous Veto Refinement (`heterogeneous_veto_refinement_breaks_perspective_trap`):**
 Adjoining an independent veto/witness channel `veto` strictly refines `aggAgree`, separates the
-collapsed state `w₂` from `w₁`, and eliminates the single-aggregator blind spot whenever an exact
+collapsed state `w₂` from `w₁`, and eliminates the lossy-aggregator blind spot whenever an exact
 `heteroAgree`-closed certificate exists. -/
 theorem heterogeneous_veto_refinement_breaks_perspective_trap
     {I : Type u} {W : Type v} {Obs O V : Type w}
@@ -197,6 +257,38 @@ theorem heterogeneous_veto_refinement_breaks_perspective_trap
     (AgreeCoarse := aggAgree agg) (AgreeWide := heteroAgree agg veto)
     (PropU := jointViable pw) (fun _ _ h => h.1) hAgg hLive₁ hNotAll hWide
   exact ⟨hSep.2.1, hSep.2.2.1, hSep.2.2.2⟩
+
+/-- **Concrete Assumption-Free Veto Refinement (`three_party_veto_channel_restores_exactness`):**
+On `ThreePartyState`, adjoining the non-compensatory veto channel `veto := threeMin` to the
+compensatory summary `threeWholeSummary` constructively builds an exact `heteroAgree`-closed
+certificate (`fun w => 1 ≤ threeMin w`) for `threeJointViable` without assuming `hWide`,
+while refuting every `threeWholeSummary`-closed exact certificate and separating `balancedThree`
+from `minoritySacrificedThree`. -/
+theorem three_party_veto_channel_restores_exactness :
+    (∃ cert : ThreePartyState → Prop,
+      Closed (heteroAgree threeWholeSummary threeMin) cert ∧
+      ∀ w, cert w ↔ threeJointViable w) ∧
+    (¬ ∃ cert : ThreePartyState → Prop,
+      Closed (aggAgree threeWholeSummary) cert ∧
+      ∀ w, cert w ↔ threeJointViable w) ∧
+    (¬ heteroAgree threeWholeSummary threeMin balancedThree minoritySacrificedThree) := by
+  have hMin := min_aggregator_exact_on_three_party
+  have hCertClosed : Closed (heteroAgree threeWholeSummary threeMin) (fun w => 1 ≤ threeMin w) :=
+    fun _ hx _ hxy => Eq.subst (motive := fun n => 1 ≤ n) hxy.2 hx
+  have hWide : ∃ cert : ThreePartyState → Prop,
+      Closed (heteroAgree threeWholeSummary threeMin) cert ∧
+      ∀ w, cert w ↔ threeJointViable w :=
+    ⟨fun w => 1 ≤ threeMin w, hCertClosed, fun w => (hMin.1 w).symm⟩
+  have hSame : aggAgree threeWholeSummary balancedThree minoritySacrificedThree := rfl
+  have hYes : threeJointViable balancedThree := ⟨Nat.le_succ 1, Nat.le_succ 1, Nat.le_succ 1⟩
+  have hNo : ¬ threeJointViable minoritySacrificedThree :=
+    fun ⟨_, _, h2⟩ => Nat.not_succ_le_zero 0 h2
+  have hSep := widening_refines_separates
+    (AgreeCoarse := aggAgree threeWholeSummary)
+    (AgreeWide := heteroAgree threeWholeSummary threeMin)
+    (PropU := threeJointViable)
+    (fun _ _ h => h.1) hSame hYes hNo hWide
+  exact ⟨hWide, hSep.2.1, hSep.2.2.1⟩
 
 /-! ## 4. Open Boundary Symmetry (`Becoming.Boundaries` Bridge) -/
 

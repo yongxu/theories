@@ -619,3 +619,33 @@ roots = ["QuantumFrontierFoundations"]
 name = "BipolarOpenTower"
 srcDir = "bipolar-open-tower"
 roots = ["BipolarOpenTower"]
+
+[[lean_lib]]
+name = "EpistemicConcernUnification"
+srcDir = "epistemic-concern-unification"
+roots = ["EpistemicConcernUnification"]
+
+[[lean_lib]]
+name = "BipolarOpenTowerContinuous"
+srcDir = "bipolar-open-tower-continuous"
+roots = ["BipolarOpenTowerContinuous"]
+
+[[lean_lib]]
+name = "StructuralRecurrenceDynamics"
+srcDir = "structural-recurrence-dynamics"
+roots = ["StructuralRecurrenceDynamics"]
+
+[[lean_lib]]
+name = "CFP9DiscreteGaugeGravity"
+srcDir = "cfp9-discrete-gauge-gravity"
+roots = ["CFP9DiscreteGaugeGravity"]
+
+[[lean_lib]]
+name = "Item12ScopePhaseBoundary"
+srcDir = "item12-scope-phase-boundary"
+roots = ["Item12ScopePhaseBoundary"]
+
+[[lean_lib]]
+name = "ProtoValenceGenesis"
+srcDir = "proto-valence-genesis"
+roots = ["ProtoValenceGenesis"]

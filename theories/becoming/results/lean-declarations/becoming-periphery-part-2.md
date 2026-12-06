@@ -11,6 +11,520 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 7
 
+<a id="module-eda5427b875f"></a>
+
+<details>
+<summary>TimeHierarchyAndBGS.lean — 463 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean`
+
+Imports: `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Kernel.Modal`, `Mathlib.Logic.Equiv.List`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ComplexityBarriers.trace_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L247) | 247 |
+| [ComplexityBarriers.queries_length_le_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L276) | 276 |
+| [ComplexityBarriers.query_word_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L280) | 280 |
+| [ComplexityBarriers.trace_oracle_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L286) | 286 |
+| [ComplexityBarriers.run_oracle_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L302) | 302 |
+| [ComplexityBarriers.execute_more](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L306) | 306 |
+| [ComplexityBarriers.run_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L316) | 316 |
+| [ComplexityBarriers.load_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L325) | 325 |
+| [ComplexityBarriers.universal_simulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L338) | 338 |
+| [ComplexityBarriers.verify_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L346) | 346 |
+| [ComplexityBarriers.inP_imp_inNP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L349) | 349 |
+| [ComplexityBarriers.witness_scan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L371) | 371 |
+| [ComplexityBarriers.witness_compare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L383) | 383 |
+| [ComplexityBarriers.length_verifier_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L397) | 397 |
+| [ComplexityBarriers.lengthLanguage_inNP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L406) | 406 |
+| [ComplexityBarriers.words_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L429) | 429 |
+| [ComplexityBarriers.words_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L436) | 436 |
+| [ComplexityBarriers.words_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L441) | 441 |
+| [ComplexityBarriers.kernel_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L453) | 453 |
+| [ComplexityBarriers.unqueried_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L458) | 458 |
+| [ComplexityBarriers.exists_sparse_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L467) | 467 |
+| [ComplexityBarriers.candidate_encode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L504) | 504 |
+| [ComplexityBarriers.stage_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L521) | 521 |
+| [ComplexityBarriers.stage_grows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L573) | 573 |
+| [ComplexityBarriers.stage_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L576) | 576 |
+| [ComplexityBarriers.separatingOracle_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L587) | 587 |
+| [ComplexityBarriers.bgs_oracle_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L597) | 597 |
+| [ComplexityBarriers.unframe_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L612) | 612 |
+| [ComplexityBarriers.closedExecute_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L628) | 628 |
+| [ComplexityBarriers.expHaltingOracle_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L644) | 644 |
+| [ComplexityBarriers.clockCode_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L660) | 660 |
+| [ComplexityBarriers.diagonalLanguage_not_inP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L666) | 666 |
+| [ComplexityBarriers.inP_imp_inEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L672) | 672 |
+| [ComplexityBarriers.relativization_cannot_entail_equality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L678) | 678 |
+| [ComplexityBarriers.walk_next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L689) | 689 |
+| [ComplexityBarriers.walk_write](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L695) | 695 |
+| [ComplexityBarriers.walk_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L701) | 701 |
+| [ComplexityBarriers.pad_boot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L714) | 714 |
+| [ComplexityBarriers.pad_coefficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L721) | 721 |
+| [ComplexityBarriers.pad_backward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L730) | 730 |
+| [ComplexityBarriers.pad_forward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L739) | 739 |
+| [ComplexityBarriers.pad_multiply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L750) | 750 |
+| [ComplexityBarriers.pad_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L772) | 772 |
+| [ComplexityBarriers.pad_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L787) | 787 |
+| [ComplexityBarriers.literal_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L800) | 800 |
+| [ComplexityBarriers.frame_eq_literals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L805) | 805 |
+| [ComplexityBarriers.pad_input](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L810) | 810 |
+| [ComplexityBarriers.pad_tag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L820) | 820 |
+| [ComplexityBarriers.padProgram_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L833) | 833 |
+| [ComplexityBarriers.polyBound_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L857) | 857 |
+| [ComplexityBarriers.polyBound_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L859) | 859 |
+| [ComplexityBarriers.polyBound_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L861) | 861 |
+| [ComplexityBarriers.polyBound_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L873) | 873 |
+| [ComplexityBarriers.powerCost_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L880) | 880 |
+| [ComplexityBarriers.padTime_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L890) | 890 |
+| [ComplexityBarriers.padded_query_inP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L897) | 897 |
+| [ComplexityBarriers.inEXP_imp_inP_expHaltingOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L902) | 902 |
+| [ComplexityBarriers.candidatesUpTo_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L912) | 912 |
+| [ComplexityBarriers.verifierSearch_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L923) | 923 |
+| [ComplexityBarriers.frame_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L948) | 948 |
+| [ComplexityBarriers.recursiveOracle_request](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L953) | 953 |
+| [ComplexityBarriers.recursiveOracle_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L975) | 975 |
+| [ComplexityBarriers.bgs_oracle_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L985) | 985 |
+| [ComplexityBarriers.relativization_firewall_cannot_settle_P_vs_NP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L988) | 988 |
+| [ComplexityBarriers.read_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1013) | 1013 |
+| [ComplexityBarriers.read_field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1030) | 1030 |
+| [ComplexityBarriers.rewind_walk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1046) | 1046 |
+| [ComplexityBarriers.skip_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1055) | 1055 |
+| [ComplexityBarriers.seek_rows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1069) | 1069 |
+| [ComplexityBarriers.fetch_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1080) | 1080 |
+| [ComplexityBarriers.position_fetch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1103) | 1103 |
+| [ComplexityBarriers.rewind_to_position_cost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1110) | 1110 |
+| [ComplexityBarriers.rewind_to_position](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1123) | 1123 |
+| [ComplexityBarriers.dispatch_row_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1128) | 1128 |
+| [ComplexityBarriers.dispatch_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1168) | 1168 |
+| [ComplexityBarriers.TableRun.inside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1193) | 1193 |
+| [ComplexityBarriers.Walk.halts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1196) | 1196 |
+| [ComplexityBarriers.tableRun_compiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1202) | 1202 |
+| [ComplexityBarriers.assembled_program_runs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1231) | 1231 |
+| [ComplexityBarriers.unframe_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1237) | 1237 |
+| [ComplexityBarriers.diagonal_clock_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1254) | 1254 |
+| [ComplexityBarriers.candidatesUpTo_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1273) | 1273 |
+| [ComplexityBarriers.trace_total_query_bits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1283) | 1283 |
+| [ComplexityBarriers.total_query_bits_le_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1301) | 1301 |
+| [ComplexityBarriers.halting_query_clock_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1307) | 1307 |
+| [ComplexityBarriers.query_work_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1317) | 1317 |
+| [ComplexityBarriers.diagonal_relativization_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1337) | 1337 |
+| [ComplexityBarriers.StackCode.opcode_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1410) | 1410 |
+| [ComplexityBarriers.StackCode.Within.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1429) | 1429 |
+| [ComplexityBarriers.StackCode.Passage.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1442) | 1442 |
+| [ComplexityBarriers.StackCode.row_passage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1446) | 1446 |
+| [ComplexityBarriers.StackCode.assemble_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1496) | 1496 |
+| [ComplexityBarriers.StackCode.Segment.split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1507) | 1507 |
+| [ComplexityBarriers.StackCode.Segment.bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1513) | 1513 |
+| [ComplexityBarriers.StackCode.segment_passage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1517) | 1517 |
+| [ComplexityBarriers.StackCode.control_compiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1524) | 1524 |
+| [ComplexityBarriers.StackCode.compiled_answer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1566) | 1566 |
+| [ComplexityBarriers.StackCode.transfer_to_a](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1632) | 1632 |
+| [ComplexityBarriers.StackCode.transfer_to_input](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1636) | 1636 |
+| [ComplexityBarriers.StackCode.scan_field_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1642) | 1642 |
+| [ComplexityBarriers.StackCode.pack_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1660) | 1660 |
+| [ComplexityBarriers.StackCode.skip_field_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1666) | 1666 |
+| [ComplexityBarriers.StackCode.skip_fields_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1676) | 1676 |
+| [ComplexityBarriers.StackCode.restore_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1690) | 1690 |
+| [ComplexityBarriers.StackCode.inspect_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1743) | 1743 |
+| [ComplexityBarriers.StackCode.access_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1756) | 1756 |
+| [ComplexityBarriers.StackCode.bank_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1774) | 1774 |
+| [ComplexityBarriers.StackCode.bank_put](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1780) | 1780 |
+| [ComplexityBarriers.StackCode.put_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1791) | 1791 |
+| [ComplexityBarriers.StackCode.local_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1799) | 1799 |
+| [ComplexityBarriers.StackCode.probe_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1837) | 1837 |
+| [ComplexityBarriers.StackCode.high_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1861) | 1861 |
+| [ComplexityBarriers.StackCode.lower_exec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1879) | 1879 |
+| [ComplexityBarriers.StackCode.updateCell_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1931) | 1931 |
+| [ComplexityBarriers.StackCode.cells_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1939) | 1939 |
+| [ComplexityBarriers.StackCode.cells_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1940) | 1940 |
+| [ComplexityBarriers.StackCode.set_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1941) | 1941 |
+| [ComplexityBarriers.StackCode.set_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1943) | 1943 |
+| [ComplexityBarriers.StackCode.shift_op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1962) | 1962 |
+| [ComplexityBarriers.StackCode.shift_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1969) | 1969 |
+| [ComplexityBarriers.StackCode.restrict_op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1998) | 1998 |
+| [ComplexityBarriers.StackCode.restrict_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2017) | 2017 |
+| [ComplexityBarriers.StackCode.blank_uncons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2048) | 2048 |
+| [ComplexityBarriers.StackCode.clear_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2052) | 2052 |
+| [ComplexityBarriers.StackCode.prepend_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2064) | 2064 |
+| [ComplexityBarriers.StackCode.move_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2073) | 2073 |
+| [ComplexityBarriers.StackCode.move_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2086) | 2086 |
+| [ComplexityBarriers.StackCode.polyBound_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2108) | 2108 |
+| [ComplexityBarriers.StackCode.linearCost_poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2121) | 2121 |
+| [ComplexityBarriers.StackCode.copy_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2139) | 2139 |
+| [ComplexityBarriers.StackCode.duplicate_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2156) | 2156 |
+| [ComplexityBarriers.StackCode.protect_put](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2175) | 2175 |
+| [ComplexityBarriers.StackCode.protect_get](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2182) | 2182 |
+| [ComplexityBarriers.StackCode.protect_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2185) | 2185 |
+| [ComplexityBarriers.StackCode.frame_push](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2208) | 2208 |
+| [ComplexityBarriers.StackCode.parse_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2268) | 2268 |
+| [ComplexityBarriers.StackCode.skip_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2298) | 2298 |
+| [ComplexityBarriers.StackCode.frame_pair_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2317) | 2317 |
+| [ComplexityBarriers.StackCode.send_port](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2414) | 2414 |
+| [ComplexityBarriers.StackCode.low_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2454) | 2454 |
+| [ComplexityBarriers.StackCode.low_zeros](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2463) | 2463 |
+| [ComplexityBarriers.StackCode.low_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2470) | 2470 |
+| [ComplexityBarriers.StackCode.pack_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2481) | 2481 |
+| [ComplexityBarriers.StackCode.packed_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2486) | 2486 |
+| [ComplexityBarriers.StackCode.initialize_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2492) | 2492 |
+| [ComplexityBarriers.StackCode.wide_program_runs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2514) | 2514 |
+| [ComplexityBarriers.StackCode.loose_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2548) | 2548 |
+| [ComplexityBarriers.StackCode.loose_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2553) | 2553 |
+| [ComplexityBarriers.StackCode.parse_loose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2557) | 2557 |
+| [ComplexityBarriers.StackCode.skip_loose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2585) | 2585 |
+| [ComplexityBarriers.StackCode.unframe_as_loose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2607) | 2607 |
+| [ComplexityBarriers.StackCode.validate_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2616) | 2616 |
+| [ComplexityBarriers.StackCode.trajectory_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2711) | 2711 |
+| [ComplexityBarriers.StackCode.exp_of_poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2731) | 2731 |
+| [ComplexityBarriers.StackCode.exp_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2735) | 2735 |
+| [ComplexityBarriers.StackCode.exp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2744) | 2744 |
+| [ComplexityBarriers.StackCode.exp_poly_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2759) | 2759 |
+| [ComplexityBarriers.StackCode.exp_wideTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2769) | 2769 |
+| [ComplexityBarriers.StackCode.loopProgram_decidesInEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2784) | 2784 |
+| [ComplexityBarriers.StackCode.record_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2833) | 2833 |
+| [ComplexityBarriers.StackCode.field_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2837) | 2837 |
+| [ComplexityBarriers.StackCode.choose_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2851) | 2851 |
+| [ComplexityBarriers.StackCode.image_field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3000) | 3000 |
+| [ComplexityBarriers.StackCode.guest_tick_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3004) | 3004 |
+| [ComplexityBarriers.StackCode.saturated_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3010) | 3010 |
+| [ComplexityBarriers.StackCode.saturated_field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3019) | 3019 |
+| [ComplexityBarriers.StackCode.guest_tick_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3023) | 3023 |
+| [ComplexityBarriers.StackCode.tick_result](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3108) | 3108 |
+| [ComplexityBarriers.StackCode.clock_tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3130) | 3130 |
+| [ComplexityBarriers.StackCode.mode_tag_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3147) | 3147 |
+| [ComplexityBarriers.StackCode.guest_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3150) | 3150 |
+| [ComplexityBarriers.StackCode.step_mass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3162) | 3162 |
+| [ComplexityBarriers.StackCode.guest_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3195) | 3195 |
+| [ComplexityBarriers.StackCode.clock_result](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3212) | 3212 |
+| [ComplexityBarriers.StackCode.initialGuest_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3254) | 3254 |
+| [ComplexityBarriers.StackCode.repeatWord_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3287) | 3287 |
+| [ComplexityBarriers.StackCode.mult_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3293) | 3293 |
+| [ComplexityBarriers.StackCode.polynomialWord_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3324) | 3324 |
+| [ComplexityBarriers.StackCode.diagonal_space_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3376) | 3376 |
+| [ComplexityBarriers.StackCode.loose_clock_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3379) | 3379 |
+| [ComplexityBarriers.StackCode.d_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3393) | 3393 |
+| [ComplexityBarriers.StackCode.diagonal_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3411) | 3411 |
+| [ComplexityBarriers.diagonalMachine_decides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3422) | 3422 |
+| [ComplexityBarriers.diagonalLanguage_inEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3432) | 3432 |
+| [ComplexityBarriers.time_hierarchy_P_strict_subset_EXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3435) | 3435 |
+| [ComplexityBarriers.StackCode.frame_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3477) | 3477 |
+| [ComplexityBarriers.StackCode.treeSize_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3504) | 3504 |
+| [ComplexityBarriers.StackCode.children_work](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3508) | 3508 |
+| [ComplexityBarriers.StackCode.children_fit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3519) | 3519 |
+| [ComplexityBarriers.StackCode.nodes_length_work](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3530) | 3530 |
+| [ComplexityBarriers.StackCode.nodes_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3538) | 3538 |
+| [ComplexityBarriers.StackCode.hasWitness_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3551) | 3551 |
+| [ComplexityBarriers.StackCode.hasWitness_children](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3556) | 3556 |
+| [ComplexityBarriers.StackCode.search_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3579) | 3579 |
+| [ComplexityBarriers.StackCode.exp_treeSize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3599) | 3599 |
+| [ComplexityBarriers.witnessSearchMachine_decides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3608) | 3608 |
+| [ComplexityBarriers.inNP_imp_inEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3644) | 3644 |
+
+Definitions and types:
+
+- `abbrev` [ComplexityBarriers.BitString](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L29) (L29)
+- `abbrev` [ComplexityBarriers.Oracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L30) (L30)
+- `abbrev` [ComplexityBarriers.Machine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L31) (L31)
+- `abbrev` [ComplexityBarriers.Language](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L32) (L32)
+- `def` [ComplexityBarriers.emptyOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L34) (L34)
+- `def` [ComplexityBarriers.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L37) (L37)
+- `def` [ComplexityBarriers.pairBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L41) (L41)
+- `inductive` [ComplexityBarriers.PadMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L45) (L45)
+- `inductive` [ComplexityBarriers.Mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L53) (L53)
+- `structure` [ComplexityBarriers.Store](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L62) (L62)
+- `structure` [ComplexityBarriers.State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L68) (L68)
+- `inductive` [ComplexityBarriers.Action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L74) (L74)
+- `def` [ComplexityBarriers.paddingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L80) (L80)
+- `def` [ComplexityBarriers.takeCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L112) (L112)
+- `def` [ComplexityBarriers.dest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L117) (L117)
+- `inductive` [ComplexityBarriers.Effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L120) (L120)
+- `def` [ComplexityBarriers.basicOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L126) (L126)
+- `def` [ComplexityBarriers.operate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L153) (L153)
+- `def` [ComplexityBarriers.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L161) (L161)
+- `structure` [ComplexityBarriers.Trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L211) (L211)
+- `def` [ComplexityBarriers.execute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L216) (L216)
+- `def` [ComplexityBarriers.initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L227) (L227)
+- `def` [ComplexityBarriers.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L229) (L229)
+- `def` [ComplexityBarriers.queries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L232) (L232)
+- `def` [ComplexityBarriers.poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L235) (L235)
+- `def` [ComplexityBarriers.InP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L237) (L237)
+- `def` [ComplexityBarriers.InNP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L240) (L240)
+- `def` [ComplexityBarriers.InEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L244) (L244)
+- `def` [ComplexityBarriers.univMachine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L321) (L321)
+- `def` [ComplexityBarriers.universalInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L323) (L323)
+- `def` [ComplexityBarriers.emptyWitnessVerifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L344) (L344)
+- `def` [ComplexityBarriers.lengthLanguage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L366) (L366)
+- `def` [ComplexityBarriers.lengthVerifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L369) (L369)
+- `def` [ComplexityBarriers.words](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L425) (L425)
+- `abbrev` [ComplexityBarriers.Candidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L500) (L500)
+- `def` [ComplexityBarriers.candidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L502) (L502)
+- `structure` [ComplexityBarriers.Stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L507) (L507)
+- `def` [ComplexityBarriers.baseline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L511) (L511)
+- `structure` [ComplexityBarriers.Extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L514) (L514)
+- `def` [ComplexityBarriers.extend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L566) (L566)
+- `def` [ComplexityBarriers.stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L569) (L569)
+- `def` [ComplexityBarriers.separatingOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L585) (L585)
+- `def` [ComplexityBarriers.unframe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L607) (L607)
+- `def` [ComplexityBarriers.haltingQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L617) (L617)
+- `def` [ComplexityBarriers.closedExecute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L621) (L621)
+- `def` [ComplexityBarriers.expHaltingOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L637) (L637)
+- `def` [ComplexityBarriers.clockCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L652) (L652)
+- `def` [ComplexityBarriers.clockedReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L655) (L655)
+- `def` [ComplexityBarriers.diagonalLanguage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L664) (L664)
+- `def` [ComplexityBarriers.OracleEquality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L676) (L676)
+- `def` [ComplexityBarriers.Walk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L686) (L686)
+- `def` [ComplexityBarriers.unary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L706) (L706)
+- `def` [ComplexityBarriers.padProgram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L708) (L708)
+- `def` [ComplexityBarriers.padCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L711) (L711)
+- `def` [ComplexityBarriers.powerCost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L768) (L768)
+- `def` [ComplexityBarriers.literalBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L796) (L796)
+- `def` [ComplexityBarriers.padTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L830) (L830)
+- `def` [ComplexityBarriers.PolyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L855) (L855)
+- `def` [ComplexityBarriers.candidatesUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L910) (L910)
+- `def` [ComplexityBarriers.verifierSearch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L920) (L920)
+- `def` [ComplexityBarriers.verifierTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L928) (L928)
+- `def` [ComplexityBarriers.evaluateRequest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L932) (L932)
+- `def` [ComplexityBarriers.recursiveOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L944) (L944)
+- `structure` [ComplexityBarriers.Instruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1002) (L1002)
+- `def` [ComplexityBarriers.rowBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1007) (L1007)
+- `def` [ComplexityBarriers.tableBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1008) (L1008)
+- `def` [ComplexityBarriers.headAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1010) (L1010)
+- `def` [ComplexityBarriers.position](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1094) (L1094)
+- `def` [ComplexityBarriers.operandAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1098) (L1098)
+- `inductive` [ComplexityBarriers.TableRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1178) (L1178)
+- `def` [ComplexityBarriers.queryClock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1305) (L1305)
+- `inductive` [ComplexityBarriers.StackCode.Command](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1349) (L1349)
+- `inductive` [ComplexityBarriers.StackCode.Eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1359) (L1359)
+- `inductive` [ComplexityBarriers.StackCode.Slot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1372) (L1372)
+- `inductive` [ComplexityBarriers.StackCode.PortOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1373) (L1373)
+- `def` [ComplexityBarriers.StackCode.Slot.get](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1377) (L1377)
+- `def` [ComplexityBarriers.StackCode.Slot.put](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1380) (L1380)
+- `def` [ComplexityBarriers.StackCode.perform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1384) (L1384)
+- `abbrev` [ComplexityBarriers.StackCode.Physical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1395) (L1395)
+- `abbrev` [ComplexityBarriers.StackCode.physicalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1396) (L1396)
+- `def` [ComplexityBarriers.StackCode.opcode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1398) (L1398)
+- `def` [ComplexityBarriers.StackCode.effectValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1404) (L1404)
+- `def` [ComplexityBarriers.StackCode.Within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1426) (L1426)
+- `def` [ComplexityBarriers.StackCode.stride](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1436) (L1436)
+- `def` [ComplexityBarriers.StackCode.Passage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1438) (L1438)
+- `def` [ComplexityBarriers.StackCode.width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1481) (L1481)
+- `def` [ComplexityBarriers.StackCode.assemble](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1487) (L1487)
+- `def` [ComplexityBarriers.StackCode.Segment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1504) (L1504)
+- `def` [ComplexityBarriers.StackCode.image](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1561) (L1561)
+- `def` [ComplexityBarriers.StackCode.program](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1564) (L1564)
+- `abbrev` [ComplexityBarriers.StackCode.Low](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1614) (L1614)
+- `abbrev` [ComplexityBarriers.StackCode.LowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1615) (L1615)
+- `abbrev` [ComplexityBarriers.StackCode.RunLow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1616) (L1616)
+- `def` [ComplexityBarriers.StackCode.transferBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1618) (L1618)
+- `def` [ComplexityBarriers.StackCode.skipField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1620) (L1620)
+- `def` [ComplexityBarriers.StackCode.skipFields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1624) (L1624)
+- `def` [ComplexityBarriers.StackCode.restore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1628) (L1628)
+- `def` [ComplexityBarriers.StackCode.work](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1630) (L1630)
+- `def` [ComplexityBarriers.StackCode.scanField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1640) (L1640)
+- `def` [ComplexityBarriers.StackCode.pack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1656) (L1656)
+- `def` [ComplexityBarriers.StackCode.seekCost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1674) (L1674)
+- `abbrev` [ComplexityBarriers.StackCode.Bank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1700) (L1700)
+- `abbrev` [ComplexityBarriers.StackCode.Register](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1701) (L1701)
+- `abbrev` [ComplexityBarriers.StackCode.High](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1702) (L1702)
+- `def` [ComplexityBarriers.StackCode.putWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1704) (L1704)
+- `abbrev` [ComplexityBarriers.StackCode.highStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1707) (L1707)
+- `def` [ComplexityBarriers.StackCode.bankBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1709) (L1709)
+- `def` [ComplexityBarriers.StackCode.encoded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1711) (L1711)
+- `def` [ComplexityBarriers.StackCode.putAnswer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1714) (L1714)
+- `def` [ComplexityBarriers.StackCode.inspect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1716) (L1716)
+- `def` [ComplexityBarriers.StackCode.access](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1726) (L1726)
+- `def` [ComplexityBarriers.StackCode.probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1729) (L1729)
+- `def` [ComplexityBarriers.StackCode.onWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1736) (L1736)
+- `def` [ComplexityBarriers.StackCode.fieldPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1771) (L1771)
+- `def` [ComplexityBarriers.StackCode.fieldSuffix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1772) (L1772)
+- `def` [ComplexityBarriers.StackCode.withRef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1795) (L1795)
+- `def` [ComplexityBarriers.StackCode.lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1854) (L1854)
+- `abbrev` [ComplexityBarriers.StackCode.WideOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1917) (L1917)
+- `abbrev` [ComplexityBarriers.StackCode.Wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1918) (L1918)
+- `abbrev` [ComplexityBarriers.StackCode.File](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1919) (L1919)
+- `def` [ComplexityBarriers.StackCode.blank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1921) (L1921)
+- `def` [ComplexityBarriers.StackCode.cells](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1923) (L1923)
+- `def` [ComplexityBarriers.StackCode.updateCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1927) (L1927)
+- `abbrev` [ComplexityBarriers.StackCode.wideStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1937) (L1937)
+- `def` [ComplexityBarriers.StackCode.renameOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1947) (L1947)
+- `def` [ComplexityBarriers.StackCode.renameCmd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1951) (L1951)
+- `def` [ComplexityBarriers.StackCode.shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1958) (L1958)
+- `def` [ComplexityBarriers.StackCode.liftState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1960) (L1960)
+- `def` [ComplexityBarriers.StackCode.opLimit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1983) (L1983)
+- `def` [ComplexityBarriers.StackCode.limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1987) (L1987)
+- `def` [ComplexityBarriers.StackCode.addressOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1994) (L1994)
+- `def` [ComplexityBarriers.StackCode.restrictBank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L1996) (L1996)
+- `abbrev` [ComplexityBarriers.StackCode.WideRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2044) (L2044)
+- `abbrev` [ComplexityBarriers.StackCode.plain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2045) (L2045)
+- `def` [ComplexityBarriers.StackCode.single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2046) (L2046)
+- `def` [ComplexityBarriers.StackCode.clearCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2050) (L2050)
+- `def` [ComplexityBarriers.StackCode.prepend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2060) (L2060)
+- `def` [ComplexityBarriers.StackCode.move](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2070) (L2070)
+- `structure` [ComplexityBarriers.StackCode.PolyMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2101) (L2101)
+- `def` [ComplexityBarriers.StackCode.linearCost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2119) (L2119)
+- `def` [ComplexityBarriers.StackCode.PolyMap.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2124) (L2124)
+- `def` [ComplexityBarriers.StackCode.copyRev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2135) (L2135)
+- `def` [ComplexityBarriers.StackCode.duplicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2154) (L2154)
+- `def` [ComplexityBarriers.StackCode.keepSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2172) (L2172)
+- `def` [ComplexityBarriers.StackCode.spareSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2173) (L2173)
+- `def` [ComplexityBarriers.StackCode.framePush](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2205) (L2205)
+- `def` [ComplexityBarriers.StackCode.framePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2226) (L2226)
+- `def` [ComplexityBarriers.StackCode.encodedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2230) (L2230)
+- `def` [ComplexityBarriers.StackCode.boolBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2232) (L2232)
+- `def` [ComplexityBarriers.StackCode.identityMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2234) (L2234)
+- `def` [ComplexityBarriers.StackCode.constantMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2240) (L2240)
+- `def` [ComplexityBarriers.StackCode.tagMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2251) (L2251)
+- `def` [ComplexityBarriers.StackCode.tailMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2257) (L2257)
+- `def` [ComplexityBarriers.StackCode.pullHead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2264) (L2264)
+- `def` [ComplexityBarriers.StackCode.parseFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2266) (L2266)
+- `def` [ComplexityBarriers.StackCode.firstMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2281) (L2281)
+- `def` [ComplexityBarriers.StackCode.skipFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2296) (L2296)
+- `def` [ComplexityBarriers.StackCode.secondMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2306) (L2306)
+- `def` [ComplexityBarriers.StackCode.PolyMap.pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2328) (L2328)
+- `def` [ComplexityBarriers.StackCode.PolyMap.cond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2346) (L2346)
+- `def` [ComplexityBarriers.StackCode.PolyMap.adapt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2376) (L2376)
+- `def` [ComplexityBarriers.StackCode.nilMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2386) (L2386)
+- `def` [ComplexityBarriers.StackCode.headMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2397) (L2397)
+- `def` [ComplexityBarriers.StackCode.sendPort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2412) (L2412)
+- `def` [ComplexityBarriers.StackCode.answerMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2426) (L2426)
+- `def` [ComplexityBarriers.StackCode.initializeBank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2446) (L2446)
+- `def` [ComplexityBarriers.StackCode.lowReverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2452) (L2452)
+- `def` [ComplexityBarriers.StackCode.extractAnswer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2503) (L2503)
+- `def` [ComplexityBarriers.StackCode.wideProgram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2505) (L2505)
+- `def` [ComplexityBarriers.StackCode.wideTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2509) (L2509)
+- `def` [ComplexityBarriers.StackCode.loose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2542) (L2542)
+- `def` [ComplexityBarriers.StackCode.rawFirstMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2571) (L2571)
+- `def` [ComplexityBarriers.StackCode.rawSecondMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2595) (L2595)
+- `def` [ComplexityBarriers.StackCode.validFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2602) (L2602)
+- `def` [ComplexityBarriers.StackCode.validateBody](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2613) (L2613)
+- `def` [ComplexityBarriers.StackCode.validate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2614) (L2614)
+- `def` [ComplexityBarriers.StackCode.validMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2632) (L2632)
+- `def` [ComplexityBarriers.StackCode.concatMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2643) (L2643)
+- `inductive` [ComplexityBarriers.StackCode.Term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2657) (L2657)
+- `def` [ComplexityBarriers.StackCode.Term.value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2663) (L2663)
+- `def` [ComplexityBarriers.StackCode.Term.map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2678) (L2678)
+- `def` [ComplexityBarriers.StackCode.branchingBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2697) (L2697)
+- `inductive` [ComplexityBarriers.StackCode.Trajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2703) (L2703)
+- `def` [ComplexityBarriers.StackCode.iterateBody](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2709) (L2709)
+- `def` [ComplexityBarriers.StackCode.expBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2729) (L2729)
+- `def` [ComplexityBarriers.StackCode.loopProgram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2776) (L2776)
+- `def` [ComplexityBarriers.StackCode.DecidesInEXP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2781) (L2781)
+- `def` [ComplexityBarriers.StackCode.ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2820) (L2820)
+- `abbrev` [ComplexityBarriers.StackCode.nilT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2821) (L2821)
+- `def` [ComplexityBarriers.StackCode.natT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2822) (L2822)
+- `def` [ComplexityBarriers.StackCode.litBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2823) (L2823)
+- `def` [ComplexityBarriers.StackCode.recordT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2825) (L2825)
+- `def` [ComplexityBarriers.StackCode.fieldT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2829) (L2829)
+- `def` [ComplexityBarriers.StackCode.choose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2847) (L2847)
+- `structure` [ComplexityBarriers.StackCode.Image](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2864) (L2864)
+- `def` [ComplexityBarriers.StackCode.Image.fields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2875) (L2875)
+- `def` [ComplexityBarriers.StackCode.Image.read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2877) (L2877)
+- `def` [ComplexityBarriers.StackCode.modeWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2881) (L2881)
+- `def` [ComplexityBarriers.StackCode.guestImage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2898) (L2898)
+- `def` [ComplexityBarriers.StackCode.guestBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2902) (L2902)
+- `def` [ComplexityBarriers.StackCode.go](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2904) (L2904)
+- `def` [ComplexityBarriers.StackCode.stopBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2907) (L2907)
+- `def` [ComplexityBarriers.StackCode.popCase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2909) (L2909)
+- `def` [ComplexityBarriers.StackCode.readCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2912) (L2912)
+- `def` [ComplexityBarriers.StackCode.nextLabel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2916) (L2916)
+- `def` [ComplexityBarriers.StackCode.guestOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2918) (L2918)
+- `def` [ComplexityBarriers.StackCode.putCodeFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2937) (L2937)
+- `def` [ComplexityBarriers.StackCode.putInputFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2940) (L2940)
+- `def` [ComplexityBarriers.StackCode.saturatedOpcode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2943) (L2943)
+- `def` [ComplexityBarriers.StackCode.guestBranches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2945) (L2945)
+- `def` [ComplexityBarriers.StackCode.guestTick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2986) (L2986)
+- `def` [ComplexityBarriers.StackCode.actionWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L2994) (L2994)
+- `def` [ComplexityBarriers.StackCode.polyLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3081) (L3081)
+- `def` [ComplexityBarriers.StackCode.guestNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3099) (L3099)
+- `def` [ComplexityBarriers.StackCode.guestEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3106) (L3106)
+- `def` [ComplexityBarriers.StackCode.clockEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3114) (L3114)
+- `def` [ComplexityBarriers.StackCode.clockNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3116) (L3116)
+- `def` [ComplexityBarriers.StackCode.clockTick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3122) (L3122)
+- `def` [ComplexityBarriers.StackCode.clockMapStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3140) (L3140)
+- `def` [ComplexityBarriers.StackCode.mass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3143) (L3143)
+- `def` [ComplexityBarriers.StackCode.effectMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3156) (L3156)
+- `def` [ComplexityBarriers.StackCode.boundedMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3233) (L3233)
+- `def` [ComplexityBarriers.StackCode.Term.realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3247) (L3247)
+- `def` [ComplexityBarriers.StackCode.initialGuest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3251) (L3251)
+- `def` [ComplexityBarriers.StackCode.runMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3258) (L3258)
+- `def` [ComplexityBarriers.StackCode.multEncoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3265) (L3265)
+- `def` [ComplexityBarriers.StackCode.multNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3268) (L3268)
+- `def` [ComplexityBarriers.StackCode.multStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3272) (L3272)
+- `def` [ComplexityBarriers.StackCode.multRound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3276) (L3276)
+- `def` [ComplexityBarriers.StackCode.repeatWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3283) (L3283)
+- `def` [ComplexityBarriers.StackCode.wordProduct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3305) (L3305)
+- `def` [ComplexityBarriers.StackCode.inputBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3314) (L3314)
+- `def` [ComplexityBarriers.StackCode.polynomialWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3316) (L3316)
+- `def` [ComplexityBarriers.StackCode.polynomialWordMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3320) (L3320)
+- `abbrev` [ComplexityBarriers.StackCode.DState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3334) (L3334)
+- `def` [ComplexityBarriers.StackCode.dInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3335) (L3335)
+- `def` [ComplexityBarriers.StackCode.dPower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3336) (L3336)
+- `def` [ComplexityBarriers.StackCode.dAcc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3337) (L3337)
+- `def` [ComplexityBarriers.StackCode.payload](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3338) (L3338)
+- `def` [ComplexityBarriers.StackCode.validCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3339) (L3339)
+- `def` [ComplexityBarriers.StackCode.dInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3341) (L3341)
+- `def` [ComplexityBarriers.StackCode.dStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3342) (L3342)
+- `def` [ComplexityBarriers.StackCode.dNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3346) (L3346)
+- `def` [ComplexityBarriers.StackCode.dRound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3351) (L3351)
+- `def` [ComplexityBarriers.StackCode.diagonalSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3374) (L3374)
+- `def` [ComplexityBarriers.diagonalMachine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3419) (L3419)
+- `abbrev` [ComplexityBarriers.StackCode.Node](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3440) (L3440)
+- `abbrev` [ComplexityBarriers.StackCode.SearchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3441) (L3441)
+- `def` [ComplexityBarriers.StackCode.encodeNodes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3442) (L3442)
+- `def` [ComplexityBarriers.StackCode.searchEncoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3443) (L3443)
+- `def` [ComplexityBarriers.StackCode.children](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3445) (L3445)
+- `def` [ComplexityBarriers.StackCode.accepted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3450) (L3450)
+- `def` [ComplexityBarriers.StackCode.searchNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3453) (L3453)
+- `def` [ComplexityBarriers.StackCode.nodesT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3459) (L3459)
+- `def` [ComplexityBarriers.StackCode.searchInputT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3460) (L3460)
+- `def` [ComplexityBarriers.StackCode.searchFuelT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3461) (L3461)
+- `def` [ComplexityBarriers.StackCode.searchKeyT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3462) (L3462)
+- `def` [ComplexityBarriers.StackCode.searchUpdateT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3464) (L3464)
+- `def` [ComplexityBarriers.StackCode.searchRound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3480) (L3480)
+- `def` [ComplexityBarriers.StackCode.searchStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3494) (L3494)
+- `def` [ComplexityBarriers.StackCode.treeSize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3501) (L3501)
+- `def` [ComplexityBarriers.StackCode.workLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3502) (L3502)
+- `def` [ComplexityBarriers.StackCode.nodesFit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3517) (L3517)
+- `def` [ComplexityBarriers.StackCode.HasWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3548) (L3548)
+- `def` [ComplexityBarriers.StackCode.searchSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3577) (L3577)
+- `def` [ComplexityBarriers.witnessSearchMachine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/TimeHierarchyAndBGS.lean#L3605) (L3605)
+
+</details>
+
+<a id="module-3903473b7dbc"></a>
+
+<details>
+<summary>CompositionalDepth.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean`
+
+Imports: `CompositionalDepth.KarchmerWigderson`, `CompositionalDepth.KRWPotentialAndTilting`, `CompositionalDepth.NegationSeamsAndPhaseTransition`, `CompositionalDepth.NaturalProofsAndMetaFirewall`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CompositionalDepth.prefixOf_switchAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L19) | 19 |
+| [CompositionalDepth.finite_depth_prefix_cannot_certify_asymptotic_krw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L28) | 28 |
+| [CompositionalDepth.sound_prefix_monitor_passes_asymptotic_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L38) | 38 |
+| [CompositionalDepth.finite_prf_audit_prefix_cannot_certify_asymptotic_security](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L51) | 51 |
+| [CompositionalDepth.chain_test_natural_proofs_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L65) | 65 |
+| [CompositionalDepth.compositional_depth_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L125) | 125 |
+| [CompositionalDepth.compositional_depth_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L131) | 131 |
+
+Definitions and types:
+
+- `def` [CompositionalDepth.prefixOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L13) (L13)
+- `def` [CompositionalDepth.switchAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L16) (L16)
+- `abbrev` [CompositionalDepth.Advantage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L49) (L49)
+- `structure` [CompositionalDepth.CompositionalDepthSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L85) (L85)
+- `structure` [CompositionalDepth.CompositionalDepthLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L92) (L92)
+- `def` [CompositionalDepth.compositionalDepthWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L107) (L107)
+
+</details>
+
 <a id="module-3f13645dec8e"></a>
 
 <details>
@@ -4314,139 +4828,6 @@ Definitions and types:
 - `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L29) (L29)
 - `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L37) (L37)
 - `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L41) (L41)
-
-</details>
-
-<a id="module-eec0547bc17d"></a>
-
-<details>
-<summary>Syntax.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean`
-
-Imports: `DaoliGrammar.Substrate`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FormalChineseContract.decodeBool_encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L33) | 33 |
-| [FormalChineseContract.decodeTag_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L184) | 184 |
-| [FormalChineseContract.decodeAux_encode_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L354) | 354 |
-| [FormalChineseContract.decode_encode_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L716) | 716 |
-| [FormalChineseContract.encodeTokens_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L725) | 725 |
-
-Definitions and types:
-
-- `def` [FormalChineseContract.encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L23) (L23)
-- `def` [FormalChineseContract.decodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L28) (L28)
-- `def` [FormalChineseContract.nthElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L37) (L37)
-- `abbrev` [FormalChineseContract.natZeroAdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L42) (L42)
-- `abbrev` [FormalChineseContract.natSuccAdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L45) (L45)
-- `abbrev` [FormalChineseContract.listLengthAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L48) (L48)
-- `abbrev` [FormalChineseContract.listAppendAssoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L52) (L52)
-- `inductive` [FormalChineseContract.FormalTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L67) (L67)
-- `inductive` [FormalChineseContract.TermTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L106) (L106)
-- `def` [FormalChineseContract.TermTag.code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L139) (L139)
-- `def` [FormalChineseContract.allTermTags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L172) (L172)
-- `def` [FormalChineseContract.decodeTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L181) (L181)
-- `def` [FormalChineseContract.FormalTerm.tag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L188) (L188)
-- `def` [FormalChineseContract.encodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L223) (L223)
-- `def` [FormalChineseContract.mapDecoded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L256) (L256)
-- `def` [FormalChineseContract.decodeCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L262) (L262)
-- `def` [FormalChineseContract.decodeRatioCmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L267) (L267)
-- `def` [FormalChineseContract.decodeSelfReplay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L275) (L275)
-- `def` [FormalChineseContract.decodeAnchoredRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L280) (L280)
-- `def` [FormalChineseContract.decodeNatSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L291) (L291)
-- `def` [FormalChineseContract.decodeBinSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L298) (L298)
-- `def` [FormalChineseContract.decodeTagAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L306) (L306)
-- `def` [FormalChineseContract.decodeAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L340) (L340)
-- `def` [FormalChineseContract.decodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L349) (L349)
-
-</details>
-
-<a id="module-d4c80de1ccd5"></a>
-
-<details>
-<summary>XRayDichotomy.lean — 20 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean`
-
-Imports: `Becoming.Kernel.Modal`, `DaoliGrammar.Substrate`, `DaoliGrammar.FormalChinese.ExecutableContract`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FormalChineseContract.xray_never_executes_opaque_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L121) | 121 |
-| [FormalChineseContract.xray_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L149) | 149 |
-| [FormalChineseContract.natBle_true_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L198) | 198 |
-| [FormalChineseContract.le_of_natBle_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L201) | 201 |
-| [FormalChineseContract.takeSensorPrefix_agree_postHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L217) | 217 |
-| [FormalChineseContract.contractValidLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L250) | 250 |
-| [FormalChineseContract.symbol_to_world_boundary_remains_empirical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L261) | 261 |
-
-Definitions and types:
-
-- `inductive` [FormalChineseContract.XRayDiagnosis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L27) (L27)
-- `inductive` [FormalChineseContract.LoweringOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L36) (L36)
-- `structure` [FormalChineseContract.LoweringCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L42) (L42)
-- `def` [FormalChineseContract.hasFirewall2PosNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L52) (L52)
-- `def` [FormalChineseContract.lowerWithXRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L86) (L86)
-- `def` [FormalChineseContract.LoweringOutcome.execute?](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L114) (L114)
-- `abbrev` [FormalChineseContract.natBle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L196) (L196)
-- `def` [FormalChineseContract.takeSensorPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L205) (L205)
-- `def` [FormalChineseContract.AlwaysPhysicallyTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L210) (L210)
-- `def` [FormalChineseContract.postHorizonFailureTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L214) (L214)
-- `inductive` [FormalChineseContract.NormativeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L235) (L235)
-- `def` [FormalChineseContract.NormativeOrientation.isShengSheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L241) (L241)
-- `def` [FormalChineseContract.ContractValidLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean#L247) (L247)
-
-</details>
-
-<a id="module-a0ea15cd96bd"></a>
-
-<details>
-<summary>LiveCognition.lean — 27 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean`
-
-Imports: `DaoliGrammar.ParametricFiber`, `DaoliGrammar.SubstrateLiveCognition`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CognitiveGrammar.liveCtx_surprise_is_cogCtx_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L52) | 52 |
-| [CognitiveGrammar.surprise_refutes_current_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L83) | 83 |
-| [CognitiveGrammar.refinement_separates_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L94) | 94 |
-| [CognitiveGrammar.refinement_preserves_prior_distinctions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L105) | 105 |
-| [CognitiveGrammar.refinement_is_revocable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L119) | 119 |
-| [CognitiveGrammar.windowClosed_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L166) | 166 |
-| [CognitiveGrammar.liveRevPath_preserves_windowBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L174) | 174 |
-| [CognitiveGrammar.allRefinementsHold_windowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L184) | 184 |
-| [CognitiveGrammar.ctxMonitor_windowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L192) | 192 |
-| [CognitiveGrammar.live_revision_preserves_firewall1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L204) | 204 |
-| [CognitiveGrammar.live_revision_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L223) | 223 |
-
-Definitions and types:
-
-- `abbrev` [CognitiveGrammar.PartitionBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L15) (L15)
-- `abbrev` [CognitiveGrammar.sweet_spot_dominates_extremes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L17) (L17)
-- `structure` [CognitiveGrammar.RevisionObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L22) (L22)
-- `structure` [CognitiveGrammar.LiveCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L30) (L30)
-- `def` [CognitiveGrammar.LiveCtx.summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L37) (L37)
-- `def` [CognitiveGrammar.LiveCtx.toCogCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L41) (L41)
-- `structure` [CognitiveGrammar.SurpriseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L46) (L46)
-- `def` [CognitiveGrammar.refineSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L60) (L60)
-- `def` [CognitiveGrammar.rollbackSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L72) (L72)
-- `inductive` [CognitiveGrammar.LiveRevPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L128) (L128)
-- `def` [CognitiveGrammar.AllWindowClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L138) (L138)
-- `def` [CognitiveGrammar.WindowBoundedCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L142) (L142)
-- `inductive` [CognitiveGrammar.PathWindowBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L146) (L146)
-- `def` [CognitiveGrammar.allRefinementsHold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L157) (L157)
-- `def` [CognitiveGrammar.ctxMonitor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L162) (L162)
-- `abbrev` [CognitiveGrammar.S1RevisionPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean#L217) (L217)
 
 </details>
 

@@ -145,7 +145,8 @@
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
         "Tier1UnifiedSpine",
-        "QuantumFrontierFoundations"
+        "QuantumFrontierFoundations",
+        "EpistemicConcernUnification"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -187,7 +188,8 @@
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
         "Tier1UnifiedSpine",
-        "QuantumFrontierFoundations"
+        "QuantumFrontierFoundations",
+        "EpistemicConcernUnification"
       ]
     },
     "bridges-legacy": {
@@ -268,7 +270,12 @@
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
         "AlignmentLimits",
-        "BipolarOpenTower"
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity",
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -330,7 +337,12 @@
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
         "AlignmentLimits",
-        "BipolarOpenTower"
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous",
+        "StructuralRecurrenceDynamics",
+        "CFP9DiscreteGaugeGravity",
+        "Item12ScopePhaseBoundary",
+        "ProtoValenceGenesis"
       ],
       "compat_alias_modules": []
     }
