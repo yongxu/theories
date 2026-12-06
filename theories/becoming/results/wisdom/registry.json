@@ -1176,7 +1176,8 @@
   "central-asian",
   "himalayan",
   "lineage",
-  "rosetta"
+  "rosetta",
+  "tradition"
  ],
  "formal_systems": [
   "formal/lean4",

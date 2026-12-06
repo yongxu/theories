@@ -34,8 +34,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Live hypotheses, and their distinct wordings | 1,867, 1,783 |
 | Wisdoms with no law | 0 |
 | Teachings with no counterpart | 128 |
-| Texts owed | 230 |
-| Probable duplicates (saying pairs) | 4 |
+| Texts owed | 561 |
+| Probable duplicates (saying pairs) | 144 |
 
 ## Exits and transitions
 

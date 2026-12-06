@@ -1,0 +1,229 @@
+{
+  "id": "r-economics-politics-sociology",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "economics-politics-sociology: Economics, politics and sociology",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule, Sen's intersection, and Arrow's and Sen's impossibilities; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's impossibility, with Gibbard–Satterthwaite derived from it, is proved on a finite electorate, and Sen's Paretian liberal with no finiteness. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work."
+  },
+  "absent": [
+    {
+      "en": "Everitt 2017, Lewis and Skyrms on conventions, the voter model, Akerlof 1970, Kreps 1979, Arrow and Fisher 1974, Pattanaik and Xu 1990, Weitzman 1992, Frank 1985, Hirsch 1976, Arthur 1989, Tullock 1967, Krueger 1974, Strotz, Foster as entries",
+      "why": "Already credited, each with its verdict, in 08 or a record; reported under coverage.present, not mapped again. Everitt belongs to the alignment domain. The credits were not checked against those works."
+    },
+    {
+      "en": "Meadows's traps and Ostrom's principles read as exits",
+      "why": "PLAN 6.3 row 8 gives these to the systems-thinking domain; only what Ostrom 1990 claims about commons is entered here."
+    },
+    {
+      "en": "Empirical literatures behind these claims (settler mortality, the Ostrom case base, regulation case studies)",
+      "why": "Evidence, not claims of form; named only in source_adds where an entry needs them. No source text was read."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "BRIEF.md, REPAIR.md, reads/CRITIC.md; aa-attractor-atlas/PLAN.md sections 6.3 and 6.4; aa-attractor-atlas/readers-2026-11-04/correspondences.md",
+      "Every entry of this item's earlier reads, against the below; sibling reads abrahamic-islamic and systems-cybernetics for names they share, and for same_as the sibling entries in modern-philosophy and psychology-alignment-logic",
+      "Whole record pages: selection-through-couplings, what-an-optimum-does-beyond-what-couples-in, closed-capture, raising-what-couples-in-draws-from-beyond, capture-through-the-rule, shaping-the-rule-selected-by-what-comes-back, shaping-read-by-readers-drawn-from-the-selected, readers-drawn-from-the-selected, a-pool-that-recruits-through-itself, comparison-where-the-rest-responds, a-prediction-read-by-what-it-predicts, thresholds-of-waiting, coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it, own-count-misses-joint-excess, several-optimizers-drain-by-their-joint-capacity, the-rest-outruns-the-renewal, relative-position-is-zero-sum, a-rule-rebuilt-from-the-members-it-limits, division-by-exclusive-footprints, market-model-share-margin-and-ends, more-needs-renewers, what-keeping-widening-needs, readings-within-what-they-read, a-reading-against-the-share-does-not-ratchet, drawers-in-turn, others-drawing-first-end-the-base, experiment-needs-return, counterfactual-is-the-course, what-training-installs, weights-within-a-ratio-agree-past-it, the-move-alone-underdetermines",
+      "theories/becoming/chapters/02-MAP.md section 9 in full with Open; 05-COLLECTIVES sections 5, 7, 10, 11, 12 and Open, and part of 8; 08-METHOD known-results and beyond-the-table",
+      "Docstrings in the Lean of RuleCapture and ClosedCapture, for the reversed reading and rule",
+      "For the labels of the final read: review/ALIGNMENT.md, A-08's heading and lines 225 to 232, and lines 212 and 303, cut at the line; the correspondence and does-not-show of raising-what-couples-in-draws-from-beyond, a-pool-that-recruits-through-itself, shaping-the-rule-selected-by-what-comes-back, readers-drawn-from-the-selected, thresholds-of-waiting, loss-read-in-time-by-the-others, capture-through-the-rule, two-rules-lock-together, what-keeping-widening-needs and more-needs-renewers, cut at their first lines; 02's T7 and Open and 05's Readings D48 and D65, as hit and cut at the line; status and kind of every cited record"
+    ],
+    "skimmed": [
+      "Parts of records: what-would-give-c and what-a-course-chosen-through-its-model-does-not-test from does-not-show onward; what-a-course-keeps-reachable and loss-read-in-time-by-the-others at hits; a-swap-symmetric-assignment-singles-out-none's correspondence; organizational-formation-from-generative-comparison in part; two-rules-lock-together cut before its end",
+      "Single lines as hit: 07-SIGNIFICANCE lines 345, 670, 706 and section 4.4's r-what-would-give-c; 08-METHOD lines 480, 490, 501, 505, 515 to 517, 548; ONE-ARGUMENT lines 53, 75, 106, 114; COLLECTIVE-DIRECTION section 2's table, cut at 360 characters, and line 87; THE-THEORY-OF-BECOMING line 195; GLOSSARY line 57",
+      "experiments/README and the CMT design, for what was frozen and not run; _process/.../GOVERNANCE-LITERATURE.md section 6, as hit (a study, not live)",
+      "Cited from an earlier read, its lines cut and not re-read beyond a string check of the quotes: when-complying-when-read-is-best, drawn-shaping-drawn-one-at-a-time, shaping-selected-among-groups, capture-by-counted-choices, widening-as-what-every-positive-weighting-ranks, a-cascade-at-the-histories-reached, a-step-coupling-keeps-at-every-horizon"
+    ],
+    "searched": [
+      "Counted over ONE-PAGE, THE-THEORY-OF-BECOMING, COLLECTIVE-DIRECTION, FREE-ENERGY-PRINCIPLE, ONE-ARGUMENT, GLOSSARY, chapters 01 to 08 and review, and over the record JSONs: Goodhart, Campbell, Lucas, Soros, Stigler, Michels, oligarch, Olson, Acemoglu, extractive, Matthew, Collingridge, Schelling, Granovetter, Tainter, Khald, Hardin, Ostrom, Sen, Hirsch, Arthur, Bikhchandani, Merton, Condorcet, Arrow, Tullock, Krueger, Akerlof, Nash, Pareto, best response, equilibri, Foster, Axelrod, Braess, Pigou, Rawls",
+      "By mechanism in the live account: interest group, stable societ, sclerosis, rise and decline, selective incentive, by-product, coalition, free.rid, segregat, sorting, neighbourhood, lattice, regressional, extremal, causal or adversarial Goodhart, Nussbaum, functioning, real freedom, Paretian, social welfare, social choice, impossibilit, inclusive, inclusive institution, creative destruction, social capital, juncture, marginal (return, product, cost, gain), diminish, dynast, empire, cohesion, cumulative advantage, rich get, preferential, weak ties, Why Nations Fail, sanction, monitor",
+      "Taken from an earlier read and not repeated: suicide, own success, performativ, reduced form, percolat, bootstrap, linear threshold, group size, small group, privileged",
+      "theories/ and sources/ for Khald, case-blind: no hit in this worktree. Hits named in entries for Michels, Soros, Matthew effect in earlier folders and sources/ were not opened, except meta-attractor claim 18, selfishness-spiral and wamotopia line 155; for Tainter only the file lists were read",
+      "Over the live files and the records, for Tainter: Tainter, diminish, declining return, marginal (return, product, cost, gain), complexity, collapse; hits read at the line"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "Commons and joint excess: Hardin, Gordon, Lloyd, Palfrey and Rosenthal credited on the laws of drawing",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess",
+          "extent": "Hardin on 7 live lines and in 5 records; Ostrom on 2 live lines and in 3 records; 08's verdict: near-definitional, and of the common pool where each bears a share, 'here only the corner', the corner stated at r-drawers-in-turn"
+        },
+        {
+          "what": "Position and positional goods: the zero-sum count, what position reads, a race for position",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-relative-position-is-zero-sum",
+          "extent": "05 section 3 and one theorem of section 7; Hirsch 1976 on 2 live lines (08's row 490, and SCIENCES quoting it) and in no record"
+        },
+        {
+          "what": "Capture: rent-seeking, regulatory capture, persistence of elites, lock-in, critical mass, as credits on the capture laws",
+          "where": "theories/becoming/chapters/02-MAP.md#r-capture-through-the-rule",
+          "extent": "Stigler on 2 live lines, both ALIGNMENT, and in 3 records; Tullock on 2 live lines and in 1 record; Olson and Acemoglu on 1 live line each, ALIGNMENT, and in 1 record; Arthur on 7 lines and in 4 records; Collingridge on 2 lines and in 1 record; Schelling on 3 and in 4, one of them commitment; Granovetter on 2 and in 2"
+        },
+        {
+          "what": "The proxy problem: Goodhart, Manheim and Garrabrant, Zhuang and Hadfield-Menell",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-selection-through-couplings",
+          "extent": "Goodhart on 4 live lines and in 4 records; Campbell on 1 live line (ALIGNMENT A-08) and in no record"
+        },
+        {
+          "what": "Self-fulfilling prediction: Merton 1948, Grunberg and Modigliani, Simon, Diamond and Dybvig",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-a-prediction-read-by-what-it-predicts",
+          "extent": "one theorem and one reading; Merton on 1 live line and in 1 record; TR6 frozen, not run"
+        },
+        {
+          "what": "Information cascades, read as copying; a pool read by its majority; Condorcet's jury as a reading in records",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-readers-reading-readers",
+          "extent": "Bikhchandani on 2 live lines and in 2 records; Condorcet's jury theorem proved for every odd size in counts, with copies keeping one report's share (odd-jury-error); TR3 frozen on the cascade's premise, not run"
+        },
+        {
+          "what": "The market model and its assessment against conventional control",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#markets",
+          "extent": "05 section 10; a periphery model; 'No universal phase threshold is claimed, and no market law ranks arrangements'"
+        },
+        {
+          "what": "One minimal institution: an entry rule on a shared stock",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-a-rule-rebuilt-from-the-members-it-limits",
+          "extent": "one record and 05 section 12; not a definition of an institution; sanctions and who decides a revision not modelled. COLLECTIVE-DIRECTION section 5's 'No institution is modelled on the spine' stands against it"
+        },
+        {
+          "what": "Opportunity sets and partial comparability: Sen, Pattanaik and Xu, Kreps, Jones and Sugden, Weitzman, Arrow and Fisher",
+          "where": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-widening-as-what-every-positive-weighting-ranks",
+          "extent": "Sen on 11 live lines and in 4 records; Pattanaik in 08's rows and record correspondences; 08 line 480 lists his graded comparisons as stated"
+        },
+        {
+          "what": "Focal points and symmetric roles: May 1952, Schelling 1960, Aumann 1974, as an AI reading in the record's correspondence",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-a-swap-symmetric-assignment-singles-out-none",
+          "extent": "one record"
+        },
+        {
+          "what": "Chinese statecraft: 法家, 兵家 and 轻重 on rule capture",
+          "where": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+          "extent": "13 passages, 8 divergent, by the correspondences reader of 4 November; I did not recount them, and they stay in their own files"
+        },
+        {
+          "what": "What would give an order meeting C on a listing: Strotz and Schelling on fewer options, Foster's effective freedom, the prisoner's dilemma read as a menu",
+          "where": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-would-give-c",
+          "extent": "one record, and 08's beyond-the-table lines; attributions checked by an AI reader, some through abstracts"
+        },
+        {
+          "what": "Giving that waits on giving: cooperation as tolerance on a web of waits; tit-for-tat, grim trigger and win-stay lose-shift as an AI reading",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#giving-waits",
+          "extent": "05 section 5; every horizon finite; folk theorems named in 08 as not stated"
+        },
+        {
+          "what": "Pools: a pool's reach, recruitment through its own coupling, and the routes a reading gives term limits, audits, courts and antitrust",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-a-pool-that-recruits-through-itself",
+          "extent": "laws of pooling; how pools form and resist capture stands Open at 05; the institutional names only in a reading"
+        },
+        {
+          "what": "Drawing at once and in turn: the share-borne form at its corner",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-drawers-in-turn",
+          "extent": "one record; drain perfect exactly where the return is less than one for one; the interior equilibrium named in 08 as not stated"
+        }
+      ],
+      "absent": [
+        {
+          "en": "Michels and the iron law of oligarchy, by name",
+          "searched": [
+            "Michels",
+            "oligarch"
+          ]
+        },
+        {
+          "en": "Soros's reflexivity and the Lucas critique, by name. 'Reflexive' in the account is logic's relation or the module ReflexivePrediction.",
+          "searched": [
+            "Soros",
+            "Lucas",
+            "performativ",
+            "reduced form"
+          ]
+        },
+        {
+          "en": "Extractive and inclusive institutions, critical junctures",
+          "searched": [
+            "extractive",
+            "inclusive institution",
+            "Why Nations Fail",
+            "creative destruction",
+            "juncture (hits: a step keeping or losing a possibility, and 机; not theirs)"
+          ]
+        },
+        {
+          "en": "The Matthew effect and cumulative advantage, by name",
+          "searched": [
+            "Matthew (only Matthew Hennessy)",
+            "cumulative advantage",
+            "preferential",
+            "rich get"
+          ]
+        },
+        {
+          "en": "Tainter, Ibn Khaldun and any law of the decline or cycle of states; declining returns on added organization",
+          "searched": [
+            "Tainter",
+            "Khald",
+            "dynast",
+            "empire",
+            "marginal",
+            "diminish",
+            "collapse"
+          ]
+        },
+        {
+          "en": "Polanyi, Marx, Veblen, Bourdieu, Hirschman, Coase, Piketty, Peltzman, Coleman, Kuran, Weber, Durkheim, Luhmann, Foucault, Gramsci, Keynes, Minsky, Kindleberger, Tirole, Niskanen, Hayek",
+          "searched": [
+            "each name over the live account and the records: no hit"
+          ]
+        },
+        {
+          "en": "The infinite electorate, where a free ultrafilter gives a rule meeting Arrow's conditions with no dictator, beyond the zero-axiom core. Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation), Gibbard–Satterthwaite is derived from it on strict ballots (strategy-proof-choice-has-a-dictator), and Sen's Paretian liberal is proved with no finiteness (pareto-and-two-spheres-cycle).",
+          "searched": [
+            "Arrow",
+            "impossibilit (one live line, unrelated)",
+            "Paretian",
+            "social welfare",
+            "social choice (no live line)"
+          ]
+        },
+        {
+          "en": "Capability approach, functionings",
+          "searched": [
+            "capabilit (7 lines and 7 records; 07's 'Capability is reach' is another sense)",
+            "functioning",
+            "Nussbaum",
+            "real freedom"
+          ]
+        },
+        {
+          "en": "Schelling's segregation model; Granovetter's weak ties",
+          "searched": [
+            "segregat (no live line)",
+            "weak ties (no hit)"
+          ]
+        },
+        {
+          "en": "Distributional coalitions and institutional sclerosis",
+          "searched": [
+            "coalition (only a Lean rename)",
+            "interest group",
+            "stable societ",
+            "sclerosis",
+            "rise and decline"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/economics-politics-sociology.6-final.json"
+  }
+}

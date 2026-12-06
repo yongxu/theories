@@ -1,0 +1,15 @@
+{
+  "id": "lineage/meta-attractor",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 9,
+  "group": "cxg-meta-attractor",
+  "name": {
+    "en": "The meta-attractor (元吸引子 / 总体化吸引子)"
+  },
+  "kind": "theory",
+  "domain": "earlier-folders",
+  "pass": "passes/r-meta-attractor"
+}

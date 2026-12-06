@@ -39,7 +39,8 @@ class DaoliRosettaTests(unittest.TestCase):
     def test_rendered_en_and_zh_pages_match_single_compiler_on_disk(self):
         self.assertTrue(dr.OUT_EN.is_file(), "DAOLI-ROSETTA.md missing")
         self.assertTrue(dr.OUT_ZH.is_file(), "DAOLI-ROSETTA.zh.md missing")
-        ir = json.loads(wir.IR_PATH.read_text(encoding="utf-8"))
+        self.assertFalse(wir.IR_PATH.exists(), "Legacy wisdom-ir.json should be retired")
+        ir = wir.load_ir(dr.ROOT)
         outputs, errs = wir.render_all(ir, repo_root=dr.ROOT, strict_sha=True)
         self.assertEqual(errs, [], f"wisdom-ir verification failed: {errs}")
         en_text = outputs[dr.OUT_EN]

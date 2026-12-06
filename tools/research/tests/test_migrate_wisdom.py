@@ -1,6 +1,7 @@
 """WS Stage 4B: exercise the inverse, the actual renderers, and every failure wall."""
 import copy
 import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -8,13 +9,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.research import migrate_wisdom as migration
+from tools.research import atlas, lineage, live_metrics, migrate_wisdom as migration, wisdom, wisdom_ir
 
 
 class Stage4RoundTrip(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bundle = migration.migrate()
+        cls.bundle = migration.load_live_bundle() if migration.live_cutover_ready() else migration.migrate()
         cls.original, _ = migration.snapshot(migration.ROOT)
         cls.system = next(migration.systems(cls.bundle))
         cls.folder = cls.system['pass']
@@ -43,8 +44,13 @@ class Stage4RoundTrip(unittest.TestCase):
         self.assertEqual((counts['bilingual_paradigms'], counts['localized_paradigm_strings']), (48, 96))
         self.assertEqual(counts['paradigm_sayings'], 202)
         self.assertEqual(set(migration.SOURCES), {'correspondences', 'ir'})
-        self.assertEqual(report['source_sha256'], {path.name: hashlib.sha256((migration.ROOT / path).read_bytes()).hexdigest()
-                                                 for path in migration.SOURCES.values()})
+        expected_hashes = {
+            path.name: hashlib.sha256(
+                (migration.ROOT / (path if (migration.ROOT / path).is_file() else migration.HISTORY / path.name)).read_bytes()
+            ).hexdigest()
+            for path in migration.SOURCES.values()
+        }
+        self.assertEqual(report['source_sha256'], expected_hashes)
         gaps = report['schema_gaps']
         for field in ('targets[].anchor', 'targets[].part', 'targets[].role', 'targets[].says.en', 'same_as', 'absence.searched'):
             self.assertIn(field, gaps['crosswalk_link'])
@@ -156,6 +162,35 @@ class Stage4RoundTrip(unittest.TestCase):
     def test_export_refuses_live_wisdom_store(self):
         with self.assertRaisesRegex(ValueError, 'live store'):
             migration.export_bundle(self.bundle, migration.ROOT / migration.RESULTS / 'wisdom')
+
+    def test_stage4b_cutover_retired_paths_provenance_and_readers(self):
+        self.assertTrue(migration.live_cutover_ready(), 'Stage 4B live wisdom store cutover should be active')
+        provenance = json.loads((migration.ROOT / migration.HISTORY / 'PROVENANCE.json').read_text(encoding='utf-8'))
+        retired = {row['retired_path']: row for row in provenance['retired_sources']}
+        for rel_path in [*migration.SOURCES.values(), migration.GROUPS]:
+            rel = rel_path.as_posix()
+            self.assertFalse((migration.ROOT / rel_path).exists(), f'Retired source still present: {rel}')
+            frozen = migration.ROOT / migration.HISTORY / rel_path.name
+            self.assertTrue(frozen.is_file(), f'Archived snapshot missing: {frozen}')
+            raw = frozen.read_bytes()
+            self.assertIn(rel, retired)
+            self.assertEqual(retired[rel]['bytes'], len(raw))
+            self.assertEqual(retired[rel]['sha256'], hashlib.sha256(raw).hexdigest())
+
+        groups, entries = wisdom.load_crosswalk(migration.ROOT)
+        self.assertEqual((len(groups), len(entries)), (28, 1187))
+        self.assertEqual(groups, self.original['groups'])
+        self.assertEqual(entries, self.original['correspondences'])
+        self.assertEqual(wisdom.load_ir_from_store(migration.ROOT), self.original['ir'])
+        self.assertEqual(wisdom_ir.load_ir(migration.ROOT), self.original['ir'])
+        _, atlas_entries, atlas_errors = atlas.load()
+        self.assertEqual(atlas_errors, [])
+        self.assertEqual(len(atlas_entries['correspondences']), 1187)
+        self.assertEqual(len(atlas_entries['correspondence_groups']), 28)
+        _, total_outcomes = lineage.crosswalk_outcomes()
+        self.assertEqual(sum(total_outcomes.values()), 1187)
+        metrics = live_metrics.atlas_metrics(migration.ROOT)
+        self.assertEqual(metrics['crosswalk_raw'], '1187')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,85 @@
+{
+  "id": "r-keep-the-possibility-space-open",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "earlier-folders: Keep the possibility space open (开, 护开不闭)",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Holds one line, that the generating go on, with 开 as a process-state and not a quantity; a diagnosis of how worlds close; and a constructive programme (exit, abundance commons, assurance, plurality). The account states parts of the diagnosis as laws on stated models, that actual systems meet them unshown; a few connections are proposed here and not stated there (exit's network failure, paradigm coherence, trust before verification). It reverses the four marks' independence, refuses 'same theory, other language', removes good and evil from closure's definitions, and answers 'do not use AI to compete' only with a conditional direction. It does not derive keeping open: the continuation condition ranks nothing; C, the requirement that an order rank each course above every course it widens (with every claim counted as living), is a comparison the folder's 开 was coined to replace; and where the condition holds de se, self-concern gives what C asks on a finite listing and, with admission decided, between two level paths whose admitted pairs fit in a finite list, so that their admissions end, and there, the account says, ranking by widening adds no premise beside the life's own concern. The folder's one line is nearest to the way of seeing T8 offers for life: 生生, the continuation of life. The programme is largely not carried. Where agreement is of a law it is with a mechanism, such as a rule read from the share it selects locking, groups on one coupled family ending together, and per-agent alignment not reaching the game between principals, and not with anything as a requirement; what 06 reads of the early texts' own words comes by descent."
+  },
+  "absent": [
+    {
+      "en": "Worked futures (Hearthmere, Canopy, Threshold), the Future Guide spec and its answer contract (claims 183-195)",
+      "why": "Designs and products, not claims about how things are; the README says their inventions were never lifted into a foundation text."
+    },
+    {
+      "en": "The principle as engineering discipline (pins as governance, nothing silent, marked missing, one-way doors, the openness of ontology as what makes a world; claims 196-210)",
+      "why": "Practices in other repositories, and context-as-existence-runtimes is their home. The repository's rule against pruning resembles them, but AGENTS is not in the live account and resemblance is not a correspondence."
+    },
+    {
+      "en": "Token notes and Invisible Garden (claims 211-214); the 画地为牢 verdict on principle lists (claim 11); timing theses and predictions (claims 167, 179-181, 220); catalogue of futures (claims 177, 171)",
+      "why": "Provenance, or dated predictions with no live counterpart to compare; the account takes up no timing thesis."
+    },
+    {
+      "en": "The re-derivation of the classical vocabulary from 开 (claim 27), the 開/閉 gate table on 幾 (claim 28), the frame-transformation question (claim 29), monism at the root as plurality (claim 30)",
+      "why": "Their home is the 生生不息 and 間 lineage; the jian-and-wenyan read and 06's own passages cover them. 06 §十 reads only the closure types and four marks."
+    },
+    {
+      "en": "'生生终不可灭' must not become quietism (claim 31); analysis without exit as a depressant (claims 44, 72); 'stupidity' as broken orientation (claim 101); convergent goods across traditions (claim 107); imagination's collapse",
+      "why": "Stances or observations with no mechanism to name; a shared word would be the only link. human-solutions-museum holds the convergent goods."
+    },
+    {
+      "en": "The Test as a checklist (claim 145)",
+      "why": "A design direction gathering constraints that are read one by one in their entries; the account keeps no such test."
+    },
+    {
+      "en": "Anti-binarization of the theory's own frameworks (claim 9); not consciousness-elevation, a practical thing (claim 73); the caution on what we believe (claim 215); 'under impermanence no value can be declared absolute' (claim 6)",
+      "why": "Stances with no mechanism to name. Claim 6 infers a general principle from impermanence, the move from dynamics to aim that the fidelity entry reports the account refusing."
+    },
+    {
+      "en": "'Parts of a whole, not selfish selves competing' (claim 1)",
+      "why": "Its home is the relational-self lineage, read separately; the lens-not-source entry keeps this folder's own demotion of interdependence."
+    },
+    {
+      "en": "Moloch-belief as cult dynamics (claim 71); forkable prototyped societies (claim 168); anti-inevitability, hope as infrastructure, the future already here (claims 172-174); unpredictability under acceleration (claim 182); demonstration over essays (claim 219)",
+      "why": "Observations, stances or methods with no mechanism to name; a shared word would be the only link."
+    },
+    {
+      "en": "'That the game itself can continue' (claim 96)",
+      "why": "The README flags it as not Ren's words, from a candidate prompt he pasted; the one-chosen-premise entry rests on claim 94 instead."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/keep-the-possibility-space-open/README.md, lines 1-872 (argument, claims 1-230, terms, genealogy, what was lost, own words, open questions, relations, where to read further)",
+      "At the check read: 07 T8 whole, §4's table and the paragraph after it, r-self-concern-and-c-under-the-condition whole, r-what-would-give-c at length with its route table and chooser witnesses; 02's not-shown line; 05's position law, full-taking law and copied-witnesses law, and 07's closing-needs-net-draw, narrowing, open-futures, eventual-widening and closure-verdict laws, each at up to 760 characters",
+      "At the repair read: 06 §十 whole; 07 §6 at up to 1,500 characters a paragraph (the sections' D25, D26, D45, D65, D68 readings and the Conditional); 07 r-alignment-direction-under-widening; COLLECTIVE-DIRECTION §1, §6 and §8 and its not-shown list, §2 and §7 at cut length; 02 #t7's paragraphs at up to 620 characters; 05's not-shown line on evaluation and D48's line on promises; the status and kind of every cited record, and the hypotheses of two"
+    ],
+    "skimmed": [
+      "theories/keep-the-possibility-space-open/README.md, lines 873-924 (source lists), by headings only",
+      "theories/keep-the-possibility-space-open/synthesis-all.md, by the first reads' headings only, not opened at the check or repair read; the deep sources the README names were not read",
+      "The first stage of the check read reports reading ONE-PAGE, COLLECTIVE-DIRECTION, GLOSSARY, 06 §十 and §十一, and 07 §3-§9 at cut length; its second stage did not reread them. Targets not named under read were tested at that stage only by the overlap comparison under searched, and the repair read opened only the homes on which a verdict turned."
+    ],
+    "searched": [
+      "At the check read: all 197 prior targets' words compared with their homes by script (a flag, not a reading; low scores were mostly 06's Chinese rows against English says), and every record title in record-index.tsv matched against the source's mechanisms, listing those the file did not cite; 104 uncited titles scanned, about 20 opened by their first laws",
+      "At the check read, chapters, top pages, review and records, excluding *.zh.md: accelerat, burden of proof, ideolog, paradigm, common knowledge, symbio, kropotkin, stand down, moloch (no hit); centraliz and major transition (one record each); records only: tiebout, hirschman, free association, partner choice, opt out, abundance, common-mode, decorrelat, monocultur, portfolio, network effect (no hit)",
+      "At the check read, chapters and top pages: pace, 'worse' near cooperation or pooling, status, positional, stand down, answerable",
+      "At the first stage of the check read, not repeated: cancer, tumour, final victory, singleton, hierarch, Goodhart, utopia, Ostrom, multilevel, Hamilton, mortal, self-determination, consent, parasite, zero-sum, multipolar, winner, correlated, independent copy, omitted cause, principal, term limit, provision, escalat, care; 极皆, 物极, 模有, 感须, 加速, 反者, 物壮; partner choice and migrat in 04, 05, 07",
+      "The mapper's search, not repeated in full, for the do-not-use-AI entry: compet, moratori, pause, slow down, forbid AI, 不参战 across ONE-PAGE, overview, COLLECTIVE-DIRECTION, FREE-ENERGY-PRINCIPLE, ONE-ARGUMENT, chapters 01-05, 07, 08, review ALIGNMENT, PHILOSOPHY, SCIENCES, GLOSSARY",
+      "At the repair read: trust across GLOSSARY, COLLECTIVE-DIRECTION, ONE-PAGE, chapters 01-05, 07, 08 and review/ALIGNMENT (only antitrust, in 05); cooperat in 05; mussel in ONE-PAGE; the quoted fragments of the file against their pages, for translations in quotation marks"
+    ],
+    "coverage": null,
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/keep-the-possibility-space-open.6-final.json"
+  }
+}

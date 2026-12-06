@@ -1,8 +1,9 @@
 {
   "id": "ir-k3-viability-gfp-synthesis",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K3-viability-gfp-synthesis"
+  ],
   "cases": [],
   "name": {
     "en": "Gfp Viability & Partial-Obs Policy Synthesis",
@@ -12,6 +13,19 @@
     "en": "Four distinct results govern viability and observation boundaries: (1) impredicative `Modal.Gfp` characterizes universal safety over all finite reachable traces (`gfp_step_viability`, vacuously including guarded deadlocks); (2) in partial-observation games, `B₀ ∈ WinningBelief G` iff a non-blocking safe observation policy exists (`winningBelief_iff_exists_safe_obs_policy`, `noncomputable` witness; executable `≤ 2^|X|` synthesis `finite_exec_synthesis` additionally requires finite types, decidable guard/steps, exhaustive action list, and fallback); (3) in `probeGame` from `probeInitBelief`, survival holds iff `floor + probeDraw ≤ res` (`probe_resolution_reserve_iff`); (4) `boundary_sweet_spot_sandwich` proves strict class-count ordering `classCount O_coarse < classCount O* < classCount O_fine` assuming coarse failure, fine failure, a viable middle partition, refinement, and monotone upkeep on a nonempty state list.",
     "zh": "四条分立定理刻画存活性与观测边界：（1）非直谓 `Modal.Gfp` 刻画一切有限可达迹上的全称安全（`gfp_step_viability`，空真包含受守卫死锁）；（2）在局部观测博弈中，`B₀ ∈ WinningBelief G` 当且仅当存在无死锁安全观测策略（`winningBelief_iff_exists_safe_obs_policy` 为非可计算存在性；可执行的 `≤ 2^|X|` 步有限综合 `finite_exec_synthesis` 另需有限类型、可判定守卫与步进、完备动作列表及保底动作）；（3）在 `probeGame` 从 `probeInitBelief` 出发时，存续当且仅当 `floor + probeDraw ≤ res`（`probe_resolution_reserve_iff`）；（4）在给定非空状态列表上假设过粗失败、过细失败、存在可行中间划分、精化关系与单调维护开销时，`boundary_sweet_spot_sandwich` 证得严格类数夹逼 `classCount O_coarse < classCount O* < classCount O_fine`。"
   },
+  "ir_section": "atoms",
+  "ir_order": 2,
+  "crest": {
+    "text": "核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K3",
+  "brief_en": "Gfp characterizes trace safety; under Mathlib axioms: WinningBelief <-> safe obs policy (finite exec <=2^|X|), and probeGame is won iff floor+draw<=res.",
+  "brief_zh": "守卫的最大不动点 Gfp 刻画一切有限迹上的安全；以下用 Mathlib 公理：B₀∈WinningBelief ⟺ 存在安全的观测策略（有限情形至多 2^|X| 步算出）；probeGame 可胜 ⟺ floor+draw≤res。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.",
+  "rule2_empirical_caveat_zh": "假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。",
   "lean_anchors": [
     "Becoming.Kernel.Modal.gfp_step_viability",
     "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
@@ -19,17 +33,22 @@
     "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
     "GenerativeViability.Core.boundary_sweet_spot_sandwich"
   ],
+  "test_ids": [
+    "MQ4",
+    "MQ6",
+    "CG3 (round 2)",
+    "CAH",
+    "CAHR"
+  ],
+  "tier1_en": "Before composing individually safe agents, declare every shared bottleneck explicitly and budget sensing and coordination upkeep so oversight never starves the reserve floor.",
+  "tier2_en": "Verify `floor + V_O(b) + ifaceDraw(O) ≤ reserve` and `floor + probeDraw ≤ res` (as in `probeGame`), synthesize belief-space non-blocking policies (`AdmissibleAct`) rather than deadlocking guards, and refine partitions only when post-probe headroom survives.",
+  "tier1_zh": "把各自合格的模块合装上线前，先显式亮明一切共享瓶颈，并为观测与协调开销预留硬预算，避免监护本身压穿生存底线。",
+  "tier2_zh": "核算 `floor + V_O(b) + ifaceDraw(O) ≤ reserve` 与 `floor + probeDraw ≤ res`（如 `probeGame`），在信念空间合成满足 `AdmissibleAct` 的无死锁策略，并仅在探针后余裕充沛时精化划分。",
+  "crosswalk_en": "Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Aubin viability & invariance kernels](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability) (`agreement`, law: the largest region closed under the steps inside a guard, an invariance kernel; *`和非同`*: Aubin's viability kernel is existential over branches with continuous tangency conditions, while the theorem read takes whole steps on any type); [Maturana & Varela autopoiesis](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis) (`divergence`: the account's member rebuilt from its level is one constraint with turnover, below autopoiesis); [Hans Jonas needful freedom](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom) (`agreement`, law on persistence through flux; *`和非同`*: inwardness and concern are not read off metabolism). Named without a crosswalk entry: rate-distortion theory; membrane upkeep.",
+  "crosswalk_zh": "以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[Aubin 存活性核与不变核](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability)（`agreement` 相合，律：守卫之内对每一步封闭的最大区域，即不变核；*和非同*：Aubin 的存活核对分支取存在量词并带连续切锥条件，所读之律则取整步、适用于任意类型）；[马图拉纳与瓦雷拉自创生](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis)（`divergence` 相分：本论中由水平重建的成员只是一条带周转的约束，在自创生之下）；[汉斯·约纳斯有求之自由](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom)（`agreement` 相合，律：经通流而持存；*和非同*：内在性与关切不由代谢读出）。未立对照条目：率失真理论；生物膜代谢开销。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "generative-viability-core"
-  ],
-  "aliases": [
-    "K3-viability-gfp-synthesis"
-  ],
-  "kernel_slot": "K3",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.",
-  "crest": {
-    "text": "核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。",
-    "coined": true
-  }
+  ]
 }

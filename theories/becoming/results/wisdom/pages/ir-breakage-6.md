@@ -5,9 +5,9 @@
 **Node:** `ir-breakage-6` · **Computed standing:** `in-part` · **Owner:** SK1  
 **Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
 
-Holds universally on finite classical spaces via diagonal copying `classicalBroadcastChannel U`. / Breaks for every universal qubit Kraus broadcaster via non-orthogonal pure states `|0>, |+>` & `baseDist_dpi` (orthogonal `{|0>, |1>}` remain broadcastable; mixed-state Barnum et al. outside scope).
+Holds universally on finite classical spaces via diagonal copying `classicalBroadcastChannel U`. / Two density matrices of any finite dimension can be broadcast together by a finite-Kraus channel exactly when they commute (`quantum_broadcastable_iff_commute`, Barnum et al. finite-dimensional biconditional). So the orthogonal pair `{|0>, |1>}` broadcasts, the non-orthogonal pair `|0>, |+>` does not, and no universal qubit broadcaster exists.
 
-在有限经典空间上经由对角复制信道 `classicalBroadcastChannel U` 普遍成立。 / 经由非正交纯态 `|0>, |+>` 与 `baseDist_dpi` 否决一切通用量子比特 Kraus 广播器（正交态 `{|0>, |1>}` 仍可广播；混态 Barnum 定理在范围外）。
+在有限经典空间上经由对角复制信道 `classicalBroadcastChannel U` 普遍成立。 / 任意有限维的两个密度矩阵可由有限 Kraus 信道共同广播，当且仅当二者对易（`quantum_broadcastable_iff_commute`，任意有限维 Barnum 充要条件）。故正交对 `{|0>, |1>}` 可广播，非正交对 `|0>, |+>` 不可，通用量子比特广播器不存在。
 
 ## Laws that are its cases
 

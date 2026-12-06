@@ -1,0 +1,15 @@
+{
+  "id": "lineage/evolving-community-swarms",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 4,
+  "group": "cxg-evolving-community-swarms",
+  "name": {
+    "en": "Evolving community swarms"
+  },
+  "kind": "design",
+  "domain": "earlier-folders",
+  "pass": "passes/r-evolving-community-swarms"
+}

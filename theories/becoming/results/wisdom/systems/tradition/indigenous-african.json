@@ -1,0 +1,15 @@
+{
+  "id": "tradition/indigenous-african",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 21,
+  "group": "cxg-indigenous-african",
+  "name": {
+    "en": "Indigenous and African thought"
+  },
+  "kind": "domain",
+  "domain": "indigenous-african",
+  "pass": "passes/r-indigenous-african"
+}

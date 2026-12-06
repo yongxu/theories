@@ -169,11 +169,12 @@ def _load_script_module(module_name: str, path: Path) -> ModuleType:
 
 def _run_ir(rest: list[str], repo_root: Path) -> int:
     wisdom_ir_path = repo_root / "tools" / "research" / "wisdom_ir.py"
+    wisdom_ir_store = repo_root / "theories" / "becoming" / "results" / "wisdom" / "ir.json"
     wisdom_ir_data = repo_root / "theories" / "becoming" / "results" / "data" / "wisdom-ir.json"
     rosetta_path = repo_root / "tools" / "research" / "daoli_rosetta.py"
 
     explicit_data = any(tok == "--data" or tok.startswith("--data=") for tok in rest)
-    if wisdom_ir_path.is_file() and (wisdom_ir_data.is_file() or explicit_data):
+    if wisdom_ir_path.is_file() and (wisdom_ir_store.is_file() or wisdom_ir_data.is_file() or explicit_data):
         target_path = wisdom_ir_path
         mod_name = "_daoli_cli_wisdom_ir"
     elif rosetta_path.is_file():

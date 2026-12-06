@@ -1,0 +1,235 @@
+{
+  "id": "r-greek-roman",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "greek-roman: Greek and Roman thought",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Greek and Roman thought on change, measure, form, ends, the good life and the city, from Heraclitus to the Stoics, Sextus, Polybius and Cicero. No live chapter or front names these authors or reads their doctrines, so nearly every entry is a connection proposed here by an AI reader and not a statement of the account; the few the account states in part, or that stand only in a study, say so. All rest on AI knowledge unchecked against any text, and speak for no tradition. Five entries meet a checked law's form, each in one clause, narrower than the source and often near the definition: Heraclitus's other and other waters (a line going on at the coarse class while lines begin and end at the fine), Plato's honours for predicting shadows (a selection reaching only what couples in), Aristotle and Thucydides on what is everyone's being cared for least, Epicurus's natural desires that end against empty ones that cannot rest, and Lucretius on what lasted having had what lasting needs; others rest on a thesis or a reader's join. Divergence is heavy: logos, substance, Forms, natural ends and rank, natural law, knowing as enough, the limit of goods against C, human nature behind faction. Parmenides, Plato on flux, Epicurus and Sextus are contrary tests."
+  },
+  "absent": [
+    {
+      "en": "Plutarch's ship of Theseus (Theseus 22-23), and Alfenus in the Digest (5.1.76, as recalled) on a people or a legion the same though every member has changed",
+      "why": "Same mechanism as the growth entry (carrying renewal under two classes); a further entry adds a word, not a claim."
+    },
+    {
+      "en": "Lucretius and Democritus on atoms and the swerve; Democritus on what is by convention",
+      "why": "Atoms with natures of their own repeat the substance divergence and 08's first defeater; the swerve and the convention fragments were not read against the account. No claim either way."
+    },
+    {
+      "en": "Callicles in the Gorgias (482c-492c), and his leaky jars (493d-494a)",
+      "why": "The stronger by nature repeats the rank and Thrasymachus entries, and insatiable desire the seeking entries. A second entry adds a name."
+    },
+    {
+      "en": "Stoic conflagration and exact recurrence beside finite recurrence (01)",
+      "why": "Recurrence in the law is a statement of lossless finite laws; the Stoic doctrine is cosmology and providence. A shared word, so no entry."
+    },
+    {
+      "en": "Zeno's paradoxes",
+      "why": "The only hit is the record rest-theorem-in-any-amounts's phrase 'a discrete Zeno behaviour', a hybrid-systems term. Reported under coverage. Zeno's own arguments are not taken up."
+    },
+    {
+      "en": "Plotinus on the One and procession; Aristotle on the unmoved mover (Metaphysics Lambda)",
+      "why": "'One unfolding' and a One beyond being share words only, and an unconditioned first mover repeats the divergence on Plato's Good and on substance. So no entry, and the warning stands here."
+    },
+    {
+      "en": "Aristotle, Politics II.8 on law drawing its force from habit, so that changing laws weakens them",
+      "why": "Tried against 02's pace law and 05's 'constitution is slower than law'. The pace law concerns how long a reading must be to fix a course, and his reason is obedience by habit. A shared phrase, so no entry."
+    },
+    {
+      "en": "Empedocles' love and strife, Stoic logic, Chrysippus on fate and the cylinder, Augustine",
+      "why": "Not reached in this read. No claim about them is made either way."
+    },
+    {
+      "en": "The Roman historical layer (flywheel of honour, annona, latifundia)",
+      "why": "It stands in theories/meta-attractor/README.md claims 139-140, a folder item; the folder's own crosswalk read covers it."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "cx-crosswalk/BRIEF.md, REPAIR.md, reads/CRITIC.md and check_entries.py",
+      "aa-attractor-atlas/PLAN.md sections 6.1-6.5",
+      "aa-attractor-atlas/readers-2026-11-04/correspondences.md, all",
+      "This item's map and revision, whose mappings this file tests",
+      "theories/becoming/ONE-PAGE.md and GLOSSARY.md, all",
+      "07-SIGNIFICANCE.md: thesis, section 1 to the sorting table, section 4 head to the end of 4.7, the head of 5, sections 8 and 9, does-not-show, Open"
+    ],
+    "skimmed": [
+      "08-METHOD.md: one relational unfolding, the known-results rows on significance and identification, the line on Flow.fed_from_beyond, the first paragraph of law",
+      "01-ROOT.md: sections 1-4 heads, each cited theorem paragraph by anchor, long ones cut at 2,400 characters",
+      "02-MAP.md: each cited theorem paragraph by anchor, likewise cut; section 3 head; T1 and T7 heads; the line on wholes",
+      "03-KNOWING.md: each cited paragraph by anchor, the readings at lines 99, 351 and 353, the diagonal law",
+      "04-LIFE.md: evolution on descent, confined rise, the organism model's rule and reading",
+      "05-COLLECTIVES.md: thesis, relative position and what position reads, own count, optimum and set point, giving that waits with its first laws, the code law's table, pooled coupling, the rebuilt rule's passing, not-modelled and reading lines",
+      "Record JSON fields hypotheses, does_not_show and correspondence for ten cited records, each cut at 520 characters",
+      "theories/becoming/history/WISDOM-AND-CONTEXT.md lines 110, 132; CORE-CONSTRAINT-AND-WISDOM.md lines 223, 225, 689; PHILOSOPHY-ROUND-1.md lines 34-50; review/PHILOSOPHY.md P-27; meta-attractor README claims 139, 143",
+      "For this file's labels, reopened at the anchor: 01 configurations alike and continuation; 02 closed capture, relational renewal, T1 and T7's reading; 03 selection through couplings, seeking boundary, scientific standing; 04 evolution on descent's head; 05 own count and the optimum law; 07 order, graded significance, ranking under readings, self-concern's table, D68, the heads of the theses; 08 one relational unfolding. Status and kind read from the JSON of every record cited"
+    ],
+    "searched": [
+      "Live account, by name, in fronts, chapters, review, GLOSSARY and records (.md and .json): Heraclit, Aristot, phronesis, oikei, Stoic, Polybi, anacycl, Parmenid, Epicur, Plotin, Lucret, Anaximand, Empedocl, Thucydid, Plato, Platon, Socrat, Pyrrho, Sextus, Marcus Aurelius, Seneca, Cicero, Hierocles, Epictet, eudaimon, Nicomach, Greek, Roman, Theseus, Zeno, Protagoras, Democrit, Plutarch, Augustin, Latin, Machiavelli, Solon, Gorgias, usufruct, Pythagor, Thales, Xenophan, Herodot, Tacitus, 赫拉克利特, 亚里士多德, 柏拉图, 斯多, 希腊, 罗马: hits only in records wisdom-root and rest-theorem-in-any-amounts",
+      "By mechanism, in fronts, chapters, review and GLOSSARY: friend, kin, slave, by nature, for its own sake, too much, upper need, toxic, ceiling, overcompensat, unity of opposites, opposites, tension, 相反, 相生, nothing comes from nothing, from nothing, teleolog, final cause, proper function, compact, bargain, contractual, deprivation, non-identity, untried, data alone, fixed measure, habit, constitution, democra, tyrann, oligarch, monarch, aristocra",
+      "Found by reading, where word search failed: need among several able givers for neglect (07 §4.3); waiting for blocking (05 §5); a family needing a chain of 缘 for rational kinship (01 §2, 07 §4.5)",
+      "sources/ by name (Nicomachean, Heraclitus, Epictetus, Marcus Aurelius, De finibus, in .md and .txt): passing mentions in notes and drafts only, listed under coverage",
+      "Searches by this item's earlier reads for regress, virtue and others are not all repeated here; they stand on those reads' word",
+      "Sibling items, for a same_as link: reads/*.3-check.json by the names Aristotle, Polybius, Thucydides, Epicur, Stoic, Heraclit, Sextus, Plato, and entry ids by the same; no entry of another item states the same claim of the same source"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "Name mention: 'limited primary-source readings (Aristotle, ...)' in a record's validation scope",
+          "where": "theories/becoming/results/records/wisdom-root.md",
+          "extent": "one mention, naming no doctrine; the record is an open target"
+        },
+        {
+          "what": "Name mention: 'a discrete Zeno behaviour', a term from hybrid systems",
+          "where": "theories/becoming/results/records/rest-theorem-in-any-amounts.md",
+          "extent": "one phrase; Zeno's arguments are not discussed"
+        },
+        {
+          "what": "An admission of the gap: virtue ethics and particularism 'appear only as objections or not at all'",
+          "where": "theories/becoming/review/PHILOSOPHY.md",
+          "extent": "one line under Known weaknesses; I found no live chapter or front naming any Greek or Roman author"
+        },
+        {
+          "what": "Not live. Aristotle's cleverness, right desire and practical wisdom retained",
+          "where": "theories/becoming/history/WISDOM-AND-CONTEXT.md",
+          "extent": "lines 110 and 132; Aristotle also at GENERATIVE-GROUNDING.md:605 and ASSUMPTION-FREE-FOUNDATION.md:292 in the same history folder"
+        },
+        {
+          "what": "Not live. Primary comparison with the Apology and Nicomachean Ethics VI, read in Ross and Jowett translation",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md",
+          "extent": "lines 223, 225, 689"
+        },
+        {
+          "what": "Not live. Epicurus named, with Yang Zhu, as a classical form of the narrow self in the crux's study",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pf-path-and-crux/PHILOSOPHY-ROUND-1.md",
+          "extent": "one line, section 3, line 42"
+        },
+        {
+          "what": "Not live. 'Polybian anacyclosis' and Rome, indexed",
+          "where": "theories/meta-attractor/README.md",
+          "extent": "claims 139, 140, 143; a list, with no reading of the mechanism"
+        },
+        {
+          "what": "Not live. Passing mentions in notes and drafts: Heraclitus, the Forms and the political animal in a cross-cultural note; Whitehead and Heraclitus in a table; NE VI by link",
+          "where": "sources/07-shengsheng-buxi/ssbx-repo/史料/真理/daoli-v12-cross-cultural.md",
+          "extent": "lines 168, 219, 651; also wen-substrate/03-operation-monism.md line 110 and sources/20-codex-theory-sessions-2026-10-05/root-of-wisdom/work/wisdom-critique.md lines 17-19; no text stored"
+        }
+      ],
+      "absent": [
+        {
+          "en": "Any reading of Heraclitus, Parmenides, Plato, Aristotle, the Stoics, Epicurus, the Pyrrhonists or Polybius in the live account",
+          "searched": [
+            "Heraclit",
+            "Parmenid",
+            "Plato",
+            "Aristot",
+            "Stoic",
+            "Epicur",
+            "Sextus",
+            "Pyrrho",
+            "Polybius",
+            "赫拉克利特",
+            "亚里士多德",
+            "柏拉图",
+            "斯多"
+          ]
+        },
+        {
+          "en": "Virtue as character, and practical wisdom as such, in the live account",
+          "searched": [
+            "virtue",
+            "phronesis",
+            "practical wisdom",
+            "cleverness",
+            "eudaimon",
+            "flourish",
+            "hexis"
+          ]
+        },
+        {
+          "en": "Oikeiosis as a development of concern, and friendship. Concern reaching others from self-concern is there, as a law of reach and no development (07 §4.3, §4.6)",
+          "searched": [
+            "oikei",
+            "Hierocles",
+            "friend",
+            "another self",
+            "concentric",
+            "moral circle",
+            "citizen",
+            "cosmopol"
+          ]
+        },
+        {
+          "en": "Natural ends, or regimes as a kind or a cycle",
+          "searched": [
+            "teleolog",
+            "telos",
+            "final cause",
+            "proper function",
+            "democra",
+            "tyrann",
+            "oligarch",
+            "monarch",
+            "aristocra",
+            "separation of powers",
+            "anacycl"
+          ]
+        },
+        {
+          "en": "Stored source text for this domain: sources/ has no Greek or Latin text folder (61 entries listed), and a search by name finds only passing mentions, so no quote here can be checked and none was fetched",
+          "searched": [
+            "sources/ listing, all 61 entries",
+            "grep in sources/ .md and .txt for Nicomachean, Heraclitus, Epictetus, Marcus Aurelius, De finibus; the hits were read at the named lines only"
+          ]
+        },
+        {
+          "en": "Natural law, or natural rank among persons",
+          "searched": [
+            "natural law",
+            "slave",
+            "by nature",
+            "natural hierarch",
+            "barbarian",
+            "Cicero"
+          ]
+        },
+        {
+          "en": "A need with an upper bound, read as too much of a thing ending a formation. A band exact on both sides stands where its cap is given (a-need-with-a-cap), and on an intake grid a bounded benefit with diminishing increments against a linear injury helps on exactly one initial interval of doses (stopping-at-a-peak-of-intake). That excess ends the formation needs a further premise and is not shown",
+          "searched": [
+            "too much",
+            "upper need",
+            "above its need",
+            "toxic",
+            "ceiling",
+            "too high",
+            "overcompens, read at each hit in fronts, chapters and review (02, 05, SCIENCES); four records name it"
+          ]
+        },
+        {
+          "en": "Justice as a compact. The philosophy dossier (P-27) says contractualism appears only as an objection or not at all; Scanlon is cited there on aggregation only, and 05's thesis refuses bargaining as explanation",
+          "searched": [
+            "compact",
+            "social contract",
+            "contractual",
+            "Scanlon",
+            "Gauthier",
+            "bargain"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/greek-roman.6-final.json"
+  }
+}

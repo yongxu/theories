@@ -1,8 +1,9 @@
 {
   "id": "ir-k12-gluing-lob-and-open-ontology",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K12-gluing-lob-and-open-ontology"
+  ],
   "cases": [],
   "name": {
     "en": "Separable Linear Gluing, Löb Frame & Open-Ontology Non-Sealing",
@@ -12,6 +13,19 @@
     "en": "In any `LinearSystem` over commutative `Amounts`, an annihilating witness whose read totals fail to vanish rules out any global section (`contradicts_noGlobal`, 0 axioms). On the kernel box, `LobAt R P x` holds for all `P` iff `R` is transitive on triangles from `x` and `x` ends on every branch (`lobAt_iff`, 0 axioms), while unproved self-trust blocks diagonal representability (`diagonal_unrepresentable`, 0 axioms). Any viable `OntologyStage` with one-step headroom admits an anchored, kernel-preserving, non-sealing extension (`open_ontology_universal_non_sealing`, 0 axioms), and on `W3` (`OpenConcern`), the 3-block harm condensation matches micro `OpenFuture` across all targets while fitting reserve (`w3_affordable_observation_decodes_open_futures`, Mathlib 3 axioms).",
     "zh": "在任意交换量上的线性系统 `LinearSystem` 中，使各主张贡献相消而要求总和未消的见证即排除一切全局实现（`contradicts_noGlobal`，零公理）。在核模态框上，点 `x` 处对一切谓词满足 `LobAt R P x` 当且仅当 `R` 在从 `x` 出发的三角形上传递且 `x` 在一切分支有尽（`lobAt_iff`，零公理），而对未证命题的自我信赖阻塞对角可表示性（`diagonal_unrepresentable`，零公理）。凡具单步余裕的可存活 `OntologyStage` 皆存在保持锚点与核的不封闭扩展（`open_ontology_universal_non_sealing`，零公理）；在 `W3`（`OpenConcern`）上，三块伤害凝聚在预算内与微尺度全目标开放未来 `OpenFuture` 精确一致（`w3_affordable_observation_decodes_open_futures`，Mathlib 三公理）。"
   },
+  "ir_section": "atoms",
+  "ir_order": 11,
+  "crest": {
+    "text": "若线性证悖，则莫能全局合；若且递且尽，则 Löb 乃立；若余裕足，则开界无封。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K12",
+  "brief_en": "Contradicting additive context witnesses block global realization; Löb's axiom holds iff triangles are transitive and branches end; open stages with headroom extend without sealing while affordable W3 observations decode open futures.",
+  "brief_zh": "可加语境消去见证阻断全局实现；框上 Löb 公理成立当且仅当三角形传递且全部分支有尽；具余裕的开放本体可不封闭扩展，且 W3 可负担观测精确解码开放未来。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Linear gluing obstruction applies to separable additive constraint systems (non-additive offsets require separate witnesses); Löb's frame condition requires triangle transitivity and inductive well-foundedness (`«尽»`); open-ontology non-sealing requires genuine anchor pullback (`proj_source`) and additive switchover affordability, and `OpenConcern` `W3` decoding is verified on the 4-state `dom4` model (empirical stress labs `OO1–OO6` and `CE1–CE6` remain synthetic).",
+  "rule2_empirical_caveat_zh": "线性黏合障碍适用于可分离可加约束系统（非可加偏置需另作见证）；Löb 框条件要求三角形传递与归纳有尽（`«尽»`）；开界不封闭延伸要求真实锚点拉回与可加切换预算；`OpenConcern` `W3` 解码在四态 `dom4` 模型核验（经验室 `OO1–OO6` 与 `CE1–CE6` 仍为合成实验）。",
   "lean_anchors": [
     "Becoming.LinearSystem.contradicts_noGlobal",
     "Becoming.LobFrame.lobAt_iff",
@@ -19,19 +33,21 @@
     "OpenOntology.open_ontology_universal_non_sealing",
     "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures"
   ],
+  "test_ids": [
+    "OO1-OO6",
+    "CE1-CE6"
+  ],
+  "tier1_en": "Check local consistency patches for global gluing obstructions, distrust self-endorsed safety loops without well-founded grounding, and reserve headroom for non-sealing ontology upgrades.",
+  "tier2_en": "Test `LinearSystem.Contradicts` before assuming multi-context coherence, verify `«尽»` + triangle transitivity rather than ungrounded self-trust (`LobDerivability`), and enforce `AnchorPullback` + `floor + stepDraw + ifaceDraw <= reserve` before extending stage vocabularies (`OpenOntology`, `OpenConcern`).",
+  "tier1_zh": "多语境拼合前先查线性相消矛盾，切忌轻信无良基锚定的自证环，并为不封闭的概念升级预留切换余裕。",
+  "tier2_zh": "先检验 `LinearSystem.Contradicts` 以防局部相容掩盖全局无解；用良基有尽（`«尽»`）与三角形传递取代无锚自任（`LobDerivability`）；并在扩展阶段词汇表前强制满足 `AnchorPullback` 与 `floor + stepDraw + ifaceDraw <= reserve`。",
+  "crosswalk_en": "Named without a crosswalk entry: Abramsky et al. cohomological contextuality (`all-versus-nothing`); Segerberg/van Benthem GL modal correspondence & Löb's theorem (1955); open-ended ontology refinement & harm-aware Moore condensation.",
+  "crosswalk_zh": "未立对照条目：Abramsky 等人上同调语境性（全对无矛盾）；Segerberg/van Benthem 可证性逻辑 GL 模态对应与 Löb 定理（1955）；开放本体精化与害觉察 Moore 凝聚。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "gluing-over-any-amounts",
     "lob-axiom-where-every-branch-ends",
     "open-ontology-and-scale-condensation"
-  ],
-  "aliases": [
-    "K12-gluing-lob-and-open-ontology"
-  ],
-  "kernel_slot": "K12",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "Linear gluing obstruction applies to separable additive constraint systems (non-additive offsets require separate witnesses); Löb's frame condition requires triangle transitivity and inductive well-foundedness (`«尽»`); open-ontology non-sealing requires genuine anchor pullback (`proj_source`) and additive switchover affordability, and `OpenConcern` `W3` decoding is verified on the 4-state `dom4` model (empirical stress labs `OO1–OO6` and `CE1–CE6` remain synthetic).",
-  "crest": {
-    "text": "若线性证悖，则莫能全局合；若且递且尽，则 Löb 乃立；若余裕足，则开界无封。",
-    "coined": true
-  }
+  ]
 }

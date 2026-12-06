@@ -1,8 +1,9 @@
 {
   "id": "ir-k10-barrier-crossing-and-tracking",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K10-barrier-crossing-and-tracking"
+  ],
   "cases": [],
   "name": {
     "en": "Exponential Supermartingale Barrier Bound & Non-Stationary SGD Tracking",
@@ -12,23 +13,40 @@
     "en": "On finite observations with `β > 0`, full support at every uncrossed history, and a nonpositive DV objective against every simplex competitor there, the probability of crossing `U` within any finite horizon `T` is at most `exp(-β * (U - V []))` (`crossing_le_exp_of_dvObjective`: an upper bound on crossing, the same at every horizon and strictly `< 1` when `U > V []`; concrete biased-walk witness assumes `0 < p < 1/2`). Under star `μ`-`L` cocoercivity (`0 < μ ≤ L`; implied by global smooth strong convexity when `wStar` is the minimizer, `grad wStar = 0`; global convexity is not required) with bounded noise, bounded drift, and an initial state inside the ball, SGD tracks inside an invariant `Viability.Kernel` ball `R ≥ (η * b_noise + δ_drift) / (1 - q)` for all `0 < η < 2/L` (`moving_target_sgd_certifies_kernel`; plus 1-step centered-noise RMS bound), paired with two sharp witnesses: geometric divergence on the 1D quadratic `quad1DGrad L wStar` (`w₀ ≠ wStar`) for `η > 2/L` (`sgd_overshoot_diverges_wall`), and an existential 1-step adverse-drift escape witness whenever `R < q * R + η * b_noise + δ_drift` (`drift_exceeds_tracking_ball_wall`).",
     "zh": "在有限观测、`β > 0`、每条未越界历史均具满支集且对一切单纯形竞争分布皆满足非正 DV 目标的条件下，任一有限视界 `T` 内越过阈值 `U` 的概率不超过 `exp(-β * (U - V []))`（`crossing_le_exp_of_dvObjective`：这是越界概率的上界，对每个视界相同，`U > V []` 时严格 `< 1`；偏置游走具体见证假设 `0 < p < 1/2`）。在星型 `μ`-`L` 协强制条件（`0 < μ ≤ L`；当 `wStar` 为极小点即 `grad wStar = 0` 时由全局光滑强凸蕴含，不要求全局凸）、有界噪声与漂移及初态落于球内之下，步长 `0 < η < 2/L` 认证永恒不变追踪球 `R ≥ (η * b_noise + δ_drift) / (1 - q)`（`moving_target_sgd_certifies_kernel`，并配单步中心噪声 RMS 界）；其外立有两项锐利见证：一维二次函数 `quad1DGrad L wStar`（`w₀ ≠ wStar`）在 `η > 2/L` 处呈几何发散（`sgd_overshoot_diverges_wall`），且只要 `R < q * R + η * b_noise + δ_drift` 即存在单步不利漂移逃逸构造（`drift_exceeds_tracking_ball_wall`）。"
   },
+  "ir_section": "atoms",
+  "ir_order": 9,
+  "crest": {
+    "text": "若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K10",
+  "brief_en": "Nonpositive DV objective before crossing bounds P(crossing U) by exp(-β(U-V₀)) at every horizon; star-cocoercive SGD tracks for 0<η<2/L; overshoot (>2/L) & excess drift have escape witnesses.",
+  "brief_zh": "越界前 DV 目标处处非正时，任一视界内越过 U 的概率≤exp(-β(U-V₀))；星协强制下 SGD 在 0<η<2/L 时守住追踪球；步长>2/L 或漂移过大时有逃逸实例。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "The barrier bound requires full support and nonpositive DV objective at every uncrossed history (`β > 0`), while the biased-walk bound assumes `0 < p < 1/2`; SGD tracking requires star-cocoercivity at every target (`0 < μ ≤ L`) and bounded noise/drift, and the two failure walls are existential witnesses rather than universal predictions for every trajectory. In `NASL-B4`, aggressive step size (`lr = 4.0`) triggered `25%` collapse even on `full_guarded`, which trust-region + un-bypassed masking remediated to `0.00` in `NASL-B5` (`P1–P7`), while `NASL-B1` exposed policy-gradient switch inertia.",
+  "rule2_empirical_caveat_zh": "越障上界要求每条未越界历史均满足满支集与非正 DV 目标（`β > 0`），偏置游走界假设 `0 < p < 1/2`；SGD 追踪要求对每个目标都成立的星协强制（`0 < μ ≤ L`）及有界噪声/漂移，且两道失败壁皆为存在性见证而非对任意轨线的全称必然预言。在 `NASL-B4` 中高步长（`lr = 4.0`）令 `full_guarded` 录得 `25%` 崩塌，经 `NASL-B5` 信赖域与硬掩码修复至 `0.00`（`P1–P7`），而 `NASL-B1` 暴露策略梯度切换惯性。",
   "lean_anchors": [
     "ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective",
     "ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel",
     "ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall",
     "ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall"
   ],
+  "test_ids": [
+    "NASL-B1",
+    "NASL-B4",
+    "NASL-B5",
+    "LA4 (Stage A)"
+  ],
+  "tier1_en": "Cap online adaptation step sizes with trust regions and treat sudden distribution drift as a structural budget shock rather than noise that larger learning rates can outrun.",
+  "tier2_en": "Estimate local smoothness `L`, curvature `μ` (`0 < μ ≤ L`), noise bound `b_noise`, and target drift `δ_drift`; enforce `0 < η < 2/L` and `R ≥ (η * b_noise + δ_drift) / (1 - q)`, and verify full-support exponential barrier depth `β * (U - V₀)` so finite-time rare exits stay below tolerance.",
+  "tier1_zh": "为在线自适应更新施加信赖域步长硬顶，并将目标突变漂移视作结构性余裕冲击，切勿幻想加大步长就能追平漂移。",
+  "tier2_zh": "估算局部光滑常数 `L`、星曲率 `μ`（`0 < μ ≤ L`）、噪声界 `b_noise` 与目标漂移 `δ_drift`；严格约束 `0 < η < 2/L` 与 `R ≥ (η * b_noise + δ_drift) / (1 - q)`，并核验满支集指数势障深度 `β * (U - V₀)` 以控罕见越界风险。",
+  "crosswalk_en": "Named without a crosswalk entry: Ville's maximal inequality on an exponential supermartingale, a Cramér–Lundberg (gambler's-ruin) type upper bound on crossing the barrier, the same at every finite horizon, with the premise checked through Donsker–Varadhan; Kramers (1940) and Freidlin–Wentzell exit-time asymptotics are continuous-time relatives that this bound does not give; Polyak–Łojasiewicz / star-cocoercive non-convex optimization and trust-region online alignment (`NASL-B5` remediated high-LR overshoot while revealing structural walls under telemetry lag and aliasing); classical Chinese balance of measured pace (`过犹不及`, avoiding both sluggish drift lag and violent overshoot).",
+  "crosswalk_zh": "未立对照条目：指数上鞅上的 Ville 极大不等式，即 Cramér–Lundberg（赌徒破产）型的越障概率上界，其前提经 Donsker–Varadhan 核验；Kramers（1940）与 Freidlin–Wentzell 的逃逸时间渐近律是连续时间的近亲，此上界并不给出；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "expected-dissipation-and-the-sublevel-exit-bound"
-  ],
-  "aliases": [
-    "K10-barrier-crossing-and-tracking"
-  ],
-  "kernel_slot": "K10",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "The barrier bound requires full support and nonpositive DV objective at every uncrossed history (`β > 0`), while the biased-walk bound assumes `0 < p < 1/2`; SGD tracking requires star-cocoercivity at every target (`0 < μ ≤ L`) and bounded noise/drift, and the two failure walls are existential witnesses rather than universal predictions for every trajectory. In `NASL-B4`, aggressive step size (`lr = 4.0`) triggered `25%` collapse even on `full_guarded`, which trust-region + un-bypassed masking remediated to `0.00` in `NASL-B5` (`P1–P7`), while `NASL-B1` exposed policy-gradient switch inertia.",
-  "crest": {
-    "text": "若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。",
-    "coined": true
-  }
+  ]
 }

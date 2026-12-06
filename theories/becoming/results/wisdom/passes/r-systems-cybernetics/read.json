@@ -1,0 +1,215 @@
+{
+  "id": "r-systems-cybernetics",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "systems-cybernetics: Systems thinking and cybernetics",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations and proved in counting form, the good regulator's optimality as not proved beside a deterministic model necessity, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, requisite variety, qualitative and in counting form, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's or evasion's learning; hysteresis has a band law on whole-number steps. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+  },
+  "absent": [
+    {
+      "en": "Meadows and others 1972's World3 scenarios",
+      "why": "The account's near-definitional overshoot is reported under coverage; the scenarios are forecasts of one world model, which no law takes up."
+    },
+    {
+      "en": "Senge's Accidental Adversaries",
+      "why": "I recall it from the later Fieldbook literature only and left it out rather than map it from thin memory."
+    },
+    {
+      "en": "Meadows's 'dancing with systems', Senge's five disciplines, Beer's Team Syntegrity and Cybersyn",
+      "why": "Practices, a design and a history, not claims with a mechanism to map."
+    },
+    {
+      "en": "Luhmann's accounts of particular function systems (law, economy, science, art), and his theory of meaning (Sinn)",
+      "why": "Too large to read from memory with any confidence; only the general claims about closure, centrelessness and double contingency are mapped."
+    },
+    {
+      "en": "Ostrom's Institutional Analysis and Development framework, and polycentricity",
+      "why": "The framework is for study. Polycentricity is also a claim, that overlapping centres can govern better; no live line states it by name or mechanism, and nested joint plans are a form of division only."
+    },
+    {
+      "en": "Bertalanffy's general system theory (open systems, equifinality)",
+      "why": "No live mention by name or by mechanism; a programme more than a claim, and I did not try to map it from memory."
+    },
+    {
+      "en": "Enactive work (Varela, Thompson, Di Paolo)",
+      "why": "Belongs with cognition and is compared only in history/CYBERNETICS.md; the autopoiesis entry stops at the account's own stated gap."
+    },
+    {
+      "en": "Bateson's \"a difference that makes a difference\"; Pask's conversation theory",
+      "why": "For the first the form is near (02 §7: a change reaches another only through a later exchange that reads it; an unread level couples with strength zero), but an entry would rest on a shared word for difference. For the second my knowledge is too thin, though it bears on the account's aim of shared understanding: left for a reader who knows it."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "cx-crosswalk/BRIEF.md, REPAIR.md and reads/CRITIC.md",
+      "aa-attractor-atlas/PLAN.md §4.3, §4.4, §6.3, §6.4, §6.5 and Appendix A",
+      "aa-attractor-atlas/readers-2026-11-04/correspondences.md §4 to §7",
+      "theories/becoming/COLLECTIVE-DIRECTION.md from its header through §6",
+      "theories/becoming/chapters/05-COLLECTIVES.md §12, its What this chapter does not show and Open, §4's reading table; T3's statement, standing, forbidden list and evidence",
+      "theories/becoming/chapters/02-MAP.md What this chapter does not show and Open",
+      "theories/becoming/chapters/08-METHOD.md, the rows of Known results on regulation, the reading loop, a revision of a reading and where the possible grows",
+      "theories/becoming/history/CYBERNETICS.md lines 39 to 50 (not live)"
+    ],
+    "skimmed": [
+      "Each target's home from its anchor, for about 500 to 3,500 characters, in 01, 02, 03, 04, 05, 07 and 08; long lines cut, so a section's tail may be unread",
+      "07's lines on choosers and the menu witness, from r-what-would-give-c, cut after about 2,400 characters of the last; T3 through its evidence, cut",
+      "Records' statement, hypotheses, does_not_show and correspondence, cut at about 1,000 characters, for about 35 records, and the laws of capture-through-the-rule, market-model-share-margin-and-ends and seeking-boundary. For the labels, does_not_show and correspondence of recurrence-without-selector-revision, capture-by-counted-choices, a-rule-rebuilt-from-the-members-it-limits, generation-and-degeneration-at-two-grains and several-optimizers-drain-by-their-joint-capacity. Other targets' `says` rest on those skims and on the critic's check of quotation, not on a fresh read of every home"
+    ],
+    "searched": [
+      "Live chapters, fronts, GLOSSARY and review, by name with counts: Meadows, Ashby, Conant, Ostrom, Scheffer, Holling, Senge, Beer, Luhmann, Foerster, Maturana, Forrester, Bateson, Argyris, Wiener, Bertalanffy, resilience, panarchy, adaptive cycle, viable system, leverage point, archetype, hysteresis, homeostasis, requisite, second-order; records by the same names",
+      "Live chapters by mechanism: deskill, atroph, crowd out, outsourc, fallback, disempower, reliance, symptom, withdrawal, substitut, rebound, compensat, reversed, drift, set point read or revised, reorgani, release, freed, connectedness, brittle, suppress, nested, sanction, punish, polycentric, self-govern, self-organi, equifinal, teleolog, purposive, variety",
+      "Records and live chapters, fronts, review and GLOSSARY by escalat: no live page; in records, a witness named Loop.escalation and the word's other sense in the renewal records",
+      "Live chapters, fronts and records, with counts: every name above again; leverage (hyphen included), trap, hysteresis by record field, Goodhart by record field",
+      "By mechanism: obligate, endosymb, symbiont, domesticat, relaxed selection, vestigial, loss of function, takes over, hands over, own renewal, own giving, gives less, subsidi, prosthe, offload, automation, skill; makes room, frees, vacat, recolon, regrow, succession, turnover; Liebig, limiting; difference that makes, schismogen, stock and flow, counterintuitive, bounded rational; number of choices, more options, menu"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "Meadows and others 1972: overshoot named with the tragedy of the commons as restated, near-definitional",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-own-count-misses-joint-excess",
+          "extent": "1 line in 05, 1 in review/SCIENCES.md, 1 record (own-count-misses-joint-excess); no system trap or later Meadows live. \"The leverage-point argument\" in target-capture's record is the meta-attractor's, of decisive nodes, not her list: a word match"
+        },
+        {
+          "what": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates', and its counting form proved; ultrastability once, in a record's correspondence",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-a-response-common-over-a-reading",
+          "extent": "3 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 5 records"
+        },
+        {
+          "what": "Conant and Ashby 1970: optimality and simplicity as what is not proved, beside a deterministic model necessity for a regulator holding what it senses",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-a-reading-kept-by-its-update",
+          "extent": "2 lines in 03, 1 in 08, 2 records' does_not_show"
+        },
+        {
+          "what": "Ostrom: a contrast to the entry-rule model, a name in one Open item, and record correspondences",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-a-rule-rebuilt-from-the-members-it-limits",
+          "extent": "2 lines in 05, 3 records; the design principles nowhere stated"
+        },
+        {
+          "what": "Scheffer 2001 and 2009: catastrophic shifts as a correspondence, early warning as what refutes T6's general claim",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-slowing-down-before-an-own-end",
+          "extent": "1 line each in 03 and 08, 3 in review/SCIENCES.md, 3 records"
+        },
+        {
+          "what": "Maturana and Varela's autopoiesis, as a neighbour the models lie below",
+          "where": "theories/becoming/chapters/04-LIFE.md#r-the-stock-buys-time-where-the-rebuild-draws-on-it",
+          "extent": "2 records by the name Maturana, and the word autopoiesis in one reading in 04"
+        },
+        {
+          "what": "Bateson's levels of learning; Argyris and Schön's double loop",
+          "where": "theories/becoming/chapters/08-METHOD.md",
+          "extent": "Bateson 1 line in 08 and 1 record; Argyris 1 line in 03, 1 in 08, 1 record"
+        },
+        {
+          "what": "The word \"second-order\" in another sense (of widening and of optimizers), not second-order cybernetics; \"homeostatic\" for homeostatic reinforcement learning",
+          "where": "theories/becoming/chapters/07-SIGNIFICANCE.md",
+          "extent": "second-order 9 live lines and 5 records, homeostat- 4 live lines, none naming this tradition; a word match, reported so it is not read as coverage"
+        },
+        {
+          "what": "Nearest to Beer's list, from another source: a table reading the constraints of \"an account of social viability\" as laws, and term limits, audits, courts and antitrust read as pooling. \"The constraints are not survival axioms.\"",
+          "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-conditions-kept-together",
+          "extent": "one table of 9 rows and one reading in 05 §4, both AI reading D48; no name from this tradition"
+        },
+        {
+          "what": "Control theory beside the tradition: deadbeat control, the viability kernel (Aubin), supervisory control read on closed capture, pinwheel scheduling",
+          "where": "theories/becoming/chapters/08-METHOD.md",
+          "extent": "1 line in 08 for regulation; the others in records' correspondence; the late band tested with learners, E3 in 80 of 80 seed-cells (review/SCIENCES.md)"
+        }
+      ],
+      "absent": [
+        {
+          "en": "Meadows's eight system traps as such, and her leverage points. Not one live line names them; several mechanisms are present under other names (see entries), including a falling course of a rule read from a share.",
+          "searched": [
+            "system trap",
+            "leverage point",
+            "policy resistance",
+            "eroding",
+            "drift to low",
+            "rule beating",
+            "shifting the burden",
+            "trap",
+            "leverage"
+          ]
+        },
+        {
+          "en": "Senge and the system archetypes. The only hit in theories/ is a non-live folder (architecture-for-a-living-earth), by a word search, not read.",
+          "searched": [
+            "Senge",
+            "archetype",
+            "fix that fail",
+            "underinvest"
+          ]
+        },
+        {
+          "en": "Beer's viable system model and POSIWID. `Viability` in the account is Aubin's kernel, another sense.",
+          "searched": [
+            "Beer",
+            "Stafford Beer",
+            "viable system",
+            "algedonic"
+          ]
+        },
+        {
+          "en": "Holling's resilience, adaptive cycle and panarchy. Hysteresis has a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), joined to none of these.",
+          "searched": [
+            "Holling",
+            "panarchy",
+            "adaptive cycle",
+            "resilience",
+            "hysteresis"
+          ]
+        },
+        {
+          "en": "Luhmann, live nowhere; meta-attractor/README.md names him beside autopoiesis, outside the live account.",
+          "searched": [
+            "Luhmann",
+            "operational closure",
+            "structural coupling",
+            "double contingency",
+            "function system"
+          ]
+        },
+        {
+          "en": "Second-order cybernetics, von Foerster, and Forrester by name. Von Foerster's imperative and ultrastability's comparison stand by name in history/CYBERNETICS.md only, as does a delayed-feedback gain comparison in history/SYSTEMS-COMPLEXITY-CHAOS.md; the claim \"more options are better\" is taken up live in 07 without his name.",
+          "searched": [
+            "second.order",
+            "Foerster",
+            "eigen",
+            "Forrester",
+            "observer"
+          ]
+        },
+        {
+          "en": "Wiener and Rosenblueth's account of purpose, by name. Regulation and set points are present, without this claim.",
+          "searched": [
+            "Wiener",
+            "Rosenblueth",
+            "teleolog",
+            "purposive"
+          ]
+        },
+        {
+          "en": "A law of escalation, each raising its stock by reading the other's (PLAN §4.4 lists it among gaps). One record's witness has the name, a single reply; laws on getting ahead and on a race for position stand apart from it (see the entry).",
+          "searched": [
+            "escalat",
+            "above all others",
+            "race for position"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/systems-cybernetics.6-final.json"
+  }
+}

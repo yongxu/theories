@@ -464,7 +464,7 @@ def check_sayings(rows, reg, root, rep):
                             rep.warn(where, f'found only after decoding: name source.decoder and source.match (here {m[0]}, {m[1]})')
                         else:
                             rep.err(where, f'text not found verbatim (up to canonical equivalence, compatibility ideographs exact, by any decoder) in {p}')
-        elif basis == 'cited' and not d.get('edition'):
+        elif basis == 'cited' and not d.get('edition') and not (d.get('source_basis') == 'read-in-repo' and d.get('work')):
             rep.warn(where, 'cited without an edition')
         if not text and wh is None and form == 'text' and basis != 'recalled':
             rep.warn(where, 'text owed')
@@ -929,6 +929,160 @@ def load_systems(root=ROOT):
     return out
 
 
+IR_SECTIONS = ('atoms', 'firewalls', 'normative_commitments', 'breakage_atlas')
+
+
+def _crosswalk_systems(store):
+    sys_dir = Path(store) / 'systems'
+    if not sys_dir.is_dir():
+        return []
+    out = []
+    for p in sorted(sys_dir.rglob('*.json')):
+        try:
+            d = json.loads(p.read_bytes())
+        except (ValueError, OSError):
+            continue
+        if isinstance(d, dict) and 'group' in d and 'pass' in d:
+            out.append((p, d))
+    out.sort(key=lambda item: (item[1].get('order', 0), item[1]['id']))
+    return out
+
+
+def crosswalk_input_paths(root=ROOT):
+    """Curated crosswalk files in results/wisdom/ when migrated, else empty list."""
+    store = Path(root) / 'theories' / 'becoming' / 'results' / 'wisdom'
+    systems = _crosswalk_systems(store)
+    if not systems:
+        return []
+    paths = []
+    for p, node in systems:
+        paths.append(p)
+        pdir = store / node['pass']
+        for fname in ('read.json', 'sayings.jsonl', 'links.jsonl'):
+            fp = pdir / fname
+            if fp.is_file():
+                paths.append(fp)
+    return sorted(paths)
+
+
+def load_crosswalk(root=ROOT):
+    """Reconstruct (correspondence_groups, correspondences) from results/wisdom/, or None if unmigrated."""
+    store = Path(root) / 'theories' / 'becoming' / 'results' / 'wisdom'
+    systems = _crosswalk_systems(store)
+    if not systems:
+        return None
+    groups, entries = [], []
+    for _, node in systems:
+        pdir = store / node['pass']
+        read = json.loads((pdir / 'read.json').read_bytes())
+        groups.append({
+            'id': node['group'],
+            'domain': node['domain'],
+            'title': node['name'],
+            'kind': node['kind'],
+            'summary': read['summary'],
+            'not_mapped': read['absent'],
+            **read['crosswalk'],
+        })
+        links_by_saying = {}
+        for line in (pdir / 'links.jsonl').read_bytes().splitlines():
+            if not line.strip():
+                continue
+            lk = json.loads(line)
+            sid = lk['saying']
+            if sid in links_by_saying:
+                raise ValueError(f'Duplicate crosswalk link {sid} in {pdir}')
+            links_by_saying[sid] = lk
+        for line in (pdir / 'sayings.jsonl').read_bytes().splitlines():
+            if not line.strip():
+                continue
+            s = json.loads(line)
+            sid = s['id']
+            ident = sid.removeprefix('s-')
+            lk = dict(links_by_saying.pop(sid))
+            del lk['saying']
+            order_idx = lk.pop('order', len(entries))
+            source = {'work': s['work'], 'locator': s['locator'], 'basis': s['source_basis'], **s.get('source_extra', {})}
+            entries.append((order_idx, {
+                'id': ident,
+                'name': s['name'],
+                'domain': node['domain'],
+                'group': node['group'],
+                'source': source,
+                'sense': s['sense'],
+                'quote': s['text'] if s['quote_present'] else None,
+                **lk,
+            }))
+        if links_by_saying:
+            raise ValueError(f'Unpaired crosswalk links in {pdir}: {sorted(links_by_saying)}')
+    entries.sort(key=lambda item: item[0])
+    return groups, [entry for _, entry in entries]
+
+
+def ir_input_paths(root=ROOT):
+    """Curated IR header + wisdoms/ir-*.json paths in results/wisdom/ when migrated, else empty list."""
+    store = Path(root) / 'theories' / 'becoming' / 'results' / 'wisdom'
+    header = store / 'ir.json'
+    if not header.is_file():
+        return []
+    return sorted([header, *(store / 'wisdoms').glob('ir-*.json')])
+
+
+def load_ir_from_store(root=ROOT):
+    """Reconstruct Schema-v3 wisdom IR from results/wisdom/ir.json + wisdoms/ir-*.json, or None if absent."""
+    store = Path(root) / 'theories' / 'becoming' / 'results' / 'wisdom'
+    header_path = store / 'ir.json'
+    if not header_path.is_file():
+        return None
+    ir = json.loads(header_path.read_bytes())
+    buckets = {sec: [] for sec in IR_SECTIONS}
+    for p in sorted((store / 'wisdoms').glob('ir-*.json')):
+        node = json.loads(p.read_bytes())
+        sec = node.get('ir_section')
+        if sec not in buckets:
+            continue
+        order_idx = node.get('ir_order', 0)
+        if sec == 'breakage_atlas':
+            row = {
+                'quadrant': node['quadrant'],
+                'en_title': node['name']['en'],
+                'zh_title': node['name']['zh'],
+                'l2_en': node['l2_en'],
+                'l2_zh': node['l2_zh'],
+                'l3_en': node['l3_en'],
+                'l3_zh': node['l3_zh'],
+                'lean_anchors': node['lean_anchors'],
+                'register': node['register'],
+                'non_canonical': node.get('non_canonical', False),
+                'record_ids': node['record_ids'],
+            }
+        else:
+            if sec == 'normative_commitments' and node.get('lean_anchors'):
+                raise ValueError(f'{p.name}: Firewall 2 violation (lean_anchors must be empty)')
+            fields = dict(node)
+            for drop in ('id', 'owner', 'cases', 'ir_section', 'ir_order'):
+                fields.pop(drop, None)
+            aliases = fields.pop('aliases')
+            name = fields.pop('name')
+            statement = fields.pop('statement')
+            crest_raw = fields.pop('crest')
+            crest = {'text': crest_raw['text'], 'canonical': crest_raw.get('canonical', False)}
+            row = {
+                'id': aliases[0],
+                'en_name': name['en'],
+                'zh_name': name['zh'],
+                'plain_en': statement['en'],
+                'plain_zh': statement['zh'],
+                'crest': crest,
+                **fields,
+            }
+        buckets[sec].append((order_idx, row))
+    for sec in IR_SECTIONS:
+        buckets[sec].sort(key=lambda item: item[0])
+        ir[sec] = [row for _, row in buckets[sec]]
+    return ir
+
+
 def check_systems(systems, rep, *, rec_statuses=None, verified_decls=None):
     for sid, (path, s) in sorted((systems or {}).items()):
         if not isinstance(s, dict):
@@ -1040,6 +1194,13 @@ def check_wisdoms(wisdoms, recs, rep, root=None, *, rec_statuses=None, verified_
             rep.warn(path, 'states case awaits second reader (checked_by) before standing becomes anchored')
 
 
+CROSSWALK_CARRIED = frozenset({'carried', 'carried-in-part', 'changed', 'fresh-reading', 'history-only', 'not-carried'})
+
+
+def is_crosswalk_link(d):
+    return isinstance(d, dict) and 'carried' in d and 'targets' in d
+
+
 def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None, wisdoms=None):
     for where, d in rows:
         if not isinstance(d, dict):
@@ -1065,6 +1226,21 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None, maps=None
                 rep.err(where, 'Rosetta fragment position must be a nonnegative integer')
             if not isinstance(d.get('wisdom'), str) or d['wisdom'] not in (wisdoms or {}):
                 rep.err(where, 'Rosetta gloss must target a curated wisdom')
+            continue
+        if is_crosswalk_link(d):
+            if d.get('carried') not in CROSSWALK_CARRIED:
+                rep.err(where, f'crosswalk carried {d.get("carried")!r} not in {sorted(CROSSWALK_CARRIED)}')
+            if rel is not None and rel not in reg['relations']:
+                rep.err(where, f'relation {rel!r} not in {reg["relations"]}')
+            targets = d.get('targets')
+            if not isinstance(targets, list):
+                rep.err(where, 'crosswalk targets must be a list')
+            elif recs is not None:
+                for tgt in targets:
+                    if isinstance(tgt, dict) and tgt.get('record') and tgt['record'] not in recs:
+                        rep.err(where, f'crosswalk target record {tgt["record"]!r} is not a live result record')
+            if 'order' in d and (type(d['order']) is not int or d['order'] < 0):
+                rep.err(where, 'crosswalk link order must be a nonnegative integer')
             continue
         if rel not in reg['relations']:
             rep.err(where, f'relation {rel!r} not in {reg["relations"]}')
@@ -1252,6 +1428,9 @@ CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL,
   relation TEXT NOT NULL CHECK (relation IN ({relations}, 'paradigm-gloss')), part TEXT, note TEXT, read_by TEXT, checked INTEGER,
   second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL, link_id INTEGER NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
+CREATE TABLE wisdom_crosswalk_link (saying TEXT NOT NULL, carried TEXT NOT NULL, relation TEXT, agreement_of TEXT,
+  pass TEXT NOT NULL, link_order INTEGER, origin TEXT NOT NULL, link_id INTEGER NOT NULL);
+CREATE TABLE wisdom_crosswalk_target (link_id INTEGER NOT NULL, idx INTEGER NOT NULL, record TEXT, anchor TEXT, role TEXT, part TEXT);
 CREATE TABLE wisdom_gloss (link_id INTEGER PRIMARY KEY, paradigm TEXT NOT NULL, language TEXT NOT NULL,
   position INTEGER NOT NULL, sense TEXT NOT NULL);
 CREATE TABLE wisdom_situation (link_id INTEGER NOT NULL, n INTEGER NOT NULL,
@@ -1447,6 +1626,16 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None)
                                                                      fold((d.get('text') or '') + '\n' + '\n'.join(texts))))
         for where, d in rows['links']:
             if not isinstance(d, dict):
+                continue
+            if is_crosswalk_link(d):
+                link_id += 1
+                conn.execute('INSERT INTO wisdom_crosswalk_link VALUES (?,?,?,?,?,?,?,?)',
+                             (d.get('saying'), d.get('carried'), d.get('relation'), d.get('agreement_of'),
+                              pid, d.get('order'), os.path.relpath(where, ROOT), link_id))
+                for idx, tgt in enumerate(d.get('targets') or []):
+                    if isinstance(tgt, dict):
+                        conn.execute('INSERT INTO wisdom_crosswalk_target VALUES (?,?,?,?,?,?)',
+                                     (link_id, idx, tgt.get('record'), tgt.get('anchor'), tgt.get('role'), tgt.get('part')))
                 continue
             w = d.get('wisdom')
             for x in ([w] if isinstance(w, str) or w is None else w):

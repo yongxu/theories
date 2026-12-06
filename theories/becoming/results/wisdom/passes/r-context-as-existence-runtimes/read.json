@@ -1,0 +1,80 @@
+{
+  "id": "r-context-as-existence-runtimes",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "earlier-folders: Context as existence: the runtimes (语境即存在 · 上下文运行时)",
+  "method": "crosswalk",
+  "summary": {
+    "en": "Specifications and running kernels, with a philosophical layer: an LLM is an operator, context (an immutable branchable history compiled into each moment) is existence, the context program is part of cognition, and a habitat owes a digital being receipts. No live sentence speaks of a context runtime. Most connections here are laws of like form on abstract processes, proposed by a reader and labelled so; the account itself states only parts, such as a gate every origin passes, one loop of sensing and acting, a stop that can be passed over. Its language-model tests (IN1, the LA series) vary what is told, rewarded or read, never a compile program with state held. The existence claim, the 生生 mapping, consciousness, life, goodness in the substrate and the obligations diverge. Internal contradictions are entries. No text here argues against continuation's form, so no contrary reading stands; the nearest is no global snapshot against the commitment to one shared index."
+  },
+  "absent": [
+    {
+      "en": "The moment-DAG data model, content addressing, RFC 8785 hashes, compare-and-swap refs, compile and render, window regions, capability lattice, Continuation Frame, realms, History Core, Seven Laws as a list, five-stage pipeline, five orthogonal dimensions, departure badges as a format",
+      "why": "Design decisions of an implementation; they state no claim about how things form or end. The claims under them are entries."
+    },
+    {
+      "en": "GTC's kernel primitives, topology families, Context Compiler phases, ablation ladder, ContextUtility and WritePrecision; Σ's binding sites",
+      "why": "Architecture and metrics. The claims under them (projection not neutral, truth not flattened, mind vocabulary) are entries."
+    },
+    {
+      "en": "ember's axioms as engineering (A1, A2, A4), body, flesh, format and process waists, slot locality, chronicle levels, veils, roster, swap rite, sleep order, visibility strata, death rites as a design",
+      "why": "Design of one runtime. The philosophical residue (identity, own nature, memory decay, receipts, replay) is mapped."
+    },
+    {
+      "en": "FNAR, multibot, obji, server runtime, manifold, deepseek harness, Bonfire closure: registries, markers, ownership rules, fork inventory, hosted-environment rulings W and X",
+      "why": "Products and engineering practice. The README's generalization over them (freeze a small declarative thing) and FNAR's coherence claim are entries."
+    },
+    {
+      "en": "The construction doctrine ('Do not trust intelligence by default'), 'trust the recomputation', sealed closures, 'a number is not evidence', 'enforcement claimed but not measured is not enforcement' beyond the discriminator entry",
+      "why": "Working method of a software project. It resembles the repository's own practice, which is a practice and not a result of the account, so no target is claimed."
+    },
+    {
+      "en": "'The database is the environment' and dynamic paths instead of coordinates; the system that spawns an organization; modules sized to one context; 'which document is the theory'",
+      "why": "Shared words with the account's configuration and environment and no named mechanism; the last is provenance. Left unmapped rather than forced."
+    },
+    {
+      "en": "Ren's corrections, work orders, chat instincts on Lean cores and miniapps; the Ember assistant's 'Mission: Fight Moloch' line; the 2026-08-14 verification work order and its countermeasure kit, named only in Relations",
+      "why": "Provenance. The kit belongs by the README's own note to the selfishness-spiral and meta-attractor folders, and its text is not in this folder."
+    },
+    {
+      "en": "Absences the syntheses name: no account of the human, who appears as a principal granting approvals; who pays for a being's moments",
+      "why": "Absences in the source, not claims. The second is noted under the what-does-not-travel entry."
+    },
+    {
+      "en": "The chorus ('the singular thread is biological nostalgia'), initiative and `wake_at` ('an agent and an answering machine'), graduated autonomy, the review ratchet that selects against what pays at year scale, GTC's convergence 'without sight' on the same substrate, and the hosted layer read as habitat obligations measured",
+      "why": "Named futures, design findings or observations about the project's own history. Searched chorus, answering machine, nostalgia, initiative: no such statement; the account's 'ratchet' is a reading against a share, another reference."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/context-as-existence-runtimes/README.md, in full (all 1,256 lines)",
+      "Live targets read at home, the section around each anchor and not whole chapters: 01 §3, §9.6's reading of the index, §9.8 with r-classes-along-a-continuation, r-where-a-move-is-formed, r-every-origin-passes-the-gate, r-recurrence-without-premise, modelling commitments row; 02 r-control-coherence-loss's section, r-merge-of-a-part-kept-by-the-rest, r-returning-where-the-course-branches, r-represented-boundary-against-dependence, r-rules-that-change-themselves-in-the-grammar, T7 with LA2 and its readings; 03 §1 lines on the chooser, §8's opening reading, §12's opening, r-experiment-needs-return, r-correction-is-not-calibration, r-selection-through-couplings, r-claims-shown-in-context, r-a-reading-kept-by-its-update, r-historical-source-binding, the public-data table, r-access-yet-to-form, r-finite-continuation-plans; 04 r-learned-procedure-transmission through r-same-carrier-need-not-fix-the-response; 05 r-joint-plans-from-a-supported-start, r-succession-on-a-funded-carrier, T3's LA1 lines; 07 §4.2, the narrower-line objection, executable and the protocol table, r-where-the-possible-grows, r-tasks-and-what-performs-them, §8 T4, T5 and T8, does-not-show; 08 five-step test, the thesis of one relational unfolding, r-one-root-to-its-edge's opening; review/BUDDHIST-THOUGHT B-11; GLOSSARY root row and ranking row",
+      "Fields does_not_show of: recurrence-without-premise, versioned-request-completion, how-fast-a-rule-may-change, capture-by-counted-choices, the-updater-line, evidence-through-change, merge-of-a-part-kept-by-the-rest, classes-along-a-continuation, returning-where-the-course-branches, situated-recovery-empirical-correspondence, joint-plans-from-a-supported-start, equal-totals-can-hide-what-a-capacity-carries, recurrence-without-selector-revision"
+    ],
+    "skimmed": [
+      "theories/context-as-existence-runtimes/synthesis-a-context-runtime-and-gtc.md and synthesis-b-ember-fnar-and-other-runtimes.md: headings, and their 'New (my reading)' lists",
+      "Every other target: not read at home for this file's last two passes. Each rests on a prior reader's reading, and the phrases quoted in its says were compared by script with its home file and record, the few misses (elisions, ONE-PAGE lines) read by hand",
+      "theories/becoming/history/THEORY-MAP-2026-10-08.md and experiments/direction-installation/README.md: this folder's entry, the lines on seen and unseen conditions, and one grep of the second"
+    ],
+    "searched": [
+      "Grep with context across chapters, ONE-PAGE, review/, COLLECTIVE-DIRECTION, GLOSSARY, for: coordinat, simulat, re-run, rerun, replay, re-enact, fresh, personal identity, Parfit, tempo, timescale, Baldwin, Lamarck, Admissibility is not, Confound, 刹那, 无我, Whitehead, actual occasion, momentar, 相续, self-preservation, permission, trace theory, Mazurkiewicz, chorus, answering machine, ratchet, nostalgia, initiative, gaslight, never experienced, write path, stale, false while, vacuous, LA1, LA2, LA4, language model",
+      "Grep without context: runtime in chapters, ONE-PAGE, THE-THEORY-OF-BECOMING, COLLECTIVE-DIRECTION, GLOSSARY; context-as-existence and context-runtime in chapters, top-level fronts, review/, GLOSSARY; 'what it reads' and 'what compares' in 07, 08, ONE-PAGE, GLOSSARY; optimum and optimal in 08 and GLOSSARY",
+      "record-index.tsv by title for: retention, recover, recall, retriev, memor, forget, reversib, erasure, undo, inspect, changing, provenance, authoriz, permission, credential, version, request, branch, fork, merge, reconcil",
+      "By regular expression, recorded in the entries' absence fields where they bear: injection, corrigib, fractal, self-similar, autopoie, semilattice, CRDT, consensus, paraconsist, extended mind, digital, substrate, Merkle, custody, context window, runtime, constitution, ember, PLAN-LIFE, mind-edit, coerci, lattice, attest, forge, credential, debt, departure, approval, isolation, receipt, habitat, 势, soul, narrative, define kinds, Σ, ablation, compaction, cue",
+      "Primary sources behind the README (SPEC.md, PLAN-LIFE.md, plan.md, gtc/) were not read: every claim here is as the README states it"
+    ],
+    "coverage": null,
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/context-as-existence-runtimes.6-final.json"
+  }
+}

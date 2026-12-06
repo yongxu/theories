@@ -1,0 +1,15 @@
+{
+  "id": "tradition/other-indian",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "order": 18,
+  "group": "cxg-other-indian",
+  "name": {
+    "en": "Indian thought other than Buddhism: Gītā, Upaniṣads, karma doctrine, Jain, Sāṃkhya-Yoga, Nyāya-Vaiśeṣika, Vedānta, Cārvāka, Arthaśāstra"
+  },
+  "kind": "domain",
+  "domain": "other-indian",
+  "pass": "passes/r-other-indian"
+}

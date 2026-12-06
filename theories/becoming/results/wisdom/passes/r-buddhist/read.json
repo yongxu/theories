@@ -1,0 +1,223 @@
+{
+  "id": "r-buddhist",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "buddhist: Buddhist thought, as far as the account has reached it",
+  "method": "crosswalk",
+  "summary": {
+    "en": "The account holds Chinese Buddhist texts at length (dossier, corpus, Lean tests of 146 sentences), mostly as the strongest contrary test: its continuation stands on the side 中论 refutes. Chapters and fronts hold almost nothing else: no twelve links, craving, saṃsāra, nirvāṇa, 无我 or suffering. Those mapped in the 脉络 study have no entries here, so this file's totals do not show that absence; coverage's absent list does. No entry here is agreement, of a law or otherwise, and I looked: the nearest are parts of entries; agreement stands only in the earlier maps under coverage. Most entries are this crosswalk's own proposals, contrary or divergent, not connections the account states; what is carried in part rests on the dossier, a live page with no recorded review by a person, not on a chapter. 无明 keeps the name and changes the claim. Sharpest finds: 雜阿含 293's 相續滅，是名苦邊 and 青目's refutation of 不住相似生, in no map or count. The dossier's statement that Tiantai is not in the repository is out of date."
+  },
+  "absent": [
+    {
+      "en": "无我 and suffering as a truth: on no chapter or front; 脉络 has zaahan-bian-yi-fei-wo (agreement) and zaahan-wu-chang-shi-ku (divergence), and 07 credits Siderits once.",
+      "why": "Already mapped in the 脉络 study, so not re-mapped here. No entry here counts them: coverage's absent list says they are on no chapter or front, and the wheel entry says what bears on suffering."
+    },
+    {
+      "en": "Candrakīrti's sevenfold chariot analysis, and Madhyamakāvatāra 6.39 on result without a store, both as recalled, unverified.",
+      "why": "Named in one line under the Candrakīrti entry's source_adds; from memory alone, so no entries of their own."
+    },
+    {
+      "en": "Later Tiantai 性具 and 性恶 (Zhili), and the 三谛.",
+      "why": "性具 I know only secondhand; the 三谛 already stand in 脉络 entry tiantai-san-di."
+    },
+    {
+      "en": "吉藏 and 窥基: no stored commentary found by the search listed.",
+      "why": "Reading their commentaries would need texts not in the repository, so downloading, which the brief forbids."
+    },
+    {
+      "en": "中论 15, 18 and 27 as stored chapters (one verse of 15 stands in RO's zhonglun-yin-yuan-jia-ming); 中论 17 on deed and agent, in the corpus and in B-01, B-18.",
+      "why": "15 and 18 not read for this file and 27 only opened, so no entries of their own; 17 is corpus and dossier, not re-mapped."
+    },
+    {
+      "en": "Whole stored texts other than those named in entries: 成唯識論, 五教章, 起信論, 勝鬘, 法華, 金剛, 心經, 因明入正理論, 阿彌陀, 無量壽, 要解, 修習止觀坐禪法要, 壇經.",
+      "why": "Counted under coverage; not read for this file beyond their first lines."
+    },
+    {
+      "en": "Practice: the eightfold path, 止觀, ordination, 修行次第, enlightenment and its stages.",
+      "why": "A practice and a way of life, not claims with a mechanism; the dossier disclaims replacing them."
+    },
+    {
+      "en": "The 36 dossier items, the corpus, the 146 sentences, the ten RO passages and the 脉络 entries.",
+      "why": "Already mapped; their extent is under coverage."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/becoming/review/BUDDHIST-THOUGHT.md (whole)",
+      "theories/becoming/chapters/06-CLASSICAL-TEXTS.md: three relations, §二's table and findings, §三's table, §四 from 需要前提者 through the conditional laws (long lines cut at about 1,600 characters), §六's table, three layers, four layers and gaps, §十一, 未示, 未决",
+      "theories/becoming/chapters/01-ROOT.md: §1 whole; the opening theorem of continuation relative to a class",
+      "theories/becoming/chapters/02-MAP.md: §9's opening, closed capture and its definition line, T7 and the readings after it (cut at about 2,200 characters), a reserve defers the end, a whole persists",
+      "theories/becoming/chapters/03-KNOWING.md: the seeking boundary and the two readings after it; selection through the couplings; readings within what they read; the first lines of the 明 reading",
+      "theories/becoming/chapters/04-LIFE.md: life as a condition of life, its bullets",
+      "theories/becoming/chapters/05-COLLECTIVES.md: what a pool's acts respond to",
+      "theories/becoming/chapters/07-SIGNIFICANCE.md: §3's opening; the credit to Parfit and Siderits; the reading in §6 that the position is not a defect",
+      "theories/becoming/chapters/08-METHOD.md: one relational unfolding; the explanatory reading and what would defeat it; law; words in one sense",
+      "GLOSSARY.md: the line for 无明 and 明",
+      "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-MMK.txt: 觀本際品第十一, 觀苦品第十二, 觀行品第十三, 觀縛解品第十六, 觀涅槃品第二十五, 觀十二因緣品第二十六, each whole; the 眾因緣生法 passage of 觀四諦品; the opening of 觀邪見品",
+      "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-SA.txt: 第73, 288, 294, 296, 297, 298, 299經 whole; the end of 第292經 and 第293經 from 所謂有是故是事有",
+      "sources/civilization-thought-v1.0/evidence/additions/fo2/FO2-MH.txt: from the three thousand's count through the four 悉檀 and 非一非一切, about 3,000 characters",
+      "development/zhonghua/passages.json: all 14 entries with source FO1-S-SA, zhonglun-wu-ming-mie, zhonglun-kong-yi-yi-qie-fa-de-cheng, tiantai-fei-zong-fei-heng, tiantai-san-di",
+      "aa-attractor-atlas/PLAN.md §6.3 and §6.4; aa-attractor-atlas/readers-2026-11-04/correspondences.md"
+    ],
+    "skimmed": [
+      "theories/becoming/results/records: claim, hypotheses, does_not_show and correspondence, each cut at about 1,400 characters, of seeking-boundary, continuation-relative-to-a-class, classical-definitions-in-the-grammar, conditional-laws-of-the-corpus, what-a-pools-acts-respond-to, readings-within-what-they-read, closed-capture, feeding-closure, consumption-ends-with-feeders",
+      "development/one-unfolding-root/classify/zhonglun.tsv: rows ZL-01-089 to 091, ZL-01-103, ZL-21-101 to 103",
+      "development/one-unfolding-root/corpus: rows ZL-01-090, ZL-21-101, ZL-21-103, ZL-07-133, ZL-07-170",
+      "development/ou7-conditional-laws/data/groups.tsv: counted by unit prefix and disposition; rows reading production; the row for ZL-24-041",
+      "development/ro-relational-sources/passages.json: id, kind and fragments of the 10 Buddhist passages"
+    ],
+    "searched": [
+      "ONE-PAGE, THE-THEORY-OF-BECOMING, chapters, the other fronts, review/ and GLOSSARY for: 涅槃, 十二因, 十二支, 十二缘, twelve, 渴爱, 渴愛, craving, saṃsār, samsara, no-self, anatt, anātm, 无我, 無我, Buddh, Nāgārjuna, Madhyamaka, Candrak, dependent arising, pratītya, Siderits, 苦灭, 苦滅, suffering, 一念三千, 天台, Tiantai, 相似; 苦 in every chapter but 06. Hits read in context",
+      "results/records/*.json for 中论, 中論, Madhyamaka, 無明, 无明, Buddh, 佛 (ten files), and for coextinct",
+      "sources/civilization-thought-v1.0/evidence/additions for 中觀論疏, 吉藏, 窺基, 述記, Candrak, 月稱, 入中論, Mūlamadhyamaka: no hit",
+      "zhonghua/passages.json and ro-relational-sources/passages.json, by exact phrase: 滅於相續, 相續滅, 三蘆, 法住法界, 此法常住, 還復受身, 更不復受, 不復相續, 不住相似, 大聖說空法, 涅槃與世間, 有為者若生, 無為者不生, 捨任, 法界常住, 非我所作 (none); 當來有愛, 無明離欲, 彼誰老死 (found). 滅於相續 also in chapters, review/ and the corpus files (none)",
+      "record-index.tsv by name: generation-is-replenishment, life-as-condition-of-life, selection-through-couplings, identity-across-steps, whole-persists-through-generation, reserve-defers-ending, feeding-closure"
+    ],
+    "coverage": {
+      "present": [
+        {
+          "what": "Dossier B, for review; no person's review of it is recorded",
+          "where": "theories/becoming/review/BUDDHIST-THOUGHT.md",
+          "extent": "36 items B-01 to B-36: 18 on 中论, 4 成唯识论, 4 起信论, 5 华严, 2 无明 and 明, 2 阿含 and 坛经, 1 on the conditional laws; 76 questions and 8 sentences to classify"
+        },
+        {
+          "what": "Frozen corpus, one AI coder per unit",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/corpus",
+          "extent": "中论 chapters 1, 2, 7, 21, 10, 17, 19, 24: 1,432 units, 530 coded 己 of the 540 己 in both rounds (B-18, 06 §二). Lines counted, less one header each: 起信论 589, 金师子章 220, 成唯识论 410 (nine passages only), 五教章六相 131"
+        },
+        {
+          "what": "Conditional laws written family by family, Lean-checked, no person's review of the readings recorded",
+          "where": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md#r-conditional-laws-of-the-corpus",
+          "extent": "146 of 219 sentences are Buddhist (counted in groups.tsv by unit prefix: 起信 52, 中论 47, 成唯识 32, 金师子 15): law 85, not holding on its reading 6, premise 16, 丁 18, not expressible 16, definition 5, matching B-36. All six not holding are Buddhist"
+        },
+        {
+          "what": "Divergences and contrary readings, as recorded",
+          "where": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md#divergences",
+          "extent": "9 bullets, 4 Buddhist: 唯识's store (戊, open), 中观 refuting 相续 (己, open), 起信论 on 念念相续 (己 and 戊), 金师子章 (戊). 未决 keeps 同在 open"
+        },
+        {
+          "what": "Passage-by-passage map, Assessment D54",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json",
+          "extent": "10 passages labelled 佛教: 5 agreement, 2 scope, 3 divergence, read by field; matches 06 §六's table"
+        },
+        {
+          "what": "脉络 map, Assessment D62",
+          "where": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zhonghua/passages.json",
+          "extent": "118 entries labelled 佛 in `tradition` (the readers' 'about 90' is low), 13 from outside fo1 and fo2: 肇论 9, 原人论 2, 慧远, and 朱熹's critique. 116 entries drawn from fo1 and fo2, 11 without the label: 成唯識論 19, 中论 17 (one on 觀十二因緣品), 雜阿含 14, 起信 13, 五教章 10, 金師子 9, 壇經 6, 勝鬘 6, 因明 5, 摩訶止觀 4, 金剛 3, 法華 2, 修習止觀 2, Pure Land texts 6. Together 126 distinct ids: 37 agreement, 61 scope, 28 divergence. The entries stand in the study; 06 §7.1 reports only shares"
+        },
+        {
+          "what": "Whole stored Chinese texts outside the corpus",
+          "where": "sources/civilization-thought-v1.0/evidence/additions/fo1/FO1-S-MMK.txt",
+          "extent": "中论 all 27 chapters, 19 of them not in the corpus (3–6, 8, 9, 11–16, 18, 20, 22, 23, 25–27). Also in fo1 and fo2: 雜阿含 (1,771,693 bytes), 成唯識論 whole, 五教章 whole, 起信論, 摩訶止觀 (721,616 bytes), 修習止觀坐禪法要 (T1915)"
+        },
+        {
+          "what": "The account's terms named from Buddhist usage, as readings",
+          "where": "theories/becoming/chapters/03-KNOWING.md#r-seeking-boundary",
+          "extent": "无明 and 明 (D26, D41, D45), glossed 'Sanskrit avidyā', repeated at 02's T7 reading, 07, GLOSSARY and 08's table; among chapters 06 §十一 alone cautions, and only of 起信论's 无明; 08 lists dependent arising among the neighbours of one relational unfolding, one clause"
+        },
+        {
+          "what": "Buddhist reductionism, credited once",
+          "where": "theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-step-across-standpoints-reaches",
+          "extent": "'across drawings, the reductionist step of Parfit (1984) and Siderits (2003)'; P's question 2 asks whether the credit is right. A modern reconstruction, no Buddhist text read there"
+        }
+      ],
+      "absent": [
+        {
+          "en": "Sanskrit MMK, on any page but the dossier's list of gaps and its note at B-08; nothing reads the Sanskrit, and none is stored.",
+          "searched": [
+            "Mūlamadhyamaka",
+            "Nāgārjuna",
+            "Madhyamaka",
+            "in fronts, chapters, review/",
+            "sources/civilization-thought-v1.0/evidence/additions"
+          ]
+        },
+        {
+          "en": "Candrakīrti, and the svātantrika and prāsaṅgika question; also Tibetan readers of Madhyamaka. Nothing under the stored additions.",
+          "searched": [
+            "Candrak",
+            "月稱",
+            "入中論"
+          ]
+        },
+        {
+          "en": "The Pali texts: idappaccayatā, SN 12, taṇhā in three kinds, Theravāda Abhidhamma. The Chinese counterparts are stored. In no corpus, RO or 脉络 entry by these phrases: 此法常住 and 法住法界 (296), 法界常住 (299), 三蘆 (288), 還復受身 and 更不復受 (294), 滅於相續 (293). Already in 脉络: 此有故彼有 and 無明離欲, 彼誰老死 (297), 緣生老死 (298), 當來有愛.",
+          "searched": [
+            "此法常住",
+            "法住法界",
+            "法界常住",
+            "三蘆",
+            "還復受身",
+            "更不復受",
+            "滅於相續",
+            "當來有愛",
+            "無明離欲",
+            "彼誰老死"
+          ]
+        },
+        {
+          "en": "On chapters and fronts: the twelve links, 渴爱, saṃsāra, 涅槃, 无我, suffering as a truth. 涅槃 and the twelve links appear only in the dossier and the re-coding sheet, 无我 only in one clause of B-32; 苦 is in 06 alone, where as valued it goes to 丁; the word suffering is on none of them.",
+          "searched": [
+            "十二因",
+            "十二支",
+            "twelve",
+            "渴爱",
+            "渴愛",
+            "craving",
+            "saṃsār",
+            "samsara",
+            "涅槃",
+            "无我",
+            "無我",
+            "anatt",
+            "no-self",
+            "苦",
+            "suffering"
+          ]
+        },
+        {
+          "en": "Tiantai on live pages, beyond the dossier's list. That list says it is in neither corpus nor repository: true of the corpus, false of the repository, where 摩訶止觀 and 修習止觀坐禪法要 are stored and six 脉络 entries read them.",
+          "searched": [
+            "天台",
+            "Tiantai",
+            "一念三千",
+            "by source_id FO2-MH and FO2-XZG in zhonghua/passages.json"
+          ]
+        },
+        {
+          "en": "19 of 中论's 27 chapters in the corpus, 11, 12, 13, 15, 16, 18, 25, 26, 27 among them, so none is among the 530 己 or the classification counts. 13's argument against 不住相似生 and 12's on 此五陰 and 彼五陰 are thus in no count.",
+          "searched": [
+            "不住相似",
+            "相似 in corpus/zhonglun.tsv and corpus/zhonglun-2.tsv (only 17's 業 相似)",
+            "chapter list in 06 §二"
+          ]
+        },
+        {
+          "en": "Vasubandhu's Abhidharmakośa, Dignāga and Dharmakīrti, Japanese and Korean traditions other than 元晓's commentary at B-25 and B-26. Pure Land and 因明 are absent from live pages; stored texts stand only in the 脉络 study. This row rests on one read's search, not repeated.",
+          "searched": [
+            "Vasubandhu",
+            "世亲",
+            "kośa",
+            "Abhidharm",
+            "Dignāga",
+            "Dharmakīrti",
+            "净土",
+            "因明"
+          ]
+        }
+      ]
+    },
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/buddhist.6-final.json"
+  }
+}

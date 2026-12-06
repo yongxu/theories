@@ -1,0 +1,80 @@
+{
+  "id": "r-human-solutions-museum",
+  "owner": "WS",
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/records",
+  "reader": "CX (crosswalk migration)",
+  "date": "2026-12-06",
+  "scope": "earlier-folders: The Human Solutions Museum (人类解决问题的方法博物馆)",
+  "method": "crosswalk",
+  "summary": {
+    "en": "A research question (which systems resisted a runaway dynamic, and what do they share?) and a product specification: inventions re-archived as dossiers from problem to borrowable method, indexed by problem structure; the only live mention lists it as a design programme, correspondence not established. The account itself states only parts, in models and readings (separating seeing from enacting, the confined-rise case, exits, bounded conflict); most other links are this crosswalk's proposals, and only the separation of idea from change is read as agreeing with a checked law's form. Its collection, stage shape, 奏折 reading and a tradition's high and degenerate modes are not carried. Divergence kept: forward, 'solved', a human list against every continuation, equality as regulator, tradition's efficacy, human write-back of AI links, publishing below a floor."
+  },
+  "absent": [
+    {
+      "en": "The engineering and product specification: stack, layer boundaries, routing, content contract, schema fields, CSS tokens, accessibility list, seven phases, nine red lines, aesthetic thesis, naming, seed exhibits and fourteen methods as a list, the twelve halls and eight galleries as a list.",
+      "why": "A design, not a claim about how things are. The README says the artifacts are specified and not present in the corpus. The account has no reason to absorb it. The one dropped hall that bears on a claim (violence) has its own entry."
+    },
+    {
+      "en": "The claim that the engineering is epistemic: claims in one contract so they can be reviewed, sourced, corrected and de-accessioned.",
+      "why": "The repository's own rules of one live text and records are process, not live. The live account states standings, not an institution's data discipline. A design rule; nothing to compare."
+    },
+    {
+      "en": "Claim 1, the failure dynamic (power-capture compounds, single-value optimizers win, the system erodes its foundations).",
+      "why": "The README states it only as the problem asked against and says the mechanism belongs to selfishness-spiral-and-narrative-value-frames, whose read maps it. Capture laws appear here only where a claim of this folder uses them."
+    },
+    {
+      "en": "Claim 16: until the window opens, the deliverable is alternative ways of seeing.",
+      "why": "A stance about one's own work, not a claim about becoming. Note only that 07's 'Seeing more is needed for a selection to answer to a loss, and not enough' would bound what such a deliverable changes."
+    },
+    {
+      "en": "Claim 5: a value system instantiated as a carrier and pointed at the present (the Jesus persona prompt).",
+      "why": "One prompt with no stated mechanism; naming a correspondence would be a word match."
+    },
+    {
+      "en": "Claims 62, 65 and 82-84 as felt results and audiences (de-isolation, the person arriving with a problem, the public and the actor).",
+      "why": "Aims of a product. The actor's questions on failure and avoidance are used in the failure entry."
+    },
+    {
+      "en": "agent.md's confirmation boundary and git rules; the software predictions 121 and 122.",
+      "why": "Working rules and engineering predictions, with no claim the account would state. The README files the boundary under memories-and-working-style."
+    },
+    {
+      "en": "The README's list of cross-folder relations and its critiques on language scope, content licence, sensitivity levels, preset prompts and engineering weight.",
+      "why": "Leads for other folders' reads, or product gaps. Those bearing on a claim are used in the entries."
+    },
+    {
+      "en": "The six specification files in sources/11-human-solutions-museum/ and the chats behind the research question.",
+      "why": "Not read: the item is the folder, and quotes are checked against its README. Every claim about them here is the README's, itself an AI-written synthesis, so what the concept document itself says is not checked."
+    }
+  ],
+  "crosswalk": {
+    "read": [
+      "theories/human-solutions-museum/README.md (all 512 lines)",
+      "theories/becoming/ONE-PAGE.md (whole)"
+    ],
+    "skimmed": [
+      "theories/human-solutions-museum/synthesis-all.md (headings, §2 and §8's new critiques; it is the README's earlier form)",
+      "Home statement of each record target, read to its first 800 to 1,800 characters, so long statements not always to their end; tasks-and-what-performs-them, what-would-give-c and a-revision-that-opens-a-correction further. Every quoted string in a target was also compared by script against its home",
+      "05-COLLECTIVES §4's table with limits and readings, §5's reading D48, §10's reading D65, §11's opening, §12's reading; 07 §3.3's reading D65, §3.4, §4.4's what would give C, T4, T5's first sentence; COLLECTIVE-DIRECTION the answer in brief, §1, the institutions line; 02 T7's readings in part; 04 the reading D65 after r-equal-totals and the confined-rise law; 06 §六 verdict, four layers' opening, gaps table, zhi-ge; 08 law, known-results' opening, the work by its own laws; ALIGNMENT A-13 and its line on deception; GLOSSARY rows for standard, 理, meta-attractor, degeneration, testing and stages",
+      "theories/becoming/results/data/theory-map.json was not used",
+      "Reopened at the repair read, where a verdict turned on them: the statements or readings of selection-right-exactly-where-read, what-a-summary-keeps, tasks-and-what-performs-them, raising-what-couples-in-draws-from-beyond, readings-a-response-needs, generalization-through-lumping, what-readings-fix-of-the-unread, joint-practice-forms-continuation, copying-b-fold, selection-when-the-lumping-changes, a-revision-that-opens-a-correction, a-reading-informed-and-revalued; ALIGNMENT A-13; 05's reading D48; 07's table of what is shown and supplied and T4; 02 T7's readings D26 and D67; COLLECTIVE-DIRECTION §2 and §7. Not reread whole"
+    ],
+    "searched": [
+      "Over the overview, chapters, reviews, COLLECTIVE-DIRECTION, the free-energy page, ONE-ARGUMENT and glossary, each with no live hit unless noted: Talmud, Halakha, 塔木德, Mishnah, rabbin; 奏折, 奏摺, 言路, 御史, 监察, zero-trust, untrusted, byzantine, auditab, metadata; canonical shape, civilizational, moraliz, privatiz, naturaliz; portable, low-cost, self-use, shame, 羞耻, stigma, taboo; individualis, collectivis, cross-cultural, non-Western, Indigenous, hunter, forager, small-scale, Dunbar; reinvent, retriev, 重复造; Moloch, social technolog; nobler, human nature, 高尚, ideal self; violen, 暴力. Hits read or set aside: wheel (Pinwheel), upward, members report, autonom, stages of, 人性, goodwill; dossier (the reviews' own label).",
+      "Also over the main texts, with hits read: museum, 博物馆; technolog; cumulative, accumulat, ratchet, culture, cultural; cancer, tumour, apoptos, polic, germ line, multicell; survivorship, whig, selection bias; terminal, no final, never finished; solv, solution, real problem; misread, reframe, redefin, misunderstood, suppress; tool, invention, artefact; equalit, inequal, 平等, 损有余; testimon, hearsay, intermediar, mediated.",
+      "Searched at an earlier stage of this file and not all repeated: Ostrom, Buss, Michod, Goodhart, Argyris, Olson, Acemoglu, major transition, Hayek, Tainter, Turchin, Boehm, egalitarian, Kuhn, paradigm; adversar, deceiv, decepti, conceal, faithful, honest; dissent, 分歧, pluralis.",
+      "record-index.tsv for transmi, inherit, teach, learn, imitat, copy, tool, institution, practice, method, retain, problem, solve, task, deliver, and by the reviser's terms."
+    ],
+    "coverage": null,
+    "reads": [
+      "map",
+      "revise",
+      "check",
+      "repair",
+      "compare"
+    ],
+    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/human-solutions-museum.6-final.json"
+  }
+}

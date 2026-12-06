@@ -1,8 +1,9 @@
 {
   "id": "ir-k2-dissipative-openness",
   "owner": "SK1",
-  "register": "formal",
-  "non_canonical": false,
+  "aliases": [
+    "K2-dissipative-openness"
+  ],
   "cases": [],
   "name": {
     "en": "Dissipative Openness & Cyclic Small-Gain",
@@ -12,6 +13,19 @@
     "en": "Three distinct theorems cover openness and cyclic feedback: (1) for a finite distinct family with balance, dissipation at fixed `Nat` loss quantum, continued presence, and arbitrarily late taking, an unfed tail is impossible (`fed_from_beyond`); (2) in Core I over `Nat`, paired dissipativity with pooled `draw ≤ supply` on allowed inputs preserves sublevels (`cyclic_pair_dissipative_invariant`); (3) over `ℝ`, Willems quadratic cross-feedback (`0 ≤ γ₁, γ₂`, quadratic supply bounds, initial sublevel inside guard) certifies `Viability.Kernel` when `γ₁ * γ₂ ≤ 1`, whereas the constructed `gainComp` loop witness escapes every finite positive weighted sublevel from every nonzero initial state whenever `γ₁, γ₂ > 0` and `γ₁ * γ₂ > 1` (`small_gain_gt_one_escapes_parametric`); separately, a concrete shared-stock witness contrasts stale-snapshot concurrent collapse against live post-commit rereads (`concurrent_serial_dichotomy`).",
     "zh": "三条分立定理刻画开放与环路反馈：（1）对具守恒、固定自然数耗损定额、持续在场且任意晚仍取用的有限无重族，无外部补给的闭合尾段不可能存在（`fed_from_beyond`）；（2）Core I 在 `Nat` 上对允许输入满足联合 `draw ≤ supply` 的耗散对保持子水平集不变（`cyclic_pair_dissipative_invariant`）；（3）实数域上，满足 `0 ≤ γ₁, γ₂`、二次供给界且初始子水平集含于守卫的 Willems 环路在 `γ₁ * γ₂ ≤ 1` 时认证 `Viability.Kernel`，而在 `γ₁, γ₂ > 0` 且 `γ₁ * γ₂ > 1` 时具体构造的 `gainComp` 环路从任一非零初态皆逃逸一切有限正权子水平集（`small_gain_gt_one_escapes_parametric`）；另以共享储备具体见证对照过期快照并发击穿与提交后实时重读之存续（`concurrent_serial_dichotomy`）。"
   },
+  "ir_section": "atoms",
+  "ir_order": 1,
+  "crest": {
+    "text": "凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。",
+    "canonical": false,
+    "coined": true
+  },
+  "kernel_slot": "K2",
+  "brief_en": "Over Nat, pooled draw <= supply keeps a coupled pair's joint storage sublevel; a continuing finite family that keeps taking at a fixed loss quantum cannot stay unfed from beyond; over ℝ (Mathlib axioms), Willems loop gain <=1 certifies the kernel and the gainComp loop with gain >1 escapes.",
+  "brief_zh": "自然数上，一对部件的合计取用≤合计供给时，储量之和不越界；持续在场、按固定耗损定额反复取用的有限族不能一直缺外来补给；实数上（Mathlib 公理），Willems 环路增益≤1 认证存活核，>1 时 gainComp 环路逃逸。",
+  "modality_class": "conditional_universal",
+  "rule2_empirical_caveat": "Discrete openness breaks under infinitely divisible Archimedean draws without a minimum loss quantum (`rest_needs_quantum`), non-recurring taking, or strictly lossless cycles; real ecological stocks (`MQ3` 0/4, `MQ7` 0/1) often exhibit non-threshold substitution and recovery absent from rigid threshold drawdown models.",
+  "rule2_empirical_caveat_zh": "若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。",
   "lean_anchors": [
     "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
     "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel",
@@ -19,18 +33,23 @@
     "Becoming.Flow.fed_from_beyond",
     "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
   ],
+  "test_ids": [
+    "MQ3",
+    "MQ7",
+    "CG1",
+    "CG2",
+    "NASL-B3"
+  ],
+  "tier1_en": "Never certify collective safety from isolated agent balance sheets or stale pre-deployment checks; map external inflows and impose a shared-reserve ledger before scaling concurrent actors.",
+  "tier2_en": "Check pooled net draw against gated renewal (`WithinJoint`), verify nonnegative cyclic feedback gains (`γ₁ * γ₂ ≤ 1` vs. `> 1`) and guard inclusion of the initial sublevel, and enforce live post-commit reserve rereads rather than stale-snapshot turn order (`NASL-B3`).",
+  "tier1_zh": "绝不以单个智能体局账平衡或上线前陈旧快照推断整体安全；并发放量前先查明外部补给并建立共享底物总账硬顶。",
+  "tier2_zh": "核验联合净取用相对门限再生（`WithinJoint`）、核算非负环路增益乘积（`γ₁ * γ₂ ≤ 1` 对照 `> 1`）及初始子水平集含于守卫，并以提交后实时重读取代过期快照轮转（`NASL-B3`）。",
+  "crosswalk_en": "Read against `fed_from_beyond`: [Schrödinger & Prigogine open systems](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open) (`agreement`, law: dissipative structure needs boundary flux; *`和非同`*: continuous entropy production exceeds discrete counts). Proposed, not yet read against this slot's theorems (each relation label is the linked entry's own, given against the records that entry names): [Meadows commons feedback](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback) (`scope`: feedback alone fails when non-pivotal or outrun); [Aristotle & Thucydides common neglect](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect) (`agreement`, law; *`和非同`*: no property regime prescribed); [Marx metabolic rift](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift) (`agreement`, law; *`和非同`*: historical rent analysis unmodeled); [Kimmerer Honorable Harvest](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest) (`scope`: taking within what a step gives keeps the level, a sufficient condition only; *`和非同`*: animate kinship lies outside flow arithmetic); [Ostrom commons](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons) (`agreement`, reading; *`和非同`*: rules can stay kept yet wrong). Named without a crosswalk entry: Buddhism dependent arising, Daoism, Lushi Chunqiu 竭泽而渔, database concurrency isolation.",
+  "crosswalk_zh": "已对照 `fed_from_beyond` 读过：[薛定谔与普里戈金开放系统](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open)（`agreement` 相合，律：耗散形态须靠跨界通流；*和非同*：连续熵产率超出离散计数）。以下为拟议对应，尚未对照本槽定理读过（关系标签是所链条目自己的判定，对照的是该条目所列的记录）：[梅多斯公地缺反馈](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback)（`scope` 定域：接上反馈若无关键扭转权仍会耗竭）；[亚里士多德与修昔底德公地失照](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect)（`agreement` 相合，律；*和非同*：不规定产权制度）；[马克思新陈代谢断裂](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift)（`agreement` 相合，律；*和非同*：不涉历史地租与价值形式）；[基默尔有礼之采](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest)（`scope` 定域：取用不超过一步所给，水平得保，仅为充分条件；*和非同*：活体亲族回赠在算术之外）；[奥斯特罗姆公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法；*和非同*：规则可被遵守却仍定错）。未立对照条目：佛家缘起、道家有无相生、《吕氏春秋》竭泽而渔与并发数据库隔离。",
+  "register": "formal",
+  "non_canonical": false,
   "record_ids": [
     "a-network-of-dissipative-parts-is-one-part",
     "continuing-self-fed-from-beyond"
-  ],
-  "aliases": [
-    "K2-dissipative-openness"
-  ],
-  "kernel_slot": "K2",
-  "modality_class": "conditional_universal",
-  "rule2_empirical_caveat": "Discrete openness breaks under infinitely divisible Archimedean draws without a minimum loss quantum (`rest_needs_quantum`), non-recurring taking, or strictly lossless cycles; real ecological stocks (`MQ3` 0/4, `MQ7` 0/1) often exhibit non-threshold substitution and recovery absent from rigid threshold drawdown models.",
-  "crest": {
-    "text": "凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。",
-    "coined": true
-  }
+  ]
 }
