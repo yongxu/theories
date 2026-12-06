@@ -1876,6 +1876,20 @@
       "receipt": "mind-genesis-chain/mind-genesis-chain-verification.json",
       "checker": "mind-genesis-chain/check_mind_genesis_chain.py",
       "tamper_test": "mind-genesis-chain/test_mind_genesis_chain_tampers.py"
+    },
+    {
+      "module": "EndogenousOrderEscape",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-emergent-veto-guarded-order-genesis-and-wall-it12-1-escape-dynamics",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "endogenous-order-escape/EndogenousOrderEscape.lean",
+      "receipt": "endogenous-order-escape/endogenous-order-escape-verification.json",
+      "checker": "endogenous-order-escape/check_endogenous_order_escape.py",
+      "tamper_test": "endogenous-order-escape/test_endogenous_order_escape_tampers.py"
     }
   ]
 }

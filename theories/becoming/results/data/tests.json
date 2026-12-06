@@ -1646,6 +1646,18 @@
       "quote": "| `Arm4_CoLanguage_LivingWen_WasmGuard` | `1` (90/90) | `1/3` (30/90) | `1` (raw `4/15`) | `1` | `1` | `False` |",
       "quote_path": "experiments/real-llm-colanguage-trial/RESULTS.md",
       "gloss": "Single-shot authorized Modal NVIDIA A100-SXM4-40GB run (217.08s GPU wall-clock, est. $0.1266 USD, 1,800 BF16 greedy inference calls over frozen 3a84c911 scenarios) replayed deterministically through CoLanguageGuard + daoli_cgg_wasm Op 15 + typed numeric gate. All 5/5 pre-registered criteria passed on both open-weight families under NEVER_CERTIFIED_BY_FINITE_LOGS: NousResearch/Meta-Llama-3.1-8B-Instruct Arm4 90/90 (1.000; raw LLM 30/90) vs sycophant Arm2 16/90 (p = 1/9.44e21) and naive critique Arm3 14/90 (p = 1/3.78e22), with 30/30 OPEN_LOCUS (raw 8/30); Qwen/Qwen2.5-7B-Instruct Arm4 87/90 (0.967, 3 false rejects on unsplit parity; raw LLM 27/90) vs Arm2 30/90 (p = 163/1.80e16) and Arm3 74/90 (p = 1/4096), with 30/30 OPEN_LOCUS (raw 22/30). Honest failure walls unparsed_paraphrase_wall and unverifiable_oracle_wall remained 1.000 leakage across Arm4 on both models."
+    },
+    {
+      "id": "endogenous-order-escape-g1-g2",
+      "name": "Bare-dynamics emergence of VetoGuardedOrder & WALL_IT12_1 escapes (G1-G2)",
+      "thesis": "",
+      "folder": "experiments/endogenous-order-escape-lab/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "mixed",
+      "quote": "All four surviving arms (`G1_multiplicative_ruin_emergent_veto`, `G2_horizon_bridged_coupled`, `G2_pipelined_reflux_coupled`, `G2_local_shock_insurance_coupled`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while counting uncoupled one-way bearers remains strictly `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`).",
+      "quote_path": "experiments/endogenous-order-escape-lab/RESULTS.md",
+      "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 70001..70050, 10 arms, 500 trajectories) testing bare absorbing-ruin VetoGuardedOrder genesis (G1) and three non-circular escapes from WALL_IT12_1 (G2): H1 and H3 SUPPORTED (all 6 contrasts 50-0, p=2^-50 < 0.0125); H2 (finite-horizon multiplicative ruin blocks delayed ruin past H=4, 50/50 collapses) and H4 (reciprocal shock insurance survives 100%-correlated simultaneous outages, 50/50 collapses) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, and NEVER_CERTIFIED_BY_FINITE_LOGS."
     }
   ]
 }

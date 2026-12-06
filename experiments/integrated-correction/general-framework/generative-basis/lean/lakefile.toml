@@ -724,3 +724,8 @@ roots = ["OpenOperatorsFullPicture"]
 name = "MindGenesisChain"
 srcDir = "mind-genesis-chain"
 roots = ["MindGenesisChain"]
+
+[[lean_lib]]
+name = "EndogenousOrderEscape"
+srcDir = "endogenous-order-escape"
+roots = ["EndogenousOrderEscape"]

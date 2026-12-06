@@ -290,7 +290,8 @@
         "DiscoveryAndPhaseOperators",
         "OpenCarrierIdentity",
         "OpenOperatorsFullPicture",
-        "MindGenesisChain"
+        "MindGenesisChain",
+        "EndogenousOrderEscape"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -372,7 +373,8 @@
         "DiscoveryAndPhaseOperators",
         "OpenCarrierIdentity",
         "OpenOperatorsFullPicture",
-        "MindGenesisChain"
+        "MindGenesisChain",
+        "EndogenousOrderEscape"
       ],
       "compat_alias_modules": []
     }
