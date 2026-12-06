@@ -316,8 +316,8 @@ class Drawing(unittest.TestCase):
 
     def test_fronts_carry_the_short_key_under_the_picture(self):
         s = spine.spec()
-        for path, lang in (('theories/becoming/topics/THE-THEORY-OF-BECOMING.md', 'en'),
-                           ('theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md', 'zh')):
+        for path, lang in (('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.md', 'en'),
+                           ('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md', 'zh')):
             text = (ROOT / path).read_text(encoding='utf-8')
             key = spine.picture_key(s, lang, path)
             self.assertIn(key, text, path)

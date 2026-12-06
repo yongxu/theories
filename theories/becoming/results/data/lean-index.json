@@ -8258,8 +8258,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
@@ -10668,8 +10666,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12638,8 +12634,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
@@ -12658,8 +12652,6 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12676,8 +12668,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -12692,8 +12682,6 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPLEXITY-BOUNDARY-CHARTER.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
@@ -14865,9 +14853,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/medicine.md",
         "experiments/hard-unknowns/lean-rule2-recognition/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -16563,10 +16549,12 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/ONE-PAGE.zh.md",
-        "theories/becoming/topics/CANONICAL-MAP.md",
-        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -18499,8 +18487,6 @@
       "direct_documentation_links_from": [
         "RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -18558,8 +18544,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -19017,9 +19001,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19031,9 +19013,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19072,9 +19052,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19086,9 +19064,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19131,9 +19107,7 @@
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19359,9 +19333,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19407,10 +19379,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19429,9 +19398,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19459,10 +19426,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19507,10 +19471,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -19567,9 +19528,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -19579,10 +19538,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -20200,8 +20156,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21812,8 +21766,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21827,8 +21779,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -21945,8 +21895,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/topics/CANONICAL-MAP.md",
-        "theories/becoming/topics/CANONICAL-MAP.zh.md"
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.md",
+        "theories/becoming/history/CANONICAL-MAP-2026-12-07.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -23504,9 +23454,7 @@
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
+        "RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24405,8 +24353,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -24517,8 +24463,6 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -24873,8 +24817,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25002,8 +24944,6 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25487,8 +25427,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
       ],
@@ -25847,8 +25785,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -25947,10 +25883,7 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md"
-      ],
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25978,8 +25911,6 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.md",
         "theories/becoming/daoli/BREAKAGE-ATLAS.zh.md"
       ],
@@ -26318,8 +26249,6 @@
       "direct_documentation_links_from": [
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
@@ -27403,8 +27332,6 @@
       "direct_documentation_links_from": [
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
-        "theories/becoming/KERNEL.md",
-        "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],

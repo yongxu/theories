@@ -67,7 +67,7 @@ const STAGE_CATALOG = [
   { id: "7", tags: ["core"], sealOnly: false },
   { id: "8", tags: ["stage0"], sealOnly: false },
   { id: "9", tags: ["stage0"], sealOnly: false },
-  { id: "10", tags: ["stage0"], sealOnly: false },
+  { id: "10", tags: ["stage0", "lean"], sealOnly: true },
   { id: "11", tags: ["stage0", "lean"], sealOnly: true },
   { id: "12", tags: ["elab"], sealOnly: false },
   { id: "13", tags: ["elab", "lean"], sealOnly: true },

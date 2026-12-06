@@ -88,7 +88,7 @@ The meta-attractor corpus's "selecting the selectors", the passage from being se
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [401](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/401.md), [414](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/414.md), [420](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/420.md) | — |
 | integration | [DELEGATED-CHOICES.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/DELEGATED-CHOICES.md) | — |
 | statement | [02-MAP.md](../../chapters/02-MAP.md) | — |
-| statement | [THE-THEORY-OF-BECOMING.md](../../topics/THE-THEORY-OF-BECOMING.md) | — |
+| statement | [THE-THEORY-OF-BECOMING-2026-12-07.md](../../history/THE-THEORY-OF-BECOMING-2026-12-07.md) | — |
 | statement | [OPENING.md](../../topics/OPENING.md) | — |
 | statement | [README.md](../../../meta-attractor/README.md) | — |
 | provenance | [2026-10-22-push-meta-attractor-further.md](../../../../sources/15-codex-theory-conversations/2026-10-22-push-meta-attractor-further.md) | — |
