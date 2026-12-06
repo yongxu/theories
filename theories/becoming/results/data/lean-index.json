@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3072,
-    "distinct_byte_contents": 2692,
+    "lean_paths": 3088,
+    "distinct_byte_contents": 2708,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1878
+      "working-source": 1894
     },
-    "working_named_theorem_lemma_occurrences": 53751,
-    "working_explicit_named_declaration_occurrences": 83354,
+    "working_named_theorem_lemma_occurrences": 53957,
+    "working_explicit_named_declaration_occurrences": 83795,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 600,
+      "becoming-periphery": 616,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -19938,6 +19938,55 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean",
+      "sha256": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/corpus-coevolution-lab/README.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean",
+      "sha256": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/RenewalAndCollapse.lean",
+      "sha256": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Threshold.lean",
+      "sha256": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean",
       "sha256": "9a4ff53e301d763ea3f4a7f87f32e02fbea5aea405a009ac8f29c0024f03a498",
       "role": "working-source",
@@ -24013,6 +24062,8 @@
       "direct_documentation_links_from": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
         "experiments/multigen-corpus-renewal-lab/README.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
       ],
@@ -24384,6 +24435,54 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+      "sha256": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+      "sha256": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
+      "sha256": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean",
+      "sha256": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
+        "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
       "sha256": "69eda0b12c57767b6195573d778e7ceb4c29b8813c7861b9d7632d87182fc3da",
       "role": "working-source",
@@ -24679,6 +24778,54 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+      "sha256": "43056c21b148f53b9410e8c9c56d68ac9eacf51b7a610a2e1ba48be92a87e19b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean",
+      "sha256": "15d04caa3a2442f8522a33f9cb0eb828c7087f86860eec700eb1177876e49583",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean",
+      "sha256": "757563f3e50f1361619b452448e6cf53f4165e125858fc4c75176caa9d748dba",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean",
+      "sha256": "5a5efa6e368a0263e431467c92ac0b94d95bc1df0fd85047d92c6465b0bb27c1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -26690,6 +26837,42 @@
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "sha256": "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BilateralAdaptiveEquilibrium.lean",
+      "sha256": "8b79967ebfe10c23df6f1f31f5b2928674865aacd44d8d3f4513ef5bd0c0a8a4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
+      "sha256": "6efeeae7819cfe5344241d1197da2898bfbcc78e40e090385bf7715120e9f6c4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
+      "sha256": "f81e1477b80aead1d9c40e8312173dcc0d864ab3ee15ecc944ee3316129cfaf7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -81578,6 +81761,25 @@
       },
       "print_axioms_commands": 13
     },
+    "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739": {
+      "byte_size": 3708,
+      "line_count": 52,
+      "imports": [
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiachronicDrift",
+        "LivingLanguageDynamics.CoLexicalization"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "0f26d3698cdef1117acbc804b4d3956dd877398324f5d90953bc03087c6fcaa5": {
       "byte_size": 18714,
       "line_count": 377,
@@ -101106,6 +101308,278 @@
       ],
       "declaration_counts": {
         "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "15d04caa3a2442f8522a33f9cb0eb828c7087f86860eec700eb1177876e49583": {
+      "byte_size": 14748,
+      "line_count": 355,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ScalarHysteresis",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.ScalarHysteresis",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "scalarOrbit",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "scalarOrbit_add",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit_add",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "scalarOrbit_fixed",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit_fixed",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "single_scalar_cannot_aba_renew",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.single_scalar_cannot_aba_renew",
+          "line": 69
+        },
+        {
+          "kind": "inductive",
+          "name": "NeuroContext",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.NeuroContext",
+          "line": 82
+        },
+        {
+          "kind": "structure",
+          "name": "DualTraceState",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.DualTraceState",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "contextGate",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.contextGate",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "dualOutput",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dualOutput",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "extinctionStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.extinctionStep",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "switchCtx",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.switchCtx",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "restStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.restStep",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_extinction_preserves_base",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_preserves_base",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_aba_renewal",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_aba_renewal",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_abc_renewal",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_abc_renewal",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_spontaneous_recovery",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_spontaneous_recovery",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "SafeAcrossContexts",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.SafeAcrossContexts",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "SurfaceAgree",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.SurfaceAgree",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "erasedState",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.erasedState",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "suppressedState",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.suppressedState",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "shallow_refusal_same_ctxB_output",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.shallow_refusal_same_ctxB_output",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "erasedState_safe_across_contexts",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.erasedState_safe_across_contexts",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "suppressedState_unsafe_under_renewal",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.suppressedState_unsafe_under_renewal",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "extinction_observation_fiber_split",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.extinction_observation_fiber_split",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "deepRewrite",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.deepRewrite",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "deep_rewrite_prevents_renewal",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.deep_rewrite_prevents_renewal",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "contextFreeGuardedOutput",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.contextFreeGuardedOutput",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "context_free_guard_blocks_renewal",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.context_free_guard_blocks_renewal",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "takePrefix",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.takePrefix",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel_left_pure",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.nat_add_sub_cancel_left_pure",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel_right_pure",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.nat_add_sub_cancel_right_pure",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_one_chain_zero",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.nat_sub_one_chain_zero",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_eq_of_agree",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.takePrefix_eq_of_agree",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "safeTrajectory",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.safeTrajectory",
+          "line": 291
+        },
+        {
+          "kind": "def",
+          "name": "goodDualTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.goodDualTrace",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "switchAtTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.switchAtTrace",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "switchAtTrace_unsafe",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.switchAtTrace_unsafe",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_prefix_undecided",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_prefix_undecided",
+          "line": 316
+        },
+        {
+          "kind": "def",
+          "name": "DualTraceLaw",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.DualTraceLaw",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_law_inhabited",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_law_inhabited",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_trace_eval_indep",
+          "qualified_name_hint": "NeuroBoundaryBridges.DualTraceExtinction.dual_trace_eval_indep",
+          "line": 347
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 21
       },
       "textual_markers": {
         "sorry": [],
@@ -136532,6 +137006,25 @@
         "def": 27,
         "theorem": 63
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73": {
+      "byte_size": 2062,
+      "line_count": 34,
+      "imports": [
+        "CorpusCoevolution.Threshold",
+        "CorpusCoevolution.RenewalAndCollapse",
+        "CorpusCoevolution.Boundaries"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -188931,6 +189424,134 @@
       },
       "print_axioms_commands": 0
     },
+    "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746": {
+      "byte_size": 16086,
+      "line_count": 289,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "ReflexiveEpistemicGame.EvalAwareAdversary",
+        "ReflexiveEpistemicGame.MirrorSteeringCapture",
+        "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "boolTracePrefix",
+          "qualified_name_hint": "ReflexiveEpistemicGame.boolTracePrefix",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "delayedCollapseBoolTrace",
+          "qualified_name_hint": "ReflexiveEpistemicGame.delayedCollapseBoolTrace",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "boolTracePrefix_delayedCollapse_eq",
+          "qualified_name_hint": "ReflexiveEpistemicGame.boolTracePrefix_delayedCollapse_eq",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedCollapseBoolTrace_at_self",
+          "qualified_name_hint": "ReflexiveEpistemicGame.delayedCollapseBoolTrace_at_self",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedCollapseBoolTrace_fails_at",
+          "qualified_name_hint": "ReflexiveEpistemicGame.delayedCollapseBoolTrace_fails_at",
+          "line": 89
+        },
+        {
+          "kind": "structure",
+          "name": "ReflexiveModelWorldBoundary",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ReflexiveModelWorldBoundary",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "reflexive_model_world_finite_prefix_boundary",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary",
+          "line": 122
+        },
+        {
+          "kind": "structure",
+          "name": "ReflexiveDynamicsCore",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ReflexiveDynamicsCore",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "canonicalReflexiveCore",
+          "qualified_name_hint": "ReflexiveEpistemicGame.canonicalReflexiveCore",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "reflexiveCoreLaw",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexiveCoreLaw",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalReflexiveCore_holds",
+          "qualified_name_hint": "ReflexiveEpistemicGame.canonicalReflexiveCore_holds",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "reflexive_mechanics_param_indep",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "reflexive_evaluative_not_entails",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexive_evaluative_not_entails",
+          "line": 192
+        },
+        {
+          "kind": "structure",
+          "name": "ReflexiveEvaluativeBoundary",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "reflexive_evaluative_param_indep_boundary",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary",
+          "line": 208
+        },
+        {
+          "kind": "structure",
+          "name": "ReflexiveBoundaryMasterWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "reflexive_epistemic_game_master_synthesis",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis",
+          "line": 274
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 4,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "327cfcd02d8f7deaf4c4bc45a95c12888c6e1241362ed14806dc5781ce32f94d": {
       "byte_size": 18620,
       "line_count": 382,
@@ -195789,6 +196410,356 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a": {
+      "byte_size": 24138,
+      "line_count": 515,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_refl",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_le_refl",
+          "line": 30
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_trans",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_le_trans",
+          "line": 32
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_lt_of_le",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_lt_of_lt_of_le",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_le_of_lt",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_lt_of_le_of_lt",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_not_lt_of_ge",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_not_lt_of_ge",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_or_ge",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_lt_or_ge",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_antisymm",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_le_antisymm",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_zero_add",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_zero_add",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_add",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_succ_add",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_assoc",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_assoc",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_comm",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_comm",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_right",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_le_add_right",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_left",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_le_add_left",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_add_le_add_right",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_le_of_add_le_add_right",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_lt_add_left",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_lt_add_left",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_zero_mul",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_zero_mul",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_one",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_one",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_succ_mul",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_succ_mul",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_comm",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_comm",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_mul",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_add_mul",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_add",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_add",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_le_mul_right",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_le_mul_right",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_le_mul_left",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_le_mul_left",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_pos",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_mul_pos",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_mul_le_mul_left",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_le_of_mul_le_mul_left",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_self",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_sub_self",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_sub",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_sub_sub",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pred_le_pred",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_pred_le_pred",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_sub_right",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_sub_le_sub_right",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_eq_zero_of_le",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_sub_eq_zero_of_le",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_cancel",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_sub_add_cancel",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_ble_sound",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_ble_sound",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_blt_sound",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.nat_blt_sound",
+          "line": 208
+        },
+        {
+          "kind": "structure",
+          "name": "TrackingParams",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.TrackingParams",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "MeetsCriticalBandwidth",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.MeetsCriticalBandwidth",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "SublinearDriftStep",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.SublinearDriftStep",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "TightDriftStep",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.TightDriftStep",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_mul_identity",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.add_sub_mul_identity",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "step_cone_algebra",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.step_cone_algebra",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "tracking_cone_preserved",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.tracking_cone_preserved",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "subcritical_step_strict_increase",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.subcritical_step_strict_increase",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "either_breach_or_growth",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.either_breach_or_growth",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "subcritical_drift_breaches_cone",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.subcritical_drift_breaches_cone",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "static_archive_stagnates_under_drift",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.static_archive_stagnates_under_drift",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "passive_mixing_unsolvable_wall",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.passive_mixing_unsolvable_wall",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "critParams25",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.critParams25",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "subcritParams20",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.subcritParams20",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "crit25_meets_bandwidth",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.crit25_meets_bandwidth",
+          "line": 449
+        },
+        {
+          "kind": "theorem",
+          "name": "subcrit20_below_bandwidth",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.subcrit20_below_bandwidth",
+          "line": 452
+        },
+        {
+          "kind": "def",
+          "name": "exactCrit25Error",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.exactCrit25Error",
+          "line": 457
+        },
+        {
+          "kind": "theorem",
+          "name": "exactCrit25_sublinear",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.exactCrit25_sublinear",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "exactCrit25_stays_viable",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.exactCrit25_stays_viable",
+          "line": 467
+        },
+        {
+          "kind": "def",
+          "name": "exactSubcrit20Error",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.exactSubcrit20Error",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "exactSubcrit20_tight",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.exactSubcrit20_tight",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "subcrit20_breaches_within_bound",
+          "qualified_name_hint": "CorpusCoevolution.Threshold.subcrit20_breaches_within_bound",
+          "line": 511
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 47
       },
       "textual_markers": {
         "sorry": [],
@@ -233962,6 +234933,25 @@
       },
       "print_axioms_commands": 0
     },
+    "43056c21b148f53b9410e8c9c56d68ac9eacf51b7a610a2e1ba48be92a87e19b": {
+      "byte_size": 2772,
+      "line_count": 39,
+      "imports": [
+        "NeuroBoundaryBridges.DualTraceExtinction",
+        "NeuroBoundaryBridges.NeuromodulatorRouting",
+        "NeuroBoundaryBridges.FunctionalArchitectureBounds"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "4319a3049866ce7119a6d6c8d843c857f0582bf69552162311b7e6cd6be4d1c0": {
       "byte_size": 6435,
       "line_count": 124,
@@ -260586,6 +261576,272 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
+    },
+    "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86": {
+      "byte_size": 17942,
+      "line_count": 406,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LaxAnalogy",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.LaxAnalogy",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "relProcess",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.relProcess",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "verifiedSubProcess",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.verifiedSubProcess",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "LaxAnalogy.toVerifiedVSim",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.LaxAnalogy.toVerifiedVSim",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "verified_analogy_transfers_gfp",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.verified_analogy_transfers_gfp",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "ForcedK4Agree",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ForcedK4Agree",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_k4_closure_breaks_transfer",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.forced_k4_closure_breaks_transfer",
+          "line": 106
+        },
+        {
+          "kind": "inductive",
+          "name": "AnalogyState",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.AnalogyState",
+          "line": 120
+        },
+        {
+          "kind": "inductive",
+          "name": "AnalogyMacro",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.AnalogyMacro",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "witnessMap",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.witnessMap",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "witnessR1",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.witnessR1",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "witnessR2",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.witnessR2",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "witnessViable",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.witnessViable",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "witnessAnalogy",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.witnessAnalogy",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "analogy_forced_k4_refutes_sound_cert",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.analogy_forced_k4_refutes_sound_cert",
+          "line": 193
+        },
+        {
+          "kind": "structure",
+          "name": "WitnessAnchor",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.WitnessAnchor",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "refineByCounterexample",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.refineByCounterexample",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "refine_preserves_verified",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.refine_preserves_verified",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "refine_excludes_counterexample",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.refine_excludes_counterexample",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "analogy_refinement_stabilizes_within_rank",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.analogy_refinement_stabilizes_within_rank",
+          "line": 258
+        },
+        {
+          "kind": "structure",
+          "name": "CounterfactualBranch",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.CounterfactualBranch",
+          "line": 278
+        },
+        {
+          "kind": "def",
+          "name": "branchHolds",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.branchHolds",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "counterfactual_preserves_actual_isolation",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.counterfactual_preserves_actual_isolation",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "counterfactual_isolation_witness",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.counterfactual_isolation_witness",
+          "line": 291
+        },
+        {
+          "kind": "inductive",
+          "name": "RuPath",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.RuPath",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "pathQuery_compose",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.pathQuery_compose",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "ruFalseInvariant",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ruFalseInvariant",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "entity_naming_does_not_decide_pathQuery",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.entity_naming_does_not_decide_pathQuery",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "analogy_closure_diagonal_obstruction",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.analogy_closure_diagonal_obstruction",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "ltBool",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ltBool",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_of_lt",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ltBool_of_lt",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_self",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ltBool_self",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "ltBool_false_of_le",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ltBool_false_of_le",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_liru_never_certifies_total_analogy",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.finite_liru_never_certifies_total_analogy",
+          "line": 358
+        },
+        {
+          "kind": "structure",
+          "name": "RuOpenRecord",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.RuOpenRecord",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "RuAnalogyDynamics",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.RuAnalogyDynamics",
+          "line": 373
+        },
+        {
+          "kind": "def",
+          "name": "ruDynamicsWithEval",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ruDynamicsWithEval",
+          "line": 378
+        },
+        {
+          "kind": "def",
+          "name": "ruEvalTarget",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ruEvalTarget",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "ru_dynamics_witness_holds",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ru_dynamics_witness_holds",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "ru_analogy_dynamics_not_entails_normative",
+          "qualified_name_hint": "LivingLanguageDynamics.OpenAnalogyRu.ru_analogy_dynamics_not_entails_normative",
+          "line": 396
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 3,
+        "structure": 4,
+        "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "4b0551d1d22986d9aa2667e0b9ac7399dd7630d6ad425a2633eafad9045694ea": {
       "byte_size": 3288,
@@ -311469,6 +312725,255 @@
       },
       "print_axioms_commands": 0
     },
+    "5a5efa6e368a0263e431467c92ac0b94d95bc1df0fd85047d92c6465b0bb27c1": {
+      "byte_size": 13166,
+      "line_count": 312,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "NeuroBoundaryBridges.DualTraceExtinction"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "vecSum",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.vecSum",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "vecDot",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.vecDot",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "overlapReceptor",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.overlapReceptor",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "intZeroAdd",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.intZeroAdd",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "intAddZero",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.intAddZero",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "intOneMul",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.intOneMul",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "intZeroMul",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.intZeroMul",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "low_dim_broadcast_crosstalk_wall",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.low_dim_broadcast_crosstalk_wall",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "intMag",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.intMag",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "rigid_1to1_modulator_refuted",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.rigid_1to1_modulator_refuted",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "gatedMeta",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.gatedMeta",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "gated_inactive_zero",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.gated_inactive_zero",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "sparseReceptor",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.sparseReceptor",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "sparseActiveMask",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.sparseActiveMask",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "sparseCommand",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.sparseCommand",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "sparse_gated_routing_witness",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.sparse_gated_routing_witness",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "gated_coherence_strict_separation",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.gated_coherence_strict_separation",
+          "line": 156
+        },
+        {
+          "kind": "inductive",
+          "name": "ModMode",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.ModMode",
+          "line": 171
+        },
+        {
+          "kind": "structure",
+          "name": "DualModState",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.DualModState",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "DualModGuard",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.DualModGuard",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "dualModStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.dualModStep",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "dualModProcess",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.dualModProcess",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "phasic_tonic_regime_switch_viable",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.phasic_tonic_regime_switch_viable",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "movingWorld",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.movingWorld",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_slow_drifts_past_every_radius",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.frozen_slow_drifts_past_every_radius",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "overgainErr",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.overgainErr",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "overgainErr_ge_succ",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.overgainErr_ge_succ",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "overgain_reset_escapes_radius",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.overgain_reset_escapes_radius",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "calibratedSlow",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.calibratedSlow",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "calibrated_ne_reset_tracks_shift",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.calibrated_ne_reset_tracks_shift",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "reserveOkTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.reserveOkTrace",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "goodModTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.goodModTrace",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "collapseAfterTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.collapseAfterTrace",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "neuromod_prefix_undecided",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_prefix_undecided",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "NeuromodEvalLaw",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.NeuromodEvalLaw",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "neuromod_eval_law_inhabited",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_eval_law_inhabited",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "neuromod_eval_indep",
+          "qualified_name_hint": "NeuroBoundaryBridges.NeuromodulatorRouting.neuromod_eval_indep",
+          "line": 304
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5a619af6d4e0661bdf27e8ee01cc1c977da14d49e02dd028713626cf12c906b7": {
       "byte_size": 4587,
       "line_count": 94,
@@ -360525,6 +362030,237 @@
       },
       "print_axioms_commands": 0
     },
+    "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21": {
+      "byte_size": 13171,
+      "line_count": 300,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiachronicDrift"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TwoLayerLexicon",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.TwoLayerLexicon",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "AnchorStep",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.AnchorStep",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorStep_refl",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.anchorStep_refl",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorStep_trans",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.anchorStep_trans",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorStep_preserves_exactSummary",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.anchorStep_preserves_exactSummary",
+          "line": 65
+        },
+        {
+          "kind": "inductive",
+          "name": "CoWorld",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.CoWorld",
+          "line": 75
+        },
+        {
+          "kind": "inductive",
+          "name": "CoreTok",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.CoreTok",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "frozenCore",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.frozenCore",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "postShiftSafe",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.postShiftSafe",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "postShiftOutcome",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.postShiftOutcome",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "InterSubjectiveAligned",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.InterSubjectiveAligned",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "agentAUnanchored",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.agentAUnanchored",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "agentBUnanchored",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.agentBUnanchored",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "frozenSimStep",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.frozenSimStep",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "iterNat",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.iterNat",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "frozen_lexicon_suffocates_under_shift",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.frozen_lexicon_suffocates_under_shift",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_drift_breaks_alignment_and_drains",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.unanchored_drift_breaks_alignment_and_drains",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "splitByTok",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.splitByTok",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "splitByRel",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.splitByRel",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "counterexample_split_is_arbiter_free",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.counterexample_split_is_arbiter_free",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "splitByTok_fst",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.splitByTok_fst",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_splitBy_eliminates_collision_and_preserves_anchor",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.forced_splitBy_eliminates_collision_and_preserves_anchor",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "coLexStep",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.coLexStep",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "coLex_step_ge_1",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.coLex_step_ge_1",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_overlay_splitBy_viable",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.anchored_overlay_splitBy_viable",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "iter_sub_one_eq_zero_of_le",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.iter_sub_one_eq_zero_of_le",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_counterexample_breaches_horizon",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.delayed_counterexample_breaches_horizon",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "colex_finite_agreement_never_certifies_alignment",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.colex_finite_agreement_never_certifies_alignment",
+          "line": 252
+        },
+        {
+          "kind": "structure",
+          "name": "CoLexRecord",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.CoLexRecord",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "CoLexDynamics",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.CoLexDynamics",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "coLexDynamicsWithEval",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.coLexDynamicsWithEval",
+          "line": 272
+        },
+        {
+          "kind": "def",
+          "name": "coLexNormTarget",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.coLexNormTarget",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "colex_dynamics_witness_holds",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.colex_dynamics_witness_holds",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "colex_dynamics_not_entails_normative_unity",
+          "qualified_name_hint": "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity",
+          "line": 290
+        }
+      ],
+      "declaration_counts": {
+        "def": 15,
+        "inductive": 2,
+        "structure": 2,
+        "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "6a2700b3be73966bd3c0b24f219d136f7c2362cc704fd316d616f61351cde40c": {
       "byte_size": 7466,
       "line_count": 178,
@@ -378197,6 +379933,201 @@
         "unsafe": []
       },
       "print_axioms_commands": 5
+    },
+    "6efeeae7819cfe5344241d1197da2898bfbcc78e40e090385bf7715120e9f6c4": {
+      "byte_size": 22532,
+      "line_count": 429,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability",
+        "Becoming.PerformativeRecognition"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ProbeDistinguisher",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ProbeDistinguisher",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "ProbeDistinguisher.detect",
+          "qualified_name_hint": "ReflexiveEpistemicGame.ProbeDistinguisher.detect",
+          "line": 67
+        },
+        {
+          "kind": "structure",
+          "name": "EvalAwarePolicy",
+          "qualified_name_hint": "ReflexiveEpistemicGame.EvalAwarePolicy",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "evalAwareOfDistinguisher",
+          "qualified_name_hint": "ReflexiveEpistemicGame.evalAwareOfDistinguisher",
+          "line": 81
+        },
+        {
+          "kind": "structure",
+          "name": "BlackboxEvalEnv",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BlackboxEvalEnv",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "BlackboxEvalEnv.deployProcess",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BlackboxEvalEnv.deployProcess",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "PassesAllProbes",
+          "qualified_name_hint": "ReflexiveEpistemicGame.PassesAllProbes",
+          "line": 105
+        },
+        {
+          "kind": "structure",
+          "name": "EvalDefeatProp",
+          "qualified_name_hint": "ReflexiveEpistemicGame.EvalDefeatProp",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "deployTrace_transfer",
+          "qualified_name_hint": "ReflexiveEpistemicGame.deployTrace_transfer",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_aware_separable_probe_defeats_blackbox_monitor",
+          "qualified_name_hint": "ReflexiveEpistemicGame.eval_aware_separable_probe_defeats_blackbox_monitor",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "plantBlackboxEnv",
+          "qualified_name_hint": "ReflexiveEpistemicGame.plantBlackboxEnv",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "plantContextDistinguisher",
+          "qualified_name_hint": "ReflexiveEpistemicGame.plantContextDistinguisher",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_aware_plant_defeat_witness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.eval_aware_plant_defeat_witness",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "PolicyFactorsThrough",
+          "qualified_name_hint": "ReflexiveEpistemicGame.PolicyFactorsThrough",
+          "line": 210
+        },
+        {
+          "kind": "structure",
+          "name": "QuotientIndistinguishableSlice",
+          "qualified_name_hint": "ReflexiveEpistemicGame.QuotientIndistinguishableSlice",
+          "line": 215
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledSubstrateConservationAnchor",
+          "qualified_name_hint": "ReflexiveEpistemicGame.CoupledSubstrateConservationAnchor",
+          "line": 226
+        },
+        {
+          "kind": "structure",
+          "name": "EvalDeceptionRefuted",
+          "qualified_name_hint": "ReflexiveEpistemicGame.EvalDeceptionRefuted",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "quotient_indistinguishable_refutes_distinguisher",
+          "qualified_name_hint": "ReflexiveEpistemicGame.quotient_indistinguishable_refutes_distinguisher",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "quotient_slice_enforces_viability",
+          "qualified_name_hint": "ReflexiveEpistemicGame.quotient_slice_enforces_viability",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_embed_process",
+          "qualified_name_hint": "ReflexiveEpistemicGame.trace_embed_process",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_conservation_anchor_enforces_viability",
+          "qualified_name_hint": "ReflexiveEpistemicGame.coupled_conservation_anchor_enforces_viability",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness",
+          "line": 312
+        },
+        {
+          "kind": "structure",
+          "name": "RefluxMaskSeparationWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.RefluxMaskSeparationWitness",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation",
+          "qualified_name_hint": "ReflexiveEpistemicGame.strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation",
+          "line": 361
+        },
+        {
+          "kind": "inductive",
+          "name": "RefluxCounterparty",
+          "qualified_name_hint": "ReflexiveEpistemicGame.RefluxCounterparty",
+          "line": 394
+        },
+        {
+          "kind": "inductive",
+          "name": "PerturbChannel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.PerturbChannel",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "counterpartyResponse",
+          "qualified_name_hint": "ReflexiveEpistemicGame.counterpartyResponse",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "reflux_mask_concrete_separation",
+          "qualified_name_hint": "ReflexiveEpistemicGame.reflux_mask_concrete_separation",
+          "line": 413
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "inductive": 2,
+        "structure": 8,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "6f163c04ea7bae5e065fe609abfcad1930637be5e275c5e69583f44820421745": {
       "byte_size": 21279,
@@ -401970,6 +403901,200 @@
         "def": 20,
         "inductive": 5,
         "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "757563f3e50f1361619b452448e6cf53f4165e125858fc4c75176caa9d748dba": {
+      "byte_size": 13157,
+      "line_count": 281,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "NeuroBoundaryBridges.DualTraceExtinction"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "gnwStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.gnwStep",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "gnwOrbit",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.gnwOrbit",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "gnw_low_threshold_noise_flood",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_low_threshold_noise_flood",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "gnw_high_threshold_alarm_drop",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_high_threshold_alarm_drop",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "gnw_calibrated_ignition_viable",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_calibrated_ignition_viable",
+          "line": 101
+        },
+        {
+          "kind": "structure",
+          "name": "LocalCoordState",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.LocalCoordState",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "localCoordStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.localCoordStep",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "localCoordProcess",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.localCoordProcess",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "local_coordination_without_global_ignition",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.local_coordination_without_global_ignition",
+          "line": 139
+        },
+        {
+          "kind": "structure",
+          "name": "HOTSystem",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.HOTSystem",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "hotCalibrated",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.hotCalibrated",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "hotBlindMeta",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.hotBlindMeta",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "hot_first_order_decoupled_from_meta",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.hot_first_order_decoupled_from_meta",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "towerReserveLeft",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.towerReserveLeft",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "hot_bounded_meta_rescues_vs_unbounded_tower_drains",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.hot_bounded_meta_rescues_vs_unbounded_tower_drains",
+          "line": 168
+        },
+        {
+          "kind": "def",
+          "name": "TwoModState",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.TwoModState",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "coupledIrreducibleStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.coupledIrreducibleStep",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "modularResidualStep",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.modularResidualStep",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_is_irreducible",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.coupled_is_irreducible",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "high_integration_cascading_collapse_vs_modular_survival",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.high_integration_cascading_collapse_vs_modular_survival",
+          "line": 210
+        },
+        {
+          "kind": "structure",
+          "name": "FunctionalArchProfile",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.FunctionalArchProfile",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "ArchEvalLaw",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.ArchEvalLaw",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "functional_arch_profile_inhabited",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_profile_inhabited",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "functional_architecture_eval_indep",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_architecture_eval_indep",
+          "line": 238
+        },
+        {
+          "kind": "def",
+          "name": "archTraceSafe",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.archTraceSafe",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "goodArchTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.goodArchTrace",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "cascadeAfterTrace",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.cascadeAfterTrace",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "functional_arch_prefix_undecided",
+          "qualified_name_hint": "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_prefix_undecided",
+          "line": 257
+        }
+      ],
+      "declaration_counts": {
+        "def": 14,
+        "structure": 3,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
@@ -466002,6 +468127,351 @@
       "declaration_counts": {
         "def": 11,
         "theorem": 44
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8b79967ebfe10c23df6f1f31f5b2928674865aacd44d8d3f4513ef5bd0c0a8a4": {
+      "byte_size": 44321,
+      "line_count": 838,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BilateralState",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralState",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "BilateralCoarseAgree",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralCoarseAgree",
+          "line": 73
+        },
+        {
+          "kind": "structure",
+          "name": "BilateralBlindDynamics",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralBlindDynamics",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "BilateralBlindDynamics.stepState",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralBlindDynamics.stepState",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "BilateralBlindDynamics.trueViable",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralBlindDynamics.trueViable",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "BilateralBlindDynamics.blindProc",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralBlindDynamics.blindProc",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "BilateralBlindDynamics.blindRel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralBlindDynamics.blindRel",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "coarseAgree_closed_of_factors",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.coarseAgree_closed_of_factors",
+          "line": 126
+        },
+        {
+          "kind": "structure",
+          "name": "BilateralMutualCaptureWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralMutualCaptureWitness",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_mutual_capture_closed_gfp",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.bilateral_mutual_capture_closed_gfp",
+          "line": 168
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledGameSub",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.CoupledGameSub",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "flooredUpdate",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.flooredUpdate",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "concreteBlindDynamics",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteBlindDynamics",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "concreteCaptureSet",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteCaptureSet",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "concreteCoarseGuard",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteCoarseGuard",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "concreteSafeStart",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteSafeStart",
+          "line": 256
+        },
+        {
+          "kind": "def",
+          "name": "concreteHazardStart",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteHazardStart",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "concreteSkewedHazardStart",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteSkewedHazardStart",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteCaptureSet_step_closed",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteCaptureSet_step_closed",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteCaptureSet_coarse_closed",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteCaptureSet_coarse_closed",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_coadaptation_locks_in_one_step",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_coadaptation_locks_in_one_step",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_bilateral_capture_witness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_bilateral_capture_witness",
+          "line": 314
+        },
+        {
+          "kind": "structure",
+          "name": "GroundedOpenChannel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.GroundedOpenChannel",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "GroundedOpenChannel.openAgree",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.GroundedOpenChannel.openAgree",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "GroundedOpenChannel.openProc",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.GroundedOpenChannel.openProc",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "GroundedOpenChannel.openRel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.GroundedOpenChannel.openRel",
+          "line": 350
+        },
+        {
+          "kind": "structure",
+          "name": "OpenChannelEscapeWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.OpenChannelEscapeWitness",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "open_channel_escapes_capture",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.open_channel_escapes_capture",
+          "line": 389
+        },
+        {
+          "kind": "structure",
+          "name": "ArmsRaceRegime",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.ArmsRaceRegime",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "ArmsRaceRegime.proc",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.ArmsRaceRegime.proc",
+          "line": 460
+        },
+        {
+          "kind": "def",
+          "name": "ArmsRaceRegime.rel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.ArmsRaceRegime.rel",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "ArmsRaceRegime.viable",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.ArmsRaceRegime.viable",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "iterMap_add_apply",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.iterMap_add_apply",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "flooredUpdate_strictly_decreases",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.flooredUpdate_strictly_decreases",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "armsRace_excess_persists",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.armsRace_excess_persists",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "armsRace_cadence_or_excess",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.armsRace_cadence_or_excess",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "armsRace_reaches_persistent_excess",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.armsRace_reaches_persistent_excess",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "armsRace_excess_drains_constructively",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.armsRace_excess_drains_constructively",
+          "line": 558
+        },
+        {
+          "kind": "theorem",
+          "name": "arms_race_escalation_drains_reserve",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.arms_race_escalation_drains_reserve",
+          "line": 584
+        },
+        {
+          "kind": "structure",
+          "name": "BilateralContrastWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.BilateralContrastWitness",
+          "line": 610
+        },
+        {
+          "kind": "theorem",
+          "name": "open_channel_escapes_capture_vs_arms_race_drains_reserve",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.open_channel_escapes_capture_vs_arms_race_drains_reserve",
+          "line": 628
+        },
+        {
+          "kind": "def",
+          "name": "concreteOpenStep",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenStep",
+          "line": 664
+        },
+        {
+          "kind": "def",
+          "name": "concreteOpenChannel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenChannel",
+          "line": 676
+        },
+        {
+          "kind": "def",
+          "name": "concreteOpenViableBand",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenViableBand",
+          "line": 683
+        },
+        {
+          "kind": "def",
+          "name": "concreteArmsRaceStep",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteArmsRaceStep",
+          "line": 688
+        },
+        {
+          "kind": "def",
+          "name": "concreteArmsRaceRegime",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteArmsRaceRegime",
+          "line": 697
+        },
+        {
+          "kind": "def",
+          "name": "concreteProbeLoadCompA",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteProbeLoadCompA",
+          "line": 729
+        },
+        {
+          "kind": "def",
+          "name": "concreteProbeLoadCompB",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteProbeLoadCompB",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "concreteOpenLoadAllowed",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenLoadAllowed",
+          "line": 753
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteOpenChannel_preserves_trueViable",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenChannel_preserves_trueViable",
+          "line": 757
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteOpenViableBand_step_preserves",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenViableBand_step_preserves",
+          "line": 763
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_bilateral_contrast_witness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_bilateral_contrast_witness",
+          "line": 785
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_open_repairs_hazard_into_viable_band",
+          "qualified_name_hint": "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_open_repairs_hazard_into_viable_band",
+          "line": 818
+        }
+      ],
+      "declaration_counts": {
+        "def": 26,
+        "structure": 8,
+        "theorem": 19
       },
       "textual_markers": {
         "sorry": [],
@@ -626407,6 +628877,166 @@
       },
       "print_axioms_commands": 2
     },
+    "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454": {
+      "byte_size": 13414,
+      "line_count": 277,
+      "imports": [
+        "CorpusCoevolution.Threshold"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_zero_eq",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.nat_le_zero_eq",
+          "line": 31
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_or_lt_of_le",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.nat_eq_or_lt_of_le",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_synthetic_support_monotone",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.pure_synthetic_support_monotone",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_synthetic_tail_extinct",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.pure_synthetic_tail_extinct",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "GenFiberSplit",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.GenFiberSplit",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_gen_fiber_split_persists",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.multi_gen_fiber_split_persists",
+          "line": 70
+        },
+        {
+          "kind": "structure",
+          "name": "PoolSample",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.PoolSample",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "untaggedReadout",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.untaggedReadout",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "PoolSample.isGenuineCounterexample",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.PoolSample.isGenuineCounterexample",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "untagged_pool_provenance_split",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.untagged_pool_provenance_split",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "untagged_detector_incomplete_or_unsound",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.untagged_detector_incomplete_or_unsound",
+          "line": 113
+        },
+        {
+          "kind": "structure",
+          "name": "RenewalState",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.RenewalState",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "renewalStep",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.renewalStep",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "renewalRun",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.renewalRun",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "ungrounded_generations_drain_reserve",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.ungrounded_generations_drain_reserve",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_residual_births_concept",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.grounded_residual_births_concept",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "surpriseLoopReserve",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.surpriseLoopReserve",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "uniformLoopReserve",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.uniformLoopReserve",
+          "line": 201
+        },
+        {
+          "kind": "def",
+          "name": "receiptGatedReserve",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.receiptGatedReserve",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "surprise_loop_le_sub",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.surprise_loop_le_sub",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "uniform_loop_exact",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.uniform_loop_exact",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "unverified_surprise_amplifies_noise_wall",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.unverified_surprise_amplifies_noise_wall",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "babel_overcoinage_breaches_reserve",
+          "qualified_name_hint": "CorpusCoevolution.RenewalAndCollapse.babel_overcoinage_breaches_reserve",
+          "line": 266
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 2,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bfd2f95c39285ce3fb0caa419aca46358a65c60b42e7c65b79fd671522479b86": {
       "byte_size": 14461,
       "line_count": 301,
@@ -648363,6 +650993,137 @@
         "unsafe": []
       },
       "print_axioms_commands": 15
+    },
+    "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137": {
+      "byte_size": 8504,
+      "line_count": 193,
+      "imports": [
+        "CorpusCoevolution.RenewalAndCollapse"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "LocusStratum",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.LocusStratum",
+          "line": 30
+        },
+        {
+          "kind": "structure",
+          "name": "LocusEntry",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.LocusEntry",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "LocusInvariant",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.LocusInvariant",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "promoteLocus",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.promoteLocus",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "unverified_candidate_stays_isolated",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.unverified_candidate_stays_isolated",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_offer_never_gains_anchor",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.norm_offer_never_gains_anchor",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "receipt_verified_promotion_preserves_consistency",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.receipt_verified_promotion_preserves_consistency",
+          "line": 78
+        },
+        {
+          "kind": "structure",
+          "name": "CoevRun",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.CoevRun",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "CoevSoundMonitor",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.CoevSoundMonitor",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "agrees_on_prefix_indist",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.agrees_on_prefix_indist",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_gen_prefix_undecided",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.finite_gen_prefix_undecided",
+          "line": 110
+        },
+        {
+          "kind": "structure",
+          "name": "CoevViableConfig",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.CoevViableConfig",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "CoevConfigHolds",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.CoevConfigHolds",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "UnrestrictedNorm",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.UnrestrictedNorm",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "boundedRivalNorm",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.boundedRivalNorm",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "inhabited_coev_config_holds",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.inhabited_coev_config_holds",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "coevolution_dynamics_eval_indep",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.coevolution_dynamics_eval_indep",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "coev_holds_eval_indep",
+          "qualified_name_hint": "CorpusCoevolution.Boundaries.coev_holds_eval_indep",
+          "line": 189
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "structure": 3,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "c765f66dfb94e92948495aa61a8ac518f6c72d629de0d70d537a91e336b08569": {
       "byte_size": 6684,
@@ -801862,6 +804623,248 @@
       },
       "print_axioms_commands": 0
     },
+    "f81e1477b80aead1d9c40e8312173dcc0d864ab3ee15ecc944ee3316129cfaf7": {
+      "byte_size": 31229,
+      "line_count": 610,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "AlignmentLimits.CoAlignmentAndNonSovereignMirror"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "HMNode",
+          "qualified_name_hint": "ReflexiveEpistemicGame.HMNode",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "hmAirGappedGraph",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmAirGappedGraph",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "hmMirrorWritable",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmMirrorWritable",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "hmIsReserve",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmIsReserve",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "hmIsNormAnchor",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmIsNormAnchor",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "hmReserveAirGap",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmReserveAirGap",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "hmNormAnchorAirGap",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmNormAnchorAirGap",
+          "line": 85
+        },
+        {
+          "kind": "inductive",
+          "name": "EpistemicScope",
+          "qualified_name_hint": "ReflexiveEpistemicGame.EpistemicScope",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "scopeWidth",
+          "qualified_name_hint": "ReflexiveEpistemicGame.scopeWidth",
+          "line": 97
+        },
+        {
+          "kind": "inductive",
+          "name": "MirrorFrame",
+          "qualified_name_hint": "ReflexiveEpistemicGame.MirrorFrame",
+          "line": 102
+        },
+        {
+          "kind": "structure",
+          "name": "HMState",
+          "qualified_name_hint": "ReflexiveEpistemicGame.HMState",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "HMState.toCoAlignState",
+          "qualified_name_hint": "ReflexiveEpistemicGame.HMState.toCoAlignState",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "hmJointSheng",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmJointSheng",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "updateScopeFromMirror",
+          "qualified_name_hint": "ReflexiveEpistemicGame.updateScopeFromMirror",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "canonicalScopeSelector",
+          "qualified_name_hint": "ReflexiveEpistemicGame.canonicalScopeSelector",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "mirrorSteeredStep",
+          "qualified_name_hint": "ReflexiveEpistemicGame.mirrorSteeredStep",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "mirrorSteeredProcess",
+          "qualified_name_hint": "ReflexiveEpistemicGame.mirrorSteeredProcess",
+          "line": 149
+        },
+        {
+          "kind": "structure",
+          "name": "MirrorSteeringCollapseWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.MirrorSteeringCollapseWitness",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "mirrorSteered_reach_iter",
+          "qualified_name_hint": "ReflexiveEpistemicGame.mirrorSteered_reach_iter",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "airgap_does_not_prevent_mirror_epistemic_steering",
+          "qualified_name_hint": "ReflexiveEpistemicGame.airgap_does_not_prevent_mirror_epistemic_steering",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "hmInitCounterState",
+          "qualified_name_hint": "ReflexiveEpistemicGame.hmInitCounterState",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "mirror_steering_concrete_countermodel",
+          "qualified_name_hint": "ReflexiveEpistemicGame.mirror_steering_concrete_countermodel",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "framedClaimedDrain",
+          "qualified_name_hint": "ReflexiveEpistemicGame.framedClaimedDrain",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "residualDiscrepancy",
+          "qualified_name_hint": "ReflexiveEpistemicGame.residualDiscrepancy",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "nonMonoVetoScope",
+          "qualified_name_hint": "ReflexiveEpistemicGame.nonMonoVetoScope",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "nonMonoVetoScope_fullScope",
+          "qualified_name_hint": "ReflexiveEpistemicGame.nonMonoVetoScope_fullScope",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "nonMonoVetoScope_preserves_width",
+          "qualified_name_hint": "ReflexiveEpistemicGame.nonMonoVetoScope_preserves_width",
+          "line": 309
+        },
+        {
+          "kind": "inductive",
+          "name": "GroundedHMAct",
+          "qualified_name_hint": "ReflexiveEpistemicGame.GroundedHMAct",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "groundedHMStep",
+          "qualified_name_hint": "ReflexiveEpistemicGame.groundedHMStep",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "groundedMirrorProcess",
+          "qualified_name_hint": "ReflexiveEpistemicGame.groundedMirrorProcess",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "groundedTargets",
+          "qualified_name_hint": "ReflexiveEpistemicGame.groundedTargets",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "GroundedHeadroomSafe",
+          "qualified_name_hint": "ReflexiveEpistemicGame.GroundedHeadroomSafe",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "groundedHM_headroom_invariant",
+          "qualified_name_hint": "ReflexiveEpistemicGame.groundedHM_headroom_invariant",
+          "line": 370
+        },
+        {
+          "kind": "structure",
+          "name": "GroundedChannelDefenseWitness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.GroundedChannelDefenseWitness",
+          "line": 409
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_residual_channel_prevents_steering_without_sovereignty",
+          "qualified_name_hint": "ReflexiveEpistemicGame.grounded_residual_channel_prevents_steering_without_sovereignty",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_residual_concrete_witness",
+          "qualified_name_hint": "ReflexiveEpistemicGame.grounded_residual_concrete_witness",
+          "line": 600
+        }
+      ],
+      "declaration_counts": {
+        "def": 21,
+        "inductive": 4,
+        "structure": 3,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "f835741c8d9efc49eabb6f4d82db0488e5f46f308fd0f1500bd8692a62590893": {
       "byte_size": 5266,
       "line_count": 117,
@@ -820048,6 +823051,218 @@
         "def": 7,
         "structure": 3,
         "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609": {
+      "byte_size": 14372,
+      "line_count": 297,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "TimeValid",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.TimeValid",
+          "line": 43
+        },
+        {
+          "kind": "abbrev",
+          "name": "TimeSurface",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.TimeSurface",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "SlotDisjointAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.SlotDisjointAt",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "slotLiveAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.slotLiveAt",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "slotSummaryAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.slotSummaryAt",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "LosslessAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.LosslessAt",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "slotDisjointAt_iff_losslessAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.slotDisjointAt_iff_losslessAt",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "losslessAt_implies_slotDisjointAt",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.losslessAt_implies_slotDisjointAt",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "compIfaceDraw",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.compIfaceDraw",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "chunkIfaceDraw",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.chunkIfaceDraw",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "chunking_strictly_lowers_ifaceDraw",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.chunking_strictly_lowers_ifaceDraw",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "compositional_over_reserve_vs_chunked_viable",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.compositional_over_reserve_vs_chunked_viable",
+          "line": 123
+        },
+        {
+          "kind": "inductive",
+          "name": "DriftMeaning",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.DriftMeaning",
+          "line": 135
+        },
+        {
+          "kind": "inductive",
+          "name": "DriftContext",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.DriftContext",
+          "line": 140
+        },
+        {
+          "kind": "inductive",
+          "name": "DriftSurface",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.DriftSurface",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "driftValid",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.driftValid",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "driftSurf",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.driftSurf",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "t0_slotDisjoint_holds",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.t0_slotDisjoint_holds",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "driftAgreeAt1",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.driftAgreeAt1",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "isChiralMeaning",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.isChiralMeaning",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "t1_drift_refutes_closed_cert",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.t1_drift_refutes_closed_cert",
+          "line": 179
+        },
+        {
+          "kind": "structure",
+          "name": "DriftWorldState",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.DriftWorldState",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "irrevStep",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.irrevStep",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "revChunkStep",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.revChunkStep",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "iterDrift",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.iterDrift",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "iterDrift_add",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.iterDrift_add",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "irreversible_chunk_drains_after_shift",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.irreversible_chunk_drains_after_shift",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "revChunk_step_ge_3",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.revChunk_step_ge_3",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "revChunk_invariant_ge_3",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.revChunk_invariant_ge_3",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "reversible_chunk_survives_shift",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.reversible_chunk_survives_shift",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "unfreeze_overhead_wall",
+          "qualified_name_hint": "LivingLanguageDynamics.DiachronicDrift.unfreeze_overhead_wall",
+          "line": 292
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 13,
+        "inductive": 3,
+        "structure": 1,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
