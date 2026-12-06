@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "id": "neural-cognitive-dynamics-four-primitives",
+  "title": {
+    "en": "Dual-timescale plasticity, superposition interference, hierarchical predictive coding, and Edge-of-Stability oscillation tubes"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-06T05:25:00+00:00",
+  "statement": {
+    "en": "NeuralCognitiveDynamics unifies four deep-learning and computational-neuroscience primitives across one zero-axiom Init+Becoming L1 core (14 receipt-classified authored theorems / 7 explicit theorems, 0 axioms) and four standard-Mathlib L2 modules (31 receipt-classified authored theorems / 25 explicit theorems, Std-3 axioms), totaling 45 receipt-classified authored theorems (32 explicit theorem declarations) and 148 authored declarations: discrete and continuous Willems small-gain dual-timescale viability separated from runaway escape and λ = 1 plasticity freeze; coherent-dictionary superposition interference bounds, sparse linear-readout separation, cross-task leakage, and fiber-aliasing blindness; precision-weighted hierarchical predictive coding tubes vs over-precision delusion lock and zero-precision blindness joined to Donsker-Varadhan tilting; and Edge-of-Stability bounded oscillation tubes alongside EMA lag and momentum tracking, bounded by finite-prefix and evaluative non-entailments."
+  },
+  "laws": [
+    {
+      "en": "Discrete L1 zero-axiom core and non-entailment cuts (NeuralCognitiveDynamics.Core, Init 0-ax): dualProcess capFast capSlow .viable inhabits Becoming.Viability.Kernel under DualGuard while .runaway fails viability and .frozen stalls slow growth (dualTimescale_viable_kernel, dualTimescale_runaway_vs_freeze_separation); coarse sum-aliasing AliasedCoarse refutes every closed certificate for TargetFeatureActive while WideProbe separates sTarget and sDistractor (superposition_aliasing_refutes_closed_cert, unaliased_probe_restores_cert); sound finite-prefix monitors never certify eternal cone-plant premises and NeuralMechLaw never entails OpenEthicalOrient (neural_finite_monitors_never_entail_eternal_premise, neural_mechanics_never_entail_orientation, neural_core_l1_master_theorem).",
+      "declarations": [
+        "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+        "NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation",
+        "NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert",
+        "NeuralCognitiveDynamics.unaliased_probe_restores_cert",
+        "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
+        "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
+        "NeuralCognitiveDynamics.neural_core_l1_master_theorem"
+      ]
+    },
+    {
+      "en": "Continuous dual-timescale plasticity and small-gain viability (NeuralCognitiveDynamics.DualTimescalePlasticity, Std-3): under |β_fw| * (ε * |c|) <= (1 - |α_f|) * (1 - lam), the coupled fast-activity and slow-plasticity network dualTimescaleNetwork forms a Becoming.Viability.Kernel via OperationalSpace.Willems small-gain, contracts exponentially under strict column-sum margin, and tracks moving targets within an explicit tube (dualTimescale_willems_kernel, dualTimescale_exp_decay_run, dualTimescale_moving_target_tracking_tube), whereas destabilized feedback escapes every bounded guard and lam = 1 freezes slow adaptation (dualTimescale_runaway_escape_wall, dualTimescale_frozen_plasticity_wall).",
+      "declarations": [
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall"
+      ]
+    },
+    {
+      "en": "Coherent-dictionary superposition, sparse separation, and cross-task leakage (NeuralCognitiveDynamics.SuperpositionInterference, Std-3): for an IsCoherentDictionary D μ, readout discrepancy is bounded by μ * ∑ |a_j| and μ * k * B on k-sparse supports, separating active from inactive features whenever 2 * δ < τ (superposition_interference_bound, sparse_superposition_interference_bound, sparse_linear_readout_separates); nonzero overlap eucDot (D i) (D j) != 0 forces cross-task gradient leakage bounded by |η| * μ * ∑ |g_j| and concrete 3-in-2 dictionary vectors alias active and distractor codes identically across every probe (cross_task_interference_update_bound, nonorthogonal_em1_leakage_wall, superposition_aliasing_blindness_wall).",
+      "declarations": [
+        "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+        "NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound",
+        "NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates",
+        "NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound",
+        "NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall",
+        "NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall"
+      ]
+    },
+    {
+      "en": "Hierarchical predictive coding, Edge-of-Stability oscillation tubes, and stateful EMA/momentum tracking (PrecisionAndEoS + root NeuralCognitiveDynamics, Std-3): calibrated positive step-precision ratios sustain a viable predictive-coding tracking tube and bridge to ProbabilityCore.DonskerVaradhan tilting, while frozen zero sensory precision or rigid top-down precision breaks shift adaptation (calibrated_precision_tracking_tube, over_precision_delusion_lock_wall, zero_precision_blindness_wall, precision_donsker_varadhan_bridge); non-convex gradient updates oscillate inside a bounded tube despite local overshoot η * L₀ > 2, stateful EMA smoothing introduces detection lag proportional to (1 - α)^t, momentum tracks shifted cocoercive targets, and the root synthesis joins L1 and L2 primitives (eos_local_overshoot_near_origin, eos_bounded_oscillation_tube, adaptive_ema_lag_delays_alarm, momentum_tracking_viability_tube, neural_cognitive_dynamics_master_theorem).",
+      "declarations": [
+        "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+        "NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall",
+        "NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall",
+        "NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge",
+        "NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin",
+        "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+        "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
+        "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube",
+        "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 NeuralCognitiveDynamics package: 45 receipt-classified authored theorems (32 explicit theorem declarations) and 148 authored declarations in neural-cognitive-dynamics-verification.json across 1 [] zero-axiom Init+Becoming L1 module (NeuralCognitiveDynamics.Core) and 4 Std-3 Mathlib L2 modules."
+    },
+    {
+      "en": "Bounded fast-slow linear feedback gains, coherent unit-norm feature dictionaries with k-sparse supports, bounded step-precision ratios in hierarchical predictive coding, and cocoercive / quadratic-barrier non-convex step hypotheses."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical correspondence on full-scale deep networks or biological brains outside the pre-registered CPU boundary trials (transformer-superposition-guard and computational-neuro-mechanisms), where three pre-registered hypotheses were defeated (H2 in the transformer trial, and H3 and H5 in the neuro trial)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing log prefixes never certify eternal premise satisfaction (NEVER_CERTIFIED_BY_FINITE_LOGS), and descriptive neural or cognitive mechanics never entail normative standing without explicit evaluative premises (neural_mechanics_never_entail_orientation)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/transformer-superposition-guard/RESULTS.md",
+      "detail": {
+        "en": "H2 DEFEATED: T2_context_free_daoli_guard collapsed on 6/30 (20.0%, Wilson 95% CI [0.0951, 0.3731]) held-out seeds, breaching the pre-registered <= 4/30 threshold due to e-process convergence latency (though outperforming passive and no-purge controls 24W/0L/6T, p = 5.9605e-8); plus dense superposition wall T1_dense_aliased_wall (30/30 collapses, TPR = 0.1612), DPO under/over-regularization walls (30/30 each), actuation-lag L_act = 14 wall (30/30), and 96% probe-aliasing wall (30/30, 0/30 alarms)."
+      }
+    },
+    {
+      "path": "experiments/computational-neuro-mechanisms/RESULTS.md",
+      "detail": {
+        "en": "H3 DEFEATED (de Wit et al. 2018 wall): N2_human_deval_falsification_wall had 0/50 (0.0%) collapses vs N2_rat_overtraining_lock 46/50, refuting direct rat-to-human lock extrapolation without goal-directed arbitration and habit-trace decay. H5 DEFEATED (Wilting & Priesemann 2018 wall): N3_strict_critical_sigma1 (sigma = 1.00) collapsed finite reserve on 32/50 (64.0%) seeds under sigma_noise = 0.025 vs 1/50 (2.0%) for reverberating N3_reverberating_near_critical (sigma = 0.955, 31W/0L/19T, p = 4.66e-10)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2; check_neural_cognitive_dynamics.py --check-only passed (45 authored theorems, 148 authored declarations; NeuralCognitiveDynamics.Core verified [] axioms with zero transitive Mathlib; 4 L2 modules Std-3 only; tampers_checked: true with 10/10 tamper checks). Paired empirical trials: transformer-superposition-guard (360 PyTorch CPU runs, 5/5 unittest OK, H1/H3/H4/H5 SUPPORTED, H2 DEFEATED) and computational-neuro-mechanisms (700 CPU runs, 5/5 unittest OK, H1/H2/H4/H6 SUPPORTED, H3 and H5 DEFEATED), both certified NEVER_CERTIFIED_BY_FINITE_LOGS via tools/daoli.py."
+  },
+  "correspondence": {
+    "en": "Connects fast-slow plasticity, superposed feature interference, hierarchical predictive coding, and Edge-of-Stability dynamics inside one dissipative-openness and non-entailment kernel, with empirical neural and cognitive failure walls tested prospectively."
+  },
+  "next_delta": {
+    "en": "Test multi-timescale EMA/momentum tracking and superposition probes on larger-width transformer checkpoints beyond synthetic 16-dimensional dictionaries, and link Core dual-timescale viability directly to non-autonomous biological plasticity data."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+  "aliases": [
+    "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+    "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+    "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+    "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+    "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+    "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
+  ],
+  "dependencies": [
+    {
+      "id": "premise-recognition-envelope-and-refutability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.PremiseRecognition cone-plant finite-monitor limits in neural_finite_monitors_never_entail_eternal_premise."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.EvaluativeIndependence in neural_mechanics_never_entail_orientation."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+      "role": "proof",
+      "declarations": [
+        "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem"
+      ],
+      "sha256": "5eced465cc700dfbe725fd4349d592b0279047b16185582c4309ce331e91b0ba"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
+      "role": "proof",
+      "declarations": [
+        "NeuralCognitiveDynamics.dualTimescale_viable_kernel",
+        "NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation",
+        "NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert",
+        "NeuralCognitiveDynamics.unaliased_probe_restores_cert",
+        "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
+        "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
+        "NeuralCognitiveDynamics.neural_core_l1_master_theorem"
+      ],
+      "sha256": "2cfa425f1860f2a398896a15bab8229a5588acecbe5ad5cfb97766d364febb18"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean",
+      "role": "proof",
+      "declarations": [
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall",
+        "NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall"
+      ],
+      "sha256": "e6d6a9cae5203de65bcbca7cc430c4b7ab045913f988120f9e7def1c644f09f1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean",
+      "role": "proof",
+      "declarations": [
+        "NeuralCognitiveDynamics.Superposition.superposition_interference_bound",
+        "NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound",
+        "NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates",
+        "NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound",
+        "NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall",
+        "NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall"
+      ],
+      "sha256": "cb7016a65355a504152970e89843fe200197a8e681131844612b94e17127d894"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean",
+      "role": "proof",
+      "declarations": [
+        "NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube",
+        "NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall",
+        "NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall",
+        "NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge",
+        "NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin",
+        "NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube",
+        "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
+        "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube"
+      ],
+      "sha256": "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "dc0e2daf8940520fe2f1f5c1a01c581cdc34293e3f59b5d1ebecaf0f0245dac0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/check_neural_cognitive_dynamics.py",
+      "role": "integration",
+      "sha256": "2d03c8641351e060fdcf4d01956a42cc4c98aa622bd1c825e23a5c71bb2c168d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/test_neural_cognitive_dynamics_tampers.py",
+      "role": "provenance",
+      "sha256": "28ad3445b8770f2b77727c1cf359f4f69679e453024ba9e90033b23394fad277"
+    },
+    {
+      "path": "experiments/transformer-superposition-guard/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "e001495385aa5d015cfc5745679651acdcaa492fb1a2751a3bf8164d8c85eb72"
+    },
+    {
+      "path": "experiments/computational-neuro-mechanisms/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "751725cc25f06549e5fb9b91710ea0f2d618dc98b0de16cfd20fd451ec0e0a89"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/NeuralCognitiveDynamics.Core",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/NeuralCognitiveDynamics.DualTimescalePlasticity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/NeuralCognitiveDynamics.SuperpositionInterference",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/NeuralCognitiveDynamics.PrecisionAndEoS",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/NeuralCognitiveDynamics",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Row NCD1 / Periphery #108): Recorded compiled NeuralCognitiveDynamics Lean 4 package (45 receipt-classified authored theorems / 32 explicit theorems and 148 authored declarations across 1 [] zero-axiom Init+Becoming L1 core and 4 Std-3 Mathlib L2 modules; tampers_checked: true) paired with pre-registered boundary trials transformer-superposition-guard (H2 DEFEATED) and computational-neuro-mechanisms (H3 and H5 DEFEATED). AI-written."
+    }
+  ]
+}

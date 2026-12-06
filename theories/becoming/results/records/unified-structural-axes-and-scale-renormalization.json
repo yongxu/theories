@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "id": "unified-structural-axes-and-scale-renormalization",
+  "title": {
+    "en": "Unified structural axes, cross-scale renormalization trichotomy, and complete time-scale self-similarity boundaries"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T05:25:00+00:00",
+  "statement": {
+    "en": "ScaleRenormalization formalizes cross-scale renormalization and complete time-scale self-similarity boundaries across five zero-axiom Init-only L1 modules (110 receipt-classified authored theorems / 73 explicit theorems, 0 axioms) and four standard-Mathlib L2/L3/root modules (50 receipt-classified authored theorems / 43 explicit theorems, Std-3 axioms), totaling 160 receipt-classified authored theorems (116 explicit theorem declarations) and 322 authored declarations: exact RG lifting preservation of viability kernels and open futures vs fiber-split irreducibility; fast-slow axis rotation, Padoa axis independence, and internal diagonal/pigeonhole obstructions; stride divisibility (ℕ₊, ∣) vs odd-parity countermodels and bilateral ℤ-indexed scale towers with vs without origin alignment; continuous semigroups, Cauchy-Lamperti power-law uniqueness, Grönwall-to-RG isomorphism, fractional Brownian H < 1 smoothness breaking, and finite-horizon cutoffs; and L3 qubit wave-particle complementarity collapse under iterated dephasing, bounded by both non-entailments."
+  },
+  "laws": [
+    {
+      "en": "Discrete RG lifting, fiber-split obstructions, axis rotation, and Padoa independence (RenormalizationCore, AxisRotationAndDuality, AxisIndependence, Init 0-ax): ExactLifting preserves closed pushforwards, Gfp viability kernels, and OpenFuture while spatial pooling is neutral on dissipativity and FiberSplit refutes macro certificates whenever fibers fail closure (rg_exact_preserves_gfp_viability, rg_exact_preserves_open_future, rg_macro_pullback_exact_iff_fiber_closed, rg_non_lifting_breaks_viability_witness); fast dynamics rotate onto slow structure via 2-step RG lifting while fast locking collapses macro structure and conflicting fibers break blind top-down imposition (axis_rotation_fast_dynamics_to_slow_structure, fast_lock_collapses_macro_structure, compatible_bidirectional_preserves_living_dance, blind_top_down_imposition_breaks_micro_viability, internal_observer_diagonal_and_pigeonhole_wall); and five Padoa witnesses establish mutual independence across temporal asymmetry, living dynamics, exact self-similarity, bidirectional pass-through, and contextual incompatibility alongside L1 non-entailment cuts (axis_temporal_asymmetry_independent_of_closure, l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity, l1_firewall2_unified_axes_never_entail_normative_target).",
+      "declarations": [
+        "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_gfp_viability",
+        "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_open_future",
+        "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
+        "ScaleRenormalization.RenormalizationCore.rg_non_lifting_breaks_viability_witness",
+        "ScaleRenormalization.AxisRotationAndDuality.axis_rotation_fast_dynamics_to_slow_structure",
+        "ScaleRenormalization.AxisRotationAndDuality.fast_lock_collapses_macro_structure",
+        "ScaleRenormalization.AxisRotationAndDuality.compatible_bidirectional_preserves_living_dance",
+        "ScaleRenormalization.AxisRotationAndDuality.blind_top_down_imposition_breaks_micro_viability",
+        "ScaleRenormalization.AxisRotationAndDuality.internal_observer_diagonal_and_pigeonhole_wall",
+        "ScaleRenormalization.AxisIndependence.axis_temporal_asymmetry_independent_of_closure",
+        "ScaleRenormalization.AxisIndependence.l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity",
+        "ScaleRenormalization.AxisIndependence.l1_firewall2_unified_axes_never_entail_normative_target"
+      ]
+    },
+    {
+      "en": "Divisibility stride boundary and bilateral ℤ-indexed scale towers (StrideDivisibilityBoundary, BilateralTower, Init 0-ax): ExactLifting, Gfp viability, and OpenFuture close under the divisibility partial order (ℕ₊, ∣) and lax coarsening, whereas the two-state parity unfolding admits exact macro certificates at even stride 2 * m and refutes every macro certificate at odd stride 2 * m + 1 such as k = 3 (rg_divisibility_preserves_exactLifting, parity_even_stride_exactLifting, parity_odd_stride_no_macro_cert, stride_monotonicity_complete_boundary); bilaterally along ℤ, balance and dissipativity lift upward across coarser scales, OriginAligned towers hold global stock invariant below a single ceiling, and the unaligned shifted tower refutes every global ceiling B : Nat (dissipative_coarser_bilateral, origin_aligned_global_change_ceiling, unaligned_bilateral_no_global_ceiling, bilateral_tower_complete_boundary).",
+      "declarations": [
+        "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting",
+        "ParityStrideWitness.parity_even_stride_exactLifting",
+        "ParityStrideWitness.parity_odd_stride_no_macro_cert",
+        "ParityStrideWitness.stride_monotonicity_complete_boundary",
+        "BilateralTower.dissipative_coarser_bilateral",
+        "BilateralTower.origin_aligned_global_change_ceiling",
+        "BilateralTower.unaligned_bilateral_no_global_ceiling",
+        "BilateralTower.bilateral_tower_complete_boundary"
+      ]
+    },
+    {
+      "en": "Continuous phase transitions, scaling limits, and quantum decoherence RG (PhaseTransitionAndRG, ContinuousTimeScaling, WaveParticleDecoherenceRG, Std-3): irrelevant perturbations tend to 0, relevant ones escape, Willems cyclic feedback exhibits small-gain viability vs > 1 escape, and Donsker-Varadhan tilting averages onto the minimax axis (rg_willems_small_gain_vs_escape_trichotomy, rg_dv_averaging_to_minimax_axis, l2_fast_residual_decays_to_slow_manifold); closed continuous semigroup viability equates to dyadic grid viability, continuous scaling forces unique power laws t ^ H * S 1, Grönwall drift signs match discrete RG, and fractional Brownian covariance exhibits H = 1/2 independence vs H < 1 smoothness breaking and finite-horizon cutoffs (contSemigroup_viability_iff_dyadic, self_similar_observable_forced_power_law, cont_gronwall_to_discrete_rg_isomorphism, fbmCov_scale_self_similar, fbm_sub_ballistic_breaks_smoothness_wall, continuous_finite_horizon_cutoff_wall); and L3 iterated dephasing obeys base-distance DPI, preserves particle bias while driving wave visibility to 0, and reaches the idempotent pinch fixed point (dephaseChannel_obeys_baseDist_dpi, pinch_is_rg_idempotent_fixed_point, quantum_to_classical_rg_axis_collapse).",
+      "declarations": [
+        "ScaleRenormalization.PhaseTransitionAndRG.rg_willems_small_gain_vs_escape_trichotomy",
+        "ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis",
+        "ScaleRenormalization.PhaseTransitionAndRG.l2_fast_residual_decays_to_slow_manifold",
+        "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic",
+        "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law",
+        "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism",
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar",
+        "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall",
+        "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall",
+        "ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_obeys_baseDist_dpi",
+        "ScaleRenormalization.WaveParticleDecoherenceRG.pinch_is_rg_idempotent_fixed_point",
+        "ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse"
+      ]
+    },
+    {
+      "en": "Root cross-scale synthesis and non-entailment cuts (ScaleRenormalization, Std-3): unifies L1 exact lifting and fiber boundaries, L2 Willems trichotomy and time-scale boundaries, L3 quantum-to-classical collapse, and Padoa independence into two master theorems while preserving both finite-prefix and ParamIndep evaluative non-entailments (unified_scale_renormalization_master_theorem, complete_time_scale_self_similarity_boundary_theorem, unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity, unified_rg_firewall2_not_entails_unrestricted, unified_rg_firewall2_cannot_entail_target, complete_time_scale_boundary_non_entails).",
+      "declarations": [
+        "ScaleRenormalization.unified_scale_renormalization_master_theorem",
+        "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+        "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity",
+        "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted",
+        "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target",
+        "ScaleRenormalization.complete_time_scale_boundary_non_entails"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 ScaleRenormalization package: 160 receipt-classified authored theorems (110 L1 zero-axiom Init-only + 50 L2/L3/root standard-Mathlib) / 116 explicit theorem declarations and 322 authored declarations in scale-renormalization-verification.json across 9 modules with zero UniversalKernel imports."
+    },
+    {
+      "en": "Exact RG morphisms and fiber closure, divisibility stride schedules, bilateral ℤ-indexed scale towers, continuous semigroup topological closure on Set.Ici 0, and qubit/finite-dimensional density dephasing channels."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not verify empirical physical, neural, or stochastic scaling correspondence outside the stated discrete, semigroup, and second-moment covariance hypotheses."
+    },
+    {
+      "kind": "scope",
+      "en": "Omits pathwise stochastic calculus (Ito integration) and infinite-dimensional Type II/III von Neumann algebras; finite-prefix or finite-horizon power-law agreements never certify eternal self-similarity (unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity, continuous_finite_horizon_cutoff_wall), and renormalization invariants never entail normative targets (unified_rg_firewall2_cannot_entail_target)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
+      "detail": {
+        "en": "ParityStrideWitness: odd-stride parity coarse-graining (k = 3) admits no exact macro certificate for parityGuard despite even-stride 2 * m closure."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+      "detail": {
+        "en": "unaligned_bilateral_no_global_ceiling: shiftBilateralTower exceeds every candidate global change bound B : Nat when OriginAligned fails."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
+      "detail": {
+        "en": "fbm_sub_ballistic_breaks_smoothness_wall (h^(2H)/h^2 -> atTop as h -> 0+ for H < 1) and continuous_finite_horizon_cutoff_wall (agreement on (0, T] fails at 2*T)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2; check_scale_renormalization.py and --check-only passed (160 authored theorems, 110 L1 [] zero-axiom, 322 authored declarations, L2/L3/root Std-3 axioms only, zero UniversalKernel imports, tampers_checked: true with 14/14 tamper checks)."
+  },
+  "correspondence": {
+    "en": "Unifies discrete coarse-graining, divisibility schedules, bilateral scale towers, continuous scaling limits, and quantum decoherence into one cross-scale renormalization skeleton without reducing scales to one another or conflating mechanics with orientation."
+  },
+  "next_delta": {
+    "en": "Extend quantum decoherence RG beyond finite-dimensional qubit/matrix channels using InfiniteDimOperational C*-algebra base-norm spaces, and test bilateral tower and stride-divisibility invariants on multi-scale simulation benchmarks."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+  "aliases": [
+    "ScaleRenormalization.unified_scale_renormalization_master_theorem",
+    "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+    "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
+    "ParityStrideWitness.stride_monotonicity_complete_boundary",
+    "BilateralTower.bilateral_tower_complete_boundary",
+    "ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse"
+  ],
+  "dependencies": [
+    {
+      "id": "premise-recognition-envelope-and-refutability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses finite-prefix monitoring impossibility via Becoming.FinitePrefixFirewall in unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.Unrestricted non-entailment via OperationalSpace.metaethical_firewall_universal in unified_rg_firewall2_not_entails_unrestricted."
+      }
+    },
+    {
+      "id": "quantum-operator-layer-three-layer-architecture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Imports QuantumOperatorLayer and LayerJoins.Dephasing for L3 wave-particle complementarity and iterated dephasing RG."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.unified_scale_renormalization_master_theorem",
+        "ScaleRenormalization.complete_time_scale_self_similarity_boundary_theorem",
+        "ScaleRenormalization.unified_rg_firewall1_finite_prefix_cannot_certify_eternal_self_similarity",
+        "ScaleRenormalization.unified_rg_firewall2_not_entails_unrestricted",
+        "ScaleRenormalization.unified_rg_firewall2_cannot_entail_target",
+        "ScaleRenormalization.complete_time_scale_boundary_non_entails"
+      ],
+      "sha256": "732a07e92f1137382ee51bba63be432a7ae7880a0e80997de4a4d4f5ee2ca18a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_gfp_viability",
+        "ScaleRenormalization.RenormalizationCore.rg_exact_preserves_open_future",
+        "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
+        "ScaleRenormalization.RenormalizationCore.rg_non_lifting_breaks_viability_witness"
+      ],
+      "sha256": "2456c8414f1ce957fb52f23085f4e79f72d54447c1939ddc5d7881e841c6c777"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.AxisRotationAndDuality.axis_rotation_fast_dynamics_to_slow_structure",
+        "ScaleRenormalization.AxisRotationAndDuality.fast_lock_collapses_macro_structure",
+        "ScaleRenormalization.AxisRotationAndDuality.compatible_bidirectional_preserves_living_dance",
+        "ScaleRenormalization.AxisRotationAndDuality.blind_top_down_imposition_breaks_micro_viability",
+        "ScaleRenormalization.AxisRotationAndDuality.internal_observer_diagonal_and_pigeonhole_wall"
+      ],
+      "sha256": "977b46f67e65140fe4ca7dcb86cfb599f9771a0e2d38a4233f6dcae2f35f1e70"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.AxisIndependence.axis_temporal_asymmetry_independent_of_closure",
+        "ScaleRenormalization.AxisIndependence.l1_firewall1_finite_horizon_never_certifies_eternal_self_similarity",
+        "ScaleRenormalization.AxisIndependence.l1_firewall2_unified_axes_never_entail_normative_target"
+      ],
+      "sha256": "81384b97e96189fd22ffdafc5e760a3b866d394f9972235d34f059129f893519"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.StrideDivisibilityBoundary.rg_divisibility_preserves_exactLifting",
+        "ParityStrideWitness.parity_even_stride_exactLifting",
+        "ParityStrideWitness.parity_odd_stride_no_macro_cert",
+        "ParityStrideWitness.stride_monotonicity_complete_boundary"
+      ],
+      "sha256": "faf80f91072e9d4365bf4238e94b08c82b58f00795faf1c08ea28a068a2cfc78"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+      "role": "proof",
+      "declarations": [
+        "BilateralTower.dissipative_coarser_bilateral",
+        "BilateralTower.origin_aligned_global_change_ceiling",
+        "BilateralTower.unaligned_bilateral_no_global_ceiling",
+        "BilateralTower.bilateral_tower_complete_boundary"
+      ],
+      "sha256": "45eb8a2f141dbe5d4fda7434092ecf635b2b0d42761060cb35ba5c05ce21689b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.PhaseTransitionAndRG.rg_willems_small_gain_vs_escape_trichotomy",
+        "ScaleRenormalization.PhaseTransitionAndRG.rg_dv_averaging_to_minimax_axis",
+        "ScaleRenormalization.PhaseTransitionAndRG.l2_fast_residual_decays_to_slow_manifold"
+      ],
+      "sha256": "a0712f4c89f898a22d513885a88b779c0eb14d431f07978e2b735b4375b873ae"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.ContinuousTimeScaling.contSemigroup_viability_iff_dyadic",
+        "ScaleRenormalization.ContinuousTimeScaling.self_similar_observable_forced_power_law",
+        "ScaleRenormalization.ContinuousTimeScaling.cont_gronwall_to_discrete_rg_isomorphism",
+        "ScaleRenormalization.ContinuousTimeScaling.fbmCov_scale_self_similar",
+        "ScaleRenormalization.ContinuousTimeScaling.fbm_sub_ballistic_breaks_smoothness_wall",
+        "ScaleRenormalization.ContinuousTimeScaling.continuous_finite_horizon_cutoff_wall"
+      ],
+      "sha256": "cba493ac0d8b59e7ed7941df7f88788398dbf4926acb7f83601bd35c9a66a511"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
+      "role": "proof",
+      "declarations": [
+        "ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_obeys_baseDist_dpi",
+        "ScaleRenormalization.WaveParticleDecoherenceRG.pinch_is_rg_idempotent_fixed_point",
+        "ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse"
+      ],
+      "sha256": "1e4c0b7fd87da526b66945801c7520cd4309317e5e6124bb133c18c648500129"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "def2279b513cc493bb0b2daa2dd03ebbc416597af480746a2a60174ab17496e5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
+      "role": "integration",
+      "sha256": "016050a1561d2c8368e0b9cf2b467bf761391ca461f2db714c936cdaa8298482"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/test_scale_renormalization_tampers.py",
+      "role": "provenance",
+      "sha256": "8b7f3dd29845b0adccb7887defebb1ee7f5eb58970ab878a3e6a5a5d70de7f6a"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.RenormalizationCore",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.AxisRotationAndDuality",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisIndependence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.AxisIndependence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/StrideDivisibilityBoundary.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.StrideDivisibilityBoundary",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/BilateralTower.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.BilateralTower",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.PhaseTransitionAndRG",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/ContinuousTimeScaling.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.ContinuousTimeScaling",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization.WaveParticleDecoherenceRG",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleRenormalization",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Rows RG1 + RG2 / Periphery #109): Recorded compiled ScaleRenormalization Lean 4 package (160 receipt-classified authored theorems with 110 strictly [] zero-axiom L1 theorems / 116 explicit theorems and 322 authored declarations across 5 L1 modules, 2 L2 modules, 1 L3 module, and root synthesis; zero UniversalKernel imports; 14/14 tampers passed). AI-written."
+    }
+  ]
+}
