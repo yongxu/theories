@@ -120,6 +120,27 @@ def natEqScale : OrderedScale Nat where
 
 theorem natEqScale_interchange : Interchange natEqScale := natOrderedScale_interchange
 
+/-- `n` copies of `a` added under `M.add` (`M.zero` at `0`). -/
+def OrderedScale.times {V : Type u} (M : OrderedScale V) : Nat → V → V
+  | 0, _ => M.zero
+  | n + 1, a => M.add (M.times n a) a
+
+/-- **Ordered-Scale Finite-Copies `Lfp` Termination (`orderedScale_times_lfp`, `0` axioms):**
+Whenever `M.zero` is least (`hZeroLe`) and `m` copies of `ε` are not within `a`, `a` lies in
+`Lfp (Box (seqRel (relClosure (fun x y => M.le y x)) (fun x y => M.le (M.add y ε) x)))`. -/
+theorem orderedScale_times_lfp {V : Type u} (M : OrderedScale V)
+    (hZeroLe : ∀ x, M.le M.zero x) {ε : V} :
+    ∀ (m : Nat) (a : V), ¬ M.le (M.times m ε) a →
+      Lfp (Box (seqRel (relClosure (fun x y => M.le y x)) (fun x y => M.le (M.add y ε) x))) a
+  | 0, a, hWithin => absurd (hZeroLe a) hWithin
+  | m + 1, a, hWithin => fun K hPre =>
+    hPre a fun y ⟨_, hBelow, hFall⟩ =>
+      orderedScale_times_lfp M hZeroLe m y (fun hLe =>
+        hWithin (M.le_trans (M.add_le_add hLe (M.le_refl ε))
+          (M.le_trans hFall
+            (hBelow (fun w => M.le w a) (fun _ hIn _ hStep => M.le_trans hStep hIn) (M.le_refl a)))))
+        K hPre
+
 /-! ### Pools over a list of nodes -/
 
 /-- The pool of `f` over a list of nodes, by the scale's `zero` and `add`. -/
@@ -343,18 +364,6 @@ theorem nat_neutral_pair_invariant {X : Type v} {U : Type w} {Y : Type z}
     (hNeutral : ∀ x u, Allowed x u → D.inRate u (D.out x u) ≤ D.outRate u (D.out x u)) :
     Closed (D.allowedStepRel Allowed) (D.sublevel R) :=
   neutral_pair_invariant D R natOrderedScale_rightCancellative hNeutral
-
-/-- `Nat`-specialized stretch balance along any trajectory (`0`-axiom corollary of `Becoming.le_over_stretch`). -/
-theorem nat_stretch_balance {X : Type v} {U : Type w} {Y : Type z}
-    (D : DiscreteDissipative Nat natOrderedScale X U Y)
-    (x : Nat → X) (u : Nat → U)
-    (hRun : ∀ t, D.step (x t) (u t) (x (t + 1))) (S n : Nat) :
-    D.storage (x (S + n)) + total (steps S n) (fun t => D.outRate (u t) (D.out (x t) (u t))) ≤
-      D.storage (x S) + total (steps S n) (fun t => D.inRate (u t) (D.out (x t) (u t))) :=
-  le_over_stretch (q := fun t => D.storage (x t))
-    (x := fun t => D.outRate (u t) (D.out (x t) (u t)))
-    (y := fun t => D.inRate (u t) (D.out (x t) (u t)))
-    (fun t => D.dissipative (x t) (u t) (x (t + 1)) (hRun t)) S n
 
 /-! ## 3. Networks of components -/
 
@@ -675,5 +684,22 @@ theorem DiscreteDissipative.stretch_paired_le {V : Type u} {M : OrderedScale V}
           (M.le_trans
             (M.add_le_add hStep (M.le_refl _))
             (M.le_of_eq (M.add_assoc_of_interchange hI _ _ _)))))
+
+/-- `Nat`-specialized stretch balance along any trajectory (`0`-axiom corollary of
+`DiscreteDissipative.stretch_paired_le`). -/
+theorem nat_stretch_balance {X : Type v} {U : Type w} {Y : Type z}
+    (D : DiscreteDissipative Nat natOrderedScale X U Y)
+    (x : Nat → X) (u : Nat → U)
+    (hRun : ∀ t, D.step (x t) (u t) (x (t + 1))) (S n : Nat) :
+    D.storage (x (S + n)) + total (steps S n) (fun t => D.outRate (u t) (D.out (x t) (u t))) ≤
+      D.storage (x S) + total (steps S n) (fun t => D.inRate (u t) (D.out (x t) (u t))) :=
+  have hSumOut := natOrderedScale.sum_eq_total rfl (fun _ _ => rfl)
+    (fun t => D.outRate (u t) (D.out (x t) (u t))) (steps S n)
+  have hSumIn := natOrderedScale.sum_eq_total rfl (fun _ _ => rfl)
+    (fun t => D.inRate (u t) (D.out (x t) (u t))) (steps S n)
+  Nat.le_trans
+    (Nat.le_of_eq (congrArg (D.storage (x (S + n)) + ·) hSumOut.symm))
+    (Nat.le_trans (D.stretch_paired_le natOrderedScale_interchange x u hRun n S)
+      (Nat.le_of_eq (congrArg (D.storage (x S) + ·) hSumIn)))
 
 end Becoming.Kernel.DissipativeOpen

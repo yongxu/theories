@@ -13,7 +13,7 @@ components whose individual 1-step draws may exceed 1-step supply mid-block (`0`
 Formalizes:
 1. **Coupled Open-Component Catalytic Block Return & `Gfp` Viability:**
    - `StrideGeTwo`, `strideGeTwo_strict`, `strideTwo_ge_two`
-   - `coupledScalePair`, `coupledOpenNetwork`, `listDissipative`, `listOpenNetwork`
+   - `DissipativeOpen.coupledScalePair`, `coupledOpenNetwork`, `listDissipative`, `listOpenNetwork`
    - `coupled_open_catalytic_block_return`, `coupled_open_catalytic_block_excursion`
    - `coupled_open_catalytic_gfp_viability`, `coupled_open_catalytic_stride_ge_two_gfp_viability`
    - `list_open_catalytic_gfp_viability`
@@ -76,29 +76,6 @@ theorem strideTwo_ge_two : StrideGeTwo strideTwo :=
     unfold strideTwo
     rw [Nat.mul_succ, Naturals.add_sub_cancel_left]
     exact Nat.le_refl 2
-
-/-- Carrier-polymorphic two-component dissipative composition over any interchange `OrderedScale`. -/
-def coupledScalePair {V : Type u} {M : DissipativeOpen.OrderedScale V}
-    (hI : DissipativeOpen.Interchange M)
-    {X₁ : Type v₁} {U₁ : Type w₁} {Y₁ : Type z₁}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
-    DiscreteDissipative V M (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) where
-  step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
-  out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
-  storage p := M.add (D₁.storage p.1) (D₂.storage p.2)
-  inRate u y := M.add (D₁.inRate u.1 y.1) (D₂.inRate u.2 y.2)
-  outRate u y := M.add (D₁.outRate u.1 y.1) (D₂.outRate u.2 y.2)
-  dissipative p u p' hStep :=
-    M.le_trans
-      (M.le_of_eq (hI (D₁.storage p'.1) (D₂.storage p'.2)
-        (D₁.outRate u.1 (D₁.out p.1 u.1)) (D₂.outRate u.2 (D₂.out p.2 u.2))))
-      (M.le_trans
-        (M.add_le_add (D₁.dissipative p.1 u.1 p'.1 hStep.1)
-          (D₂.dissipative p.2 u.2 p'.2 hStep.2))
-        (M.le_of_eq (hI (D₁.storage p.1) (D₁.inRate u.1 (D₁.out p.1 u.1))
-          (D₂.storage p.2) (D₂.inRate u.2 (D₂.out p.2 u.2)))))
 
 /-- Network pairing a shared substrate `DX` (`none`) with two open components `D₁` (`some false`)
 and `D₂` (`some true`). -/
