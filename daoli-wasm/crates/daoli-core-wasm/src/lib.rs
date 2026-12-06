@@ -150,6 +150,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
                                 Ok(r.wire())
                             }
                             6 => daoli_core::certificate::execute(&v),
+                            7 => Ok(daoli_core::stepper::execute(&v)),
                             _ => Err("E-ABI-UNKNOWN-OP"),
                         }
                     })();
@@ -237,5 +238,19 @@ mod tests {
             call(6, r#"{"n":2,"edges":[[0,1]],"predicate":[true,false]}"#);
         assert_eq!(v.str("verdict"), Some("REFUTED"));
         assert_eq!(v.list("certificate")[0], V::number(b'D' as usize));
+    }
+    #[test]
+    fn stepper_op7() {
+        let v = call(
+            7,
+            r#"{"declarations":[{"kind":"sys","id":"C","carrier":{"kind":"CompetingClocks"},"scale_sort":"natOrderedScale","clocks":[2,2,6,4,7]}],"query":{"kind":"competing_clocks","system_id":"C"}}"#,
+        );
+        assert_eq!(v.str("verdict"), Some("OBSTRUCTED"));
+        assert_eq!(v.get("exit_code"), Some(&V::number(3)));
+        assert_eq!(v.get("bound_strict"), Some(&V::Bool(true)));
+        assert_eq!(
+            v.str("overall_certification"),
+            Some("NEVER_CERTIFIED_BY_FINITE_LOGS")
+        );
     }
 }
