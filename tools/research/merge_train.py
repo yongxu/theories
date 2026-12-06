@@ -143,12 +143,16 @@ def _board_head_info(main_root: Path) -> dict:
         from tools.research import board
         files = board.Files(main_root, 'main')
         if not files.exists():
-            return {'present': False, 'heads': []}
+            return {'present': False, 'heads': [], 'waiting_count': 0, 'waiting': []}
         heads = []
+        waiting = []
         for meta, body, rel in board.clauses(files):
+            entry = {'file': rel, 'item': meta.get('item'), 'summary': body.strip()[:160]}
             if meta.get('state') == 'head':
-                heads.append({'file': rel, 'item': meta.get('item'), 'summary': body.strip()[:160]})
-        return {'present': True, 'open': not heads, 'heads': heads}
+                heads.append(entry)
+            elif meta.get('state') == 'waiting':
+                waiting.append(entry)
+        return {'present': True, 'open': not heads, 'heads': heads, 'waiting_count': len(waiting), 'waiting': waiting}
     except Exception as exc:
         return {'present': False, 'error': str(exc)}
 
@@ -324,6 +328,7 @@ def run_train(
     from_queue: bool = False,
     train_id: str | None = None,
     worktree_path: str = DEFAULT_HOT_WORKTREE_REL,
+    close_rows: list[str] | None = None,
     auto_render: bool = False,
     allow_lean: bool = False,
     allow_headroom_override: bool = False,
@@ -476,16 +481,25 @@ def run_train(
                         'elapsed_seconds': round(time.monotonic() - t0, 2),
                     }
 
-        # Close board rows when requested by ticket
+        # Close board rows when requested by ticket or --close-row
+        rows_to_close: list[tuple[str, str]] = []
+        seen_close: set[str] = set()
         for c in merged:
             row_id = c['row']
-            if c['close_row'] and row_id:
-                row_rel = f'_process/board/rows/{row_id}.md'
-                closed_rel = f'_process/board/closed/{row_id}.md'
-                if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
-                    (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
-                    _git('mv', row_rel, closed_rel, cwd=hot)
-                    _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({c["sha"][:10]})', cwd=hot)
+            if c['close_row'] and row_id and row_id not in seen_close:
+                seen_close.add(row_id)
+                rows_to_close.append((row_id, c['sha'][:10]))
+        for row_id in close_rows or ():
+            if row_id and row_id not in seen_close:
+                seen_close.add(row_id)
+                rows_to_close.append((row_id, tid))
+        for row_id, tag in rows_to_close:
+            row_rel = f'_process/board/rows/{row_id}.md'
+            closed_rel = f'_process/board/closed/{row_id}.md'
+            if (hot / row_rel).is_file() and not (hot / closed_rel).exists():
+                (hot / closed_rel).parent.mkdir(parents=True, exist_ok=True)
+                _git('mv', row_rel, closed_rel, cwd=hot)
+                _git('commit', '-q', '-m', f'Row {row_id}: close upon {tid} landing ({tag})', cwd=hot)
 
         train_branches = [str(c['branch']) for c in merged]
         plan = _gate_plan(hot, main_sha, train_branches)
@@ -687,6 +701,7 @@ def main(argv: list[str] | None = None) -> int:
     rn.add_argument('--from-queue', action='store_true', help='drain pending tickets from train-queue/pending/')
     rn.add_argument('--train-id', help='optional train identifier')
     rn.add_argument('--worktree', default=DEFAULT_HOT_WORKTREE_REL, help='hot worktree path')
+    rn.add_argument('--close-row', action='append', default=[], help='board row ID to git mv into closed/ (repeatable)')
     rn.add_argument('--auto-render', action='store_true', help='run research.py render when gate plan requires it')
     rn.add_argument('--allow-lean', action='store_true', help='allow trains whose gate plan includes core run')
     rn.add_argument('--allow-headroom-override', action='store_true', help='pass GATE_HEADROOM=off to gate.py run')
@@ -721,6 +736,7 @@ def main(argv: list[str] | None = None) -> int:
                 from_queue=args.from_queue,
                 train_id=args.train_id,
                 worktree_path=args.worktree,
+                close_rows=args.close_row,
                 auto_render=args.auto_render,
                 allow_lean=args.allow_lean,
                 allow_headroom_override=args.allow_headroom_override,

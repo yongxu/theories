@@ -117,20 +117,21 @@ _DECL = re.compile(r'^(?P<mods>(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncom
                    + _KW + r'\b\s*(?P<name>[^\s:({\[]*)', re.M)
 
 
+_SPLIT_TOK = re.compile(r':=|[([{⟨)\]}⟩]|\swhere\b|\n\s*\|')
+
+
 def _split(text: str, kind: str):
     depth = 0
-    for i, c in enumerate(text):
-        if c in '([{⟨':
+    for m in _SPLIT_TOK.finditer(text):
+        tok = m.group()
+        if tok in '([{⟨':
             depth += 1
-        elif c in ')]}⟩':
+        elif tok in ')]}⟩':
             depth -= 1
         elif depth <= 0:
-            if text.startswith(':=', i):
-                return text[:i], text[i + 2:]
-            if re.match(r'\swhere\b', text[i:i + 7]):
-                return text[:i], text[i:]
-            if c == '\n' and re.match(r'\n\s*\|', text[i:]):
-                return text[:i], text[i:]
+            if tok == ':=':
+                return text[:m.start()], text[m.end():]
+            return text[:m.start()], text[m.start():]
     return text, ''
 
 
@@ -608,8 +609,20 @@ def _references(decls):
     return refs
 
 
+_REFS_CACHE_OBJ = None
+_REFS_CACHE_LEN = -1
+_REFS_CACHE_FN = None
+
+
 def reaches(decls, start, target, limit=40000):
-    refs = _references(decls)
+    global _REFS_CACHE_OBJ, _REFS_CACHE_LEN, _REFS_CACHE_FN
+    if decls is _REFS_CACHE_OBJ and len(decls) == _REFS_CACHE_LEN and _REFS_CACHE_FN is not None:
+        refs = _REFS_CACHE_FN
+    else:
+        refs = _references(decls)
+        _REFS_CACHE_OBJ = decls
+        _REFS_CACHE_LEN = len(decls)
+        _REFS_CACHE_FN = refs
     seen, todo = {start}, [start]
     while todo and len(seen) < limit:
         cur = todo.pop()

@@ -157,6 +157,36 @@ class MergeTrainTests(unittest.TestCase):
                     allow_headroom_override=True,
                 )
 
+    def test_run_close_row_and_status_waiting_cards(self) -> None:
+        # Set up minimal _process/board/ store on main with a waiting clause and an open row
+        for rel, body in {
+            '_process/board/rows/DEMO.md': '---\nitem: DEMO\norder: 1\n---\n| **DEMO** | a | claimed | w | n |\n',
+            '_process/board/queue/20261206T000001Z-W1.md': '---\nitem: W1\nstate: waiting\n---\nW1 waits.\n',
+        }.items():
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(body, encoding='utf-8')
+        _git(self.root, 'add', '_process/board')
+        _git(self.root, 'commit', '-q', '-m', 'add board store')
+
+        st = merge_train.status(here=self.root)
+        self.assertTrue(st['board_queue']['present'])
+        self.assertTrue(st['board_queue']['open'])
+        self.assertEqual(st['board_queue']['waiting_count'], 1)
+        self.assertEqual(st['board_queue']['waiting'][0]['item'], 'W1')
+
+        self._make_branch('feat-demo', {'demo.txt': 'ok\n'}, 'demo payload')
+        code, res = merge_train.run_train(
+            ['feat-demo'],
+            here=self.root,
+            train_id='T-CLOSE-1',
+            close_rows=['DEMO'],
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertFalse((self.root / '_process/board/rows/DEMO.md').exists())
+        self.assertTrue((self.root / '_process/board/closed/DEMO.md').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

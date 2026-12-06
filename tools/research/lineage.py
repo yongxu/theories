@@ -275,7 +275,12 @@ def svg(s, lang, weeks):
     words = s['words'][lang]
     segments = axis(s)
     top = 150
-    base = picture_base(s, lang, segments, top)
+    placed0, lanes = lanes_of(s, segments)
+    thread = {pid for th in threads_of(s) for pid in th['points']}
+    titles0 = title_rows(placed0, lang, thread)
+    title_row_count = max([r[0] for r in titles0] or [0]) + 1
+    names_top = top + 20 + 18 * 2 + 12
+    base = max(470, names_top + 22 * title_row_count + 30 + 17 * max(lanes, 1))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
            f'aria-labelledby="lineage-title" font-family="{FONT[lang]}">',
            f'<title id="lineage-title">{escape(words["title"])}</title>',
@@ -318,8 +323,7 @@ def svg(s, lang, weeks):
     # the points in lanes above the axis; the thread's path first, the markers on it
     threads = threads_of(s)
     ring_of = {pid: th['colour'] for th in reversed(threads) for pid in th['points']}
-    thread = set(ring_of)
-    placed, lanes = lanes_of(s, segments, base)
+    placed = [(n, p, x, y0 + base) for n, p, x, y0 in placed0]
     marks = {p['id']: (x, y) for n, p, x, y in placed}
     for th in threads:
         path = [marks[i] for i in th.get('points', []) if i in marks]
@@ -330,7 +334,7 @@ def svg(s, lang, weeks):
         out.append(marker(x, y, p['label'], ring_of.get(p['id'], False), p.get('origin')))
     # short titles on the major points, in rows above the lanes, each on a vertical leader from its point
     title_floor = base - 16 - 17 * max(lanes, 1) - 14
-    rows = title_rows(placed, lang, thread)
+    rows = [(r, x, y0 + base, label, anchor, p) for r, x, y0, label, anchor, p in titles0]
     crossed = title_crossings(rows, thread)
     if crossed:  # the search found no layout: refuse, rather than draw leaders across titles
         raise ValueError(f'lineage picture ({lang}): titles cross or overlap: {crossed[:3]}')
@@ -523,31 +527,59 @@ def title_rows(placed, lang, thread, most=12, budget=2000000):
     options = [sorted(spans(x, width), key=lambda s, k=k: sum(s[1] - 5 <= xs[j] <= s[2] + 5 for j in range(len(xs)) if j != k))
                for k, (x, _, _, width, _) in enumerate(items)]
     steps = [0]
+    n_items = len(items)
 
-    def search(k, rows, done):
-        if k == len(items):
-            return done
-        for row in range(rows):
-            for anchor, x0, x1 in options[k]:
+    def search_for_rows(rows):
+        states = [
+            [(row, items[k][0], x0, x1, anchor) for row in range(rows) for anchor, x0, x1 in options[k]]
+            for k in range(n_items)
+        ]
+        compat = []
+        for k in range(n_items):
+            k_compat = []
+            for me in states[k]:
+                per_m = []
+                for m in range(k + 1, n_items):
+                    mask = 0
+                    for sid_m, other in enumerate(states[m]):
+                        if not clash(me, other):
+                            mask |= (1 << sid_m)
+                    per_m.append(mask)
+                k_compat.append(tuple(per_m))
+            compat.append(k_compat)
+
+        init_avail = [(1 << len(states[k])) - 1 for k in range(n_items)]
+
+        def search(k, avail, chosen):
+            if k == n_items:
+                return chosen
+            ak = avail[0]
+            k_states = states[k]
+            k_compat = compat[k]
+            for sid in range(len(k_states)):
                 steps[0] += 1
                 if steps[0] > budget:
                     return None
-                me = (row, items[k][0], x0, x1, anchor)
-                if any(clash(me, q) for q in done):
+                if not (ak & (1 << sid)):
                     continue
-                placed_now = done + [me]
-                # forward check: every title still to place keeps some place against those placed
-                if all(any(not any(clash((r, items[m][0], a0, a1, an), q) for q in placed_now)
-                           for r in range(rows) for an, a0, a1 in options[m]) for m in range(k + 1, len(items))):
-                    found = search(k + 1, rows, placed_now)
+                next_avail = []
+                for off, mask in enumerate(k_compat[sid], 1):
+                    nm = avail[off] & mask
+                    if not nm:
+                        break
+                    next_avail.append(nm)
+                else:
+                    found = search(k + 1, next_avail, chosen + [k_states[sid]])
                     if found:
                         return found
-        return None
+            return None
+
+        return search(0, init_avail, [])
 
     found = None
     for rows in range(1, most + 1):
         steps[0] = 0
-        found = search(0, rows, [])
+        found = search_for_rows(rows)
         if found:
             break
     if not found:  # each title at the lowest place crossing fewest leaders, left to right
