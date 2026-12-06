@@ -1,0 +1,12 @@
+{
+  "id": "corpus-coevolution-lab-wm4",
+  "name": "Multi-generation Corpus <-> Model co-evolution (threshold, noise trap, and PRC11 OPEN_LOCUS bridge)",
+  "thesis": "T1, T3, T5",
+  "folder": "experiments/corpus-coevolution-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "mixed",
+  "quote": "Held-out 50-generation CPU boundary lab (N=40 seeds 70001..70040) across 11 Corpus<->Model co-evolution arms plus live PRC11 OPEN_LOCUS wire checks: H1 (pure synthetic & static archive 40/40 collapse), H3 (unverified surprise noise trap: collapse gen 9.0 vs 15.45, 50.0 spurious vocab), and H5 (lagged & 40%-forged receipt failure walls 40/40 collapse) SUPPORTED; H2 DEFEATED (ArmC_uniform_025 collapsed 40/40 at TV=0.3821 while ArmC_uniform_050 survived 40/40 at TV=0.2126 because 1.16 sharpening + M=120 truncation raised realized single-gen drift above nominal 0.03); H4 DEFEATED (ArmD2_grounded_counterexample at strict rho=0.05 promoted 5.0 anomalies with 0.0 spurious vocab and passed all 3 PRC11 E-FW2-SMUGGLE checks, yet collapsed 40/40 at TV=0.8542 because 95% synthetic core sharpening cannot be rescued by tail-only anomaly routing alone), strictly under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+  "quote_path": "experiments/corpus-coevolution-lab/RESULTS.md",
+  "gloss": "40-seed x 50-gen Corpus<->Model co-evolution trial: H1/H3/H5 SUPPORTED, H2/H4 honestly DEFEATED (realized operator drift exceeded nominal eps=0.03, and tail-only rho=0.05 could not offset 95% synthetic core drift despite cleanly eliminating spurious vocab 0.0 vs 50.0 and passing 3/3 PRC11 E-FW2-SMUGGLE checks); enforced NEVER_CERTIFIED_BY_FINITE_LOGS."
+}

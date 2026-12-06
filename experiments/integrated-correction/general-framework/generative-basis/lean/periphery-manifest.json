@@ -1722,6 +1722,76 @@
       "receipt": "language-emergence-grounding/language-emergence-grounding-verification.json",
       "checker": "language-emergence-grounding/check_language_emergence_grounding.py",
       "tamper_test": "language-emergence-grounding/test_language_emergence_grounding_tampers.py"
+    },
+    {
+      "module": "CompressionSpillover",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-compression-spillover-four-phase-scope-genesis-and-scaling-degeneralization-wall",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "compression-spillover/CompressionSpillover.lean",
+      "receipt": "compression-spillover/compression-spillover-verification.json",
+      "checker": "compression-spillover/check_compression_spillover.py",
+      "tamper_test": "compression-spillover/test_compression_spillover_tampers.py"
+    },
+    {
+      "module": "ReflexiveEpistemicGame",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-eval-aware-adversary-mirror-steering-capture-and-bilateral-adaptive-equilibrium",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "receipt": "reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
+      "checker": "reflexive-epistemic-game/check_reflexive_epistemic_game.py",
+      "tamper_test": "reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py"
+    },
+    {
+      "module": "LivingLanguageDynamics",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-open-analogy-ru-diachronic-drift-and-co-lexicalization-living-language-dynamics",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "living-language-dynamics/LivingLanguageDynamics.lean",
+      "receipt": "living-language-dynamics/living-language-dynamics-verification.json",
+      "checker": "living-language-dynamics/check_living_language_dynamics.py",
+      "tamper_test": "living-language-dynamics/test_living_language_dynamics_tampers.py"
+    },
+    {
+      "module": "NeuroBoundaryBridges",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-dual-trace-extinction-renewal-neuromodulator-routing-and-functional-consciousness-architecture-bounds",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+      "receipt": "neuro-boundary-bridges/neuro-boundary-bridges-verification.json",
+      "checker": "neuro-boundary-bridges/check_neuro_boundary_bridges.py",
+      "tamper_test": "neuro-boundary-bridges/test_neuro_boundary_bridges_tampers.py"
+    },
+    {
+      "module": "CorpusCoevolution",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-multi-generation-corpus-model-coevolution-renewal-threshold-and-open-locus-boundaries",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "corpus-coevolution/CorpusCoevolution.lean",
+      "receipt": "corpus-coevolution/corpus-coevolution-verification.json",
+      "checker": "corpus-coevolution/check_corpus_coevolution.py",
+      "tamper_test": "corpus-coevolution/test_corpus_coevolution_tampers.py"
     }
   ]
 }

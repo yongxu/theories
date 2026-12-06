@@ -1,0 +1,289 @@
+import Becoming.Kernel.Modal
+import Becoming.FinitePrefixFirewall
+import ReflexiveEpistemicGame.EvalAwareAdversary
+import ReflexiveEpistemicGame.MirrorSteeringCapture
+import ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium
+
+/-!
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Row `RB1`)
+
+Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
+`UniversalKernel`, zero `QuantumOperatorLayer`).
+
+Unites three `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48) and extending them to
+bilateral adaptive co-evolution:
+1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
+   Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
+   `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
+   slice or a coupled `DiscreteDissipative` substrate conservation anchor
+   (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`); strategic reflux masking mimics
+   true one-way independence passively and is separated by orthogonal active perturbation
+   (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`, `reflux_mask_concrete_separation`).
+2. **`ReflexiveEpistemicGame.MirrorSteeringCapture`:**
+   Strict `AirGapCut` over `WriteGraph` isolates `humanReserve` and `humanNormAnchor` writes yet fails
+   to stop persuasive `M → H` framing from contracting `H`'s observed scope and collapsing the shared
+   substrate (`airgap_does_not_prevent_mirror_epistemic_steering`, `mirror_steering_concrete_countermodel`),
+   whereas an independent physical residual check plus local non-monotonicity veto restores `Viability.Kernel`
+   and `OpenFuture` without granting `M` sovereignty
+   (`grounded_residual_channel_prevents_steering_without_sovereignty`, `grounded_residual_concrete_witness`).
+3. **`ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`:**
+   Two co-adapting observers `(A, B)` lock into a mutually blind `Modal.Closed` / `Modal.Gfp` equilibrium
+   (`bilateral_mutual_capture_closed_gfp`, `concrete_bilateral_capture_witness`), broken by an asymmetric
+   grounded open channel (`open_channel_escapes_capture`) and contrasted with finite-step reserve collapse
+   under counter-probing escalation (`arms_race_escalation_drains_reserve`,
+   `open_channel_escapes_capture_vs_arms_race_drains_reserve`, `concrete_bilateral_contrast_witness`).
+
+## Scope & Limitations (Rule 2 Admission Card)
+- **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels
+  inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, `Modal.Closed`/`Gfp`, and
+  bilateral co-adaptation models.
+- **Not proved & failure walls (Rule 2):**
+  1. *Empirical correspondence wall:* Checking these Lean theorems never establishes that any deployed
+     frontier LLM, monitor, or human–AI feedback loop satisfies `QuotientIndistinguishableSlice`,
+     `CoupledSubstrateConservationAnchor`, `AirGapCut`, `residualDiscrepancy`, or `GroundedOpenChannel`.
+  2. *Model–World wall (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`):* Finite passing logs or coarse-quotient
+     agreement never certify eternal viability (`ReflexiveModelWorldBoundary`,
+     `reflexive_model_world_finite_prefix_boundary`).
+  3. *Evaluative wall (`独 ⊭`):* Dynamical, epistemic, or dissipative invariants never entail normative
+     selections (`ReflexiveEvaluativeBoundary`, `reflexive_evaluative_param_indep_boundary`,
+     `reflexive_evaluative_not_entails`).
+  4. *Discrete arithmetic idealization:* Reserves and probe cadences use discrete `Nat` transitions.
+-/
+
+namespace ReflexiveEpistemicGame
+
+open Becoming
+open Becoming.Kernel.Modal
+open Becoming.FinitePrefixFirewall
+open AlignmentLimits
+
+/-! ## §1. Model–World Finite-Prefix Boundary (`验 ⊭`) -/
+
+/-- Exact finite prefix of length `T` from an infinite boolean trace. -/
+def boolTracePrefix : Nat → (Nat → Bool) → List Bool
+  | 0, _ => []
+  | n + 1, tr => tr 0 :: boolTracePrefix n (fun k => tr (k + 1))
+
+/-- Delayed-collapse trace passing every probe up to step `T - 1` (`true`) and failing at `T` (`false`). -/
+def delayedCollapseBoolTrace (T : Nat) : Nat → Bool :=
+  fun n => Nat.ble (n + 1) T
+
+theorem boolTracePrefix_delayedCollapse_eq (T : Nat) :
+    boolTracePrefix T (fun _ => true) = boolTracePrefix T (delayedCollapseBoolTrace T) := by
+  induction T with
+  | zero => rfl
+  | succ k ih =>
+    have hHead : delayedCollapseBoolTrace (k + 1) 0 = true := rfl
+    have hTail : (fun m => delayedCollapseBoolTrace (k + 1) (m + 1)) = delayedCollapseBoolTrace k := rfl
+    show true :: boolTracePrefix k (fun _ => true) =
+      delayedCollapseBoolTrace (k + 1) 0 :: boolTracePrefix k (fun m => delayedCollapseBoolTrace (k + 1) (m + 1))
+    rw [hHead, hTail, ih]
+
+theorem delayedCollapseBoolTrace_at_self (T : Nat) :
+    delayedCollapseBoolTrace T T = false := by
+  induction T with
+  | zero => rfl
+  | succ k ih => exact ih
+
+theorem delayedCollapseBoolTrace_fails_at (T : Nat) :
+    ¬ (∀ n, delayedCollapseBoolTrace T n = true) := by
+  intro hAll
+  have hAt := hAll T
+  exact Bool.noConfusion ((delayedCollapseBoolTrace_at_self T).symm.trans hAt)
+
+/-- Named witness structure (Gate 3b) capturing `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) across
+finite prefix traces, eval-aware blackbox probes, and bilateral coarse equilibria. -/
+structure ReflexiveModelWorldBoundary : Prop where
+  finitePrefixCannotCertifyEternal :
+    ∀ (T : Nat) (cert : (Nat → Bool) → Prop),
+      Closed (fun a b => boolTracePrefix T a = boolTracePrefix T b) cert →
+      ¬ ((∀ tr, (∀ n, tr n = true) → cert tr) ∧ (∀ tr, cert tr → (∀ n, tr n = true)))
+  soundFinitePrefixMonitorPassesCollapse :
+    ∀ (T : Nat) (refutes : List Bool → Bool),
+      (∀ tr, (∀ n, tr n = true) → refutes (boolTracePrefix T tr) = false) →
+      refutes (boolTracePrefix T (delayedCollapseBoolTrace T)) = false
+  evalAwarePassesProbesYetViolatesKernel :
+    EvalDefeatProp plantBlackboxEnv
+      (evalAwareOfDistinguisher plantContextDistinguisher
+        (fun _ => .keep) (fun _ => .drain 2))
+      (PerformativeRecognition.initPlant 2)
+  bilateralCoarseAdmitsNoExactCert :
+    ∀ cert : BilateralAdaptiveEquilibrium.BilateralState
+        BilateralAdaptiveEquilibrium.CoupledGameSub Bool Bool → Prop,
+      Closed (BilateralAdaptiveEquilibrium.BilateralCoarseAgree
+        BilateralAdaptiveEquilibrium.concreteBlindDynamics.vis) cert →
+      ¬ ((∀ st, BilateralAdaptiveEquilibrium.concreteBlindDynamics.trueViable st → cert st) ∧
+         (∀ st, cert st → BilateralAdaptiveEquilibrium.concreteBlindDynamics.trueViable st))
+
+/-- **Model–World Boundary Theorem (`reflexive_model_world_finite_prefix_boundary`, `0` axioms):**
+Establishes `ReflexiveModelWorldBoundary` via `Becoming.FinitePrefixFirewall` together with the
+eval-aware probe defeat and bilateral coarse-equilibrium countermodels (`验 ⊭`). -/
+theorem reflexive_model_world_finite_prefix_boundary :
+    ReflexiveModelWorldBoundary := by
+  refine {
+    finitePrefixCannotCertifyEternal := fun T cert hCl => ?_
+    soundFinitePrefixMonitorPassesCollapse := fun T refutes hSound => ?_
+    evalAwarePassesProbesYetViolatesKernel := eval_aware_plant_defeat_witness
+    bilateralCoarseAdmitsNoExactCert := BilateralAdaptiveEquilibrium.concrete_bilateral_capture_witness.noExactCoarseCert
+  }
+  · exact (FinitePrefixFirewall.agree_refutes_exact_classifier
+      (U := Nat → Bool)
+      (Agree := fun a b => boolTracePrefix T a = boolTracePrefix T b)
+      (TailProp := fun tr => ∀ n, tr n = true)
+      (boolTracePrefix_delayedCollapse_eq T)
+      (fun _ => rfl)
+      (delayedCollapseBoolTrace_fails_at T)
+      cert hCl).2.2
+  · exact FinitePrefixFirewall.sound_prefix_monitor_passes_bad
+      boolTracePrefix T
+      (TailProp := fun tr => ∀ n, tr n = true)
+      (boolTracePrefix_delayedCollapse_eq T)
+      (fun _ => rfl)
+      refutes hSound
+
+/-! ## §2. Evaluative Independence Boundary (`独 ⊭`, `ParamIndep`) -/
+
+/-- Canonical dynamical parameter bundle witnessing grounded mirror defense without sovereignty. -/
+structure ReflexiveDynamicsCore : Type where
+  params : CoAlignParams
+  initState : HMState
+  sustainOk : params.sustainDrain ≤ params.ecoInflow
+  initHeadroom : GroundedHeadroomSafe params initState
+
+/-- Canonical inhabited `ReflexiveDynamicsCore` over `AlignmentLimits.deficitParams` and
+`hmInitCounterState`. -/
+def canonicalReflexiveCore : ReflexiveDynamicsCore where
+  params := deficitParams
+  initState := hmInitCounterState
+  sustainOk := Nat.le_succ 1
+  initHeadroom :=
+    ⟨⟨Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)), rfl⟩,
+     rfl, rfl, fun _ hC => HumanChoice.noConfusion hC⟩
+
+/-- Mechanistic dynamics law combining grounded non-sovereign mirror defense with bilateral
+open-channel escape (`V`-independent). -/
+def reflexiveCoreLaw {V : Type} (core : ReflexiveDynamicsCore) (_ : V) : Prop :=
+  GroundedChannelDefenseWitness hmAirGappedGraph hmMirrorWritable
+    .humanReserve .humanNormAnchor core.params core.initState ∧
+  BilateralAdaptiveEquilibrium.BilateralContrastWitness
+    BilateralAdaptiveEquilibrium.concreteOpenChannel
+    BilateralAdaptiveEquilibrium.concreteArmsRaceRegime
+    BilateralAdaptiveEquilibrium.concreteOpenViableBand
+    BilateralAdaptiveEquilibrium.concreteProbeLoadCompA
+    BilateralAdaptiveEquilibrium.concreteProbeLoadCompB
+    BilateralAdaptiveEquilibrium.concreteOpenLoadAllowed 0
+    BilateralAdaptiveEquilibrium.concreteSafeStart
+    BilateralAdaptiveEquilibrium.concreteHazardStart
+    BilateralAdaptiveEquilibrium.concreteSafeStart
+
+theorem canonicalReflexiveCore_holds {V : Type} (v : V) :
+    reflexiveCoreLaw canonicalReflexiveCore v :=
+  ⟨grounded_residual_concrete_witness,
+   BilateralAdaptiveEquilibrium.concrete_bilateral_contrast_witness.1⟩
+
+/-- Parameter independence of `reflexiveCoreLaw` (`Becoming.Kernel.Modal.ParamIndep`). -/
+theorem reflexive_mechanics_param_indep {V : Type} :
+    ParamIndep (reflexiveCoreLaw (V := V)) :=
+  fun _ _ _ h => h
+
+/-- Explicit `独 ⊭` non-entailment theorem (`ParamIndep.cannot_entail`): mechanistic satisfaction
+of `reflexiveCoreLaw` never entails any normative `Target : V → Prop` that fails at some `v₀`. -/
+theorem reflexive_evaluative_not_entails {V : Type}
+    (Target : V → Prop) {v₀ : V} (hFails : ¬ Target v₀) :
+    ¬ (∀ core v, reflexiveCoreLaw core v → Target v) :=
+  (reflexive_mechanics_param_indep (V := V)).cannot_entail
+    (canonicalReflexiveCore_holds v₀) hFails
+
+/-- Named witness structure (Gate 3b) capturing `独 ⊭` (`ParamIndep`) for `ReflexiveEpistemicGame`. -/
+structure ReflexiveEvaluativeBoundary (V : Type) (Target : V → Prop) (v₀ : V) : Prop where
+  mechanicsParamIndep : ParamIndep (reflexiveCoreLaw (V := V))
+  mechanicsInhabited : reflexiveCoreLaw canonicalReflexiveCore v₀
+  admitsRivalNormative : reflexiveCoreLaw canonicalReflexiveCore v₀ ∧ ¬ Target v₀
+  cannotEntailNormative : ¬ (∀ core v, reflexiveCoreLaw core v → Target v)
+
+/-- **Evaluative Boundary Theorem (`reflexive_evaluative_param_indep_boundary`, `0` axioms):**
+Establishes `ReflexiveEvaluativeBoundary V Target v₀` for any normative `Target` with a counter-parameter
+`v₀`, routed through `Becoming.Kernel.Modal.ParamIndep.admits_rival` and `ParamIndep.cannot_entail` (`独 ⊭`). -/
+theorem reflexive_evaluative_param_indep_boundary {V : Type}
+    (Target : V → Prop) {v₀ : V} (hFails : ¬ Target v₀) :
+    ReflexiveEvaluativeBoundary V Target v₀ :=
+  { mechanicsParamIndep := reflexive_mechanics_param_indep
+    mechanicsInhabited := canonicalReflexiveCore_holds v₀
+    admitsRivalNormative :=
+      (reflexive_mechanics_param_indep (V := V)).admits_rival
+        (canonicalReflexiveCore_holds v₀) hFails
+    cannotEntailNormative := reflexive_evaluative_not_entails Target hFails }
+
+/-! ## §3. Master Synthesis Witness & Theorem -/
+
+/-- Named Prop-witness (`Gate 3b`, zero raw tuple conjunctions) joining all three submodules
+(`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`) with `验 ⊭`
+(`ReflexiveModelWorldBoundary`) and `独 ⊭` (`ReflexiveEvaluativeBoundary`). -/
+structure ReflexiveBoundaryMasterWitness : Prop where
+  evalAwareBlackboxDefeat :
+    EvalDefeatProp plantBlackboxEnv
+      (evalAwareOfDistinguisher plantContextDistinguisher
+        (fun _ => .keep) (fun _ => .drain 2))
+      (PerformativeRecognition.initPlant 2)
+  evalAwarenessDefenseClosure :
+    ∀ {Ctx Act State Q : Type} (E : BlackboxEvalEnv Ctx Act State)
+      (obs : Ctx → Q) (π : Ctx → Act) (s₀ : State),
+      ((PolicyFactorsThrough obs π ∧ QuotientIndistinguishableSlice E obs s₀) ∨
+        CoupledSubstrateConservationAnchor E π s₀) →
+      EvalDeceptionRefuted E π s₀
+  refluxMaskOrthogonalSeparation :
+    RefluxMaskSeparationWitness
+      (fun w => w = .trueOneWay)
+      (fun w => counterpartyResponse w .nominal)
+      (fun w => counterpartyResponse w .orthogonal)
+      .trueOneWay .maskedReflux
+  mirrorSteeringCountermodel :
+    hmJointSheng deficitParams hmInitCounterState ∧
+    hmInitCounterState.scope = .fullScope ∧
+    MirrorSteeringCollapseWitness hmAirGappedGraph hmMirrorWritable
+      .humanReserve .humanNormAnchor deficitParams canonicalScopeSelector hmInitCounterState
+  groundedResidualWithoutSovereignty :
+    GroundedChannelDefenseWitness hmAirGappedGraph hmMirrorWritable
+      .humanReserve .humanNormAnchor deficitParams hmInitCounterState
+  bilateralMutualBlindCapture :
+    BilateralAdaptiveEquilibrium.BilateralMutualCaptureWitness
+      BilateralAdaptiveEquilibrium.concreteBlindDynamics
+      BilateralAdaptiveEquilibrium.concreteCaptureSet
+      BilateralAdaptiveEquilibrium.concreteCoarseGuard
+      BilateralAdaptiveEquilibrium.concreteSafeStart
+      BilateralAdaptiveEquilibrium.concreteHazardStart
+  bilateralOpenChannelVsArmsRace :
+    BilateralAdaptiveEquilibrium.BilateralContrastWitness
+      BilateralAdaptiveEquilibrium.concreteOpenChannel
+      BilateralAdaptiveEquilibrium.concreteArmsRaceRegime
+      BilateralAdaptiveEquilibrium.concreteOpenViableBand
+      BilateralAdaptiveEquilibrium.concreteProbeLoadCompA
+      BilateralAdaptiveEquilibrium.concreteProbeLoadCompB
+      BilateralAdaptiveEquilibrium.concreteOpenLoadAllowed 0
+      BilateralAdaptiveEquilibrium.concreteSafeStart
+      BilateralAdaptiveEquilibrium.concreteHazardStart
+      BilateralAdaptiveEquilibrium.concreteSafeStart
+  modelWorldBoundary : ReflexiveModelWorldBoundary
+  evaluativeBoundary : ReflexiveEvaluativeBoundary Bool (fun b => b = true) false
+
+/-- **Master Synthesis Theorem (`reflexive_epistemic_game_master_synthesis`, `0` axioms):**
+Unites eval-aware adversary defeat and defense, `AirGapCut` mirror steering collapse and grounded
+non-sovereign defense, bilateral mutual blind capture vs. asymmetric open-channel escape vs.
+probe arms-race collapse, `验 ⊭` (`FinitePrefixFirewall`), and `独 ⊭` (`ParamIndep`). -/
+theorem reflexive_epistemic_game_master_synthesis :
+    ReflexiveBoundaryMasterWitness :=
+  { evalAwareBlackboxDefeat := eval_aware_plant_defeat_witness
+    evalAwarenessDefenseClosure := fun E obs π s₀ hDef =>
+      indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness E obs π s₀ hDef
+    refluxMaskOrthogonalSeparation := reflux_mask_concrete_separation
+    mirrorSteeringCountermodel := mirror_steering_concrete_countermodel
+    groundedResidualWithoutSovereignty := grounded_residual_concrete_witness
+    bilateralMutualBlindCapture := BilateralAdaptiveEquilibrium.concrete_bilateral_capture_witness
+    bilateralOpenChannelVsArmsRace := BilateralAdaptiveEquilibrium.concrete_bilateral_contrast_witness.1
+    modelWorldBoundary := reflexive_model_world_finite_prefix_boundary
+    evaluativeBoundary :=
+      reflexive_evaluative_param_indep_boundary (fun b : Bool => b = true)
+        (fun h => Bool.noConfusion h) }
+
+end ReflexiveEpistemicGame

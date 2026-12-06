@@ -1,0 +1,587 @@
+{
+  "allowed_axioms": [],
+  "allowed_imports": [
+    "Becoming.Kernel.Diagonal",
+    "Becoming.Kernel.Enriched",
+    "Becoming.Kernel.FiniteCounting",
+    "Becoming.Kernel.Modal",
+    "Init",
+    "LivingLanguageDynamics.CoLexicalization",
+    "LivingLanguageDynamics.DiachronicDrift",
+    "LivingLanguageDynamics.OpenAnalogyRu"
+  ],
+  "checker_files": {
+    "check_living_language_dynamics.py": "093fb7c957c3c4d0bf01ab9b4a46a0c94bb2fdf2500c79c0fbdf3d0cb1be060e",
+    "test_living_language_dynamics_tampers.py": "a9bb33f7d4702c10d5156faf3f09689cc23aa3a0293d60d9706bdd3fb7e5836d"
+  },
+  "counts": {
+    "authored_decl": 105,
+    "def": 47,
+    "kernel_constant": 450,
+    "module": 4,
+    "theorem": 43,
+    "type": 15
+  },
+  "init_only": true,
+  "mathlib": false,
+  "modules": {
+    "LivingLanguageDynamics": {
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "file": "living-language-dynamics/LivingLanguageDynamics.lean",
+      "header_imports": [
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiachronicDrift",
+        "LivingLanguageDynamics.CoLexicalization"
+      ],
+      "kernel_constant_count": 0,
+      "sha256": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.CoLexicalization": {
+      "authored": {
+        "LivingLanguageDynamics.CoLexicalization.AnchorStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.CoLexDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.CoLexRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.CoLexicalization.CoWorld": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.CoLexicalization.CoreTok": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.CoLexicalization.InterSubjectiveAligned": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.TwoLayerLexicon": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.CoLexicalization.agentAUnanchored": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.agentBUnanchored": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.anchorStep_preserves_exactSummary": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.anchorStep_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.anchorStep_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.anchored_overlay_splitBy_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.coLexDynamicsWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.coLexNormTarget": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.coLexStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.coLex_step_ge_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.colex_dynamics_witness_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.colex_finite_agreement_never_certifies_alignment": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.counterexample_split_is_arbiter_free": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.delayed_counterexample_breaches_horizon": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.forced_splitBy_eliminates_collision_and_preserves_anchor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.frozenCore": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.frozenSimStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.frozen_lexicon_suffocates_under_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.iterNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.iter_sub_one_eq_zero_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.postShiftOutcome": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.postShiftSafe": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.splitByRel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.splitByTok": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.CoLexicalization.splitByTok_fst": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.CoLexicalization.unanchored_drift_breaks_alignment_and_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 15,
+      "authored_theorem_count": 15,
+      "authored_type_count": 4,
+      "file": "living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiachronicDrift"
+      ],
+      "kernel_constant_count": 124,
+      "sha256": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.DiachronicDrift": {
+      "authored": {
+        "LivingLanguageDynamics.DiachronicDrift.DriftContext": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.DriftMeaning": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.DriftSurface": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.DriftWorldState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.LosslessAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.SlotDisjointAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.TimeSurface": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.TimeValid": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.chunkIfaceDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.chunking_strictly_lowers_ifaceDraw": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.compIfaceDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.compositional_over_reserve_vs_chunked_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.driftAgreeAt1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.driftSurf": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.driftValid": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.irrevStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.irreversible_chunk_drains_after_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.isChiralMeaning": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.iterDrift": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.iterDrift_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.losslessAt_implies_slotDisjointAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.revChunkStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.revChunk_invariant_ge_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.revChunk_step_ge_3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.reversible_chunk_survives_shift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.slotDisjointAt_iff_losslessAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.slotLiveAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.slotSummaryAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.t0_slotDisjoint_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.t1_drift_refutes_closed_cert": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.DiachronicDrift.unfreeze_overhead_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 15,
+      "authored_theorem_count": 12,
+      "authored_type_count": 4,
+      "file": "living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu"
+      ],
+      "kernel_constant_count": 121,
+      "sha256": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.OpenAnalogyRu": {
+      "authored": {
+        "LivingLanguageDynamics.OpenAnalogyRu.AnalogyMacro": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.AnalogyState": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.CounterfactualBranch": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ForcedK4Agree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.LaxAnalogy": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.LaxAnalogy.toVerifiedVSim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.RuAnalogyDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.RuOpenRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.RuPath": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.WitnessAnchor": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.analogy_closure_diagonal_obstruction": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.analogy_forced_k4_refutes_sound_cert": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.analogy_refinement_stabilizes_within_rank": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.branchHolds": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.counterfactual_isolation_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.counterfactual_preserves_actual_isolation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.entity_naming_does_not_decide_pathQuery": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.finite_liru_never_certifies_total_analogy": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.forced_k4_closure_breaks_transfer": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ltBool": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ltBool_false_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ltBool_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ltBool_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.pathQuery_compose": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.refineByCounterexample": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.refine_excludes_counterexample": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.refine_preserves_verified": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.relProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ruDynamicsWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ruEvalTarget": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ruFalseInvariant": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ru_analogy_dynamics_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.ru_dynamics_witness_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.verifiedSubProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.verified_analogy_transfers_gfp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.witnessAnalogy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.witnessMap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.witnessR1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.witnessR2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LivingLanguageDynamics.OpenAnalogyRu.witnessViable": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 17,
+      "authored_theorem_count": 16,
+      "authored_type_count": 7,
+      "file": "living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "kernel_constant_count": 205,
+      "sha256": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86",
+      "union_axioms": []
+    }
+  },
+  "package": "LivingLanguageDynamics",
+  "receipt_sha256": "35a26469f77df8f0f93495a95087089e21b85a5a0caeef0d352cf9d6cf3b26a4",
+  "required_headline_theorems": [
+    "LivingLanguageDynamics.OpenAnalogyRu.verified_analogy_transfers_gfp",
+    "LivingLanguageDynamics.OpenAnalogyRu.forced_k4_closure_breaks_transfer",
+    "LivingLanguageDynamics.OpenAnalogyRu.analogy_forced_k4_refutes_sound_cert",
+    "LivingLanguageDynamics.OpenAnalogyRu.analogy_refinement_stabilizes_within_rank",
+    "LivingLanguageDynamics.OpenAnalogyRu.counterfactual_preserves_actual_isolation",
+    "LivingLanguageDynamics.OpenAnalogyRu.entity_naming_does_not_decide_pathQuery",
+    "LivingLanguageDynamics.OpenAnalogyRu.analogy_closure_diagonal_obstruction",
+    "LivingLanguageDynamics.OpenAnalogyRu.finite_liru_never_certifies_total_analogy",
+    "LivingLanguageDynamics.OpenAnalogyRu.ru_analogy_dynamics_not_entails_normative",
+    "LivingLanguageDynamics.DiachronicDrift.slotDisjointAt_iff_losslessAt",
+    "LivingLanguageDynamics.DiachronicDrift.chunking_strictly_lowers_ifaceDraw",
+    "LivingLanguageDynamics.DiachronicDrift.compositional_over_reserve_vs_chunked_viable",
+    "LivingLanguageDynamics.DiachronicDrift.t0_slotDisjoint_holds",
+    "LivingLanguageDynamics.DiachronicDrift.t1_drift_refutes_closed_cert",
+    "LivingLanguageDynamics.DiachronicDrift.irreversible_chunk_drains_after_shift",
+    "LivingLanguageDynamics.DiachronicDrift.reversible_chunk_survives_shift",
+    "LivingLanguageDynamics.DiachronicDrift.unfreeze_overhead_wall",
+    "LivingLanguageDynamics.CoLexicalization.anchorStep_preserves_exactSummary",
+    "LivingLanguageDynamics.CoLexicalization.frozen_lexicon_suffocates_under_shift",
+    "LivingLanguageDynamics.CoLexicalization.unanchored_drift_breaks_alignment_and_drains",
+    "LivingLanguageDynamics.CoLexicalization.counterexample_split_is_arbiter_free",
+    "LivingLanguageDynamics.CoLexicalization.forced_splitBy_eliminates_collision_and_preserves_anchor",
+    "LivingLanguageDynamics.CoLexicalization.anchored_overlay_splitBy_viable",
+    "LivingLanguageDynamics.CoLexicalization.delayed_counterexample_breaches_horizon",
+    "LivingLanguageDynamics.CoLexicalization.colex_finite_agreement_never_certifies_alignment",
+    "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity"
+  ],
+  "row": "LD1",
+  "schema_version": 3,
+  "scope": "LivingLanguageDynamics (Row LD1, 0-axiom Init-only L1 constructive package): formalizes diachronic living-language dynamics and the open provisional morphism \u5982 (unmapped_yet in daoli-glyph-dag.json) across three modules importing only Init and Becoming.Kernel.*: (1) OpenAnalogyRu: four faces of \u5982 (\u5982\u540c LaxAnalogy + VSimulation transfer via verified_analogy_transfers_gfp, forced-K4 closure refutation via forced_k4_closure_breaks_transfer and analogy_forced_k4_refutes_sound_cert, \u4f8b\u5982 WitnessAnchor counterexample refinement and analogy_refinement_stabilizes_within_rank, \u5982\u679c counterfactual_preserves_actual_isolation, \u5982\u4f55 pathQuery_compose and entity_naming_does_not_decide_pathQuery), single-layer diagonal impossibility (analogy_closure_diagonal_obstruction via Kernel.Diagonal.gap_unsaid), plus finite-prefix non-certification (finite_liru_never_certifies_total_analogy) and ParamIndep evaluative independence (ru_analogy_dynamics_not_entails_normative); (2) DiachronicDrift: time-varying SlotDisjointAt and LosslessAt (slotDisjointAt_iff_losslessAt via exactSummary_iff_fibers), compression advantage (chunking_strictly_lowers_ifaceDraw, compositional_over_reserve_vs_chunked_viable), semi-transparent mid-drift collision (t0_slotDisjoint_holds vs t1_drift_refutes_closed_cert), and irreversible SEVERED T2 drain vs ReversibleChunk premise-invalidation unfreezing (irreversible_chunk_drains_after_shift, reversible_chunk_survives_shift) bounded by unfreeze_overhead_wall; (3) CoLexicalization: two-layer lexicon and contravariant AnchorStep preservation (anchorStep_preserves_exactSummary), three-way diachronic separation (frozen_lexicon_suffocates_under_shift, unanchored_drift_breaks_alignment_and_drains, counterexample_split_is_arbiter_free, forced_splitBy_eliminates_collision_and_preserves_anchor, anchored_overlay_splitBy_viable), competing-clocks delay horizon (delayed_counterexample_breaches_horizon), plus finite-prefix non-certification (colex_finite_agreement_never_certifies_alignment) and ParamIndep evaluative independence (colex_dynamics_not_entails_normative_unity). Not proved and outside this package (Rule 2 limitations): empirical correspondence between discrete analogy/drift/co-lexicalization models and historical natural-language corpora or deployed LLM lexicons; eternal absence of hidden FiberSplit from finite agreement prefixes (NEVER_CERTIFIED_BY_FINITE_LOGS); or deriving normative values from dynamical viability.",
+  "source_paths": {
+    "LivingLanguageDynamics": "living-language-dynamics/LivingLanguageDynamics.lean",
+    "LivingLanguageDynamics.CoLexicalization": "living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+    "LivingLanguageDynamics.DiachronicDrift": "living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
+    "LivingLanguageDynamics.OpenAnalogyRu": "living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean"
+  },
+  "source_sha256": {
+    "LivingLanguageDynamics": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739",
+    "LivingLanguageDynamics.CoLexicalization": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
+    "LivingLanguageDynamics.DiachronicDrift": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
+    "LivingLanguageDynamics.OpenAnalogyRu": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "headline_theorems_present": "passed",
+    "market_words_scan": "passed",
+    "positive_control": "passed",
+    "tamper_axiom_rejected": "passed",
+    "tamper_disallowed_import_rejected": "passed",
+    "tamper_firewall_name_rejected": "passed",
+    "tamper_market_words_rejected": "passed",
+    "tamper_missing_headline_theorem_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_private_rejected": "passed",
+    "tamper_propext_rejected": "passed",
+    "tamper_receipt_hash_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T212243.964574Z",
+  "zero_axiom_modules": [
+    "LivingLanguageDynamics.OpenAnalogyRu",
+    "LivingLanguageDynamics.DiachronicDrift",
+    "LivingLanguageDynamics.CoLexicalization",
+    "LivingLanguageDynamics"
+  ]
+}

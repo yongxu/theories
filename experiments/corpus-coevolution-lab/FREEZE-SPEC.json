@@ -1,0 +1,24 @@
+{
+  "experiment_id": "corpus-coevolution-lab",
+  "row": "WM4",
+  "frozen_date": "2026-12-07",
+  "seeds": {
+    "start": 70001,
+    "count": 40
+  },
+  "horizon": 50,
+  "rho_crit_approx": 0.181818,
+  "frozen_sha256": {
+    "PROTOCOL.md": "92e8c4a17dadc06d269deb3db1bd22818baf921949416d21148db206d1498ab1",
+    "sim.py": "cd3b61c6bfdab3541bcbe0c24449b3d123028190970d7f7e83de2f1c58578cc6",
+    "prc11_bridge.py": "dc2f5eb8a514e66bd12bb9c354d57ae0cb33685369621294ee0f9abc38a40f83"
+  },
+  "hypotheses": {
+    "H1": "Arm A (rho=0.0) and Arm B (static_archive) each collapse in >= 34/40 (85%) seeds.",
+    "H2": "Subcritical uniform Arm C (rho in {0.01, 0.05, 0.10}) each collapse in >= 30/40 (75%) seeds; supercritical Arm C (rho in {0.25, 0.50}) survive >= 36/40 (90%) with mean final_tv <= 0.30.",
+    "H3": "Under 10% noise, Arm D1 (unverified_surprise) collapses faster (strictly lower mean collapse_gen or higher collapse_rate) than uniform Arm C (rho=0.05).",
+    "H4": "At rho=0.05 < rho_crit under 10% noise, Arm D2 (grounded_counterexample) survives >= 36/40 (90%) AND passes all 3 PRC11 OPEN_LOCUS bridge checks.",
+    "H5": "Self-defeating failure walls Arm E1 (lag=8) and Arm E2 (40% forged receipts) both collapse >= 30/40 (75%) seeds."
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+}
