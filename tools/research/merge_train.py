@@ -244,7 +244,7 @@ def _headroom_info() -> dict:
 
 
 def _recommended_lean_slots(room: dict) -> int:
-    """Advise 2 concurrent `-j 1` leaf Lean slots only under healthy swap/disk headroom."""
+    """Advise 2 concurrent `-j 1` leaf Mathlib Lean slots only under healthy swap/disk headroom."""
     if room.get('short'):
         return 0
     swap = room.get('swap_used_gb')
@@ -252,6 +252,27 @@ def _recommended_lean_slots(room: dict) -> int:
     if swap is not None and swap < 14.0 and disk is not None and disk >= 30.0:
         return 2
     return 1
+
+
+def _recommended_lean_light_slots(room: dict) -> int:
+    """Advise lightweight `Init`-only (`mathlib: false`) Lean fast-lane slots independent of Mathlib RAM pressure."""
+    if room.get('short'):
+        return 0
+    swap = room.get('swap_used_gb')
+    disk = room.get('free_disk_gb')
+    if swap is not None and swap < 14.0 and disk is not None and disk >= 30.0:
+        return 4
+    return 2
+
+
+def _recommended_lean_threads(heavy_slots: int, cpus: int | None = None) -> int:
+    """Advise intra-process `-j` Lean worker threads (up to 4 under Solo heavy slot to use idle cores safely)."""
+    if heavy_slots <= 0:
+        return 0
+    c = cpus or os.cpu_count() or 2
+    if heavy_slots == 1:
+        return max(2, min(4, c // 3))
+    return 2
 
 
 def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> dict:
@@ -266,6 +287,7 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
     deferred = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['deferred'])]
     landed = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['landed'])]
     room = _headroom_info()
+    heavy_slots = _recommended_lean_slots(room)
     return {
         'main': str(source),
         'main_sha': main_sha[:12],
@@ -274,8 +296,10 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
         'hot_worktree_exists': hot_path.is_dir(),
         'board_queue': _board_head_info(source),
         'headroom': room,
-        'lean_slots_recommended': _recommended_lean_slots(room),
-        'lean_slots_policy': 'dual_leaf_below_14gb_swap_30gb_disk_else_solo_j1',
+        'lean_slots_recommended': heavy_slots,
+        'lean_light_slots_recommended': _recommended_lean_light_slots(room),
+        'lean_threads_recommended': _recommended_lean_threads(heavy_slots),
+        'lean_slots_policy': 'two_lane_heavy_dual_below_14gb_swap_else_solo_j4_plus_light_fastlane',
         'pending_count': len(pending),
         'pending': pending,
         'deferred_count': len(deferred),
