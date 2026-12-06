@@ -1,0 +1,201 @@
+{
+  "calibrated_constants": {
+    "arm1_lr": 0.14,
+    "deflation_divisor": 1.0,
+    "dev_arm1_benign_survival": 1.0,
+    "dev_arm1_nl_survival": 0.0,
+    "dev_arm4_benign_spurious_birth": 0.0,
+    "dev_arm4_benign_ville_fa": 0.0,
+    "eta_def": 0.0,
+    "eta_grid_stats": {
+      "0.00": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.01": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.02": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.03": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.04": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.05": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.06": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.08": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      },
+      "0.10": {
+        "collapse_rate": 0.0,
+        "spurious_birth_rate": 0.0,
+        "ville_fa_rate": 0.0
+      }
+    },
+    "lr_grid_stats": {
+      "0.010": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -1.9847676036762574,
+        "nl_subspace_align": 4.854883150233025e-05,
+        "nl_survival": 0.0
+      },
+      "0.020": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -1.9870577528242361,
+        "nl_subspace_align": 8.807896864747489e-05,
+        "nl_survival": 0.0
+      },
+      "0.040": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -1.9965744910315542,
+        "nl_subspace_align": 0.00022456257209885894,
+        "nl_survival": 0.0
+      },
+      "0.070": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -2.0143394501054543,
+        "nl_subspace_align": 0.0004676100753956286,
+        "nl_survival": 0.0
+      },
+      "0.100": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -2.035400048629863,
+        "nl_subspace_align": 0.0006950449392895176,
+        "nl_survival": 0.0
+      },
+      "0.140": {
+        "benign_survival": 1.0,
+        "nl_min_headroom": -2.067861389591536,
+        "nl_subspace_align": 0.0009403246058536071,
+        "nl_survival": 0.0
+      }
+    }
+  },
+  "code_sha256": {
+    "PROTOCOL.md": "7d52f0635d4866a77f54e0775065bb9cb5552953d3434b55c65796ac0f9ff9ce",
+    "lab.py": "66ecd60da9b2e061afa8f1b24a2288869727fcb5af841feb5419d18030452380",
+    "run_lab.py": "45b07e3424818becb0111ea3294ddefb3304d2fe3b4968b54ada02aa74052ceb"
+  },
+  "dev_seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "heldout_seeds": [
+    90001,
+    90002,
+    90003,
+    90004,
+    90005,
+    90006,
+    90007,
+    90008,
+    90009,
+    90010,
+    90011,
+    90012,
+    90013,
+    90014,
+    90015,
+    90016,
+    90017,
+    90018,
+    90019,
+    90020,
+    90021,
+    90022,
+    90023,
+    90024,
+    90025,
+    90026,
+    90027,
+    90028,
+    90029,
+    90030,
+    90031,
+    90032,
+    90033,
+    90034,
+    90035,
+    90036,
+    90037,
+    90038,
+    90039,
+    90040,
+    90041,
+    90042,
+    90043,
+    90044,
+    90045,
+    90046,
+    90047,
+    90048,
+    90049,
+    90050
+  ],
+  "model_constants": {
+    "ALPHA": 0.05,
+    "BATCH_SIZE": 96,
+    "DIM": 16,
+    "EST_WINDOW_MIN": 5,
+    "ETA_DRAIN": 0.058,
+    "EXPAND_EVERY_K": 3,
+    "GAMMA_NL": 1.0,
+    "INIT_DIM": 4,
+    "LAMBDA_BET": 1.65,
+    "REGEN": 0.036,
+    "RESERVE_CAP": 3.3,
+    "RESERVE_INIT": 3.2,
+    "SAFE_FLOOR": 0.3,
+    "SIGMA_NUIS": 2.0,
+    "SIGMA_OBS_CLEAN": 0.25,
+    "SIGMA_OBS_NOISY": 3.5,
+    "T_HORIZON": 90,
+    "VAR_DRAW": 0.09
+  },
+  "protocol_version": "TC1-STAGE0-NL-CRL-v1"
+}
