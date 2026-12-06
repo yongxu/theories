@@ -275,7 +275,8 @@
         "StructuralRecurrenceDynamics",
         "CFP9DiscreteGaugeGravity",
         "Item12ScopePhaseBoundary",
-        "ProtoValenceGenesis"
+        "ProtoValenceGenesis",
+        "BatchCoordination"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -342,7 +343,8 @@
         "StructuralRecurrenceDynamics",
         "CFP9DiscreteGaugeGravity",
         "Item12ScopePhaseBoundary",
-        "ProtoValenceGenesis"
+        "ProtoValenceGenesis",
+        "BatchCoordination"
       ],
       "compat_alias_modules": []
     }

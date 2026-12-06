@@ -649,3 +649,8 @@ roots = ["Item12ScopePhaseBoundary"]
 name = "ProtoValenceGenesis"
 srcDir = "proto-valence-genesis"
 roots = ["ProtoValenceGenesis"]
+
+[[lean_lib]]
+name = "BatchCoordination"
+srcDir = "batch-coordination"
+roots = ["BatchCoordination"]

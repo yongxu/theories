@@ -1666,6 +1666,20 @@
       "receipt": "proto-valence-genesis/proto-valence-genesis-verification.json",
       "checker": "proto-valence-genesis/check_proto_valence_genesis.py",
       "tamper_test": "proto-valence-genesis/test_proto_valence_genesis_tampers.py"
+    },
+    {
+      "module": "BatchCoordination",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-multi-agent-batch-coordination-amortization-fault-isolation-hermetic-caching-and-backpressure",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "batch-coordination/BatchCoordination.lean",
+      "receipt": "batch-coordination/batch-coordination-verification.json",
+      "checker": "batch-coordination/check_batch_coordination.py",
+      "tamper_test": "batch-coordination/test_batch_coordination_tampers.py"
     }
   ]
 }
