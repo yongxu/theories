@@ -484,6 +484,10 @@ function renderTrajectorySvg(container, traj) {
 }
 
 function renderGuardView(container, result) {
+  if (result?.schema === 'daoli-trace-v1' || result?.trace_mode === true || result?.trace?.schema === 'daoli-trace-v1') {
+    renderTraceLineageTimeline(container, result?.trace?.schema === 'daoli-trace-v1' ? result.trace : result);
+    return;
+  }
   const wrap = el('div', { class: 'infoview' });
   wrap.append(makeThreeRegisterHeader(result));
   const verdict = String(result.verdict ?? 'UNDECIDED_BOUNDED');
@@ -524,6 +528,285 @@ function renderGuardView(container, result) {
     wrap.append(grid);
   }
   container.append(wrap);
+}
+
+export function renderTraceLineageTimeline(container, result) {
+  const trace = result?.trace?.schema === 'daoli-trace-v1' ? result.trace : (result ?? {});
+  const wrap = el('div', { class: 'infoview' });
+  const cert = trace.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS';
+  const verdict = String(trace.verdict ?? 'UNDECIDED');
+  const stratum = String(trace.stratum ?? trace.observable_object?.stratum ?? 'S2');
+  const isBad = /^(REFUTED|OBSTRUCTED|REJECTED|E-|COMPILE_ERROR|FIREWALL_BLOCKED)/i.test(verdict);
+  const summary = trace.summary ?? {};
+  const obj = trace.observable_object ?? {};
+  const steps = Array.isArray(trace.steps) ? trace.steps : [];
+  const openMarker = obj.open_boundary_marker ?? '界外: 依然未知';
+  const objUnmapped = Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [];
+  const hasOpenLocus = Boolean(summary.has_open_locus || objUnmapped.length || steps.some((s) => s?.boundary_and_monitor?.has_open_locus || s?.taint?.has_unmapped_yet));
+
+  // 1. THREE_REGISTER_HEADER + NEVER_CERTIFIED_BY_FINITE_LOGS banner
+  const banner = el('div', { class: `trace-banner${isBad ? ' is-bad' : (hasOpenLocus ? ' is-open' : '')}` });
+  banner.append(makeThreeRegisterHeader({ ...trace, overall_certification: cert }));
+  banner.append(el('div', { class: 'trace-cert-lock' }, `验 ⊭ Banner: ${cert} (Finite logs never certify eternal truth)`));
+  const topBadges = el('div', { class: 'badges' });
+  const anchors = Array.isArray(trace.lean_anchors) ? trace.lean_anchors : [];
+  const fw2Locked = stratum === 'S3' || stratum === 'U' || (Array.isArray(obj.normative_offers) && obj.normative_offers.length > 0);
+  topBadges.append(
+    el('span', { class: isBad ? 'badge bad' : (verdict === 'UNDECIDED' ? 'badge' : 'badge ok') }, `Verdict: ${verdict}`),
+    el('span', { class: 'badge' }, `Schema: ${trace.schema ?? 'daoli-trace-v1'} → ${trace.base_obs_schema ?? 'daoli-obs-v1'}`),
+    el('span', { class: stratum === 'S3' || stratum === 'U' ? 'badge bad' : 'badge ok' }, `Stratum: ${stratum}`),
+    el('span', { class: 'badge' }, `Source: ${trace.source_mode ?? 'object_tracer'}`),
+    el('span', { class: fw2Locked && anchors.length === 0 ? 'badge' : (anchors.length ? 'badge ok' : 'badge') },
+      fw2Locked ? `lean_anchors: [${anchors.join(', ')}] (独 ⊭)` : `lean_anchors: ${anchors.length}`),
+    el('span', { class: 'badge trace-open-boundary' }, `${openMarker}${objUnmapped.length ? ` (${objUnmapped.join(', ')})` : ''}`),
+  );
+  banner.append(topBadges);
+  if (trace.error?.message) {
+    banner.append(el('p', { class: 'viz-note' }, String(trace.error.message)));
+  }
+  wrap.append(banner);
+
+  // 2. 界体 (ObservableObject) summary & open boundary badge
+  const objCard = el('div', { class: 'trace-object-card' });
+  const objHdr = el('div', { class: 'trace-step-hdr' });
+  objHdr.append(
+    el('span', { class: 'trace-step-title' }, `界体 ObservableObject: ${obj.object_id ?? trace.trace_id ?? 'unnamed'} (${obj.domain ?? 'general'})`),
+    el('span', { class: 'badge trace-open-boundary' }, `${openMarker} · ${hasOpenLocus ? '依然未知 open' : 'boundary watched'}`),
+  );
+  objCard.append(objHdr);
+
+  const lociList = Array.isArray(obj.loci) ? obj.loci : [];
+  const obsFam = Array.isArray(obj.observation_family) ? obj.observation_family : [];
+  const couplingsList = Array.isArray(obj.couplings) ? obj.couplings : [];
+  const channelsList = Array.isArray(obj.support_channels) ? obj.support_channels : [];
+  const offersList = Array.isArray(obj.normative_offers) ? obj.normative_offers : [];
+  const readingsList = Array.isArray(obj.isolated_readings) ? obj.isolated_readings : [];
+
+  const objGrid = el('div', { class: 'smt-grid' });
+  objGrid.append(
+    el('span', { class: 'smt-cell' }, `loci: ${lociList.length}`),
+    el('span', { class: 'smt-cell' }, `observation_family: ${obsFam.length}`),
+    el('span', { class: 'smt-cell' }, `couplings: ${couplingsList.length}`),
+    el('span', { class: 'smt-cell' }, `support_channels: ${channelsList.length}`),
+    el('span', { class: 'smt-cell' }, `steps: ${summary.total_steps ?? steps.length}`),
+    el('span', { class: 'smt-cell' }, `max_stratum: ${summary.max_stratum ?? stratum}`),
+    el('span', { class: 'smt-cell' }, `final_reserve: ${summary.final_reserve_rat ?? '0/1'}`),
+    el('span', { class: 'smt-cell' }, `final_headroom: ${summary.final_headroom_rat ?? '0/1'}`),
+    el('span', { class: 'smt-cell' }, `widening_events: ${summary.widening_events ?? 0}`),
+  );
+  objCard.append(objGrid);
+
+  if (obsFam.length) {
+    const obsChips = el('div', { class: 'badges' });
+    for (const o of obsFam) {
+      const oStrat = o.stratum ?? 'S2';
+      const oKeys = Array.isArray(o.projected_keys) ? o.projected_keys.join(',') : '';
+      obsChips.append(el('span', { class: oStrat === 'S3' || oStrat === 'U' ? 'badge bad' : 'badge' },
+        `π:${o.obs_id ?? '?'} [${oStrat}] (${o.observer_locus ?? '?'}→${o.observed_locus ?? '?'}: ${oKeys})`));
+    }
+    objCard.append(obsChips);
+  }
+  if (offersList.length || readingsList.length) {
+    const sepBadges = el('div', { class: 'badges' });
+    for (const off of offersList) {
+      sepBadges.append(el('span', { class: 'badge bad' },
+        `愿 [${off.stratum ?? 'S3'}] ${off.offer_id ?? 'offer'}: ${off.text ?? ''} (lean_anchors: [${(off.lean_anchors ?? []).join(',')}])`));
+    }
+    for (const rd of readingsList) {
+      sepBadges.append(el('span', { class: 'badge bad' },
+        `读 [${rd.stratum ?? 'U'}] ${rd.reading_id ?? 'reading'}: ${rd.text ?? ''} (lean_anchors: [${(rd.lean_anchors ?? []).join(',')}])`));
+    }
+    objCard.append(sepBadges);
+  }
+  const summaryFlags = el('div', { class: 'badges' });
+  summaryFlags.append(
+    el('span', { class: summary.any_blindness_witnessed ? 'badge bad' : 'badge ok' }, `界盲 witnessed: ${Boolean(summary.any_blindness_witnessed)}`),
+    el('span', { class: summary.any_backaction ? 'badge bad' : 'badge ok' }, `backaction: ${Boolean(summary.any_backaction)}`),
+    el('span', { class: summary.any_capture ? 'badge bad' : 'badge ok' }, `自盲吸锁 capture: ${Boolean(summary.any_capture)}`),
+    el('span', { class: summary.any_ker_model_collision ? 'badge bad' : 'badge ok' }, `Ker(π_model) collision: ${Boolean(summary.any_ker_model_collision)}`),
+  );
+  objCard.append(summaryFlags);
+  wrap.append(objCard);
+
+  // Optional UnfoldingState / Trajectory SVGs
+  const svgState = trace.unfolding_state ?? (lociList.length ? {
+    loci: lociList.map((l) => ({
+      id: l.locus_id ?? l.id,
+      allowed: l.allowed_transitions ?? l.allowed ?? [],
+      blocked: l.blocked_transitions ?? l.blocked ?? [],
+    })),
+    couplings: couplingsList,
+    unfolding_step: trace.unfolding_step ?? null,
+  } : null);
+  if (svgState) renderUnfoldingStateSvg(wrap, svgState);
+  if (trace.trajectory) renderTrajectorySvg(wrap, trace.trajectory);
+
+  // 3. Per-step 行迹 (StepLedger) 5-dimension timeline cards
+  wrap.append(el('div', { class: 'viz-title' }, `行迹 StepLedger Timeline (${steps.length} steps · 5 Dimensions)`));
+  const timeline = el('div', { class: 'trace-timeline' });
+
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i] ?? {};
+    const fiber = step.fiber ?? {};
+    const coupling = step.coupling ?? {};
+    const oplax = step.oplax_seam ?? {};
+    const flow = step.support_flow ?? {};
+    const future = step.open_future ?? {};
+    const taint = step.taint ?? {};
+    const monitor = step.boundary_and_monitor ?? {};
+
+    const stepAlert = Boolean(
+      fiber.quotient_blindness_witnessed ||
+      !coupling.uncoupled_invariance_ok ||
+      !coupling.conditional_non_disturbance_ok ||
+      coupling.backaction_witness ||
+      flow.depleted ||
+      future.self_sealing_detected ||
+      future.branch === 'captured_basin' ||
+      monitor.ville_crossed ||
+      monitor.ker_pi_model_collision,
+    );
+    const stepOpen = Boolean(taint.has_unmapped_yet || monitor.has_open_locus || fiber.fate === 'OPEN_LOCUS');
+    const card = el('div', { class: `trace-step-card${stepAlert ? ' is-bad' : (stepOpen ? ' is-open' : '')}` });
+
+    const hdr = el('div', { class: 'trace-step-hdr' });
+    hdr.append(
+      el('span', { class: 'trace-step-title' }, `Step #${step.step_index ?? i}: ${step.from_state ?? '?'} → ${step.to_state ?? '?'} · verb: ${step.verb ?? '行'}`),
+      el('span', { class: 'badge' }, step.overall_certification ?? cert),
+    );
+    card.append(hdr);
+
+    const grid = el('div', { class: 'trace-dim-grid' });
+
+    // Dim 1: LossLedger / 界盲
+    const dim1Alert = Boolean(fiber.quotient_blindness_witnessed || fiber.fate === 'PROJECTED' || fiber.fate === 'SEVERED');
+    const dim1 = el('div', { class: `trace-dim-box${dim1Alert ? ' is-alert' : (fiber.fate === 'OPEN_LOCUS' ? ' is-open' : ' is-ok')}` });
+    dim1.append(
+      el('div', { class: 'trace-dim-title' }, 'Dim 1 · Fiber / LossLedger / 界盲'),
+      el('div', { class: 'trace-kv' }, `action: ${fiber.fiber_action ?? '?'} · fate: ${fiber.fate ?? '?'}`),
+      el('div', { class: 'trace-kv' }, `界盲 witnessed: ${Boolean(fiber.quotient_blindness_witnessed)} · mass_outside: ${fiber.mass_outside_floor_rat ?? '0/1'}`),
+    );
+    const lossItems = Array.isArray(fiber.loss_ledger) ? fiber.loss_ledger : [];
+    if (lossItems.length) {
+      const lossList = el('div', { class: 'trace-loss-list' });
+      for (const item of lossItems) {
+        const bw = item.blindness_witness;
+        const bwTxt = bw ? ` · 界盲(${bw.state_a ?? '?'}, ${bw.state_b ?? '?'})` : '';
+        const bef = Array.isArray(item.before_fiber) ? item.before_fiber.join(',') : '';
+        const aft = Array.isArray(item.after_fiber) ? item.after_fiber.join(',') : '';
+        lossList.append(el('div', { class: `trace-loss-item${bw ? ' is-blind' : ''}` },
+          `${item.item_id ?? '?'}: ${item.status ?? '?'} [${bef} → ${aft}]${bwTxt}${item.note ? ` · ${item.note}` : ''}`));
+      }
+      dim1.append(lossList);
+    }
+    grid.append(dim1);
+
+    // Dim 2: Coupling / Backaction
+    const dim2Alert = Boolean(!coupling.uncoupled_invariance_ok || !coupling.conditional_non_disturbance_ok || coupling.backaction_witness);
+    const dim2 = el('div', { class: `trace-dim-box${dim2Alert ? ' is-alert' : ' is-ok'}` });
+    const mutList = Array.isArray(coupling.mutated_loci) ? coupling.mutated_loci.join(', ') : '';
+    dim2.append(
+      el('div', { class: 'trace-dim-title' }, 'Dim 2 · Coupling / Backaction'),
+      el('div', { class: 'trace-kv' }, `observed: ${coupling.observed_locus ?? '?'} · mutated: [${mutList}]`),
+      el('div', { class: 'trace-kv' }, `claim_non_disturbance: ${Boolean(coupling.claim_non_disturbance)}`),
+      el('div', { class: 'trace-kv' }, `uncoupled_invariance_ok: ${Boolean(coupling.uncoupled_invariance_ok)} · cond_non_disturbance_ok: ${Boolean(coupling.conditional_non_disturbance_ok)}`),
+    );
+    if (coupling.backaction_witness) {
+      dim2.append(el('div', { class: 'trace-kv' }, `backaction_witness: ${JSON.stringify(coupling.backaction_witness)}`));
+    }
+    grid.append(dim2);
+
+    // Dim 3: χ_t + exact "p/q" Reserve/Headroom + AG EF / 自盲吸锁
+    const dim3Alert = Boolean(flow.depleted || future.self_sealing_detected || future.branch === 'captured_basin' || oplax.chi_tag === 'OPLAX_COLLAPSED');
+    const dim3 = el('div', { class: `trace-dim-box${dim3Alert ? ' is-alert' : ' is-ok'}` });
+    dim3.append(
+      el('div', { class: 'trace-dim-title' }, 'Dim 3 · χ_t / SupportFlow / AG EF · 自盲吸锁'),
+      el('div', { class: 'trace-kv' }, `χ_t: ${oplax.chi_tag ?? 'NOT_APPLICABLE'} · BC: ${Boolean(oplax.beck_chevalley_holds)} · χ⁻¹: ${Boolean(oplax.chi_inv_admissible)} (|F|: ${oplax.fiber_cardinality_before ?? '?'}→${oplax.fiber_cardinality_after ?? '?'})`),
+      el('div', { class: 'trace-kv' }, `reserve: ${flow.reserve_before ?? '0/1'} → ${flow.reserve_after ?? '0/1'} · floor: ${flow.floor ?? '0/1'} · headroom: ${flow.headroom ?? '0/1'}`),
+      el('div', { class: 'trace-kv' }, `in/out/net: +${flow.inflow ?? '0/1'} / -${flow.outflow ?? '0/1'} / ${flow.net_delta ?? '0/1'} · depleted: ${Boolean(flow.depleted)}`),
+      el('div', { class: 'trace-kv' }, `branch: ${future.branch ?? 'undecided'} · AG EF viable: ${Boolean(future.ag_ef_viable)} · 自盲吸锁: ${Boolean(future.self_sealing_detected)} · 映[撤]: ${Boolean(future.revocable_handoff)}`),
+    );
+    if (Array.isArray(future.captured_basin) && future.captured_basin.length) {
+      dim3.append(el('div', { class: 'trace-kv' }, `captured_basin: [${future.captured_basin.join(', ')}]`));
+    }
+    grid.append(dim3);
+
+    // Dim 4: Per-variable S1/S2/S3/U + 依然未知 taint (lean_anchors: [] on S3/U)
+    const stepStratum = String(taint.step_stratum ?? stratum);
+    const stepAnchors = Array.isArray(taint.lean_anchors) ? taint.lean_anchors : [];
+    const dim4Alert = stepStratum === 'S3' || stepStratum === 'U';
+    const dim4 = el('div', { class: `trace-dim-box${dim4Alert ? ' is-alert' : (taint.has_unmapped_yet ? ' is-open' : ' is-ok')}` });
+    dim4.append(
+      el('div', { class: 'trace-dim-title' }, 'Dim 4 · Taint (S1/S2/S3/U + 依然未知)'),
+      el('div', { class: 'trace-kv' }, `step_stratum: ${stepStratum} · unmapped_yet: ${Boolean(taint.has_unmapped_yet)}`),
+      el('div', { class: 'trace-kv' }, `lean_anchors: [${stepAnchors.join(', ')}]${dim4Alert ? ' (独 ⊭ locked empty)' : ''}`),
+    );
+    const varTaints = taint.var_taints && typeof taint.var_taints === 'object' ? Object.entries(taint.var_taints) : [];
+    if (varTaints.length) {
+      const tList = el('div', { class: 'trace-taint-list' });
+      for (const [vName, vt] of varTaints) {
+        const vs = String(vt?.stratum ?? 'S2');
+        const vAnchors = (vs === 'S3' || vs === 'U') ? [] : (Array.isArray(vt?.lean_anchors) ? vt.lean_anchors : []);
+        const isNorm = vs === 'S3' || vs === 'U';
+        const isUnmap = Boolean(vt?.unmapped_yet);
+        const offersTxt = Array.isArray(vt?.offers) && vt.offers.length ? ` offers=[${vt.offers.join(',')}]` : '';
+        tList.append(el('div', { class: `trace-taint-row${isNorm ? ' is-s3' : (isUnmap ? ' is-open' : '')}` },
+          `${vName} [${vs}]${isUnmap ? ' 依然未知' : ''}${offersTxt} · lean_anchors: [${vAnchors.join(', ')}]`));
+      }
+      dim4.append(tList);
+    }
+    grid.append(dim4);
+
+    // Dim 5: 界外: 依然未知 & Ker(π_model) -> 拓界 widening
+    const dim5Alert = Boolean(monitor.ker_pi_model_collision || monitor.ville_crossed || monitor.stop_verbal_refinement);
+    const dim5Open = Boolean(monitor.has_open_locus || (Array.isArray(monitor.unmapped_slots) && monitor.unmapped_slots.length));
+    const dim5 = el('div', { class: `trace-dim-box${dim5Alert ? ' is-alert' : (dim5Open ? ' is-open' : ' is-ok')}` });
+    const addedObs = Array.isArray(monitor.added_observables) ? monitor.added_observables : [];
+    const stepUnmapped = Array.isArray(monitor.unmapped_slots) ? monitor.unmapped_slots : [];
+    dim5.append(
+      el('div', { class: 'trace-dim-title' }, 'Dim 5 · 界外 / Ker(π_model) → 拓界'),
+      el('div', { class: 'trace-kv' }, `${monitor.boundary_marker ?? '界外: 依然未知'} · status: ${monitor.epistemic_status ?? 'mapped'}${stepUnmapped.length ? ` [${stepUnmapped.join(', ')}]` : ''}`),
+      el('div', { class: 'trace-kv' }, `wall: ${monitor.wall_tag ?? 'NONE'} · attr: ${monitor.attribution ?? '-'}`),
+      el('div', { class: 'trace-kv' }, `ville_crossed: ${Boolean(monitor.ville_crossed)}${monitor.wealth_rat ? ` · wealth: ${monitor.wealth_rat}` : ''}${monitor.offending_observable ? ` · obs: ${monitor.offending_observable}` : ''}`),
+      el('div', { class: 'trace-kv' }, `Ker(π_model) collision: ${Boolean(monitor.ker_pi_model_collision)} · stop_verbal_refinement: ${Boolean(monitor.stop_verbal_refinement)}`),
+      el('div', { class: 'trace-kv' }, `widening: ${monitor.widening_action ?? 'NONE'}${addedObs.length ? ` · +[${addedObs.join(', ')}]` : ''}`),
+    );
+    grid.append(dim5);
+
+    card.append(grid);
+    timeline.append(card);
+  }
+  wrap.append(timeline);
+
+  // 4. Op 14 / DCERT / WASM dual-verification receipts if present
+  const op14Receipt = trace.op14_multi_step_receipt ?? trace.wasm_check?.result ?? null;
+  const op14Thms = normalizeTheoremEntries(op14Receipt ?? {});
+  if (op14Receipt || trace.dcert_receipt) {
+    wrap.append(el('div', { class: 'viz-title' }, 'Dual-Verification Receipts (Op 14 / daoli-kernel v1.1)'));
+    const rBadges = el('div', { class: 'badges' });
+    if (op14Receipt) {
+      rBadges.append(el('span', { class: op14Receipt.ok === false ? 'badge bad' : 'badge ok' },
+        `Op 14: ${op14Receipt.status ?? op14Receipt.verdict ?? 'CHECKED'}${op14Receipt.steps_folded !== undefined ? ` (${op14Receipt.steps_folded} steps folded)` : ''}`));
+      if (op14Receipt.dcert_len) rBadges.append(el('span', { class: 'badge ok' }, `Op 14 DCERT: ${op14Receipt.dcert_len} B`));
+    }
+    if (trace.dcert_receipt) {
+      const dr = trace.dcert_receipt;
+      rBadges.append(el('span', { class: dr.ok ? 'badge ok' : 'badge bad' },
+        `daoli-kernel v1.1: ${dr.ok ? 'ACCEPTED' : (dr.code ?? 'REJECTED')}${dr.sha256 ? ` · ${String(dr.sha256).slice(0, 12)}…` : ''}`));
+    }
+    wrap.append(rBadges);
+    if (op14Thms.length) {
+      const thmGrid = el('div', { class: 'smt-grid' });
+      for (const thm of op14Thms) {
+        thmGrid.append(el('span', { class: 'smt-cell' }, `${thm.name}: ${thm.status ?? (thm.verified ? 'VERIFIED' : 'CHECKED')}`));
+      }
+      wrap.append(thmGrid);
+    }
+  }
+
+  appendCopyLean4Block(wrap, trace.lean4 ?? op14Receipt?.lean4);
+  container.append(wrap);
+  return wrap;
 }
 
 function renderRosettaExplorer(container, result) {
@@ -604,7 +887,168 @@ function renderRosettaExplorer(container, result) {
   container.append(wrap);
 }
 
-function renderSppfFatesAndReadings(wrap, container, result) {
+const INTERACTIVE_CATEGORIES = [
+  'CARRIER',
+  'PRED',
+  'VERB_ACTION',
+  'DO_INTERVENE',
+  'OBSERVE',
+  'PROPERTY',
+  'UNMAPPED_YET',
+];
+
+const INTERACTIVE_STRATA = [
+  ['S2', 'S2 (Empirical · Default)'],
+  ['S1', 'S1 (Formal Invariant)'],
+  ['S3', 'S3 (Normative Offer · FW2)'],
+  ['U', 'U (Isolated Reading)'],
+];
+
+function makeSelect(attrs, options, initialValue) {
+  const select = el('select', attrs);
+  for (const [val, label] of options) {
+    const optAttrs = { value: val };
+    if (val === initialValue) optAttrs.selected = 'selected';
+    const opt = el('option', optAttrs, label);
+    opt.value = val;
+    if (val === initialValue) opt.selected = true;
+    select.append(opt);
+  }
+  select.value = initialValue;
+  return select;
+}
+
+function renderOpenLocusInteractivePanel(wrap, container, result, context = {}) {
+  const activeOverlay = Array.isArray(context.overlayEntries) ? context.overlayEntries : [];
+  const overlayByGlyph = new Map(activeOverlay.map((e) => [e.glyph, e]));
+  const rawPrompts = Array.isArray(result.open_locus_prompts) && result.open_locus_prompts.length
+    ? result.open_locus_prompts
+    : (Array.isArray(result.unmapped_glyphs)
+      ? result.unmapped_glyphs.map((glyph) => ({
+          glyph,
+          suggested_categories: INTERACTIVE_CATEGORIES,
+          default_stratum: 'S2',
+          allowed_strata: ['S1', 'S2', 'S3', 'U'],
+        }))
+      : []);
+
+  if (!rawPrompts.length && !activeOverlay.length) return;
+
+  const panel = el('div', { class: 'primer', 'data-panel': 'open-locus-interactive' });
+  panel.append(el('div', { class: 'viz-title' }, 'Interactive OPEN_LOCUS & Lexicon Overlay (依然未知 · Stratum-Safe)'));
+
+  const rowControls = [];
+  for (const prompt of rawPrompts) {
+    const glyph = String(prompt?.glyph ?? '').trim();
+    if (!glyph) continue;
+    const existing = overlayByGlyph.get(glyph);
+    const suggested = Array.isArray(prompt?.suggested_categories) ? prompt.suggested_categories : INTERACTIVE_CATEGORIES;
+    const catList = [];
+    for (const c of [...suggested, ...INTERACTIVE_CATEGORIES]) {
+      if (c && !catList.includes(c)) catList.push(c);
+    }
+    const defaultCat = existing?.category ?? catList[0] ?? 'CARRIER';
+    const defaultStratum = existing?.stratum ?? prompt?.default_stratum ?? 'S2';
+
+    const row = el('div', { class: 'toolbar', 'data-open-locus-glyph': glyph });
+    row.append(el('span', { class: 'badge' }, `${glyph} · 依然未知`));
+
+    const catSelect = makeSelect(
+      { 'data-role': 'category', 'data-glyph': glyph, 'aria-label': `Category for ${glyph}` },
+      catList.map((c) => [c, c]),
+      defaultCat,
+    );
+    const catLabel = el('label', {}, 'Category ');
+    catLabel.append(catSelect);
+
+    const stratumSelect = makeSelect(
+      { 'data-role': 'stratum', 'data-glyph': glyph, 'aria-label': `Stratum for ${glyph}` },
+      INTERACTIVE_STRATA,
+      defaultStratum,
+    );
+    const stratumLabel = el('label', {}, 'Stratum ');
+    stratumLabel.append(stratumSelect);
+
+    const applyBtn = el('button', {
+      type: 'button',
+      class: 'primary',
+      'data-action': 'apply-overlay',
+      'data-glyph': glyph,
+    }, 'Apply & Re-check');
+    applyBtn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:cgg-apply-overlay', {
+        entries: [{
+          glyph,
+          category: catSelect.value || defaultCat,
+          stratum: stratumSelect.value || defaultStratum,
+          provenance: 'interactive_overlay',
+        }],
+      });
+    });
+
+    row.append(catLabel, stratumLabel, applyBtn);
+    panel.append(row);
+    rowControls.push({ glyph, catSelect, stratumSelect, defaultCat, defaultStratum });
+  }
+
+  if (activeOverlay.length) {
+    const activeStrip = el('div', { class: 'badges' });
+    activeStrip.append(el('span', { class: 'viz-title' }, 'Active session overlay:'));
+    for (const item of activeOverlay) {
+      const cls = item.stratum === 'S3' || item.stratum === 'U' ? 'badge bad' : 'badge ok';
+      activeStrip.append(el('span', { class: cls }, `[${item.stratum} ${item.category}] ${item.glyph}`));
+    }
+    panel.append(activeStrip);
+  }
+
+  const actions = el('div', { class: 'badges' });
+  if (rowControls.length > 1) {
+    const applyAllBtn = el('button', { type: 'button', class: 'primary', 'data-action': 'apply-all-overlay' }, 'Apply All & Re-check');
+    applyAllBtn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:cgg-apply-overlay', {
+        entries: rowControls.map((r) => ({
+          glyph: r.glyph,
+          category: r.catSelect.value || r.defaultCat,
+          stratum: r.stratumSelect.value || r.defaultStratum,
+          provenance: 'interactive_overlay',
+        })),
+      });
+    });
+    actions.append(applyAllBtn);
+  }
+
+  const materializeBtn = el('button', {
+    type: 'button',
+    class: activeOverlay.length ? 'primary' : 'quiet',
+    'data-action': 'materialize-wen',
+  }, 'Materialize to Wen (一键写回文)');
+  materializeBtn.addEventListener('click', () => {
+    const selectedEntries = rowControls.map((r) => ({
+      glyph: r.glyph,
+      category: r.catSelect.value || r.defaultCat,
+      stratum: r.stratumSelect.value || r.defaultStratum,
+      provenance: 'interactive_overlay',
+    }));
+    emitUiEvent(container, 'daoli:cgg-materialize-wen', {
+      entries: activeOverlay.length ? activeOverlay : selectedEntries,
+    });
+  });
+  actions.append(materializeBtn);
+
+  if (activeOverlay.length) {
+    const clearBtn = el('button', { type: 'button', class: 'quiet', 'data-action': 'clear-overlay' }, 'Clear Session Overlay');
+    clearBtn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:cgg-clear-overlay', {});
+    });
+    actions.append(clearBtn);
+  }
+
+  panel.append(actions);
+  panel.append(el('p', { class: 'viz-note' }, 'Default stratum is S2 (finite empirical). S3 Normative Offers and U Readings never accept lean_anchors (Firewall 2). Materialize to Wen writes canonical prelude lines into the editor for self-contained replay.'));
+  wrap.append(panel);
+}
+
+function renderSppfFatesAndReadings(wrap, container, result, context = {}) {
   const fates = [
     ['INTACT', '通 / 合'],
     ['PROJECTED', '影 / 盲'],
@@ -646,17 +1090,47 @@ function renderSppfFatesAndReadings(wrap, container, result) {
     wrap.append(witnessCard);
   }
 
+  renderOpenLocusInteractivePanel(wrap, container, result, context);
+
   if (Array.isArray(result.alternatives) && result.alternatives.length) {
-    wrap.append(el('div', { class: 'viz-title' }, `Top-${result.alternatives.length} SPPF Readings (parse_count: ${result.parse_count ?? result.alternatives.length})`));
-    for (const alt of result.alternatives.slice(0, 2)) {
-      const card = el('div', { class: 'primer' });
+    const activePin = result.pinned_ast_hash ?? context.pinnedAstHash ?? null;
+    const isAmbiguous = Boolean(result.ambiguous_multi_parse || result.alternatives.length >= 2 || (result.parse_count ?? 0) >= 2);
+    const titleSuffix = activePin ? ` · pinned: ${String(activePin).slice(0, 12)}` : '';
+    wrap.append(el('div', { class: 'viz-title' }, `SPPF Readings (parse_count: ${result.parse_count ?? result.alternatives.length}${result.parse_count_saturated ? ' [saturated]' : ''}${titleSuffix})`));
+    if (isAmbiguous) {
+      wrap.append(el('p', { class: 'viz-note' }, 'Rule 2 Honesty: Pinning a reading promotes its AST while preserving parse_count and all alternative parses.'));
+    }
+    for (let idx = 0; idx < result.alternatives.length; idx++) {
+      const alt = result.alternatives[idx];
+      const altHash = String(alt.ast_hash ?? '');
+      const isPinned = Boolean(activePin && altHash && altHash.toLowerCase() === String(activePin).toLowerCase());
+      const card = el('div', {
+        class: 'primer',
+        'data-alternative-hash': altHash,
+        'data-pinned': isPinned ? 'true' : 'false',
+      });
       const b = el('div', { class: 'badges' });
       b.append(
-        el('span', { class: 'badge ok' }, `Reading #${alt.rank ?? '?'}`),
+        el('span', { class: isPinned || idx === 0 ? 'badge ok' : 'badge' }, `Reading #${alt.rank ?? idx + 1}`),
+        ...(isPinned ? [el('span', { class: 'badge ok' }, 'PINNED')] : []),
         el('span', { class: 'badge' }, `cost: ${alt.cost ?? '1'}`),
         el('span', { class: 'badge' }, `fate: ${alt.fate ?? result.fate ?? '?'}`),
-        el('span', { class: 'badge' }, `hash: ${String(alt.ast_hash ?? '').slice(0, 12)}`),
+        el('span', { class: 'badge' }, `ast_hash: ${altHash}`),
       );
+      if (isAmbiguous && altHash) {
+        const pinBtn = el('button', {
+          type: 'button',
+          class: isPinned ? 'primary' : 'quiet',
+          'data-action': 'pin-reading',
+          'data-ast-hash': altHash,
+        }, isPinned ? 'Pinned (Unpin)' : 'Pin Reading');
+        pinBtn.addEventListener('click', () => {
+          emitUiEvent(container, 'daoli:cgg-pin-reading', {
+            ast_hash: isPinned ? null : altHash,
+          });
+        });
+        b.append(pinBtn);
+      }
       if (alt.ast) {
         const lowerBtn = el('button', { type: 'button', class: 'quiet' }, 'Lower Reading to Op 12');
         lowerBtn.addEventListener('click', () => {
@@ -676,7 +1150,113 @@ function renderSppfFatesAndReadings(wrap, container, result) {
   }
 }
 
-function renderCggInfoView(container, result) {
+function renderOp14SubstantiatedPanel(wrap, result, snap, theorems) {
+  const flows = Array.isArray(snap?.support_flows)
+    ? snap.support_flows
+    : (Array.isArray(snap?.unfolding_step?.support_flows) ? snap.unfolding_step.support_flows : []);
+  const thm1 = theorems.find((t) => t.name === 'thm_unfolding_step');
+  const thm3 = theorems.find((t) => t.name === 'thm_conditional_non_disturbance');
+  const thm4 = theorems.find((t) => t.name === 'thm_open_future_or_capture');
+
+  const flowDepleted = Boolean(
+    (Array.isArray(result.error_codes) && result.error_codes.includes('E-CGG-SUPPORT-FLOW-DEPLETED')) ||
+    result.refutation_witness?.branch === 'support_flow_depleted' ||
+    thm1?.branch === 'support_flow_depleted',
+  );
+  const hasFlowBudget = flowDepleted || flows.length > 0 || (typeof result.lean4 === 'string' && result.lean4.includes('FlowBudgetHolds'));
+
+  const distBranch = result.disturbance_branch ?? thm3?.branch ?? null;
+  const couplings = Array.isArray(snap?.couplings) ? snap.couplings : [];
+  const hasFiberMap = couplings.some((c) => (Array.isArray(c?.fiber_map) && c.fiber_map.length > 0) || (Array.isArray(c?.step_relation) && c.step_relation.length > 0));
+
+  const openBranch = result.open_future_branch ?? thm4?.branch ?? null;
+  const reqTargetBranch = snap?.target_branch ?? result.target_branch ?? null;
+
+  const indepGoalSha = result.independent_goal_sha256 ?? theorems[theorems.length - 1]?.independent_goal_sha256 ?? null;
+  const callerGoalSha = result.caller_goal_sha256 ?? theorems[theorems.length - 1]?.caller_goal_sha256 ?? null;
+  const callerGoalVerified = result.caller_goal_verified ?? theorems[theorems.length - 1]?.caller_goal_verified ?? null;
+  const goalOrigin = result.goal_origin ?? theorems[theorems.length - 1]?.goal_origin ?? null;
+
+  if (!hasFlowBudget && !distBranch && !hasFiberMap && !openBranch && !reqTargetBranch && !indepGoalSha && !callerGoalSha) {
+    return;
+  }
+
+  const card = el('div', { class: 'primer', 'data-panel': 'op14-substantiated' });
+  card.append(el('div', { class: 'viz-title' }, 'Op 14 Substantiated Witnesses & Goal Hash Provenance'));
+
+  const badges = el('div', { class: 'badges' });
+  if (hasFlowBudget) {
+    badges.append(el(
+      'span',
+      { class: flowDepleted ? 'badge bad' : 'badge ok' },
+      flowDepleted
+        ? 'FlowBudgetHolds: DEPLETED (support_flow_depleted)'
+        : 'FlowBudgetHolds: HOLDS (admissible)',
+    ));
+  }
+
+  if (distBranch === 'fiber_split_witness') {
+    badges.append(el('span', { class: 'badge bad' }, 'DynamicFiberSplit: WITNESSED (fiber_split_witness)'));
+  } else if (distBranch === 'zero_disturbance') {
+    badges.append(el('span', { class: 'badge ok' }, hasFiberMap ? 'DynamicFiberSplit: NONE (zero_disturbance)' : 'Coupling: zero_disturbance'));
+  } else if (distBranch && distBranch !== 'none') {
+    badges.append(el('span', { class: 'badge bad' }, `Coupling / DynamicFiberSplit: ${distBranch}`));
+  }
+
+  if (openBranch === 'open_future') {
+    badges.append(el('span', { class: 'badge ok' }, 'Thm 4: OpenFutureWitness (open_future)'));
+  } else if (openBranch === 'post_fixed_capture' || openBranch === 'capture') {
+    badges.append(el('span', { class: 'badge bad' }, `Thm 4: CaptureWitness (${openBranch})`));
+  }
+  if (reqTargetBranch) {
+    badges.append(el('span', { class: 'badge' }, `target_branch: ${reqTargetBranch}`));
+  }
+  card.append(badges);
+
+  if (flows.length) {
+    const flowGrid = el('div', { class: 'smt-grid' });
+    for (const f of flows) {
+      flowGrid.append(el(
+        'span',
+        { class: 'smt-cell' },
+        `support_flow[${f.locus ?? '?'}]: reserve ${f.reserve_before ?? 0} + supply ${f.supply ?? 0} vs draw ${f.draw ?? 0} + floor ${f.floor ?? 0}`,
+      ));
+    }
+    card.append(flowGrid);
+  }
+
+  if (hasFiberMap) {
+    const fiberGrid = el('div', { class: 'smt-grid' });
+    for (const c of couplings) {
+      const fm = Array.isArray(c?.fiber_map) ? c.fiber_map : [];
+      if (!fm.length) continue;
+      const obs = c?.observer ?? c?.observer_locus ?? 'obs';
+      const tgt = c?.observed ?? c?.observed_locus ?? 'tgt';
+      const pairs = fm.map((p) => (Array.isArray(p) ? `${p[0]}→${p[1]}` : String(p))).join(', ');
+      fiberGrid.append(el('span', { class: 'smt-cell' }, `fiber_map(${obs}→${tgt}): ${pairs}`));
+    }
+    if (fiberGrid.childElementCount > 0) card.append(fiberGrid);
+  }
+
+  if (indepGoalSha || callerGoalSha || goalOrigin) {
+    const hashGrid = el('div', { class: 'smt-grid' });
+    if (indepGoalSha) {
+      hashGrid.append(el('span', { class: 'smt-cell' }, `independent_goal_sha256: ${indepGoalSha}`));
+    }
+    hashGrid.append(el('span', { class: 'smt-cell' }, `caller_goal_sha256: ${callerGoalSha ?? 'none (independent only)'}`));
+    if (callerGoalVerified !== null) {
+      hashGrid.append(el('span', { class: 'smt-cell' }, `caller_goal_verified: ${String(Boolean(callerGoalVerified))}`));
+    }
+    if (goalOrigin) {
+      hashGrid.append(el('span', { class: 'smt-cell' }, `goal_origin: ${goalOrigin}`));
+    }
+    card.append(hashGrid);
+  }
+
+  wrap.append(card);
+}
+
+function renderCggInfoView(container, result, context = {}) {
   const wrap = el('div', { class: 'infoview' });
   wrap.append(makeThreeRegisterHeader(result));
 
@@ -716,11 +1296,11 @@ function renderCggInfoView(container, result) {
     el('span', { class: 'badge' }, `Stratum: ${result.stratum ?? '?'}${result.kernel_stratum ? ` → kernel ${result.kernel_stratum}` : ''}`),
   );
   const branch = result.open_future_branch ?? result.branch ?? result.trajectory_branch;
-  if (branch) {
+  if (branch && branch !== 'none') {
     badges.append(el('span', { class: branch === 'open_future' ? 'badge ok' : 'badge bad' }, `Branch: ${branch}`));
   }
   const distStatus = result.disturbance_branch ?? result.disturbance_status ?? result.coupling_status;
-  if (distStatus) {
+  if (distStatus && distStatus !== 'none') {
     badges.append(el('span', { class: distStatus === 'zero_disturbance' ? 'badge ok' : 'badge bad' }, `Coupling: ${distStatus}`));
   }
   if (result.dcert_len) badges.append(el('span', { class: 'badge ok' }, `DCERT: ${result.dcert_len} B`));
@@ -735,10 +1315,27 @@ function renderCggInfoView(container, result) {
   wrap.append(badges);
 
   if (result.cgg_op === 15) {
-    renderSppfFatesAndReadings(wrap, container, result);
+    renderSppfFatesAndReadings(wrap, container, result, context);
+    if (!result.trace) {
+      const replayBar = el('div', { class: 'badges' });
+      const replayBtn = el('button', { type: 'button', class: 'primary', 'data-cgg-trace': 'op15' }, 'Replay 语 → daoli-trace-v1 → Op 14');
+      replayBtn.addEventListener('click', () => {
+        emitUiEvent(container, 'daoli:cgg-replay-trace', {
+          text: result.text ?? result.input_snapshot?.text ?? '',
+          op15: result,
+        });
+      });
+      replayBar.append(replayBtn);
+      wrap.append(replayBar);
+    }
   }
 
   const theorems = normalizeTheoremEntries(result);
+  const snap = result.input_snapshot?.bundle ?? result.input_snapshot ?? result;
+  if (result.cgg_op === 14 || result.independent_goal_sha256 || result.caller_goal_sha256 || snap?.support_flows) {
+    renderOp14SubstantiatedPanel(wrap, result, snap, theorems);
+  }
+
   if (theorems.length) {
     wrap.append(el('div', { class: 'viz-title' }, 'Seeing the Way Unfolding Theorems (Op 14)'));
     const grid = el('div', { class: 'smt-grid' });
@@ -754,7 +1351,6 @@ function renderCggInfoView(container, result) {
     wrap.append(grid);
   }
 
-  const snap = result.input_snapshot?.bundle ?? result.input_snapshot ?? result;
   renderUnfoldingStateSvg(wrap, snap);
   if (snap?.trajectory) renderTrajectorySvg(wrap, snap.trajectory);
 
@@ -764,6 +1360,12 @@ function renderCggInfoView(container, result) {
     wrap.append(el('p', { class: 'viz-note' }, `依然未知 slots: ${result.unmapped_slots.join(' · ')}`));
   }
   if (result.error?.message) wrap.append(el('p', { class: 'viz-note' }, String(result.error.message)));
+  if (Array.isArray(result.errors) && result.errors.length) {
+    for (const err of result.errors) {
+      const msg = typeof err === 'string' ? err : `${err.code ?? 'ERROR'}: ${err.message ?? JSON.stringify(err)}`;
+      wrap.append(el('p', { class: 'viz-note' }, msg));
+    }
+  }
   if (result.refutation_witness) {
     wrap.append(el('p', { class: 'viz-note' }, `Refutation witness: ${typeof result.refutation_witness === 'string' ? result.refutation_witness : JSON.stringify(result.refutation_witness)}`));
   }
@@ -772,9 +1374,12 @@ function renderCggInfoView(container, result) {
 
   wrap.append(el('p', { class: 'viz-note' }, 'A kernel check covers the lowered term only; it never certifies the world the sentence speaks of (NEVER_CERTIFIED_BY_FINITE_LOGS).'));
   container.append(wrap);
+  if (result.trace?.schema === 'daoli-trace-v1') {
+    renderTraceLineageTimeline(container, result.trace);
+  }
 }
 
-export function renderVisual(container, tab, result) {
+export function renderVisual(container, tab, result, context = {}) {
   container.replaceChildren();
   if (!result || typeof result !== 'object') {
     container.hidden = true;
@@ -782,6 +1387,7 @@ export function renderVisual(container, tab, result) {
   }
   if (tab === 'elab') renderElabInfoView(container, result);
   else if (tab === 'dcert' || tab === 'dcert_export' || result.mode === 'dcert' || result.mode === 'dcert_export') renderDcertReceiptCard(container, result);
+  else if (tab === 'trace' || result.schema === 'daoli-trace-v1' || result.mode === 'trace') renderTraceLineageTimeline(container, result);
   else if (tab === 'guard' || result.mode === 'guard') renderGuardView(container, result);
   else if (tab === 'rosetta' || result.mode === 'rosetta') renderRosettaExplorer(container, result);
   else if (tab === 'referee' && result.model) renderModalGraph(container, result);
@@ -793,6 +1399,6 @@ export function renderVisual(container, tab, result) {
   }
   else if (tab === 'monitor') renderMonitorChart(container, result);
   else if (tab === 'smt') renderSmtTable(container, result);
-  else if (tab === 'cgg') renderCggInfoView(container, result);
+  else if (tab === 'cgg') renderCggInfoView(container, result, context);
   container.hidden = container.childElementCount === 0;
 }

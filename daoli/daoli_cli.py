@@ -21,6 +21,7 @@ premises and exact declaration provenance only; they NEVER certify real-world tr
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import importlib.util
 import json
 import sys
@@ -56,7 +57,20 @@ from .diagnostics import (  # noqa: E402
     collect_report_lean_anchors,
     evaluate_pipeline_spec,
 )
-from .alignment_bus import sanitize_no_floats, verify_via_wasm  # noqa: E402
+from .alignment_bus import (  # noqa: E402
+    TRACE_SCHEMA_VERSION,
+    format_trace_text,
+    normalize_trace_envelope,
+    sanitize_no_floats,
+    verify_trace_via_wasm,
+    verify_via_wasm,
+)
+from .object_lineage import (  # noqa: E402
+    WasmUnavailableError,
+    build_trace_from_spec,
+    trace_from_yu_prose,
+)
+from .full_picture_audit import audit_nexus_full  # noqa: E402
 
 try:  # optional sibling hook for verify_dcert_cmd if present
     from . import verify_dcert_cmd as _verify_dcert_mod
@@ -646,10 +660,33 @@ def _handle_guard(args: argparse.Namespace, repo_root: Path) -> int:
         print(f"Spec {path} must be a JSON object, got {type(data).__name__}", file=sys.stderr)
         return 2
 
+    if data.get("schema") == TRACE_SCHEMA_VERSION:
+        try:
+            payload = normalize_trace_envelope(data)
+            wasm_receipt: dict[str, Any] | None = None
+            if args.verify_wasm:
+                wasm_receipt = verify_trace_via_wasm(payload, repo_root=repo_root)
+                payload["wasm_verification"] = sanitize_no_floats(wasm_receipt, "wasm_verification")
+        except (KeyError, TypeError, ValueError) as exc:
+            print(f"Trace guard failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(format_trace_text(payload))
+            if wasm_receipt is not None:
+                op14_st = (wasm_receipt.get("op14_oracle") or {}).get("status", "UNKNOWN")
+                print(
+                    f"WASM Verification (wasm_available={wasm_receipt.get('wasm_available')}): "
+                    f"op14_oracle={op14_st}"
+                )
+        return 3 if payload["verdict"] in ("OBSTRUCTED", "REFUTED") else 0
+
     try:
         envelope = auto_observe(data)
         payload = envelope.to_dict()
-        wasm_receipt: dict[str, Any] | None = None
+        wasm_receipt = None
         if args.verify_wasm:
             wasm_receipt = verify_via_wasm(envelope, repo_root=repo_root)
             payload["wasm_verification"] = sanitize_no_floats(wasm_receipt, "wasm_verification")
@@ -668,6 +705,200 @@ def _handle_guard(args: argparse.Namespace, repo_root: Path) -> int:
                 f"op14_oracle={op14_st}"
             )
     return 3 if envelope.verdict in ("OBSTRUCTED", "REFUTED") else 0
+
+
+def _handle_trace(args: argparse.Namespace, repo_root: Path) -> int:
+    has_path = args.spec_path is not None
+    has_yu = args.yu is not None
+    if has_path == has_yu:
+        print(
+            "trace requires exactly one of <spec_or_trace.json> or --yu <chinese_text>",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        if has_yu:
+            env = trace_from_yu_prose(
+                args.yu,
+                verify_op14_wasm=bool(args.verify_wasm),
+                repo_root=repo_root,
+            )
+            payload = env.to_dict()
+        else:
+            path = Path(args.spec_path)
+            data = load_exact_json_file(path)
+            if not isinstance(data, dict):
+                print(
+                    f"Trace spec {path} must be a JSON object, got {type(data).__name__}",
+                    file=sys.stderr,
+                )
+                return 2
+            if data.get("schema") == TRACE_SCHEMA_VERSION:
+                payload = normalize_trace_envelope(data)
+            else:
+                payload = build_trace_from_spec(
+                    data,
+                    verify_wasm=bool(args.verify_wasm),
+                    repo_root=repo_root,
+                ).to_dict()
+
+        wasm_receipt: dict[str, Any] | None = None
+        if args.verify_wasm:
+            wasm_receipt = verify_trace_via_wasm(payload, repo_root=repo_root)
+            payload["wasm_verification"] = sanitize_no_floats(wasm_receipt, "wasm_verification")
+    except (
+        OSError,
+        json.JSONDecodeError,
+        WasmUnavailableError,
+        KeyError,
+        TypeError,
+        ValueError,
+    ) as exc:
+        print(f"Trace failed: {exc}", file=sys.stderr)
+        return 2
+
+    if args.as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(format_trace_text(payload))
+        if wasm_receipt is not None:
+            op14_st = (wasm_receipt.get("op14_oracle") or {}).get("status", "UNKNOWN")
+            print(
+                f"WASM Verification (wasm_available={wasm_receipt.get('wasm_available')}): "
+                f"op14_oracle={op14_st}"
+            )
+    return 3 if payload["verdict"] in ("OBSTRUCTED", "REFUTED") else 0
+
+
+def _inject_outcomes_defaults(spec: dict[str, Any], parent: dict[str, Any]) -> dict[str, Any]:
+    out = dict(spec)
+    if "floor" not in out and "cone_floor" not in out and "irreversible_gate" not in out:
+        if "irreversible_gate" in parent:
+            out["irreversible_gate"] = parent["irreversible_gate"]
+    if (
+        "worst_fiber_burden" not in out
+        and "max_fiber_burden" not in out
+        and "fiber_burdens" not in out
+        and "irreversible_gate" in parent
+        and "activation_gate" in parent
+    ):
+        floor_v = parent["irreversible_gate"]
+        act_v = parent["activation_gate"]
+        if isinstance(floor_v, (int, float, Fraction)) and isinstance(act_v, (int, float, Fraction)):
+            wfb = act_v - floor_v
+            if wfb >= 0:
+                out["worst_fiber_burden"] = wfb
+    return out
+
+
+def _summarize_nexus_batch(items: list[dict[str, Any]]) -> dict[str, Any]:
+    any_obs = any(r["verdict"] == "OBSTRUCTED" for r in items)
+    any_pass = any(r["verdict"] == "PASS_IN_FINITE_WINDOW" for r in items)
+    return {
+        "verdict": "OBSTRUCTED" if any_obs else ("PASS_IN_FINITE_WINDOW" if any_pass else "UNOBSERVED_FIELDS"),
+        "total_cases": len(items),
+        "obstructed_count": sum(1 for r in items if r["verdict"] == "OBSTRUCTED"),
+        "cases": items,
+        "orientation_status": items[0]["orientation_status"] if items else "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+        "eternal_certification": items[0]["eternal_certification"] if items else "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "certifies_good_sheng": False,
+    }
+
+
+def _format_nexus_text(payload: dict[str, Any]) -> str:
+    if "cases" in payload:
+        lines = [
+            f"Nexus Audit Batch: verdict={payload['verdict']} ({payload['obstructed_count']}/{payload['total_cases']} obstructed)",
+            f"Orientation: {payload['orientation_status']} | Certification: {payload['eternal_certification']}",
+        ]
+        for case in payload["cases"]:
+            cone = case["two_wall_cone"]
+            bip = case["bipolar_balance"]
+            lines.append(
+                f"  - {case.get('regime')}: verdict={case['verdict']}, cone={cone['cone_status']}, "
+                f"headroom={cone['cone_headroom_exact']}, bipolar={bip['bipolar_status']}, "
+                f"seams={case['seams']['flagged_seams']}"
+            )
+        return "\n".join(lines)
+    cone = payload["two_wall_cone"]
+    bip = payload["bipolar_balance"]
+    return "\n".join([
+        f"Nexus Audit ({payload.get('regime') or 'spec'}): verdict={payload['verdict']}",
+        f"  two_wall_cone: {cone['cone_status']} (headroom={cone['cone_headroom_exact']}, left={cone['left_wall_breached']}, right={cone['right_wall_breached']})",
+        f"  bipolar_balance: {bip['bipolar_status']}",
+        f"  seams: {payload['seams']['overall_seam_status']} (flagged={payload['seams']['flagged_seams']})",
+        f"  firewalls: orientation={payload['orientation_status']} | cert={payload['eternal_certification']}",
+    ])
+
+
+def _handle_nexus(args: argparse.Namespace, repo_root: Path) -> int:
+    subcmd = args.nexus_cmd
+    if subcmd == "check":
+        path = Path(args.spec_path)
+        try:
+            data = load_exact_json_file(path)
+            if not isinstance(data, dict):
+                raise ValueError(f"Spec {path} must be a JSON object, got {type(data).__name__}")
+            if isinstance(data.get("outcomes"), dict):
+                items: list[dict[str, Any]] = []
+                for name, item in sorted(data["outcomes"].items()):
+                    if not isinstance(item, dict):
+                        raise ValueError(f"Outcome {name!r} must be a JSON object")
+                    enriched = _inject_outcomes_defaults(item, data)
+                    enriched.setdefault("regime", name)
+                    items.append(audit_nexus_full(enriched))
+                payload = _summarize_nexus_batch(items)
+            elif isinstance(data.get("cases"), list):
+                items = []
+                for idx, item in enumerate(data["cases"]):
+                    if not isinstance(item, dict):
+                        raise ValueError(f"Case[{idx}] must be a JSON object")
+                    enriched = dict(item)
+                    enriched.setdefault("regime", f"case_{idx}")
+                    items.append(audit_nexus_full(enriched))
+                payload = _summarize_nexus_batch(items)
+            else:
+                payload = audit_nexus_full(data)
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+            print(f"Nexus check failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(_format_nexus_text(payload))
+        return 3 if payload["verdict"] == "OBSTRUCTED" else 0
+
+    if subcmd == "audit-real":
+        script_path = repo_root / "experiments" / "structural-recurrence-boundary-trial" / "real_nexus_audit.py"
+        if not script_path.is_file():
+            print(f"Missing empirical auditor script: {script_path}", file=sys.stderr)
+            return 2
+        try:
+            mod = _load_script_module("_daoli_cli_real_nexus_audit", script_path)
+            report = mod.run_real_nexus_audit(repo_root)
+            if args.write:
+                out_dir = script_path.parent
+                (out_dir / "REAL-NEXUS-AUDIT.json").write_text(
+                    json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                    encoding="utf-8",
+                )
+                (out_dir / "REAL-NEXUS-AUDIT.md").write_text(
+                    mod.format_real_nexus_report_md(report),
+                    encoding="utf-8",
+                )
+        except (OSError, ImportError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            print(f"Nexus real-system audit failed: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(mod.format_real_nexus_text(report))
+        return 0
+
+    return 2
 
 
 def _register_optional_verify_dcert(sub: argparse._SubParsersAction) -> None:
@@ -720,6 +951,32 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_guard.add_argument("--json", action="store_true", dest="as_json", help="Emit daoli-obs-v1 JSON output.")
 
+    p_trace = sub.add_parser(
+        "trace",
+        help="Run or verify an ObservableObject/StepLedger (daoli-trace-v1) trajectory from JSON or --yu prose.",
+        description=(
+            "Exit codes: 0 verdict PASS_IN_FINITE_WINDOW or UNDECIDED, "
+            "3 verdict OBSTRUCTED or REFUTED, 2 invalid input, Firewall 2 violation, or missing WASM."
+        ),
+    )
+    p_trace.add_argument(
+        "spec_path",
+        nargs="?",
+        default=None,
+        help="Path to daoli-trace-v1 JSON or programmatic trace spec JSON.",
+    )
+    p_trace.add_argument(
+        "--yu",
+        default=None,
+        help="Natural Chinese unfolding prose compiled via daoli-cgg Op 15 into daoli-trace-v1.",
+    )
+    p_trace.add_argument(
+        "--verify-wasm",
+        action="store_true",
+        help="Verify multi-step Op 14 bundle via daoli-cgg WASM.",
+    )
+    p_trace.add_argument("--json", action="store_true", dest="as_json", help="Emit daoli-trace-v1 JSON output.")
+
     _register_optional_verify_dcert(sub)
 
     p_diag = sub.add_parser(
@@ -763,6 +1020,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_col_guide.add_argument("--spec", help="Optional custom `colearning_audit` JSON spec to foreground in the guide.")
     p_col_guide.add_argument("--verify-lean", action="store_true", help="Attach live SHA-256 Lean receipt table.")
     p_col_guide.add_argument("--out", help="Write generated Markdown to file path instead of stdout.")
+
+    p_nexus = sub.add_parser(
+        "nexus",
+        help="Exact-rational NX2 two-wall cone + bipolar nexus + seam diagnostics and real-system audit.",
+    )
+    nexus_sub = p_nexus.add_subparsers(dest="nexus_cmd", required=True)
+
+    p_nexus_chk = nexus_sub.add_parser(
+        "check",
+        help="Audit a JSON trajectory/cone spec (single dict, `outcomes` map, or `cases` list).",
+        description="Exit codes: 0 PASS_IN_FINITE_WINDOW/UNOBSERVED_FIELDS, 3 OBSTRUCTED, 2 bad input.",
+    )
+    p_nexus_chk.add_argument("spec_path", help="Path to JSON trajectory/cone specification file.")
+    p_nexus_chk.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_nexus_real = nexus_sub.add_parser(
+        "audit-real",
+        help="Run deterministic NX4 empirical audit across controlled + real LLM/repo artifacts.",
+    )
+    p_nexus_real.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    p_nexus_real.add_argument(
+        "--write",
+        action="store_true",
+        help="Write REAL-NEXUS-AUDIT.json and REAL-NEXUS-AUDIT.md under experiments/structural-recurrence-boundary-trial/.",
+    )
 
     add_prc_commands(sub)
     add_zh_compiler_commands(sub)
@@ -886,10 +1168,14 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return _handle_check(args, repo_root)
     if args.command == "guard":
         return _handle_guard(args, repo_root)
+    if args.command == "trace":
+        return _handle_trace(args, repo_root)
     if args.command == "diagnose":
         return _handle_diagnose(args, repo_root)
     if args.command == "colearning":
         return _handle_colearning(args, repo_root)
+    if args.command == "nexus":
+        return _handle_nexus(args, repo_root)
     if _verify_dcert_mod is not None:
         runner = getattr(_verify_dcert_mod, "run_verify_dcert_command", None) or getattr(
             _verify_dcert_mod, "verify_dcert_cmd", None

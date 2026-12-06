@@ -311,6 +311,12 @@ fn reconstruct_cell(
             offer_tags.insert(tag.clone());
         }
         let mut extra_meta = Vec::new();
+        if let Some(ref rf) = m.role_frame {
+            extra_meta.push((String::from("role_frame"), rf.clone()));
+        }
+        if let Some(ref prov) = m.provenance {
+            extra_meta.push((String::from("provenance"), Value::from(prov.as_str())));
+        }
         let mut leaf_args = Vec::new();
         let mut leaf_roles = Vec::new();
         if m.glyph == "生生" {

@@ -102,6 +102,7 @@ fn native_lowering_to_op14_verifies_open_future_and_lean4_export() {
         loci: vec![tgt, obs, unrelated],
         couplings: vec![coupling],
         step: TrajectoryStep::new("开", vec![String::from("tgt")], "unrelated"),
+        steps: Vec::new(),
         trajectory: TrajectoryGraph {
             nodes: vec![
                 String::from("q0"),
@@ -166,6 +167,7 @@ fn native_lowering_to_op14_verifies_post_fixed_capture() {
         ],
         couplings: vec![CouplingEdge::classical("obs", "sys")],
         step,
+        steps: Vec::new(),
         trajectory: TrajectoryGraph {
             nodes: vec![
                 String::from("q0"),
@@ -214,6 +216,7 @@ fn native_lowering_to_op14_rejects_backaction_preserves_rule2_and_enforces_fw2()
         loci: vec![LocusState::new("sys"), LocusState::new("obs")],
         couplings: vec![perf_coupling],
         step: TrajectoryStep::new("观", vec![String::from("sys")], "aside"),
+        steps: Vec::new(),
         trajectory: TrajectoryGraph {
             nodes: vec![String::from("q0")],
             initial: String::from("q0"),
@@ -266,6 +269,7 @@ fn native_sequence_lowering_distinguishes_open_future_and_capture_sequences() {
     let open_resp = invoke_op14_json(&open_json);
     assert_eq!(open_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{open_resp:?}");
     assert_eq!(open_resp.str("open_future_branch"), Some("open_future"));
+    assert_eq!(open_resp.get("steps_folded").and_then(|v| v.as_u64()), Some(3));
 
     let capture_json = lower_sequence_to_op14_json(
         &["闭", "锁"],
@@ -280,6 +284,7 @@ fn native_sequence_lowering_distinguishes_open_future_and_capture_sequences() {
     let cap_resp = invoke_op14_json(&capture_json);
     assert_eq!(cap_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{cap_resp:?}");
     assert_eq!(cap_resp.str("open_future_branch"), Some("post_fixed_capture"));
+    assert_eq!(cap_resp.get("steps_folded").and_then(|v| v.as_u64()), Some(2));
 
     // Over-limit verb sequence fails closed with E-CGG-WALL4-UNBOUNDED
     let long_verbs = ["开"; 65];
@@ -321,4 +326,81 @@ fn lower_verb_sequence_to_ir_63_closing_verbs_never_violates_validate_bounds() {
             assert_eq!(diag.code, "E-CGG-WALL4-UNBOUNDED");
         }
     }
+}
+
+#[test]
+fn multi_step_trajectory_ir_preserves_per_step_coupling_mutation_and_reserve_history() {
+    let mut s0 = TrajectoryStep::new("观", vec![String::from("tgt")], "unrelated");
+    s0.step_index = Some(0);
+    s0.reserve_before = Some(ExactRational::new(3, 2).unwrap());
+    s0.reserve_after = Some(ExactRational::new(5, 4).unwrap());
+    s0.floor = Some(ExactRational::new(1, 2).unwrap());
+
+    let mut s1 = TrajectoryStep::new("闭", vec![String::from("tgt")], "unrelated");
+    s1.step_index = Some(1);
+    s1.reserve_before = Some(ExactRational::new(5, 4).unwrap());
+    s1.reserve_after = Some(ExactRational::new(1, 4).unwrap());
+    s1.floor = Some(ExactRational::new(1, 2).unwrap());
+    assert!(s1.reserve_after.unwrap().is_lt(s1.floor.unwrap()));
+
+    let ir_depleted = UnfoldingTrajectoryIR {
+        stratum: Stratum::S1,
+        lean_anchors: vec![String::from("Becoming.Kernel.Modal")],
+        unmapped_slots: Vec::new(),
+        export_lean: false,
+        claim_non_disturbance: true,
+        unbounded: false,
+        theorem_targets: vec![
+            String::from("thm_unfolding_step"),
+            String::from("thm_uncoupled_invariance"),
+            String::from("thm_conditional_non_disturbance"),
+            String::from("thm_open_future_or_capture"),
+        ],
+        loci: vec![
+            LocusState::new("tgt"),
+            LocusState::new("obs"),
+            LocusState::new("unrelated"),
+        ],
+        couplings: vec![CouplingEdge::classical("obs", "tgt")],
+        step: s1.clone(),
+        steps: vec![s0.clone(), s1],
+        trajectory: TrajectoryGraph {
+            nodes: vec![String::from("q0"), String::from("q1")],
+            initial: String::from("q0"),
+            transitions: vec![
+                (String::from("q0"), String::from("q1")),
+                (String::from("q1"), String::from("q1")),
+            ],
+            viable_nodes: vec![String::from("q1")],
+            captured_basin: Vec::new(),
+        },
+    };
+    let dep_resp = ir_depleted.verify_via_op14();
+    assert_eq!(dep_resp.get("ok").and_then(|v| v.as_bool()), Some(false), "{dep_resp:?}");
+    assert_eq!(dep_resp.str("status"), Some("REJECTED_RESERVE_DEPLETED"));
+    assert_eq!(dep_resp.get("failing_step_index").and_then(|v| v.as_u64()), Some(1));
+    assert_eq!(dep_resp.get("reserve_depleted").and_then(|v| v.as_bool()), Some(true));
+
+    // With explicit `captured_basin`, Op 14 verifies `post_fixed_capture` in `daoli-kernel`!
+    let mut ir_captured = ir_depleted;
+    ir_captured.trajectory = TrajectoryGraph {
+        nodes: vec![
+            String::from("q0"),
+            String::from("q1"),
+            String::from("q_viable"),
+        ],
+        initial: String::from("q0"),
+        transitions: vec![
+            (String::from("q0"), String::from("q1")),
+            (String::from("q1"), String::from("q0")),
+            (String::from("q_viable"), String::from("q_viable")),
+        ],
+        viable_nodes: vec![String::from("q_viable")],
+        captured_basin: vec![String::from("q0"), String::from("q1")],
+    };
+    let cap_resp = ir_captured.verify_via_op14();
+    assert_eq!(cap_resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{cap_resp:?}");
+    assert_eq!(cap_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"));
+    assert_eq!(cap_resp.str("open_future_branch"), Some("post_fixed_capture"));
+    assert_eq!(cap_resp.get("reserve_depleted").and_then(|v| v.as_bool()), Some(true));
 }

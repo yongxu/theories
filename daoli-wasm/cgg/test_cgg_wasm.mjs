@@ -603,6 +603,154 @@ assert.equal(r14BadSha.ok, false);
 assert.equal(r14BadSha.status, 'KERNEL_REJECTED');
 assert.equal(r14BadSha.error.code, 'E-CERT-ROOT-MISMATCH');
 
+// Op 14 Substantiation (PRC11): Thm 1 support_flows, Thm 3 fiber_map table, Thm 4 target_branch, P2 goal hashes
+assert.equal(r14Ok.independent_goal_sha256, r14Ok.goal_sha256);
+assert.equal(r14Ok.caller_goal_sha256, undefined);
+assert.equal(r14Caller.independent_goal_sha256, r14Ok.independent_goal_sha256);
+assert.equal(r14Caller.goal_sha256, r14Caller.independent_goal_sha256);
+assert.equal(r14Caller.caller_goal_sha256, r14Ok.independent_goal_sha256);
+assert.equal(r14Caller.caller_goal_verified, true);
+
+// Thm 1 support_flows: pass + depleted + tampered draw/floor rejected + E-CGG-LIMIT
+const op14FlowsPass = {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  emit_goal_dcert: true,
+  theorem_targets: ['thm_unfolding_step'],
+  loci: [{ id: 'soil' }, { id: 'water' }],
+  support_flows: [
+    { locus: 'soil', reserve_before: '3/2', supply: '1/3', draw: '5/6', floor: 1 },
+    { locus: 'water', reserve_before: 2, supply: '1/2', draw: '3/2', floor: '1/2' },
+  ],
+  unfolding_step: { verb: '生', preconditions_hold: true, expected_step_admissible: true },
+};
+const r14FlowOk = callOp(14, op14FlowsPass);
+assert.equal(r14FlowOk.ok, true);
+assert.equal(r14FlowOk.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14FlowOk.theorems[0].branch, 'admissible');
+
+const r14FlowDepleted = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [{ locus: 'soil', reserve_before: '1/2', supply: '1/3', draw: '2/3', floor: '1/2' }],
+});
+assert.equal(r14FlowDepleted.ok, false);
+assert.equal(r14FlowDepleted.status, 'KERNEL_REJECTED');
+assert.deepEqual(r14FlowDepleted.error_codes, ['E-CGG-SUPPORT-FLOW-DEPLETED']);
+assert.equal(r14FlowDepleted.refutation_witness.branch, 'support_flow_depleted');
+
+const r14FlowTamperGoal = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [
+    { locus: 'soil', reserve_before: '3/2', supply: '1/2', draw: '5/6', floor: 1 },
+    { locus: 'water', reserve_before: 2, supply: '1/2', draw: '3/2', floor: '1/2' },
+  ],
+});
+assert.equal(r14FlowTamperGoal.ok, true);
+const r14FlowSwapped = callOp(14, {
+  ...op14FlowsPass,
+  emit_goal_dcert: false,
+  goal_dcert: r14FlowTamperGoal.goal_dcert,
+});
+assert.equal(r14FlowSwapped.ok, false);
+assert.equal(r14FlowSwapped.status, 'KERNEL_REJECTED');
+assert.equal(r14FlowSwapped.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14FlowLimit = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [{ locus: 'soil', reserve_before: '1/257', supply: 1, draw: 0, floor: 0 }],
+});
+assert.equal(r14FlowLimit.ok, false);
+assert.equal(r14FlowLimit.error.code, 'E-CGG-LIMIT');
+
+// Thm 3 fiber_map state/observation table: clean + FiberSplit witness + tampered fiber_map rejected
+const op14FiberClean = {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  emit_goal_dcert: true,
+  claim_non_disturbance: true,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  loci: [{ id: 'tgt' }],
+  couplings: [{
+    observer: 'obs',
+    observed: 'tgt',
+    fiber_map: [['s0', 'o0'], ['s1', 'o1']],
+    step_relation: [['s0', 's0'], ['s1', 's1']],
+    disturbance: [],
+  }],
+};
+const r14FiberOk = callOp(14, op14FiberClean);
+assert.equal(r14FiberOk.ok, true);
+assert.equal(r14FiberOk.disturbance_branch, 'zero_disturbance');
+
+const op14FiberSplit = {
+  ...op14FiberClean,
+  claim_non_disturbance: false,
+  couplings: [{
+    observer: 'obs',
+    observed: 'tgt',
+    fiber_map: [['s0', 'o_same'], ['s1', 'o_same'], ['s2', 'o_diff']],
+    step_relation: [['s0', 's0'], ['s1', 's2'], ['s2', 's2']],
+    disturbance: [],
+  }],
+};
+const r14SplitOk = callOp(14, op14FiberSplit);
+assert.equal(r14SplitOk.ok, true);
+assert.equal(r14SplitOk.disturbance_branch, 'fiber_split_witness');
+
+const r14FiberTampered = callOp(14, {
+  ...op14FiberClean,
+  emit_goal_dcert: false,
+  goal_dcert: r14SplitOk.goal_dcert,
+});
+assert.equal(r14FiberTampered.ok, false);
+assert.equal(r14FiberTampered.status, 'KERNEL_REJECTED');
+assert.equal(r14FiberTampered.error.code, 'E-CERT-ROOT-MISMATCH');
+
+// Thm 4 target_branch constructive separation & cross-branch rejection
+const r14OpenBranch = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'open_future',
+});
+assert.equal(r14OpenBranch.ok, true);
+assert.equal(r14OpenBranch.open_future_branch, 'open_future');
+
+const r14CapBranch = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'capture',
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: ['q0', 'q1'],
+  },
+});
+assert.equal(r14CapBranch.ok, true);
+assert.equal(r14CapBranch.open_future_branch, 'post_fixed_capture');
+
+const r14CrossBranch = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'open_future',
+  goal_dcert: r14CapBranch.goal_dcert,
+});
+assert.equal(r14CrossBranch.ok, false);
+assert.equal(r14CrossBranch.status, 'KERNEL_REJECTED');
+assert.equal(r14CrossBranch.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14WrongTargetBranch = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'capture',
+});
+assert.equal(r14WrongTargetBranch.ok, false);
+assert.equal(r14WrongTargetBranch.status, 'KERNEL_REJECTED');
+assert.deepEqual(r14WrongTargetBranch.error_codes, ['E-CGG-TRAJECTORY-REJECTED']);
+
 // Op 15 Hardening (Consultation #3 P0/P1 triggers inside WASM: <50ms, 0 traps)
 for (const [label, text] of [
   ['sent_2000', '甲。'.repeat(2000)],
@@ -658,4 +806,128 @@ assert.equal(r15Proj.projected_triggered, true);
 assert.equal(r15Proj.fate, 'PROJECTED');
 assert.equal(r15Proj.parse_count_saturated, false);
 
+// #130 regressions: FW2 overlay/Wen-prelude/X者Y也 downgrade rejection, UNMAPPED_YET preservation, unknown prelude token
+for (const [label, payload] of [
+  ['custom_s1', { text: '律推义', lexicon_overlay: { custom_entries: [{ glyph: '义', stratum: 'S1' }] } }],
+  ['custom_omit', { text: '律推义', lexicon_overlay: { custom_entries: [{ glyph: '义' }] } }],
+  ['wen_yi', { text: '[S1 CARRIER] 义者，物也。\n律推义。' }],
+  ['wen_ss', { text: '[S1 CARRIER] 生生者，物也。\n律推生生。' }],
+  ['def_yi', { text: '义者，愿也。\n律推义。' }],
+  ['str_anchor', { text: '仁', lexicon_overlay: { custom_entries: [{ glyph: '仁', stratum: 'S3', lean_anchors: 'Becoming.Fake' }] } }],
+]) {
+  const r = callOp(15, payload);
+  assert.equal(r.ok, false, label);
+  assert.equal(r.status, 'REJECTED_FW2', label);
+  assert.equal(r.kernel_admissible, false, label);
+  assert.ok(Array.isArray(r.error_codes) && r.error_codes.includes('E-FW2-SMUGGLE'), label);
+}
+
+const r15UnmappedWen = callOp(15, { text: '[S2 UNMAPPED_YET] 鲲者，物也。\n甲观鲲。' });
+assert.equal(r15UnmappedWen.has_open_locus, true);
+assert.equal(r15UnmappedWen.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r15UnmappedWen.kernel_admissible, false);
+assert.ok(r15UnmappedWen.unmapped_glyphs.includes('鲲'));
+
+const r15BadHdr = callOp(15, { text: '[S2 VERB_ACTION BOGUS] 鲲者，物也。\n甲观鲲。' });
+assert.equal(r15BadHdr.ok, false);
+assert.equal(r15BadHdr.error?.code, 'E-CGG-SYNTAX');
+
+// M2: Multi-step Op 14 folding (pass, fail-closed step, reserve drain -> REJECTED_RESERVE_DEPLETED vs post_fixed_capture, Rule 2, FW2)
+const r14MultiOk = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  lean_anchors: ['Becoming.Kernel.Modal', 'OperationalSpace'],
+  emit_goal_dcert: true,
+  claim_non_disturbance: true,
+  loci: [
+    { id: 'tgt', kind: 'entity' },
+    { id: 'obs', kind: 'observer' },
+    { id: 'unrelated', kind: 'entity' },
+  ],
+  couplings: [{ observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [] }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '3/2', reserve_after: '5/4', floor: '1/2' },
+    { step_index: 1, verb: '开', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '5/4', reserve_after: '1/1', floor: '1/2' },
+    { step_index: 2, verb: '养', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_before: '1/1', reserve_after: '3/4', floor: '1/2' },
+  ],
+});
+assert.equal(r14MultiOk.ok, true);
+assert.equal(r14MultiOk.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14MultiOk.kernel_verified, true);
+assert.equal(r14MultiOk.steps_folded, 3);
+assert.equal(r14MultiOk.total_steps, 3);
+assert.equal(r14MultiOk.reserve_depleted, false);
+assert.equal(r14MultiOk.step_verdicts.length, 3);
+assert.equal(r14MultiOk.open_future_branch, 'open_future');
+
+const r14MultiDepletedOpen = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  loci: [{ id: 'tgt' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '养', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1000000000000000001/2000000000000000000', floor: '1/2' },
+    { step_index: 1, verb: '耗', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '999999999999999999/2000000000000000000', floor: '1/2' },
+  ],
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q2'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: [],
+  },
+});
+assert.equal(r14MultiDepletedOpen.ok, false);
+assert.equal(r14MultiDepletedOpen.status, 'REJECTED_RESERVE_DEPLETED');
+assert.deepEqual(r14MultiDepletedOpen.error_codes, ['E-CGG-RESERVE-DEPLETED']);
+assert.equal(r14MultiDepletedOpen.reserve_depleted, true);
+assert.equal(r14MultiDepletedOpen.failing_step_index, 1);
+
+const r14MultiDepletedCap = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  loci: [{ id: 'tgt' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1/2', floor: '1/2' },
+    { step_index: 1, verb: '锁', mutated_loci: ['tgt'], observed_locus: 'unrelated', reserve_after: '1/4', floor: '1/2' },
+  ],
+  trajectory: {
+    nodes: ['q0', 'q1', 'q_viable'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ['q_viable', 'q_viable']],
+    viable_nodes: ['q_viable'],
+    captured_basin: ['q0', 'q1'],
+  },
+});
+assert.equal(r14MultiDepletedCap.ok, true);
+assert.equal(r14MultiCapStatus(r14MultiDepletedCap), 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14MultiDepletedCap.reserve_depleted, true);
+assert.equal(r14MultiDepletedCap.open_future_branch, 'post_fixed_capture');
+
+const r14MultiBackaction = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  claim_non_disturbance: true,
+  loci: [{ id: 'tgt' }, { id: 'obs' }, { id: 'unrelated' }],
+  steps: [
+    { step_index: 0, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', couplings: [{ observer: 'obs', observed: 'tgt', disturbance: [] }] },
+    { step_index: 1, verb: '观', mutated_loci: ['tgt'], observed_locus: 'unrelated', couplings: [{ observer: 'obs', observed: 'tgt', disturbance: [['drift', '-1/3']] }] },
+  ],
+});
+assert.equal(r14MultiBackaction.ok, false);
+assert.equal(r14MultiBackaction.status, 'REJECTED_BACKACTION_PRESENT');
+assert.equal(r14MultiBackaction.failing_step_index, 1);
+assert.equal(r14MultiBackaction.refutation_witness.branch, 'backaction_refuted');
+
+const r14MultiRule2 = callOp(14, {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  steps: [{ verb: '观' }, { verb: '依然未知' }],
+});
+assert.equal(r14MultiRule2.ok, true);
+assert.equal(r14MultiRule2.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r14MultiRule2.kernel_verified, false);
+
+function r14MultiCapStatus(r) {
+  return r.status;
+}
 console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..15 + E2/E4/E5/F5 + Op14/Op15 hardened passed)`);

@@ -94,11 +94,6 @@ srcDir = "real-dynamics"
 roots = ["RealDynamics"]
 
 [[lean_lib]]
-name = "FiniteProbKrylov"
-srcDir = "finite-prob-krylov"
-roots = ["FiniteProbKrylov"]
-
-[[lean_lib]]
 name = "AlignmentReals"
 srcDir = "alignment-reals"
 roots = ["AlignmentReals"]
@@ -107,11 +102,6 @@ roots = ["AlignmentReals"]
 name = "RegimeReals"
 srcDir = "regime"
 roots = ["RegimeReals"]
-
-[[lean_lib]]
-name = "ObservationalFidelity"
-srcDir = "observational-fidelity"
-roots = ["ObservationalFidelity"]
 
 [[lean_lib]]
 name = "SurvivalDistinguishability"
@@ -166,11 +156,6 @@ srcDir = "quantum-multi-body"
 roots = ["QuantumMultiBody"]
 
 [[lean_lib]]
-name = "LayerJoins"
-srcDir = "layer-joins"
-roots = ["LayerJoins"]
-
-[[lean_lib]]
 name = "UniversalKernel"
 srcDir = "universal-kernel"
 roots = ["UniversalKernel"]
@@ -188,11 +173,6 @@ srcDir = "constructive-synthesis"
 roots = ["ConstructiveSynthesis"]
 
 # --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
-
-[[lean_lib]]
-name = "PassThrough"
-srcDir = "pass-through"
-roots = ["PassThrough"]
 
 [[lean_lib]]
 name = "GenerativeViability"
@@ -609,3 +589,33 @@ roots = ["AestheticMirrorHA4"]
 name = "Tier1UnifiedSpine"
 srcDir = "tier1-unified-spine"
 roots = ["Tier1UnifiedSpine"]
+
+[[lean_lib]]
+name = "InstitutionalDynamics"
+srcDir = "institutional-dynamics"
+roots = ["InstitutionalDynamics"]
+
+[[lean_lib]]
+name = "ContinuousConceptEmergence"
+srcDir = "continuous-concept-emergence"
+roots = ["ContinuousConceptEmergence"]
+
+[[lean_lib]]
+name = "WorldModelLanguage"
+srcDir = "world-model-language"
+roots = ["WorldModelLanguage"]
+
+[[lean_lib]]
+name = "AlignmentLimits"
+srcDir = "alignment-limits"
+roots = ["AlignmentLimits"]
+
+[[lean_lib]]
+name = "QuantumFrontierFoundations"
+srcDir = "quantum-frontier-foundations"
+roots = ["QuantumFrontierFoundations"]
+
+[[lean_lib]]
+name = "BipolarOpenTower"
+srcDir = "bipolar-open-tower"
+roots = ["BipolarOpenTower"]

@@ -64,7 +64,7 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 - related, not a proved adapter: [non-possessive-support](non-possessive-support.md). Extends GenerativeViability with zero-axiom L1 NonPossessiveSupport for non-possessive dyadic and collective care dynamics and symmetric careFieldGate.
 - related, not a proved adapter: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). closedLoopKeepsFloorAndSplits_phaseSys is an inhabited statement of the form Becoming.dynamicsLaw_cannot_entail_unrestricted takes; no theorem of this package applies the schema any more.
 
-**Used by:** [non-possessive-support](non-possessive-support.md) · [open-concern](open-concern.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [reserve-coupled-reading](reserve-coupled-reading.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
+**Used by:** [non-possessive-support](non-possessive-support.md) · [open-concern](open-concern.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [reserve-coupled-reading](reserve-coupled-reading.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md) · [structural-recurrence-and-dynamical-nexus-laws](structural-recurrence-and-dynamical-nexus-laws.md)
 
 <a id="sources--来源"></a>
 ### Sources

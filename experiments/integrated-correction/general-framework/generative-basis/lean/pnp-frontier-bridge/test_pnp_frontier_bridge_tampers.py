@@ -123,6 +123,33 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
         self.assertTrue(src_path.exists())
         checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
 
+    def test_05c_superlinear_wire_tc0_module_registered_and_scanned(self) -> None:
+        mods = [spec["mod"] for spec in checker.MODULE_SPECS]
+        self.assertIn("PnPFrontierBridge.SuperlinearWireTC0FastCAPP", mods)
+        self.assertLess(
+            mods.index("PnPFrontierBridge.WhiteBoxTC0FastCAPP"),
+            mods.index("PnPFrontierBridge.SuperlinearWireTC0FastCAPP"),
+        )
+        self.assertLess(
+            mods.index("PnPFrontierBridge.SuperlinearWireTC0FastCAPP"),
+            mods.index("PnPFrontierBridge"),
+        )
+        spec = next(s for s in checker.MODULE_SPECS if s["mod"] == "PnPFrontierBridge.SuperlinearWireTC0FastCAPP")
+        self.assertEqual(spec["layer"], "L2")
+        for expected_thm in (
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_sat_soundness",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_separation",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_arbitrary_weights_nine_eighths",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0",
+        ):
+            self.assertIn(expected_thm, spec["expected"])
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.exists())
+        checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
+
     @unittest.skipIf(STATIC_ONLY or os.environ.get("EXACT_LEAN") == "0", "Skipped in static-only / EXACT_LEAN=0 mode")
     def test_06_rejects_propext_leak_in_l1_via_kernel(self) -> None:
         with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
@@ -154,6 +181,21 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
                     allowed_compiler=frozenset({"propext"}),
                     forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
                     expected_theorems=frozenset({"onlyOne", "exponential_hardware_forces_radius_wall"}),
+                )
+
+    @unittest.skipIf(STATIC_ONLY or os.environ.get("EXACT_LEAN") == "0", "Skipped in static-only / EXACT_LEAN=0 mode")
+    def test_08_rejects_missing_superlinear_theorem_via_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingSuperlinear.lean"
+            p.write_text("theorem stub : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*wall_1b2_low_rank_forced_full_rank"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingSuperlinear",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"stub", "wall_1b2_low_rank_forced_full_rank"}),
                 )
 
 

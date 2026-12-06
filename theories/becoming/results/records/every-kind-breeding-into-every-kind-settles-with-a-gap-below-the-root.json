@@ -188,7 +188,7 @@
         "conditions": {
           "en": "Nonnegative entries and rows summing to one."
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
       }
     }
   ],
@@ -286,12 +286,6 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "role": "proof",
-      "sha256": "3177e4f5d3036c73db0b2d61c0dd24299d27f3b565ec48eb85fc1af96fc87cd0",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
       "sha256": "c401f7f3c8f1902b4c866f4dbae2114e0857bbf054fe083b588115557d169a94",
@@ -307,12 +301,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
       "sha256": "8faf172415858836b44279c661d4382b3036c3aadd71c35cc37a79282516ec22",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "role": "receipt",
-      "sha256": "a144d4511c27cc1703e9e3ddeada6b2324c9d100937f5f199027f11985f616ce",
       "declarations": []
     },
     {
@@ -366,13 +354,6 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "sha256_pointer": "/source_sha256/Representation",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "sha256_pointer": "/source_sha256/ObservationalFidelity",
       "success_pointer": "/status",
       "success_value": "passed"
     },

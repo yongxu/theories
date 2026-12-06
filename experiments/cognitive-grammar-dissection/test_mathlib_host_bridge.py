@@ -13,7 +13,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mathlib_host_bridge as mhb
 
 
+def _can_run_live_lean_mode_a() -> bool:
+    """Return True only when prebuilt .lake oleans exist and EXACT_LEAN=0 is not forced."""
+    if os.environ.get("EXACT_LEAN") == "0":
+        return False
+    return (mhb.BECOMING_WS / ".lake/build/lib/lean/DaoliL2HostBridge.olean").is_file()
+
+
 class DualModeHostBridgeTests(unittest.TestCase):
+    def test_repointed_canonical_mode_b_obligations_sha256_verified(self) -> None:
+        repointed_ids = {40, 41, 42, 43, 44, 45, 46, 47, 59, 60}
+        mode_b_obs = [
+            ob for ob in mhb.DEFAULT_OBLIGATIONS
+            if ob["mode"] == "SEALED_RECEIPT_SHA256_VERIFIED" and ob["global_index"] in repointed_ids
+        ]
+        self.assertEqual(len(mode_b_obs), 10)
+        receipt_cache: dict[Path, dict] = {}
+        results = [mhb.verify_mode_b_obligation(ob, receipt_cache) for ob in mode_b_obs]
+        failures = [r for r in results if r["status"] != "VERIFIED"]
+        self.assertEqual(failures, [], msg=f"Repointed Mode B verification failures: {failures}")
+        self.assertTrue(all(r["source_sha256_verified"] for r in results))
+
+    @unittest.skipUnless(_can_run_live_lean_mode_a(), "requires prebuilt .lake oleans (EXACT_LEAN=0 / clean worktree)")
     def test_live_host_bridge_44_obligations(self) -> None:
         ok, receipt = mhb.run_host_bridge(write_receipt=False, skip_compile=True)
         self.assertTrue(ok, msg=f"Host bridge failed: {receipt.get('errors')}")
@@ -26,6 +47,7 @@ class DualModeHostBridgeTests(unittest.TestCase):
         self.assertEqual(receipt["obligations_verified"], 44)
         self.assertEqual(receipt["firewall1_status"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
+    @unittest.skipUnless(_can_run_live_lean_mode_a(), "requires prebuilt .lake oleans (EXACT_LEAN=0 / clean worktree)")
     def test_rejects_missing_constant_and_budget_violation_mode_a(self) -> None:
         ok, res = mhb.audit_mode_a_live(
             import_modules=["DaoliL2HostBridge"],
@@ -53,6 +75,16 @@ class DualModeHostBridgeTests(unittest.TestCase):
         self.assertEqual(res["obligations"][0]["status"], "REJECTED")
         self.assertEqual(res["obligations"][1]["status"], "REJECTED")
 
+    def test_rejects_sorry_lexical_without_lean(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            sorry_src = tdir / "TamperSorry.lean"
+            sorry_src.write_text("theorem bad_sorry : False := sorry\n", encoding="utf-8")
+            ok_s, errs_s = mhb.build_host_bridge_olean(sorry_src, tdir / "b1")
+            self.assertFalse(ok_s)
+            self.assertTrue(any("sorry" in e for e in errs_s))
+
+    @unittest.skipUnless(_can_run_live_lean_mode_a(), "requires prebuilt .lake oleans (EXACT_LEAN=0 / clean worktree)")
     def test_rejects_sorry_and_custom_axiom_mode_a(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tdir = Path(td)
@@ -96,7 +128,7 @@ class DualModeHostBridgeTests(unittest.TestCase):
         ob = next(o for o in mhb.DEFAULT_OBLIGATIONS if o["global_index"] == 40)
         with tempfile.TemporaryDirectory() as td:
             mutated_src = Path(td) / "PauliCompatibility.lean"
-            orig_src = mhb.BECOMING_WS / "layer-joins/LayerJoins/PauliCompatibility.lean"
+            orig_src = mhb.BECOMING_WS / "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean"
             mutated_src.write_text(orig_src.read_text(encoding="utf-8") + "\n-- 1-byte tamper\n", encoding="utf-8")
             res = mhb.verify_mode_b_obligation(ob, {}, source_override=mutated_src)
             self.assertEqual(res["status"], "REJECTED")

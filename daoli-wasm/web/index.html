@@ -28,7 +28,7 @@
   <label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label>
   <label id="example-label">Example <select id="example"></select></label>
   <label id="profile-label" hidden>WASM profile <select id="profile"><option value="mvp">MVP · all browsers</option><option value="tail-call">Native tail calls</option></select></label>
-  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option><option value="dcert">Portable DCERT verifier (Op 5/6)</option><option value="guard">Alignment Guard Bus replay (daoli-obs-v1)</option></select></label>
+  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option><option value="dcert">Portable DCERT verifier (Op 5/6)</option><option value="guard">Alignment Guard Bus replay (daoli-obs-v1 / daoli-trace-v1)</option></select></label>
   <div id="surface-switcher" class="surface-switcher"><span>Surface:</span><button type="button" data-surface="wen" class="quiet">文</button><button type="button" data-surface="zh" class="quiet">中文</button><button type="button" data-surface="ascii" class="quiet">EN</button></div>
   <span class="spacer"></span>
   <button id="reset" class="quiet">Reset</button>
@@ -47,12 +47,20 @@
 </div>
 <div id="guard-controls" class="toolbar" hidden>
   <label>WASM check <select id="guard-wasm-mode"><option value="auto">Auto (envelope)</option><option value="core_op3">daoli-core Op 3 (Audit)</option><option value="core_op4">daoli-core Op 4 (Monitor)</option><option value="cgg_op14">daoli-cgg Op 14 (Unfolding)</option><option value="none">Envelope only</option></select></label>
+  <button type="button" id="guard-trace-sample" class="quiet">Sample daoli-trace-v1 (5D 行迹)</button>
   <label>Load envelope <input id="guard-file" type="file" accept=".json"></label>
 </div>
 <div id="rosetta-controls" class="toolbar" hidden>
   <label>Search <input id="rosetta-search" type="search" placeholder="道 / 理 / 界 / 盲 / 抓 / 当 / 常 / 如 / K4..."></label>
   <label>ConstId Band <select id="rosetta-band"><option value="all">All Bands</option><option value="0">Band 0 (1..127)</option><option value="1">Band 1 (128..191)</option><option value="2">Band 2 (192+)</option></select></label>
   <label>Stratum <select id="rosetta-stratum"><option value="all">All Strata</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="U">U</option><option value="META">META</option><option value="EXEC">EXEC</option></select></label>
+</div>
+<div id="cgg-interactive-controls" class="toolbar" hidden>
+  <span id="cgg-overlay-status" class="badge">Session overlay: 0 entries</span>
+  <span id="cgg-pin-status" class="badge">Pin: none</span>
+  <button type="button" id="cgg-materialize-wen" class="primary" disabled>Materialize to Wen (一键写回文)</button>
+  <button type="button" id="cgg-clear-overlay" class="quiet" disabled>Clear Overlay</button>
+  <button type="button" id="cgg-clear-pin" class="quiet" hidden>Clear Pin</button>
 </div>
 <div class="panes">
   <div class="pane"><div class="pane-title"><label for="source" id="source-label">UNIFIED 文 1.0 SOURCE</label><span>Ctrl/Cmd+Enter · Stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div>

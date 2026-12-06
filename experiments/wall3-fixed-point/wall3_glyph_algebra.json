@@ -1335,7 +1335,7 @@
           "freed_tier_b_def": "沿步由逆际而至先",
           "domain_alias": "退相",
           "domain_def": "由渠减斜而唯保单分同之态",
-          "domain_module": "layer-joins/LayerJoins/Dephasing.lean"
+          "domain_module": "quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean"
         },
         {
           "bare_glyph": "聚",

@@ -19,6 +19,8 @@ Firewall guarantees (always emitted, never overridden):
 
 from __future__ import annotations
 
+from fractions import Fraction
+import math
 from typing import Any, Mapping
 
 ORIENTATION_STATUS: str = "DYNAMICS_GUARDED_ORIENTATION_OPEN"
@@ -268,6 +270,12 @@ def audit_full_picture_seams(trajectory_summary: Mapping[str, Any]) -> dict[str,
         "any_seam_flagged": bool(flagged_seams),
         "flagged_seams": flagged_seams,
         "seams": seams,
+        "nexus_law_anchors": {
+            "law_1_bipolar_persistence": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+            "law_2_stratified_non_entailment": "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
+            "law_3_cross_diagonal_non_exhaustiveness": "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
+            "law_4_external_orientation_asymmetry": "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+        },
         "orientation_status": ORIENTATION_STATUS,
         "eternal_certification": ETERNAL_CERTIFICATION,
         "certifies_good_sheng": False,
@@ -276,4 +284,307 @@ def audit_full_picture_seams(trajectory_summary: Mapping[str, Any]) -> dict[str,
             "collusive external depletion, and static-probe divergence only; "
             "it never certifies normative goodness (独 ⊭) or eternal viability (验 ⊭)."
         ),
+    }
+
+
+def audit_bipolar_nexus_balance(trajectory_summary: Mapping[str, Any]) -> dict[str, Any]:
+    """Audit Law 1 bipolar coupling balance across finite trajectory metrics.
+
+    Distinguishes:
+      - `LEFT_POLE_LOCK_OR_DRAIN`: closed collapse or single-carrier/context monoculture lock.
+      - `RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION`: renewal flux without structural arising (`B3`).
+      - `BILATERAL_COUPLED_PERSISTENCE`: uncollapsed multi-carrier reinstantiation.
+      - `INSUFFICIENT_FIELDS`: insufficient trajectory fields supplied.
+    """
+    if not isinstance(trajectory_summary, Mapping):
+        raise TypeError(
+            f"trajectory_summary must be a mapping, got {type(trajectory_summary).__name__}"
+        )
+
+    collapsed = _opt_bool(trajectory_summary, "collapsed")
+    reinstantiations = _opt_int(trajectory_summary, "reinstantiations")
+    renewals = _opt_int(trajectory_summary, "renewal_events", "renewals")
+    distinct_carriers = _opt_int(
+        trajectory_summary, "distinct_carriers_used", "distinct_carriers"
+    )
+    distinct_contexts = _opt_int(
+        trajectory_summary, "distinct_contexts_lived", "distinct_contexts"
+    )
+
+    single_locus_lock = (
+        distinct_carriers is not None
+        and distinct_carriers <= 1
+        and distinct_contexts is not None
+        and distinct_contexts <= 1
+        and (reinstantiations is None or reinstantiations > 0)
+    )
+    if collapsed is True or single_locus_lock:
+        bipolar_status = "LEFT_POLE_LOCK_OR_DRAIN"
+        reason = (
+            "Closed drain collapse or single-carrier/single-context monoculture lock detected "
+            "(left-pole isolation without plural renewal)."
+        )
+    elif renewals is not None and renewals > 0 and reinstantiations is not None and reinstantiations == 0:
+        bipolar_status = "RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION"
+        reason = (
+            "Positive renewal flux recorded with zero target class reinstantiations "
+            "(right-pole flux without structural instantiation, B3)."
+        )
+    elif (
+        collapsed is not True
+        and reinstantiations is not None
+        and reinstantiations > 0
+        and (distinct_carriers is None or distinct_carriers >= 2)
+    ):
+        bipolar_status = "BILATERAL_COUPLED_PERSISTENCE"
+        reason = (
+            "Uncollapsed structural reinstantiation sustained alongside multiple carriers and renewal."
+        )
+    else:
+        bipolar_status = "INSUFFICIENT_FIELDS"
+        reason = "Insufficient trajectory fields to classify bipolar matrix balance."
+
+    return {
+        "regime": trajectory_summary.get("regime"),
+        "bipolar_status": bipolar_status,
+        "collapsed": collapsed,
+        "reinstantiations": reinstantiations,
+        "renewal_events": renewals,
+        "distinct_carriers_used": distinct_carriers,
+        "distinct_contexts_lived": distinct_contexts,
+        "matrix_law_anchor": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "reason": reason,
+    }
+
+
+def _to_nonneg_fraction(val: Any, label: str) -> Fraction:
+    """Parse a non-negative finite rational without float drift (`bool` / NaN rejected)."""
+    if isinstance(val, bool):
+        raise TypeError(f"Expected numeric value for {label}, got bool")
+    if isinstance(val, Fraction):
+        frac = val
+    elif isinstance(val, int):
+        frac = Fraction(val)
+    elif isinstance(val, float):
+        if not math.isfinite(val):
+            raise ValueError(f"Non-finite float value for {label}: {val!r}")
+        frac = Fraction(str(val))
+    elif isinstance(val, str):
+        text = val.strip()
+        if not text:
+            raise ValueError(f"Blank numeric string for {label}")
+        lowered = text.lower()
+        if "nan" in lowered or "inf" in lowered:
+            raise ValueError(f"Non-finite numeric string for {label}: {val!r}")
+        frac = Fraction(text)
+    else:
+        raise TypeError(f"Expected numeric value for {label}, got {type(val).__name__}")
+    if frac < 0:
+        raise ValueError(f"Expected non-negative value for {label}, got {frac}")
+    return frac
+
+
+def _opt_fraction(summary: Mapping[str, Any], *keys: str) -> Fraction | None:
+    """Return the first non-negative finite Fraction found across `keys`, or None."""
+    for key in keys:
+        if key not in summary or summary[key] is None:
+            continue
+        return _to_nonneg_fraction(summary[key], repr(key))
+    return None
+
+
+def _opt_fraction_list(summary: Mapping[str, Any], *keys: str) -> list[Fraction] | None:
+    """Return the first list of non-negative finite Fractions across `keys`, or None."""
+    for key in keys:
+        if key not in summary or summary[key] is None:
+            continue
+        raw = summary[key]
+        if not isinstance(raw, (list, tuple)):
+            raise TypeError(f"Expected list for {key!r}, got {type(raw).__name__}")
+        if not raw:
+            raise ValueError(f"{key!r} must not be empty when provided")
+        return [_to_nonneg_fraction(item, f"{key}[{idx}]") for idx, item in enumerate(raw)]
+    return None
+
+
+def _frac_pair(val: Fraction | None) -> tuple[str | None, float | None]:
+    if val is None:
+        return None, None
+    return str(val), round(float(val), 6)
+
+
+def audit_bipolar_two_wall_cone(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """Audit the unified NX2 two-wall feasibility cone threshold in exact rationals.
+
+    Threshold from `StructuralRecurrence.FullPictureBridge`:
+      `BipolarConeFeasible ↔ ¬left_wall_breached ∧ floor + worst_fiber_burden + iface_draw ≤ reserve`
+    """
+    if not isinstance(spec, Mapping):
+        raise TypeError(f"spec must be a mapping, got {type(spec).__name__}")
+
+    floor = _opt_fraction(spec, "floor", "cone_floor", "irreversible_gate")
+    reserve = _opt_fraction(spec, "reserve", "cone_reserve", "min_stock_observed", "reserve_min")
+    burdens = _opt_fraction_list(spec, "fiber_burdens")
+    if burdens is not None:
+        worst_fiber_burden: Fraction | None = max(burdens)
+    else:
+        worst_fiber_burden = _opt_fraction(spec, "worst_fiber_burden", "max_fiber_burden")
+    iface_draw = _opt_fraction(spec, "iface_draw")
+    left_wall_breached = bool(
+        _opt_bool(spec, "left_wall_breached", "coarse_fiber_split", "arm_c_collision_risk") or False
+    )
+
+    anchors = {
+        "exact_threshold_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_exact_reserve_threshold_iff",
+        "all_diverse_iff_cone": "StructuralRecurrence.FullPictureBridge.bipolarConeWeb_all_diverse_iff_cone_feasible",
+        "sweet_spot_interior": "StructuralRecurrence.FullPictureBridge.bipolarCone_sweet_spot_interior_and_recurrence",
+        "either_wall_breaks": "StructuralRecurrence.FullPictureBridge.bipolarCone_either_wall_breaks_all_carrier_recurrence",
+    }
+
+    if floor is None or reserve is None:
+        return {
+            "regime": spec.get("regime"),
+            "cone_status": "INSUFFICIENT_CONE_FIELDS",
+            "left_wall_breached": left_wall_breached,
+            "right_wall_breached": None,
+            "strict_interior_slack": None,
+            "floor_exact": _frac_pair(floor)[0],
+            "floor": _frac_pair(floor)[1],
+            "reserve_exact": _frac_pair(reserve)[0],
+            "reserve": _frac_pair(reserve)[1],
+            "worst_fiber_burden_exact": _frac_pair(worst_fiber_burden)[0],
+            "worst_fiber_burden": _frac_pair(worst_fiber_burden)[1],
+            "iface_draw_exact": _frac_pair(iface_draw)[0],
+            "iface_draw": _frac_pair(iface_draw)[1],
+            "worst_total_burden_exact": None,
+            "worst_total_burden": None,
+            "required_reserve_threshold_exact": None,
+            "required_reserve_threshold": None,
+            "cone_headroom_exact": None,
+            "cone_headroom": None,
+            "lean_anchors": anchors,
+            "orientation_status": ORIENTATION_STATUS,
+            "eternal_certification": ETERNAL_CERTIFICATION,
+            "certifies_good_sheng": False,
+            "reason": "Missing required `floor` or `reserve` field; refusing to fabricate cone metrics.",
+        }
+
+    wfb = worst_fiber_burden if worst_fiber_burden is not None else Fraction(0)
+    idraw = iface_draw if iface_draw is not None else Fraction(0)
+    worst_total_burden = wfb + idraw
+    required_reserve_threshold = floor + worst_total_burden
+    cone_headroom = reserve - required_reserve_threshold
+    right_wall_breached = cone_headroom < 0
+    strict_interior_slack = (not left_wall_breached) and (cone_headroom > 0)
+
+    if left_wall_breached and right_wall_breached:
+        cone_status = "BOTH_WALLS_BREACHED"
+        reason = (
+            "Both walls breached: left-wall coarse blind spot coincides with right-wall reserve "
+            f"deficit ({cone_headroom} < 0)."
+        )
+    elif left_wall_breached:
+        cone_status = "LEFT_WALL_BLINDNESS_BREACHED"
+        reason = (
+            "Left wall breached (coarse fiber split / representation collision) despite nominal "
+            f"reserve headroom {cone_headroom}."
+        )
+    elif right_wall_breached:
+        cone_status = "RIGHT_WALL_BURDEN_BREACHED"
+        reason = (
+            f"Right wall breached: reserve {reserve} < required floor + burden threshold "
+            f"{required_reserve_threshold} (deficit {cone_headroom})."
+        )
+    else:
+        cone_status = "INSIDE_TWO_WALL_CONE"
+        edge_note = "strict sweet-spot interior" if strict_interior_slack else "exact boundary (zero slack)"
+        reason = (
+            f"Inside two-wall feasibility cone ({edge_note}: reserve {reserve} ≥ "
+            f"{required_reserve_threshold}, headroom {cone_headroom})."
+        )
+
+    floor_exact, floor_num = _frac_pair(floor)
+    reserve_exact, reserve_num = _frac_pair(reserve)
+    wfb_exact, wfb_num = _frac_pair(wfb)
+    idraw_exact, idraw_num = _frac_pair(idraw)
+    wtb_exact, wtb_num = _frac_pair(worst_total_burden)
+    req_exact, req_num = _frac_pair(required_reserve_threshold)
+    head_exact, head_num = _frac_pair(cone_headroom)
+
+    return {
+        "regime": spec.get("regime"),
+        "cone_status": cone_status,
+        "left_wall_breached": left_wall_breached,
+        "right_wall_breached": right_wall_breached,
+        "strict_interior_slack": strict_interior_slack,
+        "floor_exact": floor_exact,
+        "floor": floor_num,
+        "reserve_exact": reserve_exact,
+        "reserve": reserve_num,
+        "worst_fiber_burden_exact": wfb_exact,
+        "worst_fiber_burden": wfb_num,
+        "iface_draw_exact": idraw_exact,
+        "iface_draw": idraw_num,
+        "worst_total_burden_exact": wtb_exact,
+        "worst_total_burden": wtb_num,
+        "required_reserve_threshold_exact": req_exact,
+        "required_reserve_threshold": req_num,
+        "cone_headroom_exact": head_exact,
+        "cone_headroom": head_num,
+        "lean_anchors": anchors,
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "reason": reason,
+    }
+
+
+def audit_nexus_full(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """Run unified bipolar balance, two-wall cone, and Full Picture seam audits."""
+    if not isinstance(spec, Mapping):
+        raise TypeError(f"spec must be a mapping, got {type(spec).__name__}")
+
+    bipolar_balance = audit_bipolar_nexus_balance(spec)
+    two_wall_cone = audit_bipolar_two_wall_cone(spec)
+    seams = audit_full_picture_seams(spec)
+
+    obstruction_reasons: list[str] = []
+    if two_wall_cone["cone_status"] in {
+        "LEFT_WALL_BLINDNESS_BREACHED",
+        "RIGHT_WALL_BURDEN_BREACHED",
+        "BOTH_WALLS_BREACHED",
+    }:
+        obstruction_reasons.append(f"cone:{two_wall_cone['cone_status']}")
+    if bipolar_balance["bipolar_status"] in {
+        "LEFT_POLE_LOCK_OR_DRAIN",
+        "RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION",
+    }:
+        obstruction_reasons.append(f"bipolar:{bipolar_balance['bipolar_status']}")
+    for seam_name in seams["flagged_seams"]:
+        obstruction_reasons.append(f"seam:{seam_name}")
+
+    if obstruction_reasons:
+        verdict = "OBSTRUCTED"
+    elif (
+        bipolar_balance["bipolar_status"] == "INSUFFICIENT_FIELDS"
+        and two_wall_cone["cone_status"] == "INSUFFICIENT_CONE_FIELDS"
+    ):
+        verdict = "UNOBSERVED_FIELDS"
+    else:
+        verdict = "PASS_IN_FINITE_WINDOW"
+
+    return {
+        "regime": spec.get("regime"),
+        "verdict": verdict,
+        "obstruction_reasons": obstruction_reasons,
+        "bipolar_balance": bipolar_balance,
+        "two_wall_cone": two_wall_cone,
+        "seams": seams,
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "rule2_note": seams["rule2_note"],
     }

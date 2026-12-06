@@ -4,8 +4,8 @@
   "passed": 159,
   "failures": [],
   "stage0": {
-    "bytes": 498340,
-    "sha256": "9faf999da870c4273632da224c095602976b27e3c6f3ce5288d6f4f9f20f63cd",
+    "bytes": 498771,
+    "sha256": "2d51b5b00112d3dce9ebbe6f8b8a8794cdb38427a9ea8235ca220b00f695c79b",
     "imports": 0
   },
   "profiles": [

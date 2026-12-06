@@ -12,11 +12,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 185 modules are listed on 2 parts of about equal size, the largest 404,408 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 186 modules are listed on 2 parts of about equal size, the largest 405,197 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 99, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,079 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 100, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
 | [Part 2 of 2](../lean-declarations/core-part-2.md) | 86, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
 
 | Module | Page | theorem/lemma |
@@ -69,6 +69,7 @@ This group's 185 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-c5fd635222c6"></a>[DaoliDSL.lean](../lean-declarations/core-part-1.md#module-c5fd635222c6) | part 1 | 0 |
 | <a id="module-99ace14a3963"></a>[Glyphs.lean](../lean-declarations/core-part-1.md#module-99ace14a3963) | part 1 | 0 |
 | <a id="module-f26ce2865fca"></a>[Notation.lean](../lean-declarations/core-part-1.md#module-f26ce2865fca) | part 1 | 0 |
+| <a id="module-c8305b3cf3b8"></a>[Object.lean](../lean-declarations/core-part-1.md#module-c8305b3cf3b8) | part 1 | 11 |
 | <a id="module-1af2173c9ccb"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-1af2173c9ccb) | part 1 | 0 |
 | <a id="module-bef32a0fc4c0"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-bef32a0fc4c0) | part 1 | 0 |
 | <a id="module-fff9fd59cb23"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fff9fd59cb23) | part 1 | 0 |
@@ -185,7 +186,6 @@ This group's 185 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
 | <a id="module-6c7f262a3d2d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6c7f262a3d2d) | part 2 | 0 |
 | <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
-| <a id="module-f7e2e8968e2e"></a>[LayerJoins.lean](../lean-declarations/core-part-2.md#module-f7e2e8968e2e) | part 2 | 0 |
 | <a id="module-619dc251989d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-619dc251989d) | part 2 | 0 |
 | <a id="module-6b8e6a0d66ac"></a>[ActualRecovery.lean](../lean-declarations/core-part-2.md#module-6b8e6a0d66ac) | part 2 | 21 |
 | <a id="module-ce2fc7445eba"></a>[EmbeddedEvaluation.lean](../lean-declarations/core-part-2.md#module-ce2fc7445eba) | part 2 | 5 |
@@ -201,6 +201,7 @@ This group's 185 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-4467b65b01d7"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-4467b65b01d7) | part 2 | 0 |
 | <a id="module-6bb27513d46a"></a>[ProbabilisticLearning.lean](../lean-declarations/core-part-2.md#module-6bb27513d46a) | part 2 | 0 |
 | <a id="module-cc5f33b2c829"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-cc5f33b2c829) | part 2 | 0 |
+| <a id="module-d741a485ba54"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-d741a485ba54) | part 2 | 0 |
 | <a id="module-6893ae9233f4"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6893ae9233f4) | part 2 | 0 |
 | <a id="module-f66f4dba8a1b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-f66f4dba8a1b) | part 2 | 0 |
 | <a id="module-5d79125faf2b"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-5d79125faf2b) | part 2 | 0 |
