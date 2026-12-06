@@ -36,4 +36,4 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 
 ## 5. Next
 
-[Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).
+[Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [4×2 Dynamical Matrix & Four Laws](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).

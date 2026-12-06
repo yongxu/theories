@@ -1,12 +1,12 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_structural_recurrence.py": "1dfa54b434540d872b2bc2ac97b6f3ca81ed63ecb40a612a05cac6ceb93b189d",
+    "check_structural_recurrence.py": "91ee4c403b41dad943126f29a357a3f65b6ecd730563c61bc05f1d5af790eca4",
     "test_structural_recurrence_tampers.py": "4ca0b5440dbe925a46b73ffb2bb1703a090d46ce270034a08bc63100c5918b64"
   },
   "counts": {
     "def": 19,
-    "theorem": 61,
+    "theorem": 66,
     "type": 7
   },
   "modules": {
@@ -136,6 +136,10 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary": {
           "axioms": [],
           "kind": "theorem"
@@ -144,11 +148,19 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife": {
           "axioms": [],
           "kind": "theorem"
         },
         "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -161,6 +173,10 @@
           "kind": "theorem"
         },
         "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.FullPictureBridge.left_pole_only_depletes_or_blinds": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -184,6 +200,10 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing": {
           "axioms": [],
           "kind": "theorem"
@@ -198,12 +218,13 @@
         }
       },
       "authored_def_count": 2,
-      "authored_theorem_count": 17,
+      "authored_theorem_count": 22,
       "authored_type_count": 2,
       "file": "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
       "header_imports": [
         "StructuralRecurrence.Core",
         "StructuralRecurrence.VitalitySpectrum",
+        "StructuralRecurrence.Witnesses",
         "Becoming.DeadlineCore",
         "Becoming.DownstreamConcernAndMediatedReturn",
         "Becoming.ClosedCapture",
@@ -211,7 +232,7 @@
         "Becoming.Kernel.Modal",
         "Becoming.Kernel.Diagonal"
       ],
-      "sha256": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
+      "sha256": "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb",
       "union_axioms": []
     },
     "StructuralRecurrence.VitalitySpectrum": {
@@ -441,7 +462,7 @@
   "package": "StructuralRecurrence",
   "row": "SR2",
   "schema_version": 3,
-  "scope": "StructuralRecurrence (Rows SR1-SR2, 0-axiom Init-only L1 constructive package): formalizes cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges (shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, L3 summary blindness vs L4 refined readout, and external Orientation towardLife|againstLife), finite Type 0 countermodels W1/W2/W4/W5, and FullPictureBridge unifying all five evaluative axes (Model-World Firewall 1 truth_not_entails_empirical_certification, closing Dynamical Feasibility Boundary feasibility_boundary_diagnosis_vs_turnaround and exact_diagnosis_late_vs_in_time_witness via Becoming.DeadlineCore / ClosedCapture / DownstreamConcernAndMediatedReturn, Is-Ought Firewall 2 l4_not_entails_towardLife / a2_not_entails_towardLife / l4_admits_clearEyed_one_way_drain via ParamIndep, orthogonal collusive_agreement_not_entails_towardLife / agreement_not_entails_external_renewal, reverse breaks towardLife_not_entails_viability / towardLife_not_entails_classUnceasing, and bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal (local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, open_unfolding_constructive_witness, and OpenDynamicalNexus non-entailment dynamical_nexus_with_unfolding_not_entails_towardLife)). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability.",
+  "scope": "StructuralRecurrence (Rows SR1-SR2, 0-axiom Init-only L1 constructive package): formalizes cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges (shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, L3 summary blindness vs L4 refined readout, and external Orientation towardLife|againstLife), finite Type 0 countermodels W1/W2/W4/W5, and FullPictureBridge unifying all five evaluative axes (Model-World Firewall 1 truth_not_entails_empirical_certification, closing Dynamical Feasibility Boundary feasibility_boundary_diagnosis_vs_turnaround and exact_diagnosis_late_vs_in_time_witness via Becoming.DeadlineCore / ClosedCapture / DownstreamConcernAndMediatedReturn, Is-Ought Firewall 2 l4_not_entails_towardLife / a2_not_entails_towardLife / l4_admits_clearEyed_one_way_drain via ParamIndep, orthogonal collusive_agreement_not_entails_towardLife / agreement_not_entails_external_renewal, reverse breaks towardLife_not_entails_viability / towardLife_not_entails_classUnceasing, and bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal (local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, open_unfolding_constructive_witness, and OpenDynamicalNexus non-entailment dynamical_nexus_with_unfolding_not_entails_towardLife), plus the Four Structural Laws of the 4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and external_orientation_asymmetry_and_writeback_law). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability.",
   "source_paths": {
     "StructuralRecurrence": "structural-recurrence/StructuralRecurrence.lean",
     "StructuralRecurrence.Core": "structural-recurrence/StructuralRecurrence/Core.lean",
@@ -452,7 +473,7 @@
   "source_sha256": {
     "StructuralRecurrence": "f023366a001f831fa282b5840c772e8fc579d9bba807fcb96d26351cb0332aac",
     "StructuralRecurrence.Core": "8fe07974b0629327cfde6092d777b8c068aed49ba0f4ce1c2402c9fd2338cdf7",
-    "StructuralRecurrence.FullPictureBridge": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
+    "StructuralRecurrence.FullPictureBridge": "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb",
     "StructuralRecurrence.VitalitySpectrum": "6a3234a8fd2c9d83659ac01aadc3d038deea34e0888bb9c92c207420f916e5eb",
     "StructuralRecurrence.Witnesses": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0"
   },
@@ -469,7 +490,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T180547.120593Z",
+  "utc": "20261206T183256.971614Z",
   "zero_axiom_modules": [
     "StructuralRecurrence.Core",
     "StructuralRecurrence.VitalitySpectrum",
