@@ -1,0 +1,27 @@
+{
+  "id": "WM3-MULTIGEN",
+  "name": "Multi-generation World <-> Model <-> Corpus co-evolution: model collapse, idiom_drift hollowing, grounded renewal threshold, and anchored OLG archive advantage",
+  "thesis": "",
+  "folder": "experiments/multigen-corpus-renewal-lab/RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "outcome": "passed_with_defeated_wall",
+  "criteria_counts": {
+    "passed": 5,
+    "defeated": 1,
+    "total": 6
+  },
+  "criteria": {
+    "C1_pure_synthetic_collapse_and_idiom_drift": "PASS",
+    "C2_subthreshold_grounding_wall": "PASS",
+    "C3_sufficient_grounding_sustains_and_recovers": "PASS",
+    "C4_anchored_archive_lowers_gamma_floor": "PASS",
+    "C5_eval_indep_and_sweep_monotonicity": "PASS",
+    "H_archive_instant_shift_parity": "DEFEATED"
+  },
+  "freeze_spec_sha256": "7e602b72f3ff359a46f29241170dca9bc0694c2764a45414ed149cb51a7f0d2a",
+  "quote": "Arm0 pure synthetic collapsed 20/20 seeds (surface_consistency=0.991, viability_recall=0.062) vs Arm2 sufficient grounding 20/20 sustained (p=1.907e-06); Arm3 anchored archive sustained 20/20 at low gamma=0.08 where Arm1 failed (20/20 degraded, p=1.907e-06), while H_archive_instant_shift_parity=DEFEATED.",
+  "quote_path": "experiments/multigen-corpus-renewal-lab/RESULTS.md",
+  "gloss": "Pre-registered SHA-256-frozen (7e602b72f3) pure-stdlib simulation across G=30 generations x N=20 held-out seeds (79201..79220; dev 1001..1020 disjoint) pairing LanguageEmergenceGrounding.MultiGenCorpusRenewal: 5/6 PASS, 1 DEFEATED (DEFEATED archive-inertia latency at g=15: Arm3 0.000 vs Arm2 0.812); NEVER_CERTIFIED_BY_FINITE_LOGS."
+}

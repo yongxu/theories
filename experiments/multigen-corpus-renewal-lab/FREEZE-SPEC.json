@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "row": "WM3",
+  "direction": "B",
+  "lab": "multigen-corpus-renewal-lab",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "seeds": {
+    "dev_first": 1001,
+    "dev_last": 1020,
+    "heldout_first": 79201,
+    "heldout_last": 79220,
+    "n_per_arm": 20,
+    "num_generations": 30,
+    "shift_generation": 12
+  },
+  "file_sha256": {
+    "PROTOCOL.md": "b4afb3521edcef8a81df367caf84505c4b49924236141002600da1bcf5b8f2bd",
+    "run_lab.py": "951cf2991c24233ed7fe2f9e16f9b7c985c1af8c1f2419d73239fd00f24e7e53",
+    "test_lab.py": "cf9fe8b6772a8f1f17140245548efd7dd97f45f8e827bf692c10c902ee49b825"
+  },
+  "pre_registered_criteria": [
+    {
+      "id": "C1_pure_synthetic_collapse_and_idiom_drift",
+      "statement": "Arm0_PureSynthetic collapses to active_support <= 2 on >= 90% of seeds while late_surface_consistency >= 0.90, final_viability_recall <= 0.15, and 0.0 novel shift recall at g = 18."
+    },
+    {
+      "id": "C2_subthreshold_grounding_wall",
+      "statement": "Arm1_SubthresholdGrounding (gamma = 0.08 < delta) degrades (active_support <= 5) on >= 85% of seeds with viability_recall <= 0.35, strictly worse than Arm2 (sign test p < 0.01)."
+    },
+    {
+      "id": "C3_sufficient_grounding_sustains_and_recovers",
+      "statement": "Arm2_SufficientGrounding (gamma = 0.42 >= delta) sustains active_support >= 12 on >= 90% of seeds, viability_recall >= 0.75, and shift_recall_at_18 >= 0.75, beating Arm0 and Arm1 (sign test p < 0.001)."
+    },
+    {
+      "id": "C4_anchored_archive_lowers_gamma_floor",
+      "statement": "At the exact same low gamma = 0.08 as Arm1, Arm3_AnchoredOverlappingArchive sustains active_support >= 7 on >= 90% of seeds with strictly higher viability_recall than Arm1 (sign test p < 0.001)."
+    },
+    {
+      "id": "C5_eval_indep_and_sweep_monotonicity",
+      "statement": "Alpha-vs-gamma sweep final support rises monotonically (within 0.5 MC tolerance) and 100% of paired orbits admit opposite evaluative stances (独 ⊭)."
+    },
+    {
+      "id": "H_archive_instant_shift_parity",
+      "statement": "At low live gamma = 0.08, Arm3_AnchoredOverlappingArchive achieves mean_shift_recall_at_15 >= 0.75 and >= 0.90 * Arm2.mean_shift_recall_at_15 within 3 generations post-shift (g = 15)."
+    }
+  ]
+}
