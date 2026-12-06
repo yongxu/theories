@@ -21,7 +21,7 @@ LEAN_DIR = PKG_DIR.parent
 RECEIPT_PATH = PKG_DIR / "world-model-language-verification.json"
 
 SCOPE = (
-    "WorldModelLanguage (Rows WM1-WM2-WM5, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
+    "WorldModelLanguage (Rows WM1-WM2-WM6, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
     "formalizes the World <-> Neural <-> Language map across seven modules: "
     "(1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging "
     "vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, "
@@ -467,7 +467,7 @@ def main() -> int:
         "counts": total_counts,
         "modules": mod_reports,
         "package": "WorldModelLanguage",
-        "row": "WM1-WM2-WM5",
+        "row": "WM1-WM2-WM6",
         "schema_version": 3,
         "scope": SCOPE,
         "source_paths": {

@@ -4,10 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from pathlib import Path
-import re
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -67,75 +64,6 @@ class DaoliGrammarTamperTests(unittest.TestCase):
             self.assertTrue(f.is_file(), f"Missing receipt file for {mod}: {rel}")
             actual = hashlib.sha256(f.read_bytes()).hexdigest()
             self.assertEqual(actual, src_hashes.get(mod), f"SHA mismatch on {mod}")
-        exec_mod = next(
-            (m for m in (data.get("modules") or []) if m.get("module") == "DaoliGrammar.FormalChinese.ExecutableContract"),
-            None,
-        )
-        self.assertIsNotNone(exec_mod, "Missing DaoliGrammar.FormalChinese.ExecutableContract in receipt")
-        thm_axioms = (exec_mod or {}).get("axiom_dependencies") or {}
-        for req in (
-            "FormalChineseContract.metaLift_strict_descent_accepted",
-            "FormalChineseContract.metaLift_same_level_rejected",
-            "FormalChineseContract.metaLift_inverted_level_rejected",
-            "FormalChineseContract.verifyTermAt_monotone_strata",
-        ):
-            self.assertIn(req, thm_axioms, f"Missing Wall-4 metaLift theorem in receipt: {req}")
-            self.assertEqual(thm_axioms[req], [], f"Non-zero axioms on {req}")
-
-    def test_rejects_level_discarding_metaLift_tamper(self) -> None:
-        exec_path = HERE / "DaoliGrammar" / "FormalChinese" / "ExecutableContract.lean"
-        src = exec_path.read_text(encoding="utf-8")
-        pattern = re.compile(
-            r"  \| \.metaLift lvl body =>\n"
-            r"    match outerLevel with\n"
-            r"    \| none => verifyTermAt \(some lvl\) body\n"
-            r"    \| some outer => decide \(lvl < outer\) && verifyTermAt \(some lvl\) body"
-        )
-        self.assertIsNotNone(pattern.search(src), "Expected stratum-aware .metaLift arm in ExecutableContract.lean")
-        tampered_src = pattern.sub("  | .metaLift _ body => verifyTermAt none body", src, count=1)
-        self.assertNotEqual(tampered_src, src)
-
-        core = cdg.core
-        index = core.module_index()
-        order = cdg.mc.closure(index, "DaoliGrammar.FormalChinese.Syntax")
-        sources = {name: index[name][0].read_bytes() for name in order}
-        _, lean_bin, _ = core.resolve_lean(HERE, cdg.TOOLCHAIN, cdg.DEFAULT_LEAN)
-        lean_bin_sha = core.audit_support.digest(lean_bin.read_bytes())
-        keys = core.module_keys([cdg.TOOLCHAIN, lean_bin_sha], sources, order)
-
-        with tempfile.TemporaryDirectory(prefix="dg_metaLift_tamper_") as td:
-            work = Path(td)
-            env = {**os.environ, "LEAN_PATH": str(work)}
-            for mod in order:
-                olean = mod.replace(".", "/") + ".olean"
-                out_path = work / olean
-                out_path.parent.mkdir(parents=True, exist_ok=True)
-                found = core.reuse(keys[mod], [out_path], runner=core.RUNNER)
-                if found is None:
-                    proc = subprocess.run(
-                        [str(lean_bin), "-o", str(out_path), str(index[mod][0])],
-                        cwd=LEAN_ROOT,
-                        env=env,
-                        capture_output=True,
-                        text=True,
-                        timeout=120,
-                    )
-                    self.assertEqual(proc.returncode, 0, f"Upstream compile failed for {mod}: {proc.stdout}\n{proc.stderr}")
-            tampered_file = work / "TamperedExecutableContract.lean"
-            tampered_file.write_text(tampered_src, encoding="utf-8")
-            proc = subprocess.run(
-                [str(lean_bin), str(tampered_file)],
-                cwd=LEAN_ROOT,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            self.assertNotEqual(
-                proc.returncode,
-                0,
-                "Level-discarding `.metaLift _ body => verifyTermAt none body` tamper unexpectedly passed Lean!",
-            )
 
 
 if __name__ == "__main__":

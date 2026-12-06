@@ -7,9 +7,9 @@ import WorldModelLanguage.CompressionSlackMinimax
 import WorldModelLanguage.KernelFolding
 
 /-!
-# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM5`, `0` axioms)
+# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM6`, `0` axioms)
 
-AI-written (Row `WM1`, 6 December 2026; extended Row `WM2` & Row `WM5`, 7 December 2026). Import-only
+AI-written (Row `WM1`, 6 December 2026; extended Row `WM2` & Row `WM6`, 7 December 2026). Import-only
 root module exposing the zero-axiom (`[]` axiom profile, `0` `sorry`) constructive formalization of
 the `World ↔ Neural ↔ Language` map across seven modules:
 
