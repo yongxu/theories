@@ -639,3 +639,8 @@ roots = ["StructuralRecurrenceDynamics"]
 name = "CFP9DiscreteGaugeGravity"
 srcDir = "cfp9-discrete-gauge-gravity"
 roots = ["CFP9DiscreteGaugeGravity"]
+
+[[lean_lib]]
+name = "Item12ScopePhaseBoundary"
+srcDir = "item12-scope-phase-boundary"
+roots = ["Item12ScopePhaseBoundary"]
