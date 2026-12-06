@@ -23,6 +23,11 @@ const env = {
 };
 
 const nodeBin = process.execPath;
+// Node 23.11.0 (macOS arm64) hits an intermittent V8 Maglev deadlock between
+// MaglevCodeGenerator::BuildCodeObject and NodePlatform::DrainTasks on tight
+// WASM bytecode scanners + async WebAssembly.compile (verified via /usr/bin/sample;
+// 0/80 hangs with --no-maglev).
+const nodeFlags = process.versions.node.startsWith("23.") ? ["--no-maglev"] : [];
 const p3f01Rel = "daoli/prc_cases/phase3_fresh/p3f01.json";
 const hasSiblingPrc1 =
   existsSync(path.join(repoRoot, p3f01Rel)) ||
@@ -282,8 +287,12 @@ function computePlan(opts) {
         addBuild(TAG_CRATES.cgg, TAG_WASMS.cgg, ["21", "21b", "22"]);
       } else if (
         f === "daoli-wasm/tests/test_web_ide_v1.mjs" ||
+        f === "daoli-wasm/tests/test_web_ide_v2.mjs" ||
         f.startsWith("daoli-wasm/web/")
       ) {
+        selectedStages.add("22");
+      } else if (f.startsWith("daoli-wasm/runtime/")) {
+        selectedStages.add("8");
         selectedStages.add("22");
       } else if (f === "daoli-wasm/tests/test_kernel_wasm.mjs") {
         addBuild(TAG_CRATES.kernel, TAG_WASMS.kernel, ["3", "4"]);
@@ -595,6 +604,7 @@ if (activeStages.has("2b")) {
 
 if (activeStages.has("3")) {
   run("3. Node 23 Kernel WASM K-ATK gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_kernel_wasm.mjs",
   ]);
 }
@@ -607,6 +617,7 @@ if (activeStages.has("4")) {
 if (activeStages.has("5")) {
   if (hasSiblingPrc1) {
     run("5. Node 23 Stage -1 differential harness (PRC1+PRC2+PRC3+FB4+dcert)", nodeBin, [
+      ...nodeFlags,
       "daoli-wasm/tests/diff_harness.mjs",
     ]);
   } else {
@@ -624,21 +635,25 @@ if (activeStages.has("6")) {
 }
 if (activeStages.has("7")) {
   run("7. Node 23 Live landed FB4 RLHF lab trace replay", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_fb4_live_trace.mjs",
   ]);
 }
 if (activeStages.has("8")) {
   run("8. Node 23 Stage 0 WASM compiler & K-ATK-14/playground suite", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_stage0_wasm.mjs",
   ]);
 }
 if (activeStages.has("9")) {
   run("9. Node 23 Phase 4B 3-stage bit-exact self-hosting & K-ATK-15 gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_bootstrap_phase4b.mjs",
   ]);
 }
 if (activeStages.has("10")) {
   run("10. Node 23 Phase 4B Dual-Referee compiler proof certificates", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_phase4b_proofs.mjs",
   ]);
 }
@@ -650,6 +665,7 @@ if (activeStages.has("11")) {
 }
 if (activeStages.has("12")) {
   run("12. Node 23 Tri-Surface Elaborator & LCF Tactic WASM gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_elab_wasm.mjs",
   ]);
 }
@@ -661,6 +677,7 @@ if (activeStages.has("13")) {
 }
 if (activeStages.has("14")) {
   run("14. Node 23 SMT Unbounded Situationality & Turn-Seam WASM gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_smt_situationality.mjs",
   ]);
 }
@@ -678,6 +695,7 @@ if (activeStages.has("16")) {
 }
 if (activeStages.has("17")) {
   run("17. Node 23 Python 3rd dcert referee differential gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_referee_py.mjs",
   ]);
 }
@@ -753,6 +771,7 @@ if (activeStages.has("20")) {
 
 if (activeStages.has("21")) {
   run("21. CGG v3.1 WASM & differential parity gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/cgg/test_cgg_wasm.mjs",
   ]);
 }
@@ -787,7 +806,16 @@ if (activeStages.has("21b")) {
 
 if (activeStages.has("22")) {
   run("22. Node 23 PRC6 Offline Browser IDE v1 & Stage 2 100% parity gate", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_web_ide_v1.mjs",
+  ]);
+  run("22b. Node 23 PRC10 Offline Browser IDE v2 gate", nodeBin, [
+    ...nodeFlags,
+    "daoli-wasm/tests/test_web_ide_v2.mjs",
+  ]);
+  run("22c. Node 23 shared daoli_host runtime gate", nodeBin, [
+    ...nodeFlags,
+    "daoli-wasm/runtime/test_daoli_host.mjs",
   ]);
 }
 
@@ -798,6 +826,7 @@ if (activeStages.has("23")) {
     "daoli-wasm/scripts/verify_kernel_soundness.py",
   ]);
   run("23b. 3-referee differential suite (WASM x referee-py x Lean)", nodeBin, [
+    ...nodeFlags,
     "daoli-wasm/tests/test_kernel_soundness_cross.mjs",
   ]);
 }

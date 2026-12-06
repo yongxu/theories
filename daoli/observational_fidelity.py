@@ -613,3 +613,470 @@ def contractive_tube_bound(alpha: Fraction, eps: Fraction, init_radius: Fraction
     if eps < 0 or init_radius < 0:
         raise FidelityError("eps and init_radius must be nonnegative")
     return max(init_radius, eps / (Fraction(1) - alpha))
+
+
+def to_observation_envelope(
+    report_or_spec: (
+        QueryFloorReport
+        | CoarseningReport
+        | MacroRefinementReport
+        | MultiQueryReport
+        | FiberSplitReport
+        | Mapping[str, Any]
+    ),
+    *,
+    name: str = "observational_fidelity",
+    stratum: str = "S1",
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Project an exact-rational fidelity report or spec onto ``daoli-obs-v1``."""
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        sanitize_no_floats,
+    )
+
+    loci: list[dict[str, Any]] = []
+    couplings: list[dict[str, Any]] = []
+    step_relation: list[dict[str, Any]] = []
+    support_flows: list[dict[str, Any]] = []
+    missing_observations: list[dict[str, Any]] = []
+    metrics: dict[str, str] = {}
+    findings: list[dict[str, Any]] = []
+    anchors: list[str] = []
+    obstructed = False
+
+    def _absorb_query_floor(rep: QueryFloorReport, prefix: str = "") -> None:
+        nonlocal obstructed
+        p = f"{prefix}." if prefix else ""
+        metrics[f"{p}feasible"] = format_exact_rational(1 if rep.feasible else 0)
+        metrics[f"{p}query_tv_floor"] = format_exact_rational(rep.floor)
+        if rep.attained_tv is not None:
+            metrics[f"{p}attained_tv"] = format_exact_rational(rep.attained_tv)
+        bad = (not rep.feasible) or (rep.floor > 0)
+        if bad:
+            obstructed = True
+        for obs in rep.outside_observations:
+            missing_observations.append({
+                "kind": "outside_observation_support",
+                "observation": str(obs),
+                "floor": format_exact_rational(rep.floor),
+            })
+        loci.append({
+            "id": "query_image_channel",
+            "kind": "observation_channel",
+            "attrs": {
+                "feasible": rep.feasible,
+                "floor": format_exact_rational(rep.floor),
+            },
+            "allowed": [] if bad else ["exact_realization"],
+            "blocked": ["exact_realization"] if bad else [],
+        })
+        step_relation.append({
+            "step_id": f"{p}query_tv_floor",
+            "verb": "query_tv_floor",
+            "actor_locus": "local_carrier",
+            "target_locus": "query_image_channel",
+            "preconditions_checked": ["surjective_query_image_on_support"],
+            "couplings_activated": [["local_carrier", "query_image_channel"]],
+            "support_delta": [["tv_floor", format_exact_rational(rep.floor)]],
+            "outcome_status": "BLOCKED_PRECONDITION" if bad else "APPLIED",
+        })
+        findings.append({
+            "check": "query_tv_floor",
+            "obstructed": bad,
+            "reason": rep.reason,
+        })
+        anchors.append("ObservationalFidelity.massOutside_tv_floor")
+
+    def _absorb_coarsening(rep: CoarseningReport, prefix: str = "") -> None:
+        nonlocal obstructed
+        p = f"{prefix}." if prefix else ""
+        metrics[f"{p}fine_floor"] = format_exact_rational(rep.fine_floor)
+        metrics[f"{p}coarse_floor"] = format_exact_rational(rep.coarse_floor)
+        metrics[f"{p}concealed_gap"] = format_exact_rational(rep.concealed_gap)
+        bad = rep.conceals_blindness or (not rep.monotone_holds)
+        if bad:
+            obstructed = True
+        if rep.conceals_blindness:
+            missing_observations.append({
+                "kind": "coarsening_conceals_blindness",
+                "concealed_gap": format_exact_rational(rep.concealed_gap),
+            })
+        loci.append({
+            "id": "coarsened_query_channel",
+            "kind": "observation_channel",
+            "attrs": {
+                "fine_floor": format_exact_rational(rep.fine_floor),
+                "coarse_floor": format_exact_rational(rep.coarse_floor),
+                "concealed_gap": format_exact_rational(rep.concealed_gap),
+            },
+            "allowed": [] if bad else ["preserve_fine_floor"],
+            "blocked": ["preserve_fine_floor"] if bad else [],
+        })
+        couplings.append({
+            "observer": "coarsened_query_channel",
+            "observed": "fine_query_channel",
+            "fiber_map": [["coarse_floor", format_exact_rational(rep.coarse_floor)]],
+            "disturbance": (
+                [["concealed_gap", format_exact_rational(rep.concealed_gap)]]
+                if rep.conceals_blindness
+                else []
+            ),
+        })
+        step_relation.append({
+            "step_id": f"{p}check_coarsening",
+            "verb": "coarsen_query",
+            "actor_locus": "coarsened_query_channel",
+            "target_locus": "fine_query_channel",
+            "preconditions_checked": ["non_concealing_query_coarsening"],
+            "couplings_activated": [["coarsened_query_channel", "fine_query_channel"]],
+            "support_delta": [["concealed_gap", format_exact_rational(rep.concealed_gap)]],
+            "outcome_status": "BLOCKED_PRECONDITION" if bad else "APPLIED",
+        })
+        findings.append({
+            "check": "coarsening",
+            "obstructed": bad,
+            "conceals_blindness": rep.conceals_blindness,
+        })
+        anchors.append("ObservationalFidelity.coarsening_lowers_tv_floor")
+
+    def _absorb_macro_refinement(rep: MacroRefinementReport, prefix: str = "") -> None:
+        nonlocal obstructed
+        p = f"{prefix}." if prefix else ""
+        metrics[f"{p}coarse_floor"] = format_exact_rational(rep.coarse_floor)
+        metrics[f"{p}fine_floor"] = format_exact_rational(rep.fine_floor)
+        metrics[f"{p}improvement"] = format_exact_rational(rep.improvement)
+        bad = not rep.monotone_holds
+        if bad:
+            obstructed = True
+        step_relation.append({
+            "step_id": f"{p}macro_refinement",
+            "verb": "refine_macro",
+            "actor_locus": "fine_macro",
+            "target_locus": "coarse_macro",
+            "preconditions_checked": ["refinement_monotonicity"],
+            "couplings_activated": [],
+            "support_delta": [["improvement", format_exact_rational(rep.improvement)]],
+            "outcome_status": "BLOCKED_PRECONDITION" if bad else "APPLIED",
+        })
+        findings.append({
+            "check": "macro_refinement",
+            "obstructed": bad,
+            "monotone_holds": rep.monotone_holds,
+        })
+
+    def _absorb_multi_query(rep: MultiQueryReport, prefix: str = "") -> None:
+        nonlocal obstructed
+        p = f"{prefix}." if prefix else ""
+        for qname, qfloor in rep.per_query_floors.items():
+            metrics[f"{p}query_floor.{qname}"] = format_exact_rational(qfloor)
+        metrics[f"{p}simultaneous_min_tv_sum"] = format_exact_rational(rep.simultaneous_min_tv_sum)
+        if rep.joint_min_tv is not None:
+            metrics[f"{p}joint_min_tv"] = format_exact_rational(rep.joint_min_tv)
+        bad = rep.regime != "JOINTLY_REALIZABLE"
+        if bad:
+            obstructed = True
+            missing_observations.append({
+                "kind": "multi_query_separation",
+                "regime": rep.regime,
+                "simultaneous_min_tv_sum": format_exact_rational(rep.simultaneous_min_tv_sum),
+            })
+        loci.append({
+            "id": "multi_query_simplex",
+            "kind": "query_family",
+            "attrs": {
+                "regime": rep.regime,
+                "per_query_realizable": rep.per_query_realizable,
+                "simultaneous_realizable": rep.simultaneous_realizable,
+            },
+            "allowed": [] if bad else ["joint_realization"],
+            "blocked": ["joint_realization"] if bad else [],
+        })
+        step_relation.append({
+            "step_id": f"{p}multi_query_feasibility",
+            "verb": "solve_multi_query_simplex",
+            "actor_locus": "multi_query_simplex",
+            "target_locus": "joint_marginal",
+            "preconditions_checked": ["joint_convex_feasibility"],
+            "couplings_activated": [],
+            "support_delta": [["simultaneous_min_tv_sum", format_exact_rational(rep.simultaneous_min_tv_sum)]],
+            "outcome_status": "BLOCKED_PRECONDITION" if bad else "APPLIED",
+        })
+        findings.append({
+            "check": "multi_query_feasibility",
+            "obstructed": bad,
+            "regime": rep.regime,
+        })
+        anchors.append("ObservationalFidelity.per_query_not_implies_joint_marginal")
+
+    def _absorb_fiber_split(rep: FiberSplitReport, prefix: str = "") -> None:
+        nonlocal obstructed
+        p = f"{prefix}." if prefix else ""
+        metrics[f"{p}has_fiber_split"] = format_exact_rational(1 if rep.has_split else 0)
+        if rep.projected_tv is not None:
+            metrics[f"{p}projected_tv"] = format_exact_rational(rep.projected_tv)
+        if rep.has_split:
+            obstructed = True
+            tv_str = format_exact_rational(
+                rep.projected_tv if rep.projected_tv is not None else Fraction(0)
+            )
+            missing_observations.append({
+                "kind": "zero_tv_fiber_collision",
+                "viable_state": str(rep.viable_state),
+                "collapsing_state": str(rep.collapsing_state),
+                "shared_projection": str(rep.shared_projection),
+                "projected_tv": tv_str,
+            })
+            loci.extend([
+                {
+                    "id": "macro_projection",
+                    "kind": "observer_projection",
+                    "attrs": {
+                        "shared_projection": str(rep.shared_projection),
+                        "projected_tv": tv_str,
+                    },
+                    "allowed": [],
+                    "blocked": ["separate_viability_fibers"],
+                },
+                {
+                    "id": f"viable:{rep.viable_state}",
+                    "kind": "viable_fiber",
+                    "attrs": {"viable": True},
+                    "allowed": ["persist"],
+                    "blocked": [],
+                },
+                {
+                    "id": f"collapsing:{rep.collapsing_state}",
+                    "kind": "collapsing_fiber",
+                    "attrs": {"viable": False},
+                    "allowed": [],
+                    "blocked": ["persist"],
+                },
+            ])
+            couplings.extend([
+                {
+                    "observer": "macro_projection",
+                    "observed": f"viable:{rep.viable_state}",
+                    "fiber_map": [["projection", str(rep.shared_projection)]],
+                    "disturbance": [],
+                },
+                {
+                    "observer": "macro_projection",
+                    "observed": f"collapsing:{rep.collapsing_state}",
+                    "fiber_map": [["projection", str(rep.shared_projection)]],
+                    "disturbance": [["fiber_viability_collision", True]],
+                },
+            ])
+        else:
+            loci.append({
+                "id": "macro_projection",
+                "kind": "observer_projection",
+                "attrs": {"has_split": False},
+                "allowed": ["separate_viability_fibers"],
+                "blocked": [],
+            })
+        step_relation.append({
+            "step_id": f"{p}fiber_viability_split",
+            "verb": "check_fiber_split",
+            "actor_locus": "macro_projection",
+            "target_locus": "state_fibers",
+            "preconditions_checked": ["fiber_consistent_viability_projection"],
+            "couplings_activated": [
+                [c["observer"], c["observed"]] for c in couplings
+            ],
+            "support_delta": [],
+            "outcome_status": "BLOCKED_PRECONDITION" if rep.has_split else "APPLIED",
+        })
+        findings.append({
+            "check": "fiber_viability_split",
+            "obstructed": rep.has_split,
+            "warning": rep.warning,
+        })
+        anchors.extend([
+            "ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split",
+            "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+        ])
+
+    if isinstance(report_or_spec, QueryFloorReport):
+        _absorb_query_floor(report_or_spec)
+    elif isinstance(report_or_spec, CoarseningReport):
+        _absorb_coarsening(report_or_spec)
+    elif isinstance(report_or_spec, MacroRefinementReport):
+        _absorb_macro_refinement(report_or_spec)
+    elif isinstance(report_or_spec, MultiQueryReport):
+        _absorb_multi_query(report_or_spec)
+    elif isinstance(report_or_spec, FiberSplitReport):
+        _absorb_fiber_split(report_or_spec)
+    elif isinstance(report_or_spec, Mapping):
+        spec = report_or_spec
+        name = str(spec.get("name", name))
+        ran_any = False
+        if "query_floor" in spec:
+            qf = spec["query_floor"]
+            if isinstance(qf, QueryFloorReport):
+                _absorb_query_floor(qf, "query_floor")
+            else:
+                mu = FinDist.from_mapping(qf["mu"])
+                _absorb_query_floor(
+                    query_tv_floor(qf["chi"], qf["q"], mu, qf["src_carrier"]),
+                    "query_floor",
+                )
+            ran_any = True
+        if "coarsening" in spec:
+            cs = spec["coarsening"]
+            if isinstance(cs, CoarseningReport):
+                _absorb_coarsening(cs, "coarsening")
+            else:
+                mu = FinDist.from_mapping(cs["mu"])
+                _absorb_coarsening(
+                    check_coarsening(cs["chi"], cs["q_fine"], cs["coarsen_map"], mu, cs["src_carrier"]),
+                    "coarsening",
+                )
+            ran_any = True
+        if "macro_refinement" in spec:
+            mr = spec["macro_refinement"]
+            if isinstance(mr, MacroRefinementReport):
+                _absorb_macro_refinement(mr, "macro_refinement")
+            else:
+                mu = FinDist.from_mapping(mr["mu"])
+                _absorb_macro_refinement(
+                    check_macro_refinement(
+                        mr["refine_map"], mr["chi_fine"], mr["q"], mu, mr["coarse_carrier"], mr["fine_carrier"]
+                    ),
+                    "macro_refinement",
+                )
+            ran_any = True
+        if "multi_query" in spec:
+            mq = spec["multi_query"]
+            if isinstance(mq, MultiQueryReport):
+                _absorb_multi_query(mq, "multi_query")
+            else:
+                qspecs = [
+                    QuerySpec(str(q["name"]), q["query_map"], FinDist.from_mapping(q["target_dist"]))
+                    for q in mq["queries"]
+                ]
+                j_chi = mq.get("joint_chi")
+                j_tgt = FinDist.from_mapping(mq["joint_target"]) if "joint_target" in mq else None
+                _absorb_multi_query(
+                    check_multi_query_feasibility(
+                        mq["src_carrier"], qspecs, joint_chi=j_chi, joint_target=j_tgt
+                    ),
+                    "multi_query",
+                )
+            ran_any = True
+        if "fiber_split" in spec:
+            fs = spec["fiber_split"]
+            if isinstance(fs, FiberSplitReport):
+                _absorb_fiber_split(fs, "fiber_split")
+            else:
+                dist_v = FinDist.from_mapping(fs["dist_viable"], fs["states"]) if "dist_viable" in fs else None
+                dist_c = FinDist.from_mapping(fs["dist_collapsing"], fs["states"]) if "dist_collapsing" in fs else None
+                _absorb_fiber_split(
+                    check_fiber_viability_split(
+                        fs["proj_map"],
+                        fs["viable_pred"],
+                        fs["states"],
+                        dist_viable=dist_v,
+                        dist_collapsing=dist_c,
+                    ),
+                    "fiber_split",
+                )
+            ran_any = True
+        if "contractive_tube" in spec:
+            ct = spec["contractive_tube"]
+            alpha = to_fraction(ct["alpha"])
+            eps = to_fraction(ct["eps"])
+            r0 = to_fraction(ct["init_radius"])
+            steps = int(ct["steps"])
+            at_steps = metric_slack(alpha, eps, steps, r0)
+            bound = contractive_tube_bound(alpha, eps, r0)
+            metrics["contractive_tube.slack_at_steps"] = format_exact_rational(at_steps)
+            metrics["contractive_tube.uniform_bound"] = format_exact_rational(bound)
+            support_flows.append({
+                "source_locus": "closed_loop_controller",
+                "sink_locus": "state_tube",
+                "channel": "contractive_tube_slack",
+                "capacity": format_exact_rational(bound),
+                "flow_rate": format_exact_rational(at_steps),
+                "depleted": at_steps > bound,
+            })
+            findings.append({
+                "check": "contractive_tube",
+                "obstructed": False,
+                "slack_at_steps": format_exact_rational(at_steps),
+                "uniform_bound": format_exact_rational(bound),
+            })
+            ran_any = True
+        if not ran_any:
+            raise FidelityError(
+                "observational_fidelity mapping must include at least one check "
+                "('query_floor', 'coarsening', 'macro_refinement', 'multi_query', 'fiber_split', or 'contractive_tube')"
+            )
+    else:
+        raise FidelityError(
+            f"Unsupported observational_fidelity input type {type(report_or_spec).__name__}"
+        )
+
+    if not loci:
+        loci.append({
+            "id": "fidelity_model",
+            "kind": "observation_channel",
+            "attrs": {},
+            "allowed": [] if obstructed else ["observe"],
+            "blocked": ["observe"] if obstructed else [],
+        })
+
+    unfolding_state = {
+        "state_id": name,
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    if lean_anchors is not None:
+        eff_anchors = list(dict.fromkeys(str(a) for a in lean_anchors))
+    elif stratum in ("S3", "U"):
+        eff_anchors = []
+    else:
+        eff_anchors = list(dict.fromkeys(anchors))
+
+    verdict = "OBSTRUCTED" if obstructed else "PASS_IN_FINITE_WINDOW"
+    op14_payload = build_op14_payload(
+        stratum=stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=eff_anchors,
+        verb="check_observational_fidelity",
+        preconditions_hold=not obstructed,
+        expected_step_admissible=not obstructed,
+        mutated_loci=[],
+        observed_locus="_obs_fidelity_external",
+        captured=obstructed,
+    )
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module="observational_fidelity",
+        stratum=stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=eff_anchors,
+        diagnostics=sanitize_no_floats(
+            {
+                "name": name,
+                "summary": f"Observational fidelity audit ({len(findings)} check(s)): {verdict}",
+                "findings": findings,
+                "rule2_boundary": (
+                    "Exact Fraction arithmetic on finite carriers; empirical transition laws and "
+                    "finite-sample uncertainty remain outside formal model bounds."
+                ),
+            },
+            "observational_fidelity.diagnostics",
+        ),
+    )

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, portable DCERT v1.1 verification, Alignment Guard replay, Rosetta lexicon, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
 <header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>Unified 文 1.0 · Offline Dual-Referee IDE</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer v1 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
 <main>
@@ -11,7 +11,7 @@
     <div><h3>Two Firewalls (⊭)</h3><p><strong>验 ⊭</strong> Finite passing prefixes never certify eternal truth.<br><strong>独 ⊭</strong> Dynamics laws (S1) never entail normative offers (S3).</p></div>
   </div>
 </section>
-<section class="intro"><div><p class="eyebrow">UNIFIED 文 1.0 · EXECUTABLE MAP</p><h1>See the grain.<br><em>Prove, refute, run.</em></h1></div><p class="lede">Write in Unified 文 1.0. Verify proofs through independent μCIC + Lean 4 referees. Refute with exact-rational SAT/SMT. Compile via self-hosted Stage 2 WASM.<span>道理 / wisdom, inspectable in one offline workbench.</span></p></section>
+<section class="intro"><div><p class="eyebrow">UNIFIED 文 1.0 · EXECUTABLE MAP</p><h1>See the grain.<br><em>Prove, refute, run.</em></h1></div><p class="lede">Write in Unified 文 1.0. Verify proofs and portable <code>.dcert</code> bundles through independent μCIC + Lean 4 referees. Replay Alignment Guard envelopes, explore the Rosetta Kernel lexicon, and parse Chinese semantics locally.<span>道理 / wisdom, inspectable in one offline workbench.</span></p></section>
 <nav class="tabs" role="tablist" aria-label="Laboratory">
   <button role="tab" id="tab-elab" data-tab="elab" aria-selected="true" aria-controls="workbench">证 · Prove (文 1.0)</button>
   <button role="tab" id="tab-surface" data-tab="surface" aria-selected="false" aria-controls="workbench">文 · Three surfaces</button>
@@ -20,6 +20,7 @@
   <button role="tab" id="tab-monitor" data-tab="monitor" aria-selected="false" aria-controls="workbench">监 · Observe &amp; refute</button>
   <button role="tab" id="tab-stage0" data-tab="stage0" aria-selected="false" aria-controls="workbench">行 · Live compiler</button>
   <button role="tab" id="tab-cgg" data-tab="cgg" aria-selected="false" aria-controls="workbench">语 · Semantic CGG</button>
+  <button role="tab" id="tab-rosetta" data-tab="rosetta" aria-selected="false" aria-controls="workbench">典 · Rosetta &amp; Kernel</button>
 </nav>
 <section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-elab">
 <div class="context"><div><h2 id="heading">Unified 文 1.0 Proof &amp; Dual Referee</h2><p id="description">Elaborate tactics in daoli-elab, replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4.</p></div><span id="engine" class="engine">daoli-elab + daoli-kernel WASM</span></div>
@@ -27,12 +28,31 @@
   <label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label>
   <label id="example-label">Example <select id="example"></select></label>
   <label id="profile-label" hidden>WASM profile <select id="profile"><option value="mvp">MVP · all browsers</option><option value="tail-call">Native tail calls</option></select></label>
-  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option></select></label>
+  <label id="mode-label" hidden>Operation <select id="referee-mode"><option value="referee">Finite model + independent kernel</option><option value="audit">PRC3 projection audit</option><option value="dcert">Portable DCERT verifier (Op 5/6)</option><option value="guard">Alignment Guard Bus replay (daoli-obs-v1)</option></select></label>
   <div id="surface-switcher" class="surface-switcher"><span>Surface:</span><button type="button" data-surface="wen" class="quiet">文</button><button type="button" data-surface="zh" class="quiet">中文</button><button type="button" data-surface="ascii" class="quiet">EN</button></div>
   <span class="spacer"></span>
   <button id="reset" class="quiet">Reset</button>
   <button id="run" class="primary">Prove &amp; verify</button>
   <button id="stop" hidden>Stop</button>
+</div>
+<div id="dcert-controls" class="toolbar" hidden>
+  <label>Load .dcert <input id="dcert-file" type="file" accept=".dcert,.bin"></label>
+  <label>Load .goal.dcert <input id="goal-file" type="file" accept=".dcert,.bin"></label>
+  <button type="button" id="dcert-sample" class="quiet">Sample .dcert + .goal</button>
+  <label>max_steps <input id="budget-steps" type="number" min="0" placeholder="200000"></label>
+  <label>max_branches <input id="budget-branches" type="number" min="0" placeholder="4096"></label>
+  <label>max_traversals <input id="budget-traversals" type="number" min="0" placeholder="2000000"></label>
+  <label>max_depth <input id="budget-depth" type="number" min="0" placeholder="1024"></label>
+  <label>max_alloc <input id="budget-alloc" type="number" min="0" placeholder="33554432"></label>
+</div>
+<div id="guard-controls" class="toolbar" hidden>
+  <label>WASM check <select id="guard-wasm-mode"><option value="auto">Auto (envelope)</option><option value="core_op3">daoli-core Op 3 (Audit)</option><option value="core_op4">daoli-core Op 4 (Monitor)</option><option value="cgg_op14">daoli-cgg Op 14 (Unfolding)</option><option value="none">Envelope only</option></select></label>
+  <label>Load envelope <input id="guard-file" type="file" accept=".json"></label>
+</div>
+<div id="rosetta-controls" class="toolbar" hidden>
+  <label>Search <input id="rosetta-search" type="search" placeholder="道 / 理 / 界 / 盲 / 抓 / 当 / 常 / 如 / K4..."></label>
+  <label>ConstId Band <select id="rosetta-band"><option value="all">All Bands</option><option value="0">Band 0 (1..127)</option><option value="1">Band 1 (128..191)</option><option value="2">Band 2 (192+)</option></select></label>
+  <label>Stratum <select id="rosetta-stratum"><option value="all">All Strata</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="U">U</option><option value="META">META</option><option value="EXEC">EXEC</option></select></label>
 </div>
 <div class="panes">
   <div class="pane"><div class="pane-title"><label for="source" id="source-label">UNIFIED 文 1.0 SOURCE</label><span>Ctrl/Cmd+Enter · Stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div>

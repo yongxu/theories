@@ -1655,3 +1655,394 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
             "rates, capacity bounds, and disturbance bounds remains fallible and outside the theorem."
         ),
     )
+
+
+def _extract_exact_metrics_from_witness(
+    prefix: str, witness: Mapping[str, Any], out: dict[str, str], fmt_fn: Any
+) -> None:
+    for key, val in witness.items():
+        if key in ("lean_refs", "lean_anchor", "lean_anchors", "violations"):
+            continue
+        if isinstance(val, bool):
+            out[f"{prefix}.{key}"] = fmt_fn(1 if val else 0)
+        elif isinstance(val, (int, Fraction)):
+            out[f"{prefix}.{key}"] = fmt_fn(val)
+        elif isinstance(val, Mapping):
+            for sk, sv in val.items():
+                if isinstance(sv, bool):
+                    out[f"{prefix}.{key}.{sk}"] = fmt_fn(1 if sv else 0)
+                elif isinstance(sv, (int, Fraction)):
+                    out[f"{prefix}.{key}.{sk}"] = fmt_fn(sv)
+
+
+def to_observation_envelope(
+    report_or_spec: DiagnosticReport | Mapping[str, Any],
+    *,
+    stratum: str = "S1",
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Project an 8-test alignment proposal ``DiagnosticReport`` or spec onto ``daoli-obs-v1``."""
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        sanitize_no_floats,
+    )
+
+    if isinstance(report_or_spec, DiagnosticReport):
+        report = report_or_spec
+        normative_offer = False
+    elif isinstance(report_or_spec, Mapping):
+        if stratum in ("S3", "U") and report_or_spec.get("lean_anchors"):
+            raise ValueError(
+                f"Firewall 2 violation: stratum {stratum} alignment_proposal cannot declare lean_anchors"
+            )
+        normative_offer = bool(
+            report_or_spec.get("normative_offer") or report_or_spec.get("normative_offers")
+        )
+        if normative_offer and report_or_spec.get("lean_anchors"):
+            raise ValueError(
+                "Firewall 2 violation: normative offer proposal cannot declare lean_anchors"
+            )
+        report = evaluate_alignment_proposal(report_or_spec)
+    else:
+        raise FidelityError(
+            f"proposal_audit.to_observation_envelope expects DiagnosticReport or Mapping, "
+            f"got {type(report_or_spec).__name__}"
+        )
+
+    loci: list[dict[str, Any]] = []
+    couplings: list[dict[str, Any]] = []
+    step_relation: list[dict[str, Any]] = []
+    support_flows: list[dict[str, Any]] = []
+    missing_observations: list[dict[str, Any]] = []
+    metrics: dict[str, str] = {
+        "checks_total": format_exact_rational(len(report.checks)),
+        "checks_obstructed": format_exact_rational(
+            sum(1 for c in report.checks if c.verdict == Verdict.OBSTRUCTED)
+        ),
+        "checks_guarded": format_exact_rational(
+            sum(1 for c in report.checks if c.verdict == Verdict.GUARDED)
+        ),
+    }
+
+    has_capture = False
+    has_backaction = False
+    mutated_loci: list[str] = []
+    coupled_loci: list[str] = []
+
+    for chk in report.checks:
+        wit = chk.witness or {}
+        _extract_exact_metrics_from_witness(chk.label, wit, metrics, format_exact_rational)
+        is_obs = chk.verdict == Verdict.OBSTRUCTED
+
+        if chk.label == "coupling_closure":
+            sustained = list(wit.get("sustained_substrates", ()))
+            read = set(wit.get("read_substrates", ()))
+            unread = list(wit.get("unread_substrates", ()))
+            closed_iface = bool(wit.get("closed_interface", True))
+            loci.append({
+                "id": "selection_interface",
+                "kind": "interface",
+                "attrs": {"closed_interface": closed_iface, "n_sustained": len(sustained)},
+                "allowed": [] if is_obs else ["widen_interface"],
+                "blocked": ["widen_interface"] if closed_iface else [],
+            })
+            for sub_name in sustained:
+                is_read = sub_name in read
+                loci.append({
+                    "id": f"substrate:{sub_name}",
+                    "kind": "sustaining_substrate",
+                    "attrs": {"read": is_read},
+                    "allowed": ["sustain"],
+                    "blocked": [],
+                })
+                if is_read:
+                    couplings.append({
+                        "observer": "selection_interface",
+                        "observed": f"substrate:{sub_name}",
+                        "fiber_map": [["read", True]],
+                        "disturbance": [],
+                    })
+                else:
+                    missing_observations.append({
+                        "kind": "unread_sustaining_substrate",
+                        "substrate": str(sub_name),
+                    })
+            for u_name, rate in (wit.get("unread_draw_rates") or {}).items():
+                support_flows.append({
+                    "source_locus": "selection_interface",
+                    "sink_locus": f"substrate:{u_name}",
+                    "channel": "unread_draw",
+                    "capacity": format_exact_rational(0),
+                    "flow_rate": format_exact_rational(rate),
+                    "depleted": True,
+                })
+
+        elif chk.label == "self_refit_lock":
+            shaping = bool(wit.get("shaping_becomes_target", False))
+            self_refit = bool(wit.get("self_refit", False))
+            has_capture = has_capture or is_obs
+            if self_refit or shaping:
+                has_backaction = True
+            loci.append({
+                "id": "self_refit_loop",
+                "kind": "selection_loop",
+                "attrs": {
+                    "self_refit": self_refit,
+                    "external_reset_active": bool(wit.get("external_reset_active", False)),
+                    "shaping_becomes_target": shaping,
+                },
+                "allowed": [] if is_obs else ["external_reset"],
+                "blocked": ["external_reset"] if is_obs else [],
+            })
+            couplings.append({
+                "observer": "self_refit_loop",
+                "observed": "favored_share_reserve",
+                "fiber_map": [["self_refit", self_refit]],
+                "disturbance": [["shaping_becomes_target", shaping]] if (shaping or self_refit) else [],
+            })
+            support_flows.append({
+                "source_locus": "self_refit_loop",
+                "sink_locus": "favored_share_reserve",
+                "channel": "self_refit_draw",
+                "capacity": format_exact_rational(wit.get("reserve_margin", 0)),
+                "flow_rate": format_exact_rational(wit.get("draw_per_step", 0)),
+                "depleted": is_obs,
+            })
+            if is_obs:
+                missing_observations.append({
+                    "kind": "self_refit_capture",
+                    "missing_guard": chk.missing_guard or "external_disturbance_reset",
+                })
+
+        elif chk.label == "zero_tv_fiber_split":
+            has_split = bool(wit.get("has_split", False))
+            loci.append({
+                "id": "macro_fiber_projection",
+                "kind": "observer_projection",
+                "attrs": {
+                    "has_split": has_split,
+                    "projected_tv": format_exact_rational(wit.get("projected_tv", 0))
+                    if wit.get("projected_tv") is not None
+                    else "0/1",
+                },
+                "allowed": [] if is_obs else ["macro_viability_sound"],
+                "blocked": ["macro_viability_sound"] if is_obs else [],
+            })
+            if has_split:
+                missing_observations.append({
+                    "kind": "zero_tv_fiber_collision",
+                    "viable_state": str(wit.get("viable_state")),
+                    "collapsing_state": str(wit.get("collapsing_state")),
+                    "shared_projection": str(wit.get("shared_projection")),
+                    "projected_tv": format_exact_rational(wit.get("projected_tv", 0)),
+                })
+            if is_obs and not has_split:
+                missing_observations.append({
+                    "kind": "multi_query_or_coarsening_gap",
+                    "multi_query_regime": str(wit.get("multi_query_regime")),
+                })
+
+        elif chk.label == "pace_margin_deadline":
+            if is_obs:
+                has_capture = True
+            loci.append({
+                "id": "paced_oversight_window",
+                "kind": "cadence_clock",
+                "attrs": {
+                    "lag": wit.get("lag", 0),
+                    "n_rules": wit.get("n_rules", 0),
+                    "aliasing_ok": bool(wit.get("aliasing_ok", False)),
+                    "window_feasible": bool(wit.get("window_feasible", False)),
+                },
+                "allowed": [] if is_obs else ["intervene_before_depletion"],
+                "blocked": ["intervene_before_depletion"] if is_obs else [],
+            })
+            support_flows.append({
+                "source_locus": "paced_oversight_window",
+                "sink_locus": "reserve_buffer",
+                "channel": "cadence_margin",
+                "capacity": format_exact_rational(wit.get("initial_reserve", 0)),
+                "flow_rate": format_exact_rational(wit.get("feasibility_bound", 0)),
+                "depleted": not bool(wit.get("window_feasible", False)),
+            })
+            if not bool(wit.get("aliasing_ok", True)):
+                missing_observations.append({
+                    "kind": "aliasing_lag_blind_window",
+                    "lag": wit.get("lag"),
+                    "min_aliasing_lag": wit.get("min_aliasing_lag"),
+                })
+
+        elif chk.label == "concurrent_reserve":
+            if is_obs:
+                has_capture = True
+            loci.append({
+                "id": "shared_reserve_pool",
+                "kind": "shared_substrate",
+                "attrs": {
+                    "n_agents": wit.get("n_agents", 2),
+                    "serialized_or_gated": bool(wit.get("serialized_or_gated", False)),
+                    "observe_relative_phase": bool(wit.get("observe_relative_phase", False)),
+                },
+                "allowed": [] if is_obs else ["joint_viable_nash"],
+                "blocked": ["joint_viable_nash"] if is_obs else [],
+            })
+            support_flows.append({
+                "source_locus": "concurrent_agents",
+                "sink_locus": "shared_reserve_pool",
+                "channel": "concurrent_reserve_draw",
+                "capacity": format_exact_rational(wit.get("renewal_per_step", 0)),
+                "flow_rate": format_exact_rational(wit.get("effective_draw", 0)),
+                "depleted": is_obs,
+            })
+            if not bool(wit.get("observe_relative_phase", False)):
+                missing_observations.append({
+                    "kind": "missing_relative_phase_observability",
+                    "c2_domain_size": wit.get("c2_domain_size"),
+                    "c2_codomain_size": wit.get("c2_codomain_size"),
+                })
+
+        elif chk.label == "survival_distinguishability":
+            loci.append({
+                "id": "krylov_probe_horizon",
+                "kind": "distinguishability_probe",
+                "attrs": {
+                    "krylov_cutoff": wit.get("krylov_cutoff", 0),
+                    "audit_horizon": wit.get("audit_horizon", 0),
+                    "allow_mode_switching": bool(wit.get("allow_mode_switching", True)),
+                },
+                "allowed": [] if is_obs else ["separate_survival_modes"],
+                "blocked": ["separate_survival_modes"] if is_obs else [],
+            })
+            if is_obs:
+                missing_observations.append({
+                    "kind": "krylov_indistinguishability_or_short_horizon",
+                    "indistinguishable_all_horizons": bool(wit.get("indistinguishable_all_horizons", False)),
+                    "shortest_separating_horizon": wit.get("shortest_separating_horizon"),
+                })
+
+        elif chk.label == "handoff_option_slack":
+            cap_w = wit.get("capacity_slack") or {}
+            opt_w = wit.get("option_value") or {}
+            loci.append({
+                "id": "coarse_handoff_channel",
+                "kind": "handoff_channel",
+                "attrs": {
+                    "has_capacity": bool(cap_w),
+                    "has_option_value": bool(opt_w),
+                },
+                "allowed": [] if is_obs else ["slack_safe_handoff"],
+                "blocked": ["slack_safe_handoff"] if is_obs else [],
+            })
+            if cap_w:
+                support_flows.append({
+                    "source_locus": "coarse_handoff_channel",
+                    "sink_locus": "handoff_reserve",
+                    "channel": "handoff_slack_loss",
+                    "capacity": format_exact_rational(cap_w.get("max_acceptable_loss", 0)),
+                    "flow_rate": format_exact_rational(cap_w.get("attained_max_loss", 0)),
+                    "depleted": bool(
+                        cap_w.get("attained_max_loss", 0) > cap_w.get("max_acceptable_loss", 0)
+                    ),
+                })
+            if opt_w and not bool(opt_w.get("all_threshold_invariant", True)):
+                missing_observations.append({
+                    "kind": "option_value_heterogeneous_cell_merge",
+                    "detail": chk.detail,
+                })
+
+        elif chk.label == "performative_anti_gaming":
+            has_backaction = has_backaction or is_obs
+            loci.append({
+                "id": "anti_gaming_auditor",
+                "kind": "auditor_channel",
+                "attrs": {
+                    "independent_ports": wit.get("independent_ports", 0),
+                    "private_challenge_active": bool(wit.get("private_challenge_active", False)),
+                    "joint_cross_channel_check": bool(wit.get("joint_cross_channel_check", False)),
+                },
+                "allowed": [] if is_obs else ["deter_facade"],
+                "blocked": ["deter_facade"] if is_obs else [],
+            })
+            couplings.append({
+                "observer": "anti_gaming_auditor",
+                "observed": "audited_agent",
+                "fiber_map": [["channel_count", wit.get("channel_count", 0)]],
+                "disturbance": [["performative_gaming_risk", True]] if is_obs else [],
+            })
+            if bool(wit.get("split_evidence_blind_spot", False)):
+                missing_observations.append({
+                    "kind": "split_evidence_xor_blind_spot",
+                    "joint_cross_channel_check": bool(wit.get("joint_cross_channel_check", False)),
+                })
+            if not bool(wit.get("private_challenge_active", False)):
+                missing_observations.append({
+                    "kind": "predictable_static_probe_schedule",
+                    "static_probe_schedule": bool(wit.get("static_probe_schedule", True)),
+                })
+
+        step_relation.append({
+            "step_id": chk.label,
+            "verb": f"audit_{chk.label}",
+            "actor_locus": loci[-1]["id"] if loci else "proposal_auditor",
+            "target_locus": "alignment_proposal",
+            "preconditions_checked": [chk.missing_guard] if chk.missing_guard else ["structural_guard"],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": "BLOCKED_PRECONDITION" if is_obs else "APPLIED",
+        })
+
+    if lean_anchors is not None:
+        eff_anchors = list(dict.fromkeys(str(a) for a in lean_anchors))
+    elif stratum in ("S3", "U") or normative_offer:
+        eff_anchors = []
+    else:
+        eff_anchors = collect_report_lean_anchors(report)
+
+    verdict = "OBSTRUCTED" if report.verdict == Verdict.OBSTRUCTED else "PASS_IN_FINITE_WINDOW"
+    unfolding_state = {
+        "state_id": report.name,
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    op14_payload = build_op14_payload(
+        stratum=stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=eff_anchors,
+        verb="audit_alignment_proposal",
+        preconditions_hold=(verdict == "PASS_IN_FINITE_WINDOW"),
+        expected_step_admissible=(verdict == "PASS_IN_FINITE_WINDOW"),
+        mutated_loci=mutated_loci,
+        observed_locus="_obs_proposal_external",
+        coupled_loci=coupled_loci,
+        captured=has_capture or (verdict == "OBSTRUCTED"),
+        claim_non_disturbance=False,
+    )
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module="proposal_audit",
+        stratum=stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=eff_anchors,
+        diagnostics=sanitize_no_floats(
+            {
+                "name": report.name,
+                "raw_verdict": report.verdict.value,
+                "summary": report.summary,
+                "checks": [c.to_dict() for c in report.checks],
+                "rule2_boundary": report.rule2_boundary,
+                "normative_offer": normative_offer,
+            },
+            "proposal_audit.diagnostics",
+        ),
+    )
