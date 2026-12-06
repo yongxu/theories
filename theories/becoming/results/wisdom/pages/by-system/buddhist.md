@@ -20,7 +20,7 @@
 | buddhist/pali/anguttara | 1 | 1 | 1 |
 | buddhist/pali/digha | 2 | 3 | 3 |
 | buddhist/pali/majjhima | 1 | 1 | 1 |
-| buddhist/pali/samyutta | 17 | 21 | 22 |
+| buddhist/pali/samyutta | 18 | 22 | 23 |
 | buddhist/tibet/geluk | 2 | 2 | 2 |
 | buddhist/yogacara | 1 | 5 | 5 |
 | buddhist/yogacara/faxiang | 1 | 1 | 2 |
@@ -463,6 +463,12 @@ Original text owed
 - `s-buddhist-unfed-fire` · independent line `s-buddhist-dwelling-on-gratification` · [pli](../by-language/pli.md)
 - Source: Saṁyutta Nikāya · Upādānasutta, SN 12.52 §4.2–4.4, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [unceasing-generation-needs-renewal](../unceasing-generation-needs-renewal.md) · **agreement** · not read by a second reader — Fuel being spent without further supplies
+
+<span lang="pli-Latn">Yo cāyaṁ kāmesu kāmasukhallikānuyogo hīno gammo pothujjaniko anariyo anatthasaṁhito, yo cāyaṁ attakilamathānuyogo dukkho anariyo anatthasaṁhito.</span>
+
+- `s-fm1-buddhist-two-extremes-middle-way` · independent line `s-fm1-buddhist-two-extremes-middle-way` · [pli](../by-language/pli.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §2.3, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — avoiding two ruinous extremes
 
 
 ## buddhist/tibet/geluk

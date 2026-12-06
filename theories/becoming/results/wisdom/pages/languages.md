@@ -6,16 +6,16 @@
 
 | Language (ISO 639-3) | Independent lines | Sayings | Systems | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- |
-| [Undetermined (und)](by-language/und.md) | 1189 | 1189 | 30 | 2 | 2 |
+| [Undetermined (und)](by-language/und.md) | 1191 | 1191 | 32 | 3 | 9 |
 | [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 63 | 302 |
 | [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 67 | 167 |
-| [Literary Chinese (lzh)](by-language/lzh.md) | 116 | 135 | 61 | 54 | 168 |
+| [Literary Chinese (lzh)](by-language/lzh.md) | 117 | 136 | 61 | 55 | 169 |
 | [Sanskrit (san)](by-language/san.md) | 109 | 179 | 25 | 36 | 186 |
 | [Ancient Hebrew (hbo)](by-language/hbo.md) | 54 | 70 | 7 | 28 | 74 |
 | [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 29 | 56 |
 | [Chinese (zho)](by-language/zho.md) | 48 | 100 | 4 | 12 | 100 |
 | [Latin (lat)](by-language/lat.md) | 32 | 39 | 15 | 21 | 40 |
-| [Pali (pli)](by-language/pli.md) | 21 | 26 | 4 | 10 | 27 |
+| [Pali (pli)](by-language/pli.md) | 22 | 27 | 4 | 11 | 28 |
 | [Mandarin Chinese (cmn)](by-language/cmn.md) | 20 | 21 | 15 | 8 | 22 |
 | [Japanese (jpn)](by-language/jpn.md) | 8 | 9 | 6 | 4 | 9 |
 | [French (fra)](by-language/fra.md) | 7 | 7 | 4 | 2 | 3 |

@@ -1,0 +1,12 @@
+{
+  "id": "aesthetic-mirror-deepening-lab",
+  "name": "Aesthetic mirror deepening: deconfounded 2x2 replay, Ville supermartingale monitoring, and WALL-HA3-1/WALL-HA3-2 boundary trials (HA3)",
+  "thesis": "becoming",
+  "folder": "experiments/aesthetic-mirror-deepening-lab/RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "mixed",
+  "quote": "Held-out seeds 76101..76180 (N=80/arm): 7/9 pre-registered criteria passed. Exp 1 interleaved_mixed_ab reached 59/80 (0.7375) joint success, missing the fixed 0.75 bar by one run while defeating b_only (p = 8.272e-25) and blocked controls (p = 2.688e-14). Exp 2 A2 Ville alarm warned 78/80 pre-collapse (6/80 collapses), while WALL-HA3-1 (lag 10 > 2N-1) hit 80/80 collapses despite 78/80 alarms and WALL-HA3-2 (96% same-origin probe aliasing) hit 79/80 silent collapses with 1/80 alarm (p = 1.059e-22); NEVER_CERTIFIED_BY_FINITE_LOGS.",
+  "quote_path": "experiments/aesthetic-mirror-deepening-lab/RESULTS.md",
+  "gloss": "Frozen SHA-256 empirical lab pairing AestheticMirrorDeepening (Row HA3), preserving an honest 1-seed point-rate miss on C1/C2 (59/80 vs 0.75) alongside strong causal replay separation and sharp online refutations WALL-HA3-1 (actuation lag exceeding headroom) and WALL-HA3-2 (same-origin mirror aliasing)."
+}
