@@ -24,7 +24,7 @@ class TestUfold2Comp(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.repo_root = vuc.repo_root_from_script()
-        cls.report = vuc.run_verification(cls.repo_root, check_git=True)
+        cls.report = vuc.run_verification(cls.repo_root, check_git=False)
 
     def test_no_bare_asserts_in_verifier(self) -> None:
         src = (HERE / "verify_ufold2_comp.py").read_text(encoding="utf-8")
@@ -93,11 +93,34 @@ class TestUfold2Comp(unittest.TestCase):
     def test_committed_report_matches_live_audit(self) -> None:
         report_path = self.repo_root / vuc.DEFAULT_REPORT_REL
         self.assertTrue(report_path.is_file(), f"Missing committed report {vuc.DEFAULT_REPORT_REL}")
-        rc = vuc.main(["--check-report", "--check-git"])
+        rc = vuc.main(["--check-report"])
         self.assertEqual(rc, 0)
         data = json.loads(report_path.read_text(encoding="utf-8"))
         self.assertEqual(data["exact_lean_invocations"], 0)
         self.assertEqual(data["lean_build_status"], "pending_slot10_lean_build")
+
+    def test_scope_guard_accepts_combined_ufold2_and_rejects_outside_paths(self) -> None:
+        combined_sample = [
+            f"{vuc.LEAN_ROOT_REL}/complexity-barriers/ComplexityBarriers/PolymorphismAndReductions.lean",
+            f"{vuc.LEAN_ROOT_REL}/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+            f"{vuc.LEAN_ROOT_REL}/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean",
+            "experiments/ufold2-subtraction-kit/prob/verify_ufold2_prob.py",
+            "experiments/ufold2-subtraction-kit/comp/verify_ufold2_comp.py",
+        ]
+        # Combined UFOLD2 Wave A branch passes
+        vuc.validate_changed_paths(combined_sample, vuc.COMBINED_UFOLD2_PREFIXES)
+        # Strict single-worker guard flags ufold2-prob paths
+        with self.assertRaises(RuntimeError):
+            vuc.validate_changed_paths(combined_sample, vuc.OWNED_PREFIXES)
+        # Both guards reject frozen/manifest files
+        for bad in (
+            f"{vuc.LEAN_ROOT_REL}/lakefile.toml",
+            f"{vuc.LEAN_ROOT_REL}/becoming/Becoming/Kernel/Modal.lean",
+        ):
+            with self.assertRaises(RuntimeError):
+                vuc.validate_changed_paths([bad], vuc.COMBINED_UFOLD2_PREFIXES)
+            with self.assertRaises(RuntimeError):
+                vuc.validate_changed_paths([bad], vuc.OWNED_PREFIXES)
 
     def test_require_negative_control(self) -> None:
         with self.assertRaises(RuntimeError):

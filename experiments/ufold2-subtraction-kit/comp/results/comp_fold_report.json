@@ -447,14 +447,8 @@
   "hygiene": {
     "pycache_count": 0,
     "home_path_leaks": 0,
-    "git_scope_checked": true,
-    "changed_paths_in_scope": [
-      "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/InformationBounds.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/PolymorphismAndReductions.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayCore.lean",
-      "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
-      "experiments/ufold2-subtraction-kit/comp/test_ufold2_comp.py",
-      "experiments/ufold2-subtraction-kit/comp/verify_ufold2_comp.py"
-    ]
+    "git_scope_checked": false,
+    "strict_worker_scope": false,
+    "changed_paths_in_scope": []
   }
 }

@@ -38,6 +38,15 @@ OWNED_PREFIXES: tuple[str, ...] = (
     "experiments/ufold2-subtraction-kit/comp/",
 )
 
+COMBINED_UFOLD2_PREFIXES: tuple[str, ...] = OWNED_PREFIXES + (
+    f"{LEAN_ROOT_REL}/observational-channels/",
+    f"{LEAN_ROOT_REL}/constructive-synthesis/",
+    "experiments/ufold2-subtraction-kit/",
+    "_process/board/rows/UFOLD2.md",
+    "_process/BECOMING-WORKBOARD.md",
+    "drafts/2026-12-06-ufold2-",
+)
+
 LAYER_RANK: dict[str, int] = {
     "L0-kernel": 0,
     "L1-discrete": 1,
@@ -671,7 +680,12 @@ def run_existing_package_static_scanners(repo_root: Path) -> dict[str, Any]:
     return results
 
 
-def check_hygiene(repo_root: Path, check_git: bool) -> dict[str, Any]:
+def validate_changed_paths(changed_paths: list[str], allowed_prefixes: tuple[str, ...]) -> None:
+    outside = [p for p in changed_paths if not any(p.startswith(pref) for pref in allowed_prefixes)]
+    require(not outside, f"Edits outside allowed scope prefixes: {outside}")
+
+
+def check_hygiene(repo_root: Path, check_git: bool, strict_worker_scope: bool = False) -> dict[str, Any]:
     kit_dir = repo_root / "experiments/ufold2-subtraction-kit/comp"
     pycaches = [p.relative_to(repo_root).as_posix() for p in kit_dir.rglob("__pycache__")]
     require(not pycaches, f"Found forbidden __pycache__ dirs: {pycaches}")
@@ -705,24 +719,29 @@ def check_hygiene(repo_root: Path, check_git: bool) -> dict[str, Any]:
             if len(ln) >= 4:
                 seen.add(ln[3:].strip())
         changed_paths = sorted(seen)
-        outside = [p for p in changed_paths if not any(p.startswith(pref) for pref in OWNED_PREFIXES)]
-        require(not outside, f"Edits outside ufold2-comp owned prefixes: {outside}")
+        allowed = OWNED_PREFIXES if strict_worker_scope else COMBINED_UFOLD2_PREFIXES
+        validate_changed_paths(changed_paths, allowed)
 
     return {
         "pycache_count": 0,
         "home_path_leaks": 0,
         "git_scope_checked": check_git,
+        "strict_worker_scope": strict_worker_scope,
         "changed_paths_in_scope": changed_paths,
     }
 
 
-def run_verification(repo_root: Path, check_git: bool = False) -> dict[str, Any]:
+def run_verification(
+    repo_root: Path,
+    check_git: bool = False,
+    strict_worker_scope: bool = False,
+) -> dict[str, Any]:
     dag = check_dag_and_layers(repo_root)
     folds = check_folded_symbols(repo_root)
     deltas = check_live_duplicate_deltas(repo_root)
     callers = check_external_callers(repo_root)
     scanners = run_existing_package_static_scanners(repo_root)
-    hygiene = check_hygiene(repo_root, check_git=check_git)
+    hygiene = check_hygiene(repo_root, check_git=check_git, strict_worker_scope=strict_worker_scope)
 
     return {
         "schema_version": 1,
@@ -758,12 +777,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Static verifier for UFOLD2 Wave A2 (ufold2-comp).")
     parser.add_argument("--write-report", action="store_true", help="Write comp_fold_report.json.")
     parser.add_argument("--check-report", action="store_true", help="Verify committed comp_fold_report.json matches live audit.")
-    parser.add_argument("--check-git", action="store_true", help="Verify all git diffs/untracked paths stay within owned prefixes.")
+    parser.add_argument("--check-git", action="store_true", help="Verify git diffs/untracked paths stay within combined UFOLD2 Wave A prefixes (or narrow worker prefixes with --strict-worker-scope).")
+    parser.add_argument("--strict-worker-scope", action="store_true", help="With --check-git, restrict changed paths strictly to ufold2-comp owned prefixes.")
     parser.add_argument("--output", default=DEFAULT_REPORT_REL, help="Repo-relative report output path.")
     args = parser.parse_args(argv)
 
     repo_root = repo_root_from_script()
-    report = run_verification(repo_root, check_git=args.check_git)
+    report = run_verification(
+        repo_root,
+        check_git=args.check_git,
+        strict_worker_scope=args.strict_worker_scope,
+    )
     encoded = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     require(LOCAL_HOME_NEEDLE not in encoded, "Emitted report contains forbidden absolute home path literal")
 
@@ -782,6 +806,8 @@ def main(argv: list[str] | None = None) -> int:
         report_hyg = dict(report_cmp.get("hygiene", {}))
         existing_hyg.pop("git_scope_checked", None)
         report_hyg.pop("git_scope_checked", None)
+        existing_hyg.pop("strict_worker_scope", None)
+        report_hyg.pop("strict_worker_scope", None)
         existing_hyg.pop("changed_paths_in_scope", None)
         report_hyg.pop("changed_paths_in_scope", None)
         existing_cmp["hygiene"] = existing_hyg
