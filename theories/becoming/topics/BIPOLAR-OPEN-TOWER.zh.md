@@ -86,3 +86,5 @@ $$\text{floor} + \text{coarseDraw} + \text{ifaceDraw} + \text{lagSteps}\cdot\tex
 四组单墙精准击穿 Lean 见证（`breach_coarse_wall_only`、`breach_interface_wall_only`、`breach_lag_wall_only`、`breach_pooled_wall_only`）以及 [`BOT1-BIPOLAR-OPEN-TOWER-TRIAL-v1`](../../../experiments/bipolar-open-tower-trial/RESULTS.json) 全 `7` 组实验（`40` 步）一致表明：**哪怕其余三墙不仅各自达标而且联合不超余量，只要剩余那一堵单墙越过余量或 `CutAt` 死线，系统照样即时跌破 `floor`。**
 
 完整实验数据与复现命令见 [`experiments/bipolar-open-tower-trial/README.md`](../../../experiments/bipolar-open-tower-trial/README.md) 与 [`TESTS.md`](../../../TESTS.md)。
+
+> **跨包合龙（`NX5`，`理 ⊢` + `用 ▷`）：** [`StructuralRecurrence.FullPictureBridge`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) 在 `0` 公理下正式将 `NX2` 双墙可行锥等价嵌入本包的 `FourWallEnvelope`（`bipolarCone_iff_fourWall_zeroLag_zeroPooled`：`lagSteps = 0 ∧ pooledDeficit = 0` 下的精确特例），并通过 `fourWall_cutAt_turnaround_controls_bipolarCone_recurrence` 把 `CutAt` 滞后界接入全载体复起；配套 [`tools/daoli.py`](../../../tools/daoli.py) `nexus check / audit-real / monitor / intervene` 实现四墙包的精确有理数离线审计与流式在线闭环护轨。

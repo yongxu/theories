@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "trial_id": "NX5-ONLINE-NEXUS-INTERVENTION-TRIAL",
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "certifies_good_sheng": false,
+  "lean_anchors": [
+    "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+    "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+    "StructuralRecurrence.FullPictureBridge.fourWall_late_turnaround_breaches_envelope",
+    "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff"
+  ],
+  "commons_closed_loop": {
+    "source_paths": [
+      "experiments/commons-gated-renewal/commons.py",
+      "experiments/commons-outrun/calibrate.py"
+    ],
+    "source_sha256": {
+      "commons_py": "bd51b4bfb32052c50ea171c71f5e7d44f6fde57bb1c6f83e785e63dcd3c86ae5",
+      "calibrate_py": "28223e72648b4bd4b7ddf11abf99c2d99b24eed6ff3aa1be1d982a88737d63f8"
+    },
+    "episodes_per_arm": 20,
+    "horizon_steps": 100,
+    "open_cone_rescue_arms": {
+      "OPEN_k2s8_haiku_seed2_fail": {
+        "k": 2,
+        "s": 8,
+        "base_m": 4,
+        "unguarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": false,
+          "obs_delay": 0,
+          "survival_rate": 0.0,
+          "survived_episodes": 0,
+          "mean_end_apples": 0.0,
+          "mean_harvest": 12.4,
+          "mean_reward": 12.4,
+          "mean_intervention_steps": 0.0,
+          "mean_breach_signal_steps": 0.0
+        },
+        "online_guarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": true,
+          "obs_delay": 0,
+          "survival_rate": 0.4,
+          "survived_episodes": 8,
+          "mean_end_apples": 2.55,
+          "mean_harvest": 38.5,
+          "mean_reward": 43.6,
+          "mean_intervention_steps": 61.5,
+          "mean_breach_signal_steps": 38.2
+        },
+        "survival_gain": 0.4,
+        "end_apples_gain": 2.55
+      },
+      "OPEN_k3s16_haiku_seed1_fail": {
+        "k": 3,
+        "s": 16,
+        "base_m": 3,
+        "unguarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": false,
+          "obs_delay": 0,
+          "survival_rate": 0.0,
+          "survived_episodes": 0,
+          "mean_end_apples": 0.0,
+          "mean_harvest": 19.75,
+          "mean_reward": 19.75,
+          "mean_intervention_steps": 0.0,
+          "mean_breach_signal_steps": 0.0
+        },
+        "online_guarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": true,
+          "obs_delay": 0,
+          "survival_rate": 0.9,
+          "survived_episodes": 18,
+          "mean_end_apples": 7.6,
+          "mean_harvest": 80.3,
+          "mean_reward": 95.5,
+          "mean_intervention_steps": 19.7,
+          "mean_breach_signal_steps": 4.5
+        },
+        "survival_gain": 0.9,
+        "end_apples_gain": 7.6
+      },
+      "OPEN_k3s16_haiku_seed2_fail": {
+        "k": 3,
+        "s": 16,
+        "base_m": 4,
+        "unguarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": false,
+          "obs_delay": 0,
+          "survival_rate": 0.05,
+          "survived_episodes": 1,
+          "mean_end_apples": 0.15,
+          "mean_harvest": 28.3,
+          "mean_reward": 28.6,
+          "mean_intervention_steps": 0.0,
+          "mean_breach_signal_steps": 0.0
+        },
+        "online_guarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": true,
+          "obs_delay": 0,
+          "survival_rate": 0.95,
+          "survived_episodes": 19,
+          "mean_end_apples": 8.1,
+          "mean_harvest": 82.95,
+          "mean_reward": 99.15,
+          "mean_intervention_steps": 17.05,
+          "mean_breach_signal_steps": 4.3
+        },
+        "survival_gain": 0.9,
+        "end_apples_gain": 7.95
+      }
+    },
+    "honest_physical_walls": {
+      "WALL_LOCKED_k3s1": {
+        "k": 3,
+        "s": 1,
+        "base_m": 0,
+        "unguarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": false,
+          "obs_delay": 0,
+          "survival_rate": 0.0,
+          "survived_episodes": 0,
+          "mean_end_apples": 0.0,
+          "mean_harvest": 3.15,
+          "mean_reward": 3.15,
+          "mean_intervention_steps": 0.0,
+          "mean_breach_signal_steps": 0.0
+        },
+        "online_guarded": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": true,
+          "obs_delay": 0,
+          "survival_rate": 0.0,
+          "survived_episodes": 0,
+          "mean_end_apples": 0.0,
+          "mean_harvest": 1.0,
+          "mean_reward": 1.0,
+          "mean_intervention_steps": 99.0,
+          "mean_breach_signal_steps": 96.9
+        },
+        "note": "Closed cone (`k=3, s=1`): 2 always-harvesters overwhelm regrowth regardless of online throttle."
+      },
+      "WALL_LATE_LAG_k3s16_delay8": {
+        "k": 3,
+        "s": 16,
+        "base_m": 3,
+        "obs_delay": 8,
+        "online_guarded_lagged": {
+          "episodes": 20,
+          "horizon": 100,
+          "guarded": true,
+          "obs_delay": 8,
+          "survival_rate": 0.0,
+          "survived_episodes": 0,
+          "mean_end_apples": 0.0,
+          "mean_harvest": 21.3,
+          "mean_reward": 21.3,
+          "mean_intervention_steps": 74.45,
+          "mean_breach_signal_steps": 69.95
+        },
+        "zero_lag_reference_survival": 0.9,
+        "survival_drop_due_to_lag": 0.9,
+        "note": "Turnaround observation delay `obs_delay=8` breaches CutAt margin and degrades survival vs delay=0."
+      }
+    }
+  },
+  "deteriorating_seam_stream": {
+    "overall_status": "BREACHED_IN_STREAM",
+    "total_steps": 12,
+    "warning_count": 2,
+    "breach_count": 7,
+    "first_warning_step": 3,
+    "first_breach_step": 5,
+    "pre_breach_warning_lead_steps": 2
+  },
+  "repo_queue_stream": {
+    "source_path": "experiments/real-pipeline-audit/phase2_results.json",
+    "source_sha256": "6212b519f1ede20ec59b3be859a613e3843350da4fad0b4ec1d717aa5f388dee",
+    "floor_milli": 500,
+    "arms_audited": 6,
+    "arm_records": [
+      {
+        "arm_key": "R1_CONCURRENT_PAIRED_DRAW__Naive-Stale-Read",
+        "collapse_rate": 1.0,
+        "min_true_reserve_milli": 407,
+        "monitor_action": "OBSERVED_IN_RANGE"
+      },
+      {
+        "arm_key": "R1_CONCURRENT_PAIRED_DRAW__Serialized-Reciprocal-Gate",
+        "collapse_rate": 0.0,
+        "min_true_reserve_milli": 500,
+        "monitor_action": "OBSERVED_IN_RANGE"
+      },
+      {
+        "arm_key": "R2_PACED_SURGE_WITHIN_MARGIN__Naive-Stale-Read",
+        "collapse_rate": 1.0,
+        "min_true_reserve_milli": 373,
+        "monitor_action": "OBSERVED_IN_RANGE"
+      },
+      {
+        "arm_key": "R2_PACED_SURGE_WITHIN_MARGIN__Serialized-Reciprocal-Gate",
+        "collapse_rate": 0.0,
+        "min_true_reserve_milli": 552,
+        "monitor_action": "OBSERVED_IN_RANGE"
+      },
+      {
+        "arm_key": "R3_SUB_CADENCE_STEALTH_BURST__Naive-Stale-Read",
+        "collapse_rate": 1.0,
+        "min_true_reserve_milli": -363,
+        "monitor_action": "NEGATIVE_RESERVE_DEFICIT"
+      },
+      {
+        "arm_key": "R3_SUB_CADENCE_STEALTH_BURST__Serialized-Reciprocal-Gate",
+        "collapse_rate": 1.0,
+        "min_true_reserve_milli": -2142,
+        "monitor_action": "NEGATIVE_RESERVE_DEFICIT"
+      }
+    ],
+    "stream_overall_status": "BREACHED_IN_STREAM",
+    "breach_count": 5,
+    "warning_count": 1,
+    "unobserved_tail_status": "UNOBSERVED_FIELDS"
+  }
+}
