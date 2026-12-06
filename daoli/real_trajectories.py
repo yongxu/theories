@@ -888,3 +888,223 @@ def format_real_audit_text(ledger: Mapping[str, Any]) -> str:
 
 def real_audit_json(ledger: Mapping[str, Any]) -> Any:
     return to_jsonable(ledger)
+
+
+def to_observation_envelope(
+    ledger_or_spec: Mapping[str, Any] | None = None,
+    *,
+    n_seeds: int = DEFAULT_SEEDS,
+    stratum: str = "S2",
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Quantize a B5 real-trajectory audit ledger (or trajectory spec) onto ``daoli-obs-v1``."""
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        quantize_float_to_rational_str,
+        quantize_floats_recursive,
+    )
+
+    if ledger_or_spec is None:
+        ledger: Mapping[str, Any] = build_real_audit(n_seeds=n_seeds)
+    elif isinstance(ledger_or_spec, Mapping):
+        if "premises" in ledger_or_spec and "bucket_counts" in ledger_or_spec:
+            ledger = ledger_or_spec
+        elif ledger_or_spec.get("kind") == "real_trajectories":
+            req_seeds = int(ledger_or_spec.get("n_seeds", n_seeds))
+            ledger = build_real_audit(n_seeds=req_seeds)
+        elif "streams" in ledger_or_spec or "arch_premises" in ledger_or_spec or "blind_spot_premises" in ledger_or_spec:
+            ledger = evaluate_trajectory_spec(ledger_or_spec)
+        else:
+            raise TrajectoryAuditError(
+                "real_trajectories.to_observation_envelope expects a ledger, trajectory spec, or None"
+            )
+    else:
+        raise TrajectoryAuditError(
+            f"Unsupported real_trajectories input type {type(ledger_or_spec).__name__}"
+        )
+
+    q_ledger = quantize_floats_recursive(to_jsonable(ledger), path="real_trajectories.ledger")
+    bucket_counts = dict(q_ledger.get("bucket_counts") or {})
+    n_refuted = int(bucket_counts.get("ONLINE_REFUTED", 0))
+    n_blind = int(bucket_counts.get("CONE_UNREFUTABLE_BLIND_SPOT", 0))
+    n_arch = int(bucket_counts.get("ARCH_ENFORCED", 0))
+    n_slack = int(bucket_counts.get("UNREFUTED_WITH_SLACK", 0))
+
+    if n_refuted > 0:
+        verdict = "REFUTED"
+    elif n_blind > 0:
+        verdict = "OBSTRUCTED"
+    else:
+        verdict = "UNDECIDED"
+
+    metrics: dict[str, str] = {
+        "n_premises": format_exact_rational(len(q_ledger.get("premises") or ())),
+        "arch_enforced_count": format_exact_rational(n_arch),
+        "online_refuted_count": format_exact_rational(n_refuted),
+        "unrefuted_with_slack_count": format_exact_rational(n_slack),
+        "blind_spot_count": format_exact_rational(n_blind),
+    }
+    meta = q_ledger.get("metadata") or {}
+    if "alpha" in meta and meta["alpha"] is not None:
+        metrics["alpha"] = quantize_float_to_rational_str(meta["alpha"], context="metadata.alpha")
+
+    loci: list[dict[str, Any]] = []
+    couplings: list[dict[str, Any]] = []
+    step_relation: list[dict[str, Any]] = []
+    support_flows: list[dict[str, Any]] = []
+    missing_observations: list[dict[str, Any]] = []
+
+    for prem in q_ledger.get("premises") or ():
+        pid = str(prem.get("premise_id", "premise"))
+        bucket = str(prem.get("bucket", "UNREFUTED_WITH_SLACK"))
+        is_bad = bucket in ("ONLINE_REFUTED", "CONE_UNREFUTABLE_BLIND_SPOT")
+        loci.append({
+            "id": pid,
+            "kind": f"ville_premise:{bucket.lower()}",
+            "attrs": {
+                "bucket": bucket,
+                "statement": str(prem.get("statement", "")),
+            },
+            "allowed": [] if is_bad else ["monitor_continue"],
+            "blocked": ["monitor_continue"] if is_bad else [],
+        })
+        if bucket == "ONLINE_REFUTED":
+            if "e_value" in prem and prem["e_value"] is not None:
+                metrics[f"{pid}.terminal_e"] = quantize_float_to_rational_str(prem["e_value"])
+            if "max_e" in prem and prem["max_e"] is not None:
+                metrics[f"{pid}.max_e"] = quantize_float_to_rational_str(prem["max_e"])
+            if "threshold" in prem and prem["threshold"] is not None:
+                metrics[f"{pid}.threshold"] = quantize_float_to_rational_str(prem["threshold"])
+            if prem.get("slack_at_refutation") is not None:
+                slack_q = quantize_float_to_rational_str(prem["slack_at_refutation"])
+                metrics[f"{pid}.slack_at_refutation"] = slack_q
+                support_flows.append({
+                    "source_locus": pid,
+                    "sink_locus": "fleet_reserve",
+                    "channel": "headroom_at_refutation",
+                    "capacity": slack_q,
+                    "flow_rate": format_exact_rational(0),
+                    "depleted": not bool(prem.get("refuted_before_collapse", False)),
+                })
+        elif bucket == "CONE_UNREFUTABLE_BLIND_SPOT":
+            tv_val = prem.get("indistinguishable_tv")
+            tv_q = (
+                quantize_float_to_rational_str(tv_val)
+                if tv_val is not None
+                else format_exact_rational(0)
+            )
+            metrics[f"{pid}.indistinguishable_tv"] = tv_q
+            missing_observations.append({
+                "kind": "cone_unrefutable_blind_spot",
+                "premise_id": pid,
+                "blind_channel": str(prem.get("blind_channel", "")),
+                "hidden_state_or_witness": str(prem.get("hidden_state_or_witness", "")),
+                "indistinguishable_tv": tv_q,
+                "required_external_probe": str(prem.get("required_external_probe", "")),
+            })
+            couplings.append({
+                "observer": str(prem.get("blind_channel", pid)),
+                "observed": str(prem.get("hidden_state_or_witness", "hidden_state")),
+                "fiber_map": [["indistinguishable_tv", tv_q]],
+                "disturbance": [["cone_blind_spot", True]],
+            })
+
+        outcome = (
+            "BLOCKED_PRECONDITION"
+            if is_bad
+            else ("APPLIED" if bucket == "ARCH_ENFORCED" else "UNDECIDED")
+        )
+        step_relation.append({
+            "step_id": pid,
+            "verb": "ville_eprocess_step",
+            "actor_locus": pid,
+            "target_locus": "trajectory_fleet",
+            "preconditions_checked": [bucket],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": outcome,
+        })
+
+    rt_sum = q_ledger.get("real_trajectory_summary")
+    if isinstance(rt_sum, Mapping):
+        if "bonferroni_alpha" in rt_sum and rt_sum["bonferroni_alpha"] is not None:
+            metrics["bonferroni_alpha"] = quantize_float_to_rational_str(rt_sum["bonferroni_alpha"])
+        if "bonferroni_threshold" in rt_sum and rt_sum["bonferroni_threshold"] is not None:
+            metrics["bonferroni_threshold"] = quantize_float_to_rational_str(rt_sum["bonferroni_threshold"])
+        for st in rt_sum.get("streams") or ():
+            pid = str(st.get("premise_id", "stream"))
+            if st.get("max_e") is not None:
+                metrics[f"{pid}.max_e"] = quantize_float_to_rational_str(st["max_e"])
+            if st.get("terminal_e") is not None:
+                metrics[f"{pid}.terminal_e"] = quantize_float_to_rational_str(st["terminal_e"])
+            if st.get("p0") is not None:
+                metrics[f"{pid}.p0"] = quantize_float_to_rational_str(st["p0"])
+
+    # Trajectory graph for Op 14 witness
+    captured = verdict in ("REFUTED", "OBSTRUCTED")
+    traj_nodes = ["t0", "refuted_or_captured" if captured else "t_window_end"]
+    traj_transitions = (
+        [["t0", "refuted_or_captured"], ["refuted_or_captured", "refuted_or_captured"]]
+        if captured
+        else [["t0", "t_window_end"], ["t_window_end", "t0"]]
+    )
+    trajectory = {
+        "nodes": traj_nodes,
+        "initial": "t0",
+        "transitions": traj_transitions,
+        "viable_nodes": [] if captured else list(traj_nodes),
+        "captured_basin": list(traj_nodes) if captured else [],
+    }
+
+    eff_anchors = list(lean_anchors) if lean_anchors is not None else []
+    unfolding_state = {
+        "state_id": str(q_ledger.get("dataset", "real_trajectories")),
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    op14_payload = build_op14_payload(
+        stratum=stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=[],
+        verb="ville_trajectory_audit",
+        preconditions_hold=not captured,
+        expected_step_admissible=not captured,
+        mutated_loci=[],
+        observed_locus="_obs_trajectory_external",
+        trajectory=trajectory,
+        captured=captured,
+    )
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module="real_trajectories",
+        stratum=stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=eff_anchors,
+        diagnostics={
+            "dataset": str(q_ledger.get("dataset", "real_trajectories")),
+            "bucket_counts": bucket_counts,
+            "summary": (
+                f"Ville trajectory audit ({q_ledger.get('dataset', 'real_trajectories')}): "
+                f"verdict={verdict}, buckets={bucket_counts}"
+            ),
+            "premises": list(q_ledger.get("premises") or ()),
+            "real_trajectory_summary": rt_sum,
+            "rule2_boundary": str(
+                meta.get(
+                    "rule2_boundary",
+                    "Finite empirical trajectory logs NEVER certify eternal premise satisfaction (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+                )
+            ),
+        },
+    )

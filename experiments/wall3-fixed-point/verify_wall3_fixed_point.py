@@ -154,8 +154,8 @@ WALL3_PACKAGES: list[dict[str, Any]] = [
         "dir": "compiler-target",
         "layer": "L1-L3-constructive",
         "read_only": False,
-        "roots": ["CompilerTarget", "DaoliDSL", "CompilerTarget.Periphery", "CompilerTarget.Way"],
-        "expected_file_count": 4,
+        "roots": ["CompilerTarget", "DaoliDSL", "DaoliDSL.Notation", "DaoliDSL.Glyphs", "CompilerTarget.Periphery", "CompilerTarget.Way"],
+        "expected_file_count": 6,
         "receipt": "compiler-target/compiler-target-verification.json",
     },
     {
@@ -524,7 +524,7 @@ def receipt_axiom_info(
 
     if pkg_name == "CompilerTarget":
         minfo = rec.get("modules", {}).get(mod_name, {})
-        if mod_name in ("CompilerTarget", "CompilerTarget.Way"):
+        if mod_name in ("CompilerTarget", "CompilerTarget.Way", "DaoliDSL.Notation", "DaoliDSL.Glyphs"):
             return {"axiom_policy": "0-ax Init", "axioms": [], "env_constants": len(minfo.get("decls", [])), "receipt_verified": True}
         if mod_name == "CompilerTarget.Periphery":
             return {
@@ -599,6 +599,8 @@ def classify_module_boundary(pkg_name: str, mod_name: str, ax_info: dict[str, An
         "CompilerTarget.Periphery",
         "CompilerTarget.DaoliDSL",
         "DaoliDSL",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs",
         "DaoliNativePeriphery",
         "DaoliNativeSynthesis",
         "DaoliL2",
@@ -1224,7 +1226,7 @@ def verify_census(census_path: Path) -> dict[str, Any]:
 
     # Explicit structural assertions (via -O-safe `require`)
     t = live["totals"]
-    require(t["censused_lean_modules"] == 97, f"Expected 97 censused Lean modules (8+24+1+28+5+1+4+15+8+3), got {t['censused_lean_modules']}")
+    require(t["censused_lean_modules"] == 99, f"Expected 99 censused Lean modules (8+24+1+28+5+1+6+15+8+3), got {t['censused_lean_modules']}")
     require(t["duplicate_clusters"] == 5, f"Expected 5 duplicate clusters, got {t['duplicate_clusters']}")
     require(t["daoli_wasm_crates"] == 14, f"Expected 14 daoli-wasm workspace crates, got {t['daoli_wasm_crates']}")
     require(live["becoming_dir_total_lean_files"] == 611, f"Expected 611 becoming/*.lean files, got {live['becoming_dir_total_lean_files']}")

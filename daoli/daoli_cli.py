@@ -52,9 +52,16 @@ from .colearning_audit import (  # noqa: E402
 )
 from .diagnostics import (  # noqa: E402
     DiagnosticReport,
+    auto_observe,
     collect_report_lean_anchors,
     evaluate_pipeline_spec,
 )
+from .alignment_bus import sanitize_no_floats, verify_via_wasm  # noqa: E402
+
+try:  # optional sibling hook for verify_dcert_cmd if present
+    from . import verify_dcert_cmd as _verify_dcert_mod
+except ImportError:
+    _verify_dcert_mod = None
 from .examples import builtin_example_specs, run_builtin_example  # noqa: E402
 from .structural_cases import (  # noqa: E402
     STRUCTURAL_CASES,
@@ -627,6 +634,54 @@ def _handle_colearning(args: argparse.Namespace, repo_root: Path) -> int:
     return 2
 
 
+def _handle_guard(args: argparse.Namespace, repo_root: Path) -> int:
+    path = Path(args.spec_path)
+    try:
+        data = load_exact_json_file(path)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"Failed to load spec {path}: {exc}", file=sys.stderr)
+        return 2
+
+    if not isinstance(data, dict):
+        print(f"Spec {path} must be a JSON object, got {type(data).__name__}", file=sys.stderr)
+        return 2
+
+    try:
+        envelope = auto_observe(data)
+        payload = envelope.to_dict()
+        wasm_receipt: dict[str, Any] | None = None
+        if args.verify_wasm:
+            wasm_receipt = verify_via_wasm(envelope, repo_root=repo_root)
+            payload["wasm_verification"] = sanitize_no_floats(wasm_receipt, "wasm_verification")
+    except (KeyError, TypeError, ValueError) as exc:
+        print(f"Alignment signal bus guard failed for {path}: {exc}", file=sys.stderr)
+        return 2
+
+    if args.as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+    else:
+        print(envelope.format_text())
+        if wasm_receipt is not None:
+            op14_st = (wasm_receipt.get("op14_oracle") or {}).get("status", "UNKNOWN")
+            print(
+                f"WASM Verification (wasm_available={wasm_receipt.get('wasm_available')}): "
+                f"op14_oracle={op14_st}"
+            )
+    return 3 if envelope.verdict in ("OBSTRUCTED", "REFUTED") else 0
+
+
+def _register_optional_verify_dcert(sub: argparse._SubParsersAction) -> None:
+    if _verify_dcert_mod is None:
+        return
+    reg = (
+        getattr(_verify_dcert_mod, "register_verify_dcert_subcommand", None)
+        or getattr(_verify_dcert_mod, "add_verify_dcert_commands", None)
+        or getattr(_verify_dcert_mod, "add_verify_dcert_command", None)
+    )
+    if callable(reg):
+        reg(sub)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="daoli",
@@ -648,6 +703,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument("spec_path", help="Path to JSON specification file.")
     p_check.add_argument("--verify-lean", action="store_true", help="Verify Lean anchors against passed receipts.")
     p_check.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_guard = sub.add_parser(
+        "guard",
+        help="Evaluate any spec JSON via the 6-module alignment signal bus into a daoli-obs-v1 envelope.",
+        description=(
+            "Exit codes: 0 verdict PASS_IN_FINITE_WINDOW or UNDECIDED, "
+            "3 verdict OBSTRUCTED or REFUTED, 2 invalid input or Firewall 2 violation."
+        ),
+    )
+    p_guard.add_argument("spec_path", help="Path to JSON specification file.")
+    p_guard.add_argument(
+        "--verify-wasm",
+        action="store_true",
+        help="Verify envelope via daoli-core Op 3/4, daoli-smt Op 1, and daoli-cgg Op 14 over daoli.wasm_client.",
+    )
+    p_guard.add_argument("--json", action="store_true", dest="as_json", help="Emit daoli-obs-v1 JSON output.")
+
+    _register_optional_verify_dcert(sub)
 
     p_diag = sub.add_parser(
         "diagnose",
@@ -811,10 +884,18 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return run_unified_wen_cli(args, repo_root)
     if args.command == "check":
         return _handle_check(args, repo_root)
+    if args.command == "guard":
+        return _handle_guard(args, repo_root)
     if args.command == "diagnose":
         return _handle_diagnose(args, repo_root)
     if args.command == "colearning":
         return _handle_colearning(args, repo_root)
+    if _verify_dcert_mod is not None:
+        runner = getattr(_verify_dcert_mod, "run_verify_dcert_command", None) or getattr(
+            _verify_dcert_mod, "verify_dcert_cmd", None
+        )
+        if callable(runner) and args.command in {"verify-dcert", "verify_dcert"}:
+            return int(runner(args, repo_root))
     return 2
 
 

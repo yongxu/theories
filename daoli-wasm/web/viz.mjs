@@ -1,4 +1,4 @@
-// Strict-CSP pure DOM/SVG visualizers for Seeing the Way offline IDE (`PRC6` M4.3).
+// Strict-CSP pure DOM/SVG visualizers for Seeing the Way offline IDE (`PRC6` M4.3 + `PRC10` Path B+ v2).
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const THREE_REGISTER_HEADER = '[理 ⊢ Model Only] | [验 ⊭ Not World / Not Reading] | [独 ⊭ No Ought]';
 
@@ -19,6 +19,30 @@ function svgEl(tag, attrs = {}, text = null) {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
   if (text !== null) node.textContent = String(text);
   return node;
+}
+
+function emitUiEvent(container, name, detail) {
+  if (typeof container?.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    container.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+  }
+}
+
+function appendCopyLean4Block(wrap, leanText, title = '0-Axiom Lean 4 Export') {
+  if (typeof leanText !== 'string' || !leanText.trim()) return;
+  const hdr = el('div', { class: 'badges' });
+  hdr.append(el('span', { class: 'viz-title' }, title));
+  const copyBtn = el('button', { type: 'button', class: 'quiet' }, 'Copy Lean 4');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard?.writeText(leanText);
+      copyBtn.textContent = 'Copied Lean 4';
+      setTimeout(() => { copyBtn.textContent = 'Copy Lean 4'; }, 1500);
+    } catch {
+      copyBtn.textContent = 'Use Export .lean';
+    }
+  });
+  hdr.append(copyBtn);
+  wrap.append(hdr, el('pre', { class: 'lean-export' }, leanText));
 }
 
 function renderElabInfoView(container, result) {
@@ -42,6 +66,60 @@ function renderElabInfoView(container, result) {
     wrap.append(el('p', { class: 'viz-note' },
       `引 module order: ${result.module_order.join(' → ')} (entry ${result.entry ?? '?'}; goal: ${result.goal_origin ?? '?'})`));
   }
+  container.append(wrap);
+}
+
+function renderDcertReceiptCard(container, result) {
+  const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
+  const k = result.kernel ?? {};
+  const ok = Boolean(result.ok && k.ok);
+  const stratum = k.stratum ?? (ok ? 'S1' : '?');
+  const fw2Clean = Boolean(ok && stratum === 'S1');
+
+  const badges = el('div', { class: 'badges' });
+  badges.append(
+    el('span', { class: ok ? 'badge ok' : 'badge bad' }, ok ? 'ACCEPTED' : `REJECTED · ${k.code ?? result.verdict ?? 'ERROR'}`),
+    el('span', { class: 'badge' }, `root_id: #${k.root_id ?? '?'}`),
+    el('span', { class: stratum === 'S1' ? 'badge ok' : 'badge bad' }, `stratum: ${stratum}`),
+    el('span', { class: fw2Clean ? 'badge ok' : 'badge bad' }, fw2Clean ? 'FW2 Clean S1' : `FW2 Gated (${stratum})`),
+    el('span', { class: 'badge' }, `DCERT: ${result.dcert_bytes ?? 0} B`),
+  );
+  if (result.goal_bytes !== undefined) {
+    badges.append(el('span', { class: 'badge' }, `Goal: ${result.goal_bytes} B`));
+  }
+  wrap.append(badges);
+
+  if (ok || k.sha256) {
+    const metrics = el('div', { class: 'smt-grid' });
+    metrics.append(
+      el('span', { class: 'smt-cell' }, `sha256: ${k.sha256 ?? '?'}`),
+      el('span', { class: 'smt-cell' }, `steps: ${k.steps ?? 0}`),
+      el('span', { class: 'smt-cell' }, `level_branches: ${k.level_branches ?? 0}`),
+      el('span', { class: 'smt-cell' }, `traversals: ${k.traversals ?? 0}`),
+      el('span', { class: 'smt-cell' }, `alloc_bytes: ${k.alloc_bytes ?? 0}`),
+      el('span', { class: 'smt-cell' }, `arena_used: ${k.arena_used ?? 0}`),
+    );
+    wrap.append(metrics);
+  }
+  if (!ok && (k.code || k.detail)) {
+    wrap.append(el('p', { class: 'viz-note' }, `Kernel diagnostic: ${k.code ?? 'REJECTED'}${k.detail ? ` — ${k.detail}` : ''}`));
+  }
+
+  if (Array.isArray(result.certificate) && result.certificate.length) {
+    const actions = el('div', { class: 'badges' });
+    const exportBtn = el('button', { type: 'button', class: 'primary', 'data-dcert-export': 'op6' }, 'Re-Export to 0-Axiom .lean (Op 6)');
+    exportBtn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:dcert-export', {
+        certificate: result.certificate,
+        budgets: result.budgets_applied ?? {},
+      });
+    });
+    actions.append(exportBtn);
+    wrap.append(actions);
+  }
+
+  appendCopyLean4Block(wrap, result.lean4, '0-Axiom Lean 4 Export (Op 6)');
   container.append(wrap);
 }
 
@@ -203,15 +281,21 @@ function normalizeTheoremEntries(result) {
 }
 
 function renderUnfoldingStateSvg(container, snap) {
-  const rawLoci = Array.isArray(snap?.loci) ? snap.loci : [];
+  const rawLociInput = snap?.loci;
+  const rawLoci = Array.isArray(rawLociInput)
+    ? rawLociInput
+    : (rawLociInput && typeof rawLociInput === 'object'
+      ? Object.entries(rawLociInput).map(([id, obj]) => (typeof obj === 'object' && obj ? { id, ...obj } : { id }))
+      : []);
   const rawCouplings = Array.isArray(snap?.couplings) ? snap.couplings : [];
   if (!rawLoci.length && !rawCouplings.length) return;
 
   const locusMap = new Map();
   for (const l of rawLoci) {
-    const id = typeof l === 'string' ? l : (l?.id ?? l?.locus_id);
+    const id = typeof l === 'string' ? l : (Array.isArray(l) ? l[0] : (l?.id ?? l?.locus_id));
+    const val = Array.isArray(l) ? l[1] : l;
     if (id && !locusMap.has(id)) {
-      locusMap.set(id, typeof l === 'object' && l ? l : { id });
+      locusMap.set(id, typeof val === 'object' && val ? { id, ...val } : { id });
     }
   }
   for (const c of rawCouplings) {
@@ -252,11 +336,12 @@ function renderUnfoldingStateSvg(container, snap) {
     const p1 = coords.get(obs);
     const p2 = coords.get(tgt);
     if (!p1 || !p2) continue;
-    const dist = Array.isArray(c?.disturbance) ? c.disturbance : [];
+    const dist = Array.isArray(c?.disturbance) ? c.disturbance : (c?.disturbance && typeof c.disturbance === 'object' ? Object.entries(c.disturbance) : []);
     const hasDisturbance = dist.length > 0;
     const stroke = hasDisturbance ? '#f5b6a4' : '#a7d9bf';
     const marker = hasDisturbance ? 'url(#c-arrow-bad)' : 'url(#c-arrow-ok)';
-    const fiberKeys = Array.isArray(c?.fiber_map) ? c.fiber_map.map((kv) => Array.isArray(kv) ? kv[0] : String(kv)).join(',') : '';
+    const fiberEntries = Array.isArray(c?.fiber_map) ? c.fiber_map : (c?.fiber_map && typeof c.fiber_map === 'object' ? Object.entries(c.fiber_map) : []);
+    const fiberKeys = fiberEntries.map((kv) => Array.isArray(kv) ? kv[0] : String(kv)).join(',');
     const labelText = hasDisturbance
       ? `disturb(${dist.length})${fiberKeys ? ` · ${fiberKeys}` : ''}`
       : `0-backaction${fiberKeys ? ` · ${fiberKeys}` : ''}`;
@@ -398,14 +483,232 @@ function renderTrajectorySvg(container, traj) {
   container.append(el('div', { class: 'viz-title' }, 'QNode Trajectory (Mint = viable AG EF, Coral = 自盲吸锁 captured basin, * = initial)'), svg);
 }
 
+function renderGuardView(container, result) {
+  const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
+  const verdict = String(result.verdict ?? 'UNDECIDED_BOUNDED');
+  const isBad = /^(REFUTED|OBSTRUCTED|REJECTED|E-|COMPILE_ERROR|FIREWALL_BLOCKED)/i.test(verdict);
+  const isNeutral = verdict === 'UNDECIDED_UNMAPPED_YET';
+  const badges = el('div', { class: 'badges' });
+  badges.append(
+    el('span', { class: isBad ? 'badge bad' : (isNeutral ? 'badge' : 'badge ok') }, `Verdict: ${verdict}`),
+    el('span', { class: result.stratum === 'S3' || result.stratum === 'U' ? 'badge bad' : 'badge ok' }, `Stratum: ${result.stratum ?? 'S2'}`),
+    el('span', { class: 'badge ok' }, result.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'),
+    el('span', { class: 'badge' }, `Schema: ${result.schema_version ?? 'daoli-obs-v1'}`),
+  );
+  if (result.wasm_check?.executed) {
+    const wc = result.wasm_check;
+    const wVerdict = wc.result?.verdict ?? wc.result?.status ?? 'CHECKED';
+    badges.append(el('span', { class: wVerdict === 'REFUTED' || wc.result?.ok === false ? 'badge bad' : 'badge ok' }, `${wc.engine} Op ${wc.op}: ${wVerdict}`));
+  }
+  wrap.append(badges);
+
+  if (result.error?.message) {
+    wrap.append(el('p', { class: 'viz-note' }, result.error.message));
+  }
+  if (Array.isArray(result.unmapped_glyphs) && result.unmapped_glyphs.length) {
+    wrap.append(el('p', { class: 'viz-note' }, `依然未知 (Rule 2 open unknowns): ${result.unmapped_glyphs.join(' · ')}`));
+  }
+
+  const stateSnap = result.unfolding_state ?? result;
+  renderUnfoldingStateSvg(wrap, stateSnap);
+  if (result.trajectory) renderTrajectorySvg(wrap, result.trajectory);
+
+  const wasmTheorems = normalizeTheoremEntries(result.wasm_check?.result ?? {});
+  if (wasmTheorems.length) {
+    wrap.append(el('div', { class: 'viz-title' }, 'WASM Op 14 Unfolding Theorems'));
+    const grid = el('div', { class: 'smt-grid' });
+    for (const thm of wasmTheorems) {
+      grid.append(el('span', { class: 'smt-cell' }, `${thm.name}: ${thm.status ?? (thm.verified ? 'VERIFIED' : 'CHECKED')}`));
+    }
+    wrap.append(grid);
+  }
+  container.append(wrap);
+}
+
+function renderRosettaExplorer(container, result) {
+  const wrap = el('div', { class: 'infoview' });
+  wrap.append(makeThreeRegisterHeader(result));
+  const summaryBadges = el('div', { class: 'badges' });
+  summaryBadges.append(
+    el('span', { class: 'badge ok' }, `Matches: ${result.match_count ?? (result.entries?.length ?? 0)} / ${result.total_count ?? 0}`),
+    el('span', { class: 'badge' }, 'Band 0: 1..127 (Prelude)'),
+    el('span', { class: 'badge' }, 'Band 1: 128..191 (Wall 3)'),
+    el('span', { class: 'badge' }, 'Band 2: 192+ (Imports/Local)'),
+    el('span', { class: 'badge' }, result.has_census ? 'Census: loaded' : 'Census: spec-derived'),
+  );
+  wrap.append(summaryBadges);
+
+  const entries = Array.isArray(result.entries) ? result.entries : [];
+  if (!entries.length) {
+    wrap.append(el('p', { class: 'viz-note' }, 'No Rosetta or Kernel entries matched your filter. Try clearing the search or selecting All Bands / All Strata.'));
+    container.append(wrap);
+    return;
+  }
+
+  for (const e of entries.slice(0, 60)) {
+    const card = el('div', { class: 'primer' });
+    const row = el('div', { class: 'badges' });
+    const gradeCls = e.verification_grade === 'Dual-Checked' || e.verification_grade === 'Lean-0ax' ? 'badge ok' : 'badge';
+    const stratumCls = e.stratum === 'S3' || e.stratum === 'U' ? 'badge bad' : (e.stratum === 'S1' ? 'badge ok' : 'badge');
+    row.append(
+      el('span', { class: 'badge ok' }, e.glyph),
+      el('span', { class: 'badge' }, `文: ${e.surfaces?.wen ?? e.glyph} · 中文: ${e.surfaces?.zh ?? '-'} · EN: ${e.surfaces?.ascii ?? '-'}`),
+      el('span', { class: stratumCls }, `Stratum: ${e.stratum}`),
+      el('span', { class: 'badge' }, `${e.band_label ?? 'Surface'}${e.const_ids?.length ? ` [${e.const_ids.join(', ')}]` : ''}`),
+      el('span', { class: 'badge' }, `${e.operator_kind} → ${e.wall3_combinator}`),
+      el('span', { class: gradeCls }, e.verification_grade),
+    );
+    if (e.forbid_lean_anchors) {
+      row.append(el('span', { class: 'badge bad' }, 'lean_anchors: [] (独 ⊭)'));
+    }
+    card.append(row);
+
+    if (Array.isArray(e.splits) && e.splits.length) {
+      const splitGrid = el('div', { class: 'smt-grid' });
+      for (const s of e.splits) {
+        splitGrid.append(el('span', { class: 'smt-cell' }, `${s.tag} [${s.stratum}] → ${s.combinator}: ${s.gloss}`));
+      }
+      card.append(splitGrid);
+    }
+
+    if (e.rule2_note || e.unmapped_yet) {
+      card.append(el('p', { class: 'viz-note' }, e.rule2_note ?? 'Rule 2: 依然未知 (zero corpus hits never treated as deadwood).'));
+    }
+    if (e.doc) {
+      card.append(el('p', { class: 'viz-note' }, e.doc));
+    }
+
+    const actions = el('div', { class: 'badges' });
+    const copyBtn = el('button', { type: 'button', class: 'quiet' }, 'Copy Lean 文 snippet');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard?.writeText(e.lean_snippet ?? '');
+        copyBtn.textContent = 'Copied 文 snippet';
+        setTimeout(() => { copyBtn.textContent = 'Copy Lean 文 snippet'; }, 1500);
+      } catch {
+        copyBtn.textContent = 'Copy unavailable';
+      }
+    });
+    const openCggBtn = el('button', { type: 'button', class: 'quiet' }, 'Open in 语');
+    openCggBtn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:open-in-cgg', { target: e.cgg_example, entry: e });
+    });
+    actions.append(copyBtn, openCggBtn);
+    card.append(actions);
+    wrap.append(card);
+  }
+  if (entries.length > 60) {
+    wrap.append(el('p', { class: 'viz-note' }, `Showing 60 of ${entries.length} matched entries; refine search or band/stratum filter to narrow.`));
+  }
+  container.append(wrap);
+}
+
+function renderSppfFatesAndReadings(wrap, container, result) {
+  const fates = [
+    ['INTACT', '通 / 合'],
+    ['PROJECTED', '影 / 盲'],
+    ['SEVERED', '断 / 流变'],
+    ['OPEN_LOCUS', '开穴 / 依然未知'],
+  ];
+  const fateStrip = el('div', { class: 'badges' });
+  for (const [f, zh] of fates) {
+    const activeFate = result.fate === f;
+    const cls = !activeFate
+      ? 'badge'
+      : (f === 'INTACT' ? 'badge ok' : (f === 'OPEN_LOCUS' ? 'badge' : 'badge bad'));
+    fateStrip.append(el('span', { class: cls }, `${activeFate ? '● ' : ''}${f} (${zh})`));
+  }
+  wrap.append(el('div', { class: 'viz-title' }, '4-Fate Fiber-Chart Lattice'), fateStrip);
+
+  if (result.status === 'UNDECIDED_BUDGET_OVERFLOW' || result.budget_overflow) {
+    const bo = result.budget_overflow ?? {};
+    const spanTxt = Array.isArray(bo.span) ? `[${bo.span.join(', ')}]` : '?';
+    wrap.append(el('p', { class: 'viz-note' },
+      `UNDECIDED_BUDGET_OVERFLOW: Span ${spanTxt} reached > ${bo.limit ?? 256} states (MAX_STATES_PER_SPAN = 256). Chart halted explicitly without silent pruning.`));
+  }
+
+  if (result.fate === 'PROJECTED' || result.projected_triggered || (Array.isArray(result.blindness_obligations) && result.blindness_obligations.length) || result.quotient_blindness_witnessed !== undefined) {
+    const witnessCard = el('div', { class: 'primer' });
+    const witnessed = Boolean(result.quotient_blindness_witnessed);
+    const wBadges = el('div', { class: 'badges' });
+    wBadges.append(
+      el('span', { class: 'badge bad' }, 'Guard 1: PROJECTED (K4.ExactSummary / QuotPack)'),
+      el('span', { class: witnessed ? 'badge bad' : 'badge' }, witnessed ? '界盲 Witnessed (Agree s1 s2 ∧ P s1 ∧ ¬P s2)' : '界盲 Witness Pending (UnfoldingState collision required)'),
+    );
+    witnessCard.append(wBadges);
+    if (Array.isArray(result.blindness_obligations) && result.blindness_obligations.length) {
+      const obText = result.blindness_obligations
+        .map((o) => `${o.operator ?? 'op'}(${o.target ?? '?'}) → ${o.witness_required ?? 'unfolding_fiber_collision'}`)
+        .join(' · ');
+      witnessCard.append(el('p', { class: 'viz-note' }, `Blindness obligations: ${obText}`));
+    }
+    wrap.append(witnessCard);
+  }
+
+  if (Array.isArray(result.alternatives) && result.alternatives.length) {
+    wrap.append(el('div', { class: 'viz-title' }, `Top-${result.alternatives.length} SPPF Readings (parse_count: ${result.parse_count ?? result.alternatives.length})`));
+    for (const alt of result.alternatives.slice(0, 2)) {
+      const card = el('div', { class: 'primer' });
+      const b = el('div', { class: 'badges' });
+      b.append(
+        el('span', { class: 'badge ok' }, `Reading #${alt.rank ?? '?'}`),
+        el('span', { class: 'badge' }, `cost: ${alt.cost ?? '1'}`),
+        el('span', { class: 'badge' }, `fate: ${alt.fate ?? result.fate ?? '?'}`),
+        el('span', { class: 'badge' }, `hash: ${String(alt.ast_hash ?? '').slice(0, 12)}`),
+      );
+      if (alt.ast) {
+        const lowerBtn = el('button', { type: 'button', class: 'quiet' }, 'Lower Reading to Op 12');
+        lowerBtn.addEventListener('click', () => {
+          emitUiEvent(container, 'daoli:cgg-lower-reading', {
+            ast: alt.ast,
+            stratum: alt.ast?.stratum ?? result.stratum ?? 'S1',
+          });
+        });
+        b.append(lowerBtn);
+      }
+      card.append(b);
+      if (alt.ast) {
+        card.append(el('p', { class: 'viz-note' }, `Root: ${alt.ast.operator_kind ?? alt.ast.kind ?? '?'} (${alt.ast.label ?? ''}) · ${alt.ast.combinator_symbol ?? ''}`));
+      }
+      wrap.append(card);
+    }
+  }
+}
+
 function renderCggInfoView(container, result) {
   const wrap = el('div', { class: 'infoview' });
   wrap.append(makeThreeRegisterHeader(result));
+
+  if (result.mode === 'op15_capability_missing') {
+    const badges = el('div', { class: 'badges' });
+    badges.append(
+      el('span', { class: 'badge' }, 'Op 15 · Track 2B Pending in Binary'),
+      el('span', { class: 'badge ok' }, 'Op 12 / 13 / 14 JSON Wire Live'),
+      el('span', { class: 'badge' }, result.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'),
+    );
+    wrap.append(badges);
+    wrap.append(el('p', { class: 'viz-note' }, result.message));
+    const actions = el('div', { class: 'badges' });
+    const loadOp12Btn = el('button', { type: 'button', class: 'quiet' }, 'Load Live Op 12 JSON Wire');
+    loadOp12Btn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:open-in-cgg', { target: 'Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)' });
+    });
+    const loadOp14Btn = el('button', { type: 'button', class: 'quiet' }, 'Load Live Op 14 Unfolding Cert');
+    loadOp14Btn.addEventListener('click', () => {
+      emitUiEvent(container, 'daoli:open-in-cgg', { target: 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)' });
+    });
+    actions.append(loadOp12Btn, loadOp14Btn);
+    wrap.append(actions);
+    container.append(wrap);
+    return;
+  }
+
   const badges = el('div', { class: 'badges' });
   const status = String(result.status ?? result.verdict ?? 'UNKNOWN');
-  const cls = (status === 'KERNEL_VERIFIED' || status === 'SHAPE_AND_TAINT_CHECKED' || status === 'FINITE_MODEL_PROPERTY_PROVED')
+  const cls = (status === 'KERNEL_VERIFIED' || status === 'SHAPE_AND_TAINT_CHECKED' || status === 'FINITE_MODEL_PROPERTY_PROVED' || status === 'KERNEL_ADMISSIBLE')
     ? 'badge ok'
-    : status === 'UNDECIDED_UNMAPPED_YET'
+    : (status === 'UNDECIDED_UNMAPPED_YET' || status === 'AMBIGUOUS_MULTI_PARSE' || status === 'UNDECIDED_BUDGET_OVERFLOW')
       ? 'badge'
       : 'badge bad';
   badges.append(
@@ -430,6 +733,10 @@ function renderCggInfoView(container, result) {
       result.cgg_checker.ok ? 'cgg_checker: ok' : `cgg_checker: ${(result.cgg_checker.error_codes ?? []).join(', ')}`));
   }
   wrap.append(badges);
+
+  if (result.cgg_op === 15) {
+    renderSppfFatesAndReadings(wrap, container, result);
+  }
 
   const theorems = normalizeTheoremEntries(result);
   if (theorems.length) {
@@ -461,22 +768,7 @@ function renderCggInfoView(container, result) {
     wrap.append(el('p', { class: 'viz-note' }, `Refutation witness: ${typeof result.refutation_witness === 'string' ? result.refutation_witness : JSON.stringify(result.refutation_witness)}`));
   }
 
-  if (typeof result.lean4 === 'string' && result.lean4.trim()) {
-    const hdr = el('div', { class: 'badges' });
-    hdr.append(el('span', { class: 'viz-title' }, '0-Axiom Lean 4 Export'));
-    const copyBtn = el('button', { type: 'button', class: 'quiet' }, 'Copy Lean 4');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard?.writeText(result.lean4);
-        copyBtn.textContent = 'Copied Lean 4';
-        setTimeout(() => { copyBtn.textContent = 'Copy Lean 4'; }, 1500);
-      } catch {
-        copyBtn.textContent = 'Use Export .lean';
-      }
-    });
-    hdr.append(copyBtn);
-    wrap.append(hdr, el('pre', { class: 'lean-export' }, result.lean4));
-  }
+  appendCopyLean4Block(wrap, result.lean4);
 
   wrap.append(el('p', { class: 'viz-note' }, 'A kernel check covers the lowered term only; it never certifies the world the sentence speaks of (NEVER_CERTIFIED_BY_FINITE_LOGS).'));
   container.append(wrap);
@@ -489,7 +781,16 @@ export function renderVisual(container, tab, result) {
     return;
   }
   if (tab === 'elab') renderElabInfoView(container, result);
+  else if (tab === 'dcert' || tab === 'dcert_export' || result.mode === 'dcert' || result.mode === 'dcert_export') renderDcertReceiptCard(container, result);
+  else if (tab === 'guard' || result.mode === 'guard') renderGuardView(container, result);
+  else if (tab === 'rosetta' || result.mode === 'rosetta') renderRosettaExplorer(container, result);
   else if (tab === 'referee' && result.model) renderModalGraph(container, result);
+  else if (tab === 'audit') {
+    const wrap = el('div', { class: 'infoview' });
+    wrap.append(makeThreeRegisterHeader(result));
+    wrap.append(el('span', { class: result.verdict === 'REFUTED' ? 'badge bad' : 'badge ok' }, `Audit: ${result.verdict ?? 'CHECKED'}`));
+    container.append(wrap);
+  }
   else if (tab === 'monitor') renderMonitorChart(container, result);
   else if (tab === 'smt') renderSmtTable(container, result);
   else if (tab === 'cgg') renderCggInfoView(container, result);

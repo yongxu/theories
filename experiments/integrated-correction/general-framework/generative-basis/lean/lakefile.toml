@@ -418,6 +418,7 @@ globs = ["CompilerTarget"]
 name = "DaoliDSL"
 srcDir = "compiler-target"
 roots = ["DaoliDSL"]
+globs = ["DaoliDSL", "DaoliDSL.+"]
 
 [[lean_lib]]
 name = "CompilerTarget.Periphery"
