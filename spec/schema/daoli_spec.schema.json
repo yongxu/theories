@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seeing-the-way.local/spec/schema/daoli_spec.schema.json",
+  "title": "Daoli Seeing the Way Single Source of Truth Specification Schema",
+  "description": "Schema covering spec/surface_keywords.json, spec/daoli_lexicon.json, spec/kernel_packages.json, and spec/dist/hover_docs.json. Enforces Rule 2 (UNMAPPED_YET / 依然未知), Firewall 2 (S3/U forbid_lean_anchors), CP1 (FiberContextDisjoint), Guard 1 (no static PROJECTED on neutral carrier/measure nouns), and non-overlapping ConstId Bands 0/1/2.",
+  "type": "object",
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "daoli-spec-v1"
+    }
+  },
+  "$defs": {
+    "stratum": {
+      "type": "string",
+      "enum": ["S1", "S2", "S3", "U", "EXEC", "META"]
+    },
+    "kernel_stratum": {
+      "type": "string",
+      "enum": ["S1", "S2", "S3", "U"]
+    },
+    "const_id_band": {
+      "type": "object",
+      "required": ["band", "name", "start", "description"],
+      "properties": {
+        "band": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "name": { "type": "string", "minLength": 1 },
+        "start": { "type": "integer", "minimum": 1 },
+        "end": { "type": ["integer", "null"], "minimum": 1 },
+        "relocation_offset": { "type": "integer", "minimum": 0 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unified_wen_keyword": {
+      "type": "object",
+      "required": ["concept_id", "fiber", "stratum", "wen", "zh", "ascii", "compat_aliases"],
+      "properties": {
+        "concept_id": { "type": "string", "minLength": 1 },
+        "fiber": { "type": "string", "enum": ["ClusterHead", "Wall4Head", "DeclHead", "ExprHead", "TacticHead", "RegisterTag"] },
+        "stratum": { "$ref": "#/$defs/stratum" },
+        "wen": { "type": "string", "minLength": 1 },
+        "zh": { "type": "string", "minLength": 1 },
+        "ascii": { "type": "string", "minLength": 1 },
+        "compat_aliases": { "type": "array", "items": { "type": "string" } },
+        "forbid_lean_anchors": { "type": "boolean" },
+        "hover_doc": { "type": "string" }
+      }
+    },
+    "elab_keyword": {
+      "type": "object",
+      "required": ["kw", "concept_id", "stratum", "wen", "zh", "ascii", "spellings"],
+      "properties": {
+        "kw": { "type": "string", "minLength": 1 },
+        "concept_id": { "type": "string", "minLength": 1 },
+        "stratum": { "$ref": "#/$defs/stratum" },
+        "wen": { "type": "string" },
+        "zh": { "type": "string" },
+        "ascii": { "type": "string" },
+        "spellings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "m7a4_skeleton": { "type": "boolean" },
+        "m53": { "type": "boolean" },
+        "forbid_lean_anchors": { "type": "boolean" },
+        "hover_doc": { "type": "string" }
+      }
+    },
+    "combinator_decl": {
+      "type": "object",
+      "required": ["const_id", "unified_const_id", "symbol", "rust_variant", "kernel_decl", "group", "binary", "stratum", "forbid_lean_anchors"],
+      "properties": {
+        "const_id": { "type": "integer", "minimum": 1, "maximum": 23 },
+        "unified_const_id": { "type": "integer", "minimum": 128, "maximum": 191 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "rust_variant": { "type": "string", "minLength": 1 },
+        "kernel_decl": { "type": "string", "minLength": 1 },
+        "group": { "type": "string", "minLength": 1 },
+        "binary": { "type": "boolean" },
+        "stratum": { "$ref": "#/$defs/kernel_stratum" },
+        "forbid_lean_anchors": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "daoli-spec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Single-source-of-truth generated static lookup crate for Daoli surface keywords, lexicon, unfolding modes, and unified ConstId bands (#![no_std], zero deps)"
+build = "build.rs"
+
+[lib]
+crate-type = ["rlib"]

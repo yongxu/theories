@@ -9,6 +9,7 @@ dependencies = [
  "daoli-core",
  "daoli-kernel",
  "daoli-smt",
+ "daoli-spec",
 ]
 
 [[package]]
@@ -40,6 +41,7 @@ dependencies = [
  "daoli-goal",
  "daoli-kernel",
  "daoli-smt",
+ "daoli-spec",
 ]
 
 [[package]]
@@ -85,6 +87,10 @@ dependencies = [
  "daoli-kernel",
  "daoli-smt",
 ]
+
+[[package]]
+name = "daoli-spec"
+version = "0.1.0"
 
 [[package]]
 name = "daoli-stage0"
