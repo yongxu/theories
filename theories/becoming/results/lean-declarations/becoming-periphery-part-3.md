@@ -4289,5 +4289,34 @@ Definitions and types:
 
 </details>
 
+<a id="module-e9d74a1e3d18"></a>
+
+<details>
+<summary>NonPossessiveSupportWitnesses.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean`
+
+Imports: `GenerativeViability.NonPossessiveSupportTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.NonPossessiveSupport.strictNonDrainGate_excludes_vulnerable_member](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L19) | 19 |
+| [GenerativeViability.NonPossessiveSupport.unguarded_field_predator_drain_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L34) | 34 |
+| [GenerativeViability.NonPossessiveSupport.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L75) | 75 |
+| [GenerativeViability.NonPossessiveSupport.careKeepsFloorsOnlyEnablingSurvivesExit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L223) | 223 |
+
+Definitions and types:
+
+- `def` [GenerativeViability.NonPossessiveSupport.careFieldGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L49) (L49)
+- `def` [GenerativeViability.NonPossessiveSupport.careFieldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L53) (L53)
+- `def` [GenerativeViability.NonPossessiveSupport.careFieldOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L59) (L59)
+- `structure` [GenerativeViability.NonPossessiveSupport.NonPossessiveSupportWitnessParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L187) (L187)
+- `def` [GenerativeViability.NonPossessiveSupport.witnessNonPossessiveSupportParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L199) (L199)
+- `def` [GenerativeViability.NonPossessiveSupport.CareKeepsFloorsOnlyEnablingSurvivesExit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean#L211) (L211)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md) · [part 4](../lean-declarations/becoming-periphery-part-4.md)
 

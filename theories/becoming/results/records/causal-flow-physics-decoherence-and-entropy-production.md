@@ -57,7 +57,7 @@ Connects reversible finite-dimensional quantum unfolding directly to classical d
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Uses Becoming.Unrestricted and ParamIndep in causal_flow_physics_firewall_not_entails.
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Builds on finite-dimensional Umegaki DPI, multi-body channels, and dephasing pinch joins.
 
-**Used by:** [computational-arrow-and-two-arrows-of-time](computational-arrow-and-two-arrows-of-time.md) · [inevitable-laws-and-unavoidable-information-loss](inevitable-laws-and-unavoidable-information-loss.md) · [quantum-ontic-foundations-and-pbr-contextuality](quantum-ontic-foundations-and-pbr-contextuality.md)
+**Used by:** [computational-arrow-and-two-arrows-of-time](computational-arrow-and-two-arrows-of-time.md) · [inevitable-laws-and-unavoidable-information-loss](inevitable-laws-and-unavoidable-information-loss.md) · [quantum-deep-foundations-measure-pbr-highdim-microcausality](quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [quantum-ontic-foundations-and-pbr-contextuality](quantum-ontic-foundations-and-pbr-contextuality.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -633,6 +633,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/ProjectionAudit.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage.lean",
@@ -3905,6 +3906,12 @@
         "experiments/daoli-kernel-verification/fuzz/shrink_levels.py",
         "experiments/daoli-kernel-verification/matrix.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean"
+      ]
+    },
+    "experiments/deep-quantum-foundations-lab/RESULTS.md": {
+      "title": "Deep Quantum Foundations Lab (`CFP7` · `QuantumDeepFoundations`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean"
       ]
     },
     "experiments/drain-beyond-the-reward/DESIGN.md": {
@@ -7568,6 +7575,13 @@
       "local_links": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisDynamics.lean"
+      ]
+    },
+    "experiments/structural-recurrence-boundary-trial/README.md": {
+      "title": "`SR1` Boundary Trial (`试界场`): Cross-Carrier Structural Recurrence & Honest Failure Walls",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean"
       ]
     },
     "experiments/symbolic-flow-lab/REFEREE-AUDIT-LOG.md": {
@@ -12950,6 +12964,44 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md": {
+      "title": "Causal Recurrence, Living Dynamics, and the 5-Rung Generative Vitality Spectrum",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
+        "experiments/structural-recurrence-boundary-trial/README.md",
+        "experiments/structural-recurrence-boundary-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md": {
+      "title": "因果轮回、生生不息与生灵五阶谱（`Row SR1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean",
+        "experiments/structural-recurrence-boundary-trial/README.md",
+        "experiments/structural-recurrence-boundary-trial/RESULTS.json",
+        "sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+      ]
+    },
     "theories/becoming/topics/CHARACTER-POLYMORPHISM.md": {
       "title": "Character Polymorphism: Formal Laws, Empirical Extraction & Full-Picture Placement (`CP1`)",
       "local_links": [
@@ -13980,6 +14032,52 @@
         "experiments/polytime-oversight-lab/run_pto_lab.py",
         "experiments/polytime-oversight-lab/test_pto_lab.py",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md"
+      ]
+    },
+    "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md": {
+      "title": "Deep Post-Copenhagen Quantum Foundations (`QUANTUM-DEEP-FOUNDATIONS` · `CFP7`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-06-cfp7-deep-quantum-foundations/POST-COPENHAGEN-UNIFIED-SYNTHESIS.md",
+        "experiments/deep-quantum-foundations-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean",
+        "sources/15-codex-theory-conversations/2026-12-06-cfp7-deep-quantum-foundations-swarm.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
+        "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
+        "theories/becoming/topics/QUANTUM-UNIQUENESS.md"
+      ]
+    },
+    "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.zh.md": {
+      "title": "深层后哥本哈根量子基础（`QUANTUM-DEEP-FOUNDATIONS` · `CFP7`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "drafts/2026-12-06-cfp7-deep-quantum-foundations/POST-COPENHAGEN-UNIFIED-SYNTHESIS.zh.md",
+        "experiments/deep-quantum-foundations-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean",
+        "sources/15-codex-theory-conversations/2026-12-06-cfp7-deep-quantum-foundations-swarm.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
+        "theories/becoming/topics/QUANTUM-DEEP-FOUNDATIONS.md",
+        "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
+        "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md"
       ]
     },
     "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md": {
