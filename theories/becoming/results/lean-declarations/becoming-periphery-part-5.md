@@ -11,6 +11,45 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 7
 
+<a id="module-fc1049ffc8b8"></a>
+
+<details>
+<summary>DynamicsWitnesses.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean`
+
+Imports: `MultiLevelCodes.DynamicsTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MultiLevelCodes.Dynamics.probed_cs_indifference_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L34) | 34 |
+| [MultiLevelCodes.Dynamics.probed_cs_step_gap_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L51) | 51 |
+| [MultiLevelCodes.Dynamics.probed_cs_step_diff_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L80) | 80 |
+| [MultiLevelCodes.Dynamics.probed_cs_boundary_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L93) | 93 |
+| [MultiLevelCodes.Dynamics.probed_below_two_bias_caps_resolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L111) | 111 |
+| [MultiLevelCodes.Dynamics.probed_mc3_point_caps_at_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L125) | 125 |
+| [MultiLevelCodes.Dynamics.probed_collapse_below_escape_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L137) | 137 |
+| [MultiLevelCodes.Dynamics.probed_two_interval_exact_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L159) | 159 |
+| [MultiLevelCodes.Dynamics.probed_mc3_two_interval_numbers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L207) | 207 |
+| [MultiLevelCodes.Dynamics.probed_strict_global_truthful_of_ge_two_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L219) | 219 |
+| [MultiLevelCodes.Dynamics.probed_global_truthful_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L247) | 247 |
+| [MultiLevelCodes.Dynamics.grid_left_block_sum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L280) | 280 |
+| [MultiLevelCodes.Dynamics.grid_right_block_sum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L292) | 292 |
+| [MultiLevelCodes.Dynamics.finite_grid_quarter_bias_knife_edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L309) | 309 |
+
+Definitions and types:
+
+- `def` [MultiLevelCodes.Dynamics.absProbedSenderLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L15) (L15)
+- `structure` [MultiLevelCodes.Dynamics.ProbedCSPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L20) (L20)
+- `def` [MultiLevelCodes.Dynamics.probedTwoIntervalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L150) (L150)
+- `def` [MultiLevelCodes.Dynamics.gridPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L269) (L269)
+- `def` [MultiLevelCodes.Dynamics.gridLeftMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L273) (L273)
+- `def` [MultiLevelCodes.Dynamics.gridRightMean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/DynamicsWitnesses.lean#L277) (L277)
+
+</details>
+
 <a id="module-566c076d0c25"></a>
 
 <details>

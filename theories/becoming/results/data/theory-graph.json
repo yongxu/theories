@@ -4,18 +4,18 @@
  "honesty_metadata": {
   "atlas_nodes": 0,
   "total_nodes": 3842,
-  "formal_reuse_edges": 1994,
-  "total_edges": 9431,
+  "formal_reuse_edges": 1995,
+  "total_edges": 9432,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1370,
    "confirmed_reverse_only": 69,
    "unconfirmed_direct": 340,
-   "no_theorem_data": 215
+   "no_theorem_data": 216
   },
   "formal_reuse_lean_verified_count": 1370,
   "formal_reuse_lean_verified": false,
   "formal_reuse_proof_use_note": "Each [a, b] pair in an edge's proof_use_matches means that the Lean proof of declaration a uses declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the source (from) record's and b the target (to) record's, the direction the prose link states; for confirmed_reverse_only, a is the target record's and b the source record's, opposite to the prose link.",
-  "warning": "Record graph: 0 of 3842 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1994 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
+  "warning": "Record graph: 0 of 3842 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1995 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
  },
  "classified_total": 4116,
  "regions": {
@@ -7720,7 +7720,7 @@
    "id": "record:structural-recurrence-and-dynamical-nexus-laws",
    "type": "result",
    "record": "structural-recurrence-and-dynamical-nexus-laws",
-   "title": "Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, and the four structural laws of the 4x2 dynamical matrix",
+   "title": "Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, four matrix laws, and two-wall cone grand unification",
    "title_zh": "",
    "status": "recorded-checked",
    "kind": "theorem",
@@ -88448,6 +88448,12 @@
   {
    "from": "record:structural-basis-erlangen-and-minimal-generators",
    "to": "record:what-the-dynamics-leave-open",
+   "type": "formal-reuse",
+   "proof_use_status": "no_theorem_data"
+  },
+  {
+   "from": "record:structural-recurrence-and-dynamical-nexus-laws",
+   "to": "record:generative-viability-core",
    "type": "formal-reuse",
    "proof_use_status": "no_theorem_data"
   },

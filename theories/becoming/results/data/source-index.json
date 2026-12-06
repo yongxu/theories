@@ -3569,6 +3569,18 @@
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md"
       ]
     },
+    "experiments/bipolar-open-tower-trial/README.md": {
+      "title": "`BOT1` Boundary Trial (`试界场`): Bipolar Open-System Tower (`BipolarOpenTower`)",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md"
+      ]
+    },
     "experiments/cgg-empirical-falsification/HANDOFF-SIBLING-SESSIONS.md": {
       "title": "Self-Contained Sibling Session Handoff Packets (`CGG4` → Option A / Tier-3 Rosetta / Option B Part 1)",
       "local_links": [
@@ -7753,6 +7765,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
@@ -7850,6 +7863,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
@@ -8622,7 +8636,7 @@
       ]
     },
     "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md": {
-      "title": "道理 / 智慧古典总谱：198 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
+      "title": "道理 / 智慧古典总谱：203 字正交展开与 4D 地图定位（Classical Wisdom Orthogonal Lexicon）",
       "local_links": [
         "README.md",
         "THEWAY.md",
@@ -12753,6 +12767,62 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md"
       ]
     },
+    "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md": {
+      "title": "Bipolar Open-System Tower (`BipolarOpenTower`, Row `BOT1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/bipolar-open-tower-trial/README.md",
+        "experiments/bipolar-open-tower-trial/RESULTS.json",
+        "experiments/bipolar-open-tower-trial/run_trial.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
+        "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+      ]
+    },
+    "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md": {
+      "title": "双极开放塔统一结构（`BipolarOpenTower`，看板行 `BOT1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/bipolar-open-tower-trial/README.md",
+        "experiments/bipolar-open-tower-trial/RESULTS.json",
+        "experiments/bipolar-open-tower-trial/run_trial.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
+        "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ]
+    },
     "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md": {
       "title": "Boundary Calculus & Human Core Vocabulary Map (`BC1` · Mutual Completion & Compiler Contract)",
       "local_links": [
@@ -13554,6 +13624,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
@@ -13607,6 +13678,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",

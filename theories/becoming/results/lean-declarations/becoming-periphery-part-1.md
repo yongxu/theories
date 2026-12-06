@@ -1811,6 +1811,227 @@ Definitions and types:
 
 </details>
 
+<a id="module-f2bf2f0b4f80"></a>
+
+<details>
+<summary>BipolarOpenTower.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean`
+
+Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-861a02c23b4a"></a>
+
+<details>
+<summary>ApproximateSeatInvariance.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Grammar`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.ApproxSeat.sumCross_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L80) | 80 |
+| [BipolarOpenTower.ApproxSeat.sumStepRel_rev_to_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L90) | 90 |
+| [BipolarOpenTower.ApproxSeat.sumStepRel_converse_to_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L102) | 102 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_zero_recovers_exact_bisim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L120) | 120 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_zero_in_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L175) | 175 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_two_way_recovers_weihe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L193) | 193 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_endo_zero_in_weihe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L224) | 224 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_absorbing_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L258) | 258 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_trace_within_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L266) | 266 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L283) | 283 |
+| [BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp_bwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L296) | 296 |
+| [BipolarOpenTower.ApproxSeat.sub_succ_le_sub_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L320) | 320 |
+| [BipolarOpenTower.ApproxSeat.unitActionList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L342) | 342 |
+| [BipolarOpenTower.ApproxSeat.iterMap_succ_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L346) | 346 |
+| [BipolarOpenTower.ApproxSeat.driftTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L350) | 350 |
+| [BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L359) | 359 |
+| [BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L381) | 381 |
+| [BipolarOpenTower.ApproxSeat.supercritical_double_gain_cannot_close_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L388) | 388 |
+
+Definitions and types:
+
+- `structure` [BipolarOpenTower.ApproxSeat.ApproxSeatSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L46) (L46)
+- `def` [BipolarOpenTower.ApproxSeat.revProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L56) (L56)
+- `def` [BipolarOpenTower.ApproxSeat.sumStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L60) (L60)
+- `def` [BipolarOpenTower.ApproxSeat.sumCross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L71) (L71)
+- `def` [BipolarOpenTower.ApproxSeat.natSubDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L311) (L311)
+- `def` [BipolarOpenTower.ApproxSeat.unitStepProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L317) (L317)
+- `def` [BipolarOpenTower.ApproxSeat.supercriticalDriftVSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L325) (L325)
+- `def` [BipolarOpenTower.ApproxSeat.unitActionList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean#L338) (L338)
+
+</details>
+
+<a id="module-56e118807d3b"></a>
+
+<details>
+<summary>Core.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Diagonal`, `Becoming.Grammar`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.DissipativeLayer.neutral_closes_sublevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L75) | 75 |
+| [BipolarOpenTower.InvarianceLayer.exactReadout_iff_rel_respects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L95) | 95 |
+| [BipolarOpenTower.InvarianceLayer.constancy_iff_coarse_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L103) | 103 |
+| [BipolarOpenTower.BipolarTower.gfp_viability_of_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L163) | 163 |
+| [BipolarOpenTower.BipolarTower.unfolding_never_closes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L175) | 175 |
+| [BipolarOpenTower.carrier_not_determines_dissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L221) | 221 |
+| [BipolarOpenTower.dissipative_not_determines_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L279) | 279 |
+| [BipolarOpenTower.invariance_not_determines_agency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L360) | 360 |
+| [BipolarOpenTower.disembodied_agency_bypasses_mutual_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L396) | 396 |
+| [BipolarOpenTower.tower_leaves_external_stance_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L438) | 438 |
+
+Definitions and types:
+
+- `structure` [BipolarOpenTower.CarrierLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L47) (L47)
+- `structure` [BipolarOpenTower.DissipativeLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L57) (L57)
+- `def` [BipolarOpenTower.DissipativeLayer.IsNeutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L66) (L66)
+- `def` [BipolarOpenTower.DissipativeLayer.IsSublevelClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L71) (L71)
+- `structure` [BipolarOpenTower.InvarianceLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L81) (L81)
+- `def` [BipolarOpenTower.InvarianceLayer.HasExactTargetReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L91) (L91)
+- `structure` [BipolarOpenTower.AgencyUnfoldingLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L111) (L111)
+- `structure` [BipolarOpenTower.BipolarTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L124) (L124)
+- `abbrev` [BipolarOpenTower.BipolarTower.toInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L130) (L130)
+- `abbrev` [BipolarOpenTower.BipolarTower.toDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L134) (L134)
+- `abbrev` [BipolarOpenTower.BipolarTower.toCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L138) (L138)
+- `abbrev` [BipolarOpenTower.toInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L142) (L142)
+- `abbrev` [BipolarOpenTower.toDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L146) (L146)
+- `abbrev` [BipolarOpenTower.toCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L150) (L150)
+- `def` [BipolarOpenTower.BipolarTower.stepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L154) (L154)
+- `def` [BipolarOpenTower.BipolarTower.PolicyPreservesAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L158) (L158)
+- `abbrev` [BipolarOpenTower.natCarrierWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L189) (L189)
+- `abbrev` [BipolarOpenTower.neutralNatDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L199) (L199)
+- `abbrev` [BipolarOpenTower.runawayNatDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L209) (L209)
+- `abbrev` [BipolarOpenTower.boolCarrierWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L235) (L235)
+- `abbrev` [BipolarOpenTower.boolDissipativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L245) (L245)
+- `abbrev` [BipolarOpenTower.exactBoolInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L257) (L257)
+- `abbrev` [BipolarOpenTower.collapsedBoolInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L267) (L267)
+- `abbrev` [BipolarOpenTower.gatedCarrierWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L293) (L293)
+- `abbrev` [BipolarOpenTower.gatedDissipativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L303) (L303)
+- `abbrev` [BipolarOpenTower.gatedInvarianceWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L320) (L320)
+- `abbrev` [BipolarOpenTower.admissiblePolicyTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L330) (L330)
+- `abbrev` [BipolarOpenTower.defectPolicyTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L344) (L344)
+- `abbrev` [BipolarOpenTower.disembodiedTowerWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L373) (L373)
+- `inductive` [BipolarOpenTower.ExternalStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L415) (L415)
+- `abbrev` [BipolarOpenTower.canonicalOpenTower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean#L421) (L421)
+
+</details>
+
+<a id="module-11a1b29892f0"></a>
+
+<details>
+<summary>FourWallUnifiedCone.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.DeadlineCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.FourWall.FourWallEnvelope.floor_add_totalDraw_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L78) | 78 |
+| [BipolarOpenTower.FourWall.FourWallEnvelope.remainingReserve_eq_seq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L87) | 87 |
+| [BipolarOpenTower.FourWall.unified_four_wall_totalDraw_le_headroom_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L97) | 97 |
+| [BipolarOpenTower.FourWall.unified_four_wall_headroom_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L111) | 111 |
+| [BipolarOpenTower.FourWall.lagReserveViable_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L130) | 130 |
+| [BipolarOpenTower.FourWall.lag_window_fits_cutAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L148) | 148 |
+| [BipolarOpenTower.FourWall.lag_turnaround_fits_cutAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L156) | 156 |
+| [BipolarOpenTower.FourWall.lag_late_turnaround_breaches_cutAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L166) | 166 |
+| [BipolarOpenTower.FourWall.network_pooled_step_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L182) | 182 |
+| [BipolarOpenTower.FourWall.network_pooled_preserves_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L202) | 202 |
+| [BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L228) | 228 |
+| [BipolarOpenTower.FourWall.dissipative_four_wall_certifies_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L258) | 258 |
+| [BipolarOpenTower.FourWall.otherThanCoarseFits_each_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L313) | 313 |
+| [BipolarOpenTower.FourWall.otherThanIfaceFits_each_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L319) | 319 |
+| [BipolarOpenTower.FourWall.otherThanLagFits_each_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L325) | 325 |
+| [BipolarOpenTower.FourWall.otherThanPooledFits_each_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L331) | 331 |
+| [BipolarOpenTower.FourWall.breach_from_headroom_exceeded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L337) | 337 |
+| [BipolarOpenTower.FourWall.breach_coarse_wall_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L347) | 347 |
+| [BipolarOpenTower.FourWall.breach_interface_wall_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L368) | 368 |
+| [BipolarOpenTower.FourWall.breach_lag_wall_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L389) | 389 |
+| [BipolarOpenTower.FourWall.breach_pooled_wall_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L410) | 410 |
+
+Definitions and types:
+
+- `structure` [BipolarOpenTower.FourWall.FourWallEnvelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L49) (L49)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.lagDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L59) (L59)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L63) (L63)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L67) (L67)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.withinEnvelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L71) (L71)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.remainingReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L75) (L75)
+- `def` [BipolarOpenTower.FourWall.lagReserveViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L127) (L127)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.otherThanCoarseFits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L298) (L298)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.otherThanIfaceFits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L302) (L302)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.otherThanLagFits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L306) (L306)
+- `def` [BipolarOpenTower.FourWall.FourWallEnvelope.otherThanPooledFits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean#L310) (L310)
+
+</details>
+
+<a id="module-a94fe0c95140"></a>
+
+<details>
+<summary>GroupSliceDegeneration.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.RelSpan`, `Becoming.OplaxHistory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.GroupSlice.wordBij_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L52) | 52 |
+| [BipolarOpenTower.GroupSlice.wordBij_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L57) | 57 |
+| [BipolarOpenTower.GroupSlice.wordBij_symm_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L65) | 65 |
+| [BipolarOpenTower.GroupSlice.leftCancel_of_rightCancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L93) | 93 |
+| [BipolarOpenTower.GroupSlice.group_slice_degeneration_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L105) | 105 |
+| [BipolarOpenTower.GroupSlice.LosslessGroupSlice.macro_pullback_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L144) | 144 |
+| [BipolarOpenTower.GroupSlice.bxor_invol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L163) | 163 |
+| [BipolarOpenTower.GroupSlice.bxor_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L171) | 171 |
+| [BipolarOpenTower.GroupSlice.bxor_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L177) | 177 |
+| [BipolarOpenTower.GroupSlice.bxor_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L185) | 185 |
+| [BipolarOpenTower.GroupSlice.v4_mk_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L191) | 191 |
+| [BipolarOpenTower.GroupSlice.v4Xor_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L203) | 203 |
+| [BipolarOpenTower.GroupSlice.v4Xor_invol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L208) | 208 |
+| [BipolarOpenTower.GroupSlice.v4Xor_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L213) | 213 |
+| [BipolarOpenTower.GroupSlice.v4Xor_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L217) | 217 |
+| [BipolarOpenTower.GroupSlice.v4Xor_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L221) | 221 |
+| [BipolarOpenTower.GroupSlice.v4_klein_group_slice_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L246) | 246 |
+| [BipolarOpenTower.GroupSlice.unit_dissipation_breaks_group_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L285) | 285 |
+| [BipolarOpenTower.GroupSlice.bc_failure_breaks_macro_group_slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L310) | 310 |
+
+Definitions and types:
+
+- `def` [BipolarOpenTower.GroupSlice.wordBij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L47) (L47)
+- `structure` [BipolarOpenTower.GroupSlice.LosslessGroupSlice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L72) (L72)
+- `structure` [BipolarOpenTower.GroupSlice.MacroGroupClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L83) (L83)
+- `abbrev` [BipolarOpenTower.GroupSlice.V4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L154) (L154)
+- `def` [BipolarOpenTower.GroupSlice.bxor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L157) (L157)
+- `def` [BipolarOpenTower.GroupSlice.v4Id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L196) (L196)
+- `def` [BipolarOpenTower.GroupSlice.v4Xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L199) (L199)
+- `def` [BipolarOpenTower.GroupSlice.v4Bij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L225) (L225)
+- `def` [BipolarOpenTower.GroupSlice.v4Dissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L232) (L232)
+- `def` [BipolarOpenTower.GroupSlice.v4StepSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L238) (L238)
+- `def` [BipolarOpenTower.GroupSlice.unitDropNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L272) (L272)
+- `def` [BipolarOpenTower.GroupSlice.unitDropDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L276) (L276)
+
+</details>
+
 <a id="module-620c86315b04"></a>
 
 <details>
@@ -4044,67 +4265,6 @@ Definitions and types:
 - `structure` [CompositionalDepth.CompositionalDepthSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L85) (L85)
 - `structure` [CompositionalDepth.CompositionalDepthLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L92) (L92)
 - `def` [CompositionalDepth.compositionalDepthWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean#L107) (L107)
-
-</details>
-
-<a id="module-3f13645dec8e"></a>
-
-<details>
-<summary>KRWPotentialAndTilting.lean — 42 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean`
-
-Imports: `CompositionalDepth.KarchmerWigderson`, `ProbabilityCore.DonskerVaradhan`, `OperationalSpace.Base`, `Becoming.Kernel.Enriched`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CompositionalDepth.condPrior_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L31) | 31 |
-| [CompositionalDepth.partitionFn_split_conservation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L39) | 39 |
-| [CompositionalDepth.partitionFn_condPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L45) | 45 |
-| [CompositionalDepth.dv_conditional_drift_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L49) | 49 |
-| [CompositionalDepth.dv_one_bit_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L65) | 65 |
-| [CompositionalDepth.leafRects_length_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L99) | 99 |
-| [CompositionalDepth.leafRects_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L106) | 106 |
-| [CompositionalDepth.partitionFn_filter_bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L109) | 109 |
-| [CompositionalDepth.partitionFn_sum_leafRects_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L119) | 119 |
-| [CompositionalDepth.leafRects_run_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L129) | 129 |
-| [CompositionalDepth.leafRects_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L153) | 153 |
-| [CompositionalDepth.leafRects_isCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L156) | 156 |
-| [CompositionalDepth.leafRects_monochromatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L173) | 173 |
-| [CompositionalDepth.kw_protocol_dv_leaves_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L179) | 179 |
-| [CompositionalDepth.kw_protocol_dv_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L194) | 194 |
-| [CompositionalDepth.kw_protocol_dv_log_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L204) | 204 |
-| [CompositionalDepth.kw_dv_monotone_theta_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L220) | 220 |
-| [CompositionalDepth.krw_iterated_depth_linear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L282) | 282 |
-| [CompositionalDepth.krw_conditional_escapes_nc1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L292) | 292 |
-| [CompositionalDepth.krw_superlog_escapes_every_nc1_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L314) | 314 |
-| [CompositionalDepth.krw_parity_two_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L333) | 333 |
-| [CompositionalDepth.compatiblePairs_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L370) | 370 |
-| [CompositionalDepth.conditionedBlocks_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L372) | 372 |
-| [CompositionalDepth.blockMarginals_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L376) | 376 |
-| [CompositionalDepth.krw_cross_block_correlation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L390) | 390 |
-
-Definitions and types:
-
-- `def` [CompositionalDepth.subMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L27) (L27)
-- `def` [CompositionalDepth.condPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L29) (L29)
-- `abbrev` [CompositionalDepth.WordPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L88) (L88)
-- `def` [CompositionalDepth.leafRects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L90) (L90)
-- `def` [CompositionalDepth.Monochromatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L145) (L145)
-- `def` [CompositionalDepth.IsCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L148) (L148)
-- `def` [CompositionalDepth.IsMonoRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L151) (L151)
-- `def` [CompositionalDepth.skewPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L216) (L216)
-- `def` [CompositionalDepth.skewLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L218) (L218)
-- `def` [CompositionalDepth.KRWAdditiveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L278) (L278)
-- `def` [CompositionalDepth.blockMajority](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L350) (L350)
-- `def` [CompositionalDepth.majorityXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L354) (L354)
-- `def` [CompositionalDepth.compatiblePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L356) (L356)
-- `def` [CompositionalDepth.blockProductPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L360) (L360)
-- `def` [CompositionalDepth.conditionedBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L363) (L363)
-- `def` [CompositionalDepth.leftBlockMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L366) (L366)
-- `def` [CompositionalDepth.rightBlockMarginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean#L368) (L368)
 
 </details>
 

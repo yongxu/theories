@@ -116,7 +116,7 @@
 <circle cx="772" cy="893.5" r="86.7" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="772" y="901.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
 <text x="728.6" y="1002.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Knowing</text>
-<text x="728.6" y="1019.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">209 results · 250 within</text>
+<text x="728.6" y="1019.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">209 results · 251 within</text>
 <text x="728.6" y="1036.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23 of 147 modules on the grammar</text>
 <circle cx="686.5" cy="1100" r="51.3" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="686.5" y="1107.9" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
@@ -229,7 +229,7 @@
 <text x="506" y="1518.9" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
 <text x="506" y="1536.9" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
 <text x="506" y="1554.9" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 1,018 of all</text>
-<text x="506" y="1572.9" font-size="14" text-anchor="start" fill="#1c1917">1,994 such edges; each cites a Lean file); this</text>
+<text x="506" y="1572.9" font-size="14" text-anchor="start" fill="#1c1917">1,995 such edges; each cites a Lean file); this</text>
 <text x="506" y="1590.9" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1607.9" x2="496" y2="1607.9" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1612.9" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>
