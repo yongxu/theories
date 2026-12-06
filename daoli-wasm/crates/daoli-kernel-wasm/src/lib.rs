@@ -174,9 +174,11 @@ mod wasm_alloc {
 
     pub fn arena_headroom_bytes() -> u64 {
         let used = arena_used_bytes();
+        // Power-of-two size classes up to MAX_HEAP_BYTES/2 may round a request up by <2x.
         MAX_HEAP_BYTES
             .saturating_sub(used)
             .saturating_sub(ARENA_RESERVE_BYTES) as u64
+            / 2
     }
 }
 
@@ -205,6 +207,19 @@ fn push_hex(s: &mut String, bytes: &[u8]) {
         s.push(HEX[(b >> 4) as usize] as char);
         s.push(HEX[(b & 0x0f) as usize] as char);
     }
+}
+
+fn json_escaped_len(s: &str) -> Option<usize> {
+    let mut len: usize = 0;
+    for b in s.bytes() {
+        let step = match b {
+            b'"' | b'\\' | b'\n' | b'\r' | b'\t' => 2,
+            0..32 => 6,
+            _ => 1,
+        };
+        len = len.checked_add(step)?;
+    }
+    Some(len)
 }
 
 fn push_json_escaped(out: &mut Vec<u8>, s: &str) {
@@ -366,8 +381,22 @@ fn export_dcert(
         push_decimal(&mut out, current_arena_used() as u64);
     }
     out.push_str(",\"lean4\":\"");
-    budget.charge_alloc(lean.len() as u64 + 64)?;
+    let escaped_len = json_escaped_len(&lean).ok_or(KernelError::LimitMemoryBudget)?;
+    let needed = out
+        .len()
+        .checked_add(escaped_len)
+        .and_then(|n| n.checked_add(2))
+        .ok_or(KernelError::LimitMemoryBudget)?;
     let mut bytes = out.into_bytes();
+    if needed > bytes.capacity() {
+        let alloc_sz = if needed <= MAX_HEAP_BYTES / 2 {
+            needed.checked_next_power_of_two().unwrap_or(needed)
+        } else {
+            needed
+        };
+        budget.charge_alloc(alloc_sz as u64)?;
+        bytes.reserve_exact(needed - bytes.len());
+    }
     push_json_escaped(&mut bytes, &lean);
     bytes.extend_from_slice(b"\"}");
     Ok(bytes)

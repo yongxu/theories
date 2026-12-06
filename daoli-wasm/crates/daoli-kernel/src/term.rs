@@ -9,7 +9,7 @@ use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
 use crate::error::KernelError;
-use crate::level::Level;
+use crate::level::{level_structurally_eq, Level};
 use crate::taint::TaintEffect;
 
 pub type ConstId = u32;
@@ -535,6 +535,160 @@ impl Term {
             head = Term::App(Box::new(head), Box::new(a));
         }
         Ok(head)
+    }
+}
+
+/// O(1) root-constructor compatibility filter prior to iterative `term_structurally_eq`.
+#[inline]
+pub(crate) fn term_head_matches(a: &Term, b: &Term) -> bool {
+    match (a, b) {
+        (Term::Sort(_), Term::Sort(_)) => true,
+        (Term::Var(i), Term::Var(j)) => i == j,
+        (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
+            c1 == c2 && l1.len() == l2.len() && e1 == e2
+        }
+        (
+            Term::Pi {
+                role: r1,
+                dom_eff: de1,
+                latent_eff: le1,
+                ..
+            },
+            Term::Pi {
+                role: r2,
+                dom_eff: de2,
+                latent_eff: le2,
+                ..
+            },
+        )
+        | (
+            Term::Lam {
+                role: r1,
+                dom_eff: de1,
+                capture_eff: le1,
+                ..
+            },
+            Term::Lam {
+                role: r2,
+                dom_eff: de2,
+                capture_eff: le2,
+                ..
+            },
+        ) => r1 == r2 && de1 == de2 && le1 == le2,
+        (Term::App(..), Term::App(..)) | (Term::Let { .. }, Term::Let { .. }) => true,
+        _ => false,
+    }
+}
+
+/// Iterative, budget-metered syntactic structural equality (zero native recursion).
+pub(crate) fn term_structurally_eq(
+    mut a: &Term,
+    mut b: &Term,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    let mut stack: Vec<(&Term, &Term, u32)> = Vec::new();
+    let mut depth = 0u32;
+    loop {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match (a, b) {
+            (Term::Sort(l1), Term::Sort(l2)) => {
+                if !level_structurally_eq(l1, l2, budget)? {
+                    return Ok(false);
+                }
+            }
+            (Term::Var(i), Term::Var(j)) => {
+                if i != j {
+                    return Ok(false);
+                }
+            }
+            (Term::Const(c1, l1, e1), Term::Const(c2, l2, e2)) => {
+                if c1 != c2 || l1.len() != l2.len() || e1 != e2 {
+                    return Ok(false);
+                }
+                for (la, lb) in l1.iter().zip(l2.iter()) {
+                    if !level_structurally_eq(la, lb, budget)? {
+                        return Ok(false);
+                    }
+                }
+            }
+            (
+                Term::Pi {
+                    role: r1,
+                    dom_eff: de1,
+                    latent_eff: le1,
+                    dom: d1,
+                    cod: c1,
+                },
+                Term::Pi {
+                    role: r2,
+                    dom_eff: de2,
+                    latent_eff: le2,
+                    dom: d2,
+                    cod: c2,
+                },
+            )
+            | (
+                Term::Lam {
+                    role: r1,
+                    dom_eff: de1,
+                    capture_eff: le1,
+                    dom: d1,
+                    body: c1,
+                },
+                Term::Lam {
+                    role: r2,
+                    dom_eff: de2,
+                    capture_eff: le2,
+                    dom: d2,
+                    body: c2,
+                },
+            ) => {
+                if r1 != r2 || de1 != de2 || le1 != le2 {
+                    return Ok(false);
+                }
+                push_pending(&mut stack, (c1, c2, depth + 1), budget)?;
+                a = d1;
+                b = d2;
+                depth += 1;
+                continue;
+            }
+            (Term::App(f1, a1), Term::App(f2, a2)) => {
+                push_pending(&mut stack, (a1, a2, depth + 1), budget)?;
+                a = f1;
+                b = f2;
+                depth += 1;
+                continue;
+            }
+            (
+                Term::Let {
+                    dom: d1,
+                    val: v1,
+                    body: b1,
+                },
+                Term::Let {
+                    dom: d2,
+                    val: v2,
+                    body: b2,
+                },
+            ) => {
+                push_pending(&mut stack, (b1, b2, depth + 1), budget)?;
+                push_pending(&mut stack, (v1, v2, depth + 1), budget)?;
+                a = d1;
+                b = d2;
+                depth += 1;
+                continue;
+            }
+            _ => return Ok(false),
+        }
+        match stack.pop() {
+            Some((na, nb, nd)) => {
+                a = na;
+                b = nb;
+                depth = nd;
+            }
+            None => return Ok(true),
+        }
     }
 }
 

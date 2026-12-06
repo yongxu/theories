@@ -281,3 +281,47 @@ const lvlRes = verify(lvlDiffCert, lvlDiffCert);
 assert.equal(lvlRes.ok, true, JSON.stringify(lvlRes));
 assert.ok(lvlRes.level_branches > 0, `expected level_branches > 0, got ${lvlRes.level_branches}`);
 console.log(`PASS (e) two different-but-equal Levels (level_branches=${lvlRes.level_branches})`);
+
+// (f) Transitive-cone FW2 export (unreferenced S3 omitted; S3 in root ty rejected) + P1-1 long-name op 2/op 6 zero-trap
+const exportOp2 = (c) => JSON.parse(invoke(2, c));
+const unrefS3Cert = sealBundle(2, [
+  declDefWire({ id: 1, name: 'unused_s3_decl', eff: taintWire(3, [9]), ty: TSort(L1), val: TSort(L0) }),
+  declDefWire({ id: 2, name: 'clean_exported_root', eff: S1, ty: TSort(L1), val: TSort(L0) }),
+]);
+const op2Unref = exportOp2(unrefS3Cert);
+assert.equal(op2Unref.ok, true, JSON.stringify(op2Unref));
+assert.ok(!op2Unref.lean4.includes('unused_s3_decl'));
+
+const tyRefEpCert = sealBundle(2, [
+  declDefWire({ id: 1, name: 'used_ep_in_ty', effParams: 1, eff: S1, ty: TSort(L1), val: TSort(L0) }),
+  declDefWire({ id: 2, name: 'bad_ty_root', eff: S1, ty: TPi(3, TConst(1, [], [S1]), TSort(L1)), val: TLam(3, TConst(1, [], [S1]), TSort(L0)) }),
+]);
+assert.equal(exportOp2(tyRefEpCert).code, 'E-FW2-TAINT-DROP');
+
+// Long-name balanced tree in Lean export: 512 KiB name referenced 256 times (>128 MiB export) -> clean E-LIMIT:MEMORY_BUDGET
+const longHelper = declDefWire({
+  id: 1,
+  name: 'k'.repeat(512 * 1024),
+  ty: TSort(L1),
+  val: TSort(L0),
+});
+const combineFn = declDefWire({
+  id: 2,
+  name: 'pair',
+  ty: TPi(3, TSort(L1), TPi(3, TSort(L1), TSort(L1))),
+  val: TLam(3, TSort(L1), TLam(3, TSort(L1), TSort(L0))),
+});
+let bigTree = TConst(1);
+for (let d = 0; d < 8; d++) {
+  bigTree = TApp(TApp(TConst(2), bigTree), bigTree);
+}
+const longExportCert = sealBundle(3, [
+  longHelper,
+  combineFn,
+  declDefWire({ id: 3, name: 'long_export_root', ty: TSort(L1), val: bigTree }),
+]);
+assert.equal(exportOp2(longExportCert).code, 'E-LIMIT:MEMORY_BUDGET');
+const op6Long = exportOp6(longExportCert, [200_000_000, 16_777_216, 2_000_000_000, 2_048, 1024 * 1024 * 1024]);
+assert.equal(op6Long.ok, false);
+assert.equal(op6Long.code, 'E-LIMIT:MEMORY_BUDGET');
+console.log('PASS (f) transitive-cone FW2 export & P1-1 long-name op 2/op 6 return clean E-LIMIT:MEMORY_BUDGET without WASM trap');

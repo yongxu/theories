@@ -779,6 +779,36 @@ class RefereeKernelUnitTests(unittest.TestCase):
         self.assertTrue(wasm_out[3]["ok"])
         self.assertEqual(wasm_out[3]["stratum"], "S1")
 
+        # Transitive-cone FW2 parity: unreferenced S3 passes, S3 in root ty rejects
+        unref_s3_pkt = _seal_dcert(
+            2,
+            [
+                _build_def_bytes(1, "unref_s3", Term.type0(), Term.prop(), stratum_u8=3, offers=[9]),
+                _build_def_bytes(2, "clean_root", Term.type0(), Term.prop(), stratum_u8=1),
+            ],
+        )
+        ty_ep_pkt = _seal_dcert(
+            2,
+            [
+                _build_def_bytes(1, "used_ep", Term.type0(), Term.prop(), eff_params=1),
+                _build_def_bytes(
+                    2,
+                    "bad_ty",
+                    Term.pi(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.const(1, effs=(TaintEffect.clean_s1(),)), Term.type0()),
+                    Term.lam(RoleSlot.DOMAIN, TaintEffect.clean_s1(), TaintEffect.clean_s1(), Term.const(1, effs=(TaintEffect.clean_s1(),)), Term.prop()),
+                    stratum_u8=1,
+                ),
+            ],
+        )
+        self.assertTrue(verify_kernel_op2_export_gate(unref_s3_pkt)["ok"])
+        self.assertEqual(
+            verify_kernel_op2_export_gate(ty_ep_pkt)["code"],
+            "E-FW2-TAINT-DROP",
+        )
+        wasm_cone = _wasm_kernel_batch([(2, unref_s3_pkt), (2, ty_ep_pkt)])
+        self.assertTrue(wasm_cone[0]["ok"])
+        self.assertEqual(wasm_cone[1]["code"], "E-FW2-TAINT-DROP")
+
 
 if __name__ == "__main__":
     unittest.main()

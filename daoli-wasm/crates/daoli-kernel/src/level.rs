@@ -375,7 +375,7 @@ pub fn level_leq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool
 }
 
 /// Iterative syntactic equality fast-path (sound by reflexivity).
-fn level_structurally_eq(
+pub(crate) fn level_structurally_eq(
     mut a: &Level,
     mut b: &Level,
     budget: &mut KernelBudget,

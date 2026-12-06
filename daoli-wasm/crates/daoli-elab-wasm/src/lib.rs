@@ -801,7 +801,15 @@ mod tests {
                 .unwrap();
             assert_eq!(res.get("ok"), Some(&V::Bool(true)), "{}: {:?}", hook, res);
             assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"), "{}", hook);
-            assert!(res.str("lean4").unwrap().contains("#print axioms "), "{}", hook);
+            if hook == "pragmatics_zhige_and_offer_s5_isolation" {
+                assert!(
+                    res.get("lean4").is_none() || res.get("lean4") == Some(&V::Null),
+                    "{}: non-S1 hook must not export Lean 4",
+                    hook
+                );
+            } else {
+                assert!(res.str("lean4").unwrap().contains("#print axioms "), "{}", hook);
+            }
         }
 
         let bad_hook = json::parse(

@@ -772,23 +772,33 @@ fn is_def_eq_inner(
                     let mut n1 = whnf_owned_mode(env, ctx, t1, depth, WhnfMode::Core, budget)?;
                     let mut n2 = whnf_owned_mode(env, ctx, t2, depth, WhnfMode::Core, budget)?;
 
-                    if !failed_cache.is_empty()
-                        && failed_cache
-                            .iter()
-                            .any(|(ep, f1, f2)| *ep == ctx_epoch && f1 == &n1 && f2 == &n2)
-                    {
-                        if backtrack(
-                            ctx,
-                            &mut stack,
-                            &mut epoch_stack,
-                            &mut ctx_epoch,
-                            &mut failed_cache,
-                            &mut failed_cursor,
-                            budget,
-                        )? {
-                            continue;
+                    if !failed_cache.is_empty() {
+                        let mut cache_hit = false;
+                        for (ep, f1, f2) in failed_cache.iter() {
+                            if *ep == ctx_epoch
+                                && crate::term::term_head_matches(f1, &n1)
+                                && crate::term::term_head_matches(f2, &n2)
+                                && crate::term::term_structurally_eq(f1, &n1, budget)?
+                                && crate::term::term_structurally_eq(f2, &n2, budget)?
+                            {
+                                cache_hit = true;
+                                break;
+                            }
                         }
-                        return Ok(false);
+                        if cache_hit {
+                            if backtrack(
+                                ctx,
+                                &mut stack,
+                                &mut epoch_stack,
+                                &mut ctx_epoch,
+                                &mut failed_cache,
+                                &mut failed_cursor,
+                                budget,
+                            )? {
+                                continue;
+                            }
+                            return Ok(false);
+                        }
                     }
 
                     if same_application(&n1, &n2, depth, budget)? {

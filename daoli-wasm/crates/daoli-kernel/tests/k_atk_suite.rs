@@ -1422,7 +1422,16 @@ fn lean_replays_early_definitions_named_like_family_members() {
         env.add_decl(def, &mut budget).unwrap();
     }
     env.add_decl(DeclInput::Inductive(tree), &mut budget).unwrap();
-    let source = export_env_to_lean4(&env, 100).unwrap();
+    let mut root_ty = Term::type0();
+    let mut root_val = Term::prop();
+    for dep_id in (100u32..110).chain(core::iter::once(10u32)) {
+        let c = Term::const_simple(dep_id);
+        root_ty = Term::pi_clean(RoleSlot::Domain, c.clone(), root_ty);
+        root_val = Term::lam_clean(RoleSlot::Domain, c, root_val);
+    }
+    env.add_decl(definition(199, "Tree.bundle_check", root_ty, root_val), &mut budget)
+        .unwrap();
+    let source = export_env_to_lean4(&env, 199).unwrap();
     for (i, suffix) in occupied.iter().enumerate() {
         assert!(source.contains(&format!("def Tree.{suffix}_c{} :", 100 + i)));
     }
@@ -1436,7 +1445,7 @@ fn lean_replays_early_definitions_named_like_family_members() {
     child.stdin.take().unwrap().write_all(source.as_bytes()).unwrap();
     let output = child.wait_with_output().unwrap();
     assert!(output.status.success(), "{output:?}");
-    assert!(String::from_utf8_lossy(&output.stdout).contains("'DaoliKernelExport.Tree.casesOn_c100' does not depend on any axioms"));
+    assert!(String::from_utf8_lossy(&output.stdout).contains("'DaoliKernelExport.Tree.bundle_check' does not depend on any axioms"));
 }
 
 #[test]
@@ -1463,12 +1472,96 @@ fn v1_1_fw2_lean_export_rejects_s2_s3_and_eff_params() {
         .unwrap();
     assert_eq!(export_env_to_lean4(&env_s2, 1), Err(KernelError::TaintDrop));
 
-    // Clean [S1] root depending on [S2] helper in cone also rejected
-    env_s2
+    // Clean [S1] root whose `val` references eff_params=1 clean-[S1] helper in cone is rejected (TaintDrop)
+    let mut env_ep_cone = Env::new();
+    env_ep_cone
+        .add_decl(
+            DeclInput::Def {
+                id: 1,
+                name: "ep_helper".into(),
+                level_params: 0,
+                eff_params: 1,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    env_ep_cone
         .add_decl(
             DeclInput::Def {
                 id: 2,
-                name: "clean_root".into(),
+                name: "clean_calls_ep".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::Const(1, Box::new([]), Box::new([TaintEffect::clean_s1()])),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(export_env_to_lean4(&env_ep_cone, 2), Err(KernelError::TaintDrop));
+
+    // Clean [S1] root whose `ty` (not `val`) references eff_params=1 helper in cone is rejected (TaintDrop)
+    env_ep_cone
+        .add_decl(
+            DeclInput::Def {
+                id: 3,
+                name: "ty_pulls_ep".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::clean_s1(),
+                totality: Totality::Total,
+                ty: Term::pi_clean(
+                    RoleSlot::Domain,
+                    Term::Const(1, Box::new([]), Box::new([TaintEffect::clean_s1()])),
+                    Term::type0(),
+                ),
+                val: Term::lam_clean(
+                    RoleSlot::Domain,
+                    Term::Const(1, Box::new([]), Box::new([TaintEffect::clean_s1()])),
+                    Term::prop(),
+                ),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(export_env_to_lean4(&env_ep_cone, 3), Err(KernelError::TaintDrop));
+
+    // Unrelated clean [S1] root in the same Env alongside unreferenced [S2]/[S3] decls exports cleanly and omits them
+    let mut env_cone = Env::new();
+    env_cone
+        .add_decl(
+            DeclInput::Def {
+                id: 1,
+                name: "unreferenced_s3_secret".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::s3([9].into()),
+                totality: Totality::Total,
+                ty: Term::type0(),
+                val: Term::prop(),
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    env_cone
+        .add_decl(
+            DeclInput::Def {
+                id: 2,
+                name: "clean_only".into(),
                 level_params: 0,
                 eff_params: 0,
                 declared_eff: TaintEffect::clean_s1(),
@@ -1481,7 +1574,44 @@ fn v1_1_fw2_lean_export_rejects_s2_s3_and_eff_params() {
             &mut b,
         )
         .unwrap();
-    assert_eq!(export_env_to_lean4(&env_s2, 2), Err(KernelError::TaintDrop));
+    let clean_lean = export_env_to_lean4(&env_cone, 2).unwrap();
+    assert!(clean_lean.contains("def clean_only :"));
+    assert!(!clean_lean.contains("unreferenced_s3_secret"));
+
+    // [S3] root whose `ty` references [S3] const in cone is rejected (OfferLeanAnchor)
+    env_cone
+        .add_decl(
+            DeclInput::Def {
+                id: 3,
+                name: "ty_pulls_s3".into(),
+                level_params: 0,
+                eff_params: 0,
+                declared_eff: TaintEffect::s3([9].into()),
+                totality: Totality::Total,
+                ty: Term::Pi {
+                    role: RoleSlot::Domain,
+                    dom_eff: TaintEffect::s3([9].into()),
+                    latent_eff: TaintEffect::s3([9].into()),
+                    dom: Box::new(Term::const_simple(1)),
+                    cod: Box::new(Term::type0()),
+                },
+                val: Term::Lam {
+                    role: RoleSlot::Domain,
+                    dom_eff: TaintEffect::s3([9].into()),
+                    capture_eff: TaintEffect::s3([9].into()),
+                    dom: Box::new(Term::const_simple(1)),
+                    body: Box::new(Term::prop()),
+                },
+                transparent: false,
+                level_constraints: vec![],
+            },
+            &mut b,
+        )
+        .unwrap();
+    assert_eq!(
+        export_env_to_lean4(&env_cone, 3),
+        Err(KernelError::OfferLeanAnchor)
+    );
 
     // [S3] definition rejected with OfferLeanAnchor
     let mut env_s3 = Env::new();
@@ -1826,4 +1956,149 @@ fn v1_1_alloc_probe_rejects_headroom_exhaustion_before_work_cap() {
     assert_eq!(b.max_alloc_bytes, 16 * 1024 * 1024);
     assert_eq!(b.charge_alloc(32), Err(KernelError::LimitMemoryBudget));
     assert_eq!(b.alloc_bytes, 0);
+}
+
+#[test]
+fn v1_1_lean_export_charges_writer_growth_against_alloc_probe() {
+    let mut b = KernelBudget::default();
+    let mut env = Env::new();
+    let long_name: String = core::iter::repeat('a').take(4_096).collect();
+    env.add_decl(
+        DeclInput::Def {
+            id: 1,
+            name: long_name,
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: Term::pi_clean(RoleSlot::Domain, Term::type0(), Term::type0()),
+            val: Term::lam_clean(RoleSlot::Domain, Term::type0(), Term::var(0)),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    let mut app_tree = Term::app(Term::const_simple(1), Term::prop());
+    for _ in 0..8 {
+        app_tree = Term::app(Term::lam_clean(RoleSlot::Domain, Term::type0(), app_tree.clone()), Term::prop());
+    }
+    env.add_decl(
+        DeclInput::Def {
+            id: 2,
+            name: "long_root".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: Term::type0(),
+            val: app_tree,
+            transparent: false,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+
+    fn small_export_probe() -> u64 {
+        6_000
+    }
+    let mut tight = KernelBudget::default().with_alloc_probe(small_export_probe);
+    assert_eq!(
+        daoli_kernel::lean_export::export_env_to_lean4_with_budget(&env, 2, &mut tight),
+        Err(KernelError::LimitMemoryBudget)
+    );
+}
+
+#[test]
+fn v1_1_failure_cache_lookup_meters_traversals() {
+    let mut b = KernelBudget::default();
+    let mut env = Env::new();
+    // Build `id_wrap : Type -> Type := fun x => x` and `const_prop : Type -> Type := fun _ => Prop`
+    env.add_decl(
+        DeclInput::Def {
+            id: 10,
+            name: "id_wrap".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: Term::pi_clean(RoleSlot::Domain, Term::type0(), Term::type0()),
+            val: Term::lam_clean(RoleSlot::Domain, Term::type0(), Term::var(0)),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    env.add_decl(
+        DeclInput::Def {
+            id: 11,
+            name: "const_prop".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: Term::pi_clean(RoleSlot::Domain, Term::type0(), Term::type0()),
+            val: Term::lam_clean(RoleSlot::Domain, Term::type0(), Term::prop()),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    env.add_decl(
+        DeclInput::Def {
+            id: 12,
+            name: "pair_type".into(),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: Term::pi_clean(
+                RoleSlot::Domain,
+                Term::type0(),
+                Term::pi_clean(RoleSlot::Domain, Term::type0(), Term::type0()),
+            ),
+            val: Term::lam_clean(
+                RoleSlot::Domain,
+                Term::type0(),
+                Term::lam_clean(RoleSlot::Domain, Term::type0(), Term::prop()),
+            ),
+            transparent: true,
+            level_constraints: vec![],
+        },
+        &mut b,
+    )
+    .unwrap();
+    // Deep Type term (~100 nodes) differing only at leaf
+    let mut deep_a = Term::prop();
+    let mut deep_b = Term::app(
+        Term::lam_clean(RoleSlot::Domain, Term::type0(), Term::var(0)),
+        Term::prop(),
+    );
+    for _ in 0..48 {
+        deep_a = Term::app(Term::const_simple(11), deep_a);
+        deep_b = Term::app(Term::const_simple(11), deep_b);
+    }
+    // Comparing `id_wrap deep_a` vs `id_wrap deep_b` (different leaf -> fails under `const_prop`, populates failed_cache),
+    // then `pair_type (id_wrap deep_a) ...` hits failed_cache and meters traversals
+    let w_a = Term::app(Term::const_simple(10), deep_a);
+    let w_b = Term::app(Term::const_simple(10), deep_b);
+    let mut probe_expr_l = Term::app(Term::const_simple(12), w_a.clone());
+    let mut probe_expr_r = Term::app(Term::const_simple(12), w_b.clone());
+    for _ in 0..8 {
+        probe_expr_l = Term::app(probe_expr_l, Term::app(Term::const_simple(11), w_a.clone()));
+        probe_expr_r = Term::app(probe_expr_r, Term::app(Term::const_simple(11), w_b.clone()));
+        probe_expr_l = Term::app(Term::const_simple(12), probe_expr_l);
+        probe_expr_r = Term::app(Term::const_simple(12), probe_expr_r);
+    }
+    let mut b_cnt = KernelBudget::tight(50_000, 64, 500_000, 512);
+    assert!(is_def_eq_with_ctx(&env, &mut vec![], &probe_expr_l, &probe_expr_r, &mut b_cnt).unwrap());
+    // Must cleanly bound traversal work if tightly capped
+    let mut b_tight = KernelBudget::tight(50_000, 64, 150, 512);
+    assert_eq!(
+        is_def_eq_with_ctx(&env, &mut vec![], &probe_expr_l, &probe_expr_r, &mut b_tight),
+        Err(KernelError::LimitTraversal)
+    );
 }

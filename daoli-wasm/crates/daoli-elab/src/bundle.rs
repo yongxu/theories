@@ -94,7 +94,7 @@ pub(crate) fn finish_proof(
     let (verified, env) =
         verify_dcert_against_goal_bundle(&dcert_bytes, &goal_bytes, &mut v_budget)?;
 
-    let lean4 = if export_lean {
+    let lean4 = if export_lean && verified.root_eff.stratum == daoli_kernel::Stratum::S1 {
         Some(export_env_to_lean4_with_budget(
             &env,
             verified.root_id,

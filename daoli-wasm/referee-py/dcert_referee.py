@@ -1790,6 +1790,102 @@ def _levels_all_eq(
     return True
 
 
+def _term_head_matches(a: Term, b: Term) -> bool:
+    if a.kind != b.kind:
+        return False
+    if a.kind == TermKind.VAR:
+        return a.index == b.index
+    if a.kind == TermKind.CONST:
+        return (
+            a.cid == b.cid
+            and len(a.levels) == len(b.levels)
+            and a.effs == b.effs
+        )
+    if a.kind in (TermKind.PI, TermKind.LAM):
+        return a.role == b.role and a.eff1 == b.eff1 and a.eff2 == b.eff2
+    return True
+
+
+def _term_structurally_eq(a: Term, b: Term, budget: KernelBudget) -> bool:
+    stack: List[Tuple[Term, Term, int]] = []
+    cur_a = a
+    cur_b = b
+    depth = 0
+    while True:
+        budget.check_depth(depth)
+        budget.charge_traversal()
+        if cur_a.kind != cur_b.kind:
+            return False
+        if cur_a.kind == TermKind.SORT:
+            if (
+                cur_a.level is None
+                or cur_b.level is None
+                or not _level_structurally_eq(cur_a.level, cur_b.level, budget)
+            ):
+                return False
+        elif cur_a.kind == TermKind.VAR:
+            if cur_a.index != cur_b.index:
+                return False
+        elif cur_a.kind == TermKind.CONST:
+            if (
+                cur_a.cid != cur_b.cid
+                or len(cur_a.levels) != len(cur_b.levels)
+                or cur_a.effs != cur_b.effs
+            ):
+                return False
+            for la, lb in zip(cur_a.levels, cur_b.levels):
+                if not _level_structurally_eq(la, lb, budget):
+                    return False
+        elif cur_a.kind in (TermKind.PI, TermKind.LAM):
+            if (
+                cur_a.role != cur_b.role
+                or cur_a.eff1 != cur_b.eff1
+                or cur_a.eff2 != cur_b.eff2
+                or cur_a.t1 is None
+                or cur_a.t2 is None
+                or cur_b.t1 is None
+                or cur_b.t2 is None
+            ):
+                return False
+            stack.append((cur_a.t2, cur_b.t2, depth + 1))
+            cur_a = cur_a.t1
+            cur_b = cur_b.t1
+            depth += 1
+            continue
+        elif cur_a.kind == TermKind.APP:
+            if (
+                cur_a.t1 is None
+                or cur_a.t2 is None
+                or cur_b.t1 is None
+                or cur_b.t2 is None
+            ):
+                return False
+            stack.append((cur_a.t2, cur_b.t2, depth + 1))
+            cur_a = cur_a.t1
+            cur_b = cur_b.t1
+            depth += 1
+            continue
+        elif cur_a.kind == TermKind.LET:
+            if (
+                cur_a.t1 is None
+                or cur_a.t2 is None
+                or cur_a.t3 is None
+                or cur_b.t1 is None
+                or cur_b.t2 is None
+                or cur_b.t3 is None
+            ):
+                return False
+            stack.append((cur_a.t3, cur_b.t3, depth + 1))
+            stack.append((cur_a.t2, cur_b.t2, depth + 1))
+            cur_a = cur_a.t1
+            cur_b = cur_b.t1
+            depth += 1
+            continue
+        if not stack:
+            return True
+        cur_a, cur_b, depth = stack.pop()
+
+
 def _is_limit_error(exc: KernelError) -> bool:
     return exc.code.startswith("E-LIMIT:")
 
@@ -1987,13 +2083,22 @@ def _is_def_eq_inner(
             n1 = _whnf_owned_mode(env, ctx, t1, depth, _WHNF_CORE, budget)
             n2 = _whnf_owned_mode(env, ctx, t2, depth, _WHNF_CORE, budget)
 
-            if failed_cache and any(
-                ep == ctx_epoch and f1 == n1 and f2 == n2
-                for ep, f1, f2 in failed_cache
-            ):
-                if backtrack():
-                    continue
-                return False
+            if failed_cache:
+                cache_hit = False
+                for ep, f1, f2 in failed_cache:
+                    if (
+                        ep == ctx_epoch
+                        and _term_head_matches(f1, n1)
+                        and _term_head_matches(f2, n2)
+                        and _term_structurally_eq(f1, n1, budget)
+                        and _term_structurally_eq(f2, n2, budget)
+                    ):
+                        cache_hit = True
+                        break
+                if cache_hit:
+                    if backtrack():
+                        continue
+                    return False
 
             if _same_application(n1, n2, depth, budget):
                 continue
@@ -3796,13 +3901,81 @@ def verify_dcert_clean_s1(
     return verified, env
 
 
-def check_export_clean_s1(env: Env, root_id: int) -> None:
-    """Enforce the FW2 taint gate for Lean 4 export (clean S1 and eff_params == 0)."""
+def _collect_export_cone(
+    env: Env, root_id: int, budget: KernelBudget
+) -> List[int]:
+    seen = set([root_id])
+    work: List[int] = [root_id]
+
+    def enqueue(cid: int) -> None:
+        if cid not in seen:
+            seen.add(cid)
+            work.append(cid)
+
+    def walk_term(t: Term) -> None:
+        stack: List[Tuple[Term, int]] = [(t, 0)]
+        while stack:
+            node, depth = stack.pop()
+            budget.check_depth(depth)
+            budget.charge_traversal()
+            if node.kind == TermKind.CONST:
+                enqueue(node.cid)
+            elif node.kind in (TermKind.PI, TermKind.LAM, TermKind.APP):
+                if node.t2 is not None:
+                    stack.append((node.t2, depth + 1))
+                if node.t1 is not None:
+                    stack.append((node.t1, depth + 1))
+            elif node.kind == TermKind.LET:
+                if node.t3 is not None:
+                    stack.append((node.t3, depth + 1))
+                if node.t2 is not None:
+                    stack.append((node.t2, depth + 1))
+                if node.t1 is not None:
+                    stack.append((node.t1, depth + 1))
+
+    while work:
+        cid = work.pop()
+        decl = env.get(cid)
+        if decl is None:
+            raise KernelError(
+                "E-KERNEL-UNKNOWN-CONST", f"UnknownConst {{ id: {cid} }}"
+            )
+        walk_term(decl.ty)
+        kind = decl.kind
+        if isinstance(kind, KindDef):
+            walk_term(kind.val)
+        elif isinstance(kind, KindThm):
+            walk_term(kind.proof)
+        elif isinstance(kind, KindInductive):
+            for c_id in kind.info.ctor_ids:
+                enqueue(c_id)
+            enqueue(kind.info.rec_id)
+        elif isinstance(kind, KindCtor):
+            enqueue(kind.info.ind_id)
+        elif isinstance(kind, KindRecursor):
+            enqueue(kind.info.ind_id)
+            for c_id in kind.info.ctor_ids:
+                enqueue(c_id)
+
+    cone: List[int] = []
+    for cid in env.decl_order():
+        budget.charge_traversal()
+        if cid in seen:
+            cone.append(cid)
+    return cone
+
+
+def check_export_clean_s1(
+    env: Env, root_id: int, budget: Optional[KernelBudget] = None
+) -> None:
+    """Enforce the FW2 taint gate for Lean 4 export on `root_id`'s dependency cone."""
     if env.get(root_id) is None:
         raise KernelError(
             "E-CERT-MISSING-ROOT", f"CertMissingRoot {{ root_id: {root_id} }}"
         )
-    for cid in env.decl_order():
+    active_budget = budget if budget is not None else KernelBudget.default()
+    cone = _collect_export_cone(env, root_id, active_budget)
+    for cid in cone:
         decl = env.get(cid)
         if decl is None:
             raise KernelError(
@@ -3921,7 +4094,7 @@ def verify_kernel_op2_export_gate(cert_bytes: bytes) -> Dict[str, object]:
     try:
         budget = _build_kernel_budget(0, 0, 0, 0, 0)
         verified, env = verify_dcert_bundle(cert_bytes, budget)
-        check_export_clean_s1(env, verified.root_id)
+        check_export_clean_s1(env, verified.root_id, budget)
         return {
             "ok": True,
             "root_id": verified.root_id,
@@ -3971,7 +4144,7 @@ def verify_kernel_op6_frame(payload: bytes) -> Dict[str, object]:
             max_alloc,
         )
         verified, env = verify_dcert_bundle(dcert_bytes, budget)
-        check_export_clean_s1(env, verified.root_id)
+        check_export_clean_s1(env, verified.root_id, budget)
         return {
             "ok": True,
             "root_id": verified.root_id,
