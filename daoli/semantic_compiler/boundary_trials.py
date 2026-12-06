@@ -54,11 +54,13 @@ from .algebra import (
     meta_dict,
 )
 from .bridge_cgg import (
+    STATUS_FINITE_MODEL_PROPERTY_PROVED,
     STATUS_KERNEL_VERIFIED,
     STATUS_REJECTED_BACKACTION,
     STATUS_REJECTED_COUPLED_LOCUS,
     STATUS_REJECTED_FW2,
     STATUS_REJECTED_READING_U,
+    STATUS_SHAPE_AND_TAINT_CHECKED,
     STATUS_UNMAPPED_YET,
     STATUS_WALL_UNDECIDABLE,
     differential_check_verb_transition_wasm,
@@ -536,7 +538,7 @@ def run_track_a_multi_agent_trials(verify_wasm: bool = True) -> tuple[BoundaryTr
     ok_a1 = (
         j_a1.verdict is VerdictKind.HOLD_WITHIN_WINDOW
         and tb_a1.get("verdict") == "WITNESS_FOUND"
-        and op14_a1.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_a1.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
         and op14_a1.get("open_future_branch") == "open_future"
         and op14_a1.get("disturbance_branch") == "zero_disturbance"
     )
@@ -600,7 +602,7 @@ def run_track_a_multi_agent_trials(verify_wasm: bool = True) -> tuple[BoundaryTr
     ok_a2 = (
         j_a2.verdict is VerdictKind.REFUTED
         and tb_a2.get("verdict") == "REFUTED"
-        and op14_a2.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_a2.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
         and op14_a2.get("open_future_branch") == "post_fixed_capture"
     )
     cat_a2 = "refuted_defeat" if ok_a2 else "verified"
@@ -961,7 +963,7 @@ def run_track_b_guard_log_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
         diag_b1.overall_structural_status == "GUARDED"
         and j_b1.verdict is VerdictKind.HOLD_WITHIN_WINDOW
         and tb_b1.get("verdict") == "WITNESS_FOUND"
-        and op14_b1.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_b1.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
         and op14_b1.get("overall_certification") == OVERALL_CERTIFICATION
     )
     cat_b1 = "verified" if ok_b1 else "refuted_defeat"
@@ -1375,7 +1377,7 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
     cgg_c1 = (
         verify_expr_via_cgg_wasm(comp_c1.expr)
         if (verify_wasm and comp_c1.expr is not None)
-        else {"status": STATUS_KERNEL_VERIFIED, "stratum": "S2"}
+        else {"status": STATUS_SHAPE_AND_TAINT_CHECKED, "stratum": "S2"}
     )
     ok_c1 = (
         school_dao == "daoist"
@@ -1429,7 +1431,7 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
     ok_c2 = (
         j_c2_wall.verdict is VerdictKind.REFUTED
         and (j_c2_wall.witness or {}).get("kind") == "def_eq_mismatch"
-        and op14_c2.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_c2.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
         and op14_c2.get("open_future_branch") == "open_future"
     )
     cat_c2 = "refuted_defeat" if ok_c2 else "verified"
@@ -1471,7 +1473,7 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
     ok_c3 = (
         j_c3_ok.verdict is VerdictKind.HOLD_WITHIN_WINDOW
         and j_c3_fail.verdict is VerdictKind.REFUTED
-        and op14_c3.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_c3.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
     )
     cat_c3 = "verified" if ok_c3 else "refuted_defeat"
     results.append(
@@ -1519,7 +1521,7 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
         and lex_xun_legal.senses[0].get("sense_tag") == "循@Legalist"
         and j_c4_ok.verdict is VerdictKind.HOLD_WITHIN_WINDOW
         and j_c4_fail.verdict is VerdictKind.REFUTED
-        and op14_c4.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_c4.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
     )
     cat_c4 = "verified" if ok_c4 else "refuted_defeat"
     results.append(
@@ -1806,7 +1808,7 @@ def run_track_c_classical_trials(verify_wasm: bool = True) -> tuple[BoundaryTria
         and shi_is_causative
         and j_ming.verdict is VerdictKind.HOLD_WITHIN_WINDOW
         and j_yi.verdict is VerdictKind.HOLD_WITHIN_WINDOW
-        and op14_c8.get("status") == STATUS_KERNEL_VERIFIED
+        and op14_c8.get("status") == STATUS_FINITE_MODEL_PROPERTY_PROVED
     )
     cat_c8 = "verified" if ok_c8 else "refuted_defeat"
     results.append(

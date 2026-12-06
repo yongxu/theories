@@ -31,12 +31,14 @@ from daoli.semantic_compiler.algebra import OVERALL_CERTIFICATION, FirewallError
 from daoli.semantic_compiler.bridge_cgg import (
     CGG_VERB_TRANSITION_OP,
     OP14_THEOREM_TARGETS,
+    STATUS_FINITE_MODEL_PROPERTY_PROVED,
     STATUS_KERNEL_REJECTED,
     STATUS_KERNEL_VERIFIED,
     STATUS_REJECTED_BACKACTION,
     STATUS_REJECTED_COUPLED_LOCUS,
     STATUS_REJECTED_FW2,
     STATUS_REJECTED_READING_U,
+    STATUS_SHAPE_AND_TAINT_CHECKED,
     STATUS_UNMAPPED_YET,
     STATUS_WALL_UNDECIDABLE,
     differential_check_verb_transition_wasm,
@@ -174,7 +176,7 @@ class TestOp14OracleAndDifferentialWasm(unittest.TestCase):
         )
         oracle = oracle_verify_verb_transition_op14(spec)
         self.assertTrue(oracle["ok"])
-        self.assertEqual(oracle["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(oracle["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(oracle["open_future_branch"], "open_future")
         self.assertEqual(oracle["disturbance_branch"], "zero_disturbance")
         self.assertEqual([t["name"] for t in oracle["theorems"]], list(OP14_THEOREM_TARGETS))
@@ -191,7 +193,7 @@ class TestOp14OracleAndDifferentialWasm(unittest.TestCase):
 
         # Direct wasm_dispatch Op 14 call agrees
         dispatched = call_cgg_verb_transition_cert(spec, repo_root=_REPO_ROOT, export_lean=False)
-        self.assertEqual(dispatched["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(dispatched["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(dispatched["engine"], "daoli-cgg-wasm op 14")
         self.assertEqual(dispatched["overall_certification"], OVERALL_CERTIFICATION)
 
@@ -217,12 +219,12 @@ class TestOp14OracleAndDifferentialWasm(unittest.TestCase):
         self.assertTrue(diff["wasm_available"])
         self.assertTrue(diff["agree"], diff["mismatches"])
         wasm = diff["wasm_result"]
-        self.assertEqual(wasm["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(wasm["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(wasm["open_future_branch"], "post_fixed_capture")
         thms = {t["name"]: t for t in wasm["theorems"]}
         self.assertEqual(thms["thm_unfolding_step"]["branch"], "precondition_blocked")
         self.assertEqual(thms["thm_open_future_or_capture"]["branch"], "post_fixed_capture")
-        self.assertEqual(thms["thm_open_future_or_capture"]["becoming_anchor"], "Becoming.Kernel.Modal")
+        self.assertNotIn("becoming_anchor", thms["thm_open_future_or_capture"])
 
     def test_backaction_performative_witness_vs_rejected_non_disturbance_claim(self) -> None:
         u_perf = UnfoldingState(
@@ -246,7 +248,7 @@ class TestOp14OracleAndDifferentialWasm(unittest.TestCase):
         )
         diff_open = differential_check_verb_transition_wasm(spec_open)
         self.assertTrue(diff_open["agree"], diff_open["mismatches"])
-        self.assertEqual(diff_open["wasm_result"]["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(diff_open["wasm_result"]["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(diff_open["wasm_result"]["disturbance_branch"], "performative_backaction")
 
         # 2. Claiming non-disturbance under backaction -> REJECTED_BACKACTION_PRESENT
@@ -389,7 +391,7 @@ class TestBridgeTargetBAndExports(unittest.TestCase):
         self.assertTrue(corr_h["open_future"])
         self.assertFalse(corr_h["post_fixed_capture"])
         self.assertEqual(corr_h["open_future_branch"], "open_future")
-        self.assertEqual(corr_h["op14_result"]["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(corr_h["op14_result"]["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
 
         corr_s = export_unfolding_correspondence(expr, s_sit, binding=s_bind, verify_op14=True)
         self.assertTrue(corr_s["ok"])
@@ -442,10 +444,10 @@ class TestZhJudgeVerifyKernelCli(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out_cup["judgment"]["verdict"], "HOLD_WITHIN_WINDOW")
         kv_cup = out_cup["kernel_verification"]
-        self.assertEqual(kv_cup["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(kv_cup["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertTrue(kv_cup["kernel_verified"])
         self.assertTrue(kv_cup["python_agree"])
-        self.assertEqual(kv_cup["op14"]["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(kv_cup["op14"]["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertIn("DaoliKernelExport", kv_cup.get("lean4", ""))
 
         # Backaction rejection via --trajectory + --claim-non-disturbance
@@ -493,7 +495,7 @@ class TestZhJudgeVerifyKernelCli(unittest.TestCase):
         })
         code_vt, out_vt = _run_cli(["zh-verify-transition", direct_spec, "--export-lean", "--json"])
         self.assertEqual(code_vt, 0)
-        self.assertEqual(out_vt["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(out_vt["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertTrue(out_vt["python_agree"])
         self.assertIn("DaoliKernelExport", out_vt.get("lean4", ""))
 
@@ -548,14 +550,14 @@ class TestLspOp14Integration(unittest.TestCase):
 
         vk_ok = by_id[3]["result"]
         self.assertTrue(vk_ok["ok"])
-        self.assertEqual(vk_ok["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(vk_ok["status"], STATUS_SHAPE_AND_TAINT_CHECKED)
         self.assertIsNotNone(vk_ok["op14"])
-        self.assertEqual(vk_ok["op14"]["status"], STATUS_KERNEL_VERIFIED)
+        self.assertEqual(vk_ok["op14"]["status"], STATUS_FINITE_MODEL_PROPERTY_PROVED)
         self.assertEqual(vk_ok["op14"]["open_future_branch"], "open_future")
         self.assertIn("DaoliKernelExport", vk_ok["op14"].get("lean4", ""))
 
         hover_post = by_id[4]["result"]["contents"]["value"]
-        self.assertIn("Op 14 status: `KERNEL_VERIFIED`", hover_post)
+        self.assertIn("Op 14 status: `FINITE_MODEL_PROPERTY_PROVED`", hover_post)
         self.assertIn("open_future_branch=open_future", hover_post)
 
         vk_ba = by_id[5]["result"]

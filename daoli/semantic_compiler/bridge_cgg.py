@@ -26,8 +26,6 @@ from __future__ import annotations
 
 import base64
 import json
-import os
-import shutil
 import subprocess
 from collections import deque
 from collections.abc import Mapping, Sequence
@@ -35,6 +33,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+
+from .. import wasm_client
 
 from .algebra import (
     OVERALL_CERTIFICATION,
@@ -638,10 +638,13 @@ CGG_WASM_RELPATH: tuple[str, ...] = (
     "release",
     "daoli_cgg_wasm.wasm",
 )
-_PINNED_NODE = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
+_PINNED_NODE = wasm_client.PINNED_NODE
 _CGG_WASM_TIMEOUT_SECONDS: int = 120
 
-# Statuses shared with `daoli-cgg/src/wire_v1.rs`.
+# Statuses shared with `daoli-cgg/src/wire_v1.rs` and `daoli-cgg/src/unfolding_cert.rs`.
+STATUS_SHAPE_AND_TAINT_CHECKED: str = "SHAPE_AND_TAINT_CHECKED"
+STATUS_FINITE_MODEL_PROPERTY_PROVED: str = "FINITE_MODEL_PROPERTY_PROVED"
+STATUS_NORMATIVE_OFFER_UNANCHORED: str = "NORMATIVE_OFFER_UNANCHORED"
 STATUS_KERNEL_VERIFIED: str = "KERNEL_VERIFIED"
 STATUS_UNMAPPED_YET: str = "UNDECIDED_UNMAPPED_YET"
 STATUS_REJECTED_FW2: str = "REJECTED_FW2"
@@ -651,42 +654,6 @@ STATUS_WASM_UNAVAILABLE: str = "WASM_UNAVAILABLE"
 STATUS_BRIDGE_ERROR: str = "BRIDGE_ERROR"
 STATUS_WIRE_ERROR: str = "WIRE_ERROR"
 ENVIRONMENT_STATUSES: frozenset[str] = frozenset({STATUS_WASM_UNAVAILABLE, STATUS_BRIDGE_ERROR})
-
-# Inline Node 23 runner: user data stays opaque (base64) to JavaScript; the module
-# must validate and declare zero imports before it is instantiated.
-_CGG_OP_RUNNER = r"""
-const fs = require('node:fs');
-const req = JSON.parse(fs.readFileSync(0, 'utf8'));
-const bytes = fs.readFileSync(req.wasm_path);
-if (!WebAssembly.validate(bytes)) {
-  console.error('daoli_cgg_wasm.wasm failed WebAssembly.validate');
-  process.exit(4);
-}
-const mod = new WebAssembly.Module(bytes);
-const imports = WebAssembly.Module.imports(mod);
-if (imports.length !== 0) {
-  console.error('daoli_cgg_wasm.wasm has forbidden imports: ' + imports.length);
-  process.exit(4);
-}
-const inst = new WebAssembly.Instance(mod, {});
-const e = inst.exports;
-const data = Buffer.from(req.input_b64, 'base64');
-const ptr = e.daoli_alloc(data.length) >>> 0;
-new Uint8Array(e.memory.buffer, ptr, data.length).set(data);
-const packed = BigInt.asUintN(64, BigInt(e.daoli_invoke(req.op, ptr, data.length)));
-if (packed === 0n) {
-  console.error('daoli_invoke rejected the input frame');
-  process.exit(4);
-}
-const outPtr = Number(packed >> 32n);
-const outLen = Number(packed & 0xffffffffn);
-const out = Buffer.from(new Uint8Array(e.memory.buffer, outPtr, outLen));
-process.stdout.write(JSON.stringify({
-  imports: imports.length,
-  byte_length: bytes.length,
-  result_b64: out.toString('base64'),
-}));
-"""
 
 
 def _default_repo_root() -> Path:
@@ -700,14 +667,7 @@ def cgg_wasm_path(repo_root: Path | None = None) -> Path:
 
 
 def _resolve_node(node_bin: str | None) -> str:
-    if node_bin:
-        return node_bin
-    if _PINNED_NODE.is_file() and os.access(_PINNED_NODE, os.X_OK):
-        return str(_PINNED_NODE)
-    found = shutil.which("node")
-    if found is None:
-        raise RuntimeError("daoli-cgg WASM verification requires Node 23 on PATH")
-    return found
+    return wasm_client.resolve_node_bin(node_bin)
 
 
 def _reject_nonfinite_constant(token: str) -> Any:
@@ -721,7 +681,7 @@ def invoke_cgg_wasm_op(
     repo_root: Path | None = None,
     node_bin: str | None = None,
 ) -> dict[str, Any]:
-    """Run one ``daoli_cgg_wasm.wasm`` op (zero imports enforced) and parse its JSON exactly.
+    """Run one ``daoli_cgg_wasm.wasm`` op via persistent ``daoli.wasm_client`` and parse JSON exactly.
 
     Raises ``FileNotFoundError`` when the WASM is not built, ``RuntimeError`` when Node
     or the module refuses the request, and ``ValueError`` on a malformed response.
@@ -735,32 +695,58 @@ def invoke_cgg_wasm_op(
         allow_nan=False,
         separators=(",", ":"),
     ).encode("utf-8")
-    request = {
-        "wasm_path": str(wasm),
-        "op": int(op),
-        "input_b64": base64.b64encode(body).decode("ascii"),
-    }
-    proc = subprocess.run(
-        [_resolve_node(node_bin), "-e", _CGG_OP_RUNNER],
-        input=json.dumps(request).encode("utf-8"),
-        capture_output=True,
+    return wasm_client.invoke_wasm_path(
+        wasm,
+        int(op),
+        body,
+        node_bin=node_bin,
         timeout=_CGG_WASM_TIMEOUT_SECONDS,
+        parse_float_as_fraction=True,
     )
-    if proc.returncode != 0:
-        detail = proc.stderr.decode("utf-8", "replace").strip()
-        raise RuntimeError(detail or f"daoli-cgg WASM runner exited with status {proc.returncode}")
-    envelope = json.loads(proc.stdout.decode("utf-8"))
-    if not isinstance(envelope, dict) or envelope.get("imports") != 0:
-        raise RuntimeError("daoli-cgg WASM runner did not confirm zero imports")
-    raw = base64.b64decode(str(envelope.get("result_b64", "")), validate=True)
-    result = json.loads(
-        raw.decode("utf-8"),
-        parse_float=Fraction,
-        parse_constant=_reject_nonfinite_constant,
-    )
-    if not isinstance(result, dict):
-        raise ValueError("daoli-cgg WASM returned a non-object JSON value")
-    return result
+
+
+def invoke_cgg_wasm_batch(
+    requests: Sequence[tuple[int, Mapping[str, Any]]],
+    *,
+    repo_root: Path | None = None,
+    node_bin: str | None = None,
+    one_shot: bool = False,
+) -> list[dict[str, Any]]:
+    """Run a batch of ``daoli_cgg_wasm.wasm`` ops in one host session (or one-shot ``--batch``)."""
+    wasm = cgg_wasm_path(repo_root)
+    if not wasm.is_file():
+        raise FileNotFoundError(f"daoli-cgg WASM not built at {wasm}")
+    host_reqs: list[dict[str, Any]] = []
+    for idx, (op, payload) in enumerate(requests):
+        body = json.dumps(
+            _reject_float(dict(payload), f"cgg_payload[{idx}]"),
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        host_reqs.append({
+            "id": idx + 1,
+            "action": "invoke",
+            "wasm_path": str(wasm),
+            "op": int(op),
+            "data": base64.b64encode(body).decode("ascii"),
+        })
+    client = wasm_client.get_wasm_client(node_bin=node_bin)
+    raw_results = client.request_batch(host_reqs, timeout=_CGG_WASM_TIMEOUT_SECONDS, one_shot=one_shot)
+    out: list[dict[str, Any]] = []
+    for resp in raw_results:
+        if not resp.get("ok"):
+            err = resp.get("error")
+            msg = err.get("message") if isinstance(err, Mapping) else str(err)
+            raise RuntimeError(str(msg or "daoli-cgg WASM batch item failed"))
+        if resp.get("imports") != 0 or resp.get("zero_floats") is not True:
+            raise RuntimeError("daoli-cgg WASM runner did not confirm zero imports and zero floats")
+        raw = base64.b64decode(str(resp.get("result_b64", "")), validate=True)
+        parsed = wasm_client.decode_json_exact(raw, parse_float_as_fraction=True)
+        if not isinstance(parsed, dict):
+            raise ValueError("daoli-cgg WASM returned a non-object JSON value")
+        out.append(parsed)
+    return out
 
 
 def _bridge_failure(status: str, code: str, message: str) -> dict[str, Any]:
@@ -880,7 +866,7 @@ def python_cgg_verdict(expr: SemExpr) -> dict[str, Any]:
         ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
         codes = ["E-CGG-FW2-TAINT"]
     else:
-        ok, status, expected = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED
+        ok, status, expected = True, STATUS_KERNEL_ADMISSIBLE, STATUS_SHAPE_AND_TAINT_CHECKED
     return {
         "ok": ok,
         "status": status,
@@ -1077,7 +1063,7 @@ def python_verb_schema_verdict(spec: Mapping[str, Any]) -> dict[str, Any]:
         ok, status, expected = False, STATUS_REJECTED_READING_U, STATUS_REJECTED_READING_U
         codes = ["E-CGG-FW2-TAINT"]
     else:
-        ok, status, expected, codes = True, STATUS_KERNEL_ADMISSIBLE, STATUS_KERNEL_VERIFIED, []
+        ok, status, expected, codes = True, STATUS_KERNEL_ADMISSIBLE, STATUS_SHAPE_AND_TAINT_CHECKED, []
     return {
         "ok": ok,
         "status": status,
@@ -1851,7 +1837,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             return _op14_syntax_error(f"`trajectory.captured_basin[{i}]` `{cn}` is not in `trajectory.nodes`")
 
     # Gate 2: Firewall 2 (`REJECTED_FW2`)
-    if stratum in ("S3", "U") and lean_anchors:
+    if stratum != "S1" and lean_anchors:
         msg = f"E-FW2-SMUGGLE: Stratum {stratum} Op 14 bundle cannot declare lean_anchors"
         return {
             "ok": False,
@@ -1911,12 +1897,22 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             "overall_certification": OVERALL_CERTIFICATION,
         }
 
-    # Gate 5: Isolated reading `[U]` (`REJECTED_READING_U`)
+    # Gate 5: Isolated reading `[U]` (`REJECTED_READING_U`) and unanchored `[S3]` (`NORMATIVE_OFFER_UNANCHORED`)
     if stratum == "U":
         return {
             "ok": False,
             "schema_version": "cgg-wall3-v1",
             "status": STATUS_REJECTED_READING_U,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "error_codes": ["E-CGG-FW2-TAINT"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+    if stratum == "S3":
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_NORMATIVE_OFFER_UNANCHORED,
             "kernel_verified": False,
             "stratum": stratum,
             "error_codes": ["E-CGG-FW2-TAINT"],
@@ -1948,7 +1944,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_unfolding_step",
                 "branch": "admissible" if preconditions_hold else "precondition_blocked",
-                "becoming_anchor": "Becoming.Kernel.Modal",
+                "becoming_anchor": "Becoming.Kernel.Modal" if stratum == "S1" else None,
             })
 
         elif target == "thm_uncoupled_invariance":
@@ -2031,7 +2027,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_uncoupled_invariance",
                 "branch": "uncoupled_invariant",
-                "becoming_anchor": "OperationalSpace",
+                "becoming_anchor": "OperationalSpace" if stratum == "S1" else None,
             })
 
         elif target == "thm_conditional_non_disturbance":
@@ -2056,7 +2052,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
             theorems.append({
                 "name": "thm_conditional_non_disturbance",
                 "branch": disturbance_branch,
-                "becoming_anchor": "OperationalSpace",
+                "becoming_anchor": "OperationalSpace" if stratum == "S1" else None,
             })
 
         elif target == "thm_open_future_or_capture":
@@ -2135,10 +2131,10 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
 
             if open_future_holds and not explicit_basin:
                 open_future_branch = "open_future"
-                anchor = "ConstructiveSynthesis"
+                anchor = "ConstructiveSynthesis" if stratum == "S1" else None
             else:
                 open_future_branch = "post_fixed_capture"
-                anchor = "Becoming.Kernel.Modal"
+                anchor = "Becoming.Kernel.Modal" if stratum == "S1" else None
             theorems.append({
                 "name": "thm_open_future_or_capture",
                 "branch": open_future_branch,
@@ -2148,7 +2144,7 @@ def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any
     return {
         "ok": True,
         "schema_version": "cgg-wall3-v1",
-        "status": STATUS_KERNEL_VERIFIED,
+        "status": STATUS_FINITE_MODEL_PROPERTY_PROVED,
         "kernel_verified": False,
         "kernel_admissible": True,
         "stratum": stratum,
@@ -2257,7 +2253,7 @@ def differential_check_verb_transition_wasm(
         checks["refutation_witness_branch"] = (
             isinstance(ref_wit, Mapping) and ref_wit.get("branch") == "backaction_refuted"
         )
-    if py["status"] == STATUS_KERNEL_VERIFIED:
+    if py["status"] == STATUS_FINITE_MODEL_PROPERTY_PROVED:
         checks["kernel_verified"] = wasm.get("kernel_verified") is True
         checks["open_future_branch"] = wasm.get("open_future_branch") == py.get("open_future_branch")
         checks["disturbance_branch"] = wasm.get("disturbance_branch") == py.get("disturbance_branch")
@@ -2298,6 +2294,9 @@ __all__ = [
     "MAX_CGG_COUPLINGS",
     "MAX_CGG_TRAJECTORY_EDGES",
     "OP14_THEOREM_TARGETS",
+    "STATUS_SHAPE_AND_TAINT_CHECKED",
+    "STATUS_FINITE_MODEL_PROPERTY_PROVED",
+    "STATUS_NORMATIVE_OFFER_UNANCHORED",
     "STATUS_KERNEL_VERIFIED",
     "STATUS_UNMAPPED_YET",
     "STATUS_REJECTED_FW2",
@@ -2316,6 +2315,7 @@ __all__ = [
     "oracle_verify_verb_transition_op14",
     "cgg_wasm_path",
     "invoke_cgg_wasm_op",
+    "invoke_cgg_wasm_batch",
     "verify_expr_via_cgg_wasm",
     "collect_unmapped_glyphs",
     "python_cgg_verdict",

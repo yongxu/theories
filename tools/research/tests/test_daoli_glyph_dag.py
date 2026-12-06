@@ -17,7 +17,7 @@ from tools.research import daoli_glyph_dag as dgd
 class DaoliGlyphDagTests(unittest.TestCase):
     def test_check20_detects_operator_role_and_golden_slot_drift(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))
-        grammar_dir = dgd.ROOT / dgd.RUNTIME / "guarded_alignment"
+        grammar_dir = dgd.ROOT / "daoli"
         self.assertEqual(dgd.check_grammar_contract(data, grammar_dir), [])
         compound = next(row for row in data["compounds"]["structural_compounds"] if row["word"] == "界盲")
         compound["op_type"] = "composition"

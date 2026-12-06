@@ -16,7 +16,7 @@ from guarded_alignment.prc_runtime import evaluate_target_c_monitor, execute_run
 from guarded_alignment.target_b import evaluate_target_b
 
 
-CASES_ROOT = Path(__file__).resolve().parents[1] / "guarded_alignment" / "prc_cases"
+CASES_ROOT = Path(__file__).resolve().parents[3] / "daoli" / "prc_cases"
 HOLDOUT_DIR = CASES_ROOT / "holdout"
 FRESH_DIR = CASES_ROOT / "phase3_fresh"
 

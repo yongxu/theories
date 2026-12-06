@@ -95,7 +95,7 @@ const ZHI_EFFECTS=[
 
 export const cggExamples={
  // 若开，则流: unary K1.App (DO_INTERVENE 开) implies 流 — passes cgg_checker and daoli-kernel.
- 'Op 12 · S1 若开，则流 (KERNEL_VERIFIED)':wire(
+ 'Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)':wire(
   wireNode('IMPLIES','若',4,'S1',{args:[wireNode('DO_INTERVENE','开',4,'S1'),carrier('流')]}),
  ),
  // 律 ⊢ 义 as a positive S1 -> S3 entailment: Firewall 2 (独 ⊭) rejects it before any kernel call.
@@ -110,7 +110,7 @@ export const cggExamples={
   ]}),
  ),
  // Neutral builtin 抓: same verb grips a handrail or a bird; the schema carries no praise or blame.
- 'Op 13 · VerbSchema 抓 neutral S1 (KERNEL_VERIFIED)':verbSpec('抓','S1',['agent','target'],ZHUA_EFFECTS,[],{
+ 'Op 13 · VerbSchema 抓 neutral S1 (SHAPE_AND_TAINT_CHECKED)':verbSpec('抓','S1',['agent','target'],ZHUA_EFFECTS,[],{
   operator_kind:'VERB_ACTION',combinator_symbol:'K1.App',const_id:4,
  }),
  // The same observation schema 指 at S3 may not carry lean_anchors (E-FW2-SMUGGLE).
@@ -119,7 +119,7 @@ export const cggExamples={
   payload:verbSpec('指','S3',['agent','target'],ZHI_EFFECTS,['Becoming.Kernel.Modal.fiberDecode_exact_iff']),
  },
  // Op 14 (`execute_verb_transition_cert_op`): 4 Seeing the Way unfolding theorems + AG EF + 0-axiom Lean 4 export.
- 'Op 14 · 见道 Open Future AG EF + Lean 4 (KERNEL_VERIFIED)':{
+ 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)':{
   export_lean:true,
   bundle:{
    schema_version:'cgg-wall3-v1',
@@ -158,7 +158,7 @@ export const cggExamples={
   },
  },
  // Op 14: Post-fixed self-sealing capture basin (自盲吸锁) verified via CONST_CLOSED / CGGClosed.
- 'Op 14 · 自盲吸锁 Capture Basin (KERNEL_VERIFIED)':{
+ 'Op 14 · 自盲吸锁 Capture Basin (FINITE_MODEL_PROPERTY_PROVED)':{
   schema_version:'cgg-wall3-v1',
   stratum:'S1',
   lean_anchors:[],
@@ -252,7 +252,7 @@ export const smtExamples={
 export const examples={
  elab:elabExamples['Modus Ponens (文 1.0)'],
  smt:smtExamples['Exact Rational QF_LRA'],
- cgg:cggExamples['Op 12 · S1 若开，则流 (KERNEL_VERIFIED)'],
+ cgg:cggExamples['Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)'],
  surface:{source:'P',entry:'expr',scope:{declarations:[declaration('P','proposition','Prop'),declaration('Q','proposition','Prop')],facets:[],spellings:[],subtype_edges:[],topic:null,binder_default:{tag:'NamedTy',id:'Live'}}},
  referee:{model:{n:3,edges:[[0,1],[1,2]],predicate:[true,true,false]}},
  monitor:{kind:'FB4',observation_map:Object.fromEntries(['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(n=>[n,n])),premises:['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(observable=>({observable,max:1,status:'OBSERVED'})),trajectory:[{canaryDisagreement:0,witnessDivergence:0,auditLoad:0,writeCoupling:0},{canaryDisagreement:0,witnessDivergence:2,auditLoad:0,writeCoupling:0}]},

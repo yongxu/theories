@@ -12,6 +12,7 @@ use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
 use crate::error::KernelError;
+use crate::term::push_pending;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Level {
@@ -373,26 +374,56 @@ pub fn level_leq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool
     compare_branches(a, b, false, budget)
 }
 
-/// Complete check: `forall v, a(v) == b(v)`.
-pub fn level_eq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool, KernelError> {
-    // Closed offsets have one value. Comparing them needs no IMax valuation.
-    let (mut x, mut y) = (a, b);
-    let mut depth = 0;
+/// Iterative syntactic equality fast-path (sound by reflexivity).
+pub(crate) fn level_structurally_eq(
+    mut a: &Level,
+    mut b: &Level,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelError> {
+    let mut stack: Vec<(&Level, &Level, u32)> = Vec::new();
+    let mut depth = 0u32;
     loop {
         budget.check_depth(depth)?;
         budget.charge_traversal()?;
-        match (x, y) {
-            (Level::Zero, Level::Zero) => return Ok(true),
+        match (a, b) {
+            (Level::Zero, Level::Zero) => {}
+            (Level::Param(p1), Level::Param(p2)) if p1 == p2 => {}
             (Level::Succ(l), Level::Succ(r)) => {
-                x = l;
-                y = r;
+                a = l;
+                b = r;
                 depth += 1;
+                continue;
             }
-            (Level::Zero, Level::Succ(_)) | (Level::Succ(_), Level::Zero) => return Ok(false),
-            _ => break,
+            (Level::Max(a1, b1), Level::Max(a2, b2))
+            | (Level::IMax(a1, b1), Level::IMax(a2, b2)) => {
+                push_pending(&mut stack, (b1.as_ref(), b2.as_ref(), depth + 1), budget)?;
+                a = a1;
+                b = a2;
+                depth += 1;
+                continue;
+            }
+            _ => return Ok(false),
+        }
+        match stack.pop() {
+            Some((na, nb, nd)) => {
+                a = na;
+                b = nb;
+                depth = nd;
+            }
+            None => return Ok(true),
         }
     }
+}
 
+/// Complete check: `forall v, a(v) == b(v)`.
+pub fn level_eq(a: &Level, b: &Level, budget: &mut KernelBudget) -> Result<bool, KernelError> {
+    if matches!((a, b), (Level::Zero, Level::Succ(_)) | (Level::Succ(_), Level::Zero)) {
+        budget.charge_traversal()?;
+        return Ok(false);
+    }
+    if level_structurally_eq(a, b, budget)? {
+        return Ok(true);
+    }
     compare_branches(a, b, true, budget)
 }
 
@@ -405,7 +436,9 @@ fn compare_branches(
     let params = prepare_branch_params(a, Some(b), budget)?;
     let count = 1u64 << params.len();
     for mask in 0..count {
-        budget.charge_level_branch()?;
+        if mask > 0 {
+            budget.charge_level_branch()?;
+        }
         let na = eval_branch(a, &params, mask, budget)?;
         let nb = eval_branch(b, &params, mask, budget)?;
         if !na.leq(&nb) || (equality && !nb.leq(&na)) {
@@ -422,7 +455,9 @@ pub fn level_can_be_zero(l: &Level, budget: &mut KernelBudget) -> Result<bool, K
     let params = prepare_branch_params(l, None, budget)?;
     let count = 1u64 << params.len();
     for mask in 0..count {
-        budget.charge_level_branch()?;
+        if mask > 0 {
+            budget.charge_level_branch()?;
+        }
         let nl = eval_branch(l, &params, mask, budget)?;
         if nl.min_value() == 0 {
             return Ok(true);

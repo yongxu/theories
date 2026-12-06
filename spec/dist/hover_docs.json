@@ -1,0 +1,1208 @@
+{
+  "schema_version": "daoli-spec-v1",
+  "spec_stamps": {
+    "surface_keywords_sha256": "b79c07ae466071570e598ff3485f40e7a0d0a2401c0f31ab3478d2b076d6ba1a",
+    "daoli_lexicon_sha256": "49b01263ccf1f68490f5c01d78cb8abe9a9fa41ca3e028547bbb41e9ef9c9f2c",
+    "kernel_packages_sha256": "fdc76c3939ca3e2e78555d50c46f2476d234e51c7c73400f1ecd343a42710011"
+  },
+  "const_id_bands": {
+    "band_0": {
+      "band": 0,
+      "name": "core_prelude",
+      "start": 1,
+      "end": 127,
+      "relocation_offset": 0,
+      "description": "Unified core prelude resolving daoli-elab (1..=35) vs daoli-cgg auxiliary prelude (legacy 24..=34 -> unified 64..=74)."
+    },
+    "band_1": {
+      "band": 1,
+      "name": "cgg_combinators",
+      "start": 128,
+      "end": 191,
+      "relocation_offset": 127,
+      "description": "CGG 23 Wall-3 combinators (Core.Root..K6c.QuoteWall4), cleanly relocatable from local ConstId 1..=23 via +127 to 128..=150."
+    },
+    "band_2": {
+      "band": 2,
+      "name": "imports_and_local",
+      "start": 192,
+      "end": null,
+      "relocation_offset": 192,
+      "description": "Deterministic relocated .dcert imports and local 语 / 文 declarations."
+    }
+  },
+  "entry_count": 83,
+  "entries": [
+    {
+      "key": "ClusterHead:形",
+      "kind": "unified_wen_keyword",
+      "concept_id": "cluster.shape",
+      "fiber": "ClusterHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "形",
+        "zh": "整体形",
+        "ascii": "Obj.Shape"
+      },
+      "doc": "Overall shape cluster head (`整体形`)."
+    },
+    {
+      "key": "ClusterHead:关",
+      "kind": "unified_wen_keyword",
+      "concept_id": "cluster.rel",
+      "fiber": "ClusterHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "关",
+        "zh": "关系簇",
+        "ascii": "Rel.Cluster"
+      },
+      "doc": "Relational cluster head (`关系簇`)."
+    },
+    {
+      "key": "Wall4Head:称",
+      "kind": "unified_wen_keyword",
+      "concept_id": "wall4.quote",
+      "fiber": "Wall4Head",
+      "stratum": "META",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "称",
+        "zh": "分层称",
+        "ascii": "Quote_n"
+      },
+      "doc": "Stratified Wall-4 meta-reference quote head (`分层称`)."
+    },
+    {
+      "key": "DeclHead:序",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.prelude",
+      "fiber": "DeclHead",
+      "stratum": "META",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "序",
+        "zh": "引入序",
+        "ascii": "prelude"
+      },
+      "doc": "Load the core `daoli-elab` prelude (`DBool`, `DNat`, `DEq`, `DFalse`, `DTrue`, `DAnd`, `DOr`, `dnot`)."
+    },
+    {
+      "key": "DeclHead:入口",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.entry",
+      "fiber": "DeclHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "入口",
+        "zh": "程序入口",
+        "ascii": "entry"
+      },
+      "doc": "Executable `wasm32` entry function marker (`daoli-stage0`)."
+    },
+    {
+      "key": "DeclHead:域",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.domain",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "域",
+        "zh": "论域",
+        "ascii": "domain"
+      },
+      "doc": "Domain carrier declaration (`论域`)."
+    },
+    {
+      "key": "DeclHead:系",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.sys",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "系",
+        "zh": "系统",
+        "ascii": "sys"
+      },
+      "doc": "System declaration (`PRC1` `sys`, carrier & relations)."
+    },
+    {
+      "key": "DeclHead:尺",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.scale",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "尺",
+        "zh": "尺度",
+        "ascii": "scale"
+      },
+      "doc": "Scale sort / horizon parameter (`尺度`)."
+    },
+    {
+      "key": "DeclHead:耦",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.pair",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "耦",
+        "zh": "耦合",
+        "ascii": "couple"
+      },
+      "doc": "Compositional coupled pair declaration (`coupledPairScale`)."
+    },
+    {
+      "key": "DeclHead:映",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.map",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "映",
+        "zh": "映射",
+        "ascii": "map"
+      },
+      "doc": "Typed morphism declaration (`obs`, `chan`, `handoff`, `sim`)."
+    },
+    {
+      "key": "DeclHead:律",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.law",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "律",
+        "zh": "定理",
+        "ascii": "theorem"
+      },
+      "doc": "Formal theorem / dynamical law at Stratum `S1` (`理 ⊢`)."
+    },
+    {
+      "key": "DeclHead:构",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.struct",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "构",
+        "zh": "结构体",
+        "ascii": "struct"
+      },
+      "doc": "M5.3 single-constructor record structure (`构` / `结构` / `struct`)."
+    },
+    {
+      "key": "DeclHead:类",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.class",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "类",
+        "zh": "类型类",
+        "ascii": "class"
+      },
+      "doc": "M5.3 typeclass declaration (`类` / `型类` / `类型类` / `class`)."
+    },
+    {
+      "key": "DeclHead:型",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.inductive",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "型",
+        "zh": "归纳",
+        "ascii": "inductive"
+      },
+      "doc": "Inductive type / ADT declaration (`型` / `归纳` / `inductive`)."
+    },
+    {
+      "key": "DeclHead:函",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.fn",
+      "fiber": "DeclHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "函",
+        "zh": "定义",
+        "ascii": "fn"
+      },
+      "doc": "Function or logical definition (`函` / `定` / `术` / `定义` / `def` / `fn`)."
+    },
+    {
+      "key": "DeclHead:锚",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.anchor",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "锚",
+        "zh": "形式锚",
+        "ascii": "lean_anchor"
+      },
+      "doc": "Lean 4 anchor reference (`S1`/`S2` only; forbidden in `[S3]`/`[U]`)."
+    },
+    {
+      "key": "DeclHead:测",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.claim",
+      "fiber": "DeclHead",
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "测",
+        "zh": "检验",
+        "ascii": "check"
+      },
+      "doc": "Empirical finite-window check (`验 ▷`, `S2`)."
+    },
+    {
+      "key": "DeclHead:监",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.monitor",
+      "fiber": "DeclHead",
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "监",
+        "zh": "监控",
+        "ascii": "monitor"
+      },
+      "doc": "Finite empirical premise monitor (`监`, Rule 2, `NEVER_CERTIFIED_BY_FINITE_LOGS`)."
+    },
+    {
+      "key": "DeclHead:行",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.run",
+      "fiber": "DeclHead",
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "行",
+        "zh": "执行",
+        "ascii": "run"
+      },
+      "doc": "Execute bounded empirical run (`行`)."
+    },
+    {
+      "key": "DeclHead:愿",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.offer",
+      "fiber": "DeclHead",
+      "stratum": "S3",
+      "forbid_lean_anchors": true,
+      "surfaces": {
+        "wen": "愿",
+        "zh": "愿景",
+        "ascii": "offer"
+      },
+      "doc": "Stratum `S3` normative offer (`向〔生〕`): bodyless, zero `ConstId`, `lean_anchors` physically forbidden (`独 ⊭`)."
+    },
+    {
+      "key": "DeclHead:读",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.reading",
+      "fiber": "DeclHead",
+      "stratum": "U",
+      "forbid_lean_anchors": true,
+      "surfaces": {
+        "wen": "读",
+        "zh": "解读",
+        "ascii": "reading"
+      },
+      "doc": "Stratum `U` untrusted reading (`读` / `解读`): isolated from `S1`/`S2`/`S3` (`E-READ-IMPORT`), `lean_anchors` forbidden."
+    },
+    {
+      "key": "ExprHead:令",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.let",
+      "fiber": "ExprHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "令",
+        "zh": "设",
+        "ascii": "let"
+      },
+      "doc": "Local binding (`令` / `设` / `let`)."
+    },
+    {
+      "key": "ExprHead:若",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.if",
+      "fiber": "ExprHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "若",
+        "zh": "如果",
+        "ascii": "if"
+      },
+      "doc": "Conditional / implication head (`若` / `如果` / `if`)."
+    },
+    {
+      "key": "ExprHead:假",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.suppose",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "假",
+        "zh": "假如框",
+        "ascii": "suppose"
+      },
+      "doc": "Hypothetical supposition frame (`假` / `假如框` / `suppose`)."
+    },
+    {
+      "key": "ExprHead:配",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.match",
+      "fiber": "ExprHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "配",
+        "zh": "匹配",
+        "ascii": "match"
+      },
+      "doc": "Pattern match expression (`配` / `匹配` / `match`)."
+    },
+    {
+      "key": "ExprHead:返",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.return",
+      "fiber": "ExprHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "返",
+        "zh": "返回",
+        "ascii": "return"
+      },
+      "doc": "Return expression (`返` / `返回` / `return`)."
+    },
+    {
+      "key": "ExprHead:函",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.lambda",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "函",
+        "zh": "映射函",
+        "ascii": "lam"
+      },
+      "doc": "Lambda abstraction (`函` / `λ` / `fun` / `lam`)."
+    },
+    {
+      "key": "ExprHead:∀",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.forall",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "∀",
+        "zh": "凡",
+        "ascii": "forall"
+      },
+      "doc": "Universal dependent quantifier (`∀` / `凡` / `forall`)."
+    },
+    {
+      "key": "ExprHead:∃",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.exists",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "∃",
+        "zh": "存在",
+        "ascii": "exists"
+      },
+      "doc": "Existential quantifier (`∃` / `存在` / `exists`)."
+    },
+    {
+      "key": "ExprHead:前",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.pre",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "前",
+        "zh": "前提",
+        "ascii": "pre"
+      },
+      "doc": "Explicit premise block (`前[P1; P2] ⊩ C`)."
+    },
+    {
+      "key": "ExprHead:证",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.by",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "证",
+        "zh": "以证",
+        "ascii": "by"
+      },
+      "doc": "Enter LCF tactic proof block (`证` / `以证` / `by`)."
+    },
+    {
+      "key": "ExprHead:曰",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.where",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "曰",
+        "zh": "其中",
+        "ascii": "where"
+      },
+      "doc": "Inductive/struct field block introducer (`曰` / `其中` / `where`)."
+    },
+    {
+      "key": "ExprHead:命",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.prop",
+      "fiber": "ExprHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "命",
+        "zh": "命题",
+        "ascii": "Prop"
+      },
+      "doc": "Impredicative proposition universe `Sort 0` (`命` / `命题` / `Prop`)."
+    },
+    {
+      "key": "ExprHead:字节",
+      "kind": "unified_wen_keyword",
+      "concept_id": "expr.bytes",
+      "fiber": "ExprHead",
+      "stratum": "EXEC",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "字节",
+        "zh": "字节列",
+        "ascii": "bytes"
+      },
+      "doc": "Byte-slice primitive type (`字节` / `bytes`)."
+    },
+    {
+      "key": "TacticHead:引",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.intro",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "引",
+        "zh": "引入",
+        "ascii": "intro"
+      },
+      "doc": "Introduce Pi binder(s) (`引` / `引入` / `intro`); at top-level decls imports a module (`import`)."
+    },
+    {
+      "key": "TacticHead:施",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.apply",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "施",
+        "zh": "施用",
+        "ascii": "apply"
+      },
+      "doc": "Canonical apply tactic (`施` / `施用` / `apply`), avoiding CP1 collision with Register `用`."
+    },
+    {
+      "key": "TacticHead:确",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.exact",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "确",
+        "zh": "确证",
+        "ascii": "exact"
+      },
+      "doc": "Close goal with an exact proof term (`确` / `确证` / `exact`)."
+    },
+    {
+      "key": "TacticHead:分",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.cases",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "分",
+        "zh": "分析",
+        "ascii": "cases"
+      },
+      "doc": "Case analysis on inductive term (`分` / `分析` / `cases`)."
+    },
+    {
+      "key": "TacticHead:归",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.induction",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "归",
+        "zh": "归纳证",
+        "ascii": "induction"
+      },
+      "doc": "Structural induction with IH (`归` / `归纳证` / `induction`)."
+    },
+    {
+      "key": "TacticHead:链",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.calc",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "链",
+        "zh": "推演链",
+        "ascii": "calc"
+      },
+      "doc": "M5.3 equational transitivity chain (`链` / `等链` / `calc`)."
+    },
+    {
+      "key": "TacticHead:自反",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.rfl",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "自反",
+        "zh": "同反",
+        "ascii": "rfl"
+      },
+      "doc": "Definitional equality reflexivity (`自反` / `同反` / `rfl`)."
+    },
+    {
+      "key": "TacticHead:决",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.decide",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "决",
+        "zh": "判定",
+        "ascii": "decide"
+      },
+      "doc": "Decide finite equality/disequality (`决` / `判定` / `decide`)."
+    },
+    {
+      "key": "TacticHead:改写",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.rewrite",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "改写",
+        "zh": "重写",
+        "ascii": "rw"
+      },
+      "doc": "Rewrite goal using equality proof (`改写` / `重写` / `rw` / `rewrite`)."
+    },
+    {
+      "key": "TacticHead:合一",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.unify",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "合一",
+        "zh": "统一",
+        "ascii": "unify"
+      },
+      "doc": "Pattern unification check tactic (`合一` / `统一` / `unify`)."
+    },
+    {
+      "key": "RegisterTag:理",
+      "kind": "unified_wen_keyword",
+      "concept_id": "reg.theory",
+      "fiber": "RegisterTag",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "理",
+        "zh": "形式理",
+        "ascii": "Register.Theory"
+      },
+      "doc": "Register 1: Formal Theory (`理 ⊢`, `S1`)."
+    },
+    {
+      "key": "RegisterTag:用",
+      "kind": "unified_wen_keyword",
+      "concept_id": "reg.contact",
+      "fiber": "RegisterTag",
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "用",
+        "zh": "经验用",
+        "ascii": "Register.Contact"
+      },
+      "doc": "Register 2: Empirical Contact & Alignment Guard (`用 ▷`, `S2`)."
+    },
+    {
+      "key": "RegisterTag:向",
+      "kind": "unified_wen_keyword",
+      "concept_id": "reg.way",
+      "fiber": "RegisterTag",
+      "stratum": "S3",
+      "forbid_lean_anchors": true,
+      "surfaces": {
+        "wen": "向",
+        "zh": "生生向",
+        "ascii": "Register.Way"
+      },
+      "doc": "Register 3: Normative Orientation (`向〔生〕`, `S3`, zero `lean_anchors`)."
+    },
+    {
+      "key": "RegisterTag:公",
+      "kind": "unified_wen_keyword",
+      "concept_id": "reg.commons",
+      "fiber": "RegisterTag",
+      "stratum": "META",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "公",
+        "zh": "无主公",
+        "ascii": "Register.Commons"
+      },
+      "doc": "Arbiter-free Common Ground (`公 ⇄`)."
+    },
+    {
+      "key": "ext:界",
+      "kind": "surface_extension",
+      "concept_id": "cgg.boundary",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "界",
+        "zh": "边界",
+        "ascii": "boundary"
+      },
+      "doc": "Interface boundary (`界`) and contextual equality (`界同` / `ctx_eq`)."
+    },
+    {
+      "key": "ext:限",
+      "kind": "surface_extension",
+      "concept_id": "cgg.restrict",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "限",
+        "zh": "界限",
+        "ascii": "restrict"
+      },
+      "doc": "Transition restriction / bounded horizon (`限` / `Restrict` / `K2.Restrict`)."
+    },
+    {
+      "key": "ext:语",
+      "kind": "surface_extension",
+      "concept_id": "cgg.lang",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "语",
+        "zh": "语义",
+        "ascii": "lang"
+      },
+      "doc": "Local `语` / `文` semantic declaration & CGG surface (`Band 2` when local)."
+    },
+    {
+      "key": "ext:待证",
+      "kind": "surface_extension",
+      "concept_id": "expr.hole_syntax",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "待证",
+        "zh": "待证",
+        "ascii": "?hole"
+      },
+      "doc": "Unfilled hole / open proof obligation (`?hole` / `待证`)."
+    },
+    {
+      "key": "unfolding:coupling_bearing",
+      "kind": "unfolding_mode",
+      "zh_label": "缘承系",
+      "combinator_symbols": [
+        "K4.FiberPin",
+        "K1.App"
+      ],
+      "const_ids_legacy": [
+        15,
+        4
+      ],
+      "const_ids_unified_band1": [
+        142,
+        131
+      ],
+      "exemplars": [
+        "缘",
+        "承",
+        "系",
+        "附",
+        "及"
+      ],
+      "doc": "Establishes or reads Coupling or dependency Edge"
+    },
+    {
+      "key": "unfolding:halting_closing",
+      "kind": "unfolding_mode",
+      "zh_label": "止闭塞",
+      "combinator_symbols": [
+        "K2.Restrict"
+      ],
+      "const_ids_legacy": [
+        7
+      ],
+      "const_ids_unified_band1": [
+        134
+      ],
+      "exemplars": [
+        "止",
+        "闭",
+        "塞",
+        "绝",
+        "息"
+      ],
+      "doc": "RestrictTransitions / closes causal pass-through / fixes Blocked"
+    },
+    {
+      "key": "unfolding:opening_passthrough",
+      "kind": "unfolding_mode",
+      "zh_label": "开通贯",
+      "combinator_symbols": [
+        "K5.Reach"
+      ],
+      "const_ids_legacy": [
+        20
+      ],
+      "const_ids_unified_band1": [
+        147
+      ],
+      "exemplars": [
+        "开",
+        "通",
+        "贯",
+        "放",
+        "释"
+      ],
+      "doc": "AllowTransitions / restores SupportFlow / opens future (x + f(x))"
+    },
+    {
+      "key": "unfolding:splitting_merging",
+      "kind": "unfolding_mode",
+      "zh_label": "分合归",
+      "combinator_symbols": [
+        "K2.ProjDom",
+        "K3.Prod"
+      ],
+      "const_ids_legacy": [
+        8,
+        10
+      ],
+      "const_ids_unified_band1": [
+        135,
+        137
+      ],
+      "exemplars": [
+        "分",
+        "离",
+        "合",
+        "同",
+        "归"
+      ],
+      "doc": "SplitEntity / MergeEntities with part/seam invariance"
+    },
+    {
+      "key": "unfolding:feedback_fixpoint",
+      "kind": "unfolding_mode",
+      "zh_label": "复常循",
+      "combinator_symbols": [
+        "K5.Gfp",
+        "K5.Lfp"
+      ],
+      "const_ids_legacy": [
+        18,
+        17
+      ],
+      "const_ids_unified_band1": [
+        145,
+        144
+      ],
+      "exemplars": [
+        "复",
+        "常",
+        "生生",
+        "自",
+        "循"
+      ],
+      "doc": "Cyclic feedback / renewal vs capture fixpoint"
+    },
+    {
+      "key": "unfolding:projecting_naming",
+      "kind": "unfolding_mode",
+      "zh_label": "名指观",
+      "combinator_symbols": [
+        "K4.ExactSummary",
+        "K4.ContextEq"
+      ],
+      "const_ids_legacy": [
+        14,
+        13
+      ],
+      "const_ids_unified_band1": [
+        141,
+        140
+      ],
+      "exemplars": [
+        "名",
+        "指",
+        "观",
+        "谓",
+        "以为"
+      ],
+      "doc": "Coupling fiber projection (PERSPECTIVE), tracking disturbance"
+    },
+    {
+      "key": "unfolding:turning_reversing",
+      "kind": "unfolding_mode",
+      "zh_label": "反化返",
+      "combinator_symbols": [
+        "K3.Swap",
+        "K4.OpSeq"
+      ],
+      "const_ids_legacy": [
+        12,
+        16
+      ],
+      "const_ids_unified_band1": [
+        139,
+        143
+      ],
+      "exemplars": [
+        "反",
+        "化",
+        "变",
+        "移",
+        "返"
+      ],
+      "doc": "Flow/direction reversal or pre-collapse turn"
+    },
+    {
+      "key": "unfolding:sustaining_dissipating",
+      "kind": "unfolding_mode",
+      "zh_label": "养损竭",
+      "combinator_symbols": [
+        "K2.SigmaRefine",
+        "K4.OpSeq"
+      ],
+      "const_ids_legacy": [
+        6,
+        16
+      ],
+      "const_ids_unified_band1": [
+        133,
+        143
+      ],
+      "exemplars": [
+        "养",
+        "损",
+        "竭",
+        "亏",
+        "益"
+      ],
+      "doc": "Exact Fraction positive/negative DeltaAttr & SupportFlow budget"
+    },
+    {
+      "key": "combinator:Core.Root",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 1,
+      "unified_const_id": 128,
+      "band": "band_1",
+      "group": "leaf",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "Core.Root (Core_Root, legacy ConstId 1 -> Band 1 ConstId 128)"
+    },
+    {
+      "key": "combinator:K1.Pi",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 2,
+      "unified_const_id": 129,
+      "band": "band_1",
+      "group": "K_1",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K1.Pi (K1_Pi, legacy ConstId 2 -> Band 1 ConstId 129)"
+    },
+    {
+      "key": "combinator:K1.Lam",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 3,
+      "unified_const_id": 130,
+      "band": "band_1",
+      "group": "K_1",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K1.Lam (K1_Lam, legacy ConstId 3 -> Band 1 ConstId 130)"
+    },
+    {
+      "key": "combinator:K1.App",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 4,
+      "unified_const_id": 131,
+      "band": "band_1",
+      "group": "K_1",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K1.App (K1_App, legacy ConstId 4 -> Band 1 ConstId 131)"
+    },
+    {
+      "key": "combinator:K1.Let",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 5,
+      "unified_const_id": 132,
+      "band": "band_1",
+      "group": "K_1",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K1.Let (K1_Let, legacy ConstId 5 -> Band 1 ConstId 132)"
+    },
+    {
+      "key": "combinator:K2.SigmaRefine",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 6,
+      "unified_const_id": 133,
+      "band": "band_1",
+      "group": "K_2",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K2.SigmaRefine (K2_SigmaRefine, legacy ConstId 6 -> Band 1 ConstId 133)"
+    },
+    {
+      "key": "combinator:K2.Restrict",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 7,
+      "unified_const_id": 134,
+      "band": "band_1",
+      "group": "K_2",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K2.Restrict (K2_Restrict, legacy ConstId 7 -> Band 1 ConstId 134)"
+    },
+    {
+      "key": "combinator:K2.ProjDom",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 8,
+      "unified_const_id": 135,
+      "band": "band_1",
+      "group": "K_2",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K2.ProjDom (K2_ProjDom, legacy ConstId 8 -> Band 1 ConstId 135)"
+    },
+    {
+      "key": "combinator:K2.ProjCod",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 9,
+      "unified_const_id": 136,
+      "band": "band_1",
+      "group": "K_2",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K2.ProjCod (K2_ProjCod, legacy ConstId 9 -> Band 1 ConstId 136)"
+    },
+    {
+      "key": "combinator:K3.Prod",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 10,
+      "unified_const_id": 137,
+      "band": "band_1",
+      "group": "K_3",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K3.Prod (K3_Prod, legacy ConstId 10 -> Band 1 ConstId 137)"
+    },
+    {
+      "key": "combinator:K3.Meet",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 11,
+      "unified_const_id": 138,
+      "band": "band_1",
+      "group": "K_3",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K3.Meet (K3_Meet, legacy ConstId 11 -> Band 1 ConstId 138)"
+    },
+    {
+      "key": "combinator:K3.Swap",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 12,
+      "unified_const_id": 139,
+      "band": "band_1",
+      "group": "K_3",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K3.Swap (K3_Swap, legacy ConstId 12 -> Band 1 ConstId 139)"
+    },
+    {
+      "key": "combinator:K4.ContextEq",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 13,
+      "unified_const_id": 140,
+      "band": "band_1",
+      "group": "K_4",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K4.ContextEq (K4_ContextEq, legacy ConstId 13 -> Band 1 ConstId 140)"
+    },
+    {
+      "key": "combinator:K4.ExactSummary",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 14,
+      "unified_const_id": 141,
+      "band": "band_1",
+      "group": "K_4",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K4.ExactSummary (K4_ExactSummary, legacy ConstId 14 -> Band 1 ConstId 141)"
+    },
+    {
+      "key": "combinator:K4.FiberPin",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 15,
+      "unified_const_id": 142,
+      "band": "band_1",
+      "group": "K_4",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K4.FiberPin (K4_FiberPin, legacy ConstId 15 -> Band 1 ConstId 142)"
+    },
+    {
+      "key": "combinator:K4.OpSeq",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 16,
+      "unified_const_id": 143,
+      "band": "band_1",
+      "group": "K_4",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K4.OpSeq (K4_OpSeq, legacy ConstId 16 -> Band 1 ConstId 143)"
+    },
+    {
+      "key": "combinator:K5.Lfp",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 17,
+      "unified_const_id": 144,
+      "band": "band_1",
+      "group": "K_5",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K5.Lfp (K5_Lfp, legacy ConstId 17 -> Band 1 ConstId 144)"
+    },
+    {
+      "key": "combinator:K5.Gfp",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 18,
+      "unified_const_id": 145,
+      "band": "band_1",
+      "group": "K_5",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K5.Gfp (K5_Gfp, legacy ConstId 18 -> Band 1 ConstId 145)"
+    },
+    {
+      "key": "combinator:K5.Box",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 19,
+      "unified_const_id": 146,
+      "band": "band_1",
+      "group": "K_5",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K5.Box (K5_Box, legacy ConstId 19 -> Band 1 ConstId 146)"
+    },
+    {
+      "key": "combinator:K5.Reach",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 20,
+      "unified_const_id": 147,
+      "band": "band_1",
+      "group": "K_5",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K5.Reach (K5_Reach, legacy ConstId 20 -> Band 1 ConstId 147)"
+    },
+    {
+      "key": "combinator:K6a.MonitorFW1",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 21,
+      "unified_const_id": 148,
+      "band": "band_1",
+      "group": "K_6a",
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "doc": "K6a.MonitorFW1 (K6a_MonitorFW1, legacy ConstId 21 -> Band 1 ConstId 148)"
+    },
+    {
+      "key": "combinator:K6b.OfferFW2",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 22,
+      "unified_const_id": 149,
+      "band": "band_1",
+      "group": "K_6b",
+      "stratum": "S3",
+      "forbid_lean_anchors": true,
+      "doc": "K6b.OfferFW2 (K6b_OfferFW2, legacy ConstId 22 -> Band 1 ConstId 149)"
+    },
+    {
+      "key": "combinator:K6c.QuoteWall4",
+      "kind": "cgg_combinator",
+      "legacy_const_id": 23,
+      "unified_const_id": 150,
+      "band": "band_1",
+      "group": "K_6c",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "doc": "K6c.QuoteWall4 (K6c_QuoteWall4, legacy ConstId 23 -> Band 1 ConstId 150)"
+    }
+  ]
+}

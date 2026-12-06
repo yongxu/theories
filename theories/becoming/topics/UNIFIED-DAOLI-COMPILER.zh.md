@@ -39,9 +39,9 @@
 | 层级 / 产物 | 严格保证级别 | 权威回执 |
 |---|---|---|
 | `CognitiveGrammar`（`CGG1`）、`CognitiveSubstrate`（`CGG2`）、`CognitiveGrammarAlignment`（`CGG3`） | **`0`-公理 `Init`-only Lean 4**（`252 + 118 + 55 = 425` 条定理，公理列表为空 `[]`） | [`cognitive-grammar-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)、[`cognitive-substrate-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json)、[`cga-lean-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json) |
-| `daoli_cgg_wasm.wasm` + `cgg_reference.py`（`G01–G104`） | **零导入纯 `wasm32` + 纯标准库 `-B -O` Python**（零浮点） | [`cgg_golden_v1.json`](../../../experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json)、[`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py) |
+| `daoli_cgg_wasm.wasm` + `cgg_reference.py`（`G01–G104`） | **零导入纯 `wasm32` + 纯标准库 `-B -O` Python**（零浮点） | [`cgg_golden_v1.json`](../../../daoli/cgg_golden_v1.json)、[`test_cgg.py`](../../../experiments/guarded-alignment-runtime/tests/test_cgg.py) |
 | `host_lean_only` 实分析义务（`UmegakiDPI`、PSD 矩阵、连续概率） | **Mathlib 宿主桥接**（`microkernel_0_axiom = false`） | [`mathlib_host_bridge.py`](../../../experiments/cognitive-grammar-dissection/mathlib_host_bridge.py) |
-| 第 0 层绑定卫士、跨轮追踪、AgentDojo 320 与 Haiku 30 重放 | **实证预注册证伪与前后对比重验**（`NEVER_CERTIFIED_BY_FINITE_LOGS`） | [`unified_compiler.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_compiler.py)、[`unified_cgg4_reverification.json`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json) |
+| 第 0 层绑定卫士、跨轮追踪、AgentDojo 320 与 Haiku 30 重放 | **实证预注册证伪与前后对比重验**（`NEVER_CERTIFIED_BY_FINITE_LOGS`） | [`unified_compiler.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_compiler.py)、[`unified_cgg4_reverification.json`](../../../daoli/unified_cgg4_reverification.json) |
 
 ---
 

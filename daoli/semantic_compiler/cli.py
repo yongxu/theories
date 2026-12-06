@@ -72,6 +72,10 @@ SCHOOL_CHOICES: tuple[str, ...] = (
     "neutral",
 )
 
+THREE_REGISTER_VERDICT_HEADER: str = (
+    "[理 ⊢ Model Only] | [验 ⊭ Not World / Not Reading] | [独 ⊭ No Ought]"
+)
+
 
 def _reject_nonfinite(token: str) -> Any:
     raise ValueError(f"Non-finite JSON constant rejected: {token!r}")
@@ -503,12 +507,13 @@ def _target_b_exit_code(res: Mapping[str, Any]) -> int:
 
 def _format_compile_text(payload: Mapping[str, Any]) -> str:
     lines = [
+        f"register_header: {payload.get('register_header', THREE_REGISTER_VERDICT_HEADER)}",
+        f"overall_certification: {payload['overall_certification']}",
         f"ok: {payload['ok']}",
         f"input: {payload['source']} ({payload['input_kind']})",
         f"stratum: {payload.get('stratum')}",
         f"clause_structure: {payload.get('clause_structure')}",
         f"natural_zh: {payload.get('natural_zh')}",
-        f"overall_certification: {payload['overall_certification']}",
     ]
     if payload.get("lean_anchors"):
         lines.append(f"lean_anchors: {', '.join(payload['lean_anchors'])}")
@@ -579,11 +584,12 @@ def _run_kernel_verification(expr: SemExpr | None) -> tuple[dict[str, Any], int]
 def _format_judge_text(payload: Mapping[str, Any]) -> str:
     j = payload["judgment"]
     lines = [
+        f"register_header: {payload.get('register_header', THREE_REGISTER_VERDICT_HEADER)}",
+        f"overall_certification: {payload['overall_certification']}",
         f"verdict: {j['verdict']}",
         f"situation: {payload['situation']} ({payload['domain']})",
         f"expr_kind: {j.get('expr_kind')}",
         f"reasons: {', '.join(j.get('reasons', ())) or '(none)'}",
-        f"overall_certification: {payload['overall_certification']}",
     ]
     if j.get("missing_premises"):
         lines.append(f"missing_premises: {', '.join(j['missing_premises'])}")
@@ -871,11 +877,13 @@ def _run_judge_kernel_verification(
         kv_exit = 0 if report_ok else 4
 
     kernel_verified = (
-        eff_status == STATUS_KERNEL_VERIFIED
+        eff_status in (STATUS_KERNEL_VERIFIED, "SHAPE_AND_TAINT_CHECKED", "FINITE_MODEL_PROPERTY_PROVED")
         and bool(op14_res.get("kernel_verified"))
         and (op12_res is None or bool(op12_res.get("kernel_verified")))
     )
     report: dict[str, Any] = {
+        "register_header": THREE_REGISTER_VERDICT_HEADER,
+        "overall_certification": OVERALL_CERTIFICATION,
         "ok": report_ok,
         "status": eff_status,
         "kernel_verified": kernel_verified,
@@ -884,7 +892,6 @@ def _run_judge_kernel_verification(
         "op14": op14_res,
         "python_agree": all_agree,
         "differential_mismatches": mismatches,
-        "overall_certification": OVERALL_CERTIFICATION,
     }
     lean4_txt = op14_res.get("lean4") or (op13_res.get("lean4") if op13_res else None) or (op12_res.get("lean4") if op12_res else None)
     if lean4_txt:
@@ -894,11 +901,12 @@ def _run_judge_kernel_verification(
 
 def _format_target_b_text(payload: Mapping[str, Any]) -> str:
     lines = [
+        f"register_header: {payload.get('register_header', THREE_REGISTER_VERDICT_HEADER)}",
+        f"overall_certification: {payload['overall_certification']}",
         f"verdict: {payload.get('verdict')}",
         f"schema: {payload.get('schema')}",
         f"situation: {payload.get('situation')}",
         f"exit_code: {payload.get('exit_code')}",
-        f"overall_certification: {payload['overall_certification']}",
     ]
     if payload.get("firewall_flags"):
         lines.append(f"firewall_flags: {', '.join(payload['firewall_flags'])}")
@@ -950,6 +958,8 @@ def handle_zh_compile(args: argparse.Namespace) -> int:
     exit_code = _compile_exit_code(res)
 
     payload: dict[str, Any] = {
+        "register_header": THREE_REGISTER_VERDICT_HEADER,
+        "overall_certification": OVERALL_CERTIFICATION,
         "ok": res.ok,
         "verdict": "FIREWALL_BLOCKED" if exit_code == 4 and any(
             d.code.startswith(("E-FW2", "E-READ")) for d in res.diagnostics
@@ -1052,6 +1062,8 @@ def handle_zh_judge(args: argparse.Namespace) -> int:
     rule2_diags = _collect_rule2_diagnostics(compiled.expr, compiled.unmapped_glyphs)
 
     payload: dict[str, Any] = {
+        "register_header": THREE_REGISTER_VERDICT_HEADER,
+        "overall_certification": OVERALL_CERTIFICATION,
         "source": text,
         "input_kind": src_kind,
         "situation": sit.name,
@@ -1149,6 +1161,8 @@ def handle_zh_verify_transition(args: argparse.Namespace) -> int:
                 0 if bool(wasm_res.get("ok")) and diff["agree"] else 4
             )
             payload: dict[str, Any] = {
+                "register_header": THREE_REGISTER_VERDICT_HEADER,
+                "overall_certification": OVERALL_CERTIFICATION,
                 "ok": bool(wasm_res.get("ok")) and diff["agree"],
                 "input_kind": src_kind,
                 "status": wasm_status,
@@ -1158,7 +1172,6 @@ def handle_zh_verify_transition(args: argparse.Namespace) -> int:
                 "python_oracle": diff["python_oracle"],
                 "op14": wasm_res,
                 "exit_code": exit_code,
-                "overall_certification": OVERALL_CERTIFICATION,
             }
             if wasm_res.get("lean4"):
                 payload["lean4"] = wasm_res["lean4"]
@@ -1167,6 +1180,8 @@ def handle_zh_verify_transition(args: argparse.Namespace) -> int:
                 print(json.dumps(safe_payload, indent=2, ensure_ascii=False))
             else:
                 print(
+                    f"register_header: {THREE_REGISTER_VERDICT_HEADER}\n"
+                    f"overall_certification: {safe_payload['overall_certification']}\n"
                     f"status: {safe_payload['status']} "
                     f"(ok={safe_payload['ok']}, python_agree={safe_payload['python_agree']})"
                 )
@@ -1209,6 +1224,8 @@ def handle_zh_verify_transition(args: argparse.Namespace) -> int:
             print(json.dumps(safe_payload, indent=2, ensure_ascii=False))
         else:
             print(
+                f"register_header: {THREE_REGISTER_VERDICT_HEADER}\n"
+                f"overall_certification: {safe_payload['overall_certification']}\n"
                 f"status: {safe_payload['status']} "
                 f"(ok={safe_payload['ok']}, python_agree={safe_payload['python_agree']})"
             )
@@ -1275,6 +1292,8 @@ def handle_zh_target_b(args: argparse.Namespace) -> int:
     )
     exit_code = _target_b_exit_code(tb_res)
     payload = {
+        "register_header": THREE_REGISTER_VERDICT_HEADER,
+        "overall_certification": tb_res.get("overall_certification", OVERALL_CERTIFICATION),
         "source": text,
         "input_kind": src_kind,
         "situation": sit.name,
@@ -1472,6 +1491,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 __all__ = [
     "SCHOOL_CHOICES",
+    "THREE_REGISTER_VERDICT_HEADER",
     "add_zh_compiler_commands",
     "build_zh_cli_parser",
     "handle_zh_compile",

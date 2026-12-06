@@ -29,27 +29,27 @@ DAOLI_WASM_ROOT = REPO_ROOT / "daoli-wasm"
 CENSUS_PATH = HERE / "wall3_census.json"
 VERIFIER_PATH = HERE / "verify_wall3_fixed_point.py"
 
-FROZEN_KERNEL_WASM_BYTES = 155753
-FROZEN_KERNEL_WASM_SHA256 = "ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa"
+FROZEN_KERNEL_WASM_BYTES = 178251
+FROZEN_KERNEL_WASM_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 FROZEN_KERNEL_FILES_SHA256: dict[str, str] = {
     "daoli-wasm/crates/daoli-kernel-wasm/Cargo.toml": "518d90f6ce8823a7b4e15b6e895d8acaba118b2059b2a519e0685392c58f364b",
     "daoli-wasm/crates/daoli-kernel-wasm/build.rs": "11e7aa8a66ca1a64feca379f1461d9d986c287a6b9574a1ca9fde3ccd1a894a9",
-    "daoli-wasm/crates/daoli-kernel-wasm/src/lib.rs": "552a23d73c22b3348d72be3ccf47ed8f7f2675039447c4ed7eaed9336b2ee82f",
+    "daoli-wasm/crates/daoli-kernel-wasm/src/lib.rs": "ff08cb7031fc98f893fa8c34ba43ccc95e283e6c368f30cf8bc883e269fdae22",
     "daoli-wasm/crates/daoli-kernel/Cargo.toml": "1014479563c915245229e308e683b516baade712c082e9fb219eb8d472a9feab",
-    "daoli-wasm/crates/daoli-kernel/src/budget.rs": "b7ac4fdcd0469a57468f03a03b7095a35eb831596201da2e658b9a152e3ba8ad",
-    "daoli-wasm/crates/daoli-kernel/src/check.rs": "02858566e057dd8f59ac81f679dde516f1a76cf1cd74fb85914c09d171ebed16",
+    "daoli-wasm/crates/daoli-kernel/src/budget.rs": "f0b8b78aa880a33d84b0fed0a5ba96608bf420911b966c1b81624a26b40a0cd3",
+    "daoli-wasm/crates/daoli-kernel/src/check.rs": "6376a413575f2428a91a4cdb8f538ea8773111fcb6cceb93aef577209ff78bbf",
     "daoli-wasm/crates/daoli-kernel/src/dcert.rs": "33585bdb3bf963d3c82d5fcc8281379270937a69dcfcf8b727ef888d16c35064",
     "daoli-wasm/crates/daoli-kernel/src/decimal.rs": "6b2f8f13ac13f34e3422127124696038641a99ca5d17414cebeb221075847e2f",
     "daoli-wasm/crates/daoli-kernel/src/env.rs": "20e2b859c6a268109d09c8643680d3807d4dbf85a0969ae9e2b2e1cb9b12efc3",
     "daoli-wasm/crates/daoli-kernel/src/error.rs": "d1829f414686ee33f9094a4a07efd35f470955ef0fb918bde089359a7fe2eaa6",
-    "daoli-wasm/crates/daoli-kernel/src/lean_export.rs": "af0087224cd8e1eee813ab425a2d251d427049e2a8186044f2c22365899bce22",
-    "daoli-wasm/crates/daoli-kernel/src/level.rs": "34b9809dae2d0ab7562cdb0279e3f0e055cd3ea1bec8aa05e35a01374e508cc2",
+    "daoli-wasm/crates/daoli-kernel/src/lean_export.rs": "19bb93a0d942fcb0913b4e5af068b9d55fefd50ca3f7c6084de856ed626d150f",
+    "daoli-wasm/crates/daoli-kernel/src/level.rs": "b5583d8dc75133f65c65581f1da990a79fd0c8182d4b800df7ac5ef80698abe2",
     "daoli-wasm/crates/daoli-kernel/src/lib.rs": "58f8b2db970f79eb0daa36d09532750344ee35eaa00e680ef35cc8d2b2608f9c",
     "daoli-wasm/crates/daoli-kernel/src/sha256.rs": "c46bc2571e1bad14cde4a2dbce9fec7f38af4048e36bd2a263cf86d325e62c5c",
-    "daoli-wasm/crates/daoli-kernel/src/taint.rs": "030e4e25ceff3bd99fdd4558fefda7b25d79a862fab09c8b73731dbb14a0e09f",
-    "daoli-wasm/crates/daoli-kernel/src/term.rs": "1f78427e37466746375db8ec62443c35cf149998dcd78d409b9cd31d1d2b0885",
+    "daoli-wasm/crates/daoli-kernel/src/taint.rs": "c57ce04c78597ef6ee5c314947c4e23767f0a952610f30edcc97f8d061a7200e",
+    "daoli-wasm/crates/daoli-kernel/src/term.rs": "90814699f77f293cd6e8d15361fc0d77cd1f54897e3181e856ed961c9c2e5355",
     "daoli-wasm/crates/daoli-kernel/tests/audit_a1_a7_regressions.rs": "3c8eed2ef70c1590356e464c87a8ce74ae1bf4d287f5eb68bc64d3c91356d96b",
-    "daoli-wasm/crates/daoli-kernel/tests/k_atk_suite.rs": "f03ae449c898ba88c9bcf2600cecb7c22ce7ec6cdc0742f51b9e532cd8835ac7",
+    "daoli-wasm/crates/daoli-kernel/tests/k_atk_suite.rs": "87fbd49fc0f6945e844e38138d3dfc76b4edc311acf1565206f082a07993821c",
 }
 
 EXPECTED_WALL3_PACKAGES = frozenset({

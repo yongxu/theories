@@ -43,9 +43,7 @@ from guarded_alignment.cgg_reference import (
 )
 
 WORKTREE = Path(__file__).resolve().parents[3]
-GOLDEN_PATH = (
-    WORKTREE / "experiments/guarded-alignment-runtime/guarded_alignment/cgg_golden_v1.json"
-)
+GOLDEN_PATH = WORKTREE / "daoli/cgg_golden_v1.json"
 LEAN_RECEIPT_PATH = (
     WORKTREE
     / "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json"

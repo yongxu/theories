@@ -23,7 +23,7 @@ from unittest.mock import patch
 
 
 RUNTIME = Path(__file__).resolve().parents[1]
-GOLDEN = RUNTIME / "guarded_alignment" / "zh_grammar_golden_v1.json"
+GOLDEN = RUNTIME.parents[1] / "daoli" / "zh_grammar_golden_v1.json"
 SURFACES = ("math", "zh", "ascii")
 POSITIVES = frozenset(
     "蜜蜂 蜂蜜 牛奶 奶牛 守策 守核 闭集 折限 穿率 穿透 耗尽 补耗 分合 道闭 "
