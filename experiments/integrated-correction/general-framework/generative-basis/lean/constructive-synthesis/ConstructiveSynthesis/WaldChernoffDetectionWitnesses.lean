@@ -231,14 +231,14 @@ theorem active_actionAbsCont : ActionAbsCont activeChannel1 activeChannel0 := by
   intro a o h
   cases a <;> cases o <;>
     simp [activeChannel0, activeChannel1, fairCoin, probeDist0, probeDist1, bernFinDist,
-      bernWeight] at h ⊢ <;>
+      bernWeight, ProbabilityCore.bernWeight] at h ⊢ <;>
     norm_num at h
 
 theorem active_probe_actionKL_eq :
     actionKL activeChannel1 activeChannel0 true = (1 / 2 : ℝ) * Real.log 3 := by
   unfold actionKL Becoming.FreeEnergy.divergence ProbabilityCore.klDiv
-  simp only [activeChannel1, activeChannel0, probeDist1, probeDist0, bernFinDist, bernWeight,
-    Fintype.sum_bool, ↓reduceIte, Bool.false_eq_true]
+  simp only [activeChannel1, activeChannel0, probeDist1, probeDist0, bernFinDist,
+    bernWeight, ProbabilityCore.bernWeight, Fintype.sum_bool, ↓reduceIte, Bool.false_eq_true]
   have h1 : Real.log (3 / 4 : ℝ) - Real.log (1 / 4 : ℝ) = Real.log 3 := by
     rw [← Real.log_div (by norm_num) (by norm_num)]
     norm_num
@@ -295,11 +295,13 @@ theorem passive_blindness_vs_active_probe_separation :
     linarith
   have hα1 : alarmProb activeChannel0 oneStepProbeTest [] 1 = 1 / 4 := by
     rw [alarmProb_succ]
-    simp [alarmProb_zero, oneStepProbeTest, activeChannel0, probeDist0, bernFinDist, bernWeight]
+    simp [alarmProb_zero, oneStepProbeTest, activeChannel0, probeDist0, bernFinDist,
+      bernWeight, ProbabilityCore.bernWeight]
   have hβ1 : 1 - alarmProb activeChannel1 oneStepProbeTest [] 1 = 1 / 4 := by
     have h1 : alarmProb activeChannel1 oneStepProbeTest [] 1 = 3 / 4 := by
       rw [alarmProb_succ]
-      simp [alarmProb_zero, oneStepProbeTest, activeChannel1, probeDist1, bernFinDist, bernWeight]
+      simp [alarmProb_zero, oneStepProbeTest, activeChannel1, probeDist1, bernFinDist,
+        bernWeight, ProbabilityCore.bernWeight]
     linarith
   have hstop1 : expectedStop activeChannel1 oneStepProbeTest [] 1 = 1 := by
     rw [expectedStop_succ]
@@ -307,8 +309,11 @@ theorem passive_blindness_vs_active_probe_separation :
   have hbin : binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) = (1 / 2 : ℝ) * Real.log 3 := by
     have hsub : (1 - (1 / 4 : ℝ)) = 3 / 4 := by norm_num
     rw [hsub]
-    simpa [actionKL, activeChannel1, activeChannel0, probeDist1, probeDist0, bernFinDist,
-      binaryKL] using active_probe_actionKL_eq
+    have hEq : binaryKL (3 / 4 : ℝ) (1 / 4 : ℝ) =
+        actionKL activeChannel1 activeChannel0 true := by
+      simp [binaryKL, ProbabilityCore.binaryKL, actionKL, Becoming.FreeEnergy.divergence,
+        activeChannel1, activeChannel0, probeDist1, probeDist0, bernFinDist, bernWeight]
+    exact hEq.trans active_probe_actionKL_eq
   have hattain :
       binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) / maxActionKL activeChannel1 activeChannel0 =
         expectedStop activeChannel1 oneStepProbeTest [] 1 := by
@@ -397,7 +402,7 @@ theorem calibratedProbe_actionAbsCont {e : ℝ} (he0 : 0 < e) (he1 : e < 1 / 2) 
   intro a o h
   cases a <;> cases o <;>
     simp [calibratedProbeChannel0, calibratedProbeChannel1, fairCoin, bernFinDist,
-      bernWeight] at h ⊢ <;>
+      bernWeight, ProbabilityCore.bernWeight] at h ⊢ <;>
     linarith
 
 /-- On the active private probe `true`, the single-step KL divergence equals `binaryKL (1 / 2) e > 0`. -/
@@ -406,8 +411,8 @@ theorem calibratedProbe_active_actionKL_eq {e : ℝ} (he0 : 0 < e) (he1 : e < 1 
     0 < binaryKL (1 / 2) e := by
   have hEq : actionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) true =
       binaryKL (1 / 2) e := by
-    unfold actionKL binaryKL
-    simp [calibratedProbeChannel0, calibratedProbeChannel1, fairCoin, bernFinDist]
+    simp [actionKL, Becoming.FreeEnergy.divergence, binaryKL, ProbabilityCore.binaryKL,
+      calibratedProbeChannel0, calibratedProbeChannel1, fairCoin, bernFinDist, bernWeight]
   have hPos : 0 < binaryKL (1 / 2) e :=
     binaryKL_pos_of_ne (by norm_num) (by norm_num) he0 (by linarith) (by linarith)
   exact ⟨hEq, hPos⟩
@@ -492,7 +497,7 @@ theorem calibrated_private_probe_wald_ville_bridge {e α : ℝ}
     ⟨hpos, hmax, fun test T αBar βBar hα' hβ' hsum => ?_⟩,
     hVille,
     fun T => hVille (fun _ => calibratedProbeChannel0 e he0 he1 true)
-      (fun _ => by simp [calibratedProbeChannel0, bernFinDist, bernWeight]) T⟩
+      (fun _ => by simp [calibratedProbeChannel0, bernFinDist, bernWeight, ProbabilityCore.bernWeight]) T⟩
   rw [← hmax]
   exact wald_chernoff_lower_bound calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1)
     hAC test T hα' hβ' hsum hklPos

@@ -1595,7 +1595,7 @@
     "tamper_sorry_rejected": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T182839.125818Z",
+  "utc": "20261206T183749.138673Z",
   "zero_axiom_modules": [
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",

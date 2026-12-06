@@ -151,7 +151,7 @@ theorem stochastic_horizon_markov {Obs : Type*} [Fintype Obs]
 abbrev realOrderedScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
   _root_.OperationalSpace.realOrderedScale
 
-theorem realOrderedScale_rightCancellative :
+abbrev realOrderedScale_rightCancellative :
     Becoming.Kernel.DissipativeOpen.RightCancellative realOrderedScale :=
   _root_.OperationalSpace.realOrderedScale_rightCancellative
 

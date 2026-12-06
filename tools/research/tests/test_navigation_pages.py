@@ -515,8 +515,10 @@ class OnePageReadingAndMetaAttractor(unittest.TestCase):
     """The one-page account ties the meta-attractor to the model and gives a path to examine the claims."""
 
     def page(self, rel):
-        if rel in ('THE-THEORY-OF-BECOMING.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            rel = 'topics/' + rel
+        if rel == 'THE-THEORY-OF-BECOMING.md':
+            rel = 'history/THE-THEORY-OF-BECOMING-2026-12-07.md'
+        elif rel == 'THE-THEORY-OF-BECOMING.zh.md':
+            rel = 'history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md'
         return (registry.ROOT / 'theories/becoming' / rel).read_text(encoding='utf-8')
 
     def paragraph(self, text, lead):
@@ -548,8 +550,8 @@ class OnePageReadingAndMetaAttractor(unittest.TestCase):
         self.assertNotIn('into neither instrumental convergence', aim)
         self.assertNotIn("AJ's plan", aim)
         aim_clause = agents_aim()
-        self.assertEqual(self.page('topics/THE-THEORY-OF-BECOMING.md').count(aim_clause), 2)  # its lead and §7
-        self.assertEqual(self.page('topics/THE-THEORY-OF-BECOMING.zh.md').count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2)
+        self.assertEqual(self.page('history/THE-THEORY-OF-BECOMING-2026-12-07.md').count(aim_clause), 2)  # its lead and §7
+        self.assertEqual(self.page('history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md').count('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的'), 2)
 
 
 class OnePageEthicsFromContinuation(unittest.TestCase):
@@ -563,8 +565,10 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
                  'Two readings, two roles', 'No warrant binding every possible mind is claimed', 'a clarified ethics, not a grounded one')
 
     def page(self, rel):
-        if rel in ('THE-THEORY-OF-BECOMING.md', 'THE-THEORY-OF-BECOMING.zh.md'):
-            rel = 'topics/' + rel
+        if rel == 'THE-THEORY-OF-BECOMING.md':
+            rel = 'history/THE-THEORY-OF-BECOMING-2026-12-07.md'
+        elif rel == 'THE-THEORY-OF-BECOMING.zh.md':
+            rel = 'history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md'
         return (registry.ROOT / 'theories/becoming' / rel).read_text(encoding='utf-8')
 
     def paragraph(self, text, lead):

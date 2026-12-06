@@ -52,6 +52,8 @@ CT_MODULES = (
     "CompilerTarget",
     "CompilerTarget.Way",
     "CompilerTarget.Periphery",
+    "DaoliDSL.Notation",
+    "DaoliDSL.Glyphs",
     "DaoliDSL",
 )
 CT_NATIVE = "Daoli.Target"
@@ -597,8 +599,20 @@ def _strip_comments_and_strings(src: str) -> str:
 
 
 def ct_check_source(src: str, module: str = "CompilerTarget") -> None:
+    if module in ("DaoliDSL.Notation", "DaoliDSL.Glyphs"):
+        sub_code = _strip_comments_and_strings(src)
+        sub_forbidden = re.compile(
+            r"\b(?:sorry|sorryAx|admit|axiom|unsafe|implemented_by|initialize|builtin_initialize|run_cmd|run_elab|run_meta)\b|#eval\b|#guard_msgs\b"
+        )
+        m = sub_forbidden.search(sub_code)
+        if m:
+            raise ValueError(f"{module}: forbidden source token {m.group(0)!r}")
+        if re.search(r"^\s*import\s+Lean\b", sub_code, re.MULTILINE):
+            raise ValueError(f"{module}: Init-only submodule must not import Lean")
+        return
+
     if module == "DaoliDSL":
-        # DaoliDSL legitimately imports Lean and registers a private provenance extension,
+        # DaoliDSL legitimately imports Lean and registers private provenance/metadata extensions,
         # but must still reject sorry/admit/axiom/unsafe/implemented_by/eval/run_cmd/run_elab.
         dsl_code = _strip_comments_and_strings(src)
         dsl_forbidden = re.compile(
@@ -667,9 +681,23 @@ def ct_inspector(module: str, nonce: str) -> str:
 def ct_check_report(module: str, report: dict) -> None:
     closure = set(report["closure"])
     direct = set(report["direct"])
+    if module in ("DaoliDSL.Notation", "DaoliDSL.Glyphs"):
+        blocked = ("Lean", "Mathlib", "OperationalSpace", "SeeingTheWay")
+        bad = {m for m in closure if any(ct_in_family(m, root) for root in blocked)}
+        if bad:
+            raise ValueError(f"{module}: forbidden imports in Init-only submodule {sorted(bad)}")
+        for row in report["decls"]:
+            if row["kind"] == "axiom":
+                raise ValueError(f"{module}: authored axiom {row['name']}")
+            if row["axioms"]:
+                raise ValueError(f"{module}: {row['name']} depends on {sorted(row['axioms'])}")
+        return
+
     if module == "DaoliDSL":
         if "CompilerTarget" not in direct:
             raise ValueError("DaoliDSL must directly import CompilerTarget")
+        if "DaoliDSL.Notation" not in direct or "DaoliDSL.Glyphs" not in direct:
+            raise ValueError("DaoliDSL must directly import DaoliDSL.Notation and DaoliDSL.Glyphs")
         return
 
     if module == "CompilerTarget":
@@ -744,7 +772,8 @@ def run_compiler_target_check(write_receipt: bool) -> int:
             ct_check_source(raw.decode("utf-8"), module=module)
             sources[module] = (rel, raw)
 
-        lake_cwd = find_lake_cwd()
+        env_lake_cwd = os.environ.get("DAOLI_LAKE_CWD")
+        lake_cwd = Path(env_lake_cwd).resolve() if env_lake_cwd else find_lake_cwd()
         lean, search_path = resolve_lean_toolchain(lake_cwd)
         deps = [
             str((lake_cwd / p).resolve())
@@ -798,11 +827,115 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                 "映[obs] obsFn : Fin 3 → Nat := fun x => x.val\n"
                 "example : Daoli.Target.ObsMap (Fin 3) Nat := 映[obs] obsFn\n"
                 "愿 offerOpen { text := \"keep future open\" }\n"
-                "律 s1Law [S1/0ax] : 前[False] ⊩ True ↔ False := False.elim\n",
+                "愿 [S3] 守生生 { text := \"keep future open\", mechanism_hooks := [\"hook1\"] }\n"
+                "读 [U] readU { src_span := \"s1\", Δ_premise := [\"p1\"], 正读 := \"pos\", 竞读 := \"rival\" }\n"
+                "#daoli_offer offerOpen\n"
+                "#daoli_offer\n"
+                "#daoli_reading readU\n"
+                "#daoli_reading\n"
+                "律 s1Law [S1/0ax] : 前[False] ⊩ True ↔ False := False.elim\n"
+                "定 守定 [S1/0ax] (x : Nat) : Nat := x + 1\n"
+                "界 某界 [S1/0ax] (s : Nat) : Prop := s ≤ 10\n"
+                "构 守构 [S1/0ax] where\n"
+                "  p : Prop\n"
+                "型 某型 [S1/0ax] where\n"
+                "  | 静\n"
+                "  | 动 (n : Nat)\n"
+                "限 [用] boundedCheck adopting[offerOpen] (x : Nat) : Prop := x ≤ 10\n"
+                "测 monOpen adopting[offerOpen] : (fun (_ : Nat → Fin 3) => True) "
+                "via obsFn, ⟨fun _ => false⟩ := fun _ _ _ => rfl\n"
+                "行(监 monOpen) runOpen := (fun _ => ⟨0, by decide⟩) at 0\n"
+                "律 tacSwap [S1/0ax] : ∀ (a b : Nat), a = b → b = a := 证\n"
+                "  引 甲 乙 h\n"
+                "  改写 [h]\n"
+                "律 tacCases [S1/0ax] (b : Bool) : b = true ∨ b = false := 证\n"
+                "  分 b\n"
+                "  · 施 Or.inr; 自反\n"
+                "  · 施 Or.inl; 自反\n"
+                "律 tacHave [S1/0ax] : True ∧ True := 证\n"
+                "  得 h : True := True.intro\n"
+                "  确 ⟨h, h⟩\n"
+                "律 tacDec [S1/0ax] : 2 + 2 = 4 := 证\n"
+                "  决\n"
+                "律 tacCalc [S1/0ax] (a b c : Nat) (h1 : a = b) (h2 : b = c) : a = c := 证\n"
+                "  链\n"
+                "    a = b := h1\n"
+                "    _ = c := h2\n"
+                "律 tacInd [S1/Std3] (n : Nat) : n + 0 = n := 证\n"
+                "  归 n with\n"
+                "  | zero => 自反\n"
+                "  | succ k ih => 化 [Nat.add_zero]\n"
+                "律 tacSmt [S1/Std3] (a b : Nat) (h : a ≤ b) : a ≤ b + 1 := 证\n"
+                "  算\n",
                 encoding="utf-8",
             )
             ct_lean(lean, tmp, env, dsl)
             consumers.append("DSL")
+
+            # Verify zero-constant MetadataExt & provenanceOf + strict FW2 / Rule-2 negative guards
+            meta_probe = tmp / "ConsumerDSLMetadata.lean"
+            meta_probe.write_text(
+                "import Lean.Elab.Command\n"
+                "import DaoliDSL\n"
+                "open scoped Daoli.Target Daoli.DSL\n"
+                "愿 [S3] offerMeta { text := \"open\" }\n"
+                "读 [U] readMeta { src_span := \"s\", Δ_premise := [\"d\"], 正读 := \"p\", 竞读 := \"r\" }\n"
+                "映[obs] obsFn : Nat → Nat := fun n => n\n"
+                "限 [用] limMeta adopting[offerMeta] (x : Nat) : Prop := x ≤ 1\n"
+                "run_elab do\n"
+                "  let env ← Lean.getEnv\n"
+                "  if (env.find? `offerMeta).isSome then\n"
+                "    throwError \"offerMeta must not create a Lean ConstantInfo\"\n"
+                "  if (env.find? `readMeta).isSome then\n"
+                "    throwError \"readMeta must not create a Lean ConstantInfo\"\n"
+                "  let pLim := Daoli.DSL.provenanceOf env `limMeta\n"
+                "  unless pLim.contains (\"offer\", `offerMeta) do\n"
+                "    throwError \"provenanceOf missing adopted offer on limMeta\"\n"
+                "  unless pLim.contains (\"empirical\", `limMeta) do\n"
+                "    throwError \"provenanceOf missing empirical grade on limMeta\"\n",
+                encoding="utf-8",
+            )
+            ct_lean(lean, tmp, env, meta_probe)
+            consumers.append("DSLMetadata")
+
+            for bad_name, bad_body, expected_err in (
+                (
+                    "ReadImport",
+                    "读 [U] rU { src_span := \"s\", Δ_premise := [\"d\"], 正读 := \"p\", 竞读 := \"r\" }\n"
+                    "律 bad [S1/0ax] : Prop := (rU = rU)\n",
+                    "E-READ-IMPORT",
+                ),
+                (
+                    "AnchorForbidden",
+                    "愿 [S3] oBad { text := \"x\", lean_anchors := [\"a\"] }\n",
+                    "STRATUM3_LEAN_ANCHOR_FORBIDDEN",
+                ),
+                (
+                    "TaintDrop",
+                    "愿 [S3] oTaint { text := \"x\" }\n"
+                    "限 [用] l1 adopting[oTaint] : Prop := True\n"
+                    "限 [用] l2 : Prop := l1\n",
+                    "E-FW2-TAINT-DROP",
+                ),
+            ):
+                neg = tmp / f"Neg{bad_name}.lean"
+                neg.write_text(
+                    "import CompilerTarget\nimport DaoliDSL\nopen scoped Daoli.Target Daoli.DSL\n" + bad_body,
+                    encoding="utf-8",
+                )
+                proc = subprocess.run(
+                    [lean, "-DwarningAsError=true", "-R", str(tmp), str(neg)],
+                    cwd=tmp,
+                    env=env,
+                    text=True,
+                    capture_output=True,
+                )
+                combined_neg = proc.stdout + proc.stderr
+                if proc.returncode == 0 or expected_err not in combined_neg:
+                    raise ValueError(
+                        f"Neg{bad_name} failed to trigger {expected_err}: rc={proc.returncode}\n{combined_neg}"
+                    )
+                consumers.append(f"Neg{bad_name}")
 
         if write_receipt:
             now_utc = datetime.now(timezone.utc)

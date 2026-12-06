@@ -1049,3 +1049,340 @@ def eval_guarded_proof(proof: GuardedProof) -> GuardedProofResult:
             (diag,),
         )
     raise OplaxError(f"Unsupported GuardedProof node: {proof!r}")
+
+
+def to_observation_envelope(
+    obj: (
+        ChiDiagnostics
+        | BCFailureWitness
+        | GuardedProofResult
+        | RelSpan
+        | ChiSquare
+        | GuardedProof
+        | Mapping[str, Any]
+    ),
+    *,
+    name: str = "oplax_history",
+    stratum: str = "S1",
+    lean_anchors: Sequence[str] | None = None,
+):
+    """Project ``RelSpan``, ``ChiDiagnostics``, ``BCFailureWitness``, or ``GuardedProof`` onto ``daoli-obs-v1``."""
+    from fractions import Fraction
+    from .alignment_bus import (
+        OVERALL_CERTIFICATION,
+        SCHEMA_VERSION,
+        UnfoldingObservationEnvelope,
+        build_op14_payload,
+        format_exact_rational,
+        sanitize_no_floats,
+    )
+
+    loci: list[dict[str, Any]] = []
+    couplings: list[dict[str, Any]] = []
+    step_relation: list[dict[str, Any]] = []
+    support_flows: list[dict[str, Any]] = []
+    missing_observations: list[dict[str, Any]] = []
+    metrics: dict[str, str] = {}
+    findings: list[dict[str, Any]] = []
+    anchors: list[str] = [
+        "Becoming.OplaxHistory.chi_bijective_iff_bc_all",
+        "Becoming.DoubleKernel.guarded_interchange",
+    ]
+    verdict = "PASS_IN_FINITE_WINDOW"
+    captured = False
+
+    def _from_chi_diag(diag: ChiDiagnostics, *, seam_leak_note: str | None = None) -> None:
+        nonlocal verdict, captured
+        ok = diag.is_bijective and diag.f_image_is_pullback and diag.universal_bc_holds and seam_leak_note is None
+        verdict = "PASS_IN_FINITE_WINDOW" if ok else "OBSTRUCTED"
+        captured = not ok
+        metrics["domain_size"] = format_exact_rational(diag.domain_size)
+        metrics["codomain_size"] = format_exact_rational(diag.codomain_size)
+        metrics["is_injective"] = format_exact_rational(1 if diag.is_injective else 0)
+        metrics["is_surjective"] = format_exact_rational(1 if diag.is_surjective else 0)
+        metrics["is_bijective"] = format_exact_rational(1 if diag.is_bijective else 0)
+        metrics["f_image_is_pullback"] = format_exact_rational(1 if diag.f_image_is_pullback else 0)
+        metrics["universal_bc_holds"] = format_exact_rational(1 if diag.universal_bc_holds else 0)
+        metrics["empty_family_vacuously_bijective"] = format_exact_rational(
+            1 if diag.empty_family_vacuously_bijective else 0
+        )
+        loci.extend([
+            {
+                "id": "assembled_pullback_F_HK",
+                "kind": "span_carrier",
+                "attrs": {"size": diag.domain_size, "label": diag.label},
+                "allowed": ["chi_step"] + (["chi_inv"] if ok else []),
+                "blocked": [] if ok else ["chi_inv"],
+            },
+            {
+                "id": "macro_pullback_FH_FK",
+                "kind": "span_carrier",
+                "attrs": {"size": diag.codomain_size},
+                "allowed": ["chi_step"] + (["chi_inv"] if ok else []),
+                "blocked": [] if ok else ["chi_inv"],
+            },
+        ])
+        couplings.append({
+            "observer": "macro_pullback_FH_FK",
+            "observed": "assembled_pullback_F_HK",
+            "fiber_map": [
+                ["is_bijective", diag.is_bijective],
+                ["universal_bc_holds", diag.universal_bc_holds],
+            ],
+            "disturbance": [] if ok else [["seam_obstruction", True]],
+        })
+        if diag.collision_witness is not None:
+            missing_observations.append({
+                "kind": "chi_relational_collapse",
+                "u1": str(diag.collision_witness[0]),
+                "u2": str(diag.collision_witness[1]),
+                "image": f"({diag.collision_witness[2].fst},{diag.collision_witness[2].snd})",
+            })
+        if diag.emergent_witness is not None:
+            missing_observations.append({
+                "kind": "emergent_cross_seam_history",
+                "element": f"({diag.emergent_witness.fst},{diag.emergent_witness.snd})",
+            })
+        if diag.bc_failure is not None:
+            metrics["bc_failure_left_size"] = format_exact_rational(diag.bc_failure.left_size)
+            metrics["bc_failure_right_size"] = format_exact_rational(diag.bc_failure.right_size)
+            missing_observations.append({
+                "kind": "bc_failure_witness",
+                "family_label": diag.bc_failure.family_label,
+                "fiber_v": str(diag.bc_failure.fiber_v),
+                "reason": diag.bc_failure.reason,
+            })
+        if seam_leak_note is not None:
+            missing_observations.append({
+                "kind": "unguarded_chi_inv_seam_leak",
+                "detail": seam_leak_note,
+            })
+        step_relation.append({
+            "step_id": f"chi_diag:{diag.label}",
+            "verb": "check_oplax_chi",
+            "actor_locus": "assembled_pullback_F_HK",
+            "target_locus": "macro_pullback_FH_FK",
+            "preconditions_checked": ["chi_bijective", "f_image_is_pullback", "universal_bc_holds"],
+            "couplings_activated": [["macro_pullback_FH_FK", "assembled_pullback_F_HK"]],
+            "support_delta": [["carrier_gap", format_exact_rational(diag.codomain_size - diag.domain_size)]],
+            "outcome_status": "APPLIED" if ok else "BLOCKED_PRECONDITION",
+        })
+        findings.append({
+            "label": diag.label,
+            "ok": ok,
+            "is_bijective": diag.is_bijective,
+            "f_image_is_pullback": diag.f_image_is_pullback,
+            "universal_bc_holds": diag.universal_bc_holds,
+            "seam_leak_note": seam_leak_note,
+        })
+
+    if isinstance(obj, ChiDiagnostics):
+        _from_chi_diag(obj)
+    elif isinstance(obj, ChiSquare):
+        _from_chi_diag(analyze_chi_square(obj))
+    elif isinstance(obj, BCFailureWitness):
+        verdict = "OBSTRUCTED"
+        captured = True
+        metrics["bc_failure_left_size"] = format_exact_rational(obj.left_size)
+        metrics["bc_failure_right_size"] = format_exact_rational(obj.right_size)
+        loci.append({
+            "id": f"bc_fiber:{obj.fiber_v}",
+            "kind": "beck_chevalley_fiber",
+            "attrs": {"family_label": obj.family_label, "left_size": obj.left_size, "right_size": obj.right_size},
+            "allowed": [],
+            "blocked": ["chi_inv"],
+        })
+        missing_observations.append({
+            "kind": "bc_failure_witness",
+            "family_label": obj.family_label,
+            "fiber_v": str(obj.fiber_v),
+            "reason": obj.reason,
+        })
+        step_relation.append({
+            "step_id": f"bc_failure:{obj.family_label}",
+            "verb": "check_bc_for_family",
+            "actor_locus": f"bc_fiber:{obj.fiber_v}",
+            "target_locus": "macro_pullback_FH_FK",
+            "preconditions_checked": ["bc_bijectivity"],
+            "couplings_activated": [],
+            "support_delta": [["fiber_size_delta", format_exact_rational(obj.right_size - obj.left_size)]],
+            "outcome_status": "BLOCKED_PRECONDITION",
+        })
+        findings.append({
+            "kind": "bc_failure",
+            "family_label": obj.family_label,
+            "fiber_v": str(obj.fiber_v),
+            "reason": obj.reason,
+        })
+    elif isinstance(obj, RelSpan):
+        verdict = "UNDECIDED"
+        captured = False
+        metrics["left_dom_size"] = format_exact_rational(len(obj.left_dom))
+        metrics["carrier_size"] = format_exact_rational(len(obj.carrier))
+        metrics["right_dom_size"] = format_exact_rational(len(obj.right_dom))
+        loci.extend([
+            {"id": f"span:{obj.name or 'span'}:left", "kind": "domain", "attrs": {"size": len(obj.left_dom)}, "allowed": ["compose"], "blocked": []},
+            {"id": f"span:{obj.name or 'span'}:carrier", "kind": "span_carrier", "attrs": {"size": len(obj.carrier)}, "allowed": ["compose"], "blocked": []},
+            {"id": f"span:{obj.name or 'span'}:right", "kind": "domain", "attrs": {"size": len(obj.right_dom)}, "allowed": ["compose"], "blocked": []},
+        ])
+        couplings.extend([
+            {"observer": f"span:{obj.name or 'span'}:left", "observed": f"span:{obj.name or 'span'}:carrier", "fiber_map": [["endpoint", "left"]], "disturbance": []},
+            {"observer": f"span:{obj.name or 'span'}:right", "observed": f"span:{obj.name or 'span'}:carrier", "fiber_map": [["endpoint", "right"]], "disturbance": []},
+        ])
+        step_relation.append({
+            "step_id": f"rel_span:{obj.name or 'span'}",
+            "verb": "inspect_rel_span",
+            "actor_locus": f"span:{obj.name or 'span'}:left",
+            "target_locus": f"span:{obj.name or 'span'}:right",
+            "preconditions_checked": [],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": "UNDECIDED",
+        })
+        findings.append({"kind": "rel_span", "name": obj.name, "carrier_size": len(obj.carrier)})
+    elif isinstance(obj, GuardedProofResult):
+        verdict = "PASS_IN_FINITE_WINDOW"
+        captured = False
+        metrics["src_carrier_size"] = format_exact_rational(len(obj.span_hom.src.carrier))
+        metrics["tgt_carrier_size"] = format_exact_rational(len(obj.span_hom.tgt.carrier))
+        metrics["verified_bc_guards"] = format_exact_rational(len(obj.verified_bc_guards))
+        loci.append({
+            "id": "guarded_proof_hom",
+            "kind": "span_morphism",
+            "attrs": {
+                "src_size": len(obj.span_hom.src.carrier),
+                "tgt_size": len(obj.span_hom.tgt.carrier),
+                "verified_bc_guards": len(obj.verified_bc_guards),
+            },
+            "allowed": ["guarded_interchange"],
+            "blocked": [],
+        })
+        step_relation.append({
+            "step_id": "guarded_proof",
+            "verb": "eval_guarded_proof",
+            "actor_locus": "guarded_proof_hom",
+            "target_locus": "guarded_proof_hom",
+            "preconditions_checked": ["bij_cert_and_universal_bc"],
+            "couplings_activated": [],
+            "support_delta": [],
+            "outcome_status": "APPLIED",
+        })
+        findings.append({
+            "kind": "guarded_proof_result",
+            "verified_bc_guards": len(obj.verified_bc_guards),
+        })
+    elif isinstance(obj, (ReflProof, TransProof, SeqCong, ParCong, AssembleCong, ParSeqDistLR, ParSeqDistRL, ChiStep, ChiInv)):
+        try:
+            res = eval_guarded_proof(obj)
+        except GuardedInterchangeError as exc:
+            if exc.diagnostics is not None:
+                _from_chi_diag(exc.diagnostics, seam_leak_note=str(exc))
+            else:
+                verdict = "OBSTRUCTED"
+                captured = True
+                missing_observations.append({"kind": "unguarded_chi_inv_seam_leak", "detail": str(exc)})
+                loci.append({
+                    "id": "unguarded_chi_inv",
+                    "kind": "span_morphism",
+                    "attrs": {},
+                    "allowed": [],
+                    "blocked": ["chi_inv"],
+                })
+                step_relation.append({
+                    "step_id": "guarded_proof",
+                    "verb": "eval_guarded_proof",
+                    "actor_locus": "unguarded_chi_inv",
+                    "target_locus": "macro_pullback",
+                    "preconditions_checked": ["bij_cert_and_universal_bc"],
+                    "couplings_activated": [],
+                    "support_delta": [],
+                    "outcome_status": "BLOCKED_PRECONDITION",
+                })
+                findings.append({"kind": "guarded_proof_error", "detail": str(exc)})
+        else:
+            return to_observation_envelope(res, name=name, stratum=stratum, lean_anchors=lean_anchors)
+    elif isinstance(obj, Mapping):
+        if "diagnostics" in obj and isinstance(obj["diagnostics"], ChiDiagnostics):
+            _from_chi_diag(obj["diagnostics"])
+        elif "span_h" in obj and "span_k" in obj:
+            sh = obj["span_h"]
+            sk = obj["span_k"]
+            h_span = sh if isinstance(sh, RelSpan) else RelSpan.create(
+                sh["left_dom"], sh["right_dom"], sh["carrier"], sh["left"], sh["right"], name=str(sh.get("name", "H"))
+            )
+            k_span = sk if isinstance(sk, RelSpan) else RelSpan.create(
+                sk["left_dom"], sk["right_dom"], sk["carrier"], sk["left"], sk["right"], name=str(sk.get("name", "K"))
+            )
+            fun = obj.get("functor")
+            if isinstance(fun, SpanFunctor):
+                fn_obj = fun
+            elif isinstance(fun, Mapping):
+                fkind = fun.get("kind", "identity")
+                if fkind == "identity":
+                    fn_obj = identity_functor()
+                elif fkind == "collapse_unit":
+                    fn_obj = collapse_nonempty_functor(str(fun.get("name", "CollapseUnit")))
+                elif fkind == "product_const":
+                    fn_obj = product_with_const_functor(tuple(fun["tags"]), name=str(fun.get("name", "ProdConst")))
+                else:
+                    raise OplaxError(f"Unsupported functor kind {fkind!r}")
+            else:
+                fn_obj = identity_functor()
+            _from_chi_diag(analyze_chi(fn_obj, h_span, k_span))
+        else:
+            raise OplaxError("Unsupported mapping for oplax_history.to_observation_envelope")
+    else:
+        raise OplaxError(f"Unsupported oplax_history input type {type(obj).__name__}")
+
+    if not metrics:
+        metrics["checked"] = format_exact_rational(Fraction(1))
+
+    unfolding_state = {
+        "state_id": name,
+        "loci": loci,
+        "couplings": couplings,
+        "step_relation": step_relation,
+        "support_flows": support_flows,
+        "missing_observations": missing_observations,
+    }
+    if lean_anchors is not None:
+        eff_anchors = list(dict.fromkeys(str(a) for a in lean_anchors))
+    elif stratum in ("S3", "U"):
+        eff_anchors = []
+    else:
+        eff_anchors = list(dict.fromkeys(anchors))
+
+    op14_payload = build_op14_payload(
+        stratum=stratum,
+        unfolding_state=unfolding_state,
+        lean_anchors=eff_anchors,
+        verb="check_oplax_seam",
+        preconditions_hold=(verdict != "OBSTRUCTED"),
+        expected_step_admissible=(verdict != "OBSTRUCTED"),
+        mutated_loci=[],
+        observed_locus="_obs_seam_external",
+        captured=captured,
+    )
+    return UnfoldingObservationEnvelope(
+        schema=SCHEMA_VERSION,
+        source_module="oplax_history",
+        stratum=stratum,
+        verdict=verdict,
+        overall_certification=OVERALL_CERTIFICATION,
+        unfolding_state=unfolding_state,
+        op14_payload=op14_payload,
+        exact_rat_metrics=metrics,
+        lean_anchors=eff_anchors,
+        diagnostics=sanitize_no_floats(
+            {
+                "name": name,
+                "summary": f"Oplax history / Beck-Chevalley seam check: {verdict}",
+                "findings": findings,
+                "rule2_boundary": (
+                    "Exact finite-set categorical check on supplied spans/functors; "
+                    "empirical alignment pipelines must justify their finite abstraction."
+                ),
+            },
+            "oplax_history.diagnostics",
+        ),
+    )

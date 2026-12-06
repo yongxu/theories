@@ -199,7 +199,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "0419657bcd22cf3e618d215c5049cd338729fbf52880206d85f975b33c52dfb2",
+      "sha256": "a144d4511c27cc1703e9e3ddeada6b2324c9d100937f5f199027f11985f616ce",
       "declarations": []
     },
     {
@@ -247,7 +247,7 @@
         "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
         "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc"
+      "sha256": "f3175793e106f2fe54ebd146dcc3f0dd192a1fb5071d15e24c7dfbffc8b0241f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
@@ -265,7 +265,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2f2049aed624812136cebae88f079d7c6386b5d49a641a23056015dfc049031a"
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

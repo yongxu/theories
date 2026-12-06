@@ -140,7 +140,7 @@
         "EvolutionaryWay.evolutionary_firewall2_selection_never_entails_unrestricted",
         "EvolutionaryWay.evolutionary_way_core_master_theorem"
       ],
-      "sha256": "e1547ff34d2039f358df561e48acebcdc84ff3652308a3e93ce8c19529f87f14"
+      "sha256": "63f3572c131da2ec4e57e844d23a841e796157f262ba2d1520d2fb7c56a3721a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/EvolutionaryWayDynamics.lean",
@@ -161,7 +161,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/evolutionary-way-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4"
+      "sha256": "e231186bd68f00035b626c04cfc272100067bcd97ce8fccc3adcd40061f4878b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way/check_evolutionary_way.py",

@@ -1,4 +1,5 @@
 import Becoming.Kernel.Modal
+import Becoming.Recurrence
 import Becoming.Interdependence
 import Becoming.Boundaries
 import Becoming.BoundedSignificance
@@ -107,43 +108,25 @@ open ConstructiveSynthesis.ReflectiveCapture
 
 /-! ## §0. Deterministic Orbits and Formal `LivingDance` -/
 
-/-- Deterministic step iteration. -/
-def detOrbit {S : Type} (step : S → S) (s₀ : S) : Nat → S
-  | 0 => s₀
-  | t + 1 => step (detOrbit step s₀ t)
+/-- Deterministic step iteration (folded onto `Becoming.Law.orbit`). -/
+abbrev detOrbit {S : Type} (step : S → S) (s₀ : S) : Nat → S :=
+  Becoming.Law.orbit step s₀
 
-/-- Deterministic single-action transition process. -/
-def detProcess {S : Type} (step : S → S) : Process S Unit :=
-  ⟨fun s _ t => t = step s⟩
+/-- Deterministic single-action transition process (folded onto `Becoming.Law.process`). -/
+abbrev detProcess {S : Type} (step : S → S) : Process S Unit :=
+  Becoming.Law.process step
 
 theorem det_orbit_shift {S : Type} (step : S → S) (s₀ : S) :
-    ∀ t : Nat, detOrbit step (step s₀) t = detOrbit step s₀ (t + 1)
-  | 0 => rfl
-  | k + 1 => congrArg step (det_orbit_shift step s₀ k)
+    ∀ t : Nat, detOrbit step (step s₀) t = detOrbit step s₀ (t + 1) :=
+  fun t => (Becoming.Law.orbit_shift step s₀ t).symm
 
 theorem det_orbit_add {S : Type} (step : S → S) (s₀ : S) (t : Nat) :
-    ∀ m : Nat, detOrbit step (detOrbit step s₀ t) m = detOrbit step s₀ (t + m)
-  | 0 => rfl
-  | k + 1 => congrArg step (det_orbit_add step s₀ t k)
+    ∀ m : Nat, detOrbit step (detOrbit step s₀ t) m = detOrbit step s₀ (t + m) :=
+  fun m => (Becoming.Law.orbit_add step s₀ t m).symm
 
 theorem reach_det_iff_orbit {S : Type} (step : S → S) (s₀ s : S) :
-    Reach (detProcess step) s₀ s ↔ ∃ t : Nat, detOrbit step s₀ t = s := by
-  constructor
-  · intro ⟨as, hTr⟩
-    induction hTr with
-    | nil _ => exact ⟨0, rfl⟩
-    | cons hStep _ ih =>
-      obtain ⟨t, ht⟩ := ih
-      refine ⟨t + 1, ?_⟩
-      rw [← det_orbit_shift]
-      have hEq : step _ = _ := hStep.symm
-      rw [hEq]
-      exact ht
-  · intro ⟨t, ht⟩
-    cases ht
-    induction t with
-    | zero => exact Reach.refl (detProcess step) s₀
-    | succ _ ih => exact Reach.trans ih (Reach.of_step (a := ()) rfl)
+    Reach (detProcess step) s₀ s ↔ ∃ t : Nat, detOrbit step s₀ t = s :=
+  Becoming.Branching.law_reach_iff (next := step) (x := s₀) (t := s)
 
 /-- **Formal definition of "stable yet ever-changing, like dancing" (`LivingDance`):**
 1. **Dynamic stability (`Viability.Kernel`)**: every reachable state remains viable;
