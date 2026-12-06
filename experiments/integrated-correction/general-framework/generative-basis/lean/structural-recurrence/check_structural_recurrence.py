@@ -42,10 +42,14 @@ SCOPE = (
     "reverse breaks, bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal "
     "(local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, "
     "open_unfolding_constructive_witness, OpenDynamicalNexus, and "
-    "dynamical_nexus_with_unfolding_not_entails_towardLife), plus the Four Structural Laws of the "
+    "dynamical_nexus_with_unfolding_not_entails_towardLife), the Four Structural Laws of the "
     "4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, "
     "stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and "
-    "external_orientation_asymmetry_and_writeback_law)), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, "
+    "external_orientation_asymmetry_and_writeback_law), the NX2 Grand Unification welding Bipolar Persistence "
+    "to the GenerativeViability two-wall feasibility cone (bipolarConeFeasible_iff_all_fibers_viable, "
+    "bipolarCone_exact_reserve_threshold_iff, bipolarConeFeasible_excludes_both_walls, "
+    "bipolarConeWeb_all_diverse_iff_cone_feasible, bipolarCone_sweet_spot_interior_and_recurrence, and "
+    "bipolarCone_either_wall_breaks_all_carrier_recurrence), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, "
     "core_preserves_gfp_viability, twoWay_seat_core_is_intrinsic_role, zero-Quot.sound "
     "BoolEquiv/canonRep, constructive diverseReinstantiation_iff_unceasing_and_unfrozen, "
     "ContinuedClasses split/merge/reidentify bridges, and WhatLasts whole-role loops in time). "
@@ -155,6 +159,7 @@ def _discover_core_sources() -> dict[str, Path]:
     src_map: dict[str, Path] = {}
     src_roots = [
         LEAN_ROOT / "becoming",
+        LEAN_ROOT / "generative-viability",
         LEAN_ROOT / "deeper",
         LEAN_ROOT / "inquiry-root",
         LEAN_ROOT / "inquiry-root" / "sufficiency",

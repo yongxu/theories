@@ -1540,6 +1540,48 @@
       "receipt": "continuous-concept-emergence/continuous-concept-emergence-verification.json",
       "checker": "continuous-concept-emergence/check_continuous_concept_emergence.py",
       "tamper_test": "continuous-concept-emergence/test_continuous_concept_emergence_tampers.py"
+    },
+    {
+      "module": "AlignmentLimits",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "alignment-theoretical-limits-open-map-incompleteness-and-human-ai-ecology-co-alignment",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "alignment-limits/AlignmentLimits.lean",
+      "receipt": "alignment-limits/alignment-limits-verification.json",
+      "checker": "alignment-limits/check_alignment_limits.py",
+      "tamper_test": "alignment-limits/test_alignment_limits_tampers.py"
+    },
+    {
+      "module": "QuantumFrontierFoundations",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "relaxed-pbr-aqft-modular-flow-observer-crossed-products-and-quantitative-firewall-envelopes",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+      "receipt": "quantum-frontier-foundations/quantum-frontier-foundations-verification.json",
+      "checker": "quantum-frontier-foundations/check_quantum_frontier_foundations.py",
+      "tamper_test": "quantum-frontier-foundations/test_quantum_frontier_foundations_tampers.py"
+    },
+    {
+      "module": "BipolarOpenTower",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "four-layer-bipolar-open-tower-group-slice-degeneration-approximate-seat-tube-and-four-wall-unified-cone",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "bipolar-open-tower/BipolarOpenTower.lean",
+      "receipt": "bipolar-open-tower/bipolar-open-tower-verification.json",
+      "checker": "bipolar-open-tower/check_bipolar_open_tower.py",
+      "tamper_test": "bipolar-open-tower/test_bipolar_open_tower_tampers.py"
     }
   ]
 }

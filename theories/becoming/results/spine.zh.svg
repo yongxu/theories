@@ -113,7 +113,7 @@
 <text x="772" y="827.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
 <text x="728.6" y="928.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">认知、</text>
 <text x="728.6" y="947.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">学习与检验</text>
-<text x="728.6" y="964.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">209 项结果 · 章内使用 250</text>
+<text x="728.6" y="964.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">209 项结果 · 章内使用 251</text>
 <text x="728.6" y="981.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">147 个模块中 23 个在文法上</text>
 <circle cx="686.5" cy="1026" r="51.3" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="686.5" y="1033.9" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
@@ -219,7 +219,7 @@
 <text x="506" y="1372.9" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1390.9" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
 <text x="506" y="1408.9" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1426.9" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1994 条这样的边中有</text>
+<text x="506" y="1426.9" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1995 条这样的边中有</text>
 <text x="506" y="1444.9" font-size="14" text-anchor="start" fill="#1c1917">1018 条，所引的都是 Lean 文件）；这项检查</text>
 <text x="506" y="1462.9" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
 <line x1="470" y1="1479.9" x2="496" y2="1479.9" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>

@@ -22,6 +22,17 @@
 
 > 没错！请把这些在整个project中补齐 - 如果有形式化的工作，先把它们做完
 
+### Message 5 (`2026-12-07T01:39:18+07:00`) — Auditing remaining gaps
+
+> 那现在还缺什么吗？
+
+### Message 6 (`2026-12-07T01:46:26+07:00`) — Grand unification directive (`NX2` first, then 5 missing glyphs)
+
+> 往数学深处做减法大统一（硬核 理 ⊢）：把双极守生律直接焊接到 GenerativeViability 的双墙可行锥，推出统一母定理与精确 iff 边界（并避开 SR3 正在改的文件）。
+> 这个最重要
+>
+> 1 & 2 都搞定再考虑3
+
 ## AI context (not Ren's words)
 
 - Following Ren's 4 messages on 7 December 2026, Rows `SR2` (addendum) & `NX1` formalize the 4-pair dynamical nexus (`物↔子 · 动↔生 · 位↔命 · 灵↔神` → `同位异命`), external `愿` (`向〔生〕`), and the **Four Unified Structural Laws of the $4 \times 2$ Matrix** across the entire project while keeping `THEWAY.md` verbatim untouched:
@@ -37,3 +48,4 @@
     3. *交叉对角律* (`cross_diagonal_no_exhaustive_certification_or_readout`)
     4. *八字不推愿、愿却改写八字未来地形* (`external_orientation_asymmetry_and_writeback_law`)
   - Registered canonically in Schema-2 record `theories/becoming/results/records/structural-recurrence-and-dynamical-nexus-laws.{json,md}` and integrated across `CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS{.zh}.md`, `ONE-PAGE{.zh}.md`, `START-HERE{.zh}.md` §5, and board row `NX1`.
+  - **Row `NX2` Grand Unification (`GenerativeViability` Two-Wall Cone ↔ Bipolar Persistence, `0` axioms):** Welded `GenerativeViability.Core.{worstTotalBurden, fiberHeadroom, FiberViable, boundary_sweet_spot_sandwich}` directly onto `StructuralRecurrence.DiverseReinstantiation` via `BipolarConeFeasible`, `LeftWallBreached`, `RightWallBreached`, and `bipolarConeWeb` — establishing the exact `iff` threshold theorems (`bipolarConeFeasible_iff_all_fibers_viable`, `bipolarCone_exact_reserve_threshold_iff`, `bipolarConeWeb_all_diverse_iff_cone_feasible`, `bipolarCone_sweet_spot_interior_and_recurrence`, `bipolarCone_either_wall_breaks_all_carrier_recurrence`) without touching any files in active `SR3` worktrees.

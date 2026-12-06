@@ -604,3 +604,18 @@ roots = ["ContinuousConceptEmergence"]
 name = "WorldModelLanguage"
 srcDir = "world-model-language"
 roots = ["WorldModelLanguage"]
+
+[[lean_lib]]
+name = "AlignmentLimits"
+srcDir = "alignment-limits"
+roots = ["AlignmentLimits"]
+
+[[lean_lib]]
+name = "QuantumFrontierFoundations"
+srcDir = "quantum-frontier-foundations"
+roots = ["QuantumFrontierFoundations"]
+
+[[lean_lib]]
+name = "BipolarOpenTower"
+srcDir = "bipolar-open-tower"
+roots = ["BipolarOpenTower"]
