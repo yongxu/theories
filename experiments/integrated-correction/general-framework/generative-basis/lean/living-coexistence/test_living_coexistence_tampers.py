@@ -35,20 +35,24 @@ WALLS = {
     "fake_c1_relabel_bypass": (
         """OpenFrontier.AsymmetricZhige.c1WidenedTemptation 2 0 1 < 2""",
         """intro hlt
+  unfold BadClaim at hlt
   have hEq := (fake_relabel_c1_leaves_temptation_unchanged 2 1 0.5).1
   rw [hEq] at hlt
   norm_num at hlt""",
-        """norm_num""",
-        r"norm_num",
+        """unfold BadClaim
+  linarith""",
+        r"linarith",
     ),
     "mechanical_horizon_bypass": (
         """preAsymmetryCustodyHorizon 1 1 1 2 1 1 < OpenFrontier.AsymmetricZhige.asymmetryHorizon 1 1 2 1""",
         """intro hlt
+  unfold BadClaim at hlt
   have hWide := (pre_asymmetry_custody_strictly_widens_horizon
     (cap := 1) (s_dep := 1) (s_custody := 1) (g₀ := 2) (θ_dep := 1) (θ_cust := 1)
     (by norm_num) (by norm_num) (by norm_num)).1
   linarith""",
-        """linarith""",
+        """unfold BadClaim
+  linarith""",
         r"linarith",
     ),
 }

@@ -66,12 +66,12 @@ temptation and `zhigeReopenDeltaCrit` invariant (`EXP-2` `Z5`). -/
 theorem fake_relabel_c1_leaves_temptation_unchanged
     (g α γ : ℝ) :
     OpenFrontier.AsymmetricZhige.c1WidenedTemptation g 0 α = g ∧
-    OverlappingBoundaries.StoppingConflictDynamics.zhigeReopenDeltaCrit
+    OverlappingBoundaries.zhigeReopenDeltaCrit
       (OpenFrontier.AsymmetricZhige.c1WidenedTemptation g 0 α) γ =
-      OverlappingBoundaries.StoppingConflictDynamics.zhigeReopenDeltaCrit g γ := by
+      OverlappingBoundaries.zhigeReopenDeltaCrit g γ := by
   have hg : OpenFrontier.AsymmetricZhige.c1WidenedTemptation g 0 α = g := by
     unfold OpenFrontier.AsymmetricZhige.c1WidenedTemptation
-      OpenFrontier.AsymmetricZhige.effectiveTemptation
+      OverlappingBoundaries.effectiveTemptation
     ring
   exact ⟨hg, by rw [hg]⟩
 
@@ -84,24 +84,24 @@ theorem orthogonal_c1_reopens_zhige_threshold
     (hNarrowFail : W.δ * (1 - W.γ) < (1 - W.δ) * W.g)
     (hWideReopen : OpenFrontier.AsymmetricZhige.c1WidenedTemptation W.g c₁Bonus α ≤ W.δ * (1 - W.γ)) :
     let g_wide := OpenFrontier.AsymmetricZhige.c1WidenedTemptation W.g c₁Bonus α
-    let specNarrow : OverlappingBoundaries.GuardedCommons2Spec :=
+    let specNarrow : ConstructiveSynthesis.APS.GuardedCommons2Spec :=
       { δ := W.δ, hδ0 := W.hδ0, hδ1 := W.hδ1, γ := W.γ, hγ0 := W.hγ0, hγ1 := W.hγ1,
         g := W.g, hg := W.hg, l := W.l, hgl := W.hgl }
-    let specWide : OverlappingBoundaries.GuardedCommons2Spec :=
+    let specWide : ConstructiveSynthesis.APS.GuardedCommons2Spec :=
       { δ := W.δ, hδ0 := W.hδ0, hδ1 := W.hδ1, γ := W.γ, hγ0 := W.hγ0, hγ1 := W.hγ1,
         g := g_wide, hg := hEffPos, l := W.l,
         hgl := by
           change OpenFrontier.AsymmetricZhige.c1WidenedTemptation W.g c₁Bonus α ≤ W.l
           unfold OpenFrontier.AsymmetricZhige.c1WidenedTemptation
-            OpenFrontier.AsymmetricZhige.effectiveTemptation
+            OverlappingBoundaries.effectiveTemptation
           have hmul : 0 ≤ α * c₁Bonus := mul_nonneg (le_of_lt hα) (le_of_lt hc₁)
           linarith [W.hgl, hmul] }
-    OverlappingBoundaries.StoppingConflictDynamics.zhigeReopenDeltaCrit g_wide W.γ <
-      OverlappingBoundaries.StoppingConflictDynamics.zhigeReopenDeltaCrit W.g W.γ ∧
-    OverlappingBoundaries.gc2CoopVec specNarrow ∉
-      ConstructiveSynthesis.APS.SelfGenSet (OverlappingBoundaries.gc2Game specNarrow) 1 ∧
-    OverlappingBoundaries.gc2CoopVec specWide ∈
-      ConstructiveSynthesis.APS.SelfGenSet (OverlappingBoundaries.gc2Game specWide) 1 := by
+    OverlappingBoundaries.zhigeReopenDeltaCrit g_wide W.γ <
+      OverlappingBoundaries.zhigeReopenDeltaCrit W.g W.γ ∧
+    ConstructiveSynthesis.APS.gc2CoopVec specNarrow ∉
+      ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game specNarrow) 1 ∧
+    ConstructiveSynthesis.APS.gc2CoopVec specWide ∈
+      ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game specWide) 1 := by
   obtain ⟨hCritLt, _, _, _, _, hNarrowOut, hWideCoop, _⟩ :=
     OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold
       W c₁Bonus α hc₁ hα hEffPos hNarrowFail hWideReopen
@@ -135,7 +135,7 @@ theorem above_custodial_horizon_not_entails_weak_survival
       (cap := cap + θ_cust * s_custody) (τ := τ) (k := k)
       hCapCust hg₀ hs hAboveCustody
       floor R₀ Y dBase dPred cPred hFloorPos hPredOver
-      mOut hOutlay hNoRet without law hInd Target hHolds hCounter
+      mOut hOutlay hNoRet (Pos := Pos) (l := l) without law hInd Target hHolds hCounter
   exact ⟨hGainPos, hNotEntails⟩
 
 end LivingCoexistence

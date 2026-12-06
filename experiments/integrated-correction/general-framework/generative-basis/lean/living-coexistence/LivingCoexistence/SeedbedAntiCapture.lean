@@ -2,7 +2,6 @@ import Becoming.Kernel.Modal
 import Becoming.ClosedCapture
 import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
-import ScopeOrderFormation.EndogenousOrder
 import TransitionEscape.Core
 import HumanAICoLearning.Core
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
@@ -10,8 +9,8 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 /-!
 # Seedbed Escape & Anti-Capture Coexistence (`LivingCoexistence.SeedbedAntiCapture`)
 
-Phase 1 (`L1`, `0` axioms, pure `Init` + `Becoming.*` + `ScopeOrderFormation` +
-`TransitionEscape` + `HumanAICoLearning` + `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`).
+Phase 1 (`L1`, `0` axioms, pure `Init` + `Becoming.*` + `TransitionEscape` + `HumanAICoLearning` +
+`ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`).
 Companions `experiments/seedbed-escape-lab/` (`EXP-1`).
 
 Structural bridges proved here:
@@ -126,11 +125,11 @@ theorem narrow_internal_survival_not_entails_downstream_survival
     ¬ (∀ c' v', law c' v' → Target c' v') := by
   intro law Target
   have hInd : Becoming.EvaluativeIndependence.Independent law :=
-    Becoming.EvaluativeIndependence.independent_of_dynamics (fun c => c.InternalLive s)
+    Becoming.EvaluativeIndependence.independent_of_dynamics (fun (c : SeedbedChannel S Pub Priv) => c.InternalLive s)
   have hFail : ¬ Target ch true := by
     change ¬ ch.DownstreamLive s
     exact hDownFail
-  exact ⟨hInd, hInd.cannot_entail_dep hInt hFail⟩
+  exact ⟨hInd, hInd.cannot_entail_dep (v := false) hInt hFail⟩
 
 /-- Model-world non-entailment (`验 ⊭`): every sound finite-prefix Boolean refuter passes an
 infiltrating trajectory `tBad` whenever `tBad` shares its `T`-prefix with a safe trajectory
@@ -154,11 +153,11 @@ theorem staged_seedbed_and_revocable_scaffold_open_future
     (sc : HumanAICoLearning.Core.EducationScaffold S A C B)
     (hOpen : ConstructiveSynthesis.ReflectiveCapture.OpenFuture sc.baseProc sc.targets sc.s₀)
     (hKern : Becoming.Viability.Kernel sc.baseProc sc.indepGuard sc.s₀)
-    (hRevocable : ∀ c, Generative.Reach sc.coupledProc sc.c₀ c →
-      ∃ c_ret, Generative.Reach sc.coupledProc c c_ret ∧
-        Generative.Reach sc.baseProc sc.s₀ (sc.proj c_ret) ∧
-        ∀ u, Generative.Reach sc.baseProc (sc.proj c_ret) u →
-          ∃ c_u, Generative.Reach sc.coupledProc c_ret c_u ∧ sc.proj c_u = u) :
+    (hRevocable : ∀ c, Becoming.Reach sc.coupledProc sc.c₀ c →
+      ∃ c_ret, Becoming.Reach sc.coupledProc c c_ret ∧
+        Becoming.Reach sc.baseProc sc.s₀ (sc.proj c_ret) ∧
+        ∀ u, Becoming.Reach sc.baseProc (sc.proj c_ret) u →
+          ∃ c_u, Becoming.Reach sc.coupledProc c_ret c_u ∧ sc.proj c_u = u) :
     ConstructiveSynthesis.ReflectiveCapture.OpenFuture
       (TransitionEscape.stagedLadderProcess L) (TransitionEscape.ladderTargets L)
       (TransitionEscape.ladderInit L) ∧

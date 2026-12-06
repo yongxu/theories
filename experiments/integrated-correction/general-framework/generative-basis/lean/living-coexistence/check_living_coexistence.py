@@ -341,18 +341,141 @@ def check_frozen(evidence: dict) -> None:
     )
 
 
+def resolve_cache_root() -> Path:
+    if (LEAN_ROOT / ".lake").exists():
+        return LEAN_ROOT
+    repo_root = LEAN_ROOT.parents[4]
+    common_git = Path(checked(["git", "rev-parse", "--git-common-dir"], cwd=repo_root).strip()).resolve()
+    candidate = common_git.parent / LEAN_ROOT.relative_to(repo_root)
+    if (candidate / ".lake").exists():
+        return candidate
+    return LEAN_ROOT
+
+
 def lean_context(build: Path) -> tuple[str, dict[str, str]]:
+    cache_root = resolve_cache_root()
     toolchain = (LEAN_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
     env = dict(os.environ)
     env.pop("LEAN_PATH", None)
     env["LEAN_NUM_THREADS"] = "1"
     env["BECOMING_LEAN_SLOTS"] = "1"
-    manifest = json.loads((LEAN_ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
-    packages = LEAN_ROOT / manifest["packagesDir"]
-    libraries = [LEAN_ROOT, *(packages / dep["name"] for dep in manifest["packages"])]
+    manifest = json.loads((cache_root / "lake-manifest.json").read_text(encoding="utf-8"))
+    packages = cache_root / manifest["packagesDir"]
+    libraries = [cache_root, *(packages / dep["name"] for dep in manifest["packages"])]
     env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *(p / ".lake/build/lib/lean" for p in libraries)]))
     prefix = checked(["lean", "+" + toolchain, "--print-prefix"], cwd=LEAN_ROOT).strip()
     return str(Path(prefix) / "bin/lean"), env
+
+
+def _discover_module_sources() -> dict[str, Path]:
+    src_map: dict[str, Path] = {}
+    for p in LEAN_ROOT.rglob("*.lean"):
+        parts = p.relative_to(LEAN_ROOT).parts
+        if parts[0].startswith(".") or "checks" in parts[0]:
+            continue
+        for idx, part in enumerate(parts):
+            if part and part[0].isupper():
+                src_map[".".join(parts[idx:]).removesuffix(".lean")] = p
+                break
+    return src_map
+
+
+def prebuild_missing_deps(build: Path, context: tuple[str, dict[str, str]]) -> None:
+    cache_lib = resolve_cache_root() / ".lake/build/lib/lean"
+    modal_olean = cache_lib / "Becoming/Kernel/Modal.olean"
+    cutoff = (modal_olean.stat().st_mtime - 600.0) if modal_olean.is_file() else 0.0
+    src_map = _discover_module_sources()
+    deps: dict[str, list[str]] = {}
+
+    def parse_deps(mod: str) -> None:
+        if mod in deps or mod.startswith(("Init", "Std", "Lean", "Mathlib")):
+            return
+        src = (HERE / relative(mod)) if mod in EXPECTED else src_map.get(mod)
+        if src is None:
+            deps[mod] = []
+            return
+        stripped = strip_comments_lexical(src.read_text(encoding="utf-8"))
+        imps = [
+            imp.replace("«", "").replace("»", "")
+            for imp in re.findall(r"\bimport\s+(?:all\s+)?([\w.«»]+)", stripped)
+        ]
+        deps[mod] = [i for i in imps if not i.startswith(("Init", "Std", "Lean", "Mathlib"))]
+        for imp in deps[mod]:
+            parse_deps(imp)
+
+    for mod in EXPECTED:
+        parse_deps(mod)
+
+    need: dict[str, bool] = {}
+    missing: list[tuple[str, Path]] = []
+
+    def compute_need(mod: str) -> bool:
+        if mod in need:
+            return need[mod]
+        child_flags = [compute_need(dep) for dep in deps.get(mod, [])]
+        if mod in EXPECTED:
+            need[mod] = True
+            return True
+        ol = cache_lib / relative(mod).with_suffix(".olean")
+        stale_self = not ol.is_file()
+        if not stale_self and cutoff and ol.stat().st_mtime < cutoff:
+            if "Becoming.Kernel.PredicateIteration" in deps.get(mod, []):
+                stale_self = True
+            else:
+                raw = ol.read_bytes()
+                if b"PredicateIteration" in raw and b"Kernel" not in raw:
+                    stale_self = True
+        res = stale_self or any(child_flags)
+        need[mod] = res
+        if res:
+            src = src_map.get(mod)
+            require(src is not None, f"missing Lean source for stale/absent dependency: {mod}")
+            missing.append((mod, src))
+        return res
+
+    for mod in EXPECTED:
+        compute_need(mod)
+
+    deps_cache = Path(tempfile.gettempdir()) / "ss1-living-coexistence-deps-v1"
+    deps_cache.mkdir(parents=True, exist_ok=True)
+    skip_symlink = {mod for mod, _ in missing} | {"Becoming.PredicateIteration"}
+    touched_roots = {mod.split(".")[0] for mod, _ in missing}
+    for top_pkg in sorted(touched_roots):
+        src_pkg_dir = cache_lib / top_pkg
+        if src_pkg_dir.is_dir():
+            for existing_olean in src_pkg_dir.rglob("*.olean"):
+                rel = existing_olean.relative_to(cache_lib)
+                mod_name = ".".join(rel.with_suffix("").parts)
+                if mod_name in skip_symlink:
+                    continue
+                target = build / rel
+                if not target.exists():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.symlink_to(existing_olean)
+
+    binary, env = context
+    for mod, src in missing:
+        rel_olean = relative(mod).with_suffix(".olean")
+        dst = build / relative(mod)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        out_olean = build / rel_olean
+        cached_ol = deps_cache / rel_olean
+        if cached_ol.is_file() and cached_ol.stat().st_mtime >= src.stat().st_mtime:
+            if not out_olean.exists():
+                out_olean.symlink_to(cached_ol)
+            continue
+        dst.write_bytes(src.read_bytes())
+        print(f"Prebuilding dependency {mod}...", file=sys.stderr, flush=True)
+        proc = subprocess.run(
+            [binary, "-j1", "-o", str(rel_olean), str(relative(mod))],
+            cwd=build,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        require(proc.returncode == 0, f"dep {mod} exited {proc.returncode}:\n{proc.stdout}{proc.stderr}")
+        cached_ol.parent.mkdir(parents=True, exist_ok=True)
+        cached_ol.write_bytes(out_olean.read_bytes())
 
 
 def lean(context: tuple[str, dict[str, str]], build: Path, *args: object) -> subprocess.CompletedProcess[str]:
@@ -394,6 +517,15 @@ def audit_environment(
             name, kind, axiom_text = fields
             axioms = sorted(axiom_text.split(",")) if axiom_text else []
             allowed = set() if mod in ZERO_AXIOM_MODULES else STANDARD_AXIOMS
+            is_compiler_inj_eq = (
+                mod in ZERO_AXIOM_MODULES
+                and name not in declarations[mod]
+                and kind == "theorem"
+                and name.endswith(".mk.injEq")
+                and declarations[mod].get(name.removesuffix(".mk.injEq")) in {"structure", "inductive"}
+            )
+            if is_compiler_inj_eq:
+                allowed = {"propext"}
             require(set(axioms) <= allowed, f"disallowed axioms: {name}: {axioms}")
             group = entry["authored"] if name in declarations[mod] else entry["other_constants"]
             require(name not in group, f"duplicate audit entry: {name}")
@@ -445,6 +577,7 @@ def compile_and_audit(build: Path, context: tuple[str, dict[str, str]]) -> dict:
             "authored": {},
             "other_constants": {},
         }
+    prebuild_missing_deps(build, context)
     for mod in EXPECTED:
         path = relative(mod)
         print(f"Building {mod}...", file=sys.stderr, flush=True)
