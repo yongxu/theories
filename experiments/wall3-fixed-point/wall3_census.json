@@ -5,7 +5,7 @@
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
   "periphery_manifest_module_count": 123,
-  "becoming_dir_total_lean_files": 610,
+  "becoming_dir_total_lean_files": 611,
   "totals": {
     "censused_lean_modules": 97,
     "wall3_internal_modules": 83,
@@ -14,7 +14,7 @@
     "total_type_constructors": 330,
     "total_relations_and_operators": 2511,
     "total_theorems": 4381,
-    "dependency_edges": 962,
+    "dependency_edges": 963,
     "duplicate_clusters": 5,
     "daoli_wasm_crates": 13
   },
@@ -45,7 +45,7 @@
       "relations_and_operators": 866,
       "theorems": 1989,
       "lake_roots_count": 15,
-      "becoming_dir_total_lean_files": 610
+      "becoming_dir_total_lean_files": 611
     },
     {
       "package": "Becoming",
@@ -10964,9 +10964,9 @@
     {
       "module": "Becoming",
       "path": "becoming/Becoming.lean",
-      "sha256": "0d364306b2a08e0ee2e5e3e9fe7d135d333333ea42a742e684042f9e1ae1b7a5",
-      "bytes": 553435,
-      "lines": 5911,
+      "sha256": "ef0447017ddf4757d23c4c7ebcdf48a7a6fc8d32c0ca02629cffc4d2da760a6c",
+      "bytes": 553463,
+      "lines": 5912,
       "imports": [
         "Becoming.Grammar",
         "Becoming.GrammarReadings",
@@ -11022,6 +11022,7 @@
         "Becoming.Stuttering",
         "Becoming.Reordering",
         "Becoming.IdleRemoval",
+        "Becoming.OneEndWhateverOrder",
         "Becoming.OrderNormal",
         "Becoming.OneStep",
         "Becoming.Weighted",
@@ -11078,6 +11079,7 @@
         "Becoming.Units",
         "Becoming.Imbalance",
         "Becoming.Continuity",
+        "Becoming.GaleNetwork",
         "Becoming.Continuation",
         "Becoming.RenewalFlow",
         "Becoming.Admission",
@@ -11527,7 +11529,6 @@
         "Becoming.Soundness",
         "Becoming.DivisionAcrossConditions",
         "Becoming.StandpointReports",
-        "Becoming.OneEndWhateverOrder",
         "Becoming.SinkTriangleFirings",
         "Becoming.NamesLostInATotal",
         "Becoming.TwoCycles",
@@ -29346,6 +29347,10 @@
     },
     {
       "from": "Becoming",
+      "to": "Becoming.OneEndWhateverOrder"
+    },
+    {
+      "from": "Becoming",
       "to": "Becoming.OrderNormal"
     },
     {
@@ -29567,6 +29572,10 @@
     {
       "from": "Becoming",
       "to": "Becoming.Continuity"
+    },
+    {
+      "from": "Becoming",
+      "to": "Becoming.GaleNetwork"
     },
     {
       "from": "Becoming",
@@ -31363,10 +31372,6 @@
     {
       "from": "Becoming",
       "to": "Becoming.StandpointReports"
-    },
-    {
-      "from": "Becoming",
-      "to": "Becoming.OneEndWhateverOrder"
     },
     {
       "from": "Becoming",
