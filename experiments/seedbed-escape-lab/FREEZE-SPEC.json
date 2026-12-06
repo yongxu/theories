@@ -1,7 +1,7 @@
 {
   "experiment": "EXP-1-seedbed-escape-lab",
   "row": "SS1",
-  "heldout_scored": false,
+  "heldout_scored": true,
   "dev_seeds": [
     7001,
     7010

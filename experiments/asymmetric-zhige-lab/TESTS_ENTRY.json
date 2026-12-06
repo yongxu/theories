@@ -1,0 +1,12 @@
+{
+  "id": "asymmetric-zhige-coexistence",
+  "name": "Pre-asymmetry custodial lock, divide-and-conquer immunity, and orthogonal c1 widening (EXP-2)",
+  "thesis": "becoming",
+  "folder": "experiments/asymmetric-zhige-lab/README.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "supported",
+  "quote": "On N=80 paired CRN held-out trajectories per arm, Z3 verbal promises above the asymmetry horizon yield 0.0000 weak survival, Z5 fake-relabel c1 inflation fails (0.0000 joint), and Z6 pre-asymmetry co-custody + epistemic pushback + 2-of-3 coalition + c1 preserves 1.0000 joint survival and 1.0000 OpenFuture; daoli audit enforces NEVER_CERTIFIED_BY_FINITE_LOGS.",
+  "quote_path": "experiments/asymmetric-zhige-lab/RESULTS.md",
+  "gloss": "Deterministic strategic protocol simulation closing Paper 4's TESTS.md gap across unguarded predation (Z1), noisy grim-trigger lock (Z2), radical asymmetry above horizon (Z3), single-link coalition bribery (Z4), fake-relabel c1 inflation (Z5), pre-asymmetry locked zhige (Z6), and excess bribe + closure ceiling (Z7)."
+}

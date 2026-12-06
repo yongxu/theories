@@ -2,7 +2,7 @@
   "experiment": "EXP-2-asymmetric-zhige-lab",
   "row": "SS1",
   "paper_4_closure": "papers/stopping-conflict-zhige/README.md",
-  "heldout_scored": false,
+  "heldout_scored": true,
   "dev_seeds": [
     8001,
     8010
