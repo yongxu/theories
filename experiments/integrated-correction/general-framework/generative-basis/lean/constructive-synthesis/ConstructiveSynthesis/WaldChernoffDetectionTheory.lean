@@ -1,4 +1,5 @@
 import FreeEnergyReals
+import ProbabilityCore.FiniteProbKrylov
 import ObservationalChannels.ObservationalFidelity
 import ConstructiveSynthesis.VilleSupermartingale
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -148,61 +149,39 @@ theorem maxActionKL_eq_zero_iff {Act Obs : Type} [Fintype Act] [Nonempty Act] [F
     exact Finset.sup'_le Finset.univ_nonempty (actionKL P₁ P₀) fun a _ =>
       le_of_eq ((actionKL_eq_zero_iff P₁ P₀ hAC a).mpr (h a))
 
-/-- Bernoulli weight function on `Bool` with `true ↦ p`, `false ↦ 1 - p`. -/
-def bernWeight (p : ℝ) (b : Bool) : ℝ :=
-  if b then p else 1 - p
+/-- Bernoulli weight function on `Bool` with `true ↦ p`, `false ↦ 1 - p` (re-exported from `ProbabilityCore`). -/
+abbrev bernWeight : ℝ → Bool → ℝ :=
+  ProbabilityCore.bernWeight
 
-theorem bernWeight_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) :
-    0 ≤ bernWeight p b := by
-  cases b <;> simp [bernWeight] <;> linarith
+abbrev bernWeight_nonneg {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) :
+    0 ≤ bernWeight p b :=
+  ProbabilityCore.bernWeight_nonneg hp0 hp1 b
 
-theorem sum_bernWeight (p : ℝ) : ∑ b : Bool, bernWeight p b = 1 := by
-  simp [bernWeight]
+abbrev sum_bernWeight (p : ℝ) : ∑ b : Bool, bernWeight p b = 1 :=
+  ProbabilityCore.sum_bernWeight p
 
-/-- Binary KL divergence `d(p ‖ q)` defined via `Becoming.FreeEnergy.divergence` on `Bool`. -/
-noncomputable def binaryKL (p q : ℝ) : ℝ :=
-  Becoming.FreeEnergy.divergence Finset.univ (bernWeight p) (bernWeight q)
+/-- Binary KL divergence `d(p ‖ q)` (re-exported from `ProbabilityCore`). -/
+noncomputable abbrev binaryKL : ℝ → ℝ → ℝ :=
+  ProbabilityCore.binaryKL
 
-/-- Expanded difference-of-logs form of `binaryKL`. -/
-theorem binaryKL_eq_sub (p q : ℝ) :
+/-- Expanded difference-of-logs form of `binaryKL` (re-exported from `ProbabilityCore`). -/
+abbrev binaryKL_eq_sub (p q : ℝ) :
     binaryKL p q =
-      p * (Real.log p - Real.log q) + (1 - p) * (Real.log (1 - p) - Real.log (1 - q)) := by
-  unfold binaryKL Becoming.FreeEnergy.divergence ProbabilityCore.klDiv
-  simp [bernWeight]
+      p * (Real.log p - Real.log q) + (1 - p) * (Real.log (1 - p) - Real.log (1 - q)) :=
+  ProbabilityCore.binaryKL_eq_sub p q
 
 /-- On support (`q = 0 → p = 0` and `q = 1 → p = 1`), `binaryKL` equals the textbook
-    `p * log (p / q) + (1 - p) * log ((1 - p) / (1 - q))` formula. -/
-theorem binaryKL_eq_log_div {p q : ℝ} (h0 : q = 0 → p = 0) (h1 : q = 1 → p = 1) :
-    binaryKL p q = p * Real.log (p / q) + (1 - p) * Real.log ((1 - p) / (1 - q)) := by
-  rw [binaryKL_eq_sub]
-  have t1 : p * (Real.log p - Real.log q) = p * Real.log (p / q) := by
-    by_cases hp : p = 0
-    · simp [hp]
-    · have hq : q ≠ 0 := fun hq0 => hp (h0 hq0)
-      rw [Real.log_div hp hq]
-  have t2 : (1 - p) * (Real.log (1 - p) - Real.log (1 - q)) =
-      (1 - p) * Real.log ((1 - p) / (1 - q)) := by
-    by_cases hp : 1 - p = 0
-    · simp [hp]
-    · have hq : 1 - q ≠ 0 := fun hq0 => hp (by have := h1 (by linarith); linarith)
-      rw [Real.log_div hp hq]
-  rw [t1, t2]
+    `p * log (p / q) + (1 - p) * log ((1 - p) / (1 - q))` formula (re-exported from `ProbabilityCore`). -/
+abbrev binaryKL_eq_log_div {p q : ℝ} (h0 : q = 0 → p = 0) (h1 : q = 1 → p = 1) :
+    binaryKL p q = p * Real.log (p / q) + (1 - p) * Real.log ((1 - p) / (1 - q)) :=
+  ProbabilityCore.binaryKL_eq_log_div h0 h1
 
-/-- Binary KL divergence is nonnegative on `[0, 1]` under support absolute continuity. -/
-theorem binaryKL_nonneg {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+/-- Binary KL divergence is nonnegative on `[0, 1]` under support absolute continuity
+    (re-exported from `ProbabilityCore`). -/
+abbrev binaryKL_nonneg {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (h0 : q = 0 → p = 0) (h1 : q = 1 → p = 1) :
-    0 ≤ binaryKL p q := by
-  refine Becoming.FreeEnergy.divergence_nonneg Finset.univ (bernWeight p) (bernWeight q)
-    (fun b _ => bernWeight_nonneg hp0 hp1 b) (sum_bernWeight p)
-    (fun b _ => bernWeight_nonneg hq0 hq1 b) (sum_bernWeight q) ?_
-  intro b _ hb
-  cases b
-  · simp only [bernWeight, Bool.false_eq_true, ↓reduceIte] at hb ⊢
-    have hqeq : q = 1 := by linarith
-    have hpeq : p = 1 := h1 hqeq
-    linarith
-  · simp only [bernWeight, ↓reduceIte] at hb ⊢
-    exact h0 hb
+    0 ≤ binaryKL p q :=
+  ProbabilityCore.binaryKL_nonneg hp0 hp1 hq0 hq1 h0 h1
 
 /-- Binary KL divergence is strictly positive whenever `p ≠ q` on the interior support. -/
 theorem binaryKL_pos_of_ne {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 < q) (hq1 : q < 1)
@@ -217,12 +196,12 @@ theorem binaryKL_pos_of_ne {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 
     (fun b _ => bernWeight_nonneg hq0.le hq1.le b) (sum_bernWeight q)
     (fun b _ hb => by
       cases b
-      · simp only [bernWeight, Bool.false_eq_true, ↓reduceIte] at hb
+      · simp only [bernWeight, ProbabilityCore.bernWeight, Bool.false_eq_true, ↓reduceIte] at hb
         linarith
-      · simp only [bernWeight, ↓reduceIte] at hb
+      · simp only [bernWeight, ProbabilityCore.bernWeight, ↓reduceIte] at hb
         linarith)
   have hsame := hiff.mp heq.symm true (Finset.mem_univ true)
-  simp only [bernWeight, ↓reduceIte] at hsame
+  simp only [bernWeight, ProbabilityCore.bernWeight, ↓reduceIte] at hsame
   exact hne hsame
 
 /-- Elementary algebraic monotonicity in the second argument: for `0 < q₁ ≤ q₂ ≤ p ≤ 1`,
