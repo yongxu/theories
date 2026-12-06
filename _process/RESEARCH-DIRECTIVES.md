@@ -1,5 +1,7 @@
 # Research directives and their scope
 
+> **历史阶段汇编（非现行唯一指令，2026-12-06 标注）：** 本文件保留作早期授权与历史指令溯源（含早期“English only”旧注记，已失效）。现行原则、语言使用与方向请以 [`AGENTS.md`](../AGENTS.md) 与 [`DIRECTION.md`](DIRECTION.md) 为准。
+
 > English only. Ren's words stay quoted in their original language. The Chinese summaries that earlier followed many entries are kept in the [Chinese edition](RESEARCH-DIRECTIVES.zh.md) (17 October 2026).
 
 The [scope directory](../GOALS.md) distinguishes project directions, independently authorized sessions and completed routes. What the work is for and the rules sessions work by are in [AGENTS.md](../AGENTS.md). Scope routing does not cancel any authorization.

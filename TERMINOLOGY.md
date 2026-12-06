@@ -11,7 +11,7 @@
 - **现行英文（Working EN）：** **Seeing the Way (`见道`) — Three Registers (`Formal Theory ⊢ · Empirical Contact ▷ · Normative Orientation ∅_dyn`), Two Proved Non-Entailments (`⊭`), One Common Ground (`⇄`)**
 - **现行中文（Working ZH）：** **见道 · 一脉、三域（`理 ⊢` · `用 ▷` · `向〔生〕 ∅_dyn`）、二不推（`验 ⊭` · `独 ⊭`），贯以 `公`（`⇄`）**
 - **Operational Situational-Awareness Loop (non-architectural):** `见理 → 验实 → 立向 ↔ 构用 → 通公`
-- **10-Second Verbal Summary (never merge `理` and `用` formally):** `图（理·用） · 向〔生〕 · 公`
+- **10-Second Verbal Summary（口头简述；形式推演与经验检验仍分开核验）:** `图（理·用） · 向〔生〕 · 公`
 - **Decoupled Dependency Tiers (retiring `Periphery`):** **`Zero-Axiom Core`** (`Init 0-ax` / `零公理核`) vs. **`Extended Domains`** (`Mathlib` / `算析拓域`), orthogonal to compositional role.
 
 | Epistemic Register \ Compositional Role | **`Invariant` (`本`)** | **`Projection` (`影`)** | **`Construction` (`构`)** |
@@ -19,9 +19,9 @@
 | **`Formal Theory` (`理`, `⊢`)** | Relational Core (`素核 ⊢₀`, `Becoming.Kernel.*`, `Init 0-ax`); Operational Core (`算核 ⊢_op`, `OperationalSpace`, `Mathlib`) | Domain & scale models (`L2`, `L3`, `OpenOntology`, `OpenConcern`, `SymbolicFlow`, `OB1`, `EA1–4`, `CFP1–6`, `CB1–4`) | Constructive Methods (`ConstructiveSynthesis` 7 pillars, `GenerativeViability`, `OB2`) |
 | **Non-Entailment 1 — `Model–World Boundary` (`验`, `Finite ⊭ Eternal`)** | *Model ≠ World (`Rule 2`, `PremiseRecognition`)*: sound finite monitors refute or stay undecided (`⊭` eternal satisfaction) | | |
 | **`Empirical Contact` (`用`, `▷`)** | Failure-first ledger (`TESTS.md`) & universal breakage patterns (`tools/daoli.py diagnose`) | Pre-registered **Boundary Trials** (`试界场`, neural & domain labs) + 6D situational awareness (`DAOLI-SA-CONTEXT`) | **Alignment Guard** (`护轨`, `tools/daoli.py`, `guarded-alignment-runtime/`, `daoli-wasm/`) |
-| **Non-Entailment 2 — `Is–Ought Boundary` (`独`, `Dynamics ⊭ Orientation` / `律 ⊭ 义`)** | *Evaluative Independence (`ParamIndep.cannot_entail`)*: dynamics-only laws carry `∅_dyn` arrow into orientation (`normative` entries locked to `lean_anchors == []`) | | |
-| **`Normative Orientation` (`向〔生〕`, `∅_dyn`)** | [`THEWAY.md`](THEWAY.md) (Ren's unedited open ethical essay held beside dynamics across `ParamIndep.not_entails`, zero `lean_anchors` — an open ethical offer, not a theorem or speculative metaphysics) | `生` (keep diverse futures open for life, AI within it) | `计` (count irreversible losses & bearers) · `愿` (non-coercive commitment) |
-| **`Common Ground` (`公`, `⇄`)** | `DaoliNativeKernel` (`L1`, `0-ax`) | `DAOLI-ROSETTA` & `CROSSWALK` (`1,187` entries) | Strict authority order: **`Lean signatures ≻ controlled EN/ZH ≻ minimal glyphs & classical wisdom`** |
+| **Non-Entailment 2 — `Is–Ought Boundary` (`独`, `Dynamics ⊭ Orientation` / `律 ⊭ 义`)** | *Evaluative Independence (`ParamIndep.cannot_entail`)*: dynamics-only laws carry `∅_dyn` arrow into orientation（规范条目在存储中保持 `lean_anchors == []`） | | |
+| **`Normative Orientation` (`向〔生〕`, `∅_dyn`)** | [`THEWAY.md`](THEWAY.md)（公开伦理立场短文，2026-12-06 精炼升级版；2026-11-27 初版归档于 [`_process/history/theway/THEWAY-2026-11-27.md`](_process/history/theway/THEWAY-2026-11-27.md)；与动力学隔着 `ParamIndep.not_entails` 并立，零 `lean_anchors`） | `生` (keep diverse futures open for life, AI within it) | `计` (count irreversible losses & bearers) · `愿` (non-coercive commitment) |
+| **`Common Ground` (`公`, `⇄`)** | `DaoliNativeKernel` (`L1`, `0-ax`) | `DAOLI-ROSETTA` & `CROSSWALK` | 现行核验参考：涉及形式定理断言时以 Lean 签名为准，受控中英与跨传统对照辅之；自然中文开放关系语义编译见 `daoli/semantic_compiler/` |
 
 ---
 
