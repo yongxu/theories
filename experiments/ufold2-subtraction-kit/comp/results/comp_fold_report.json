@@ -27,8 +27,8 @@
     }
   ],
   "dag_verification": {
-    "packages_checked": 101,
-    "lean_files_checked": 1177,
+    "packages_checked": 107,
+    "lean_files_checked": 1208,
     "reverse_cross_layer_edges": 0,
     "scc_cycles": 0
   },

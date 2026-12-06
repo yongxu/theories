@@ -344,7 +344,10 @@ def verify_dual_gluing_ownership(repo_root: Path) -> dict[str, Any]:
     m_src = re.search(r'(?m)^srcDir\s*=\s*"([^"]+)"', dual_block or "")
     require(m_src is not None and m_src.group(1) == "consequence-duality", "DualGluing srcDir mismatch")
 
-    ufold1_text = (repo_root / UFOLD1_ROW_REL).read_text(encoding="utf-8")
+    ufold1_path = repo_root / UFOLD1_ROW_REL
+    if not ufold1_path.exists():
+        ufold1_path = repo_root / "_process/board/closed/UFOLD1.md"
+    ufold1_text = ufold1_path.read_text(encoding="utf-8")
     require("consequence-duality" in ufold1_text, "UFOLD1 row does not list consequence-duality/")
 
     return {

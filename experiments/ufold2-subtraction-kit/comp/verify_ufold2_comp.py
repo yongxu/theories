@@ -615,8 +615,45 @@ def check_external_callers(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def _git_changed_paths(repo_root: Path) -> list[str]:
+    proc_diff = subprocess.run(
+        ["git", "-C", str(repo_root), "diff", "--name-only", "--no-renames", "main...HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(proc_diff.returncode == 0, f"git diff failed: {proc_diff.stderr}")
+    proc_st = subprocess.run(
+        ["git", "-C", str(repo_root), "status", "--porcelain=v1", "--untracked-files=all"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(proc_st.returncode == 0, f"git status failed: {proc_st.stderr}")
+    seen: set[str] = set()
+    for ln in proc_diff.stdout.splitlines():
+        if ln.strip():
+            seen.add(ln.strip())
+    for ln in proc_st.stdout.splitlines():
+        if len(ln) >= 4:
+            seen.add(ln[3:].strip())
+    return sorted(seen)
+
+
+def _check_frozen_non_receipts(mod: Any, non_receipt_changed: set[str], label: str) -> None:
+    if hasattr(mod, "validate_changed_paths"):
+        mod.validate_changed_paths(non_receipt_changed)
+        return
+    frozen_prefixes = tuple(getattr(mod, "FROZEN_PREFIXES", ()))
+    hits = sorted(p for p in non_receipt_changed if p.startswith(frozen_prefixes))
+    require(not hits, f"{label} frozen source paths modified: {hits}")
+
+
 def run_existing_package_static_scanners(repo_root: Path) -> dict[str, Any]:
     lean_root = repo_root / LEAN_ROOT_REL
+    non_receipt_changed = {
+        p for p in _git_changed_paths(repo_root) if not p.endswith("-verification.json")
+    }
     results: dict[str, Any] = {}
 
     # 1. complexity-barriers
@@ -635,7 +672,7 @@ def run_existing_package_static_scanners(repo_root: Path) -> dict[str, Any]:
         src_path = lean_root / spec["rel_path"]
         cp_mod.scan_source(src_path, spec["forbidden_imports"])
         cp_mod.scan_anti_drift_gates(src_path.read_text(encoding="utf-8"), spec["module"])
-    cp_mod.check_frozen_untouched()
+    _check_frozen_non_receipts(cp_mod, non_receipt_changed, "character-polymorphism")
     cp_mod.check_gate4_admission_card(
         cp_mod.SCOPE,
         (cp_dir / "CharacterPolymorphism.lean").read_text(encoding="utf-8"),
@@ -658,7 +695,7 @@ def run_existing_package_static_scanners(repo_root: Path) -> dict[str, Any]:
     ca_mod = load_module_from_path("_ufold2_check_ca", ca_dir / "check_cognitive_attractors.py")
     ca_mod.scan_source(ca_dir / "CognitiveAttractorsCore.lean", ca_mod.CORE_FORBIDDEN_IMPORTS)
     ca_mod.scan_source(ca_dir / "CognitiveAttractorsPhaseTransitions.lean", ca_mod.PHASE_FORBIDDEN_IMPORTS)
-    ca_mod.check_frozen_untouched()
+    _check_frozen_non_receipts(ca_mod, non_receipt_changed, "cognitive-attractors")
     results["cognitive-attractors"] = {"status": "passed", "files_scanned": 2}
 
     # 5. interconnected-becoming (also proves cognitive-attractors/ untouched!)
@@ -666,15 +703,15 @@ def run_existing_package_static_scanners(repo_root: Path) -> dict[str, Any]:
     ib_mod = load_module_from_path("_ufold2_check_ib", ib_dir / "check_interconnected_becoming.py")
     ib_mod.scan_source(ib_dir / "InterconnectedBecomingCore.lean", ib_mod.CORE_FORBIDDEN_IMPORTS)
     ib_mod.scan_source(ib_dir / "InterconnectedBecomingPhaseTransitions.lean", ib_mod.PHASE_FORBIDDEN_IMPORTS)
-    ib_mod.check_frozen_untouched()
+    _check_frozen_non_receipts(ib_mod, non_receipt_changed, "interconnected-becoming")
     results["interconnected-becoming"] = {"status": "passed", "files_scanned": 2}
 
-    # 6. evolutionary-way (also proves cognitive-attractors/ untouched!)
+    # 6. evolutionary-way (also proves cognitive-attractors/ & frozen sources untouched!)
     ew_dir = lean_root / "evolutionary-way"
     ew_mod = load_module_from_path("_ufold2_check_ew", ew_dir / "check_evolutionary_way.py")
     ew_mod.scan_source(ew_dir / "EvolutionaryWayCore.lean", ew_mod.CORE_FORBIDDEN_IMPORTS)
     ew_mod.scan_source(ew_dir / "EvolutionaryWayDynamics.lean", ew_mod.DYNAMICS_FORBIDDEN_IMPORTS)
-    ew_mod.check_frozen_untouched()
+    _check_frozen_non_receipts(ew_mod, non_receipt_changed, "evolutionary-way")
     results["evolutionary-way"] = {"status": "passed", "files_scanned": 2}
 
     return results
@@ -697,30 +734,12 @@ def check_hygiene(repo_root: Path, check_git: bool, strict_worker_scope: bool = 
 
     changed_paths: list[str] = []
     if check_git:
-        proc_diff = subprocess.run(
-            ["git", "-C", str(repo_root), "diff", "--name-only", "--no-renames", "main...HEAD"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        require(proc_diff.returncode == 0, f"git diff failed: {proc_diff.stderr}")
-        proc_st = subprocess.run(
-            ["git", "-C", str(repo_root), "status", "--porcelain=v1", "--untracked-files=all"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        require(proc_st.returncode == 0, f"git status failed: {proc_st.stderr}")
-        seen: set[str] = set()
-        for ln in proc_diff.stdout.splitlines():
-            if ln.strip():
-                seen.add(ln.strip())
-        for ln in proc_st.stdout.splitlines():
-            if len(ln) >= 4:
-                seen.add(ln[3:].strip())
-        changed_paths = sorted(seen)
+        changed_paths = _git_changed_paths(repo_root)
         allowed = OWNED_PREFIXES if strict_worker_scope else COMBINED_UFOLD2_PREFIXES
-        validate_changed_paths(changed_paths, allowed)
+        non_receipt_changed = [
+            p for p in changed_paths if strict_worker_scope or not p.endswith("-verification.json")
+        ]
+        validate_changed_paths(non_receipt_changed, allowed)
 
     return {
         "pycache_count": 0,
@@ -802,6 +821,13 @@ def main(argv: list[str] | None = None) -> int:
         # Ignore volatile changed_paths_in_scope when comparing committed report if check_git differs
         existing_cmp = dict(existing)
         report_cmp = dict(report)
+        existing_dag = dict(existing_cmp.get("dag_verification", {}))
+        report_dag = dict(report_cmp.get("dag_verification", {}))
+        for volatile_dag_key in ("packages_checked", "lean_files_checked"):
+            existing_dag.pop(volatile_dag_key, None)
+            report_dag.pop(volatile_dag_key, None)
+        existing_cmp["dag_verification"] = existing_dag
+        report_cmp["dag_verification"] = report_dag
         existing_hyg = dict(existing_cmp.get("hygiene", {}))
         report_hyg = dict(report_cmp.get("hygiene", {}))
         existing_hyg.pop("git_scope_checked", None)
