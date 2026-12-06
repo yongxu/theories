@@ -156,6 +156,7 @@
         "expected_core_receipt_utc": "20261205T111018.802869Z"
       },
       "tier_b": {
+        "count_mode": "at_least",
         "expected_entries": 121,
         "max_stale_entries": 0,
         "expected_mathlib_entries": 108,

@@ -311,6 +311,7 @@ TESTS = {
     'test_daoli_rosetta': ('theories/becoming/results/wisdom/**', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/daoli/DAOLI-ROSETTA*.md',
                            BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
     'test_fast_check': ('tools/research/fast_check.py',),
+    'test_merge_train': ('tools/research/merge_train.py',),
     'test_foundation_freeze': ('tools/research/lean_receipts.py', '_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
                                BECOMING + '/becoming-verification.json', BECOMING + '/check_becoming.py',
                                LEAN + '/periphery-manifest.json', LEAN + '/lean-architecture.json', LEAN + '/lakefile.toml',
@@ -1563,7 +1564,12 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
     for c in checks:
         if c.name not in chosen:
             continue
-        command = [*c.command, *(('--base', base) if c.name in ('board', 'frozen', 'receipt', 'proof-uses') else ()), *(('--all',) if full and c.name == 'frozen' else ())]
+        command = [
+            *c.command,
+            *(('--base', base) if (c.name in ('board', 'frozen', 'receipt', 'proof-uses')
+                                   or (not full and c.name in ('secrets', 'links') and 'tools/research/research.py' in c.command)) else ()),
+            *(('--all',) if full and c.name == 'frozen' else ()),
+        ]
         env = environment(c, command)
         prior = None if fresh else reusable(c, env, across=not full)
         if prior:

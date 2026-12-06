@@ -113,9 +113,20 @@ class Files:
 
     def __init__(self, root=ROOT, rev=None):
         self.root, self.rev = Path(root), rev
+        self._oids: dict[str, str] = {}
+        self._cache: dict[str, str] | None = None
         if rev:
-            listed = git('ls-tree', '-r', '--name-only', rev, '--', FOLDER, root=root, check=False).split('\n')
-            self.paths = sorted(p[len(FOLDER) + 1:] for p in listed if p.startswith(FOLDER + '/') and p.endswith('.md'))
+            listed = git('ls-tree', '-r', '-z', rev, '--', FOLDER, root=root, check=False).split('\0')
+            for entry in listed:
+                if not entry or '\t' not in entry:
+                    continue
+                meta, path = entry.split('\t', 1)
+                if not (path.startswith(FOLDER + '/') and path.endswith('.md')):
+                    continue
+                parts = meta.split(' ')
+                if len(parts) == 3 and parts[1] == 'blob':
+                    self._oids[path[len(FOLDER) + 1:]] = parts[2]
+            self.paths = sorted(self._oids)
         else:
             base = self.root / FOLDER
             self.paths = sorted(p.relative_to(base).as_posix() for p in base.rglob('*.md')) if base.is_dir() else []
@@ -123,8 +134,43 @@ class Files:
     def exists(self) -> bool:
         return bool(self.paths)
 
+    def _load_all(self) -> None:
+        """Batch-load all revision blobs in one `git cat-file --batch` call instead of one `git show` per file."""
+        if not self._oids:
+            self._cache = {}
+            return
+        unique_oids = list(dict.fromkeys(self._oids.values()))
+        payload = ('\n'.join(unique_oids) + '\n').encode('ascii')
+        proc = subprocess.run(['git', '-C', str(self.root), 'cat-file', '--batch'], input=payload, capture_output=True)
+        if proc.returncode:
+            raise RuntimeError(f'git cat-file --batch: {proc.stderr.decode(errors="replace").strip()}')
+        raw = proc.stdout
+        by_oid: dict[str, str] = {}
+        pos, total = 0, len(raw)
+        while pos < total:
+            nl = raw.find(b'\n', pos)
+            if nl < 0:
+                break
+            header = raw[pos:nl].decode('ascii', 'replace')
+            if header.endswith(' missing'):
+                pos = nl + 1
+                continue
+            parts = header.rsplit(' ', 2)
+            if len(parts) != 3:
+                raise RuntimeError(f'unexpected cat-file header: {header!r}')
+            oid, _kind, size_str = parts
+            size = int(size_str)
+            start = nl + 1
+            by_oid[oid] = raw[start:start + size].decode('utf-8', 'replace')
+            pos = start + size + 1
+        self._cache = {rel: by_oid[oid] for rel, oid in self._oids.items() if oid in by_oid}
+
     def read(self, rel: str) -> str:
         if self.rev:
+            if self._cache is None:
+                self._load_all()
+            if self._cache is not None and rel in self._cache:
+                return self._cache[rel]
             return git('show', f'{self.rev}:{FOLDER}/{rel}', root=self.root)
         return (self.root / FOLDER / rel).read_text(encoding='utf-8')
 
@@ -366,7 +412,7 @@ def heavy_reach(base='main', root=ROOT) -> list[str]:
         return []
     sys.path.insert(0, str(ROOT))
     from tools.research import gate
-    planned = gate.plan(base)
+    planned = gate.plan(base, checks=(gate.BY_NAME['strict'], gate.BY_NAME['proof-uses']))
     return (['strict'] if 'strict' in planned['selected'] else []) + [s['step'] for s in planned['before_the_gate']]
 
 

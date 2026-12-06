@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
+.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push train-status train-run secrets-fast links-fast
 export QUERY
 
 lean-check:
@@ -69,3 +69,16 @@ gate-plan:
 # Before a push (Ren's): the full set, then the push screen from the remote's main (GATE_PUSH_ACK names binaries looked at).
 gate-push:
 	python3 -B tools/research/gate.py push --tip $(or $(TIP),HEAD)
+
+# Automated dropbox merge-train & fast incremental checks (BO4)
+train-status:
+	python3 -B -O tools/research/merge_train.py status
+
+train-run:
+	python3 -B -O tools/research/merge_train.py run --from-queue --auto-render
+
+secrets-fast:
+	python3 -B -O tools/research/research.py secrets --base $(or $(BASE),main)
+
+links-fast:
+	python3 -B -O tools/research/research.py links --base $(or $(BASE),main)
