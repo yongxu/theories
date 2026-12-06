@@ -914,7 +914,7 @@
       "unregistered_lake_dirs": [],
       "unregistered_manifest_dirs": [],
       "manifest_errors": [],
-      "scanned_active_lean_files": 1323,
+      "scanned_active_lean_files": 1326,
       "leftover_lean_shell_imports": [],
       "reverse_cross_layer_edges": [],
       "package_scc_cycles": []
