@@ -1,0 +1,302 @@
+{
+  "schema_version": 2,
+  "id": "quantum-uniqueness-and-post-quantum-obstructions",
+  "title": {
+    "en": "Post-quantum obstructions (LO, IC, dynamical triviality, entropic) and D=3 Bloch-ball uniqueness"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "QuantumUniqueness rules out post-quantum PR-box and boxworld models via Local Orthogonality, depolarized Information Causality, reversible-dynamics collapse, and causal-entropy obstruction, while proving D=3 self-dual EPR Bloch-ball uniqueness across 6 Mathlib modules (227 authored theorems, 114 definitions, 7 types)."
+  },
+  "laws": [
+    {
+      "en": "Local Orthogonality (LO): PR boxes satisfy single-copy LO1 but violate two-copy LO2 cliques, whereas Tsirelson and quantum projective correlations satisfy LO; uniform boxes satisfy static LO+Tsirelson while almost-quantum correlations reveal a static-law separation boundary (prBox_satisfies_lo1, prBox_two_copies_violates_lo2, tsirelson_satisfies_lo2_clique, quantum_projective_satisfies_lo, uniformBox_satisfies_staticLOAndTsirelson, almost_quantum_lo_boundary_firewall).",
+      "declarations": [
+        "QuantumUniqueness.prBox_satisfies_lo1",
+        "QuantumUniqueness.prBox_two_copies_violates_lo2",
+        "QuantumUniqueness.tsirelson_satisfies_lo2_clique",
+        "QuantumUniqueness.quantum_projective_satisfies_lo",
+        "QuantumUniqueness.uniformBox_satisfies_staticLOAndTsirelson",
+        "QuantumUniqueness.almost_quantum_lo_boundary_firewall"
+      ]
+    },
+    {
+      "en": "Information Causality (IC): depolarized van Dam IC holds iff |CHSH| <= 2*sqrt(2) (Tsirelson's bound), PR boxes violate depolarized IC at depth 1, while biased Allcock boxes pass depolarized IC yet exceed Uffink's bound (depolarized_vanDam_ic_iff_tsirelson, depolarized_ic_implies_chsh_le_tsirelson, prBox_violates_depolarized_ic_at_depth_one, allcock_biased_box_passes_depolarized_ic_exceeds_uffink).",
+      "declarations": [
+        "QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson",
+        "QuantumUniqueness.depolarized_ic_implies_chsh_le_tsirelson",
+        "QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one",
+        "QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink"
+      ]
+    },
+    {
+      "en": "Boxworld dynamical triviality vs. quantum entangling dynamics: single gbits have only discrete D4 reversible automorphisms with no continuous path, bipartite gbits have every effect separable and no reversible entangling gate preserving nonlocality, contrasting with unitary Hadamard+CNOT Bell preparation in quantum theory (gbit_revAuto_is_d4, gbit_no_continuous_revAuto_path, gbitBip_every_effect_separable, gbitBip_no_reversible_entangling_gate, quantum_has_reversible_entangling_gate, boxworld_vs_quantum_dynamical_contrast).",
+      "declarations": [
+        "QuantumUniqueness.gbit_revAuto_is_d4",
+        "QuantumUniqueness.gbit_no_continuous_revAuto_path",
+        "QuantumUniqueness.gbitBip_every_effect_separable",
+        "QuantumUniqueness.gbitBip_no_reversible_entangling_gate",
+        "QuantumUniqueness.quantum_has_reversible_entangling_gate",
+        "QuantumUniqueness.boxworld_vs_quantum_dynamical_contrast"
+      ]
+    },
+    {
+      "en": "Entropic obstruction: PR-box pure states exhibit nonzero measurement entropy and contradict consistent causal joint entropy subadditivity, whereas finite-dimensional quantum composites satisfy Reeb-Wolf causal entropy balance (prBox_pure_state_nonzero_measEnt, no_consistent_causal_entropy_on_prBox, prBox_joint_dist_contradiction, quantum_composite_reeb_wolf_balance, quantum_satisfies_causal_entropy_balance).",
+      "declarations": [
+        "QuantumUniqueness.prBox_pure_state_nonzero_measEnt",
+        "QuantumUniqueness.no_consistent_causal_entropy_on_prBox",
+        "QuantumUniqueness.prBox_joint_dist_contradiction",
+        "QuantumUniqueness.quantum_composite_reeb_wolf_balance",
+        "QuantumUniqueness.quantum_satisfies_causal_entropy_balance"
+      ]
+    },
+    {
+      "en": "General D-dimensional Bloch-ball GPTs and D=3 uniqueness: Euclidean Bloch balls are self-dual and pure-state-transitive for D >= 2, while requiring a bipartite self-dual EPR ansatz uniquely forces spatial dimension D = 3 and exhibits D=3 Bell-basis orthonormality and chiral exclusion (ballGPT_self_dual, ballGPT_continuous_reversible_ge_two, selfDual_ballBip_epr_forces_D_eq_three, ballBip_D3_bell_basis_orthonormal, ballBip_D3_chiral_exclusion).",
+      "declarations": [
+        "QuantumUniqueness.ballGPT_self_dual",
+        "QuantumUniqueness.ballGPT_continuous_reversible_ge_two",
+        "QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three",
+        "QuantumUniqueness.ballBip_D3_bell_basis_orthonormal",
+        "QuantumUniqueness.ballBip_D3_chiral_exclusion"
+      ]
+    },
+    {
+      "en": "Root synthesis and boundaries: QuantumUniquenessLaw forces Tsirelson's ceiling, D=3, and gbit separability while ruling out PR-box states, whereas finite empirical prefixes never certify physical adherence and QuantumUniquenessLaw entails no evaluative target (quantumUniquenessLaw_forces_tsirelson_and_dim, quantumUniquenessLaw_forbids_prBox_state, quantum_uniqueness_firewall1_prefix_wall, quantum_uniqueness_open_frontier_wall, quantum_uniqueness_firewall_not_entails, quantum_uniqueness_param_indep_firewall).",
+      "declarations": [
+        "QuantumUniqueness.quantumUniquenessLaw_inhabited",
+        "QuantumUniqueness.quantumUniquenessLaw_forces_tsirelson_and_dim",
+        "QuantumUniqueness.quantumUniquenessLaw_forbids_prBox_state",
+        "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall",
+        "QuantumUniqueness.quantum_uniqueness_open_frontier_wall",
+        "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 QuantumUniqueness package: 227 authored theorems, 114 definitions, and 7 types across 6 standard-Mathlib modules using Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "D=3 uniqueness assumes the Bloch-ball GPT state-space family and bipartite self-dual EPR ansatz; LO/IC/entropy separations assume finite-alphabet no-signaling boxes."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "QuantumUniquenessLaw entails neither Becoming.Unrestricted nor any normative preference.",
+      "witness": "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Static LO+Tsirelson criteria do not separate quantum theory from almost-quantum or uniform post-quantum models, and depolarized IC leaves biased Allcock boxes above Uffink's bound.",
+      "witness": "QuantumUniqueness.almost_quantum_lo_boundary_firewall"
+    },
+    {
+      "kind": "correspondence",
+      "en": "That physical systems satisfy Information Causality, Local Orthogonality, or Bloch-ball tomography is an empirical recognition outside these proofs."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean",
+      "detail": {
+        "en": "allcock_biased_box_passes_depolarized_ic_exceeds_uffink exhibits a biased non-quantum box passing depolarized van Dam IC while violating the quantum Uffink boundary."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean",
+      "detail": {
+        "en": "almost_quantum_lo_boundary_firewall and uniformBox_satisfies_staticLOAndTsirelson demonstrate static LO+Tsirelson failing to isolate quantum correlations."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in quantum-uniqueness-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 6 modules, 227 theorems, 114 definitions, 7 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Shows why post-quantum non-signaling boxes collapse dynamically or fail multi-copy/entropic axioms, and pins finite-dimensional Bloch-ball reconstruction to D = 3."
+  },
+  "next_delta": {
+    "en": "Extend Bloch-ball reconstruction beyond spherical symmetry toward general finite-dimensional C*-Jordan-algebraic postulates."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
+  "aliases": [
+    "QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three",
+    "QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson",
+    "QuantumUniqueness.gbitBip_no_reversible_entangling_gate",
+    "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in quantum_uniqueness_firewall_not_entails."
+      }
+    },
+    {
+      "id": "causal-space-projection-and-complex-necessity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Builds on OperationalSpace base-norm channels and complex-vs-real quantum structure."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "d638089815fecb5211e6c9b05168c9836fc87e0e3eb3c4bbc26cbcb49ac38e2a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.quantumUniquenessLaw_inhabited",
+        "QuantumUniqueness.quantumUniquenessLaw_forces_tsirelson_and_dim",
+        "QuantumUniqueness.quantumUniquenessLaw_forbids_prBox_state",
+        "QuantumUniqueness.quantum_uniqueness_firewall1_prefix_wall",
+        "QuantumUniqueness.quantum_uniqueness_open_frontier_wall",
+        "QuantumUniqueness.quantum_uniqueness_firewall_not_entails"
+      ],
+      "sha256": "8e04e92335723532a23553d8bebf12c44e90eb4ae386818b6835e3ee0a29bf54"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.ballGPT_self_dual",
+        "QuantumUniqueness.ballGPT_continuous_reversible_ge_two",
+        "QuantumUniqueness.selfDual_ballBip_epr_forces_D_eq_three",
+        "QuantumUniqueness.ballBip_D3_bell_basis_orthonormal",
+        "QuantumUniqueness.ballBip_D3_chiral_exclusion"
+      ],
+      "sha256": "24122a1ba1dbbab5a13129f942b138c4f6d8aa4741255f5ac5047344115b53c9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.gbit_revAuto_is_d4",
+        "QuantumUniqueness.gbit_no_continuous_revAuto_path",
+        "QuantumUniqueness.gbitBip_every_effect_separable",
+        "QuantumUniqueness.gbitBip_no_reversible_entangling_gate",
+        "QuantumUniqueness.quantum_has_reversible_entangling_gate",
+        "QuantumUniqueness.boxworld_vs_quantum_dynamical_contrast"
+      ],
+      "sha256": "deb9dfa1d4a3e7a75b4e719d6c60e1aa9e4f6f6d6f284f6f2e5e87a02e8e15ec"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.prBox_pure_state_nonzero_measEnt",
+        "QuantumUniqueness.no_consistent_causal_entropy_on_prBox",
+        "QuantumUniqueness.prBox_joint_dist_contradiction",
+        "QuantumUniqueness.quantum_composite_reeb_wolf_balance",
+        "QuantumUniqueness.quantum_satisfies_causal_entropy_balance"
+      ],
+      "sha256": "1d29aeadeff6b36b4137a9226e6b983549fe67e72bcb668a53f900545e479092"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson",
+        "QuantumUniqueness.depolarized_ic_implies_chsh_le_tsirelson",
+        "QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one",
+        "QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink"
+      ],
+      "sha256": "75f3f334c589308e3381143c01337f98a8e2ee181a39969cb93a2ee23ef7b09b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean",
+      "role": "proof",
+      "declarations": [
+        "QuantumUniqueness.prBox_satisfies_lo1",
+        "QuantumUniqueness.prBox_two_copies_violates_lo2",
+        "QuantumUniqueness.tsirelson_satisfies_lo2_clique",
+        "QuantumUniqueness.quantum_projective_satisfies_lo",
+        "QuantumUniqueness.uniformBox_satisfies_staticLOAndTsirelson",
+        "QuantumUniqueness.almost_quantum_lo_boundary_firewall"
+      ],
+      "sha256": "988475068fe239d3f038acff47dbdda3d144d66de4535a8fb8d34e6ab5c6de6a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "ebb36b910b5425e1987f6f8a7ad5cccd100e31ca8d7bd7e90dcdbe63b4711594"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/check_quantum_uniqueness.py",
+      "role": "integration",
+      "sha256": "c5732abfe935308748584478cc139d9aaa0163f84559c21915ad7b524115e08b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/test_quantum_uniqueness_tampers.py",
+      "role": "provenance",
+      "sha256": "e4dce440de4068eb6a331eb42d96016014287a8e8ed5b90205f07ebd85b8f854"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BlochBallUniqueness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness.BlochBallUniqueness/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness.BoxworldDynamicalTriviality/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness.EntropicObstruction/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness.InformationCausality/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/quantum-uniqueness-verification.json",
+      "sha256_pointer": "/modules/QuantumUniqueness.LocalOrthogonality/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified QuantumUniqueness package from Lean sources and receipt. AI-written."
+    }
+  ]
+}
