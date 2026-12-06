@@ -171,7 +171,7 @@ fn has_valid_reading_metadata(d: &V) -> bool {
         _ => false,
     }
 }
-fn static_check(c: &V) -> Result<()> {
+pub(crate) fn static_check(c: &V) -> Result<()> {
     let ds = c.list("declarations");
     let decl_ids: BTreeSet<&str> = ds.iter().filter_map(|d| d.str("id")).collect();
     for d in ds {
