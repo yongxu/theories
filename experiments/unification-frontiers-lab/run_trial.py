@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic pre-registered boundary trial for Row UF1 (UnificationFrontiers).
 
-Exercises 4 regime families (10 concrete sub-regimes) over pure Python 3 stdlib
-matching the three Lean 4 submodules and Grand Synthesis of UnificationFrontiers:
+Exercises 5 regime families (13 concrete sub-regimes) over pure Python 3 stdlib
+matching the four Lean 4 submodules and Grand Synthesis of UnificationFrontiers:
 
   A. Nonlinear eval-aware deception & unannounced backedge interception:
      1. nonlinear_static_probe_evasion: XOR/parity nonlinear discriminator separates
