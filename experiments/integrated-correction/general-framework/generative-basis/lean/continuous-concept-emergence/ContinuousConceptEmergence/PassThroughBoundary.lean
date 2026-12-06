@@ -220,11 +220,11 @@ theorem pareto_incomparable_scalarization_reversal (pA pB : DualPhasePerformance
     linarith [hDiff α]
 
 /-- `TC1` Stage 1 held-out profile for `Arm0_PlainMLP_HighWD` (`min_ret = 0.6513`, `joint = 1.0000`). -/
-def tc1Arm0Perf : DualPhasePerformance := ⟨6513 / 10000, 1⟩
+noncomputable def tc1Arm0Perf : DualPhasePerformance := ⟨6513 / 10000, 1⟩
 
 /-- `TC1` Stage 1 held-out profile for `Arm3_SplitResidual_GatedRecruit` (`min_ret = 0.9955`,
 `joint = 0.9947`). -/
-def tc1Arm3Perf : DualPhasePerformance := ⟨9955 / 10000, 9947 / 10000⟩
+noncomputable def tc1Arm3Perf : DualPhasePerformance := ⟨9955 / 10000, 9947 / 10000⟩
 
 /-- **Honest `H2_post_shift_retention_and_emergence: DEFEATED` Separation (`tc1_stage1_h2_honest_defeat_separation`):**
 On `TC1` Stage 1's exact held-out measurements:

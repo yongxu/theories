@@ -87,7 +87,7 @@ def firstOrderMean {Ω : Type} [Fintype Ω] {d : ℕ}
   fun i => expectScalar L (fun x => h x * x i)
 
 /-- 2nd-order Stein tensor `E_L[h(x) (x xᵀ - I_d)] ∈ ℝ^{d × d}`. -/
-def secondOrderStein {Ω : Type} [Fintype Ω] {d : ℕ}
+noncomputable def secondOrderStein {Ω : Type} [Fintype Ω] {d : ℕ}
     (L : SymmetricLaw Ω d) (h : (Fin d → ℝ) → ℝ) : Fin d → Fin d → ℝ :=
   fun i j => expectScalar L (fun x => h x * (x i * x j - if i = j then 1 else 0))
 
@@ -194,7 +194,7 @@ noncomputable def wMinusOf {d : ℕ} (u₁ u₂ : Fin d → ℝ) : Fin d → ℝ
   (1 / Real.sqrt 2) • (u₁ - u₂)
 
 /-- Born quadratic nonlinear concept `φ_nl(x) = (1/2) (⟨w₊, x⟩² - ⟨w₋, x⟩²)`. -/
-def quadConcept {d : ℕ} (wPlus wMinus x : Fin d → ℝ) : ℝ :=
+noncomputable def quadConcept {d : ℕ} (wPlus wMinus x : Fin d → ℝ) : ℝ :=
   (1 / 2) * ((eucDot wPlus x) ^ 2 - (eucDot wMinus x) ^ 2)
 
 /-- Matrix transpose `Qᵀ`. -/
@@ -420,7 +420,7 @@ def rademacher3Sample (ω : Bool × (Bool × Bool)) : Fin 3 → ℝ :=
     | _ => signBool ω.2.2
 
 /-- Exact isotropic 3D sign-symmetric Rademacher law (`weight = 1 / 8`). -/
-def rademacher3Law : SymmetricLaw (Bool × (Bool × Bool)) 3 where
+noncomputable def rademacher3Law : SymmetricLaw (Bool × (Bool × Bool)) 3 where
   sample := rademacher3Sample
   weight := fun _ => (1 / 8 : ℝ)
   inv := fun ω => (!ω.1, (!ω.2.1, !ω.2.2))
@@ -529,6 +529,14 @@ theorem rademacher3_stage0_separation_and_degree3_wall {γ γ₃ τ : ℝ} (hγ 
     unfold coneHeadroom
     push_cast
     ring
+  refine ⟨⟨bilinear_first_order_blind rademacher3Law γ basisE0 basisE1,
+      hSteinEq,
+      by rw [hSteinEq, hSpec.2.2.2.1],
+      by rw [hSteinEq]; exact hSpec.2.2.1 basisE2 hNuisOrthP hNuisOrthM⟩,
+    ⟨hCubicMean, hCubicStein.1, fun hTrig => by
+      unfold order2BirthTriggers at hTrig
+      rw [hCubicStein.2] at hTrig
+      linarith⟩,
     ⟨hBenignStein, fun hTrig => by
       unfold order2BirthTriggers at hTrig
       rw [hBenignStein, hFrobZero] at hTrig

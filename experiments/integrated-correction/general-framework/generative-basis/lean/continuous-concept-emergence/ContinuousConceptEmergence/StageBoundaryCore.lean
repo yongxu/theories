@@ -57,7 +57,7 @@ open Becoming.Kernel.Modal
 open Becoming.EvaluativeIndependence
 open Becoming.PremiseRecognition
 
-universe u v w
+universe u v
 
 /-! ## 1. Abstract Oracle-Free History Splitting Interface (`HistorySplitBridge`) -/
 
