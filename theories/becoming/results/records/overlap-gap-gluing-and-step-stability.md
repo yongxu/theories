@@ -64,6 +64,8 @@ Unifies non-gluing parity contexts, 2D Manhattan light cones, classical/quantum 
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Applies Becoming.Unrestricted and Kernel.Modal.ParamIndep in ogp_evaluative_non_entails and ogp_obstruction_cannot_entail_p_ne_np.
 - **formal-reuse**: [universal-process-kernel-and-classicality-separations](universal-process-kernel-and-classicality-separations.md). Uses OperationalSpace.metaethical_firewall_universal in ogp_evaluative_non_entails.
 
+**Used by:** [aesthetic-mirror-deepening-generalized-comma-and-lag](aesthetic-mirror-deepening-generalized-comma-and-lag.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

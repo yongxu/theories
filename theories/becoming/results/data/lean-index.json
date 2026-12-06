@@ -8140,7 +8140,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "RESULTS.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -8300,6 +8302,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
       ],
