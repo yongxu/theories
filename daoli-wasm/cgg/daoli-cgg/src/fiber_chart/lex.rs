@@ -2575,15 +2575,26 @@ fn meta_for_math_op(sym: &str, kind: &str) -> LexTokenMeta {
     }
 }
 
-/// Bounded single-char 6-rule morphology composer (`M1`–`M6`, span `2`).
-pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Option<LexTokenMeta> {
-    let combined = format!("{c0}{c1}");
-    if is_guard1_neutral(&combined) || lookup_unambiguous_head(c0).is_some_and(|h| h.glyph == "令" || h.glyph == "读") {
-        return None;
+fn is_yuan_composable_partner(glyph: &str, atom: &daoli_spec::WenAtomSpec) -> bool {
+    if glyph == "元"
+        || glyph == "如"
+        || glyph == "当"
+        || is_single_char_unmapped_pub(glyph)
+        || atom.forbid_lean_anchors
+        || lookup_unambiguous_head(glyph).is_some_and(|h| matches!(h.glyph, "令" | "读"))
+    {
+        return false;
     }
+    matches!(
+        atom.role,
+        AtomRole::UnfoldingRoot | AtomRole::CarrierRoot | AtomRole::PolarityRoot
+    ) || glyph == "律"
+}
+
+fn compose_m3_morpheme(c0: &str, c1: &str) -> Option<LexTokenMeta> {
     if is_restrictor_glyph(c0) && is_view_glyph(c1) {
-        return Some(LexTokenMeta {
-            glyph: combined,
+        Some(LexTokenMeta {
+            glyph: format!("{c0}{c1}"),
             cat: LexCategory::QuotientRel,
             operator_kind: "QUOTIENT",
             cgg_kind: "QuotPack",
@@ -2605,10 +2616,30 @@ pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Opt
             neutral_verb_ops: false,
             role_frame: None,
             provenance: Some(String::from("wen_morphology_m3")),
-        });
+        })
+    } else {
+        None
+    }
+}
+
+/// Bounded single-char 6-rule morphology composer (`M1`–`M6`, span `2`), plus guarded `元` (`M7`).
+pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Option<LexTokenMeta> {
+    let combined = format!("{c0}{c1}");
+    if is_guard1_neutral(&combined)
+        || lookup_unambiguous_head(c0).is_some_and(|h| h.glyph == "令" || h.glyph == "读")
+        || lookup_unambiguous_head(c1).is_some_and(|h| h.glyph == "令" || h.glyph == "读")
+    {
+        return None;
+    }
+    if let Some(m3) = compose_m3_morpheme(c0, c1) {
+        return Some(m3);
     }
 
-    if overlay.entries.contains_key(c0) || overlay.entries.contains_key(c1) {
+    if overlay.entries.contains_key(c0)
+        || overlay.entries.contains_key(c1)
+        || is_single_char_unmapped_pub(c0)
+        || is_single_char_unmapped_pub(c1)
+    {
         return None;
     }
     let a0 = lookup_wen_atom(c0)?;
@@ -2618,9 +2649,8 @@ pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Opt
     }
 
     // Dual-polarity `元` (`WM1`-`WM7` / `94a37b3a`):
-    // - Prefix `元X` (`元观`/`元选`/`元贯`): top-down lift/reification (requires pass-through `贯`, Wall 4 stratified).
-    // - Suffix `X元` (`词元`/`单元`/`律元`): bottom-up unit condensation (K4.ExactSummary, obstructed by FiberSplit).
-    if c0 == "元" && c1 != "元" {
+    // Only composes with non-connective, non-restrictor, non-`如` conceptual roots.
+    if c0 == "元" && is_yuan_composable_partner(c1, a1) {
         return Some(LexTokenMeta {
             glyph: combined,
             cat: LexCategory::Pred,
@@ -2646,7 +2676,7 @@ pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Opt
             provenance: Some(String::from("wen_morphology_meta_prefix_yuan_x")),
         });
     }
-    if c1 == "元" && c0 != "元" {
+    if c1 == "元" && is_yuan_composable_partner(c0, a0) {
         return Some(LexTokenMeta {
             glyph: combined,
             cat: LexCategory::Carrier,
@@ -3240,7 +3270,32 @@ pub fn tokenize_clause_lattice(
         }
     }
 
-    // 3b. Bounded 6-rule single-character morphological composition (`M1`–`M6`, span 2)
+    // 3b-pre. Guard 1 M3 (`仅/唯/独/偏` + view) MUST bind before general morphology so `元仅观` never hides `仅观`.
+    for i in 0..n.saturating_sub(1) {
+        let j = i + 2;
+        if exact_multi_spans.iter().any(|&(a, b)| a == i && b == j)
+            || protected_spans.iter().any(|&(a, b)| i < b && j > a)
+        {
+            continue;
+        }
+        let c0 = substr_chars(clause, &offsets, i, i + 1);
+        let c1 = substr_chars(clause, &offsets, i + 1, j);
+        let comb = format!("{c0}{c1}");
+        if !is_guard1_neutral(&comb) {
+            if let Some(meta) = compose_m3_morpheme(c0, c1) {
+                edges.push(LatticeEdge {
+                    start: i as u16,
+                    end: j as u16,
+                    byte_span: (offsets[i], offsets[j]),
+                    meta,
+                });
+                protected_spans.push((i, j));
+                exact_multi_spans.push((i, j));
+            }
+        }
+    }
+
+    // 3b. Bounded 6-rule single-character morphological composition (`M1`–`M6`, span 2) + guarded `M7`
     for i in 0..n.saturating_sub(1) {
         let j = i + 2;
         if exact_multi_spans.iter().any(|&(a, b)| a == i && b == j) {

@@ -841,9 +841,10 @@ fn brace_free_semicolon_free_classical_wen_elaborates_verifies_and_guards() {
     let u_err = compile_and_verify("序。\n名 漏读 [读] : 型0 := 命。", None, false).unwrap_err();
     assert!(matches!(u_err, ElabError::Kernel(KernelError::ReadImport)));
 
-    // Independent daoli-goal referee on pure brace-free/semicolon-free classical theorem (without M5.3 构/算)
+    // Independent daoli-goal referee on pure brace-free/semicolon-free classical theorem (without M5.3 构/算),
+    // including non-root brace-free `名 ... 证 确 ...。`, `、` between ctors, and period-free decl boundary.
     let pure_goal = compile_and_verify(
-        "序。\n型 态 曰\n  | 存\n  | 亡。\n名 恒存 : 态 := 态.存。\n律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证\n  入 甲 证甲\n  确 证甲。",
+        "序。\n型 态 曰\n  | 存、\n  | 亡。\n名 恒存 : 态 := 态.存\n名 助证 : DTrue 证 确 DTrue.intro。\n律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证\n  入 甲 证甲\n  确 证甲。",
         None,
         true,
     )

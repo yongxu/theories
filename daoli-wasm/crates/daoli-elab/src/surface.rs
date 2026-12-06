@@ -499,7 +499,10 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                     let c = src[i..].chars().next().unwrap();
                     if c == '.'
                         && i > start
-                        && src[i + 1..].chars().next().is_some_and(is_han)
+                        && src[i + 1..]
+                            .chars()
+                            .next()
+                            .is_some_and(|n| is_han(n) && !matches!(n, '即' | '且' | '或' | '非' | '则'))
                     {
                         i += 1;
                         continue;

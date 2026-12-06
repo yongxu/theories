@@ -15,9 +15,9 @@
 
 ---
 
-## 二、请直接阅读这四篇短文（无删改取自机检典范库）
+## 二、请直接阅读这四篇核心片段（节选自机检典范库；完整含 `序。` 与机检 `律` 全文见对应 `.wen` 原件）
 
-### 篇一 · 《道律篇》（[01_dao_laws.wen](file:///Users/ren/theories/daoli-wasm/examples/wen_living_canon/01_dao_laws.wen)）
+### 篇一 · 《道律篇》（[01_dao_laws.wen](../../daoli-wasm/examples/wen_living_canon/01_dao_laws.wen)）
 ```wen
 愿 生生 : 「凡仅观旧绩者，必自盲于外源，非外察，则闭环耗竭。」。
 读 俗解 : 「只看分数」。
@@ -31,7 +31,7 @@
   | 稳 : S → DBool。
 ```
 
-### 篇二 · 《元贯篇》（[02_yuan_guan.wen](file:///Users/ren/theories/daoli-wasm/examples/wen_living_canon/02_yuan_guan.wen)）
+### 篇二 · 《元贯篇》（[02_yuan_guan.wen](../../daoli-wasm/examples/wen_living_canon/02_yuan_guan.wen)）
 ```wen
 愿 元戒 : 「词元合生，元选必贯。」。
 愿 称戒 : 「称『词元合生』」。
@@ -42,16 +42,17 @@
   | 贯通 : 命。
 ```
 
-### 篇三 · 《造符篇》（[03_open_coinage.wen](file:///Users/ren/theories/daoli-wasm/examples/wen_living_canon/03_open_coinage.wen)）
+### 篇三 · 《造符篇》（[03_open_coinage.wen](../../daoli-wasm/examples/wen_living_canon/03_open_coinage.wen)）
 ```wen
-愿 造符探案 : 「∀ s₁ s₂ : mussel_bed, π(s₁) = π(s₂) ∧ FiberSplit(π, s₁, s₂) → 界盲(π, mussel_bed)。」。
+愿 造符探案 : 「若 mussel_bed 之 π 呈 FiberSplit，则界盲(mussel_bed)。」。
 愿 护界 : 「若实则ought」。
 
-名 π : DNat → DNat := 函 x ⇒ x。
+名 π : DNat → DNat := 函 x => x。
 名 ΔR : DNat := 1。
+名 x_0 : DNat := 0。
 ```
 
-### 篇四 · 《开合篇》（[04_open_operators.wen](file:///Users/ren/theories/daoli-wasm/examples/wen_living_canon/04_open_operators.wen)）
+### 篇四 · 《开合篇》（[04_open_operators.wen](../../daoli-wasm/examples/wen_living_canon/04_open_operators.wen)）
 ```wen
 愿 经纬之向 : 「兆显而疑，守礼而忍，不刚而庸，主客相贯。」。
 读 未决之如 : 「如未兆疑。」。

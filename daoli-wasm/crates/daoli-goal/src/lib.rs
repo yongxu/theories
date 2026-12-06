@@ -134,7 +134,7 @@ impl Dec {
         let (sym, cid) = if prec == 0 { (Sym::Or, 31) } else { (Sym::And, 28) };
         let mut l = self.bin(prec + 1, lps, eps, ctx, si)?; while self.eat_s(sym) { l = Term::app(Term::app(Term::const_simple(cid), l), self.bin(prec + 1, lps, eps, ctx, si)?); } Ok(l)
     }
-    fn can_atom(&self) -> bool { matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证")) || matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und)) }
+    fn can_atom(&self) -> bool { matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类")) || matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und)) }
     fn atom(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>, with_args: bool) -> Result<Term, GoalError> {
         let non_id = if self.eat_id(&["Prop", "命"]) { Some(Term::Sort(Level::Zero)) }
             else if self.eat_id(&["Type"]) { let l = if matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP)) || matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证")) { self.lvl_atom(lps)? } else { Level::Zero }; Some(Term::Sort(Level::succ(l))) }
@@ -176,9 +176,9 @@ impl Dec {
         let mut p_ctx = Vec::new(); let p_terms = self.parse_binders(&lps, &eps, &mut p_ctx, None)?; Ok((name, lps, eps, eff, p_ctx, p_terms))
     }
     fn skip_body(&mut self) -> Result<(), GoalError> {
-        let unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
+        let _unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
         while *self.peek() != Tok::Eof {
-            if d == 0 && (*self.peek() == Tok::S(Sym::Semi) || (unbraced && matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类")))) { break; }
+            if d == 0 && (*self.peek() == Tok::S(Sym::Semi) || matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类"))) { break; }
             match self.bump() { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => d += 1, Tok::S(Sym::RP | Sym::RB | Sym::RS) => { if d == 0 { return Err(syn(self.pos, "unmatched )")); } d -= 1; } _ => {} }
         }
         if d != 0 { return Err(syn(self.pos, "unclosed bracket")); } Ok(())
@@ -225,7 +225,7 @@ impl Dec {
         let braced = if is_struct && self.eat_s(Sym::ColEq) { false } else if self.eat_id(&["where", "曰"]) { false } else { self.exp_s(Sym::LB)?; true };
         let ind_id = self.alloc_id(); let si: SelfInd<'_> = (&name, ind_id, lps.len() as u32, eps.len() as u32); let mut raw = Vec::new();
         if is_struct && *self.peek() != Tok::S(Sym::Pipe) { let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; if braced { while self.eat_s(Sym::Semi) {} self.exp_s(Sym::RB)?; } raw.push((String::from("mk"), fs, None)); }
-        else { while self.eat_s(Sym::Pipe) { let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; let r = if self.eat_s(Sym::Col) { Some(self.expr(&lps, &eps, &mut cc, Some(si))?) } else { None }; raw.push((cn, fs, r)); if braced { self.eat_s(Sym::Semi); } } if braced { self.exp_s(Sym::RB)?; } }
+        else { while self.eat_s(Sym::Pipe) { let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; let r = if self.eat_s(Sym::Col) { Some(self.expr(&lps, &eps, &mut cc, Some(si))?) } else { None }; raw.push((cn, fs, r)); if braced { self.eat_s(Sym::Semi); } else { while self.eat_s(Sym::Dunhao) {} } } if braced { self.exp_s(Sym::RB)?; } }
         let cids: Vec<ConstId> = (0..raw.len()).map(|_| self.alloc_id()).collect(); let rec_id = self.alloc_id(); let (mut ctor_inputs, mut ctor_imps) = (Vec::new(), Vec::new());
         for (ci, (cn, fs, ret_opt)) in raw.iter().enumerate() {
             let mut cty = if let Some(rt) = ret_opt { rt.clone() } else { Term::mk_apps(Term::const_with(ind_id, (0..lps.len() as u32).map(Level::Param).collect(), (0..eps.len() as u32).map(|i| TaintEffect::eff_var(Stratum::S1, i)).collect()), (0..p_terms.len()).map(|p| Term::Var((fs.len() + p_terms.len() - 1 - p) as u32)).collect(), &mut self.budget)? };
@@ -259,7 +259,7 @@ impl Dec {
         if !self.eat_s(Sym::ColEq) && !matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "by" | "证" | "以证")) { return Err(syn(self.pos, "expected ':=' or '证'/'by'")); }
         let (is_root, fval) = if is_thm { self.skip_body()?; (!self.has_more_vals(), None) } else {
             let save = self.pos; self.skip_body()?;
-            if !self.has_more_vals() { (true, None) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { self.exp_s(Sym::LB)?; if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr(&lps, &eps, &mut p_ctx, None)?; self.eat_s(Sym::Semi); if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); e } else { self.expr(&lps, &eps, &mut p_ctx, None)? })) }
+            if !self.has_more_vals() { (true, None) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { let b = self.eat_s(Sym::LB); if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr(&lps, &eps, &mut p_ctx, None)?; self.eat_s(Sym::Semi); if b { if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); } e } else { self.expr(&lps, &eps, &mut p_ctx, None)? })) }
         };
         let mut fval_w = fval.clone().unwrap_or_else(Term::prop);
         for idx in (0..p_terms.len()).rev() {

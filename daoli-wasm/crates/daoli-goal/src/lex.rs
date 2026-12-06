@@ -50,7 +50,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
                 out.push(Tok::Id(String::from("Type"))); out.push(Tok::Num(0)); i += "型0".len(); continue;
             }
             let s = i;
-            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_han(c) { if i > s && matches!(c, '即'|'且'|'或'|'非'|'则') { break; } i += c.len_utf8(); } else if c == '.' && src[i + 1..].chars().next().is_some_and(is_han) { i += 1; } else { break; } } }
+            if is_han(ch) { while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_han(c) { if i > s && matches!(c, '即'|'且'|'或'|'非'|'则') { break; } i += c.len_utf8(); } else if c == '.' && i > s && src[i + 1..].chars().next().is_some_and(|n| is_han(n) && !matches!(n, '即'|'且'|'或'|'非'|'则')) { i += 1; } else { break; } } }
             else { i += ch.len_utf8(); while i < src.len() { let c = src[i..].chars().next().unwrap(); if is_sym_cont(c) || (c == '.' && src[i + 1..].chars().next().is_some_and(is_sym_start)) { i += c.len_utf8(); } else { break; } } }
             match &src[s..i] { "_" => out.push(Tok::S(Sym::Und)), w => out.push(Tok::Id(String::from(w))) }
             continue;

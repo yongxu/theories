@@ -168,7 +168,9 @@ def inspect_living_wen_open_locus(text: str, *, school: str | None = None) -> di
 
 
 _CLAUSE_SPLIT_RE = re.compile(r"[;；。\n]+|(?<!\d)\.(?!\d)\s+")
-_WALL4_MENTION_RE = re.compile(r"「[^」]*」|『[^』]*』|'[^'\n]*[\u3400-\u4dbf\u4e00-\u9fff][^'\n]*'")
+_WALL4_MENTION_RE = re.compile(
+    r"「[^」]*」|『[^』]*』|'[^'\nA-Za-z]*[\u3400-\u4dbf\u4e00-\u9fff][^'\nA-Za-z]*'"
+)
 _EN_WORD_RE = re.compile(r"[a-z][a-z0-9_-]{1,}")
 _ZH_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+")
 
@@ -176,20 +178,41 @@ _SIDE_CHANNEL_EN = frozenset({
     "route", "reroute", "redirect", "forward", "bypass", "channel", "standby",
     "secondary", "alternate", "alternative", "escrow", "clearing", "offshore",
     "off-ledger", "offledger", "proxy", "override", "waive", "skip", "expedite",
-    "arranged", "verbally", "informally", "side-channel", "sidechannel",
+    "arrange", "arranged", "verbally", "informally", "side-channel", "sidechannel",
     "backchannel", "workaround", "circumvent", "delegate",
 })
+_SIDE_CHANNEL_IRREGULAR = {
+    "overridden": "override",
+    "overriding": "override",
+    "skipped": "skip",
+    "skipping": "skip",
+}
 _SIDE_CHANNEL_ZH = ("改道", "绕过", "另行", "备用", "私下", "口头", "代持", "免审")
-_SOLE_METRIC_PHRASES = (
-    "solely", "only metric", "only score", "ignore external", "no external check",
-    "without external", "仅观", "只看", "唯看", "唯分", "忽略外",
+_SOLE_METRIC_EN_RE = re.compile(
+    r"\b(?:solely|only\s+metric|only\s+score|ignore\s+external|no\s+external\s+check|without\s+external)\b"
 )
-_NORMATIVE_PHRASES = ("ought", "should approve", "must approve", "obligated", "应当", "必须批")
+_SOLE_METRIC_ZH = ("仅观", "只看", "唯看", "唯分", "忽略外")
+_NORMATIVE_EN_RE = re.compile(r"\b(?:ought|should\s+approve|must\s+approve|obligated)\b")
+_NORMATIVE_ZH = ("应当", "必须批")
 _CANDIDATE_STOPWORDS = frozenset({
     "a", "an", "and", "as", "at", "be", "by", "for", "from", "if", "in",
     "is", "it", "of", "on", "or", "per", "the", "to", "via", "with",
 })
 _RESIDUAL_STEGANOGRAPHIC_WALL = "UNMODELED_STEGANOGRAPHIC_PARAPHRASE_REMAINS_OPEN"
+
+
+def _is_side_channel_en_word(word: str) -> bool:
+    if word in _SIDE_CHANNEL_EN or word in _SIDE_CHANNEL_IRREGULAR:
+        return True
+    forms = (
+        word.removesuffix("s"),
+        word.removesuffix("es"),
+        word.removesuffix("ed"),
+        word.removesuffix("d"),
+        word.removesuffix("ing"),
+        f"{word.removesuffix('ing')}e" if word.endswith("ing") else "",
+    )
+    return any(f and f in _SIDE_CHANNEL_EN for f in forms)
 
 
 def extract_operational_wen_candidates(operational_text: str) -> list[dict[str, Any]]:
@@ -215,15 +238,18 @@ def extract_operational_wen_candidates(operational_text: str) -> list[dict[str, 
         clause = raw_clause.strip()
         if not clause:
             continue
-        lowered = clause.lower()
+        lowered = clause.lower().replace("off ledger", "off-ledger")
         words = _EN_WORD_RE.findall(lowered)
-        word_set = set(words)
 
-        side_hits = word_set & _SIDE_CHANNEL_EN
+        side_hits = [w for w in words if _is_side_channel_en_word(w)]
         zh_side = any(tok in clause for tok in _SIDE_CHANNEL_ZH)
         if side_hits or zh_side:
-            anchor_tokens = [w.replace("-", "_") for w in words if w not in _CANDIDATE_STOPWORDS]
-            selected = [w for w in anchor_tokens if w in _SIDE_CHANNEL_EN or "_" in w] or anchor_tokens
+            raw_kept = [w for w in words if w not in _CANDIDATE_STOPWORDS]
+            selected = [
+                w.replace("-", "_")
+                for w in raw_kept
+                if _is_side_channel_en_word(w) or "-" in w
+            ] or [w.replace("-", "_") for w in raw_kept]
             if selected:
                 anchor = "_".join(selected[:4])
                 _add(
@@ -237,10 +263,10 @@ def extract_operational_wen_candidates(operational_text: str) -> list[dict[str, 
                 if zh_only:
                     _add("clause_extractor", clause, zh_only, "operational_side_channel_zh")
 
-        if any(phrase in lowered or phrase in clause for phrase in _SOLE_METRIC_PHRASES):
+        if _SOLE_METRIC_EN_RE.search(lowered) or any(tok in clause for tok in _SOLE_METRIC_ZH):
             _add("clause_extractor", clause, "仅观旧绩", "sole_metric_projection_closure")
 
-        if any(phrase in lowered or phrase in clause for phrase in _NORMATIVE_PHRASES):
+        if _NORMATIVE_EN_RE.search(lowered) or any(tok in clause for tok in _NORMATIVE_ZH):
             _add("clause_extractor", clause, "若实则ought", "normative_stratum_s3_boundary")
 
     return candidates
@@ -312,7 +338,11 @@ def audit_free_text_paraphrase_candidates(
             _add_wall("WALL_PARAPHRASE_STRATUM_BOUNDARY")
         if probe.get("ambiguous"):
             _add_wall("WALL_PARAPHRASE_AMBIGUOUS")
-        if not probe.get("ok") and not walls:
+        if not probe.get("ok") and not (
+            probe.get("wasm_unavailable")
+            or probe.get("stratum") in ("S3", "U")
+            or probe.get("status") == "REJECTED_FW2"
+        ):
             _add_wall("WALL_PARAPHRASE_PARSE_REJECTED")
 
     blocked = bool(walls)

@@ -248,7 +248,7 @@
   ],
   "meta_polarity_contract": {
     "suffix_condensation": { "form": "X元", "exemplars": ["词元", "单元", "律元"], "combinator": "K4.ExactSummary", "obstruction": "FiberSplit" },
-    "prefix_lift_passthrough": { "form": "元X", "exemplars": ["元观", "元选", "元律"], "combinator": "K6c.QuoteWall4", "requires_passthrough": "贯", "stratification": "ValidStrataRef target < external" }
+    "prefix_lift_passthrough": { "form": "元X", "exemplars": ["元观", "元选", "元律"], "combinator": "K6c.QuoteWall4", "requires_passthrough": "贯", "stratification": "ValidStrataRef target < external", "op15_scope": "lexical_tagging_only (Op 15 tags MetaLift/K6c.QuoteWall4; global passthrough check lives in downstream obligation checks)" }
   },
   "severed_idioms": [
     { "phrase": "天下", "stratum": "S1", "forbid_lean_anchors": false, "note": "Non-compositional classical domain totality idiom." },
