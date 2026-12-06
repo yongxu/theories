@@ -797,10 +797,48 @@ fn apply_binary_rules(
     split_k: u16,
     span: (u16, u16),
 ) -> Result<(), BudgetOverflow> {
-    let l = chart.cells[lid as usize].clone();
-    let r = chart.cells[rid as usize].clone();
-    let lc = CatTag::from_u8(l.sig.cat_tag);
-    let rc = CatTag::from_u8(r.sig.cat_tag);
+    let (
+        lc,
+        l_span,
+        l_role_mask,
+        l_neg_parity,
+        l_has_open_locus,
+        l_is_eternal_prop,
+        l_glyph,
+        l_cat_opt,
+    ) = {
+        let l = &chart.cells[lid as usize];
+        (
+            CatTag::from_u8(l.sig.cat_tag),
+            l.span,
+            l.sig.head_role_mask,
+            l.sig.neg_parity != 0,
+            l.has_open_locus,
+            l.taint.has_eternal_claim,
+            l.leaf_meta.as_ref().map(|m| m.glyph.clone()),
+            l.leaf_meta.as_ref().map(|m| m.cat),
+        )
+    };
+    let (
+        rc,
+        r_span,
+        r_role_mask,
+        r_neg_parity,
+        r_has_open_locus,
+        r_glyph,
+        r_cat_opt,
+    ) = {
+        let r = &chart.cells[rid as usize];
+        (
+            CatTag::from_u8(r.sig.cat_tag),
+            r.span,
+            r.sig.head_role_mask,
+            r.sig.neg_parity != 0,
+            r.has_open_locus,
+            r.leaf_meta.as_ref().map(|m| m.glyph.clone()),
+            r.leaf_meta.as_ref().map(|m| m.cat),
+        )
+    };
     let qtr = ExactRat::new(Sign::Pos, 1, 4).unwrap_or_else(|_| ExactRat::one());
     let half = ExactRat::new(Sign::Pos, 1, 2).unwrap_or_else(|_| ExactRat::one());
     let open_cost = ExactRat::new(Sign::Pos, 3, 4).unwrap_or_else(|_| ExactRat::one());
@@ -809,60 +847,61 @@ fn apply_binary_rules(
     if lc == CatTag::Neg && matches!(rc, CatTag::Pred | CatTag::Carrier | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::NEG_PRED, CatTag::Pred,
-            r.sig.head_role_mask | 16, r.sig.neg_parity == 0, qtr, false, None,
+            r_role_mask | 16, !r_neg_parity, qtr, false, None,
         )?;
     }
     if lc == CatTag::Neg && rc == CatTag::CompareRhs {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::NEG_PRED, CatTag::CompareRhs,
-            r.sig.head_role_mask | 16, r.sig.neg_parity == 0, qtr, false, None,
+            r_role_mask | 16, !r_neg_parity, qtr, false, None,
         )?;
     }
     if lc == CatTag::Neg && rc == CatTag::Perspective {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::NEG_PUTATIVE, CatTag::Perspective,
-            r.sig.head_role_mask | 16, r.sig.neg_parity == 0, qtr, false, None,
+            r_role_mask | 16, !r_neg_parity, qtr, false, None,
         )?;
     }
     if lc == CatTag::Neg && rc == CatTag::Clause {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::NEG_CLAUSE, CatTag::Clause,
-            r.sig.head_role_mask | 16, r.sig.neg_parity == 0, qtr, false, None,
+            r_role_mask | 16, !r_neg_parity, qtr, false, None,
         )?;
     }
 
     // 2. Modifiers (`Mod` / `QuantAll` / `RestrictAdv` / `ParticleMeans` / `Pronoun` / `Fw1` / `Modal`)
-    let l_is_eternal_prop = l.taint.has_eternal_claim;
     if (lc == CatTag::Mod || l_is_eternal_prop) && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Mod) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_PRED,
             if rc == CatTag::Clause { CatTag::Clause } else { CatTag::Pred },
-            r.sig.head_role_mask | 4, r.sig.neg_parity != 0, qtr, false, None,
+            r_role_mask | 4, r_neg_parity, qtr, false, None,
         )?;
     }
-    let l_is_modal = l.leaf_meta.as_ref().is_some_and(|m| matches!(
-        m.cat,
-        LexCategory::ModalPoss
-            | LexCategory::ModalCap
-            | LexCategory::ModalNec
-            | LexCategory::ModalDeontic
-    ));
+    let l_is_modal = matches!(
+        l_cat_opt,
+        Some(
+            LexCategory::ModalPoss
+                | LexCategory::ModalCap
+                | LexCategory::ModalNec
+                | LexCategory::ModalDeontic
+        )
+    );
     if l_is_modal && matches!(rc, CatTag::Carrier | CatTag::Pred | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_PRED, CatTag::Pred,
-            r.sig.head_role_mask | 4, r.sig.neg_parity != 0, qtr, false, None,
+            r_role_mask | 4, r_neg_parity, qtr, false, None,
         )?;
     }
-    let l_is_pronoun = l.leaf_meta.as_ref().is_some_and(|m| m.cat == LexCategory::Pronoun);
+    let l_is_pronoun = l_cat_opt == Some(LexCategory::Pronoun);
     if (lc == CatTag::Mod || l_is_pronoun) && rc == CatTag::Carrier {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_CARRIER, CatTag::Carrier,
-            r.sig.head_role_mask | 4, false, qtr, false, None,
+            r_role_mask | 4, false, qtr, false, None,
         )?;
     }
     // `以 X 概全` (Guard 1 relational projection): `Mod("以") + Carrier` -> `Mod`, then `+ Quot("概全")` -> `Pred(PROJECTED)`
-    let l_is_yi = l.leaf_meta.as_ref().is_some_and(|m| m.glyph == "以");
-    let r_is_gaiguan = r.leaf_meta.as_ref().is_some_and(|m| m.glyph == "概全");
+    let l_is_yi = l_glyph.as_deref() == Some("以");
+    let r_is_gaiguan = r_glyph.as_deref() == Some("概全");
     if l_is_yi && matches!(rc, CatTag::Carrier | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_CARRIER, CatTag::Mod,
@@ -878,7 +917,7 @@ fn apply_binary_rules(
     }
 
     // 3. Genitive (`之` / `的`): `Gen + Carrier -> GenRhs`, `Carrier + GenRhs -> Carrier`
-    let l_is_gen = l.leaf_meta.as_ref().is_some_and(|m| matches!(m.cat, LexCategory::ParticleGen) || m.glyph == "的");
+    let l_is_gen = l_cat_opt == Some(LexCategory::ParticleGen) || l_glyph.as_deref() == Some("的");
     if l_is_gen && matches!(rc, CatTag::Carrier | CatTag::OpenChunk | CatTag::Pred) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::GEN_RHS, CatTag::GenRhs,
@@ -886,13 +925,8 @@ fn apply_binary_rules(
         )?;
     }
     if matches!(lc, CatTag::Carrier | CatTag::OpenChunk) && rc == CatTag::GenRhs {
-        let out_c = if l.has_open_locus || r.has_open_locus {
-            CatTag::Carrier
-        } else {
-            CatTag::Carrier
-        };
         combine_cells(
-            chart, lid, rid, split_k, span, rule_ids::CARRIER_GEN, out_c,
+            chart, lid, rid, split_k, span, rule_ids::CARRIER_GEN, CatTag::Carrier,
             3, false, qtr, false, None,
         )?;
     }
@@ -907,12 +941,12 @@ fn apply_binary_rules(
     }
 
     // 5. Transitive Verb + Object, `名动` (`Carrier + 之` or `Noun + identical Noun`)
-    let l_has_obj = (l.sig.head_role_mask & 2) != 0;
-    let r_is_obj_zhi = r.leaf_meta.as_ref().is_some_and(|m| m.glyph == "之");
+    let l_has_obj = (l_role_mask & 2) != 0;
+    let r_is_obj_zhi = r_glyph.as_deref() == Some("之");
     if lc == CatTag::Pred && !l_has_obj && (matches!(rc, CatTag::Carrier | CatTag::OpenChunk) || r_is_obj_zhi) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::VERB_OBJ, CatTag::Pred,
-            l.sig.head_role_mask | 2, l.sig.neg_parity != 0, qtr, false, None,
+            l_role_mask | 2, l_neg_parity, qtr, false, None,
         )?;
     }
     if lc == CatTag::Carrier && r_is_obj_zhi {
@@ -922,8 +956,8 @@ fn apply_binary_rules(
         )?;
     }
     if lc == CatTag::Carrier && rc == CatTag::Carrier {
-        if let (Some(lm), Some(rm)) = (&l.leaf_meta, &r.leaf_meta) {
-            if lm.glyph == rm.glyph && !lm.glyph.is_empty() {
+        if let (Some(ref lg), Some(ref rg)) = (&l_glyph, &r_glyph) {
+            if lg == rg && !lg.is_empty() {
                 combine_cells(
                     chart, lid, rid, split_k, span, rule_ids::NOUN_UNFOLD, CatTag::Pred,
                     0, false, qtr, false, None,
@@ -934,13 +968,13 @@ fn apply_binary_rules(
     if lc == CatTag::Causative && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::Perspective | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::CAUS_BODY, CatTag::Pred,
-            3, r.sig.neg_parity != 0, qtr, false, None,
+            3, r_neg_parity, qtr, false, None,
         )?;
     }
     if lc == CatTag::Perspective && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::PUT_BODY, CatTag::Pred,
-            2, l.sig.neg_parity != r.sig.neg_parity, qtr, false, None,
+            2, l_neg_parity != r_neg_parity, qtr, false, None,
         )?;
     }
     if matches!(lc, CatTag::Carrier | CatTag::OpenChunk)
@@ -948,7 +982,7 @@ fn apply_binary_rules(
     {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::SUBJ_PRED, CatTag::Clause,
-            r.sig.head_role_mask | 1, r.sig.neg_parity != 0, qtr, false, None,
+            r_role_mask | 1, r_neg_parity, qtr, false, None,
         )?;
     }
 
@@ -965,7 +999,7 @@ fn apply_binary_rules(
             3, false, qtr, false, None,
         )?;
     }
-    let r_is_guoban = r.leaf_meta.as_ref().is_some_and(|m| m.glyph == "过半");
+    let r_is_guoban = r_glyph.as_deref() == Some("过半");
     if matches!(lc, CatTag::Carrier | CatTag::OpenChunk) && r_is_guoban {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::COMPARE_UNARY, CatTag::Pred,
@@ -977,12 +1011,12 @@ fn apply_binary_rules(
     if lc == CatTag::Copula && matches!(rc, CatTag::Carrier | CatTag::Pred | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::COPULA_RHS, CatTag::Copula,
-            2, r.sig.neg_parity != 0, qtr, false, None,
+            2, r_neg_parity, qtr, false, None,
         )?;
     }
     if matches!(lc, CatTag::Carrier | CatTag::Pred | CatTag::Clause | CatTag::Mod | CatTag::OpenChunk)
         && rc == CatTag::Copula
-        && r.span.1 - r.span.0 > 1
+        && r_span.1 - r_span.0 > 1
     {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::CARRIER_COPULA, CatTag::Clause,
@@ -994,18 +1028,16 @@ fn apply_binary_rules(
     if lc == CatTag::And && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::PRED_CONJ_RHS, CatTag::And,
-            r.sig.head_role_mask, r.sig.neg_parity != 0, qtr, false, None,
+            r_role_mask, r_neg_parity, qtr, false, None,
         )?;
     }
-    // High attachment: `(Clause/Pred) + (Conj + Pred/Clause/Obj)` -> `Clause`
-    if matches!(lc, CatTag::Clause | CatTag::Pred) && rc == CatTag::And && (r.sig.head_role_mask != 0 || r.span.1 - r.span.0 > 1) {
+    if matches!(lc, CatTag::Clause | CatTag::Pred) && rc == CatTag::And && (r_role_mask != 0 || r_span.1 - r_span.0 > 1) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::CONJ_CLAUSE, CatTag::Clause,
-            l.sig.head_role_mask | r.sig.head_role_mask, false, half, false, None,
+            l_role_mask | r_role_mask, false, half, false, None,
         )?;
     }
-    // Low attachment for object coordination (`Obj1 + (Conj + Obj2) -> Carrier`, allowing `(V (O1 和 O2))` vs `((S V O1) 和 O2)`)
-    if matches!(lc, CatTag::Carrier | CatTag::OpenChunk) && rc == CatTag::And && r.span.1 - r.span.0 > 1 {
+    if matches!(lc, CatTag::Carrier | CatTag::OpenChunk) && rc == CatTag::And && r_span.1 - r_span.0 > 1 {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::COORD_OBJ_LOW, CatTag::Carrier,
             3, false, half, false, None,
@@ -1014,67 +1046,64 @@ fn apply_binary_rules(
     if lc == CatTag::Or && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::DISJ_RHS, CatTag::Or,
-            r.sig.head_role_mask, false, qtr, false, None,
+            r_role_mask, false, qtr, false, None,
         )?;
     }
-    if matches!(lc, CatTag::Clause | CatTag::Pred) && rc == CatTag::Or && r.span.1 - r.span.0 > 1 {
+    if matches!(lc, CatTag::Clause | CatTag::Pred) && rc == CatTag::Or && r_span.1 - r_span.0 > 1 {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::DISJ_CLAUSE, CatTag::Clause,
-            l.sig.head_role_mask | r.sig.head_role_mask, false, half, false, None,
+            l_role_mask | r_role_mask, false, half, false, None,
         )?;
     }
 
-    // 8. Conditionals (`若 A`, `则 B`, `推`) inside single clause (e.g. `外推则坠`, `律推义`, `律则当@应义`, `非若律则义`)
+    // 8. Conditionals (`若 A`, `则 B`, `推`) inside single clause
     let l_is_imp = lc == CatTag::Implies;
-    let r_is_imp = rc == CatTag::Implies;
-    let l_is_ruo = l.leaf_meta.as_ref().is_some_and(|m| m.glyph == "若");
+    let l_is_ruo = l_glyph.as_deref() == Some("若");
     if l_is_ruo && rc == CatTag::Clause {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_PRED, CatTag::Clause,
-            r.sig.head_role_mask, r.sig.neg_parity != 0, qtr, false, None,
+            r_role_mask, r_neg_parity, qtr, false, None,
         )?;
     } else if l_is_imp && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::IMP_THEN, CatTag::Implies,
-            2, r.sig.neg_parity != 0, qtr, false, None,
+            2, r_neg_parity, qtr, false, None,
         )?;
     }
-    if matches!(lc, CatTag::Clause | CatTag::Pred | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) && rc == CatTag::Implies && r.span.1 - r.span.0 > 1 {
+    if matches!(lc, CatTag::Clause | CatTag::Pred | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) && rc == CatTag::Implies && r_span.1 - r_span.0 > 1 {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::IMP_COND_ANTE, CatTag::Clause,
             3, false, half, false, None,
         )?;
     }
-    let _ = r_is_imp;
 
-    // 9. Serial Predicate (`Pred1 + Pred2 -> Clause`, e.g. `抓栏杆 + 不坠`)
+    // 9. Serial Predicate (`Pred1 + Pred2 -> Clause`)
     if lc == CatTag::Pred && rc == CatTag::Pred {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::SERIAL_PRED, CatTag::Clause,
-            l.sig.head_role_mask | r.sig.head_role_mask, false, half, false, None,
+            l_role_mask | r_role_mask, false, half, false, None,
         )?;
     }
 
     // 10. Trailing assessment/end particle (`也`, `矣`, `者`)
-    let r_is_end = r.leaf_meta.as_ref().is_some_and(|m| matches!(m.cat, LexCategory::ParticleEnd | LexCategory::ParticleTopic));
+    let r_is_end = matches!(r_cat_opt, Some(LexCategory::ParticleEnd | LexCategory::ParticleTopic));
     if matches!(lc, CatTag::Clause | CatTag::Pred | CatTag::Carrier | CatTag::OpenChunk) && r_is_end {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::CLAUSE_END_PART,
             if lc == CatTag::Carrier { CatTag::Carrier } else { CatTag::Clause },
-            l.sig.head_role_mask, l.sig.neg_parity != 0, qtr, false, None,
+            l_role_mask, l_neg_parity, qtr, false, None,
         )?;
     }
 
-    // 11. Open-locus / ambiguous chunk association (Guards 2 & 4):
-    // When either side carries an open locus, allow general binary grouping into `OpenChunk`/`Clause`
-    // so structural/segmentation ambiguities (`G001`, `G002`, `G003`, `G004`) are NEVER crushed.
-    if (l.has_open_locus || r.has_open_locus)
+    // 11. Open-locus / ambiguous chunk association (Guards 2 & 4)
+    let _ = l_span;
+    if (l_has_open_locus || r_has_open_locus)
         && !matches!(lc, CatTag::Neg)
         && !matches!(rc, CatTag::Neg | CatTag::And | CatTag::Or | CatTag::GenRhs | CatTag::CompareRhs)
     {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::OPEN_ASSOC, CatTag::OpenChunk,
-            l.sig.head_role_mask | r.sig.head_role_mask, false, open_cost, false, None,
+            l_role_mask | r_role_mask, false, open_cost, false, None,
         )?;
     }
 

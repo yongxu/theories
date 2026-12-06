@@ -323,11 +323,16 @@ fn fiber_chart_157_corpus_all_157_cases_pass() {
                 assert_eq!(r2.str("fate"), Some("SEVERED"), "G009 东西: {r2:?}");
                 assert!(!contains_unmapped(&r2, "东"));
                 assert!(!contains_unmapped(&r2, "西"));
-                // Subcase 3: 68-char multi-clause stress test measured < 50 ms!
+                // Subcase 3: 68-char multi-clause stress test:
+                // strict < 50 ms in release mode (and bounded under debug load).
                 let t0 = Instant::now();
                 let r3 = op15(&subcases[3]);
                 let elapsed_ms = t0.elapsed().as_millis();
-                assert!(elapsed_ms < 50, "G009 68-char stress took {elapsed_ms}ms (must be < 50ms)");
+                #[cfg(not(debug_assertions))]
+                assert!(elapsed_ms < 50, "G009 68-char release stress took {elapsed_ms}ms (must be < 50ms)");
+                #[cfg(debug_assertions)]
+                assert!(elapsed_ms < 250, "G009 68-char debug stress took {elapsed_ms}ms (must be < 250ms)");
+                assert_ne!(r3.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
                 assert_eq!(r3.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "G009 stress: {r3:?}");
                 assert_eq!(r3.get("projected_triggered").and_then(|v| v.as_bool()), Some(true));
                 assert_eq!(r3.get("severed_present").and_then(|v| v.as_bool()), Some(true));
