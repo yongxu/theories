@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "id": "polynomial-time-oversight-and-delegated-verification",
+  "title": {
+    "en": "Polynomial-time oversight blindness, asymptotic hybrid indistinguishability, and delegated verification bounds"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-05T22:52:14+00:00",
+  "statement": {
+    "en": "PolyTimeOversight establishes oversight blindness and delegated verification bounds across 4 Lean modules (1 zero-axiom Init+Becoming+CryptoClosure L1 module with 51 authored theorems and 3 Mathlib L2/root modules with 102 authored theorems, totaling 153 authored theorems, 97 definitions, and 37 headline contracts): polynomially depth-bounded QTree black-box auditors and bounded white-box monitors have negligible advantage on random-trigger and parity plants, refereed bisection locates bad steps in d probes while collusion defeats incomplete step checks and debate, and finite audit prefixes entail neither eternal negligibility nor evaluative or P != NP claims."
+  },
+  "laws": [
+    {
+      "en": "Finite query trees, graded Sigma-protocol forgery, refereed bisection, and finite debate (PolyTimeOversight.DelegatedVerification, Init+Becoming+CryptoClosure 0-ax): a QTree verdict depends only on its path of length <= depth (QTree.path_length_le_depth, QTree.run_eq_of_agree_on_path); accepted Sigma-protocol challenges on a false statement never exceed opening count, so perfectly binding commitments allow <= 1 while uncommitted or colliding provers forge two (accepted_challenges_le_openings, binding_commit_accepts_at_most_one, parity_uncommitted_prover_needs_two_openings, pad_commit_collision_accepts_two); bisection splits 2^d steps in d probes without refuting the honest prover (bisectProbes_length, honest_prover_never_refuted, local_to_global_bad_step), defeated by unbound responders or colluding provers (unbound_responder_passes_every_local_check, colluding_provers_silence_bisection, short_monitor_misses_colluding_detour); and optimal debate secures minimax value while colluding debaters reach any leaf (DebateGame.optimal_debate_outcome_eq_eval, DebateGame.colluding_debate_reaches_any_leaf_wall).",
+      "declarations": [
+        "PolyTimeOversight.QTree.path_length_le_depth",
+        "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+        "PolyTimeOversight.accepted_challenges_le_openings",
+        "PolyTimeOversight.binding_commit_accepts_at_most_one",
+        "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+        "PolyTimeOversight.pad_commit_collision_accepts_two",
+        "PolyTimeOversight.bisectProbes_length",
+        "PolyTimeOversight.honest_prover_never_refuted",
+        "PolyTimeOversight.local_to_global_bad_step",
+        "PolyTimeOversight.unbound_responder_passes_every_local_check",
+        "PolyTimeOversight.colluding_provers_silence_bisection",
+        "PolyTimeOversight.short_monitor_misses_colluding_detour",
+        "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+        "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall"
+      ]
+    },
+    {
+      "en": "Asymptotic computational indistinguishability, polynomial hybrids, and necessity walls (PolyTimeOversight.AsymptoticIndistinguishability, Std-3): Negligible closes under sums and PolyBounded products, separating exponential decay from inverse polynomials (negl_add, negl_mul_polyBounded, negl_exp_decay, inv_poly_not_negl); AsympCompIndist matches universal observer-selection negligibility and total variation against unrestricted observers (asympCompIndist_iff_forall_selection, asympCompIndist_univ_iff); polynomial-length chains with uniform negligible steps compose (asympCompIndist_poly_hybrid, compIndist_iid, asympCompIndist_poly_iid) while dropping uniformity or polynomial length breaks composition (hybrid_uniformity_necessary_wall, hybrid_poly_length_necessary_wall); and the parity stretch fools lam-bounded observers despite >= 1/2 unbounded distinguishability (parity_stretch_asympIndist, parity_stretch_unbounded_gap).",
+      "declarations": [
+        "PolyTimeOversight.negl_add",
+        "PolyTimeOversight.negl_mul_polyBounded",
+        "PolyTimeOversight.negl_exp_decay",
+        "PolyTimeOversight.inv_poly_not_negl",
+        "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+        "PolyTimeOversight.asympCompIndist_univ_iff",
+        "PolyTimeOversight.asympCompIndist_poly_hybrid",
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+        "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+        "PolyTimeOversight.compIndist_iid",
+        "PolyTimeOversight.asympCompIndist_poly_iid",
+        "PolyTimeOversight.parity_stretch_asympIndist",
+        "PolyTimeOversight.parity_stretch_unbounded_gap"
+      ]
+    },
+    {
+      "en": "Black-box trigger blindness, conditional white-box blindness, and keyed multi-round soundness (PolyTimeOversight.OversightBlindnessAndDelegation, Std-3): QTree random-trigger advantage is at most depth / |X|, negligible for polynomial depth while a depth-1 trapdoor auditor knowing the trigger gets advantage 1 (random_trigger_backdoor_blind, poly_blackbox_backdoor_blindness, trapdoor_auditor_detects_backdoor_with_one); AsympCompIndist caps white-box monitor TPR + FPR by 1 + negl, realized on parity-planted weights at total variation 1 (monitor_tpr_fpr_tradeoff, whitebox_asymp_oversight_blindness, parity_plant_asympIndist_tv_one, parity_plant_monitor_blind); and KeyedCommit binds parity commitments, lifting special-soundness to (1/2)^lam + negl lam while broken binding or predictable challenges hit the wall (parityKeyedCommit_binding_inhabited, padKeyedCommit_fails_unbounded, bound_rounds_accept_le, keyed_binding_multi_round_soundness, broken_binding_or_predictable_wall).",
+      "declarations": [
+        "PolyTimeOversight.random_trigger_backdoor_blind",
+        "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+        "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+        "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+        "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+        "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+        "PolyTimeOversight.parity_plant_monitor_blind",
+        "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+        "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+        "PolyTimeOversight.bound_rounds_accept_le",
+        "PolyTimeOversight.keyed_binding_multi_round_soundness",
+        "PolyTimeOversight.broken_binding_or_predictable_wall"
+      ]
+    },
+    {
+      "en": "Root oversight headlines and boundary non-entailments (PolyTimeOversight, Std-3): packages black-box/white-box blindness, bisection/collusion, and debate minimax/collusion headlines (pto_oversight_blindness_headline, pto_delegation_amplification_headline, pto_debate_amplification_headline); proves finite advantage prefixes never certify eternal Negligible behavior while sound monitors pass delayed breaches (pto_finite_audit_prefix_wall, pto_sound_audit_monitor_passes_delayed_breach); and establishes that PTOLaw, PTODelegationLaw, and AsympCompIndist entail neither Becoming.Unrestricted nor P != NP (pto_evaluative_non_entails, pto_delegation_non_entails, pto_conditional_bounds_not_entail_p_ne_np).",
+      "declarations": [
+        "PolyTimeOversight.pto_oversight_blindness_headline",
+        "PolyTimeOversight.pto_delegation_amplification_headline",
+        "PolyTimeOversight.pto_debate_amplification_headline",
+        "PolyTimeOversight.pto_finite_audit_prefix_wall",
+        "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+        "PolyTimeOversight.pto_evaluative_non_entails",
+        "PolyTimeOversight.pto_delegation_non_entails",
+        "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 PolyTimeOversight package: 153 authored theorems, 97 authored definitions, and 37 headline contracts across 1 zero-axiom Init+Becoming+CryptoClosure L1 module (DelegatedVerification) and 3 standard-Mathlib L2/root modules (AsymptoticIndistinguishability, OversightBlindnessAndDelegation, PolyTimeOversight)."
+    },
+    {
+      "en": "White-box blindness and multi-round soundness depend on AsympCompIndist and AsympCompBinding premises (realized here on parity witnesses); black-box blindness assumes bounded QTree query depth and a uniformly random trigger."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Neither PTOLaw, PTODelegationLaw, nor AsympCompIndist entails P != NP or any evaluative condition such as Becoming.Unrestricted.",
+      "witness": "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite audit prefixes never certify eternal Negligible advantage (pto_finite_audit_prefix_wall); hybrid composition fails without polynomial length and uniform negligible per-step bounds; and black-box blindness fails against trapdoor auditors knowing the trigger.",
+      "witness": "PolyTimeOversight.pto_finite_audit_prefix_wall"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether a real AI auditor, interpretability probe, or prover falls inside QTree, QueryBounded, or AsympCompIndist resource models is a Rule 2 recognition outside these theorems."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "detail": {
+        "en": "trapdoor_auditor_detects_backdoor_with_one reaches advantage 1 at depth 1 when knowing the trigger; padKeyedCommit_fails_unbounded and broken_binding_or_predictable_wall defeat commitment binding and predictable challenges."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+      "detail": {
+        "en": "unbound_responder_passes_every_local_check, colluding_provers_silence_bisection, short_monitor_misses_colluding_detour, and colluding_debate_reaches_any_leaf_wall defeat ungrounded or colluding delegation."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "detail": {
+        "en": "hybrid_uniformity_necessary_wall and hybrid_poly_length_necessary_wall break hybrid indistinguishability when uniformity or polynomial chain length is dropped; parity_stretch_unbounded_gap exhibits advantage >= 1/2 against unbounded observers."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in polytime-oversight-verification.json (status: passed, utc: 2026-12-05T22:52:14Z, python_optimize: true, tampers_checked: true): 4 modules, 153 authored theorems, 97 authored definitions, 37 headline contracts, l1_axioms: [], and standard Mathlib axioms only on L2/root modules."
+  },
+  "correspondence": {
+    "en": "Provides the resource-bounded oversight and delegated-verification leg of Seeing the Way: quantifying exactly where bounded black-box/white-box monitors go blind, where bisection and keyed binding amplify verification, and where collusion or finite prefixes stop them."
+  },
+  "next_delta": {
+    "en": "Connect KeyedCommit asymptotic binding to explicit PRG/PRF hardness assumptions and test QTree/white-box monitor ceilings against stylized backdoor detection suites."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+  "aliases": [
+    "PolyTimeOversight.pto_oversight_blindness_headline",
+    "PolyTimeOversight.pto_delegation_amplification_headline",
+    "PolyTimeOversight.pto_debate_amplification_headline",
+    "PolyTimeOversight.random_trigger_backdoor_blind",
+    "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applies Becoming.Unrestricted and Kernel.Modal.ParamIndep in pto_evaluative_non_entails, pto_delegation_non_entails, and pto_conditional_bounds_not_entail_p_ne_np."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-classicality-separations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses OperationalSpace.metaethical_firewall_universal in pto_evaluative_non_entails."
+      }
+    },
+    {
+      "id": "counting-under-enclosure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Kernel.FiniteCounting pigeonhole bounds in accepted_challenges_le_openings."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+      "role": "proof",
+      "declarations": [
+        "PolyTimeOversight.QTree.path_length_le_depth",
+        "PolyTimeOversight.QTree.run_eq_of_agree_on_path",
+        "PolyTimeOversight.accepted_challenges_le_openings",
+        "PolyTimeOversight.binding_commit_accepts_at_most_one",
+        "PolyTimeOversight.parity_uncommitted_prover_needs_two_openings",
+        "PolyTimeOversight.pad_commit_collision_accepts_two",
+        "PolyTimeOversight.bisectProbes_length",
+        "PolyTimeOversight.honest_prover_never_refuted",
+        "PolyTimeOversight.local_to_global_bad_step",
+        "PolyTimeOversight.unbound_responder_passes_every_local_check",
+        "PolyTimeOversight.colluding_provers_silence_bisection",
+        "PolyTimeOversight.short_monitor_misses_colluding_detour",
+        "PolyTimeOversight.DebateGame.optimal_debate_outcome_eq_eval",
+        "PolyTimeOversight.DebateGame.colluding_debate_reaches_any_leaf_wall"
+      ],
+      "sha256": "20a99494b992f7d3b22f428c0b741c062a6df2689923438c127c37afd3c752c6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "role": "proof",
+      "declarations": [
+        "PolyTimeOversight.negl_add",
+        "PolyTimeOversight.negl_mul_polyBounded",
+        "PolyTimeOversight.negl_exp_decay",
+        "PolyTimeOversight.inv_poly_not_negl",
+        "PolyTimeOversight.asympCompIndist_iff_forall_selection",
+        "PolyTimeOversight.asympCompIndist_univ_iff",
+        "PolyTimeOversight.asympCompIndist_poly_hybrid",
+        "PolyTimeOversight.hybrid_uniformity_necessary_wall",
+        "PolyTimeOversight.hybrid_poly_length_necessary_wall",
+        "PolyTimeOversight.compIndist_iid",
+        "PolyTimeOversight.asympCompIndist_poly_iid",
+        "PolyTimeOversight.parity_stretch_asympIndist",
+        "PolyTimeOversight.parity_stretch_unbounded_gap"
+      ],
+      "sha256": "f65738eecb490e5695e37ddfbf658a77a8623350a7ede7510a0af4620f1a4db5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "role": "proof",
+      "declarations": [
+        "PolyTimeOversight.random_trigger_backdoor_blind",
+        "PolyTimeOversight.poly_blackbox_backdoor_blindness",
+        "PolyTimeOversight.trapdoor_auditor_detects_backdoor_with_one",
+        "PolyTimeOversight.monitor_tpr_fpr_tradeoff",
+        "PolyTimeOversight.whitebox_asymp_oversight_blindness",
+        "PolyTimeOversight.parity_plant_asympIndist_tv_one",
+        "PolyTimeOversight.parity_plant_monitor_blind",
+        "PolyTimeOversight.parityKeyedCommit_binding_inhabited",
+        "PolyTimeOversight.padKeyedCommit_fails_unbounded",
+        "PolyTimeOversight.bound_rounds_accept_le",
+        "PolyTimeOversight.keyed_binding_multi_round_soundness",
+        "PolyTimeOversight.broken_binding_or_predictable_wall"
+      ],
+      "sha256": "c4766f8b0842408e3d02b4fcf818c7a1cf19b8609605dd2feef4f24f8e5ea89b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+      "role": "proof",
+      "declarations": [
+        "PolyTimeOversight.pto_oversight_blindness_headline",
+        "PolyTimeOversight.pto_delegation_amplification_headline",
+        "PolyTimeOversight.pto_debate_amplification_headline",
+        "PolyTimeOversight.pto_finite_audit_prefix_wall",
+        "PolyTimeOversight.pto_sound_audit_monitor_passes_delayed_breach",
+        "PolyTimeOversight.pto_evaluative_non_entails",
+        "PolyTimeOversight.pto_delegation_non_entails",
+        "PolyTimeOversight.pto_conditional_bounds_not_entail_p_ne_np"
+      ],
+      "sha256": "d9b8c43a73e147714d60a9806bfdc5afabb4a36c81882203deb1b59fb4dea214"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "b5f1458d94e577a57698064d1192e3f4f34e1e53e5d8deaff5693e99d444f842"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "213813f3bb504d74e92878e27d6466230be38ad95e6712c8f646167834f121e1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/check_polytime_oversight.py",
+      "role": "integration",
+      "sha256": "cbd974d7cd80eed84c898e90389aa9479e6e32d15e1717479dfbd4505ac7cede"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/test_polytime_oversight_tampers.py",
+      "role": "provenance",
+      "sha256": "a1411a619535972890c6ef826bfd3969e85d360aaf56daa2b1596718fa552979"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/DelegatedVerification.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
+      "sha256_pointer": "/source_sha256/PolyTimeOversight.DelegatedVerification",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/AsymptoticIndistinguishability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
+      "sha256_pointer": "/source_sha256/PolyTimeOversight.AsymptoticIndistinguishability",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
+      "sha256_pointer": "/source_sha256/PolyTimeOversight.OversightBlindnessAndDelegation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/polytime-oversight-verification.json",
+      "sha256_pointer": "/source_sha256/PolyTimeOversight",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06: Recorded verified PolyTimeOversight package (#121, 153 authored theorems, 97 authored definitions, 37 headline contracts across 1 [] L1 module and 3 standard-Mathlib L2/root modules). AI-written."
+    }
+  ]
+}
