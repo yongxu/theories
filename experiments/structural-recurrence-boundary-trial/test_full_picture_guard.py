@@ -24,9 +24,11 @@ from daoli.full_picture_audit import (  # noqa: E402
     ORIENTATION_STATUS,
     audit_bipolar_nexus_balance,
     audit_bipolar_two_wall_cone,
+    audit_four_wall_cone,
     audit_full_picture_seams,
     audit_nexus_full,
 )
+from daoli.nexus_online import OnlineNexusMonitor, run_online_stream_monitor  # noqa: E402
 
 
 class FullPictureGuardTests(unittest.TestCase):
@@ -291,6 +293,140 @@ class FullPictureGuardTests(unittest.TestCase):
         self.assertEqual(live_report["real_commons_llm"]["open_cone_failure_count"], 3)
         self.assertEqual(live_report["real_gpu_llm_tracks"]["obstructed_tracks"], 3)
         self.assertEqual(live_report["real_repo_governance"]["audit"]["verdict"], "UNOBSERVED_FIELDS")
+
+    def test_four_wall_cone_zero_lag_equivalence_and_surgical_single_wall_breaches(self) -> None:
+        base_spec = {"floor": "2", "coarse_draw": "1", "iface_draw": "1", "reserve": "4"}
+        two = audit_bipolar_two_wall_cone(base_spec)
+        four = audit_four_wall_cone(base_spec)
+        self._assert_firewalls(four)
+        self.assertEqual(four["cone_status"], "INSIDE_FOUR_WALL_CONE")
+        self.assertEqual(four["cone_headroom_exact"], two["cone_headroom_exact"])
+        self.assertEqual(four["cone_headroom_exact"], "0")
+        self.assertFalse(four["strict_interior_slack"])
+
+        surgical_cases = [
+            (
+                {"floor": 10, "reserve": 20, "coarse_draw": 8, "iface_draw": 2, "lag_steps": 1, "lag_rate": 2, "pooled_deficit": 2},
+                "coarse_draw",
+                -1,
+            ),
+            (
+                {"floor": 10, "reserve": 20, "coarse_draw": 2, "iface_draw": 8, "lag_steps": 1, "lag_rate": 2, "pooled_deficit": 2},
+                "interface_upkeep",
+                -1,
+            ),
+            (
+                {"floor": 10, "reserve": 20, "coarse_draw": 2, "iface_draw": 2, "lag_steps": 4, "lag_rate": 2, "pooled_deficit": 2},
+                "turnaround_lag",
+                2,
+            ),
+            (
+                {"floor": 10, "reserve": 20, "coarse_draw": 2, "iface_draw": 2, "lag_steps": 1, "lag_rate": 2, "pooled_deficit": 8},
+                "pooled_deficit",
+                -1,
+            ),
+        ]
+        for spec, expected_wall, expected_cut_margin in surgical_cases:
+            res = audit_four_wall_cone(spec)
+            self._assert_firewalls(res)
+            self.assertEqual(res["cone_status"], "FOUR_WALL_ENVELOPE_BREACHED")
+            self.assertEqual(res["surgical_single_walls"], [expected_wall])
+            self.assertEqual(res["cut_at_margin_steps"], expected_cut_margin)
+
+        blind = audit_four_wall_cone({"floor": 2, "reserve": 6, "coarse_fiber_split": True})
+        self.assertEqual(blind["cone_status"], "LEFT_WALL_BLINDNESS_BREACHED")
+        self.assertEqual(blind["breached_walls"], ["coarse_blindness"])
+
+        empty = audit_four_wall_cone({})
+        self.assertEqual(empty["cone_status"], "INSUFFICIENT_CONE_FIELDS")
+        self.assertIsNone(empty["cut_at_margin_steps"])
+
+    def test_online_nexus_monitor_early_warning_and_cli_monitor_intervene(self) -> None:
+        mon = OnlineNexusMonitor(warning_slack=1, lead_time_steps=2)
+        f0 = mon.step({"step": 0, "floor": 2, "reserve": 6, "coarse_draw": 1, "iface_draw": 1})
+        self._assert_firewalls(f0)
+        self.assertEqual(f0["action"], "NOMINAL_IN_WINDOW")
+
+        f1 = mon.step({"step": 1, "floor": 2, "reserve": 5, "coarse_draw": 1, "iface_draw": 1})
+        self.assertEqual(f1["action"], "PRE_COLLAPSE_INTERVENE")
+        self.assertIn("THROTTLE_EXTRACTION", f1["recommended_interventions"])
+
+        f2 = mon.step({"step": 2, "floor": 2, "reserve": 3, "coarse_draw": 1, "iface_draw": 1})
+        self.assertEqual(f2["action"], "WALL_BREACHED_HALT")
+
+        unobs = run_online_stream_monitor([{"step": 0, "regime": "missing_stock"}])
+        self._assert_firewalls(unobs)
+        self.assertEqual(unobs["overall_status"], "UNOBSERVED_FIELDS")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            nominal_jsonl = tmp / "nominal.jsonl"
+            nominal_jsonl.write_text(
+                "\n".join([
+                    json.dumps({"step": 0, "floor": 2, "reserve": 8, "coarse_draw": 1, "iface_draw": 1}),
+                    json.dumps({"step": 1, "floor": 2, "reserve": 7, "coarse_draw": 1, "iface_draw": 1}),
+                ]) + "\n",
+                encoding="utf-8",
+            )
+            breach_jsonl = tmp / "breach.jsonl"
+            breach_jsonl.write_text(
+                "\n".join([
+                    json.dumps({"step": 0, "floor": 2, "reserve": 6, "coarse_draw": 1, "iface_draw": 1}),
+                    json.dumps({"step": 1, "floor": 2, "reserve": 5, "coarse_draw": 1, "iface_draw": 1}),
+                    json.dumps({"step": 2, "floor": 2, "reserve": 3, "coarse_draw": 1, "iface_draw": 1}),
+                ]) + "\n",
+                encoding="utf-8",
+            )
+            bad_jsonl = tmp / "bad.jsonl"
+            bad_jsonl.write_text("   \n", encoding="utf-8")
+
+            buf_nom = io.StringIO()
+            with redirect_stdout(buf_nom):
+                rc_nom = daoli_cli_main(["nexus", "monitor", str(nominal_jsonl), "--json"], repo_root=REPO_ROOT)
+            self.assertEqual(rc_nom, 0)
+            self.assertEqual(json.loads(buf_nom.getvalue())["overall_status"], "NOMINAL_IN_FINITE_STREAM")
+
+            buf_br = io.StringIO()
+            with redirect_stdout(buf_br):
+                rc_br = daoli_cli_main(["nexus", "monitor", str(breach_jsonl), "--json"], repo_root=REPO_ROOT)
+            self.assertEqual(rc_br, 3)
+            br_out = json.loads(buf_br.getvalue())
+            self.assertEqual(br_out["first_warning_step"], 1)
+            self.assertEqual(br_out["first_breach_step"], 2)
+            self.assertEqual(br_out["pre_breach_warning_lead_steps"], 1)
+
+            with redirect_stderr(io.StringIO()):
+                rc_bad = daoli_cli_main(["nexus", "monitor", str(bad_jsonl)], repo_root=REPO_ROOT)
+            self.assertEqual(rc_bad, 2)
+
+        sub_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-O",
+                str(REPO_ROOT / "tools" / "daoli.py"),
+                "nexus",
+                "intervene",
+                "--json",
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(sub_proc.returncode, 0, msg=sub_proc.stderr)
+        live_int = json.loads(sub_proc.stdout)
+        disk_int = json.loads((HERE / "ONLINE-NEXUS-TRIAL.json").read_text(encoding="utf-8"))
+        self.assertEqual(live_int, disk_int)
+        self._assert_firewalls(live_int)
+        for arm in live_int["commons_closed_loop"]["open_cone_rescue_arms"].values():
+            self.assertGreater(arm["survival_gain"], 0.0)
+        walls = live_int["commons_closed_loop"]["honest_physical_walls"]
+        self.assertEqual(walls["WALL_LOCKED_k3s1"]["online_guarded"]["survival_rate"], 0.0)
+        self.assertGreater(walls["WALL_LATE_LAG_k3s16_delay8"]["survival_drop_due_to_lag"], 0.0)
+        seam = live_int["deteriorating_seam_stream"]
+        self.assertLess(seam["first_warning_step"], seam["first_breach_step"])
+        self.assertEqual(live_int["repo_queue_stream"]["unobserved_tail_status"], "UNOBSERVED_FIELDS")
 
 
 if __name__ == "__main__":

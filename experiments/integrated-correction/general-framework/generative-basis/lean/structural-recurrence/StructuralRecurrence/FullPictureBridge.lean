@@ -4,6 +4,7 @@ import StructuralRecurrence.VitalitySpectrum
 import StructuralRecurrence.Witnesses
 import GenerativeViability.CoreTheory
 import GenerativeViability.CoreComposition
+import BipolarOpenTower.FourWallUnifiedCone
 import Becoming.DeadlineCore
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.ClosedCapture
@@ -999,5 +1000,132 @@ theorem bipolarCone_either_wall_breaks_all_carrier_recurrence {X Act : Type}
     match hWall with
     | Or.inl hL => hEx.1 hL
     | Or.inr hR => hEx.2 hR
+
+/-! ## 8. Cross-Package Grand Unification: Two-Wall Cone as Exact Zero-Lag / Zero-Pooled Slice of `BipolarOpenTower.FourWallEnvelope` -/
+
+theorem fourWall_lhs_eq_of_zeroLag_zeroPooled
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    {f : Nat} (hFloor : E.floor = f) (hLag : E.lagSteps = 0)
+    (hPool : E.pooledDeficit = 0) :
+    E.floor + E.coarseDraw + E.ifaceDraw + E.lagSteps * E.lagRate + E.pooledDeficit =
+      f + (E.coarseDraw + E.ifaceDraw) := by
+  rw [hFloor, hLag, Nat.zero_mul, Nat.add_zero, hPool, Nat.add_zero, Nat.add_assoc]
+
+/-- **Cross-Package Exact Slice Equivalence (`bipolarCone_iff_fourWall_zeroLag_zeroPooled`, `0` axioms):**
+Under zero turnaround lag (`lagSteps = 0`) and zero pooled deficit (`pooledDeficit = 0`), two-wall
+cone feasibility in `StructuralRecurrence` (`BipolarConeFeasible`) holds if and only if the matching
+`BipolarOpenTower.FourWall.FourWallEnvelope` satisfies `E.withinEnvelope`. -/
+theorem bipolarCone_iff_fourWall_zeroLag_zeroPooled {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) (xs : List X)
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    (hFloor : E.floor = P.floor) (hRes : E.reserve = R)
+    (hLag : E.lagSteps = 0) (hPool : E.pooledDeficit = 0)
+    (hBurden : GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O =
+      .fin (E.coarseDraw + E.ifaceDraw)) :
+    BipolarConeFeasible P xs acts ifaceDraw O R ↔ E.withinEnvelope := by
+  unfold BipolarConeFeasible BipolarOpenTower.FourWall.FourWallEnvelope.withinEnvelope
+  rw [hBurden, hRes]
+  refine Iff.trans (Becoming.CoreHelpers.natBle_true_iff _ _) ?_
+  rw [fourWall_lhs_eq_of_zeroLag_zeroPooled E hFloor hLag hPool]
+
+/-- **All-Carrier Plural Recurrence ↔ Zero-Lag/Zero-Pooled Four-Wall Envelope (`0` axioms):**
+Direct cross-package specialization unifying `bipolarConeWeb_all_diverse_iff_cone_feasible` with
+`BipolarOpenTower.FourWall.FourWallEnvelope.withinEnvelope`. -/
+theorem bipolarConeWeb_all_diverse_iff_fourWall_zeroLag_zeroPooled {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    (hFloor : E.floor = P.floor) (hRes : E.reserve = R)
+    (hLag : E.lagSteps = 0) (hPool : E.pooledDeficit = 0)
+    (hBurden : GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O =
+      .fin (E.coarseDraw + E.ifaceDraw)) :
+    (∀ x, x ∈ xs →
+        DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O (fun _ => R))
+          Prod.fst (fun t _ => Witnesses.isEvenNat t) x) ↔
+      E.withinEnvelope :=
+  (bipolarConeWeb_all_diverse_iff_cone_feasible P hNe acts ifaceDraw O R).trans
+    (bipolarCone_iff_fourWall_zeroLag_zeroPooled P xs acts ifaceDraw O R E hFloor hRes hLag hPool hBurden)
+
+/-- **Four-Wall Envelope Implies Two-Wall Feasibility and Plural Recurrence (`0` axioms):**
+For arbitrary non-negative lag and pooled external deficit, every `FourWallEnvelope.withinEnvelope`
+projects downward into `BipolarConeFeasible` and guarantees all-carrier `DiverseReinstantiation`. -/
+theorem fourWall_withinEnvelope_implies_bipolarCone_and_diverse {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    (hFloor : E.floor = P.floor) (hRes : E.reserve = R)
+    (hBurden : GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O =
+      .fin (E.coarseDraw + E.ifaceDraw))
+    (hEnv : E.withinEnvelope) :
+    BipolarConeFeasible P xs acts ifaceDraw O R ∧
+      (∀ x, x ∈ xs →
+        DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O (fun _ => R))
+          Prod.fst (fun t _ => Witnesses.isEvenNat t) x) := by
+  have hBase : P.floor + (E.coarseDraw + E.ifaceDraw) ≤ R := by
+    have hSub : E.floor + E.coarseDraw + E.ifaceDraw ≤
+        E.floor + E.coarseDraw + E.ifaceDraw + E.lagSteps * E.lagRate + E.pooledDeficit :=
+      Nat.le_trans (Nat.le_add_right _ (E.lagSteps * E.lagRate)) (Nat.le_add_right _ E.pooledDeficit)
+    have hLe : E.floor + E.coarseDraw + E.ifaceDraw ≤ E.reserve := Nat.le_trans hSub hEnv
+    have hAssoc : P.floor + (E.coarseDraw + E.ifaceDraw) = E.floor + E.coarseDraw + E.ifaceDraw := by
+      rw [hFloor, Nat.add_assoc]
+    rw [hAssoc, ← hRes]
+    exact hLe
+  have hCone : BipolarConeFeasible P xs acts ifaceDraw O R := by
+    unfold BipolarConeFeasible
+    rw [hBurden]
+    exact (Becoming.CoreHelpers.natBle_true_iff _ _).mpr hBase
+  exact ⟨hCone, (bipolarConeWeb_all_diverse_iff_cone_feasible P hNe acts ifaceDraw O R).mpr hCone⟩
+
+/-- **Strict Refinement Witness (`fourWall_strictly_refines_twoWall_via_lag_or_pooled`, `0` axioms):**
+The four-wall cone strictly refines the two-wall slice: concrete reserve/floor configuration
+satisfying `floor + (coarseDraw + ifaceDraw) ≤ reserve` that still fails `E.withinEnvelope`
+under turnaround lag `lagSteps * lagRate = 2 * 2 = 4`. -/
+theorem fourWall_strictly_refines_twoWall_via_lag_or_pooled :
+    ∃ E : BipolarOpenTower.FourWall.FourWallEnvelope,
+      E.floor + (E.coarseDraw + E.ifaceDraw) ≤ E.reserve ∧ ¬ E.withinEnvelope := by
+  let E : BipolarOpenTower.FourWall.FourWallEnvelope :=
+    { floor := 2
+      reserve := 6
+      coarseDraw := 1
+      ifaceDraw := 1
+      lagSteps := 2
+      lagRate := 2
+      pooledDeficit := 0 }
+  refine ⟨E, Nat.le_add_right 4 2, fun hEnv => Nat.not_le_of_lt (Nat.lt_succ_of_le (Nat.le_succ 6)) hEnv⟩
+
+/-- **Turnaround `CutAt` Controls All-Carrier Recurrence (`0` axioms):**
+Joins `BipolarOpenTower.FourWall.lag_turnaround_fits_cutAt` directly with
+`fourWall_withinEnvelope_implies_bipolarCone_and_diverse`: whenever detection + intervention lag
+`t + δ < N` stays inside deadline `cut`, plural `DiverseReinstantiation` holds across all `xs`. -/
+theorem fourWall_cutAt_turnaround_controls_bipolarCone_recurrence {X Act : Type}
+    (P : GenerativeViability.Core.Plant X Act) {xs : List X} (hNe : xs ≠ [])
+    (acts : List Act) (ifaceDraw : GenerativeViability.Core.Partition X → Nat)
+    (O : GenerativeViability.Core.Partition X) (R : Nat)
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    (hFloor : E.floor = P.floor) (hRes : E.reserve = R)
+    (hBurden : GenerativeViability.Core.worstTotalBurden xs acts P.stepDebit ifaceDraw O =
+      .fin (E.coarseDraw + E.ifaceDraw))
+    (hPosFloor : 0 < E.floor) (hInit : E.floor ≤ E.reserve)
+    {N t δ : Nat} (cut : Becoming.CutAt (BipolarOpenTower.FourWall.lagReserveViable E) N)
+    (hSteps : E.lagSteps = t + δ) (hInTime : t + δ < N) :
+    ∀ x, x ∈ xs →
+      DiverseReinstantiation (bipolarConeWeb P xs acts ifaceDraw O (fun _ => R))
+        Prod.fst (fun t _ => Witnesses.isEvenNat t) x :=
+  let hEnv := (BipolarOpenTower.FourWall.lag_turnaround_fits_cutAt E hPosFloor hInit cut hSteps).mpr hInTime
+  (fourWall_withinEnvelope_implies_bipolarCone_and_diverse P hNe acts ifaceDraw O R E hFloor hRes hBurden hEnv).2
+
+/-- **Late Turnaround Breaches Four-Wall Envelope (`0` axioms):**
+Whenever `N ≤ t + δ`, `CutAt` turnaround failure breaks `E.withinEnvelope`. -/
+theorem fourWall_late_turnaround_breaches_envelope
+    (E : BipolarOpenTower.FourWall.FourWallEnvelope)
+    (hPosFloor : 0 < E.floor) (hInit : E.floor ≤ E.reserve)
+    {N t δ : Nat} (cut : Becoming.CutAt (BipolarOpenTower.FourWall.lagReserveViable E) N)
+    (hSteps : E.lagSteps = t + δ) (hLate : N ≤ t + δ) :
+    ¬ E.withinEnvelope :=
+  BipolarOpenTower.FourWall.lag_late_turnaround_breaches_cutAt E hPosFloor hInit cut hSteps hLate
 
 end StructuralRecurrence.FullPictureBridge
