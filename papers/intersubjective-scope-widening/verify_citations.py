@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """-O-safe citation, empirical-metric, and EN/ZH parity gate for Row ISW1.
 
-Zero bare `assert` statements and zero literal `/Users/` paths.
+Zero bare `assert` statements and zero literal home paths.
 Verifies:
 1. Every cited Lean theorem in `paper-zh.md` and `paper-en.md` matches `citations.json`,
    live `IntersubjectiveScopeWidening` `.lean` sources, and
