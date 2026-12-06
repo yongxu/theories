@@ -7126,6 +7126,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean"
       ]
     },
+    "experiments/real-llm-colanguage-trial/PROTOCOL.md": {
+      "title": "Pre-Registered Protocol: Real-LLM Co-Language Without Co-Blindness (`WM5`)",
+      "local_links": [
+        "daoli/colanguage_runtime.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
+        "experiments/real-llm-colanguage-trial/scenarios.py"
+      ]
+    },
     "experiments/recipient-value-learning/formal/README.md": {
       "title": "Offered-choice identification bounds",
       "local_links": [
@@ -7885,6 +7895,7 @@
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -7895,6 +7906,7 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -7997,6 +8009,7 @@
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
@@ -8007,6 +8020,7 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -13419,6 +13433,40 @@
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
       ]
     },
+    "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md": {
+      "title": "Discovery Loop & Phase-Arrow Operators: Route A (`疑 · 试 · 竟 · 虽/却`), Route B (`未 · 待 · 渐 · 顿 · 兆 · 迹`), and Coupled Synthesis (`Pillar II` · `Row LD2`)",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md"
+      ]
+    },
+    "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md": {
+      "title": "发现引擎与相变时间箭头：`疑 · 试 · 竟 · 虽/却` 与 `未 · 待 · 渐 · 顿 · 兆 · 迹`（`支柱二` · `Row LD2`）",
+      "local_links": [
+        "README.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ]
+    },
     "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md": {
       "title": "深度学习与系统神经科学桥接总览（`NCD1` · Phase 0–3 汇流页）",
       "local_links": [
@@ -13454,13 +13502,17 @@
         "TERMINOLOGY.md",
         "TESTS.md",
         "THEWAY.md",
+        "daoli/colanguage_runtime.py",
         "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/real-llm-colanguage-trial/README.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
@@ -13484,13 +13536,17 @@
         "TERMINOLOGY.md",
         "TESTS.zh.md",
         "THEWAY.md",
+        "daoli/colanguage_runtime.py",
         "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/real-llm-colanguage-trial/README.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
@@ -13892,6 +13948,7 @@
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
@@ -13902,6 +13959,7 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -13955,6 +14013,7 @@
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
+        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
@@ -13965,6 +14024,7 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -14302,6 +14362,34 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/NeuromodulatorRouting.lean",
         "experiments/neuro-boundary-bridges-lab/RESULTS.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md"
+      ]
+    },
+    "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md": {
+      "title": "Neuro-Executive Control, Memory Consolidation & Predictive Allostasis (`NS-06 -> NS-05 -> NS-07`): `10/10` Neuroscience Crosswalk Closure",
+      "local_links": [
+        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+        "experiments/neuro-executive-allostasis-lab/RESULTS.md",
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md": {
+      "title": "神经执行控制、互补记忆重放与预测性稳态（`NS-06 -> NS-05 -> NS-07`）：神经科学对照表 `10/10` 闭环",
+      "local_links": [
+        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+        "experiments/neuro-executive-allostasis-lab/RESULTS.md",
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md"
       ]
     },
     "theories/becoming/topics/OVERLAP-GAP-GLUING.md": {
@@ -14651,6 +14739,25 @@
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/START-HERE.md"
+      ]
+    },
+    "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md": {
+      "title": "Surface Compliance, Context-Gated Lids & Eval-Aware Revival (`NS-09 ↔ T2 ↔ RB1`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.zh.md"
+      ]
+    },
+    "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.zh.md": {
+      "title": "表面顺从、语境抑制盖与评测感知复活的统一结构（`NS-09 ↔ T2 ↔ RB1`）",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md"
       ]
     },
     "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md": {
