@@ -10,7 +10,7 @@
 
 Phase A（`Row BOT1`，纯 `Init` 零公理离散包 `BipolarOpenTower`，主题页 `BIPOLAR-OPEN-TOWER.zh.md`）完成了四层双极开放塔（`物↔子 · 动↔生 · 位↔命 · 灵↔神`）、`V4` 无损群切片、`Nat` 近似席位管以及 `Nat` 四墙统一锥的构造。
 
-Phase B（`Row BOT2`，`BipolarOpenTowerContinuous`，共 `3` 个子模块 + 根入口、`[PENDING_INTEGRATOR_RECEIPT]` 条声明、`Std 3` 标准公理 `[propext, Classical.choice, Quot.sound]`、回执 SHA-256 `[PENDING_INTEGRATOR_RECEIPT]`）把上述离散骨架抬升到 `OperationalSpace` 的实数、常微分流与基范数/量子通道几何上：
+Phase B（`Row BOT2`，`BipolarOpenTowerContinuous`，共 `3` 个子模块 + `0` 声明根入口、`59` 条声明 = `36` 条定理 / `21` 个定义 / `2` 个类型、`Std 3` 标准公理 `[Classical.choice, Quot.sound, propext]`、回执 SHA-256 `0b6983e7ac0c846a53c792f219d6b66c5b3483d9e24faf1859353fce063672c0`）把上述离散骨架抬升到 `OperationalSpace` 的实数、常微分流与基范数/量子通道几何上：
 
 | 结构轴 | Phase A（`BOT1`, `L1`, `0` 公理） | Phase B（`BOT2`, `L2/L3`, `Std 3`） | `OperationalSpace` / `Becoming` 底座 |
 |---|---|---|---|
