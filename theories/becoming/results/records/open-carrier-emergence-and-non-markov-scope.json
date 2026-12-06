@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "id": "open-carrier-emergence-and-non-markov-scope",
+  "title": {
+    "en": "Time-varying open carriers, non-Markov history policies, structural renewal richness, and one-way newborn walls"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F07",
+  "reviewed_at_utc": "2026-12-06T05:25:00+00:00",
+  "statement": {
+    "en": "OpenCarrierEmergence formalizes time-varying open-carrier emergence strictly inside five Init-only zero-axiom L1 modules plus an import-only root barrel (99 theorems and 189 declarations, 0 axioms): carrier birth, split allocation conservation, merge inheritance, and conservative OpenWidens transport recovering Becoming.Growth; bounded-window HistoryPolicy lockstep walls vs lag-3 separation, lineage score accumulation, ProbeHeadroomCert Modal.Gfp certificates, and split dilution vs joint pooling; subtraction-free structural renewal richness invariant under relabeling without function extensionality and separating healthy turnover from draining churn; and Type 0 one-way newborn-dependent stagnation alongside ParamIndep and ScopeDynamics non-entailments and four explicit countermodel walls."
+  },
+  "laws": [
+    {
+      "en": "Open-carrier birth, split, merge, and conservative widening (OpenCarrierEmergence.CarrierDynamics, Init 0-ax): splits enforce allocation conservation across children while merges inherit parent obligations and bound maxima (IsSplit.allocation_conserved, IsMerge.inherits_obligation); OpenWidens composes under survival and injective embeddings, recovers fixed-web and grown-web characterizations, can collapse across merges, and specializes conservatively to split-merge and D6 growth (OpenIncludes.openWidens_comp, openWidens_fixedWeb_iff, openWidens_grownWeb_iff, merge_collapses_earlier_openWidens, openWidens_conservative_splitMerge_and_D6).",
+      "declarations": [
+        "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.allocation_conserved",
+        "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.inherits_obligation",
+        "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+        "OpenCarrierEmergence.openWidens_fixedWeb_iff",
+        "OpenCarrierEmergence.openWidens_grownWeb_iff",
+        "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
+        "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6"
+      ]
+    },
+    {
+      "en": "Non-Markov history policies, lineage score emergence, and multi-agent pooling (OpenCarrierEmergence.MultiAgentHistory, Init 0-ax): every HistoryPolicy with window w <= d acts identically across branches agreeing on the last d steps, forcing lag-2 lockstep while a 3-step policy separates them (historyPolicy_lockstep, lag_window_lockstep_wall, delay2_lockstep_wall, delay3Policy_succeeds); lineage scores accumulate along positive feedback chains, ProbeHeadroomCert certifies Modal.Gfp and continuing runs inside the headroom band, and joint two-agent pooling clears thresholds that split uncoupled agents fail (posAt_lineage_chain_accumulates, ProbeHeadroomCert.certifies_gfp_and_run, split_dilution_vs_joint_pooling, nonMarkov_open_scope_emergence_and_obstructions).",
+      "declarations": [
+        "OpenCarrierEmergence.historyPolicy_lockstep",
+        "OpenCarrierEmergence.lag_window_lockstep_wall",
+        "OpenCarrierEmergence.delay2_lockstep_wall",
+        "OpenCarrierEmergence.delay3Policy_succeeds",
+        "OpenCarrierEmergence.posAt_lineage_chain_accumulates",
+        "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+        "OpenCarrierEmergence.split_dilution_vs_joint_pooling",
+        "OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions"
+      ]
+    },
+    {
+      "en": "Subtraction-free structural renewal richness and relabeling invariance (OpenCarrierEmergence.RenewalRichness, Init 0-ax): StructuralRenewalDominates is transitive and its strict variant irreflexive, RenewalWebIso preserves all renewal invariants without function extensionality, injective OpenWidens transports dominance monotonically, healthy turnover strictly dominates static baselines while draining churn violates OpenFloorSafe, and mixed profiles (surplus = 2, richness = 1) vs (surplus = 1, richness = 2) invert under opposite linear weights (StructuralRenewalDominates.trans, StrictStructuralRenewalDominates.irrefl, RenewalWebIso.invariants_eq, structuralRenewal_mono_of_inj_openWidens, turnover_separates_and_churn_rejected, mixed_profiles_incomparable_and_reversed, structuralRenewal_coherence_invariance_and_mixed_separation).",
+      "declarations": [
+        "OpenCarrierEmergence.StructuralRenewalDominates.trans",
+        "OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl",
+        "OpenCarrierEmergence.RenewalWebIso.invariants_eq",
+        "OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens",
+        "OpenCarrierEmergence.turnover_separates_and_churn_rejected",
+        "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
+        "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation"
+      ]
+    },
+    {
+      "en": "One-way newborn wall, dual non-entailment, and four countermodel walls (Firewall + Witnesses, Init 0-ax): every member of a OneWayNewbornLineage remains at posAt = 0 and liveScopeAt = false forever under the same update rule that activates a returning newborn (oneWay_newborn_dependent_zero_forever, returning_vs_oneWay_newborn_split); ParamIndep and ScopeDynamics rule out entailing unrestricted standing or resolving mixed renewal-vs-richness weights (mixed_tradeoff_resolution_unentailed, open_carrier_emergence_non_entailment); and four witness walls confirm fixed-carrier projection blindness, lag-2 trap, split dilution vs joint pooling, and one-way newborn stagnation (master_open_carrier_witness, wall1_fixed_carrier_projection_blindness, wall2_delayed_return_d2_trap, wall3_split_dilution_vs_joint_pooling, wall4_one_way_newborn_dependent_vs_returning).",
+      "declarations": [
+        "OpenCarrierEmergence.oneWay_newborn_dependent_zero_forever",
+        "OpenCarrierEmergence.returning_vs_oneWay_newborn_split",
+        "OpenCarrierEmergence.mixed_tradeoff_resolution_unentailed",
+        "OpenCarrierEmergence.open_carrier_emergence_non_entailment",
+        "OpenCarrierEmergence.master_open_carrier_witness",
+        "OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness",
+        "OpenCarrierEmergence.wall2_delayed_return_d2_trap",
+        "OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling",
+        "OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 OpenCarrierEmergence package: 99 theorems and 189 declarations in open-carrier-emergence-verification.json across 5 [] zero-axiom Init-only L1 modules and an import-only root barrel."
+    },
+    {
+      "en": "Time-indexed finite carrier lists (OpenCarrierWeb, RenewalWeb), bounded-history policy windows, deterministic parent-max score transport with threshold activation, and Type 0 OpenRunCode parameterizations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical ecological, organizational, or multi-agent simulation correspondence outside the stated discrete carrier-web and run-code hypotheses."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite history windows <= d never distinguish branches agreeing on the last d steps (lag_window_lockstep_wall), fixed-carrier projections remain blind to newborn emergence (wall1_fixed_carrier_projection_blindness), and dynamics-only laws never entail unrestricted open standing or mixed renewal-vs-richness weights (open_carrier_emergence_non_entailment)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Witnesses.lean",
+      "detail": {
+        "en": "Four sharp formal countermodel walls: wall1_fixed_carrier_projection_blindness (worldWithNewborn vs worldWithoutNewborn agree under FixedCarrierAgree), wall2_delayed_return_d2_trap (delay2Branch0 vs delay2Branch1 blind every w <= 2 policy), wall3_split_dilution_vs_joint_pooling, and wall4_one_way_newborn_dependent_vs_returning (oneWayDep stays at 0/false forever)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2; check_open_carrier_emergence.py and --check-only passed (99 theorems, 189 declarations across 6 modules; all modules strictly [] zero-axiom Init-only; 16/16 tamper checks passed with tampers_checked: true and 6/6 static tests)."
+  },
+  "correspondence": {
+    "en": "Generalizes fixed-carrier dissipative webs to endogenous birth, split, merge, non-Markov history depth, and relabeling-invariant structural renewal while keeping one-way newborn blindness and normative non-entailment explicit."
+  },
+  "next_delta": {
+    "en": "Pair OpenCarrierWeb split/merge conservation and lag-3 separation with empirical multi-agent birth-split-merge simulations and continuous-time Mathlib bridges."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence.lean",
+  "aliases": [
+    "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+    "OpenCarrierEmergence.lag_window_lockstep_wall",
+    "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+    "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation",
+    "OpenCarrierEmergence.open_carrier_emergence_non_entailment",
+    "OpenCarrierEmergence.master_open_carrier_witness"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted and ParamIndep.cannot_entail_dep in open_carrier_emergence_non_entailment."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/CarrierDynamics.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierEmergence.OpenCarrierWeb.IsSplit.allocation_conserved",
+        "OpenCarrierEmergence.OpenCarrierWeb.IsMerge.inherits_obligation",
+        "OpenCarrierEmergence.OpenIncludes.openWidens_comp",
+        "OpenCarrierEmergence.openWidens_fixedWeb_iff",
+        "OpenCarrierEmergence.openWidens_grownWeb_iff",
+        "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
+        "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6"
+      ],
+      "sha256": "9d973573a1c2ca20f5dfdd95bda358a8fff8ee5fa2adcd3c4e878f71cf3c137b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/MultiAgentHistory.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierEmergence.historyPolicy_lockstep",
+        "OpenCarrierEmergence.lag_window_lockstep_wall",
+        "OpenCarrierEmergence.delay2_lockstep_wall",
+        "OpenCarrierEmergence.delay3Policy_succeeds",
+        "OpenCarrierEmergence.posAt_lineage_chain_accumulates",
+        "OpenCarrierEmergence.ProbeHeadroomCert.certifies_gfp_and_run",
+        "OpenCarrierEmergence.split_dilution_vs_joint_pooling",
+        "OpenCarrierEmergence.nonMarkov_open_scope_emergence_and_obstructions"
+      ],
+      "sha256": "49a86654f662feed53f20655351544189dc07a39dc07102950401d2f6f32135c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierEmergence.StructuralRenewalDominates.trans",
+        "OpenCarrierEmergence.StrictStructuralRenewalDominates.irrefl",
+        "OpenCarrierEmergence.RenewalWebIso.invariants_eq",
+        "OpenCarrierEmergence.structuralRenewal_mono_of_inj_openWidens",
+        "OpenCarrierEmergence.turnover_separates_and_churn_rejected",
+        "OpenCarrierEmergence.mixed_profiles_incomparable_and_reversed",
+        "OpenCarrierEmergence.structuralRenewal_coherence_invariance_and_mixed_separation"
+      ],
+      "sha256": "5693d4e66d209b57b9bbae2cf8eb57da5acfa34f5ac12d6cea92579782479d73"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Firewall.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierEmergence.oneWay_newborn_dependent_zero_forever",
+        "OpenCarrierEmergence.returning_vs_oneWay_newborn_split",
+        "OpenCarrierEmergence.mixed_tradeoff_resolution_unentailed",
+        "OpenCarrierEmergence.open_carrier_emergence_non_entailment"
+      ],
+      "sha256": "a93400a492c976f1addbbd25dedd8f34e867a922e023f7815e4eb6fe8417f12c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Witnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierEmergence.master_open_carrier_witness",
+        "OpenCarrierEmergence.wall1_fixed_carrier_projection_blindness",
+        "OpenCarrierEmergence.wall2_delayed_return_d2_trap",
+        "OpenCarrierEmergence.wall3_split_dilution_vs_joint_pooling",
+        "OpenCarrierEmergence.wall4_one_way_newborn_dependent_vs_returning"
+      ],
+      "sha256": "c1081848c156e28b157e45ff6fe4e49c9a977ef8da19c9b8dd837478f1090ac5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "b2eb9956461db91996f7a1d3392a42952dda5dd91d9557da08d119c38c6b05d0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/check_open_carrier_emergence.py",
+      "role": "integration",
+      "sha256": "803829cf8bcc16c8a85ee089e204a840bb9c6092424697918b00192c4138d5cd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/test_open_carrier_emergence_tampers.py",
+      "role": "provenance",
+      "sha256": "8080cb4b673f32eb03efba6ea5b985ae9632fed682e58a0f3d441b8ec6c185c0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/tampers.json",
+      "role": "provenance",
+      "sha256": "6eb41b95c61521c4d76156111fc161bb9a82715268efa5fefc24398978f9966e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/CarrierDynamics.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence.CarrierDynamics",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/MultiAgentHistory.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence.MultiAgentHistory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/RenewalRichness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence.RenewalRichness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Firewall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence.Firewall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/Witnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence.Witnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierEmergence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Row WG1 / Periphery #110): Recorded compiled OpenCarrierEmergence Lean 4 package (99 theorems, 189 declarations across 5 strictly [] zero-axiom Init-only L1 modules and import-only root; 16/16 tampers + 6/6 static tests passed). AI-written."
+    }
+  ]
+}

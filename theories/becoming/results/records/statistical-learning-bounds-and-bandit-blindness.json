@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "id": "statistical-learning-bounds-and-bandit-blindness",
+  "title": {
+    "en": "VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T05:25:00+00:00",
+  "statement": {
+    "en": "StatisticalLearningBounds formalizes classical statistical learning guarantees and information-theoretic exploration limits across four standard-Mathlib bridges-domain modules plus an import-only root barrel (86 receipt-classified theorems / 85 explicit theorem declarations and 134 declarations, Std-3 axioms): Sauer-Shelah growth, Massart finite lemma, VC expected and high-probability uniform convergence joined to Becoming.FreeMass shattering walls; Catoni high-probability PAC-Bayes bounds via Donsker-Varadhan with Gibbs posterior optimality and zero-support KL blowup; adaptive Bernoulli bandit modal blindness, finite Pinsker, adaptive KL chain rule, Wald-Chernoff DPI, Omega(sqrt T) minimax regret lower bound vs Explore-Then-Commit upper bound, and active-probe widening; and minimum-norm interpolant span characterization, finite-sample Gram cocoercivity, GD linear convergence, two-layer variational l₂-to-l₁ equivalence, and off-span initialization defeat."
+  },
+  "laws": [
+    {
+      "en": "VC dimension, Sauer-Shelah, Massart lemma, and shattering wall (StatisticalLearningBounds.VCRademacher, Std-3): traceFamily H s obeys the Sauer-Shelah polynomial bound ∑ k <= d, m.choose k, finite Rademacher complexity satisfies Massart's R * sqrt(2 * log |A|) / m bound, symmetrization and two-sided Rademacher Chernoff yield expected and high-probability VC uniform convergence on finite measurable subfamilies, and infinite VC shattering hits Becoming.FreeMass.shattering_wall (sauer_shelah_trace_card_le, massart_finite_bound, vc_expected_uniform_generalization, vc_uniform_error_le, traceFamily_shatters_univ_to_freeMass_shattering_wall, infinite_vcDim_univ_hits_shattering_wall).",
+      "declarations": [
+        "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+        "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+        "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+        "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+        "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+        "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall"
+      ]
+    },
+    {
+      "en": "Catoni PAC-Bayes, Gibbs optimality, and prior support wall (StatisticalLearningBounds.PACBayes, Std-3): combining ProbabilityCore.DonskerVaradhan with ProbabilisticLearning.Agnostic gives the high-probability Catoni PAC-Bayes generalization bound, uniquely minimized on the support by gibbsPosterior, whereas missing full support breaks DV and vanishing prior mass ε -> 0+ drives KL(δ_{h*} ‖ π) = log(1/ε) unboundedly (pac_bayes_catoni_high_prob, pac_bayes_gibbs_minimizes_bound, dv_fails_without_full_support, kl_dirac_eq_log_inv, kl_blows_up_as_prior_vanishes).",
+      "declarations": [
+        "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+        "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+        "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+        "StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv",
+        "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes"
+      ]
+    },
+    {
+      "en": "Bandit modal blindness, adaptive KL chain rule, minimax regret, and active-probe separation (StatisticalLearningBounds.BanditBlindness, Std-3): policies agreeing on pulled arm means induce identical transcript distributions and fail closed environmental classification (bandit_blindness_modal_refutation); finite Pinsker, adaptive transcript KL chain rules, and Wald-Chernoff binary KL-DPI force an Omega(sqrt T) minimax regret lower bound balanced against Explore-Then-Commit upper bounds, while active probing separates environments where arm-0-locked policies suffer linear regret (finite_pinsker, detBandit_event_wald_binary_kl_dpi, transcript_kl_chain_rule, bandit_minimax_regret_lower_bound, etc_expected_regret_le, active_probe_widening_separation, locked_arm0_policy_blind_and_linear_regret).",
+      "declarations": [
+        "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+        "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+        "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+        "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+        "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+        "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+        "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+        "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret"
+      ]
+    },
+    {
+      "en": "Linear minimum-norm implicit bias, Gram cocoercivity, and two-layer variational separation (StatisticalLearningBounds.ImplicitBias, Std-3): an interpolant has minimum Euclidean norm iff it lies in the feature span, finite-sample Gram operators are cocoercive on span with concrete ![2, 1] witness and linear GD convergence to the minimum-norm interpolant, two-layer diagonal parameterization equates minimal l₂ weight norm squared to minimal l₁ norm and strictly separates from linear l₂ interpolation, and off-span initialization persists orthogonally via UpdatesKeepFree (min_norm_interpolant_iff_in_span, least_squares_gram_cocoercive_on_span, witness_2_1_gram_cocoercive, gd_least_squares_converges_to_min_norm, two_layer_variational_l2_equals_l1_norm, linear_l2_vs_twolayer_l1_strict_separation, off_span_init_defeats_min_norm).",
+      "declarations": [
+        "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+        "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+        "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+        "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+        "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+        "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+        "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 StatisticalLearningBounds package: 86 receipt-classified theorems (85 explicit theorem declarations) and 134 declarations in statistical-learning-bounds-verification.json across 4 standard-Mathlib bridges-domain modules and an import-only root barrel (Std-3 axioms only)."
+    },
+    {
+      "en": "Iid measurable samples with bounded [0, 1] zero-one or bounded losses, finite measurable hypothesis subfamilies for VC suprema, full-support priors for PAC-Bayes DV, finite adaptive Bernoulli bandit horizons, and linear/two-layer feature-span interpolation."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical generalization guarantees on non-iid trajectories or real neural benchmarks outside the stated finite-horizon and bounded-loss assumptions."
+    },
+    {
+      "kind": "scope",
+      "en": "Omits uncountable unmeasurable suprema (empirical process Talagrand/chaining extensions) and nonlinear deep gradient-descent trajectory convergence; four formal walls delineate unbounded VC shattering, zero-support prior blowup, passive arm-0 linear regret, and off-span initialization persistence."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+      "detail": {
+        "en": "Wall A (infinite_vcDim_univ_hits_shattering_wall): Set.univ on ℕ -> Bool violates HasVCDimAtMost d for every d and triggers Becoming.FreeMass.shattering_wall."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+      "detail": {
+        "en": "Wall B (dv_fails_without_full_support, kl_blows_up_as_prior_vanishes): zero prior support breaks Donsker-Varadhan and log(1/ε) diverges as ε -> 0+."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/BanditBlindness.lean",
+      "detail": {
+        "en": "Wall C (locked_arm0_policy_blind_and_linear_regret): arm-0-locked policies cannot distinguish envHalfZero from envHalfOne and suffer T/2 linear regret."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
+      "detail": {
+        "en": "Wall D (off_span_init_defeats_min_norm): nonzero feature-orthogonal initialization persists across all linear gradient descent iterates via UpdatesKeepFree.trajectory_keeps_orthogonal."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "standard-periphery-axioms",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2; check_statistical_learning_bounds.py passed (86 receipt-classified theorems / 85 explicit theorems, 134 declarations across 5 modules; Std-3 axioms only; 12/12 tamper checks passed with tampers_checked: true and 5/5 static tests)."
+  },
+  "correspondence": {
+    "en": "Joins statistical learning generalization bounds (VC, Rademacher, PAC-Bayes, implicit bias) and adaptive bandit regret directly to Becoming.FreeMass, ProbabilityCore.DonskerVaradhan, Modal widening, and UpdatesKeepFree."
+  },
+  "next_delta": {
+    "en": "Connect adaptive bandit KL chain rules and non-stationary SGD tracking to empirical sequential decision benchmarks and test linear-vs-two-layer norm separations on synthetic feature dictionaries."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+  "aliases": [
+    "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+    "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+    "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+    "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+    "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm"
+  ],
+  "dependencies": [
+    {
+      "id": "linear-updates-preserve-orthogonal-scores",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Instantiates ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal in off_span_init_defeats_min_norm."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Preserves the descriptive-vs-normative boundary across statistical learning and bandit bounds."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "7f4c4e7ff33dda35dff42c83cc06bbe8b8f2f407d389c3277299fa9bd9901bca"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+      "role": "proof",
+      "declarations": [
+        "StatisticalLearningBounds.VCRademacher.sauer_shelah_trace_card_le",
+        "StatisticalLearningBounds.VCRademacher.massart_finite_bound",
+        "StatisticalLearningBounds.VCRademacher.vc_expected_uniform_generalization",
+        "StatisticalLearningBounds.VCRademacher.vc_uniform_error_le",
+        "StatisticalLearningBounds.VCRademacher.traceFamily_shatters_univ_to_freeMass_shattering_wall",
+        "StatisticalLearningBounds.VCRademacher.infinite_vcDim_univ_hits_shattering_wall"
+      ],
+      "sha256": "385aac54ba9ef86315ae27cd8b52f63b84702c8582022de42bb4a65dc18fdfc8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+      "role": "proof",
+      "declarations": [
+        "StatisticalLearningBounds.PACBayes.pac_bayes_catoni_high_prob",
+        "StatisticalLearningBounds.PACBayes.pac_bayes_gibbs_minimizes_bound",
+        "StatisticalLearningBounds.PACBayes.dv_fails_without_full_support",
+        "StatisticalLearningBounds.PACBayes.kl_dirac_eq_log_inv",
+        "StatisticalLearningBounds.PACBayes.kl_blows_up_as_prior_vanishes"
+      ],
+      "sha256": "0a54f4469b15a526fdd0ee9772317ffa7f6292ed556be7b5b7284c9a4783dd90"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/BanditBlindness.lean",
+      "role": "proof",
+      "declarations": [
+        "StatisticalLearningBounds.BanditBlindness.bandit_blindness_modal_refutation",
+        "StatisticalLearningBounds.BanditBlindness.finite_pinsker",
+        "StatisticalLearningBounds.BanditBlindness.detBandit_event_wald_binary_kl_dpi",
+        "StatisticalLearningBounds.BanditBlindness.transcript_kl_chain_rule",
+        "StatisticalLearningBounds.BanditBlindness.bandit_minimax_regret_lower_bound",
+        "StatisticalLearningBounds.BanditBlindness.etc_expected_regret_le",
+        "StatisticalLearningBounds.BanditBlindness.active_probe_widening_separation",
+        "StatisticalLearningBounds.BanditBlindness.locked_arm0_policy_blind_and_linear_regret"
+      ],
+      "sha256": "484913ef2a16c933d56e51811c42816f2194b31f1d3d7edb78f986fdd5108b5d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
+      "role": "proof",
+      "declarations": [
+        "StatisticalLearningBounds.ImplicitBias.min_norm_interpolant_iff_in_span",
+        "StatisticalLearningBounds.ImplicitBias.least_squares_gram_cocoercive_on_span",
+        "StatisticalLearningBounds.ImplicitBias.witness_2_1_gram_cocoercive",
+        "StatisticalLearningBounds.ImplicitBias.gd_least_squares_converges_to_min_norm",
+        "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
+        "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
+        "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm"
+      ],
+      "sha256": "34b6a4e4d7fc922ef1e01fc764032ac16003e2b65efb4f6fd8a2432e65007f54"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0559718caf94e5953a8bd626241d1d3aed9ff0fa5db1d3bc8dca0849c939a31a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/check_statistical_learning_bounds.py",
+      "role": "integration",
+      "sha256": "58484e1ca3721d7d4c39671abdb337ee28f9de5edffcef0b614904b68275a29b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/test_statistical_learning_bounds_tampers.py",
+      "role": "provenance",
+      "sha256": "5d8049c84b0d92e610faa8dbbc70f9497408264d2f932e896db910d5075761c2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/tampers.json",
+      "role": "provenance",
+      "sha256": "1753e6281d59862ac47729eb6f3f9667f05069a048e7d5004c780581935dbda8"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256_pointer": "/source_sha256/StatisticalLearningBounds.VCRademacher",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/PACBayes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256_pointer": "/source_sha256/StatisticalLearningBounds.PACBayes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/BanditBlindness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256_pointer": "/source_sha256/StatisticalLearningBounds.BanditBlindness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256_pointer": "/source_sha256/StatisticalLearningBounds.ImplicitBias",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256_pointer": "/source_sha256/StatisticalLearningBounds",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Row WF1 / Periphery #114): Recorded compiled StatisticalLearningBounds Lean 4 package (86 receipt-classified theorems / 85 explicit theorems and 134 declarations across 4 Std-3 Mathlib bridges-domain modules and import-only root; 12/12 tampers + 5/5 static tests passed). AI-written."
+    }
+  ]
+}

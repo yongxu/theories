@@ -1,0 +1,232 @@
+{
+  "schema_version": 2,
+  "id": "krw-composition-universal-and-spectral-bounds",
+  "title": {
+    "en": "Two-stage universal-relation depth, Meir-CKM strong composition, and agreement-compatible spectral DV bounds"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T05:25:00+00:00",
+  "statement": {
+    "en": "KRWComposition formalizes two-stage universal-relation composition, Meir-CKM strong composition, and spectral Donsker-Varadhan lifts across four standard-Mathlib modules totaling 109 theorems, 61 defs, and 3 types (Std-3 axioms): EIRS/Hastad-Wigderson additive depth m + k <= depth + 2 and 2^(m + k) <= 4 * leaves for U_m ⋄ U_k (tight at m = k = 1) beside a 1/16 nonnegative rectangle leaf wall; StrongComposeKW upper bounds, gap witnesses vs standard ComposedKW, unconditional fiber-normalized multiplicative Khrapchenko bounds breaking unbalanced XOR_2 ⋄ AND_2 gaps, and sharp quadratic ceiling kappaHalf <= k; and static-DV log₂(2N) ceilings, Renyi-(1+θ) heavy-branch drift, s = 4 Shannon switching-component KL jumps, agreement-compatible α = 1/2 spectral DV lifts proving >= 8 leaves for XOR_2 ⋄ AND_2 and >= 16 leaves / depth >= 4 for XOR_2 ⋄ MAJ_3, and e^(-B) KL-DPI decay for bounded-MI relaxed strong composition."
+  },
+  "laws": [
+    {
+      "en": "Two-stage universal-relation additive depth and nonnegative rectangle wall (KRWComposition.TwoStageUniversal, Std-3): genuine two-stage ComposedRel and UnivCompose m k match additive protocol upper bounds and satisfy 2 ^ (m + k) <= 4 * p.leaves and m + k <= p.depth + 2 via rank-one decomposition of univProdKernel, tight at m = k = 1, alongside relational Donsker-Varadhan depth bounds and an explicit 1/16 nonnegative rectangle leaf wall (univ_two_stage_compose_upper, univ_two_stage_compose_leaves_lower_bound, univ_two_stage_compose_depth_lower_bound, univ_two_stage_compose_tight_at_one, rel_protocol_dv_log_depth_lower_bound, univ_direct_prod_nonneg_leaf_wall).",
+      "declarations": [
+        "KRWComposition.univ_two_stage_compose_upper",
+        "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+        "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+        "KRWComposition.univ_two_stage_compose_tight_at_one",
+        "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+        "KRWComposition.univ_direct_prod_nonneg_leaf_wall"
+      ]
+    },
+    {
+      "en": "Meir-CKM strong composition and fiber-normalized multiplicative lower bounds (KRWComposition.StrongComposition, Std-3): StrongComposeKW admits De Morgan formula and protocol upper bounds, strictly separates from standard ComposedKW on parity 2 ⋄ andTwo, obeys unconditional fiber-normalized multiplicative bounds (κ_f * κ_g / 2 <= p.leaves and Khrapchenko product >= 16/3 on XOR_2 ⋄ AND_2), and satisfies the sharp quadratic ceiling kappaHalf <= k on the trivial KW protocol (strong_compose_formula_upper, strong_vs_std_compose_gap_witness, strong_compose_kappa_lower_bound, strong_compose_unconditional_khrap_product, strong_compose_xor_and_breaks_cb4_gap, kappaHalf_triv_le_k).",
+      "declarations": [
+        "KRWComposition.strong_compose_formula_upper",
+        "KRWComposition.strong_vs_std_compose_gap_witness",
+        "KRWComposition.strong_compose_kappa_lower_bound",
+        "KRWComposition.strong_compose_unconditional_khrap_product",
+        "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+        "KRWComposition.kappaHalf_triv_le_k"
+      ]
+    },
+    {
+      "en": "Static-DV ceiling, heavy-branch drift, spectral DV composition, and bounded-MI decay (KRWComposition.FrontierBridge + root KRWComposition, Std-3): static Donsker-Varadhan ceilings cap out at 2 * N leaves (log₂(2N) depth), Renyi-(1+θ) and min-entropy heavy-branch drifts bound subcube divergence while an s = 4 Shannon switching component witnesses KL jumps, agreement-compatible spectral bounds tensor over fibers to force >= 8 leaves on XOR_2 ⋄ AND_2 (tightening strong composition from 6 to 8) and >= 16 leaves / depth >= 4 on XOR_2 ⋄ MAJ_3 (exceeding the 2 * 6 = 12 static-DV ceiling), and bounded mutual information yields e^(-B) KL-DPI decay (static_dv_log_two_n_ceiling, renyi_heavy_branch_drift, switching_component_kl_jump_witness, compat_bilinear_compose_leaves_bound, xor2_and2_exact_eight_leaves, xor2_maj3_sixteen_leaves, relaxed_strong_compose_mi_decay, strong_compose_xor2_and2_exact_eight_leaves, xor2_maj3_beats_static_dv_ceiling).",
+      "declarations": [
+        "KRWComposition.static_dv_log_two_n_ceiling",
+        "KRWComposition.renyi_heavy_branch_drift",
+        "KRWComposition.switching_component_kl_jump_witness",
+        "KRWComposition.compat_bilinear_compose_leaves_bound",
+        "KRWComposition.xor2_and2_exact_eight_leaves",
+        "KRWComposition.xor2_maj3_sixteen_leaves",
+        "KRWComposition.relaxed_strong_compose_mi_decay",
+        "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+        "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 KRWComposition package: 109 theorems, 61 defs, and 3 types in krw-composition-verification.json across 4 standard-Mathlib modules (Std-3 axioms only)."
+    },
+    {
+      "en": "Finite Boolean search-relation protocols (RelProtocol), two-stage universal relation U_m ⋄ U_k, Meir-CKM strong composition StrongComposeKW, agreement-compatible matrix spectral bounds, and bounded mutual-information relaxation."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Does not prove the general non-monotone KRW conjecture (D(KW_{f ⋄ g}) >= D(KW_f) + D(KW_g) - O(1)), super-cubic N^(3 + γ - o(1)) De Morgan formula lower bounds, or P != NC^1."
+    },
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirical complexity lower bounds outside the stated finite relational, spectral, and mutual-information hypotheses; in the exact computational atlas (experiments/krw-frontier-lab/results/frontier_atlas.json, 25 compositions), Parity_3 ⋄ Parity_3 exhibits leaf sub-multiplicativity (88 < 100) and violates Strong Composition, while OR_3 ⋄ NM4_Sk and OR_5 ⋄ OR_3 exhibit positive depth deficit (+1)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean",
+      "detail": {
+        "en": "univ_direct_prod_nonneg_leaf_wall: nonnegative rank-one rectangle measures hit the 1/16 leaf ceiling on UnivDirectProd m k."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean",
+      "detail": {
+        "en": "static_dv_log_two_n_ceiling (2*N leaf cap), switching_component_kl_jump_witness (s=4 KL arbitrage), and strong_vs_std_compose_gap_witness (StrongComposeKW vs ComposedKW separation)."
+      }
+    },
+    {
+      "path": "experiments/krw-frontier-lab/results/frontier_atlas.json",
+      "detail": {
+        "en": "Exact small-instance solver across 25 compositions (20 exact zero-deficit): OR_3 ⋄ NM4_Sk and OR_5 ⋄ OR_3 show positive depth deficit (+1), and Parity_3 ⋄ Parity_3 witnesses leaf sub-multiplicativity and violates Strong Composition."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "standard-periphery-axioms",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2; check_krw_composition.py passed (109 theorems, 61 defs, 3 types across 4 modules; Std-3 axioms only; tampers_checked: true with 20/20 tamper checks). Exact computational solver suite experiments/krw-frontier-lab/ passed 20/20 unit tests under -B -O."
+  },
+  "correspondence": {
+    "en": "Bridges finite compositional circuit depth (CompositionalDepth) and information-theoretic Donsker-Varadhan tilting (ProbabilityCore.DonskerVaradhan) via two-stage universal relations, strong composition, and compatible spectral lifts while logging exact small-instance deficit and sub-multiplicativity obstructions."
+  },
+  "next_delta": {
+    "en": "Extend agreement-compatible spectral lifts and bounded-MI relaxation beyond fixed gadget sizes toward general inner functions, and integrate single-trajectory mutual-information bounds."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+  "aliases": [
+    "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+    "KRWComposition.strong_compose_unconditional_khrap_product",
+    "KRWComposition.compat_bilinear_compose_leaves_bound",
+    "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+    "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Respects the structural separation between descriptive compositional lower bounds and evaluative targets."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "KRWComposition.strong_compose_xor2_and2_exact_eight_leaves",
+        "KRWComposition.xor2_maj3_beats_static_dv_ceiling"
+      ],
+      "sha256": "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean",
+      "role": "proof",
+      "declarations": [
+        "KRWComposition.univ_two_stage_compose_upper",
+        "KRWComposition.univ_two_stage_compose_leaves_lower_bound",
+        "KRWComposition.univ_two_stage_compose_depth_lower_bound",
+        "KRWComposition.univ_two_stage_compose_tight_at_one",
+        "KRWComposition.rel_protocol_dv_log_depth_lower_bound",
+        "KRWComposition.univ_direct_prod_nonneg_leaf_wall"
+      ],
+      "sha256": "3c27cebb80728c17a7f2a05c65dee61d6afe1dd6fac060c93efd141318be4b4b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "KRWComposition.strong_compose_formula_upper",
+        "KRWComposition.strong_vs_std_compose_gap_witness",
+        "KRWComposition.strong_compose_kappa_lower_bound",
+        "KRWComposition.strong_compose_unconditional_khrap_product",
+        "KRWComposition.strong_compose_xor_and_breaks_cb4_gap",
+        "KRWComposition.kappaHalf_triv_le_k"
+      ],
+      "sha256": "8cd80001380e8145a1e912e6aea408685b849b41a1bdcc0b5a9d12997cd6a35b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "KRWComposition.static_dv_log_two_n_ceiling",
+        "KRWComposition.renyi_heavy_branch_drift",
+        "KRWComposition.switching_component_kl_jump_witness",
+        "KRWComposition.compat_bilinear_compose_leaves_bound",
+        "KRWComposition.xor2_and2_exact_eight_leaves",
+        "KRWComposition.xor2_maj3_sixteen_leaves",
+        "KRWComposition.relaxed_strong_compose_mi_decay"
+      ],
+      "sha256": "db35afa2aa39d7a971a981a1154c1f11357c864e45fa9ffa488085cd1aa88986"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/krw-composition-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "5d07820202ed5030f9426c9fb16cd8fefd641c87a13996d817c291c99da0ce01"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/check_krw_composition.py",
+      "role": "integration",
+      "sha256": "fff666c67b095a1a5d4d330cd5bc4948bd40c86b407a4f5b1dc0f877c049f4ae"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/test_krw_composition_tampers.py",
+      "role": "provenance",
+      "sha256": "d077768b6b6ec4b00c43df2d774ce1f04347b3e21eb28993cf0cbb5913360e77"
+    },
+    {
+      "path": "experiments/krw-frontier-lab/results/frontier_atlas.json",
+      "role": "counterexample",
+      "sha256": "6d1c551fefeae734f062f2ddf6dd180728eac36830dadb23787d61c4c38aeff7"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/krw-composition-verification.json",
+      "sha256_pointer": "/source_sha256/KRWComposition.TwoStageUniversal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/krw-composition-verification.json",
+      "sha256_pointer": "/source_sha256/KRWComposition.StrongComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/krw-composition-verification.json",
+      "sha256_pointer": "/source_sha256/KRWComposition.FrontierBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/krw-composition-verification.json",
+      "sha256_pointer": "/source_sha256/KRWComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-06 (Row KRW1 / Periphery #111): Recorded compiled KRWComposition Lean 4 package (109 theorems, 61 defs, 3 types across 4 standard-Mathlib modules; 20/20 tampers passed) paired with exact computational frontier atlas experiments/krw-frontier-lab/results/frontier_atlas.json (20/20 tests OK). AI-written."
+    }
+  ]
+}
