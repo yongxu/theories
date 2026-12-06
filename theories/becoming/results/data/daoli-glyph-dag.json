@@ -1023,15 +1023,16 @@
     {
       "char": "元",
       "tag": "边界与对角",
-      "def_expr": "以指言自读自界而愈增耗之高阶",
+      "def_expr": "聚分流开新读亦以指言自读自界愈增耗之高阶",
       "module": "generative-viability/GenerativeViability/RefinedReadingPartitions.lean",
       "anchors": [
+        "flow_tension_metacog_births_concept_and_opens_correction",
         "metacognitive_diagonal_tower_breaches_cone"
       ],
-      "premise_note": "元认知对角高塔：高阶自封读界不降反增耗散负担",
+      "premise_note": "跨层双向极性算子：X → X元 依流分聚成新元（见 OpenOntology.ScaleCondensation 与流张力生读），元X → 落×贯 经有界透传/分层门升层反身而防对角高塔破耗散锥（见 WorldModelLanguage、DaoliGrammar.Semantics.OrderTower 与 Wall3AST.wall4Gate/称）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "RefinedReadingPartitions.lean:244-290 flow_tension_metacog_births_concept_and_opens_correction (post-step reserve divergence triggers splitBy, witnesses OpensAlong on closedLoopProcess, and certifies Viability.Kernel within headroom) & RefinedReadingPartitions.lean:46-85 metacognitive_diagonal_tower_breaches_cone (unbounded Diagonal.unfolding_open cover pays >= n * stepMetaDraw and breaches every finite R_max, while interior c1_coarse_viable_fine_sandwich stays viable). Cross-layer polarity X -> X元 / 元X -> 落×贯 links to OpenOntology.ScaleCondensation, DaoliGrammar.Semantics.OrderTower (L131), Wall3AST.wall4Gate / K_6c (Metatheory.lean:541), and WorldModelLanguage."
     },
     {
       "char": "逾",

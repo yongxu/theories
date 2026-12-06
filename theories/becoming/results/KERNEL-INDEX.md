@@ -52,12 +52,12 @@
 
 ## 3. Extended Domains Summary (`periphery-manifest.json`)
 
-- **Total active modules:** `130` (`115` Mathlib, `15` non-Mathlib)
+- **Total active modules:** `131` (`115` Mathlib, `16` non-Mathlib)
 
 | Layer | Modules |
 |---|---:|
 | `L0-universal` | `1` |
-| `L1-L3-constructive` | `54` |
+| `L1-L3-constructive` | `55` |
 | `L2-continuous` | `18` |
 | `L3-operator` | `20` |
 | `bridges-domain` | `35` |

@@ -14,12 +14,26 @@
 >
 > 请圆满优雅完成
 
+### Message 3 (`2026-12-07T01:16:42+07:00`) — Checking what macro laws follow from the 4×2 nexus
+
+> 这个已经完成了吗？那有了这八个之后，可以从这一个整体上看出什么规律吗？
+
+### Message 4 (`2026-12-07T01:19:26+07:00`) — Formalizing and completing the 4×2 nexus & its laws across the project
+
+> 没错！请把这些在整个project中补齐 - 如果有形式化的工作，先把它们做完
+
 ## AI context (not Ren's words)
 
-- Following Ren's two messages, the `SR2` addendum completes the structural symmetry of the Common Ground (`公 ⇄`) nexus while keeping `理 ⊢` Lean identifiers strictly B8-clean and `THEWAY.md` verbatim untouched:
+- Following Ren's 4 messages on 7 December 2026, Rows `SR2` (addendum) & `NX1` formalize the 4-pair dynamical nexus (`物↔子 · 动↔生 · 位↔命 · 灵↔神` → `同位异命`), external `愿` (`向〔生〕`), and the **Four Unified Structural Laws of the $4 \times 2$ Matrix** across the entire project while keeping `THEWAY.md` verbatim untouched:
   - **4-Pair Eight-Character Dynamical Nexus (all inside `理 ⊢` / immanent unfolding):**
     1. Carrier pair (`载体对`): `物` (concrete embodied carrier) ↔ `子` (member-part & fresh generational instantiation)
     2. Process pair (`过程对`): `动` (relational transition) ↔ `生` (arising & generative renewal)
     3. Seat–Context pair (`定分对`): `位` (invariant structural seat `StructuralClass` / `«位核»`) ↔ `命` (unchosen boundary & contingent context `ctx t f`, yielding `同位异命`)
     4. Agency–Unfolding pair (`觉化对`): `灵` (bounded local poset vitality `L0–L2 × A1–A2`) ↔ `神` (strictly classical *Yijing* `阴阳不测之谓神、神无方而易无体` — unenclosed, non-localized, arbiter-free cross-scale unfolding that no finite local summary or formal family can exhaust; anchored to `Becoming.Kernel.Diagonal`, `验 ⊭`, and `WhatLasts`, explicitly rejecting any transcendent personal sovereign or creator deity)
   - **External `愿` (`向〔生〕`):** Suspended strictly outside all eight dynamical characters across Firewall 2 (`独 ⊭`), proven by `StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife` (`0` axioms).
+  - **Four Unified Structural Laws Formalized in `FullPictureBridge.lean` (`0` axioms, `Init`-only):**
+    1. *双极守生律* (`left_pole_only_depletes_or_blinds`, `bipolar_renewal_necessary_not_sufficient`) + additive runtime detector `daoli.full_picture_audit.audit_bipolar_nexus_balance`
+    2. *四层托举但不强推律* (`stratified_poset_non_total_and_no_terminal_stage`)
+    3. *交叉对角律* (`cross_diagonal_no_exhaustive_certification_or_readout`)
+    4. *八字不推愿、愿却改写八字未来地形* (`external_orientation_asymmetry_and_writeback_law`)
+  - Registered canonically in Schema-2 record `theories/becoming/results/records/structural-recurrence-and-dynamical-nexus-laws.{json,md}` and integrated across `CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS{.zh}.md`, `ONE-PAGE{.zh}.md`, `START-HERE{.zh}.md` §5, and board row `NX1`.

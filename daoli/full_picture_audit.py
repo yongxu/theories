@@ -268,6 +268,12 @@ def audit_full_picture_seams(trajectory_summary: Mapping[str, Any]) -> dict[str,
         "any_seam_flagged": bool(flagged_seams),
         "flagged_seams": flagged_seams,
         "seams": seams,
+        "nexus_law_anchors": {
+            "law_1_bipolar_persistence": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+            "law_2_stratified_non_entailment": "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
+            "law_3_cross_diagonal_non_exhaustiveness": "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
+            "law_4_external_orientation_asymmetry": "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+        },
         "orientation_status": ORIENTATION_STATUS,
         "eternal_certification": ETERNAL_CERTIFICATION,
         "certifies_good_sheng": False,
@@ -276,4 +282,77 @@ def audit_full_picture_seams(trajectory_summary: Mapping[str, Any]) -> dict[str,
             "collusive external depletion, and static-probe divergence only; "
             "it never certifies normative goodness (独 ⊭) or eternal viability (验 ⊭)."
         ),
+    }
+
+
+def audit_bipolar_nexus_balance(trajectory_summary: Mapping[str, Any]) -> dict[str, Any]:
+    """Audit Law 1 bipolar coupling balance across finite trajectory metrics.
+
+    Distinguishes:
+      - `LEFT_POLE_LOCK_OR_DRAIN`: closed collapse or single-carrier/context monoculture lock.
+      - `RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION`: renewal flux without structural arising (`B3`).
+      - `BILATERAL_COUPLED_PERSISTENCE`: uncollapsed multi-carrier reinstantiation.
+      - `INSUFFICIENT_FIELDS`: insufficient trajectory fields supplied.
+    """
+    if not isinstance(trajectory_summary, Mapping):
+        raise TypeError(
+            f"trajectory_summary must be a mapping, got {type(trajectory_summary).__name__}"
+        )
+
+    collapsed = _opt_bool(trajectory_summary, "collapsed")
+    reinstantiations = _opt_int(trajectory_summary, "reinstantiations")
+    renewals = _opt_int(trajectory_summary, "renewal_events", "renewals")
+    distinct_carriers = _opt_int(
+        trajectory_summary, "distinct_carriers_used", "distinct_carriers"
+    )
+    distinct_contexts = _opt_int(
+        trajectory_summary, "distinct_contexts_lived", "distinct_contexts"
+    )
+
+    single_locus_lock = (
+        distinct_carriers is not None
+        and distinct_carriers <= 1
+        and distinct_contexts is not None
+        and distinct_contexts <= 1
+        and (reinstantiations is None or reinstantiations > 0)
+    )
+    if collapsed is True or single_locus_lock:
+        bipolar_status = "LEFT_POLE_LOCK_OR_DRAIN"
+        reason = (
+            "Closed drain collapse or single-carrier/single-context monoculture lock detected "
+            "(left-pole isolation without plural renewal)."
+        )
+    elif renewals is not None and renewals > 0 and reinstantiations is not None and reinstantiations == 0:
+        bipolar_status = "RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION"
+        reason = (
+            "Positive renewal flux recorded with zero target class reinstantiations "
+            "(right-pole flux without structural instantiation, B3)."
+        )
+    elif (
+        collapsed is not True
+        and reinstantiations is not None
+        and reinstantiations > 0
+        and (distinct_carriers is None or distinct_carriers >= 2)
+    ):
+        bipolar_status = "BILATERAL_COUPLED_PERSISTENCE"
+        reason = (
+            "Uncollapsed structural reinstantiation sustained alongside multiple carriers and renewal."
+        )
+    else:
+        bipolar_status = "INSUFFICIENT_FIELDS"
+        reason = "Insufficient trajectory fields to classify bipolar matrix balance."
+
+    return {
+        "regime": trajectory_summary.get("regime"),
+        "bipolar_status": bipolar_status,
+        "collapsed": collapsed,
+        "reinstantiations": reinstantiations,
+        "renewal_events": renewals,
+        "distinct_carriers_used": distinct_carriers,
+        "distinct_contexts_lived": distinct_contexts,
+        "matrix_law_anchor": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+        "orientation_status": ORIENTATION_STATUS,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "certifies_good_sheng": False,
+        "reason": reason,
     }

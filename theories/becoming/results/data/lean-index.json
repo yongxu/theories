@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3023,
-    "distinct_byte_contents": 2643,
+    "lean_paths": 3027,
+    "distinct_byte_contents": 2647,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1829
+      "working-source": 1833
     },
-    "working_named_theorem_lemma_occurrences": 52271,
-    "working_explicit_named_declaration_occurrences": 80382,
+    "working_named_theorem_lemma_occurrences": 52513,
+    "working_explicit_named_declaration_occurrences": 80795,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 551,
+      "becoming-periphery": 555,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -26858,6 +26858,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ],
@@ -26877,7 +26878,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
-      "sha256": "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148",
+      "sha256": "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -29322,6 +29323,54 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+      "sha256": "ae2ba966cdfe6bbaf92effb6b6cc8494fa64030c3b2b673cacedbe950a8ca234",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
+      "sha256": "51dcbf96469e31524b3648d1175285f676525ae98fdb329a18176c63693df498",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
+      "sha256": "670087e0fffd24cc4e88935afde92fc43661c02c3348666855dd6d2c8ea53aa3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+      "sha256": "5ef2b963f6b12a0138effa575d99d9ea4279b24f75a6b16b4da60980a8750298",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -127886,6 +127935,192 @@
         "unsafe": []
       },
       "print_axioms_commands": 9
+    },
+    "1ef7e0cf0ead2c3756e1f000fc8e4e80a1678582af0090f50bd81f03054ae7bb": {
+      "byte_size": 25540,
+      "line_count": 431,
+      "imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "StructuralRecurrence.Witnesses",
+        "Becoming.DeadlineCore",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "truth_not_entails_empirical_certification",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_monitor_cannot_certify_eternal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibility_boundary_diagnosis_vs_turnaround",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_diagnosis_late_vs_in_time_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_capture_inTime_vs_late_boundary",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "mediated_latency_excess_impossibility",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "a2_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_admits_clearEyed_one_way_drain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
+          "line": 196
+        },
+        {
+          "kind": "structure",
+          "name": "JointAgentPair",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "MutualAgreement",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "collusive_agreement_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "agreement_not_entails_external_renewal",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_viability",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "towardLife_not_entails_classUnceasing",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "local_family_never_exhausts_unfolding",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "no_complete_internal_readout_of_nontrivial_domain",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "open_unfolding_constructive_witness",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
+          "line": 310
+        },
+        {
+          "kind": "structure",
+          "name": "OpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "HoldsOpenDynamicalNexus",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "left_pole_only_depletes_or_blinds",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.left_pole_only_depletes_or_blinds",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "bipolar_renewal_necessary_not_sufficient",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_sufficient",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "stratified_poset_non_total_and_no_terminal_stage",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.stratified_poset_non_total_and_no_terminal_stage",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_diagonal_no_exhaustive_certification_or_readout",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.cross_diagonal_no_exhaustive_certification_or_readout",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "external_orientation_asymmetry_and_writeback_law",
+          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.external_orientation_asymmetry_and_writeback_law",
+          "line": 419
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 2,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "1f1d9da6c541087f10e4513653487ae75c91e7753d3767f679c00d12eded481a": {
       "byte_size": 1633,
@@ -280087,6 +280322,365 @@
       },
       "print_axioms_commands": 22
     },
+    "51dcbf96469e31524b3648d1175285f676525ae98fdb329a18176c63693df498": {
+      "byte_size": 25789,
+      "line_count": 556,
+      "imports": [
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_right_one",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_one",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_right_two",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_two",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_sub_eq_zero_plus",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.nat_le_of_sub_eq_zero_plus",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "not_four_le_one",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.not_four_le_one",
+          "line": 65
+        },
+        {
+          "kind": "structure",
+          "name": "CorpusOnlyLearner",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.CorpusOnlyLearner",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "CorpusOnlyLearner.run",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.CorpusOnlyLearner.run",
+          "line": 77
+        },
+        {
+          "kind": "structure",
+          "name": "CorpusBlindnessEq",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.CorpusBlindnessEq",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "corpus_only_blind_orbit",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.corpus_only_blind_orbit",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "corpus_cert_refutes_soundness",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.corpus_cert_refutes_soundness",
+          "line": 139
+        },
+        {
+          "kind": "structure",
+          "name": "ResWorldState",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ResWorldState",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "resCorpus",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.resCorpus",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "resStepW",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.resStepW",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "resFiber",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.resFiber",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "resCorpus_fiberSplit_viable",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.resCorpus_fiberSplit_viable",
+          "line": 163
+        },
+        {
+          "kind": "def",
+          "name": "passthroughAct",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.passthroughAct",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "passthroughRun",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.passthroughRun",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "passthroughRun_preserves_sub_ge_one",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.passthroughRun_preserves_sub_ge_one",
+          "line": 178
+        },
+        {
+          "kind": "structure",
+          "name": "PassthroughSeparation",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.PassthroughSeparation",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "world_residual_passthrough_separates",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_state_no_tape_fails",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.bounded_state_no_tape_fails",
+          "line": 238
+        },
+        {
+          "kind": "structure",
+          "name": "TapeState",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.TapeState",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "historyTarget",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.historyTarget",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "groundedTapeRead",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.groundedTapeRead",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_tape_succeeds_all",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.grounded_tape_succeeds_all",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "ungroundedSymbStep",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungroundedSymbStep",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "ungroundedRun",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungroundedRun",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "ungroundedRun_tape0",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungroundedRun_tape0",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "ungroundedRun_tape1",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungroundedRun_tape1",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "ungroundedRun_sub",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungroundedRun_sub",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "ungrounded_symbolic_attractor_drains",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains",
+          "line": 321
+        },
+        {
+          "kind": "inductive",
+          "name": "BetaRegime",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.BetaRegime",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "selectByBeta",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.selectByBeta",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "selectByBeta_under",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.selectByBeta_under",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "selectByBeta_sweet",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.selectByBeta_sweet",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "selectByBeta_over",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.selectByBeta_over",
+          "line": 347
+        },
+        {
+          "kind": "def",
+          "name": "postShiftSubStep",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.postShiftSubStep",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "postShiftRun",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.postShiftRun",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "underreg_goodhart_drains",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.underreg_goodhart_drains",
+          "line": 371
+        },
+        {
+          "kind": "theorem",
+          "name": "sweet_beta_survives_shift",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.sweet_beta_survives_shift",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "overreg_lock_drains_after_shift",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.overreg_lock_drains_after_shift",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "guardedPostTrainSelect",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.guardedPostTrainSelect",
+          "line": 398
+        },
+        {
+          "kind": "def",
+          "name": "guardedPostTrainRun",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.guardedPostTrainRun",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "guarded_posttrain_rescues_shift",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.guarded_posttrain_rescues_shift",
+          "line": 407
+        },
+        {
+          "kind": "structure",
+          "name": "LoopObsState",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.LoopObsState",
+          "line": 438
+        },
+        {
+          "kind": "def",
+          "name": "loopPremise",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.loopPremise",
+          "line": 442
+        },
+        {
+          "kind": "def",
+          "name": "takePrefix",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.takePrefix",
+          "line": 445
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_eq_of_agree",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.takePrefix_eq_of_agree",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "MonitorSound",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.MonitorSound",
+          "line": 461
+        },
+        {
+          "kind": "structure",
+          "name": "FinitePrefixObstruction",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.FinitePrefixObstruction",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_loop_prefix_undecided",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.closed_loop_prefix_undecided",
+          "line": 479
+        },
+        {
+          "kind": "def",
+          "name": "ClosedLoopEvalLaw",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ClosedLoopEvalLaw",
+          "line": 521
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_loop_dynamics_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.closed_loop_dynamics_eval_indep",
+          "line": 524
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopProc",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.closedLoopProc",
+          "line": 536
+        },
+        {
+          "kind": "def",
+          "name": "ClosedLoopViableLaw",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.ClosedLoopViableLaw",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "closedLoopProc_certificate",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.closedLoopProc_certificate",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "closedLoop_viable_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.LanguageToLearning.closedLoop_viable_eval_indep",
+          "line": 551
+        }
+      ],
+      "declaration_counts": {
+        "def": 21,
+        "inductive": 1,
+        "structure": 7,
+        "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "51f1e19dc8e9bbd414cf9efb2d53f7a25be86a2c7e30ab78652dbb26a52ce7cc": {
       "byte_size": 18517,
       "line_count": 400,
@@ -322690,6 +323284,563 @@
       },
       "print_axioms_commands": 0
     },
+    "5ef2b963f6b12a0138effa575d99d9ea4279b24f75a6b16b4da60980a8750298": {
+      "byte_size": 39897,
+      "line_count": 883,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_antisymm",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.nat_le_antisymm",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_add",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_nonneg_add",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_ofNat_mul",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_nonneg_ofNat_mul",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_refl",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_le_refl",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_trans",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_le_trans",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_antisymm",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_le_antisymm",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_irrefl",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_lt_irrefl",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_le_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_lt_of_le_of_lt",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_le_of_lt",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_add_le_add",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_right",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_add_le_add_right",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_left",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_add_le_add_left",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_le_neg",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_neg_le_neg",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_cancel",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_sub_add_cancel",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_sub_cancel",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_add_sub_cancel",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_right",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_sub_le_sub_right",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_nonneg_of_le",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_sub_nonneg_of_le",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_sub_assoc",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_add_sub_assoc",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_zero",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_zero",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_sub",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_sub",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_neg",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_neg",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_assoc",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_assoc",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_le_mul_of_nonneg_left",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_le_mul_of_nonneg_left",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_le_mul_of_nonneg_right",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.int_mul_le_mul_of_nonneg_right",
+          "line": 232
+        },
+        {
+          "kind": "abbrev",
+          "name": "Vec",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.Vec",
+          "line": 238
+        },
+        {
+          "kind": "abbrev",
+          "name": "SymCode",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.SymCode",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "sumIdx",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_congr",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_congr",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_add",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_add",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_neg",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_neg",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_mul_left",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_comm",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_comm",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_le_sumIdx",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_le_sumIdx",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "dot",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.dot",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "superpose",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.superpose",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "dot_superpose",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.dot_superpose",
+          "line": 311
+        },
+        {
+          "kind": "def",
+          "name": "offDiagTerm",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.offDiagTerm",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_split_at",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sumIdx_split_at",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "absZ",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.absZ",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "absZ_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.absZ_nonneg",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "le_absZ",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.le_absZ",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_le_absZ",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.neg_le_absZ",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "absZ_mul",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.absZ_mul",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_abs_bound",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.mul_abs_bound",
+          "line": 375
+        },
+        {
+          "kind": "structure",
+          "name": "IsCoherentDict",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.IsCoherentDict",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "offTargetMass",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.offTargetMass",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.nat_beq_refl",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "interference_bound",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.interference_bound",
+          "line": 396
+        },
+        {
+          "kind": "def",
+          "name": "symReadout",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.symReadout",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "coherent_sparse_recovers_masks",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.coherent_sparse_recovers_masks",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "symbol_condense_exact_iff_fiberClosed",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.symbol_condense_exact_iff_fiberClosed",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "coherent_sparse_package_sound",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.coherent_sparse_package_sound",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "intersubjective_symbol_alignment",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.intersubjective_symbol_alignment",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "fin2_cases",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.fin2_cases",
+          "line": 577
+        },
+        {
+          "kind": "def",
+          "name": "sparseDict",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sparseDict",
+          "line": 583
+        },
+        {
+          "kind": "theorem",
+          "name": "sparseDict_coherent",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.sparseDict_coherent",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "coherent_sparse_nonvacuous_witness",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.coherent_sparse_nonvacuous_witness",
+          "line": 596
+        },
+        {
+          "kind": "def",
+          "name": "orthoDict3",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.orthoDict3",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "orthoDict3_coherent",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.orthoDict3_coherent",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "intersubjective_alignment_witness",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.intersubjective_alignment_witness",
+          "line": 634
+        },
+        {
+          "kind": "def",
+          "name": "aliasDict",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasDict",
+          "line": 669
+        },
+        {
+          "kind": "def",
+          "name": "featActive",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.featActive",
+          "line": 676
+        },
+        {
+          "kind": "def",
+          "name": "featDistractor",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.featDistractor",
+          "line": 679
+        },
+        {
+          "kind": "def",
+          "name": "aliasWorldFeat",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasWorldFeat",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "aliasWorldViable",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasWorldViable",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "fin3_cases",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.fin3_cases",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "aliasDict_coherent",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasDict_coherent",
+          "line": 697
+        },
+        {
+          "kind": "theorem",
+          "name": "aliasing_same_activation",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasing_same_activation",
+          "line": 706
+        },
+        {
+          "kind": "theorem",
+          "name": "aliasing_forces_fiberSplit",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.aliasing_forces_fiberSplit",
+          "line": 710
+        },
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.boolEq",
+          "line": 724
+        },
+        {
+          "kind": "def",
+          "name": "fastStepDraw",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.fastStepDraw",
+          "line": 730
+        },
+        {
+          "kind": "def",
+          "name": "worldFloor",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.worldFloor",
+          "line": 733
+        },
+        {
+          "kind": "def",
+          "name": "worldRenewal",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.worldRenewal",
+          "line": 734
+        },
+        {
+          "kind": "def",
+          "name": "obsCoarse",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.obsCoarse",
+          "line": 735
+        },
+        {
+          "kind": "def",
+          "name": "obsSplit",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.obsSplit",
+          "line": 736
+        },
+        {
+          "kind": "structure",
+          "name": "ConceptState",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.ConceptState",
+          "line": 738
+        },
+        {
+          "kind": "def",
+          "name": "conceptGuard",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.conceptGuard",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "fastPolicy",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.fastPolicy",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "conceptStep",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.conceptStep",
+          "line": 750
+        },
+        {
+          "kind": "def",
+          "name": "conceptProc",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.conceptProc",
+          "line": 764
+        },
+        {
+          "kind": "def",
+          "name": "fastOnlyProc",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.fastOnlyProc",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_symbol_fast_inference_drains",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.coarse_symbol_fast_inference_drains",
+          "line": 767
+        },
+        {
+          "kind": "theorem",
+          "name": "flow_tension_triggers_symbol_birth",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.flow_tension_triggers_symbol_birth",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "over_fragmentation_breaches_reserve_wall",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.over_fragmentation_breaches_reserve_wall",
+          "line": 815
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_undecided_aliasing",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.finite_prefix_undecided_aliasing",
+          "line": 830
+        },
+        {
+          "kind": "structure",
+          "name": "CondenseConfig",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.CondenseConfig",
+          "line": 857
+        },
+        {
+          "kind": "def",
+          "name": "CondenseViable",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.CondenseViable",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "condenseWitness_viable",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.condenseWitness_viable",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "condensation_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.NeuralToLanguage.condensation_eval_indep",
+          "line": 873
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 26,
+        "structure": 3,
+        "theorem": 58
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5f41f38f86aee8ca6fda29b7eabd4d3b220f07ec4ef314b12fbbf99c2ad6b9c4": {
       "byte_size": 50253,
       "line_count": 763,
@@ -342816,6 +343967,1608 @@
       "declaration_counts": {
         "def": 16,
         "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "670087e0fffd24cc4e88935afde92fc43661c02c3348666855dd6d2c8ea53aa3": {
+      "byte_size": 112872,
+      "line_count": 2485,
+      "imports": [
+        "Init"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Closed",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Closed",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "FiberRel",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.FiberRel",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "FiberSplit",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.FiberSplit",
+          "line": 49
+        },
+        {
+          "kind": "structure",
+          "name": "Process",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Process",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "ofMap",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ofMap",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "DetProc",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.DetProc",
+          "line": 61
+        },
+        {
+          "kind": "inductive",
+          "name": "Trace",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Trace",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "Reach",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Reach",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "Reach.refl",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Reach.refl",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "Reach.of_step",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Reach.of_step",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "Trace.trans",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Trace.trans",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "Reach.trans",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Reach.trans",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "trace_split",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.trace_split",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "Viable",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Viable",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "viable_step",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.viable_step",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "viable_guard",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.viable_guard",
+          "line": 119
+        },
+        {
+          "kind": "structure",
+          "name": "Certificate",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Certificate",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "Certificate.viable",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Certificate.viable",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "ParamIndep",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ParamIndep",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "Unrestricted",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Unrestricted",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_comm",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_mul_comm",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_mul",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_mul",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_assoc",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_mul_assoc",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel_left",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel_right",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_right",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_sub",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_sub_sub",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_add_le_add_right",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_right",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_add_le_add_left",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_left",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_left_cancel",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_left_cancel",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_right_cancel",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_right_cancel",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_sub_left",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_sub_le_sub_left",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_add_right",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add_sub_add_right",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add4_swap",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_add4_swap",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "div2",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.div2",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_le_div2",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.div2_le_div2",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_le_self",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.div2_le_self",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_ble_eq_true",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_le_of_ble_eq_true",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_ble_eq_true_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.nat_ble_eq_true_of_le",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_eq_zero_of_le_nat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.sub_eq_zero_of_le_nat",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_add_cancel_nat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.sub_add_cancel_nat",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_add_sub_nat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.sub_le_add_sub_nat",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "distNat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_self",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat_self",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_symm",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat_symm",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat_of_le",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_of_ge",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat_of_ge",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_tri",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.distNat_tri",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "intPos",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intPos",
+          "line": 297
+        },
+        {
+          "kind": "def",
+          "name": "intNeg",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intNeg",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_of_ge",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_of_ge",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_of_lt",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_lt_succ",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_lt_succ",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_eq_if_add_eq",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_eq_if_add_eq",
+          "line": 327
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_pos_neg",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_pos_neg",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_add",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_add",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_neg",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_neg",
+          "line": 419
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_comm",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_add_comm",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_assoc",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_add_assoc",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_add",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_zero_add",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_zero",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_add_zero",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_right_neg",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_add_right_neg",
+          "line": 454
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_add",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_neg_add",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_subNatNat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_natAbs_subNatNat",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_add_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_natAbs_add_le",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "int_two_mul",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_two_mul",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_neg",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_natAbs_neg",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_comm",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_mul_comm",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_mul",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_natAbs_mul",
+          "line": 538
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_mul",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_neg_mul",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_mul_subNatNat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_ofNat_mul_subNatNat",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_add",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_mul_add",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_mul",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_add_mul",
+          "line": 641
+        },
+        {
+          "kind": "def",
+          "name": "intBle",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBle",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "intBlt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBlt",
+          "line": 653
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_nonneg_to_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_nonneg_to_le",
+          "line": 656
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_nonneg_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.subNatNat_nonneg_of_le",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_eq_subNatNat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_sub_eq_subNatNat",
+          "line": 664
+        },
+        {
+          "kind": "theorem",
+          "name": "intBle_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBle_of_le",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "intBle_to_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBle_to_le",
+          "line": 697
+        },
+        {
+          "kind": "theorem",
+          "name": "intBlt_to_lt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBlt_to_lt",
+          "line": 718
+        },
+        {
+          "kind": "theorem",
+          "name": "intBle_neg_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.intBle_neg_of_lt",
+          "line": 721
+        },
+        {
+          "kind": "structure",
+          "name": "SlackDist",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.SlackDist",
+          "line": 766
+        },
+        {
+          "kind": "def",
+          "name": "SlackDist.nat",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.SlackDist.nat",
+          "line": 771
+        },
+        {
+          "kind": "def",
+          "name": "Strict",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Strict",
+          "line": 777
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_mono_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.strict_mono_le",
+          "line": 780
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_lt_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.strict_lt_of_lt",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_comp",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.strict_comp",
+          "line": 791
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_unbounded",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.strict_unbounded",
+          "line": 797
+        },
+        {
+          "kind": "def",
+          "name": "iterMap",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.iterMap",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "iterMap_mono",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.iterMap_mono",
+          "line": 812
+        },
+        {
+          "kind": "theorem",
+          "name": "iterMap_shift",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.iterMap_shift",
+          "line": 817
+        },
+        {
+          "kind": "theorem",
+          "name": "iterMap_le_of_absorb",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.iterMap_le_of_absorb",
+          "line": 822
+        },
+        {
+          "kind": "structure",
+          "name": "DynObj",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.DynObj",
+          "line": 830
+        },
+        {
+          "kind": "def",
+          "name": "liftDyn",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.liftDyn",
+          "line": 833
+        },
+        {
+          "kind": "def",
+          "name": "evalDyn",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.evalDyn",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_lift_id",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.eval_lift_id",
+          "line": 836
+        },
+        {
+          "kind": "theorem",
+          "name": "lift_eval_id",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.lift_eval_id",
+          "line": 839
+        },
+        {
+          "kind": "def",
+          "name": "liftEndo",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.liftEndo",
+          "line": 842
+        },
+        {
+          "kind": "theorem",
+          "name": "liftEndo_comp",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.liftEndo_comp",
+          "line": 845
+        },
+        {
+          "kind": "def",
+          "name": "OrderTower",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.OrderTower",
+          "line": 848
+        },
+        {
+          "kind": "def",
+          "name": "liftStep",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.liftStep",
+          "line": 852
+        },
+        {
+          "kind": "def",
+          "name": "unfoldStep",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.unfoldStep",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "unfold_liftStep_id",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.unfold_liftStep_id",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "metaGuan",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.metaGuan",
+          "line": 862
+        },
+        {
+          "kind": "def",
+          "name": "metaSeal",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.metaSeal",
+          "line": 865
+        },
+        {
+          "kind": "theorem",
+          "name": "guan_preserves_base_floor",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.guan_preserves_base_floor",
+          "line": 868
+        },
+        {
+          "kind": "theorem",
+          "name": "seal_can_erase_base",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.seal_can_erase_base",
+          "line": 872
+        },
+        {
+          "kind": "inductive",
+          "name": "BaseExpr",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.BaseExpr",
+          "line": 877
+        },
+        {
+          "kind": "inductive",
+          "name": "QuotedExpr",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.QuotedExpr",
+          "line": 881
+        },
+        {
+          "kind": "def",
+          "name": "LayerExpr",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.LayerExpr",
+          "line": 886
+        },
+        {
+          "kind": "def",
+          "name": "quoteExpr",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.quoteExpr",
+          "line": 890
+        },
+        {
+          "kind": "def",
+          "name": "unquote?",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.unquote?",
+          "line": 893
+        },
+        {
+          "kind": "theorem",
+          "name": "unquote_quote_id",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.unquote_quote_id",
+          "line": 898
+        },
+        {
+          "kind": "theorem",
+          "name": "quote_not_surjective",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.quote_not_surjective",
+          "line": 901
+        },
+        {
+          "kind": "def",
+          "name": "baseSelect",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.baseSelect",
+          "line": 905
+        },
+        {
+          "kind": "theorem",
+          "name": "meta_sel_noncommute",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.meta_sel_noncommute",
+          "line": 908
+        },
+        {
+          "kind": "def",
+          "name": "liftRel",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.liftRel",
+          "line": 917
+        },
+        {
+          "kind": "theorem",
+          "name": "guard_lift_eval_commute",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.guard_lift_eval_commute",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "guard_partial_eval_unsound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.guard_partial_eval_unsound",
+          "line": 925
+        },
+        {
+          "kind": "def",
+          "name": "denote0",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.denote0",
+          "line": 930
+        },
+        {
+          "kind": "theorem",
+          "name": "quote_intensional_noncommute",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.quote_intensional_noncommute",
+          "line": 934
+        },
+        {
+          "kind": "def",
+          "name": "evalBool0",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.evalBool0",
+          "line": 942
+        },
+        {
+          "kind": "def",
+          "name": "truth1",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.truth1",
+          "line": 946
+        },
+        {
+          "kind": "theorem",
+          "name": "stratified_truth_consistent",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.stratified_truth_consistent",
+          "line": 951
+        },
+        {
+          "kind": "def",
+          "name": "ValidStrataRef",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ValidStrataRef",
+          "line": 954
+        },
+        {
+          "kind": "theorem",
+          "name": "self_ref_forbidden",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.self_ref_forbidden",
+          "line": 956
+        },
+        {
+          "kind": "def",
+          "name": "Says",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Says",
+          "line": 958
+        },
+        {
+          "kind": "def",
+          "name": "gap",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.gap",
+          "line": 961
+        },
+        {
+          "kind": "def",
+          "name": "Moves",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Moves",
+          "line": 964
+        },
+        {
+          "kind": "theorem",
+          "name": "lawvere_gap_unsaid",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.lawvere_gap_unsaid",
+          "line": 967
+        },
+        {
+          "kind": "theorem",
+          "name": "moves_not",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.moves_not",
+          "line": 972
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_refutes_complete_truth",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.collapse_refutes_complete_truth",
+          "line": 977
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_not_moves",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.bool_not_moves",
+          "line": 983
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_diagonal_gap_unsaid",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.bool_diagonal_gap_unsaid",
+          "line": 987
+        },
+        {
+          "kind": "structure",
+          "name": "Unfolds",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Unfolds",
+          "line": 991
+        },
+        {
+          "kind": "theorem",
+          "name": "Unfolds.keeps_on",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Unfolds.keeps_on",
+          "line": 996
+        },
+        {
+          "kind": "theorem",
+          "name": "Unfolds.never_returns",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Unfolds.never_returns",
+          "line": 1002
+        },
+        {
+          "kind": "def",
+          "name": "Box",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Box",
+          "line": 1007
+        },
+        {
+          "kind": "def",
+          "name": "LobAt",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.LobAt",
+          "line": 1010
+        },
+        {
+          "kind": "theorem",
+          "name": "lobAt_implies_no_loop",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.lobAt_implies_no_loop",
+          "line": 1013
+        },
+        {
+          "kind": "theorem",
+          "name": "lob_excludes_t_schema",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.lob_excludes_t_schema",
+          "line": 1024
+        },
+        {
+          "kind": "def",
+          "name": "StrictBelow",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.StrictBelow",
+          "line": 1028
+        },
+        {
+          "kind": "theorem",
+          "name": "stratified_strict_order_obeys_lob",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.stratified_strict_order_obeys_lob",
+          "line": 1030
+        },
+        {
+          "kind": "structure",
+          "name": "Derivability",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.Derivability",
+          "line": 1041
+        },
+        {
+          "kind": "theorem",
+          "name": "lob_of_fixed",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.lob_of_fixed",
+          "line": 1050
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_level_reflection_evades_lob",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.cross_level_reflection_evades_lob",
+          "line": 1061
+        },
+        {
+          "kind": "def",
+          "name": "natPow",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.natPow",
+          "line": 1072
+        },
+        {
+          "kind": "def",
+          "name": "listSum",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.listSum",
+          "line": 1076
+        },
+        {
+          "kind": "def",
+          "name": "prodCompl",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.prodCompl",
+          "line": 1080
+        },
+        {
+          "kind": "theorem",
+          "name": "weierstrass_pair",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.weierstrass_pair",
+          "line": 1084
+        },
+        {
+          "kind": "theorem",
+          "name": "weierstrass_list",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.weierstrass_list",
+          "line": 1108
+        },
+        {
+          "kind": "def",
+          "name": "LipBound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.LipBound",
+          "line": 1138
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_decomp",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.int_sub_add_decomp",
+          "line": 1141
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_passthrough_lower",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.residual_passthrough_lower",
+          "line": 1149
+        },
+        {
+          "kind": "structure",
+          "name": "ResidualShaper",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ResidualShaper",
+          "line": 1173
+        },
+        {
+          "kind": "def",
+          "name": "applyResidual",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.applyResidual",
+          "line": 1179
+        },
+        {
+          "kind": "def",
+          "name": "applyStack",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.applyStack",
+          "line": 1181
+        },
+        {
+          "kind": "def",
+          "name": "stackBounds",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.stackBounds",
+          "line": 1185
+        },
+        {
+          "kind": "theorem",
+          "name": "stackBounds_length",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.stackBounds_length",
+          "line": 1189
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_stack_prod_lower",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.residual_stack_prod_lower",
+          "line": 1194
+        },
+        {
+          "kind": "theorem",
+          "name": "natPow_pos",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.natPow_pos",
+          "line": 1230
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_stack_uniform_floor",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.residual_stack_uniform_floor",
+          "line": 1234
+        },
+        {
+          "kind": "theorem",
+          "name": "cancellation_wall_witness",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.cancellation_wall_witness",
+          "line": 1263
+        },
+        {
+          "kind": "structure",
+          "name": "ChoiceState",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ChoiceState",
+          "line": 1283
+        },
+        {
+          "kind": "def",
+          "name": "plantStep",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.plantStep",
+          "line": 1288
+        },
+        {
+          "kind": "structure",
+          "name": "MetaLoop",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.MetaLoop",
+          "line": 1291
+        },
+        {
+          "kind": "def",
+          "name": "MetaLoop.step",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.MetaLoop.step",
+          "line": 1295
+        },
+        {
+          "kind": "def",
+          "name": "MetaLoop.run",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.MetaLoop.run",
+          "line": 1300
+        },
+        {
+          "kind": "def",
+          "name": "UnreadMeta",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.UnreadMeta",
+          "line": 1304
+        },
+        {
+          "kind": "theorem",
+          "name": "unread_meta_indistinguishable",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.unread_meta_indistinguishable",
+          "line": 1308
+        },
+        {
+          "kind": "theorem",
+          "name": "locked_unread_meta_drains",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.locked_unread_meta_drains",
+          "line": 1345
+        },
+        {
+          "kind": "def",
+          "name": "sealedMetaLoop",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.sealedMetaLoop",
+          "line": 1377
+        },
+        {
+          "kind": "def",
+          "name": "passThroughMetaLoop",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.passThroughMetaLoop",
+          "line": 1381
+        },
+        {
+          "kind": "theorem",
+          "name": "sealed_locks_and_drains",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.sealed_locks_and_drains",
+          "line": 1385
+        },
+        {
+          "kind": "theorem",
+          "name": "passthrough_step_preserves_sub",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.passthrough_step_preserves_sub",
+          "line": 1399
+        },
+        {
+          "kind": "theorem",
+          "name": "passthrough_detects_and_preserves",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.passthrough_detects_and_preserves",
+          "line": 1417
+        },
+        {
+          "kind": "def",
+          "name": "targetizedSelect",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.targetizedSelect",
+          "line": 1434
+        },
+        {
+          "kind": "def",
+          "name": "targetizedRun",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.targetizedRun",
+          "line": 1437
+        },
+        {
+          "kind": "def",
+          "name": "gatedShapedSelect",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.gatedShapedSelect",
+          "line": 1443
+        },
+        {
+          "kind": "def",
+          "name": "gatedShapedRun",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.gatedShapedRun",
+          "line": 1446
+        },
+        {
+          "kind": "theorem",
+          "name": "targetized_shaper_chooses_drain",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.targetized_shaper_chooses_drain",
+          "line": 1452
+        },
+        {
+          "kind": "def",
+          "name": "proxyShaperScore",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.proxyShaperScore",
+          "line": 1481
+        },
+        {
+          "kind": "theorem",
+          "name": "gated_shaping_preserves_viability",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.gated_shaping_preserves_viability",
+          "line": 1483
+        },
+        {
+          "kind": "def",
+          "name": "totalOverhead",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.totalOverhead",
+          "line": 1510
+        },
+        {
+          "kind": "theorem",
+          "name": "totalOverhead_ge_depth",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.totalOverhead_ge_depth",
+          "line": 1514
+        },
+        {
+          "kind": "theorem",
+          "name": "dissipative_tower_breaches_reserves",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.dissipative_tower_breaches_reserves",
+          "line": 1519
+        },
+        {
+          "kind": "def",
+          "name": "ForwardSim",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ForwardSim",
+          "line": 1527
+        },
+        {
+          "kind": "def",
+          "name": "BackwardSim",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.BackwardSim",
+          "line": 1530
+        },
+        {
+          "kind": "structure",
+          "name": "PackageBisim",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.PackageBisim",
+          "line": 1533
+        },
+        {
+          "kind": "def",
+          "name": "PackageSound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.PackageSound",
+          "line": 1537
+        },
+        {
+          "kind": "def",
+          "name": "imageProc",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.imageProc",
+          "line": 1541
+        },
+        {
+          "kind": "theorem",
+          "name": "imageProc_forwardSim",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.imageProc_forwardSim",
+          "line": 1544
+        },
+        {
+          "kind": "def",
+          "name": "fiberDecode",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.fiberDecode",
+          "line": 1548
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_sound_package_iff_viable_fiberClosed",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.exists_sound_package_iff_viable_fiberClosed",
+          "line": 1551
+        },
+        {
+          "kind": "theorem",
+          "name": "package_bisim_preserves_viability",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.package_bisim_preserves_viability",
+          "line": 1581
+        },
+        {
+          "kind": "def",
+          "name": "FiberAlike",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.FiberAlike",
+          "line": 1610
+        },
+        {
+          "kind": "theorem",
+          "name": "imageProc_bisim_iff_fiberAlike",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.imageProc_bisim_iff_fiberAlike",
+          "line": 1613
+        },
+        {
+          "kind": "theorem",
+          "name": "det_image_iff_congruent",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.det_image_iff_congruent",
+          "line": 1625
+        },
+        {
+          "kind": "structure",
+          "name": "RelSpan",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.RelSpan",
+          "line": 1640
+        },
+        {
+          "kind": "structure",
+          "name": "PullbackElem",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.PullbackElem",
+          "line": 1645
+        },
+        {
+          "kind": "def",
+          "name": "compSpan",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.compSpan",
+          "line": 1650
+        },
+        {
+          "kind": "structure",
+          "name": "SpanFunctor",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.SpanFunctor",
+          "line": 1655
+        },
+        {
+          "kind": "def",
+          "name": "SpanFunctor.onSpan",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.SpanFunctor.onSpan",
+          "line": 1663
+        },
+        {
+          "kind": "def",
+          "name": "chiMap",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.chiMap",
+          "line": 1669
+        },
+        {
+          "kind": "theorem",
+          "name": "PullbackElem.ext",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.PullbackElem.ext",
+          "line": 1686
+        },
+        {
+          "kind": "def",
+          "name": "FImageIsPullback",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.FImageIsPullback",
+          "line": 1691
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_bijective_iff_pullback",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.chi_bijective_iff_pullback",
+          "line": 1697
+        },
+        {
+          "kind": "def",
+          "name": "optionLiftFunctor",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.optionLiftFunctor",
+          "line": 1721
+        },
+        {
+          "kind": "def",
+          "name": "disjointSpanL",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.disjointSpanL",
+          "line": 1736
+        },
+        {
+          "kind": "def",
+          "name": "disjointSpanR",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.disjointSpanR",
+          "line": 1739
+        },
+        {
+          "kind": "theorem",
+          "name": "emergent_cross_seam_witness",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.emergent_cross_seam_witness",
+          "line": 1742
+        },
+        {
+          "kind": "abbrev",
+          "name": "CoupledMicroState",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.CoupledMicroState",
+          "line": 1762
+        },
+        {
+          "kind": "def",
+          "name": "coupledStepFn",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.coupledStepFn",
+          "line": 1764
+        },
+        {
+          "kind": "def",
+          "name": "coupledProc",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.coupledProc",
+          "line": 1767
+        },
+        {
+          "kind": "def",
+          "name": "coupledGuard",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.coupledGuard",
+          "line": 1768
+        },
+        {
+          "kind": "def",
+          "name": "naiveProj",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.naiveProj",
+          "line": 1769
+        },
+        {
+          "kind": "theorem",
+          "name": "viable_aligned",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.viable_aligned",
+          "line": 1771
+        },
+        {
+          "kind": "theorem",
+          "name": "not_viable_misaligned",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.not_viable_misaligned",
+          "line": 1784
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_fiber_split",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.coupled_fiber_split",
+          "line": 1788
+        },
+        {
+          "kind": "theorem",
+          "name": "naive_packaging_refutes_soundness",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.naive_packaging_refutes_soundness",
+          "line": 1792
+        },
+        {
+          "kind": "theorem",
+          "name": "fiberSplit_persists_up_tower",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.fiberSplit_persists_up_tower",
+          "line": 1801
+        },
+        {
+          "kind": "structure",
+          "name": "GuardedResidualSim",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.GuardedResidualSim",
+          "line": 1808
+        },
+        {
+          "kind": "theorem",
+          "name": "epoch_trace",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.epoch_trace",
+          "line": 1829
+        },
+        {
+          "kind": "theorem",
+          "name": "blockTraceBound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.blockTraceBound",
+          "line": 1842
+        },
+        {
+          "kind": "theorem",
+          "name": "guarded_residual_transfers_viability",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.guarded_residual_transfers_viability",
+          "line": 1943
+        },
+        {
+          "kind": "def",
+          "name": "GuardedResidualSim.comp",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.GuardedResidualSim.comp",
+          "line": 1973
+        },
+        {
+          "kind": "theorem",
+          "name": "two_step_ind",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.two_step_ind",
+          "line": 2128
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_add_two",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.div2_add_two",
+          "line": 2138
+        },
+        {
+          "kind": "theorem",
+          "name": "succ_div2_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.succ_div2_le",
+          "line": 2140
+        },
+        {
+          "kind": "theorem",
+          "name": "add_div2_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_le",
+          "line": 2148
+        },
+        {
+          "kind": "theorem",
+          "name": "add_div2_half_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_half_le",
+          "line": 2155
+        },
+        {
+          "kind": "theorem",
+          "name": "le_two_mul_div2_add_one",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.le_two_mul_div2_add_one",
+          "line": 2166
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_div2_le_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sub_div2_le_of_le",
+          "line": 2175
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_div2_half_le_of_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sub_div2_half_le_of_le",
+          "line": 2182
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_div2_le",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_le",
+          "line": 2191
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_div2_half_plus_one",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_half_plus_one",
+          "line": 2200
+        },
+        {
+          "kind": "abbrev",
+          "name": "S₀",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.S₀",
+          "line": 2210
+        },
+        {
+          "kind": "def",
+          "name": "step₀",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.step₀",
+          "line": 2212
+        },
+        {
+          "kind": "def",
+          "name": "proc₀",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc₀",
+          "line": 2215
+        },
+        {
+          "kind": "def",
+          "name": "guard₀",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.guard₀",
+          "line": 2216
+        },
+        {
+          "kind": "def",
+          "name": "π₁",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.π₁",
+          "line": 2217
+        },
+        {
+          "kind": "def",
+          "name": "stepFn₁",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.stepFn₁",
+          "line": 2218
+        },
+        {
+          "kind": "def",
+          "name": "proc₁",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc₁",
+          "line": 2219
+        },
+        {
+          "kind": "def",
+          "name": "π₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.π₂",
+          "line": 2220
+        },
+        {
+          "kind": "def",
+          "name": "stepFn₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.stepFn₂",
+          "line": 2221
+        },
+        {
+          "kind": "def",
+          "name": "proc₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.proc₂",
+          "line": 2222
+        },
+        {
+          "kind": "def",
+          "name": "guard₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.guard₂",
+          "line": 2223
+        },
+        {
+          "kind": "theorem",
+          "name": "pi1_not_fiberAlike",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.pi1_not_fiberAlike",
+          "line": 2225
+        },
+        {
+          "kind": "theorem",
+          "name": "pi2_not_congruent",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.pi2_not_congruent",
+          "line": 2232
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_add_le_one",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_add_le_one",
+          "line": 2236
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_div2_succ_self",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_succ_self",
+          "line": 2240
+        },
+        {
+          "kind": "theorem",
+          "name": "sim1_bound_helper",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim1_bound_helper",
+          "line": 2246
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_div2_le_one_of_le_one",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.div2_div2_le_one_of_le_one",
+          "line": 2263
+        },
+        {
+          "kind": "theorem",
+          "name": "one_step_layer1_bound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.one_step_layer1_bound",
+          "line": 2271
+        },
+        {
+          "kind": "theorem",
+          "name": "two_step_layer1_bound",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.two_step_layer1_bound",
+          "line": 2302
+        },
+        {
+          "kind": "theorem",
+          "name": "length_eq_one_cases",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.length_eq_one_cases",
+          "line": 2325
+        },
+        {
+          "kind": "theorem",
+          "name": "length_eq_two_cases",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.length_eq_two_cases",
+          "line": 2334
+        },
+        {
+          "kind": "def",
+          "name": "sim₁",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim₁",
+          "line": 2347
+        },
+        {
+          "kind": "def",
+          "name": "sim₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim₂",
+          "line": 2383
+        },
+        {
+          "kind": "def",
+          "name": "sim₁₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.sim₁₂",
+          "line": 2439
+        },
+        {
+          "kind": "def",
+          "name": "cert₂",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.cert₂",
+          "line": 2445
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_certified_viable",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.three_layer_certified_viable",
+          "line": 2449
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_guard_nontrivial",
+          "qualified_name_hint": "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.three_layer_guard_nontrivial",
+          "line": 2478
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 92,
+        "inductive": 3,
+        "structure": 14,
+        "theorem": 152
       },
       "textual_markers": {
         "sorry": [],
@@ -554075,6 +556828,25 @@
       },
       "print_axioms_commands": 9
     },
+    "ae2ba966cdfe6bbaf92effb6b6cc8494fa64030c3b2b673cacedbe950a8ca234": {
+      "byte_size": 2721,
+      "line_count": 40,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "ae2f5bb9c42b55a811f5aa06493dd3d38c21e54ad3ee8880f43fa849b2426b1c": {
       "byte_size": 15209,
       "line_count": 267,
@@ -563878,161 +566650,6 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 12
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "b1a1cf86b1547756d3da72a9bd47496f28bf66cf101ef0f9a3ace4258e00a148": {
-      "byte_size": 20157,
-      "line_count": 343,
-      "imports": [
-        "StructuralRecurrence.Core",
-        "StructuralRecurrence.VitalitySpectrum",
-        "Becoming.DeadlineCore",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.ClosedCapture",
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.Diagonal"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "truth_not_entails_empirical_certification",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.truth_not_entails_empirical_certification",
-          "line": 56
-        },
-        {
-          "kind": "theorem",
-          "name": "prefix_monitor_cannot_certify_eternal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.prefix_monitor_cannot_certify_eternal",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "feasibility_boundary_diagnosis_vs_turnaround",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.feasibility_boundary_diagnosis_vs_turnaround",
-          "line": 88
-        },
-        {
-          "kind": "theorem",
-          "name": "exact_diagnosis_late_vs_in_time_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.exact_diagnosis_late_vs_in_time_witness",
-          "line": 99
-        },
-        {
-          "kind": "theorem",
-          "name": "closed_capture_inTime_vs_late_boundary",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.closed_capture_inTime_vs_late_boundary",
-          "line": 122
-        },
-        {
-          "kind": "theorem",
-          "name": "mediated_latency_excess_impossibility",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.mediated_latency_excess_impossibility",
-          "line": 138
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_not_entails_towardLife",
-          "line": 159
-        },
-        {
-          "kind": "theorem",
-          "name": "a2_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.a2_not_entails_towardLife",
-          "line": 174
-        },
-        {
-          "kind": "theorem",
-          "name": "l4_admits_clearEyed_one_way_drain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.l4_admits_clearEyed_one_way_drain",
-          "line": 189
-        },
-        {
-          "kind": "structure",
-          "name": "JointAgentPair",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.JointAgentPair",
-          "line": 205
-        },
-        {
-          "kind": "def",
-          "name": "MutualAgreement",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.MutualAgreement",
-          "line": 213
-        },
-        {
-          "kind": "theorem",
-          "name": "collusive_agreement_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.collusive_agreement_not_entails_towardLife",
-          "line": 219
-        },
-        {
-          "kind": "theorem",
-          "name": "agreement_not_entails_external_renewal",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.agreement_not_entails_external_renewal",
-          "line": 236
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_viability",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_viability",
-          "line": 248
-        },
-        {
-          "kind": "theorem",
-          "name": "towardLife_not_entails_classUnceasing",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.towardLife_not_entails_classUnceasing",
-          "line": 263
-        },
-        {
-          "kind": "theorem",
-          "name": "local_family_never_exhausts_unfolding",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.local_family_never_exhausts_unfolding",
-          "line": 281
-        },
-        {
-          "kind": "theorem",
-          "name": "no_complete_internal_readout_of_nontrivial_domain",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.no_complete_internal_readout_of_nontrivial_domain",
-          "line": 294
-        },
-        {
-          "kind": "theorem",
-          "name": "open_unfolding_constructive_witness",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.open_unfolding_constructive_witness",
-          "line": 303
-        },
-        {
-          "kind": "structure",
-          "name": "OpenDynamicalNexus",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.OpenDynamicalNexus",
-          "line": 315
-        },
-        {
-          "kind": "def",
-          "name": "HoldsOpenDynamicalNexus",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.HoldsOpenDynamicalNexus",
-          "line": 322
-        },
-        {
-          "kind": "theorem",
-          "name": "dynamical_nexus_with_unfolding_not_entails_towardLife",
-          "qualified_name_hint": "StructuralRecurrence.FullPictureBridge.dynamical_nexus_with_unfolding_not_entails_towardLife",
-          "line": 329
-        }
-      ],
-      "declaration_counts": {
-        "def": 2,
-        "structure": 2,
-        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],

@@ -305,7 +305,8 @@
         "FaultTolerantShallowQuantum",
         "StructuralRecurrence",
         "InstitutionalDynamics",
-        "ContinuousConceptEmergence"
+        "ContinuousConceptEmergence",
+        "WorldModelLanguage"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -365,7 +366,8 @@
         "FaultTolerantShallowQuantum",
         "StructuralRecurrence",
         "InstitutionalDynamics",
-        "ContinuousConceptEmergence"
+        "ContinuousConceptEmergence",
+        "WorldModelLanguage"
       ],
       "compat_alias_modules": [
         "PassThrough"

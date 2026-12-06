@@ -619,3 +619,8 @@ roots = ["InstitutionalDynamics"]
 name = "ContinuousConceptEmergence"
 srcDir = "continuous-concept-emergence"
 roots = ["ContinuousConceptEmergence"]
+
+[[lean_lib]]
+name = "WorldModelLanguage"
+srcDir = "world-model-language"
+roots = ["WorldModelLanguage"]

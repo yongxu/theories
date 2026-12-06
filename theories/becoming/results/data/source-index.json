@@ -653,6 +653,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/ContinuationAdequacy.lean",
@@ -7781,6 +7782,7 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
@@ -7880,6 +7882,7 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
@@ -7969,6 +7972,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/OPENING.md",
         "theories/becoming/topics/START-HERE.md",
@@ -8009,6 +8013,7 @@
         "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/OPENING.zh.md",
         "theories/becoming/topics/START-HERE.zh.md",
@@ -13143,6 +13148,60 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md": {
+      "title": "World ↔ Model: Endogenous Modeling — Representation, Learning, Training & Language (`Pillar II` · `Row WM1`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
+        "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
+        "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
+        "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "theories/becoming/topics/CANONICAL-MAP.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ]
+    },
+    "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md": {
+      "title": "世界↔建模：内生建模——表征、学习、训练与语言（`支柱二` · `Row WM1`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "TESTS.zh.md",
+        "THEWAY.md",
+        "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
+        "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
+        "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
+        "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "theories/becoming/topics/CANONICAL-MAP.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
+        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md"
+      ]
+    },
     "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md": {
       "title": "Flagship Spine & Extended Ledger Guide",
       "local_links": [
@@ -13525,6 +13584,7 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
@@ -13578,6 +13638,7 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md",
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
@@ -14092,6 +14153,7 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/START-HERE.zh.md"
       ]
@@ -14113,6 +14175,7 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/START-HERE.md"
       ]
