@@ -11,6 +11,65 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 6
 
+<a id="module-94953d25a843"></a>
+
+<details>
+<summary>RefinedReadingPartitions.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean`
+
+Imports: `GenerativeViability.ReserveCoupledReading`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L46) | 46 |
+| [GenerativeViability.RefinedReadingPartitions.metacognitive_diagonal_tower_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L87) | 87 |
+| [GenerativeViability.RefinedReadingPartitions.self_sealing_metacog_worsens_burden_and_opens_nothing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L99) | 99 |
+| [GenerativeViability.RefinedReadingPartitions.cog_probe_some_at_0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L148) | 148 |
+| [GenerativeViability.RefinedReadingPartitions.cog_probe_none_at_fine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L156) | 156 |
+| [GenerativeViability.RefinedReadingPartitions.cogInv_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L161) | 161 |
+| [GenerativeViability.RefinedReadingPartitions.flow_tension_metacog_births_concept_and_opens_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L244) | 244 |
+| [GenerativeViability.RefinedReadingPartitions.endogenous_residual_synthesis_splits_without_probe_bank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L298) | 298 |
+| [GenerativeViability.RefinedReadingPartitions.interaction_synthesis_escapes_xor_stall_and_opens_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L340) | 340 |
+| [GenerativeViability.RefinedReadingPartitions.multi_step_trajectory_synthesis_resolves_delayed_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L417) | 417 |
+
+Definitions and types:
+
+- `def` [GenerativeViability.RefinedReadingPartitions.cogXs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L122) (L122)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L123) (L123)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogTensionPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L125) (L125)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogO₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L132) (L132)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L133) (L133)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogOFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L134) (L134)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L136) (L136)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L139) (L139)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogAcceptable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L140) (L140)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogExecutable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L141) (L141)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L143) (L143)
+- `def` [GenerativeViability.RefinedReadingPartitions.synthesizeInteractionProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L293) (L293)
+- `def` [GenerativeViability.RefinedReadingPartitions.cogSynthProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L296) (L296)
+- `def` [GenerativeViability.RefinedReadingPartitions.xorPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L326) (L326)
+- `def` [GenerativeViability.RefinedReadingPartitions.pXorJoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L333) (L333)
+- `def` [GenerativeViability.RefinedReadingPartitions.oXorFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L334) (L334)
+- `def` [GenerativeViability.RefinedReadingPartitions.xorReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L336) (L336)
+- `def` [GenerativeViability.RefinedReadingPartitions.xorAcceptable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L337) (L337)
+- `def` [GenerativeViability.RefinedReadingPartitions.xorExecutable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L338) (L338)
+- `def` [GenerativeViability.RefinedReadingPartitions.trajectorySignature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L367) (L367)
+- `def` [GenerativeViability.RefinedReadingPartitions.synthesizeTrajectoryProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L374) (L374)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedTrapPlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L378) (L378)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedO₀](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L405) (L405)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedIfaceZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L406) (L406)
+- `def` [GenerativeViability.RefinedReadingPartitions.pDelayed1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L407) (L407)
+- `def` [GenerativeViability.RefinedReadingPartitions.pDelayed2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L408) (L408)
+- `def` [GenerativeViability.RefinedReadingPartitions.oDelayedFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L409) (L409)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L411) (L411)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedAcceptable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L412) (L412)
+- `def` [GenerativeViability.RefinedReadingPartitions.delayedExecutable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/RefinedReadingPartitions.lean#L414) (L414)
+
+</details>
+
 <a id="module-8bb741027f62"></a>
 
 <details>
@@ -4986,21 +5045,6 @@ Definitions and types:
 - `def` [OpenOntology.ScaleCondensation.richToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L629) (L629)
 - `def` [OpenOntology.ScaleCondensation.macroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L644) (L644)
 - `def` [OpenOntology.ScaleCondensation.microToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L657) (L657)
-
-</details>
-
-<a id="module-0cf9bf6190ee"></a>
-
-<details>
-<summary>OperationalSpace.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean`
-
-Imports: `OperationalSpace.RealScale`, `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `OperationalSpace.Classicality`, `OperationalSpace.WillemsDissipative`, `OperationalSpace.DPIAsDissipation`, `OperationalSpace.InfiniteDim`, `OperationalSpace.ContinuousDissipative`, `OperationalSpace.Cones.PairwiseTables`, `OperationalSpace.Cones.GeneratedCones`, `OperationalSpace.Cones.FiniteSeparation`, `OperationalSpace.Cones.FinitelyGeneratedCones`, `OperationalSpace.Cones.DualClosed`, `OperationalSpace.Cones.ClosedCones`, `OperationalSpace.Cones.DiscCone`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

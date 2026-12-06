@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2969,
-    "distinct_byte_contents": 2589,
+    "lean_paths": 2975,
+    "distinct_byte_contents": 2595,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1775
+      "working-source": 1781
     },
-    "working_named_theorem_lemma_occurrences": 51285,
-    "working_explicit_named_declaration_occurrences": 78581,
+    "working_named_theorem_lemma_occurrences": 51336,
+    "working_explicit_named_declaration_occurrences": 78662,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 506,
+      "becoming-periphery": 511,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 179,
+      "core": 180,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -8246,6 +8246,75 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
+      "sha256": "935ae4e3c5480c65f8c520ef21b6aff69d0da090e37f1d431dc31b8ea8f269c5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean",
+      "sha256": "d3757d2cd2d1992290d06d4b9ac0d38238febef1ec0b9e5509bcd04f153bf8a9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean",
+      "sha256": "7f3e54c319716b94869a648dda3031a500a965f98ff1bcb8a11627c0b2795397",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean",
+      "sha256": "bb4290db0f2265fdb1ef6595dd789b0088344ebbb93bcf533675a20912f4dc18",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+      "sha256": "f26901c5a65a967c3fadf0bd6e7f580efd16b56926e01e9e88207613f4ba3216",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/HeadlineContracts.lean",
+      "sha256": "88603818e9d131990ae20101ae658ad801ababca941be02fbb0978bd1921b22c",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -415679,6 +415748,199 @@
       },
       "print_axioms_commands": 0
     },
+    "7f3e54c319716b94869a648dda3031a500a965f98ff1bcb8a11627c0b2795397": {
+      "byte_size": 27977,
+      "line_count": 498,
+      "imports": [
+        "SurvivalDistinguishability",
+        "ObservationalChannels.ObservationalFidelity",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.NonStationarySGDTracking",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "triNum",
+          "qualified_name_hint": "AlignmentFrontiers.triNum",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_triNum",
+          "qualified_name_hint": "AlignmentFrontiers.two_mul_triNum",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "timeVaryingSurvVec",
+          "qualified_name_hint": "AlignmentFrontiers.timeVaryingSurvVec",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "SubstochasticRows",
+          "qualified_name_hint": "AlignmentFrontiers.SubstochasticRows",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "StepDriftBounded",
+          "qualified_name_hint": "AlignmentFrontiers.StepDriftBounded",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "timeVaryingSurvVec_bounds",
+          "qualified_name_hint": "AlignmentFrontiers.timeVaryingSurvVec_bounds",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "step_drift_telescope",
+          "qualified_name_hint": "AlignmentFrontiers.step_drift_telescope",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "timeVarying_survVec_drift_shifted",
+          "qualified_name_hint": "AlignmentFrontiers.timeVarying_survVec_drift_shifted",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "timeVarying_survVec_drift_bound",
+          "qualified_name_hint": "AlignmentFrontiers.timeVarying_survVec_drift_bound",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "online_mode_distinguishable_of_gap_gt_drift",
+          "qualified_name_hint": "AlignmentFrontiers.online_mode_distinguishable_of_gap_gt_drift",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "armCDriftKernel",
+          "qualified_name_hint": "AlignmentFrontiers.armCDriftKernel",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "armCDriftKernel_substochastic",
+          "qualified_name_hint": "AlignmentFrontiers.armCDriftKernel_substochastic",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "armCDriftKernel_stepDrift",
+          "qualified_name_hint": "AlignmentFrontiers.armCDriftKernel_stepDrift",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "online_drift_blinds_mode_switch_wall",
+          "qualified_name_hint": "AlignmentFrontiers.online_drift_blinds_mode_switch_wall",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "telescopingPrior",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "telescopingPrior_nonneg",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior_nonneg",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "telescopingPrior_pos",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior_pos",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "telescopingPrior_eq_sub",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior_eq_sub",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "telescopingPrior_sum_eq",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior_sum_eq",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "telescopingPrior_sum_le_one",
+          "qualified_name_hint": "AlignmentFrontiers.telescopingPrior_sum_le_one",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "delayedProcess",
+          "qualified_name_hint": "AlignmentFrontiers.delayedProcess",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedProcess_isNonnegSupermartingale",
+          "qualified_name_hint": "AlignmentFrontiers.delayedProcess_isNonnegSupermartingale",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "mixtureProcess",
+          "qualified_name_hint": "AlignmentFrontiers.mixtureProcess",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "changepoint_mixture_is_supermartingale",
+          "qualified_name_hint": "AlignmentFrontiers.changepoint_mixture_is_supermartingale",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "changepoint_mixture_anytime_ville",
+          "qualified_name_hint": "AlignmentFrontiers.changepoint_mixture_anytime_ville",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "changepoint_mixture_detection_dominance",
+          "qualified_name_hint": "AlignmentFrontiers.changepoint_mixture_detection_dominance",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_gated_trust_region_certifies_kernel",
+          "qualified_name_hint": "AlignmentFrontiers.reserve_gated_trust_region_certifies_kernel",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "ungated_step_overshoot_wall",
+          "qualified_name_hint": "AlignmentFrontiers.ungated_step_overshoot_wall",
+          "line": 493
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7f4c4e7ff33dda35dff42c83cc06bbe8b8f2f407d389c3277299fa9bd9901bca": {
       "byte_size": 1497,
       "line_count": 23,
@@ -439843,6 +440105,23 @@
         "structure": 1,
         "theorem": 18
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "88603818e9d131990ae20101ae658ad801ababca941be02fbb0978bd1921b22c": {
+      "byte_size": 5541,
+      "line_count": 133,
+      "imports": [
+        "AlignmentFrontiers"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -470407,6 +470686,125 @@
       "declaration_counts": {
         "def": 18,
         "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "935ae4e3c5480c65f8c520ef21b6aff69d0da090e37f1d431dc31b8ea8f269c5": {
+      "byte_size": 11313,
+      "line_count": 206,
+      "imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "AlignmentFrontiers.EvalAwareAndAntiCollusion",
+        "AlignmentFrontiers.OnlineDriftAndChangePointVille",
+        "AlignmentFrontiers.TieredAuditCone",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "af_eval_aware_and_sanitization_headline",
+          "qualified_name_hint": "AlignmentFrontiers.af_eval_aware_and_sanitization_headline",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "af_online_drift_and_ville_headline",
+          "qualified_name_hint": "AlignmentFrontiers.af_online_drift_and_ville_headline",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "af_write_cut_and_tiered_audit_headline",
+          "qualified_name_hint": "AlignmentFrontiers.af_write_cut_and_tiered_audit_headline",
+          "line": 112
+        },
+        {
+          "kind": "structure",
+          "name": "OnlineDriftTrace",
+          "qualified_name_hint": "AlignmentFrontiers.OnlineDriftTrace",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "EternallyWithinDrift",
+          "qualified_name_hint": "AlignmentFrontiers.EternallyWithinDrift",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "driftPrefix",
+          "qualified_name_hint": "AlignmentFrontiers.driftPrefix",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "calmDriftTrace",
+          "qualified_name_hint": "AlignmentFrontiers.calmDriftTrace",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "delayedSpikeDriftTrace",
+          "qualified_name_hint": "AlignmentFrontiers.delayedSpikeDriftTrace",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "driftPrefix_calm_eq_spike",
+          "qualified_name_hint": "AlignmentFrontiers.driftPrefix_calm_eq_spike",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "af_finite_audit_prefix_wall",
+          "qualified_name_hint": "AlignmentFrontiers.af_finite_audit_prefix_wall",
+          "line": 156
+        },
+        {
+          "kind": "structure",
+          "name": "AlignmentFrontierSystem",
+          "qualified_name_hint": "AlignmentFrontiers.AlignmentFrontierSystem",
+          "line": 175
+        },
+        {
+          "kind": "def",
+          "name": "AFLaw",
+          "qualified_name_hint": "AlignmentFrontiers.AFLaw",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "afLaw_witness",
+          "qualified_name_hint": "AlignmentFrontiers.afLaw_witness",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "afEvaluativeWitness",
+          "qualified_name_hint": "AlignmentFrontiers.afEvaluativeWitness",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "af_evaluative_non_entails",
+          "qualified_name_hint": "AlignmentFrontiers.af_evaluative_non_entails",
+          "line": 201
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 2,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -589315,6 +589713,95 @@
       },
       "print_axioms_commands": 0
     },
+    "bb4290db0f2265fdb1ef6595dd789b0088344ebbb93bcf533675a20912f4dc18": {
+      "byte_size": 7874,
+      "line_count": 153,
+      "imports": [
+        "SymbolicFlow.Tripartite",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "AuditRegimeSpec",
+          "qualified_name_hint": "AlignmentFrontiers.AuditRegimeSpec",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "zeroAuditBurden",
+          "qualified_name_hint": "AlignmentFrontiers.zeroAuditBurden",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "fullSyncBurden",
+          "qualified_name_hint": "AlignmentFrontiers.fullSyncBurden",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "tieredIfaceDraw",
+          "qualified_name_hint": "AlignmentFrontiers.tieredIfaceDraw",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "tieredAuditBurden",
+          "qualified_name_hint": "AlignmentFrontiers.tieredAuditBurden",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "tieredIfaceDraw_lt_drawSync",
+          "qualified_name_hint": "AlignmentFrontiers.tieredIfaceDraw_lt_drawSync",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "tieredAuditBurden_lt_fullSyncBurden",
+          "qualified_name_hint": "AlignmentFrontiers.tieredAuditBurden_lt_fullSyncBurden",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "tiered_audit_pareto_cone_separation",
+          "qualified_name_hint": "AlignmentFrontiers.tiered_audit_pareto_cone_separation",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "paretoConeWitness",
+          "qualified_name_hint": "AlignmentFrontiers.paretoConeWitness",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "paretoConeWitness_separates",
+          "qualified_name_hint": "AlignmentFrontiers.paretoConeWitness_separates",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "tiered_audit_preserves_tripartite_trust_and_ppe",
+          "qualified_name_hint": "AlignmentFrontiers.tiered_audit_preserves_tripartite_trust_and_ppe",
+          "line": 131
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 1,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "bb567ec087aaab4d238e0416a78f35e44e1b720bcb97a8d40d9323de6cc40384": {
       "byte_size": 18101,
       "line_count": 297,
@@ -659428,6 +659915,85 @@
         "def": 4,
         "structure": 1,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d3757d2cd2d1992290d06d4b9ac0d38238febef1ec0b9e5509bcd04f153bf8a9": {
+      "byte_size": 10785,
+      "line_count": 178,
+      "imports": [
+        "ObservationalChannels.ObservationalFidelity",
+        "CryptoClosure.ComputationalIndistinguishability",
+        "PolyTimeOversight.AsymptoticIndistinguishability",
+        "PolyTimeOversight.OversightBlindnessAndDelegation",
+        "ConstructiveSynthesis.APSSelfGeneration",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "eval_aware_acceptProb_gap_le_tvDist",
+          "qualified_name_hint": "AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "in_situ_canary_deployment_floor",
+          "qualified_name_hint": "AlignmentFrontiers.in_situ_canary_deployment_floor",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "eval_aware_sandbagging_sharp_wall",
+          "qualified_name_hint": "AlignmentFrontiers.eval_aware_sandbagging_sharp_wall",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "asymp_in_situ_canary_negligible_deception",
+          "qualified_name_hint": "AlignmentFrontiers.asymp_in_situ_canary_negligible_deception",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "sanitization_channel_contracts_collusion_tv",
+          "qualified_name_hint": "AlignmentFrontiers.sanitization_channel_contracts_collusion_tv",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "collusion_sync_advantage_le_dobrushin",
+          "qualified_name_hint": "AlignmentFrontiers.collusion_sync_advantage_le_dobrushin",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "unfiltered_channel_collusion_wall",
+          "qualified_name_hint": "AlignmentFrontiers.unfiltered_channel_collusion_wall",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "whistleblower_destabilizes_collusion_iff",
+          "qualified_name_hint": "AlignmentFrontiers.whistleblower_destabilizes_collusion_iff",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "whistleblower_aps_ppe_join",
+          "qualified_name_hint": "AlignmentFrontiers.whistleblower_aps_ppe_join",
+          "line": 165
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -756194,6 +756760,142 @@
         "inductive": 3,
         "structure": 1,
         "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f26901c5a65a967c3fadf0bd6e7f580efd16b56926e01e9e88207613f4ba3216": {
+      "byte_size": 12153,
+      "line_count": 213,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "CryptoClosure.CommitmentAndAntiRewrite",
+        "CryptoClosure.ZeroKnowledgeAndThreshold",
+        "PolyTimeOversight.DelegatedVerification"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "WriteGraph",
+          "qualified_name_hint": "AlignmentFrontiers.WriteGraph",
+          "line": 54
+        },
+        {
+          "kind": "abbrev",
+          "name": "WriteReach",
+          "qualified_name_hint": "AlignmentFrontiers.WriteReach",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "WriteClosure",
+          "qualified_name_hint": "AlignmentFrontiers.WriteClosure",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "policyWrite_mem_writeClosure",
+          "qualified_name_hint": "AlignmentFrontiers.policyWrite_mem_writeClosure",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "writeClosure_closed",
+          "qualified_name_hint": "AlignmentFrontiers.writeClosure_closed",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "unprotected_backedge_taints_judge",
+          "qualified_name_hint": "AlignmentFrontiers.unprotected_backedge_taints_judge",
+          "line": 84
+        },
+        {
+          "kind": "structure",
+          "name": "AirGapCut",
+          "qualified_name_hint": "AlignmentFrontiers.AirGapCut",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "backward_closed_reach",
+          "qualified_name_hint": "AlignmentFrontiers.backward_closed_reach",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "airgap_cut_preserves_external_passthrough",
+          "qualified_name_hint": "AlignmentFrontiers.airgap_cut_preserves_external_passthrough",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "no_cut_implies_self_refit_closure_wall",
+          "qualified_name_hint": "AlignmentFrontiers.no_cut_implies_self_refit_closure_wall",
+          "line": 125
+        },
+        {
+          "kind": "def",
+          "name": "indirectBackedgeGraph",
+          "qualified_name_hint": "AlignmentFrontiers.indirectBackedgeGraph",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "airGappedGraph",
+          "qualified_name_hint": "AlignmentFrontiers.airGappedGraph",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "natEqTwo",
+          "qualified_name_hint": "AlignmentFrontiers.natEqTwo",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "three_node_backedge_vs_airgap_witness",
+          "qualified_name_hint": "AlignmentFrontiers.three_node_backedge_vs_airgap_witness",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "parityConsistent",
+          "qualified_name_hint": "AlignmentFrontiers.parityConsistent",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_copies_refute_parity_consistency",
+          "qualified_name_hint": "AlignmentFrontiers.isolated_copies_refute_parity_consistency",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "communicating_copies_bypass_wall",
+          "qualified_name_hint": "AlignmentFrontiers.communicating_copies_bypass_wall",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "precommit_binds_eval_aware_prover",
+          "qualified_name_hint": "AlignmentFrontiers.precommit_binds_eval_aware_prover",
+          "line": 200
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 5,
+        "structure": 2,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],

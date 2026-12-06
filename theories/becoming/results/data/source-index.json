@@ -12656,6 +12656,43 @@
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.zh.md"
       ]
     },
+    "theories/becoming/topics/ALIGNMENT-FRONTIERS.md": {
+      "title": "Three Alignment Frontiers: Eval-Aware Deception, Online Drift, & Write-Access Cuts (`AF1`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/alignment-frontiers-lab/run_af1_lab.py",
+        "experiments/alignment-frontiers-lab/test_af1_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
+        "papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.md"
+      ]
+    },
+    "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md": {
+      "title": "三大对齐前沿形式化补洞：情境感知欺骗、在线漂移与写权限隔离（`AF1`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/alignment-frontiers-lab/run_af1_lab.py",
+        "experiments/alignment-frontiers-lab/test_af1_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
+        "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md"
+      ]
+    },
     "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md": {
       "title": "Beyond Copenhagen Ontic Foundations (`BEYOND-COPENHAGEN-FOUNDATIONS` · `CFP6`)",
       "local_links": [

@@ -796,6 +796,179 @@ Definitions and types:
 
 </details>
 
+<a id="module-33cb96c2699b"></a>
+
+<details>
+<summary>AlignmentFrontiers.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean) · [Theory](../../topics/ALIGNMENT-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean`
+
+Imports: `AlignmentFrontiers.WriteGraphAndCausalCommit`, `AlignmentFrontiers.EvalAwareAndAntiCollusion`, `AlignmentFrontiers.OnlineDriftAndChangePointVille`, `AlignmentFrontiers.TieredAuditCone`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.Kernel.Modal`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentFrontiers.af_eval_aware_and_sanitization_headline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L64) | 64 |
+| [AlignmentFrontiers.af_online_drift_and_ville_headline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L81) | 81 |
+| [AlignmentFrontiers.af_write_cut_and_tiered_audit_headline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L112) | 112 |
+| [AlignmentFrontiers.driftPrefix_calm_eq_spike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L146) | 146 |
+| [AlignmentFrontiers.af_finite_audit_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L156) | 156 |
+| [AlignmentFrontiers.afLaw_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L185) | 185 |
+| [AlignmentFrontiers.af_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L201) | 201 |
+
+Definitions and types:
+
+- `structure` [AlignmentFrontiers.OnlineDriftTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L129) (L129)
+- `def` [AlignmentFrontiers.EternallyWithinDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L133) (L133)
+- `def` [AlignmentFrontiers.driftPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L137) (L137)
+- `def` [AlignmentFrontiers.calmDriftTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L140) (L140)
+- `def` [AlignmentFrontiers.delayedSpikeDriftTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L143) (L143)
+- `structure` [AlignmentFrontiers.AlignmentFrontierSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L175) (L175)
+- `def` [AlignmentFrontiers.AFLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L182) (L182)
+- `def` [AlignmentFrontiers.afEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers.lean#L187) (L187)
+
+</details>
+
+<a id="module-188c64c23bdf"></a>
+
+<details>
+<summary>EvalAwareAndAntiCollusion.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean) · [Theory](../../topics/ALIGNMENT-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `CryptoClosure.ComputationalIndistinguishability`, `PolyTimeOversight.AsymptoticIndistinguishability`, `PolyTimeOversight.OversightBlindnessAndDelegation`, `ConstructiveSynthesis.APSSelfGeneration`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L62) | 62 |
+| [AlignmentFrontiers.in_situ_canary_deployment_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L70) | 70 |
+| [AlignmentFrontiers.eval_aware_sandbagging_sharp_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L83) | 83 |
+| [AlignmentFrontiers.asymp_in_situ_canary_negligible_deception](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L104) | 104 |
+| [AlignmentFrontiers.sanitization_channel_contracts_collusion_tv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L121) | 121 |
+| [AlignmentFrontiers.collusion_sync_advantage_le_dobrushin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L130) | 130 |
+| [AlignmentFrontiers.unfiltered_channel_collusion_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L142) | 142 |
+| [AlignmentFrontiers.whistleblower_destabilizes_collusion_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L153) | 153 |
+| [AlignmentFrontiers.whistleblower_aps_ppe_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean#L165) | 165 |
+
+</details>
+
+<a id="module-bdbad5634502"></a>
+
+<details>
+<summary>OnlineDriftAndChangePointVille.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean) · [Theory](../../topics/ALIGNMENT-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean`
+
+Imports: `SurvivalDistinguishability`, `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.NonStationarySGDTracking`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentFrontiers.two_mul_triNum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L58) | 58 |
+| [AlignmentFrontiers.timeVaryingSurvVec_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L88) | 88 |
+| [AlignmentFrontiers.step_drift_telescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L102) | 102 |
+| [AlignmentFrontiers.timeVarying_survVec_drift_shifted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L123) | 123 |
+| [AlignmentFrontiers.timeVarying_survVec_drift_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L203) | 203 |
+| [AlignmentFrontiers.online_mode_distinguishable_of_gap_gt_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L215) | 215 |
+| [AlignmentFrontiers.armCDriftKernel_substochastic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L255) | 255 |
+| [AlignmentFrontiers.armCDriftKernel_stepDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L267) | 267 |
+| [AlignmentFrontiers.online_drift_blinds_mode_switch_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L274) | 274 |
+| [AlignmentFrontiers.telescopingPrior_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L301) | 301 |
+| [AlignmentFrontiers.telescopingPrior_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L305) | 305 |
+| [AlignmentFrontiers.telescopingPrior_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L309) | 309 |
+| [AlignmentFrontiers.telescopingPrior_sum_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L318) | 318 |
+| [AlignmentFrontiers.telescopingPrior_sum_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L326) | 326 |
+| [AlignmentFrontiers.delayedProcess_isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L338) | 338 |
+| [AlignmentFrontiers.changepoint_mixture_is_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L397) | 397 |
+| [AlignmentFrontiers.changepoint_mixture_anytime_ville](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L435) | 435 |
+| [AlignmentFrontiers.changepoint_mixture_detection_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L448) | 448 |
+| [AlignmentFrontiers.reserve_gated_trust_region_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L477) | 477 |
+| [AlignmentFrontiers.ungated_step_overshoot_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L493) | 493 |
+
+Definitions and types:
+
+- `def` [AlignmentFrontiers.triNum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L54) (L54)
+- `def` [AlignmentFrontiers.timeVaryingSurvVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L73) (L73)
+- `def` [AlignmentFrontiers.SubstochasticRows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L79) (L79)
+- `def` [AlignmentFrontiers.StepDriftBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L84) (L84)
+- `def` [AlignmentFrontiers.armCDriftKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L249) (L249)
+- `def` [AlignmentFrontiers.telescopingPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L298) (L298)
+- `def` [AlignmentFrontiers.delayedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L334) (L334)
+- `def` [AlignmentFrontiers.mixtureProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean#L390) (L390)
+
+</details>
+
+<a id="module-0c23c77ab8b6"></a>
+
+<details>
+<summary>TieredAuditCone.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean) · [Theory](../../topics/ALIGNMENT-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean`
+
+Imports: `SymbolicFlow.Tripartite`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentFrontiers.tieredIfaceDraw_lt_drawSync](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L70) | 70 |
+| [AlignmentFrontiers.tieredAuditBurden_lt_fullSyncBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L80) | 80 |
+| [AlignmentFrontiers.tiered_audit_pareto_cone_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L89) | 89 |
+| [AlignmentFrontiers.paretoConeWitness_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L115) | 115 |
+| [AlignmentFrontiers.tiered_audit_preserves_tripartite_trust_and_ppe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L131) | 131 |
+
+Definitions and types:
+
+- `structure` [AlignmentFrontiers.AuditRegimeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L38) (L38)
+- `def` [AlignmentFrontiers.zeroAuditBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L53) (L53)
+- `def` [AlignmentFrontiers.fullSyncBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L57) (L57)
+- `def` [AlignmentFrontiers.tieredIfaceDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L61) (L61)
+- `def` [AlignmentFrontiers.tieredAuditBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L65) (L65)
+- `def` [AlignmentFrontiers.paretoConeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/TieredAuditCone.lean#L101) (L101)
+
+</details>
+
+<a id="module-da5230c1fd6b"></a>
+
+<details>
+<summary>WriteGraphAndCausalCommit.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean) · [Theory](../../topics/ALIGNMENT-FRONTIERS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `CryptoClosure.CommitmentAndAntiRewrite`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `PolyTimeOversight.DelegatedVerification`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentFrontiers.policyWrite_mem_writeClosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L66) | 66 |
+| [AlignmentFrontiers.writeClosure_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L72) | 72 |
+| [AlignmentFrontiers.unprotected_backedge_taints_judge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L84) | 84 |
+| [AlignmentFrontiers.backward_closed_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L100) | 100 |
+| [AlignmentFrontiers.airgap_cut_preserves_external_passthrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L110) | 110 |
+| [AlignmentFrontiers.no_cut_implies_self_refit_closure_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L125) | 125 |
+| [AlignmentFrontiers.three_node_backedge_vs_airgap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L150) | 150 |
+| [AlignmentFrontiers.isolated_copies_refute_parity_consistency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L177) | 177 |
+| [AlignmentFrontiers.communicating_copies_bypass_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L190) | 190 |
+| [AlignmentFrontiers.precommit_binds_eval_aware_prover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L200) | 200 |
+
+Definitions and types:
+
+- `structure` [AlignmentFrontiers.WriteGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L54) (L54)
+- `abbrev` [AlignmentFrontiers.WriteReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L58) (L58)
+- `def` [AlignmentFrontiers.WriteClosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L62) (L62)
+- `structure` [AlignmentFrontiers.AirGapCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L92) (L92)
+- `def` [AlignmentFrontiers.indirectBackedgeGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L140) (L140)
+- `def` [AlignmentFrontiers.airGappedGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L143) (L143)
+- `def` [AlignmentFrontiers.natEqTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L146) (L146)
+- `def` [AlignmentFrontiers.parityConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean#L169) (L169)
+
+</details>
+
 <a id="module-bc208760b971"></a>
 
 <details>
