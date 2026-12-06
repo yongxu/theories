@@ -10,7 +10,7 @@ import ScopeOrderFormation.WideningAndFirewall
 /-!
 # Endogenous Coupling Evolution, Wall-Building Traps & Phase Boundaries (`Item12ScopePhaseBoundary.EndogenousCouplingEvolution`)
 
-Row `IT12`, Part 1 (`EXACT_LEAN=0` Phase-1 L1 module, `0` axioms `[]`, `Init`-only; zero `Mathlib`,
+Row `IT12`, Part 1 (L1 core module, `0` axioms `[]`, `Init`-only; zero `Mathlib`,
 zero `Classical.*`, zero `funext`, zero `by_cases`, zero `sorry`, zero `M5` compat-alias shells).
 
 ## What This Module Formalizes
@@ -327,7 +327,7 @@ theorem trapChoice_sever_beats_keep (cfg : CouplingTrapModel) :
       (cfg.cSustain + cfg.cSever) =
       (cfg.initRes + cfg.localSurplus) + (cfg.bWithin + cfg.cSever) := by
     rw [← Nat.add_assoc _ cfg.cSustain cfg.cSever, Naturals.sub_add_cancel hSustLe,
-      Nat.add_assoc cfg.initRes cfg.localSurplus cfg.bWithin,
+      ← Nat.add_assoc cfg.initRes cfg.localSurplus cfg.bWithin,
       Nat.add_assoc (cfg.initRes + cfg.localSurplus) cfg.bWithin cfg.cSever]
   have hAddSever : ((cfg.initRes + cfg.localSurplus) - cfg.cSever) +
       (cfg.cSustain + cfg.cSever) =
@@ -365,24 +365,24 @@ theorem coupledTrapFormation_recip (cfg : CouplingTrapModel) :
     | center =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .localFeeder <;> cases c .ext <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | localFeeder =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> cases c .ext <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | ext =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> cases c .localFeeder <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | oneWay =>
       exact Nat.le_refl _
   · intro c x _ hReach hcx
@@ -460,13 +460,13 @@ theorem severedTrapFormation_recip (cfg : CouplingTrapModel) :
     | center =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .localFeeder <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 2 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 1) (Nat.le_add_right 2 _)) _
     | localFeeder =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 2 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 1) (Nat.le_add_right 2 _)) _
     | ext => exact Nat.le_refl _
     | oneWay => exact Nat.le_refl _
   · intro c x _ hReach hcx
@@ -511,6 +511,8 @@ theorem severedTrapFormation_ext_zero_return (cfg : CouplingTrapModel) :
   induction t with
   | zero => rfl
   | succ k ih =>
+    change (severedTrapFormation cfg).orbit (admitOne evoEq c .ext) k =
+      (severedTrapFormation cfg).orbit c k at ih
     show (severedTrapFormation cfg).step (admitOne evoEq c .ext)
         ((severedTrapFormation cfg).orbit (admitOne evoEq c .ext) k) =
       (severedTrapFormation cfg).step c ((severedTrapFormation cfg).orbit c k)
@@ -524,6 +526,8 @@ theorem severedTrapFormation_oneWay_zero_return (cfg : CouplingTrapModel) :
   induction t with
   | zero => rfl
   | succ k ih =>
+    change (severedTrapFormation cfg).orbit (admitOne evoEq c .oneWay) k =
+      (severedTrapFormation cfg).orbit c k at ih
     show (severedTrapFormation cfg).step (admitOne evoEq c .oneWay)
         ((severedTrapFormation cfg).orbit (admitOne evoEq c .oneWay) k) =
       (severedTrapFormation cfg).step c ((severedTrapFormation cfg).orbit c k)
@@ -584,26 +588,39 @@ def wallTrapWitnessModel : CouplingTrapModel where
   bFull := 6
   cSustain := 3
   cSever := 1
-  local_viable := by decide
-  sustain_le_surplus := by decide
-  sever_lt_sustain := by decide
-  full_beats_sustain := by decide
+  local_viable := Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 4))
+  sustain_le_surplus := Nat.le_succ 3
+  sever_lt_sustain := Nat.succ_lt_succ (Nat.zero_lt_succ 1)
+  full_beats_sustain := Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 2)))
 
 /-- Single delayed-reflux formation whose `H = 1` reserve prefers severing (`7 < 9`) while its
 `H = 2` reserve reveals `.ext` (`12 < 14`), illustrating why short-horizon selection triggers
 the wall-building trap. -/
 def concreteDelayedTrapStep (c : EvoNode → Bool) (r : Nat) : Nat :=
-  match r with
-  | 6 =>
-    match c .center, c .localFeeder, c .ext with
-    | true, true, false => 9
-    | true, true, true => 7
-    | _, _, _ => 1
-  | 9 => 12
-  | 7 => 14
-  | 12 => 15
-  | 14 => 21
-  | _ => match Nat.ble 2 r with | true => r | false => 0
+  match Nat.beq r 6 with
+  | true =>
+    match c .center with
+    | false => 1
+    | true =>
+      match c .localFeeder with
+      | false => 1
+      | true =>
+        match c .ext with
+        | false => 9
+        | true => 7
+  | false =>
+    match Nat.beq r 9 with
+    | true => 12
+    | false =>
+      match Nat.beq r 7 with
+      | true => 14
+      | false =>
+        match Nat.beq r 12 with
+        | true => 15
+        | false =>
+          match Nat.beq r 14 with
+          | true => 21
+          | false => match Nat.ble 2 r with | true => r | false => 0
 
 def concreteDelayedTrapFormation : ReserveFormation EvoNode where
   items := evoItems
@@ -631,13 +648,16 @@ theorem wall_building_trap_witness :
           x ∈ evoItems ∧ (coupledTrapFormation wallTrapWitnessModel).EndoRelevantAt 1 x)) := by
   have hPref1 : RevealedPref (horizonViabilityPolicy concreteDelayedTrapFormation 1)
       evoWideScope evoCoreScope :=
-    (scorePolicy_revealedPref_iff _ evoWideScope evoCoreScope).mpr (by decide)
+    (scorePolicy_revealedPref_iff _ evoWideScope evoCoreScope).mpr
+      (Nat.lt_trans (Nat.lt_succ_self 7) (Nat.lt_succ_self 8))
   have hRel2 : concreteDelayedTrapFormation.EndoRelevantAt 2 .ext :=
-    ⟨evoCoreScope, rfl, by decide⟩
+    ⟨evoCoreScope, rfl, Nat.lt_trans (Nat.lt_succ_self 12) (Nat.lt_succ_self 13)⟩
   have hViabCore : (severedTrapFormation wallTrapWitnessModel).CourseViable evoCoreScope :=
     (floored_sustainable_viable 2 (severedTrapRenew wallTrapWitnessModel) (fun _ => 0)
       (severedTrapFormation wallTrapWitnessModel)
-      (fun _ _ => rfl) rfl (by decide) (by decide)).2
+      (fun _ _ => rfl) rfl
+      (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 4)))
+      (show 0 ≤ severedTrapRenew wallTrapWitnessModel evoCoreScope from Nat.zero_le _)).2
   have hTrap := endogenous_decoupling_wall_building_trap wallTrapWitnessModel
   exact ⟨⟨hPref1, hRel2⟩, hViabCore, hTrap.2.1.1, hTrap.2.2⟩
 
@@ -708,7 +728,8 @@ theorem net_wide_lock_modal_gfp {Agent : Type} (M : RecipNetworkModel Agent)
     intro s ⟨hCoup, hRes⟩ s' hStep
     subst hStep
     refine ⟨fun a ha => ?_, ?_⟩
-    · unfold netStep netNextCoupled
+    · change netNextCoupled M s.coupled a = true
+      unfold netNextCoupled
       rw [ha, hAssort s.coupled hCoup a ha, hBeat]
       rfl
     · unfold netStep
@@ -728,7 +749,8 @@ theorem net_reciprocation_spread_one_step {Agent : Type} (M : RecipNetworkModel 
       ((M.baseSurplus + M.bRecip) - M.cSustain) = true :=
     (CoreHelpers.natBle_true_iff _ _).mpr (net_threshold_sustain_beats_sever M)
   refine ⟨fun a ha => ?_, ?_⟩
-  · unfold netStep netNextCoupled
+  · change netNextCoupled M s₀.coupled a = true
+    unfold netNextCoupled
     rw [ha, hSeed a ha, hBeat]
     rfl
   · unfold netStep
@@ -785,24 +807,24 @@ theorem wideLockedFormation_recip (floor initRes surplus : Nat) (hViab : floor �
     | center =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .localFeeder <;> cases c .ext <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | localFeeder =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> cases c .ext <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | ext =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> cases c .localFeeder <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 3 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_succ 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 2) (Nat.le_add_right 3 _)) _
     | oneWay => exact Nat.le_refl _
   · intro c x _ hReach hcx
     have hScope : evoWideScope x = true := (evoWideScope_iff x).mpr hReach
@@ -879,13 +901,13 @@ theorem coreOnlyFormation_recip (floor initRes localSurplus : Nat) (hViab : floo
     | center =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .localFeeder <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 2 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 1) (Nat.le_add_right 2 _)) _
     | localFeeder =>
       rw [hcx, Nat.sub_zero, Nat.sub_zero]
       cases c .center <;> dsimp only
-      · exact Nat.add_le_add_left (by decide) _
-      · exact Nat.add_le_add_left (Nat.le_trans (by decide) (Nat.le_add_right 2 _)) _
+      · exact Nat.add_le_add_left (Nat.zero_le 1) _
+      · exact Nat.add_le_add_left (Nat.le_trans (Nat.le_succ 1) (Nat.le_add_right 2 _)) _
     | ext => exact Nat.le_refl _
     | oneWay => exact Nat.le_refl _
   · intro c x _ hReach hcx
@@ -977,7 +999,7 @@ def evoRecipNetwork : RecipNetworkModel EvoNode where
   bRecip := 6
   cSustain := 3
   rSever := 2
-  threshold_holds := by decide
+  threshold_holds := Nat.lt_succ_self 5
 
 theorem evoRecipNetwork_assortativeClosed : AssortativeClosed evoRecipNetwork := by
   intro cfg hAll a ha
@@ -985,7 +1007,7 @@ theorem evoRecipNetwork_assortativeClosed : AssortativeClosed evoRecipNetwork :=
   | center => exact hAll .localFeeder rfl
   | localFeeder => exact hAll .center rfl
   | ext =>
-    unfold evoRecipNetwork
+    change (cfg .center && cfg .localFeeder) = true
     rw [hAll .center rfl, hAll .localFeeder rfl]
     rfl
   | oneWay => exact Bool.noConfusion ha
@@ -1011,7 +1033,9 @@ theorem reciprocation_spread_witness :
     | ext => rfl
     | oneWay => exact Bool.noConfusion ha
   have hMain := endogenous_reciprocation_spread_and_lock_threshold evoRecipNetwork
-    evoRecipNetwork_assortativeClosed ⟨evoCoreScope, 4⟩ (by decide) hSeed 4 (by decide)
+    evoRecipNetwork_assortativeClosed ⟨evoCoreScope, 4⟩
+    (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2))) hSeed 4
+    (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))
   exact ⟨⟨hMain.1.2.1 .ext rfl, hMain.1.2⟩, hMain.1.1, hMain.2.1.1, hMain.2.2⟩
 
 /-! ## Section 3: Hysteresis & Irreversible Contraction Wall -/
@@ -1131,6 +1155,8 @@ theorem hysteresis_irreversible_contraction_wall (M : HysteresisModel) (s₀ : H
     induction t with
     | zero => rfl
     | succ k ih =>
+      change (coreOnlyFormation M.floor initRes 1).orbit (admitOne evoEq c .ext) k =
+        (coreOnlyFormation M.floor initRes 1).orbit c k at ih
       show (coreOnlyFormation M.floor initRes 1).step (admitOne evoEq c .ext)
           ((coreOnlyFormation M.floor initRes 1).orbit (admitOne evoEq c .ext) k) =
         (coreOnlyFormation M.floor initRes 1).step c
@@ -1154,8 +1180,8 @@ def hystWitnessModel : HysteresisModel where
   bRecipSteady := 5
   rebuildGap := 3
   pertBound := 1
-  gap_pos := by decide
-  steady_viable := by decide
+  gap_pos := Nat.lt_trans (Nat.lt_succ_self 1) (Nat.lt_succ_self 2)
+  steady_viable := Nat.le_trans (Nat.le_succ 3) (Nat.le_succ 4)
 
 /-- **Concrete Hysteresis Lock-In Witness (`hysteresis_lock_in_witness`, `0` axioms):**
 At the exact same post-shock parameters `hystWitnessModel`:
@@ -1170,8 +1196,8 @@ theorem hysteresis_lock_in_witness (pSeq : Nat → Nat) (hSmall : ∀ t, pSeq t 
       WideEquilibrium hystWitnessModel (hystOrbit hystWitnessModel pSeq ⟨true, 4⟩ t) := by
     intro t
     induction t with
-    | zero => exact ⟨rfl, by decide⟩
-    | succ k ih => exact hyst_wide_equilibrium_closed hystWitnessModel (by decide) (pSeq k) ih
+    | zero => exact ⟨rfl, Nat.le_trans (Nat.le_succ 2) (Nat.le_succ 3)⟩
+    | succ k ih => exact hyst_wide_equilibrium_closed hystWitnessModel (Nat.le_refl 2) (pSeq k) _ ih
   have hWall := hysteresis_irreversible_contraction_wall hystWitnessModel ⟨false, 4⟩ pSeq rfl
     (Or.inr (Or.inr hSmall)) 4
   exact ⟨hWideAll, hWall.2.1, hWall.2.2⟩
@@ -1280,7 +1306,8 @@ theorem evoDropOneWay_increasingInOwn :
     rw [hax, hbx]
     cases a .localFeeder <;> cases b .localFeeder <;>
       cases a .ext <;> cases b .ext <;>
-      cases a .oneWay <;> cases b .oneWay <;> exact by decide
+      cases a .oneWay <;> cases b .oneWay <;> (try dsimp only) <;>
+      (first | exact Nat.zero_lt_succ _ | exact Nat.succ_lt_succ (Nat.zero_lt_succ _))
   | localFeeder =>
     show cond (a .center && !b .center) 0 0 +
         (cond (a .localFeeder && !b .localFeeder) 0 0 +
@@ -1293,7 +1320,8 @@ theorem evoDropOneWay_increasingInOwn :
     rw [hax, hbx]
     cases a .center <;> cases b .center <;>
       cases a .ext <;> cases b .ext <;>
-      cases a .oneWay <;> cases b .oneWay <;> exact by decide
+      cases a .oneWay <;> cases b .oneWay <;> (try dsimp only) <;>
+      (first | exact Nat.zero_lt_succ _ | exact Nat.succ_lt_succ (Nat.zero_lt_succ _))
   | ext =>
     show cond (a .center && !b .center) 0 0 +
         (cond (a .localFeeder && !b .localFeeder) 0 0 +
@@ -1306,7 +1334,8 @@ theorem evoDropOneWay_increasingInOwn :
     rw [hax, hbx]
     cases a .center <;> cases b .center <;>
       cases a .localFeeder <;> cases b .localFeeder <;>
-      cases a .oneWay <;> cases b .oneWay <;> exact by decide
+      cases a .oneWay <;> cases b .oneWay <;> (try dsimp only) <;>
+      (first | exact Nat.zero_lt_succ _ | exact Nat.succ_lt_succ (Nat.zero_lt_succ _))
 
 theorem evoCareOneWay_increasingInOwn :
     Weighting.IncreasingInOwn evoItems evoWideScope (RevealedPref evoCareOneWay) := by
@@ -1314,10 +1343,10 @@ theorem evoCareOneWay_increasingInOwn :
   apply (scorePolicy_revealedPref_iff _ b a).mpr
   exact Weighting.weighed_lt_of_widens (w := evoCareW)
     (fun x _ => match x with
-      | .center => by decide
-      | .localFeeder => by decide
-      | .ext => by decide
-      | .oneWay => by decide)
+      | .center => Nat.zero_lt_succ 1
+      | .localFeeder => Nat.zero_lt_succ 1
+      | .ext => Nat.zero_lt_succ 1
+      | .oneWay => Nat.zero_lt_succ 0)
     hWid
 
 theorem evo_oneWay_identical_survivors :
@@ -1333,6 +1362,8 @@ theorem evo_oneWay_identical_survivors :
     induction t with
     | zero => rfl
     | succ k ih =>
+      change (wideLockedFormation 2 4 3).orbit (admitOne evoEq c .oneWay) k =
+        (wideLockedFormation 2 4 3).orbit c k at ih
       show (wideLockedFormation 2 4 3).step (admitOne evoEq c .oneWay)
           ((wideLockedFormation 2 4 3).orbit (admitOne evoEq c .oneWay) k) =
         (wideLockedFormation 2 4 3).step c ((wideLockedFormation 2 4 3).orbit c k)
@@ -1361,15 +1392,17 @@ theorem evo_oneWay_identical_survivors :
     exact hSame.trans (hZero evoWideScope t)
   have hViabWide : (wideLockedFormation 2 4 3).CourseViable evoWideScope :=
     (floored_sustainable_viable 2 (wideLockedRenew 3) (fun _ => 0) (wideLockedFormation 2 4 3)
-      (fun _ _ => rfl) rfl (by decide) (by decide)).2
+      (fun _ _ => rfl) rfl
+      (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))
+      (show 0 ≤ wideLockedRenew 3 evoWideScope from Nat.zero_le _)).2
   have hViabAll : (wideLockedFormation 2 4 3).CourseViable evoAll :=
     ((wideLockedFormation 2 4 3).courseViable_iff_all_orbit evoAll).mpr fun t =>
       (hOrbEq t).symm ▸
         ((wideLockedFormation 2 4 3).courseViable_iff_all_orbit evoWideScope).mp hViabWide t
   have hDrop : RevealedPref evoDropOneWay evoAll evoWideScope :=
-    (netScorePolicy_revealedPref_iff _ _ evoAll evoWideScope).mpr (by decide)
+    (netScorePolicy_revealedPref_iff _ _ evoAll evoWideScope).mpr (Nat.lt_succ_self 6)
   have hCare : RevealedPref evoCareOneWay evoWideScope evoAll :=
-    (scorePolicy_revealedPref_iff _ evoWideScope evoAll).mpr (by decide)
+    (scorePolicy_revealedPref_iff _ evoWideScope evoAll).mpr (Nat.lt_succ_self 6)
   exact ⟨hOrbEq, ⟨hViabWide, hViabAll⟩, ⟨hDrop, revealedPref_asymm evoDropOneWay hDrop, hCare⟩⟩
 
 def PolicyCareUnentailed {D : Type} (dynLaw : D → Prop) : Prop :=

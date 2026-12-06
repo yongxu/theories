@@ -113,9 +113,11 @@ theorem reachesAlong_prepend {F : Type} {rel : F → F → Prop} {x y z : F}
 /-- Forward embedding from `ReachesAlong rel a b` into converse `WithinClosure`. -/
 theorem reachesAlong_to_withinClosure {F : Type} {rel : F → F → Prop} :
     ∀ {a b : F}, EvaluativeIndependence.ReachesAlong rel a b →
-      WithinClosure (fun u v => rel v u) b a
-  | _, _, .refl x => WithinClosure.refl x
-  | _, _, .step hr hst => (WithinClosure.of_rel hst).trans (reachesAlong_to_withinClosure hr)
+      WithinClosure (fun u v => rel v u) b a := by
+  intro a b hr
+  induction hr with
+  | refl => exact WithinClosure.refl a
+  | step _ hst ih => exact (WithinClosure.of_rel (rel := fun u v => rel v u) hst).trans ih
 
 /-- Exact equivalence between `ReachesAlong rel x center` and `WithinClosure (fun a b => rel b a) center x`. -/
 theorem reachesAlong_converse_iff_withinClosure {F : Type} {rel : F → F → Prop} {center x : F} :
@@ -143,7 +145,7 @@ def allHandoffsBelow (handoff : Nat → Bool) (center : Nat) : Nat → Bool
 theorem allHandoffsBelow_true_iff (handoff : Nat → Bool) (center : Nat) :
     ∀ k : Nat, allHandoffsBelow handoff center k = true ↔
       ∀ j : Nat, j < k → handoff (center + j) = true
-  | 0 => ⟨fun _ _ hj => nomatch hj, fun _ => rfl⟩
+  | 0 => Iff.intro (fun _ _ hj => False.elim (Nat.not_lt_zero _ hj)) (fun _ => rfl)
   | k + 1 => by
     constructor
     · intro h j hj
@@ -180,20 +182,25 @@ theorem reaches_olg_of_all (handoff : Nat → Bool) (center : Nat) :
 /-- Structural extraction of intermediate active handoffs from any `ReachesAlong (olgSupportRel handoff)` derivation. -/
 theorem all_of_reaches_olg (handoff : Nat → Bool) :
     ∀ {a b : Nat}, EvaluativeIndependence.ReachesAlong (olgSupportRel handoff) a b →
-      b ≤ a ∧ ∀ j : Nat, j < a - b → handoff (b + j) = true
-  | _, _, .refl x => ⟨Nat.le_refl x, fun j hj => by rw [natSubSelf x] at hj; exact nomatch hj⟩
-  | _, _, .step (x := x) (y := y) (z := z) hr hst => by
-    have ih := all_of_reaches_olg handoff hr
-    have hzle : z ≤ x := Nat.le_trans (Nat.le_succ z) (hst.1 ▸ ih.1)
+      b ≤ a ∧ ∀ j : Nat, j < a - b → handoff (b + j) = true := by
+  intro a b hr
+  induction hr with
+  | refl =>
+    refine ⟨Nat.le_refl a, fun j hj => ?_⟩
+    rw [natSubSelf a] at hj
+    exact False.elim (Nat.not_lt_zero _ hj)
+  | step _ hst ih =>
+    have hzy := ih.1
+    rw [hst.1] at hzy
+    have hzle := Nat.le_trans (Nat.le_succ _) hzy
     refine ⟨hzle, fun j hj => ?_⟩
     cases j with
     | zero => exact hst.2
     | succ j' =>
-      have hj' : j' < x - (z + 1) := by
-        rw [← Naturals.sub_sub x z 1]
-        exact ltPredOfSuccLt hj
-      have hStep := ih.2 j' (hst.1.symm ▸ hj')
-      rw [hst.1, Nat.add_right_comm z 1 j'] at hStep
+      have hStep := ih.2 j' (by
+        rw [hst.1, ← Naturals.sub_sub]
+        exact ltPredOfSuccLt hj)
+      rw [hst.1, Nat.add_right_comm _ 1 j'] at hStep
       exact hStep
 
 /-- Exact decidable equivalence between `olgScope handoff center g = true` and
@@ -230,7 +237,7 @@ theorem mem_genRange_iff (n : Nat) :
     ∀ (K x : Nat), x ∈ genRange n K ↔ n ≤ x ∧ x ≤ n + K
   | 0, x =>
     ⟨fun hm => match ListTests.mem_singleton_iff.mp hm with
-       | rfl => ⟨Nat.le_refl n, Nat.le_refl n⟩,
+       | rfl => ⟨Nat.le_refl _, Nat.le_refl _⟩,
      fun ⟨h1, h2⟩ => ListTests.mem_singleton_iff.mpr (Nat.le_antisymm h2 h1)⟩
   | k + 1, x => by
     constructor
@@ -349,6 +356,7 @@ theorem olgFormation_reciprocally_coupled (C : OverlapHandoffCoupling)
   · intro c₁ c₂ hAgree
     have hEq : olgRenew C.handoff center windowLen c₁ = olgRenew C.handoff center windowLen c₂ :=
       total_congr_on fun g hg => by rw [hAgree g hg]
+    dsimp only
     rw [olgFormation_orbit_one, olgFormation_orbit_one, hEq]
   · intro c x _ _
     have hInc : Weighting.IncludesOn (genRange center windowLen) (admitOne Nat.beq c x) c := by
@@ -359,7 +367,10 @@ theorem olgFormation_reciprocally_coupled (C : OverlapHandoffCoupling)
     have hLe := Weighting.weighed_le_of_includes
       (items := genRange center windowLen)
       (fun g => cond (olgScope C.handoff center g) 1 0) hInc
+    dsimp only
     rw [olgFormation_orbit_one, olgFormation_orbit_one]
+    change 2 + olgRenew C.handoff center windowLen c ≤
+      2 + olgRenew C.handoff center windowLen (admitOne Nat.beq c x)
     exact Nat.add_le_add_left hLe 2
   · intro c x hxMem hReach hcx
     have hScope : olgScope C.handoff center x = true :=
@@ -382,7 +393,10 @@ theorem olgFormation_reciprocally_coupled (C : OverlapHandoffCoupling)
     have hLt : olgRenew C.handoff center windowLen c <
         olgRenew C.handoff center windowLen (admitOne Nat.beq c x) :=
       Weighting.total_lt hInc ⟨x, hxMem, Weighting.term_lt hPos hAdm hcx⟩
+    dsimp only
     rw [olgFormation_orbit_one, olgFormation_orbit_one]
+    change 2 + olgRenew C.handoff center windowLen c <
+      2 + olgRenew C.handoff center windowLen (admitOne Nat.beq c x)
     exact Nat.add_lt_add_left hLt 2
   · intro c x _ hNotReach _
     have hScopeFalse : olgScope C.handoff center x = false :=
@@ -406,7 +420,10 @@ theorem olgFormation_reciprocally_coupled (C : OverlapHandoffCoupling)
         have hyx : y = x := CoreHelpers.natBeq_true_iff.mp hbyx
         rw [hyx, hScopeFalse]
         rfl
-    rw [olgFormation_orbit_one, olgFormation_orbit_one, hEq]
+    rw [olgFormation_orbit_one, olgFormation_orbit_one]
+    change 2 + olgRenew C.handoff center windowLen (admitOne Nat.beq c x) =
+      2 + olgRenew C.handoff center windowLen c
+    rw [hEq]
 
 /-- Whenever `1 ≤ W` and generation `n`'s handoff is active, `olgRenew` on `olgScope` reaches
 at least `2`, sustaining eternal reserve viability (`draw = 2`). -/
@@ -480,7 +497,8 @@ theorem olg_transitive_scope_lifts_past_own_end
   · intro W hW
     have hViab : (olgFormation C n W).CourseViable (olgScope C.handoff n) :=
       (floored_sustainable_viable 2 (olgRenew C.handoff n W) (fun _ => 2)
-        (olgFormation C n W) (fun _ _ => rfl) rfl (Nat.le_refl 2)
+        (olgFormation C n W) (fun _ _ => rfl) rfl
+        (Nat.le_trans (Nat.le_succ 2) (Nat.le_succ 3))
         (olgRenew_ge_two_of_active C.handoff n (hChain n (Nat.le_refl n)) W hW)).2
     have hRecip := olgFormation_reciprocally_coupled C n W
     have hMatch := endogenous_scope_matches_reciprocal_closure
@@ -539,6 +557,8 @@ theorem olgFormation_zero_return_outside (C : OverlapHandoffCoupling) (center wi
   induction t with
   | zero => rfl
   | succ k ih =>
+    change (olgFormation C center windowLen).orbit (admitOne Nat.beq c m) k =
+      (olgFormation C center windowLen).orbit c k at ih
     show (olgFormation C center windowLen).step (admitOne Nat.beq c m)
         ((olgFormation C center windowLen).orbit (admitOne Nat.beq c m) k) =
       (olgFormation C center windowLen).step c ((olgFormation C center windowLen).orbit c k)
@@ -694,20 +714,14 @@ def olgClosedCourse : Nat → Bool :=
 def olgPostTerminalCourse : Nat → Bool :=
   admitOne Nat.beq olgClosedCourse 2
 
-def olgDropPosW : Nat → Nat
-  | 0 => 2
-  | 1 => 2
-  | _ => 0
+def olgDropPosW (g : Nat) : Nat :=
+  cond (Nat.beq g 0 || Nat.beq g 1) 2 0
 
-def olgDropNegW : Nat → Nat
-  | 2 => 1
-  | _ => 0
+def olgDropNegW (g : Nat) : Nat :=
+  cond (Nat.beq g 2) 1 0
 
-def olgCareW : Nat → Nat
-  | 0 => 2
-  | 1 => 2
-  | 2 => 1
-  | _ => 0
+def olgCareW (g : Nat) : Nat :=
+  cond (Nat.beq g 0 || Nat.beq g 1) 2 (cond (Nat.beq g 2) 1 0)
 
 /-- Surviving OLG policy A (`olgDropPostTerminal`): respects `Weighting.IncreasingInOwn` on the
 reciprocal closure `{0, 1}` while penalizing post-terminal generation `2` (`-1`). -/
@@ -738,7 +752,8 @@ theorem olgDropPostTerminal_increasingInOwn :
       show cond (a 2 && !b 2) 1 0 + (cond (a 1 && !b 1) 0 0 + (cond (a 0 && !b 0) 0 0 + 0)) <
         cond (a 2 && !b 2) 0 0 + (cond (a 1 && !b 1) 2 0 + (cond (a 0 && !b 0) 2 0 + 0))
       rw [hax, hbx]
-      cases (a 2 && !b 2) <;> cases (a 0 && !b 0) <;> exact by decide
+      cases (a 2 && !b 2) <;> cases (a 0 && !b 0) <;> (try dsimp only) <;>
+        (first | exact Nat.zero_lt_succ _ | exact Nat.succ_lt_succ (Nat.zero_lt_succ _))
     | .inr hxRest2 =>
       match mem_cons_cases hxRest2 with
       | .inl hx0 =>
@@ -746,7 +761,8 @@ theorem olgDropPostTerminal_increasingInOwn :
         show cond (a 2 && !b 2) 1 0 + (cond (a 1 && !b 1) 0 0 + (cond (a 0 && !b 0) 0 0 + 0)) <
           cond (a 2 && !b 2) 0 0 + (cond (a 1 && !b 1) 2 0 + (cond (a 0 && !b 0) 2 0 + 0))
         rw [hax, hbx]
-        cases (a 2 && !b 2) <;> cases (a 1 && !b 1) <;> exact by decide
+        cases (a 2 && !b 2) <;> cases (a 1 && !b 1) <;> (try dsimp only) <;>
+          (first | exact Nat.zero_lt_succ _ | exact Nat.succ_lt_succ (Nat.zero_lt_succ _))
       | .inr hNil => nomatch hNil
 
 theorem olgCountPostTerminal_increasingInOwn :
@@ -799,15 +815,19 @@ theorem olg_dynamically_identical_survivors_opposite_post_terminal_stance :
     fun t => hZero2 olgClosedCourse t
   have hViabClosed : olgTerminalFormation.CourseViable olgClosedCourse :=
     (floored_sustainable_viable 2 (olgRenew olgCutoff1 0 2) (fun _ => 2)
-      olgTerminalFormation (fun _ _ => rfl) rfl (Nat.le_refl 2) (Nat.le_refl 2)).2
+      olgTerminalFormation (fun _ _ => rfl) rfl
+      (Nat.le_trans (Nat.le_succ 2) (Nat.le_succ 3))
+      (show 2 ≤ olgRenew olgCutoff1 0 2 olgClosedCourse from Nat.le_refl 2)).2
   have hViabPost : olgTerminalFormation.CourseViable olgPostTerminalCourse :=
     (olgTerminalFormation.courseViable_iff_all_orbit olgPostTerminalCourse).mpr fun t =>
       (hOrbEq t).symm ▸ (olgTerminalFormation.courseViable_iff_all_orbit olgClosedCourse).mp hViabClosed t
   have hNever2 := (one_way_bearer_never_in_endogenous_scope olgTerminalFormation hZero2).1
   have hDrop : RevealedPref olgDropPostTerminal olgPostTerminalCourse olgClosedCourse :=
-    (netScorePolicy_revealedPref_iff _ _ olgPostTerminalCourse olgClosedCourse).mpr (by decide)
+    (netScorePolicy_revealedPref_iff _ _ olgPostTerminalCourse olgClosedCourse).mpr
+      (Nat.lt_succ_self 4)
   have hCare : RevealedPref olgCountPostTerminal olgClosedCourse olgPostTerminalCourse :=
-    (scorePolicy_revealedPref_iff _ olgClosedCourse olgPostTerminalCourse).mpr (by decide)
+    (scorePolicy_revealedPref_iff _ olgClosedCourse olgPostTerminalCourse).mpr
+      (Nat.lt_succ_self 4)
   refine ⟨⟨hOrbEq, hViabClosed, hViabPost, hNever2⟩,
     ⟨netScorePolicy_menuValid _ _, netScorePolicy_contractConsistent _ _,
       netScorePolicy_strictOrder _ _, olgDropPostTerminal_increasingInOwn,

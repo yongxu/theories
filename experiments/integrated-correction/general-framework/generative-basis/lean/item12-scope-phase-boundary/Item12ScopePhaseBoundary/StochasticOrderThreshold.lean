@@ -590,7 +590,7 @@ theorem revChernoffWealth_isNonnegSupermartingale
           (bhattSep p₀ p₁ + -(1 / 2 : ℝ) * llrStep p₀ p₁ o) := by ring
     rw [hsplit, Real.exp_add, Real.exp_add]
     unfold bhattSep
-    rw [Real.exp_neg, Real.exp_log hCoeffPos, mul_assoc]
+    rw [Real.exp_add, Real.exp_neg, Real.exp_log hCoeffPos, ← mul_assoc]
   have hSumEq : ∑ o : Bool, (K₁ h).w o * revChernoffWealth p₀ p₁ (o :: h) =
       revChernoffWealth p₀ p₁ h * (bhattCoeff p₀ p₁)⁻¹ *
         ∑ o : Bool, (K₁ h).w o * Real.exp (-(1 / 2 : ℝ) * llrStep p₀ p₁ o) := by
@@ -681,7 +681,7 @@ theorem sprt_typeII_missed_switch_bound
   have hLog2δLe : Real.log (2 / δ) ≤ 2 * Real.log (1 / δ) := by linarith
   have hThreeHalf : (3 / 2 : ℝ) * Real.log (2 / δ) ≤ (T : ℝ) * bhattSep p₀ p₁ := by
     linarith
-  have hPoint : ∀ h' : List Bool, h'.length = [].length + T →
+  have hPoint : ∀ h' : List Bool, h'.length = ([] : List Bool).length + T →
       (2 / δ) * (if ¬ ConstructiveSynthesis.Ville.crossed (llrState p₀ p₁) (Real.log (2 / δ)) h'
           then (1 : ℝ) else 0) ≤
         revChernoffWealth p₀ p₁ h' := by
@@ -711,8 +711,11 @@ theorem sprt_typeII_missed_switch_bound
         = ConstructiveSynthesis.Ville.treeExp K₁
             (fun h' => (2 / δ) *
               (if ¬ ConstructiveSynthesis.Ville.crossed (llrState p₀ p₁) (Real.log (2 / δ)) h'
-                then (1 : ℝ) else 0)) [] T :=
-          (ConstructiveSynthesis.Ville.treeExp_smul K₁ (2 / δ) _ [] T).symm
+                then (1 : ℝ) else 0)) [] T := by
+          rw [ConstructiveSynthesis.Ville.treeProb, ← ConstructiveSynthesis.Ville.treeExp_smul]
+          congr 1
+          funext h'
+          split_ifs <;> rfl
       _ ≤ ConstructiveSynthesis.Ville.treeExp K₁ (revChernoffWealth p₀ p₁) [] T :=
           treeExp_le_of_length K₁ T [] hPoint
       _ ≤ revChernoffWealth p₀ p₁ [] :=
@@ -762,6 +765,7 @@ theorem reserve_headroom_survives_before_breach {X : Type}
       have hBle : Nat.ble floor (F.orbit c k) = true :=
         (Becoming.CoreHelpers.natBle_true_iff floor (F.orbit c k)).mpr hFloorK
       rw [hBle]
+      dsimp only
       omega
   intro t ht
   rw [hFloor]
@@ -879,8 +883,8 @@ theorem endoTwoStepLaw58_klDiv_le_half :
         endoTwoStepLaw58 p * (endoTwoStepLaw58 p / exoTwoStepPrior p - 1) := by
     intro p
     have hqPos : 0 < endoTwoStepLaw58 p := by
-      cases p.1 <;> cases p.2 <;>
-        simp [endoTwoStepLaw58, ProbabilityCore.bernWeight] <;> norm_num
+      rcases p with ⟨b₁, b₂⟩
+      cases b₁ <;> cases b₂ <;> simp [endoTwoStepLaw58, ProbabilityCore.bernWeight] <;> norm_num
     have hpiPos : 0 < exoTwoStepPrior p := by norm_num [exoTwoStepPrior]
     rw [← Real.log_div hqPos.ne' hpiPos.ne']
     exact mul_le_mul_of_nonneg_left
@@ -987,7 +991,9 @@ noncomputable def superThresholdWitness : StochasticOrderConfig Becoming.Clearin
 theorem superThresholdWitness_holds : StochasticThresholdHolds superThresholdWitness := by
   refine ⟨fun x _ => FrontierB.RevealedPreferenceCore.clearingRefluxClosure_iff x,
     ScopeOrderFormation.EndogenousOrder.clearing_reserve_formation_witness.1,
-    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+    by norm_num [superThresholdWitness], by norm_num [superThresholdWitness],
+    by norm_num [superThresholdWitness], by norm_num [superThresholdWitness],
+    by norm_num [superThresholdWitness], ?_⟩
   have hbhatt : bhattCoeff (1 / 5) (4 / 5) = 4 / 5 := by
     unfold bhattCoeff
     rw [show (1 / 5 : ℝ) * (4 / 5) = (2 / 5 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num),
@@ -1092,8 +1098,10 @@ theorem stochastic_dynamics_evaluative_independence {V : Type}
     Becoming.EvaluativeIndependence.Independent
       (fun (cfg : StochasticOrderConfig Becoming.Clearing.Formation) (_ : V) =>
         StochasticThresholdHolds cfg) ∧
-    ¬ (∀ cfg' (v' : V), StochasticThresholdHolds cfg' → Target v') ∧
-    ¬ (∀ cfg' (P : FrontierB.RevealedPreferenceCore.ChoicePolicy
+    ¬ (∀ (cfg' : StochasticOrderConfig Becoming.Clearing.Formation) (v' : V),
+        StochasticThresholdHolds cfg' → Target v') ∧
+    ¬ (∀ (cfg' : StochasticOrderConfig Becoming.Clearing.Formation)
+        (P : FrontierB.RevealedPreferenceCore.ChoicePolicy
           (Becoming.Clearing.Formation → Bool)),
         StochasticThresholdHolds cfg' →
         Becoming.Weighting.IncreasingInOwn OpenFrontier.ConcernMorphogenesis.clearingItems
@@ -1140,7 +1148,8 @@ theorem stochastic_threshold_boundary_separations (T : ℕ) {V : Type}
     (Becoming.EvaluativeIndependence.Independent
         (fun (cfg : StochasticOrderConfig Becoming.Clearing.Formation) (_ : V) =>
           StochasticThresholdHolds cfg) ∧
-      ¬ (∀ cfg' (v' : V), StochasticThresholdHolds cfg' → Target v')) := by
+      ¬ (∀ (cfg' : StochasticOrderConfig Becoming.Clearing.Formation) (v' : V),
+          StochasticThresholdHolds cfg' → Target v')) := by
   have hPre := (stochastic_prefix_noncertification T).1
   have hInd := stochastic_dynamics_evaluative_independence Target hRival
   exact ⟨hPre, hInd.1, hInd.2.1⟩
