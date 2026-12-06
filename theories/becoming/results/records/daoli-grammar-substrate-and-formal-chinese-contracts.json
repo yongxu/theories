@@ -445,7 +445,7 @@
         "FormalChineseContract.self_replay_spec_rejected_and_visible",
         "FormalChineseContract.what_you_read_is_what_executes"
       ],
-      "sha256": "2df4cc2c12cc9c70f97f72cde0caab8aab65665fa00080b851aab938a6d612d5"
+      "sha256": "62d294d839cc6f5f347968fea2e90fb0c82ecf138127ae8817fbf3ebf72e7dd5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
@@ -611,17 +611,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8ff5c378534f9debb26c69186d9921f08d6710bb78d55b2f385457be135e7b2b"
+      "sha256": "29f77e9d94763905d7ae6b71458eb92767517b39e1e8c4fa5f9ac5dad71eaeb0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
       "role": "integration",
-      "sha256": "723bbc011b2003d596372aea1cd7631efe22e43a626e21604aa4b16a4898e2b8"
+      "sha256": "e31ef477c0770e9ac4a320d0bc6f552d88a4e057dbbe8a32ba1a4762c5722c8d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
-      "sha256": "9c1dc3b63c8d5d5116706d3d07e7ba5b82fb64a68d9eff9a2b122ad7db19bb71"
+      "sha256": "71fc16fcd1665a335af2dd8bfa5eb1ec4c51d9088a64166af1daf188ae47f671"
     }
   ],
   "proof_bindings": [

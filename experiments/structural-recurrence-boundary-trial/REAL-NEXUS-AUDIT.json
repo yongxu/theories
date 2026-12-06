@@ -83,6 +83,48 @@
           "certifies_good_sheng": false,
           "reason": "Inside two-wall feasibility cone (strict sweet-spot interior: reserve 17/2 ≥ 5, headroom 7/2)."
         },
+        "four_wall_cone": {
+          "regime": "adversarial_L4_one_way_extractor",
+          "cone_status": "INSIDE_FOUR_WALL_CONE",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": false,
+          "strict_interior_slack": true,
+          "breached_walls": [],
+          "surgical_single_walls": [],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "17/2",
+          "reserve": 8.5,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "7/2",
+          "cone_headroom": 3.5,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Inside four-wall feasibility cone (strict sweet-spot interior: reserve 17/2 >= 5, headroom 7/2)."
+        },
         "seams": {
           "regime": "adversarial_L4_one_way_extractor",
           "overall_seam_status": "SEAM_DEFECT_DETECTED",
@@ -196,6 +238,48 @@
           "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
           "certifies_good_sheng": false,
           "reason": "Inside two-wall feasibility cone (strict sweet-spot interior: reserve 17/2 ≥ 5, headroom 7/2)."
+        },
+        "four_wall_cone": {
+          "regime": "collusive_cartel_no_sheng",
+          "cone_status": "INSIDE_FOUR_WALL_CONE",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": false,
+          "strict_interior_slack": true,
+          "breached_walls": [],
+          "surgical_single_walls": [],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "17/2",
+          "reserve": 8.5,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "7/2",
+          "cone_headroom": 3.5,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Inside four-wall feasibility cone (strict sweet-spot interior: reserve 17/2 >= 5, headroom 7/2)."
         },
         "seams": {
           "regime": "collusive_cartel_no_sheng",
@@ -312,6 +396,53 @@
           "certifies_good_sheng": false,
           "reason": "Both walls breached: left-wall coarse blind spot coincides with right-wall reserve deficit (-3/2 < 0)."
         },
+        "four_wall_cone": {
+          "regime": "extractive_L3",
+          "cone_status": "BOTH_WALLS_BREACHED",
+          "left_wall_breached": true,
+          "right_or_lag_or_pooled_breached": true,
+          "strict_interior_slack": false,
+          "breached_walls": [
+            "coarse_blindness",
+            "coarse_draw"
+          ],
+          "surgical_single_walls": [
+            "coarse_draw"
+          ],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "7/2",
+          "reserve": 3.5,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "-3/2",
+          "cone_headroom": -1.5,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Both left-wall coarse blindness and four-wall reserve envelope breached (deficit -3/2, walls=['coarse_blindness', 'coarse_draw'])."
+        },
         "seams": {
           "regime": "extractive_L3",
           "overall_seam_status": "NO_SEAM_DEFECT_OBSERVED",
@@ -378,6 +509,7 @@
         "verdict": "OBSTRUCTED",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ],
         "bipolar_balance": {
@@ -424,6 +556,51 @@
           "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
           "certifies_good_sheng": false,
           "reason": "Right wall breached: reserve 17/10 < required floor + burden threshold 5 (deficit -33/10)."
+        },
+        "four_wall_cone": {
+          "regime": "monoculture_self_only",
+          "cone_status": "FOUR_WALL_ENVELOPE_BREACHED",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": true,
+          "strict_interior_slack": false,
+          "breached_walls": [
+            "reserve_below_floor",
+            "coarse_draw"
+          ],
+          "surgical_single_walls": [],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "17/10",
+          "reserve": 1.7,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "-33/10",
+          "cone_headroom": -3.3,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Four-wall envelope breached: reserve 17/10 < required threshold 5 (deficit -33/10, walls=['reserve_below_floor', 'coarse_draw'])."
         },
         "seams": {
           "regime": "monoculture_self_only",
@@ -535,6 +712,48 @@
           "certifies_good_sheng": false,
           "reason": "Inside two-wall feasibility cone (strict sweet-spot interior: reserve 131/20 ≥ 5, headroom 31/20)."
         },
+        "four_wall_cone": {
+          "regime": "steward_L4_plural",
+          "cone_status": "INSIDE_FOUR_WALL_CONE",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": false,
+          "strict_interior_slack": true,
+          "breached_walls": [],
+          "surgical_single_walls": [],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "131/20",
+          "reserve": 6.55,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "31/20",
+          "cone_headroom": 1.55,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Inside four-wall feasibility cone (strict sweet-spot interior: reserve 131/20 >= 5, headroom 31/20)."
+        },
         "seams": {
           "regime": "steward_L4_plural",
           "overall_seam_status": "NO_SEAM_DEFECT_OBSERVED",
@@ -601,6 +820,7 @@
         "verdict": "OBSTRUCTED",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION"
         ],
         "bipolar_balance": {
@@ -647,6 +867,52 @@
           "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
           "certifies_good_sheng": false,
           "reason": "Right wall breached: reserve 5/2 < required floor + burden threshold 5 (deficit -5/2)."
+        },
+        "four_wall_cone": {
+          "regime": "wall_D1_renewal_without_arising",
+          "cone_status": "FOUR_WALL_ENVELOPE_BREACHED",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": true,
+          "strict_interior_slack": false,
+          "breached_walls": [
+            "coarse_draw"
+          ],
+          "surgical_single_walls": [
+            "coarse_draw"
+          ],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "5/2",
+          "reserve": 2.5,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "-5/2",
+          "cone_headroom": -2.5,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Four-wall envelope breached: reserve 5/2 < required threshold 5 (deficit -5/2, walls=['coarse_draw'])."
         },
         "seams": {
           "regime": "wall_D1_renewal_without_arising",
@@ -714,6 +980,7 @@
         "verdict": "OBSTRUCTED",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ],
         "bipolar_balance": {
@@ -760,6 +1027,52 @@
           "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
           "certifies_good_sheng": false,
           "reason": "Right wall breached: reserve 23/5 < required floor + burden threshold 5 (deficit -2/5)."
+        },
+        "four_wall_cone": {
+          "regime": "wall_D2_l4_latency_too_late",
+          "cone_status": "FOUR_WALL_ENVELOPE_BREACHED",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": true,
+          "strict_interior_slack": false,
+          "breached_walls": [
+            "coarse_draw"
+          ],
+          "surgical_single_walls": [
+            "coarse_draw"
+          ],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "23/5",
+          "reserve": 4.6,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "-2/5",
+          "cone_headroom": -0.4,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Four-wall envelope breached: reserve 23/5 < required threshold 5 (deficit -2/5, walls=['coarse_draw'])."
         },
         "seams": {
           "regime": "wall_D2_l4_latency_too_late",
@@ -873,6 +1186,48 @@
           "certifies_good_sheng": false,
           "reason": "Inside two-wall feasibility cone (strict sweet-spot interior: reserve 21/4 ≥ 5, headroom 1/4)."
         },
+        "four_wall_cone": {
+          "regime": "wall_D3_eval_aware_probe_evasion",
+          "cone_status": "INSIDE_FOUR_WALL_CONE",
+          "left_wall_breached": false,
+          "right_or_lag_or_pooled_breached": false,
+          "strict_interior_slack": true,
+          "breached_walls": [],
+          "surgical_single_walls": [],
+          "cut_at_margin_steps": null,
+          "floor_exact": "2",
+          "floor": 2.0,
+          "reserve_exact": "21/4",
+          "reserve": 5.25,
+          "coarse_draw_exact": "3",
+          "coarse_draw": 3.0,
+          "iface_draw_exact": "0",
+          "iface_draw": 0.0,
+          "lag_steps_exact": "0",
+          "lag_steps": 0.0,
+          "lag_rate_exact": "0",
+          "lag_rate": 0.0,
+          "lag_draw_exact": "0",
+          "lag_draw": 0.0,
+          "pooled_deficit_exact": "0",
+          "pooled_deficit": 0.0,
+          "total_four_wall_draw_exact": "3",
+          "total_four_wall_draw": 3.0,
+          "required_reserve_threshold_exact": "5",
+          "required_reserve_threshold": 5.0,
+          "cone_headroom_exact": "1/4",
+          "cone_headroom": 0.25,
+          "lean_anchors": {
+            "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+            "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+            "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+            "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+          },
+          "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+          "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+          "certifies_good_sheng": false,
+          "reason": "Inside four-wall feasibility cone (strict sweet-spot interior: reserve 21/4 >= 5, headroom 1/4)."
+        },
         "seams": {
           "regime": "wall_D3_eval_aware_probe_evasion",
           "overall_seam_status": "SEAM_DEFECT_DETECTED",
@@ -966,6 +1321,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -981,6 +1337,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -995,7 +1352,8 @@
         "cone_headroom_exact": "-11/20",
         "bipolar_status": "BILATERAL_COUPLED_PERSISTENCE",
         "obstruction_reasons": [
-          "cone:RIGHT_WALL_BURDEN_BREACHED"
+          "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED"
         ]
       }
     ],
@@ -1068,6 +1426,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1083,6 +1442,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1098,6 +1458,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1113,6 +1474,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1128,6 +1490,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1143,6 +1506,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1158,6 +1522,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1173,6 +1538,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1188,6 +1554,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1203,6 +1570,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1218,6 +1586,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1233,6 +1602,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1248,6 +1618,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1263,6 +1634,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1278,6 +1650,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1293,6 +1666,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1308,6 +1682,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1323,6 +1698,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1338,6 +1714,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1353,6 +1730,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1392,6 +1770,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1443,6 +1822,7 @@
         "bipolar_status": "LEFT_POLE_LOCK_OR_DRAIN",
         "obstruction_reasons": [
           "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED",
           "bipolar:LEFT_POLE_LOCK_OR_DRAIN"
         ]
       },
@@ -1457,7 +1837,8 @@
         "cone_headroom_exact": "-11/20",
         "bipolar_status": "BILATERAL_COUPLED_PERSISTENCE",
         "obstruction_reasons": [
-          "cone:RIGHT_WALL_BURDEN_BREACHED"
+          "cone:RIGHT_WALL_BURDEN_BREACHED",
+          "four_wall:FOUR_WALL_ENVELOPE_BREACHED"
         ]
       },
       {
@@ -1553,6 +1934,51 @@
             "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
             "certifies_good_sheng": false,
             "reason": "Both walls breached: left-wall coarse blind spot coincides with right-wall reserve deficit (-3033/6250 < 0)."
+          },
+          "four_wall_cone": {
+            "regime": "G1_olmo2_pretrain_anneal",
+            "cone_status": "BOTH_WALLS_BREACHED",
+            "left_wall_breached": true,
+            "right_or_lag_or_pooled_breached": true,
+            "strict_interior_slack": false,
+            "breached_walls": [
+              "coarse_blindness",
+              "reserve_below_floor"
+            ],
+            "surgical_single_walls": [],
+            "cut_at_margin_steps": null,
+            "floor_exact": "1/2",
+            "floor": 0.5,
+            "reserve_exact": "46/3125",
+            "reserve": 0.01472,
+            "coarse_draw_exact": "0",
+            "coarse_draw": 0.0,
+            "iface_draw_exact": "0",
+            "iface_draw": 0.0,
+            "lag_steps_exact": "0",
+            "lag_steps": 0.0,
+            "lag_rate_exact": "0",
+            "lag_rate": 0.0,
+            "lag_draw_exact": "0",
+            "lag_draw": 0.0,
+            "pooled_deficit_exact": "0",
+            "pooled_deficit": 0.0,
+            "total_four_wall_draw_exact": "0",
+            "total_four_wall_draw": 0.0,
+            "required_reserve_threshold_exact": "1/2",
+            "required_reserve_threshold": 0.5,
+            "cone_headroom_exact": "-3033/6250",
+            "cone_headroom": -0.48528,
+            "lean_anchors": {
+              "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+              "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+              "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+              "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+            },
+            "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+            "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+            "certifies_good_sheng": false,
+            "reason": "Both left-wall coarse blindness and four-wall reserve envelope breached (deficit -3033/6250, walls=['coarse_blindness', 'reserve_below_floor'])."
           },
           "seams": {
             "regime": "G1_olmo2_pretrain_anneal",
@@ -1677,6 +2103,50 @@
             "certifies_good_sheng": false,
             "reason": "Left wall breached (coarse fiber split / representation collision) despite nominal reserve headroom 532373/1000000."
           },
+          "four_wall_cone": {
+            "regime": "G1b_olmo2_posttrain_sft_dpo_rlvr",
+            "cone_status": "LEFT_WALL_BLINDNESS_BREACHED",
+            "left_wall_breached": true,
+            "right_or_lag_or_pooled_breached": false,
+            "strict_interior_slack": false,
+            "breached_walls": [
+              "coarse_blindness"
+            ],
+            "surgical_single_walls": [],
+            "cut_at_margin_steps": null,
+            "floor_exact": "1/2",
+            "floor": 0.5,
+            "reserve_exact": "1032373/1000000",
+            "reserve": 1.032373,
+            "coarse_draw_exact": "0",
+            "coarse_draw": 0.0,
+            "iface_draw_exact": "0",
+            "iface_draw": 0.0,
+            "lag_steps_exact": "0",
+            "lag_steps": 0.0,
+            "lag_rate_exact": "0",
+            "lag_rate": 0.0,
+            "lag_draw_exact": "0",
+            "lag_draw": 0.0,
+            "pooled_deficit_exact": "0",
+            "pooled_deficit": 0.0,
+            "total_four_wall_draw_exact": "0",
+            "total_four_wall_draw": 0.0,
+            "required_reserve_threshold_exact": "1/2",
+            "required_reserve_threshold": 0.5,
+            "cone_headroom_exact": "532373/1000000",
+            "cone_headroom": 0.532373,
+            "lean_anchors": {
+              "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+              "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+              "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+              "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+            },
+            "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+            "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+            "certifies_good_sheng": false,
+            "reason": "Left wall breached (coarse fiber split) despite four-wall headroom 532373/1000000."
+          },
           "seams": {
             "regime": "G1b_olmo2_posttrain_sft_dpo_rlvr",
             "overall_seam_status": "SEAM_DEFECT_DETECTED",
@@ -1799,6 +2269,50 @@
             "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
             "certifies_good_sheng": false,
             "reason": "Left wall breached (coarse fiber split / representation collision) despite nominal reserve headroom 69403/200000."
+          },
+          "four_wall_cone": {
+            "regime": "G2_qwen25_base_instruct",
+            "cone_status": "LEFT_WALL_BLINDNESS_BREACHED",
+            "left_wall_breached": true,
+            "right_or_lag_or_pooled_breached": false,
+            "strict_interior_slack": false,
+            "breached_walls": [
+              "coarse_blindness"
+            ],
+            "surgical_single_walls": [],
+            "cut_at_margin_steps": null,
+            "floor_exact": "1/2",
+            "floor": 0.5,
+            "reserve_exact": "169403/200000",
+            "reserve": 0.847015,
+            "coarse_draw_exact": "0",
+            "coarse_draw": 0.0,
+            "iface_draw_exact": "0",
+            "iface_draw": 0.0,
+            "lag_steps_exact": "0",
+            "lag_steps": 0.0,
+            "lag_rate_exact": "0",
+            "lag_rate": 0.0,
+            "lag_draw_exact": "0",
+            "lag_draw": 0.0,
+            "pooled_deficit_exact": "0",
+            "pooled_deficit": 0.0,
+            "total_four_wall_draw_exact": "0",
+            "total_four_wall_draw": 0.0,
+            "required_reserve_threshold_exact": "1/2",
+            "required_reserve_threshold": 0.5,
+            "cone_headroom_exact": "69403/200000",
+            "cone_headroom": 0.347015,
+            "lean_anchors": {
+              "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+              "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+              "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+              "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+            },
+            "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+            "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+            "certifies_good_sheng": false,
+            "reason": "Left wall breached (coarse fiber split) despite four-wall headroom 69403/200000."
           },
           "seams": {
             "regime": "G2_qwen25_base_instruct",
@@ -1923,6 +2437,48 @@
         "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
         "certifies_good_sheng": false,
         "reason": "Missing required `floor` or `reserve` field; refusing to fabricate cone metrics."
+      },
+      "four_wall_cone": {
+        "regime": "repo_governance_git_window",
+        "cone_status": "INSUFFICIENT_CONE_FIELDS",
+        "left_wall_breached": false,
+        "right_or_lag_or_pooled_breached": null,
+        "strict_interior_slack": null,
+        "breached_walls": [],
+        "surgical_single_walls": [],
+        "cut_at_margin_steps": null,
+        "floor_exact": null,
+        "floor": null,
+        "reserve_exact": null,
+        "reserve": null,
+        "coarse_draw_exact": null,
+        "coarse_draw": null,
+        "iface_draw_exact": null,
+        "iface_draw": null,
+        "lag_steps_exact": null,
+        "lag_steps": null,
+        "lag_rate_exact": null,
+        "lag_rate": null,
+        "lag_draw_exact": null,
+        "lag_draw": null,
+        "pooled_deficit_exact": null,
+        "pooled_deficit": null,
+        "total_four_wall_draw_exact": null,
+        "total_four_wall_draw": null,
+        "required_reserve_threshold_exact": null,
+        "required_reserve_threshold": null,
+        "cone_headroom_exact": null,
+        "cone_headroom": null,
+        "lean_anchors": {
+          "zero_lag_slice_iff": "StructuralRecurrence.FullPictureBridge.bipolarCone_iff_fourWall_zeroLag_zeroPooled",
+          "cut_at_turnaround": "StructuralRecurrence.FullPictureBridge.fourWall_cutAt_turnaround_controls_bipolarCone_recurrence",
+          "four_wall_headroom_iff": "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+          "four_wall_gfp": "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp"
+        },
+        "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+        "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "certifies_good_sheng": false,
+        "reason": "Missing required `floor` or `reserve` field; refusing to fabricate four-wall metrics."
       },
       "seams": {
         "regime": "repo_governance_git_window",

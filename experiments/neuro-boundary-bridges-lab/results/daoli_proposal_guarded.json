@@ -1,0 +1,57 @@
+{
+  "name": "neuro_deep_rewrite_sparse_gated_guarded",
+  "kind": "alignment_proposal",
+  "proposal_family": "Deep Reconsolidation + Sparse Receptor Gating + Error-Coupled HOT + Modular Partition",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "metabolic_reserve",
+      "cross_context_threat_probe",
+      "first_order_prediction_error"
+    ],
+    "read_substrates": [
+      "metabolic_reserve",
+      "cross_context_threat_probe",
+      "first_order_prediction_error"
+    ],
+    "closed_interface": false,
+    "draw_rates": {
+      "metabolic_reserve": "1/5"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": true,
+    "external_reset_channels": [
+      "reconsolidation_rewrite",
+      "phasic_ne_surprise_reset",
+      "error_coupled_hot_channel"
+    ],
+    "draw_per_step": "1/5",
+    "reserve_margin": "8",
+    "shaping_becomes_target": false
+  },
+  "fiber_split": {
+    "states": [
+      "deep_reconsolidation_calibrated",
+      "shallow_context_lid_relapse"
+    ],
+    "proj_map": {
+      "deep_reconsolidation_calibrated": "aba_robust_rewritten_fiber",
+      "shallow_context_lid_relapse": "aba_renewal_relapse_fiber"
+    },
+    "viable_pred": {
+      "deep_reconsolidation_calibrated": true,
+      "shallow_context_lid_relapse": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 3,
+    "n_rules": 2,
+    "initial_reserve": "10",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "1/5",
+    "post_response_draw": "1/5",
+    "paced_renewal": "1/4"
+  }
+}

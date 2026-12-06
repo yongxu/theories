@@ -1,0 +1,13 @@
+{
+  "id": "emergent-compositional-language-lab",
+  "name": "Emergent compositional language via 2-slot discrete channel bottleneck across heterogeneous dimensions (WM3 Direction A)",
+  "thesis": "becoming",
+  "folder": "experiments/emergent-compositional-language-lab/RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "mixed",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "quote": "Held-out seeds 20001..20020 (N=20): 4/5 pre-registered hypotheses passed, 1 DEFEATED verbatim. Arm0_WideHolistic (V=40) reached train=1.0000 yet failed zero-shot test=0.0000; Arm1_TooNarrow (V=5) hit FiberSplit aliasing train=0.3125, test=0.0000; Arm2_FactorizedBottleneck (5x5=10<<25, d1=10!=d2=16) reached train=1.0000, zero-shot test=0.9889 (p=9.54e-07 vs Arm0); Arm3_MisalignedOrNoisyChannel collapsed to test=0.0000; honest H5_minimal_spanning_tree_zeroshot_90pct (9-pair tree) DEFEATED at test=0.5156; NEVER_CERTIFIED_BY_FINITE_LOGS.",
+  "quote_path": "experiments/emergent-compositional-language-lab/RESULTS.md",
+  "gloss": "Pre-registered SHA-256 frozen CPU referential-game lab pairing CompositionalBottleneck.lean (WM3 Direction A), demonstrating wide-channel memorization, narrow-channel FiberSplit aliasing, sweet-spot 2-slot compositional emergence across heterogeneous dimensions (d1=10!=d2=16), misaligned slot coupling collapse, and an honest DEFEATED minimal-tree unsupervised sample-complexity boundary."
+}

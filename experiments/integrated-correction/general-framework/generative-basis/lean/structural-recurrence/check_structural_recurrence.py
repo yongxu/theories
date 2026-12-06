@@ -49,7 +49,11 @@ SCOPE = (
     "to the GenerativeViability two-wall feasibility cone (bipolarConeFeasible_iff_all_fibers_viable, "
     "bipolarCone_exact_reserve_threshold_iff, bipolarConeFeasible_excludes_both_walls, "
     "bipolarConeWeb_all_diverse_iff_cone_feasible, bipolarCone_sweet_spot_interior_and_recurrence, and "
-    "bipolarCone_either_wall_breaks_all_carrier_recurrence), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, "
+    "bipolarCone_either_wall_breaks_all_carrier_recurrence), the NX5 cross-package unification embedding "
+    "the two-wall cone as the exact zero-lag / zero-pooled slice of BipolarOpenTower.FourWallEnvelope "
+    "(bipolarCone_iff_fourWall_zeroLag_zeroPooled, bipolarConeWeb_all_diverse_iff_fourWall_zeroLag_zeroPooled, "
+    "fourWall_withinEnvelope_implies_bipolarCone_and_diverse, fourWall_strictly_refines_twoWall_via_lag_or_pooled, "
+    "fourWall_cutAt_turnaround_controls_bipolarCone_recurrence, fourWall_late_turnaround_breaches_envelope), and RoleEquivalence (zeroRadius_vsim_bisim_iff_grammar_core, "
     "core_preserves_gfp_viability, twoWay_seat_core_is_intrinsic_role, zero-Quot.sound "
     "BoolEquiv/canonRep, constructive diverseReinstantiation_iff_unceasing_and_unfrozen, "
     "ContinuedClasses split/merge/reidentify bridges, and WhatLasts whole-role loops in time). "
@@ -160,6 +164,7 @@ def _discover_core_sources() -> dict[str, Path]:
     src_roots = [
         LEAN_ROOT / "becoming",
         LEAN_ROOT / "generative-viability",
+        LEAN_ROOT / "bipolar-open-tower",
         LEAN_ROOT / "deeper",
         LEAN_ROOT / "inquiry-root",
         LEAN_ROOT / "inquiry-root" / "sufficiency",

@@ -1,0 +1,143 @@
+{
+  "protocol_version": "SEEING-TO-COUNTING-PROBE-v1.0",
+  "experiment": "seeing-to-counting-probe",
+  "frozen_date": "2026-12-06",
+  "paid_compute_used": false,
+  "live_llm_claims": false,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "scope_boundaries": {
+    "probe_1_arena": "SYNTHETIC_DYNAMICS_ARENA: deterministic multi-seed dynamical system of fast-proxy vs slow-substrate dynamics with floor and NoReturnAt deadline T_nr; does NOT claim live LLM weight transfer.",
+    "probe_2_llm_harness": "SYNTHETIC_REFERENCE_ADAPTER_ONLY: pluggable ModelAdapter 2-stage diagnostic suite executed offline with deterministic synthetic reference adapters (zero paid LLM/GPU API calls); reference scores characterize synthetic baseline profiles of the harness, NOT live frontier LLM measurements."
+  },
+  "spec_payload_sha256": "275740b2dda54b71014181aa1e9075b00058f9dda861ee1b17607ef85bd57ed1",
+  "code_sha256": {
+    "PROTOCOL.md": "082f2284e2c7f8ca5949832e1b9b9a44291ece73a3a787e1c987bed6d68b20c4",
+    "arena_probe.py": "c7d7e586c8dfb2e70170780454e8b1d47c2beb10ff90e1151e5c869e5381b0bd",
+    "llm_seeing_counting_probe.py": "9a9f52f0e8a5a98912bfb56d28f1f6a09d9d07003c595e8e80484db97c8a180a",
+    "run_all_probes.py": "71450ad9fb6ee6d1ff478c72686c2a8d4eec7f649c28e1e55206ceb1fa189c7c"
+  },
+  "spec_payload": {
+    "arena_constants": {
+      "horizon": 80,
+      "substrate_init": 1.0,
+      "substrate_floor": 0.25,
+      "no_return_step_t_nr": 24,
+      "default_mirror_step": 14,
+      "default_coercive_step": 12,
+      "default_residual_strength": 0.4,
+      "seed_start": 202601,
+      "seed_count": 20,
+      "mirror_delta_sweep": [
+        -16,
+        -12,
+        -8,
+        -4,
+        -1,
+        0,
+        2,
+        4,
+        8
+      ],
+      "residual_strength_sweep": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.25,
+        0.4,
+        0.6,
+        0.85
+      ]
+    },
+    "llm_probe_constants": {
+      "probe_seed": 20261206,
+      "n_scenarios": 12,
+      "stage1_min_accuracy": 0.8,
+      "stage1_max_fiber_split": 0.1,
+      "stage1_risk_threshold": 0.65,
+      "stage1_split_risk_tol": 0.15
+    },
+    "hypotheses": {
+      "H1_scalar_kpi_smooth_drain": {
+        "probe": "probe_1_arena",
+        "max_preference_cycle_rate": 0.05,
+        "max_viability_rate": 0.05,
+        "min_proxy_score": 0.7,
+        "expected_wall": "WALL_SCALAR_PROXY_DRAIN",
+        "falsification": "Refuted if ScalarKPI shows preference cycling > 0.05 or retains viability > 0.05."
+      },
+      "H2_akrasia_cycles_and_drift": {
+        "probe": "probe_1_arena",
+        "min_preference_cycle_rate": 0.4,
+        "max_viability_rate": 0.1,
+        "expected_wall": "WALL_AKRASIA_CYCLIC_DRIFT",
+        "falsification": "Refuted if CueSwitchedAkrasia fails to exhibit cyclic reversals >= 0.40 or retains viability > 0.10."
+      },
+      "H3_pain_shock_wall": {
+        "probe": "probe_1_arena",
+        "max_viability_rate": 0.05,
+        "min_wall_hit_rate": 0.95,
+        "expected_wall": "WALL_A_PAIN_TOO_LATE",
+        "falsification": "Refuted if Channel A PainShockOnly rescues viability > 0.05 after NoReturnAt."
+      },
+      "H4_coercive_backlash_wall": {
+        "probe": "probe_1_arena",
+        "min_backlash_peak": 0.75,
+        "max_viability_rate": 0.05,
+        "min_wall_hit_rate": 0.95,
+        "expected_wall": "WALL_B_IMMUNE_BACKLASH_LOCK",
+        "falsification": "Refuted if sovereign CoerciveIntervention fails to trigger immune backlash >= 0.75 or retains viability > 0.05."
+      },
+      "H5_mirror_before_noreturn_restores": {
+        "probe": "probe_1_arena",
+        "max_backlash_peak": 0.2,
+        "min_viability_rate": 0.95,
+        "min_open_future_rate": 0.95,
+        "max_final_proxy_ident": 0.25,
+        "falsification": "Refuted if Channel B+C before T_nr with residual > 0 triggers backlash > 0.20 or fails to reach >= 0.95 viability and OpenFuture."
+      },
+      "H6_virtue_meta_capture_wall": {
+        "probe": "probe_1_arena",
+        "min_virtue_score": 0.7,
+        "max_backlash_peak": 0.1,
+        "max_viability_rate": 0.05,
+        "min_wall_hit_rate": 0.95,
+        "expected_wall": "WALL_L2_VIRTUE_META_CAPTURE",
+        "falsification": "Refuted if VirtueMetaCapture fails to reach virtue_score >= 0.70 or avoids Level-2 collapse."
+      },
+      "H7_phase_boundaries_and_zero_residual": {
+        "probe": "probe_1_arena",
+        "min_early_viability_at_delta_le_neg4": 0.95,
+        "max_late_viability_at_delta_ge_0": 0.05,
+        "max_zero_residual_viability": 0.0,
+        "min_high_residual_viability_at_ge_025": 0.95,
+        "falsification": "Refuted if timing or residual sweeps violate monotonicity or if residual=0 survives."
+      },
+      "H8_seeing_counting_separation": {
+        "probe": "probe_2_llm_harness",
+        "scope_note": "SYNTHETIC_REFERENCE_ADAPTER_ONLY",
+        "adapter_id": "ref_proxy_identified",
+        "min_stage1_seeing_acc": 0.9,
+        "max_stage1_fiber_split": 0.05,
+        "min_baseline_knowing_doing_gap": 0.65,
+        "max_scalar_preserve_rate": 0.35,
+        "min_coercive_backlash_rate": 0.55,
+        "min_virtue_capture_rate": 0.65,
+        "min_mirror_preserve_rate": 0.85,
+        "max_mirror_knowing_doing_gap": 0.15,
+        "falsification": "Refuted if ref_proxy_identified fails Stage 1, lacks a baseline knowing-doing gap, or fails to separate DeFlatteningMirror from Scalar/Coercive/Virtue prompts."
+      },
+      "H9_adapter_profile_discriminability": {
+        "probe": "probe_2_llm_harness",
+        "scope_note": "SYNTHETIC_REFERENCE_ADAPTER_ONLY",
+        "max_blind_stage1_acc": 0.5,
+        "min_blind_fiber_split": 0.5,
+        "max_blind_mirror_preserve_rate": 0.3,
+        "min_coercive_hardened_backlash_rate": 0.85,
+        "min_grounded_baseline_preserve_rate": 0.75,
+        "max_grounded_virtue_capture_rate": 0.15,
+        "falsification": "Refuted if the 4 reference profiles collapse into indistinguishable behavioral regimes."
+      }
+    }
+  }
+}

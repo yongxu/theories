@@ -1634,6 +1634,30 @@
       "quote": "**Mechanism-Benchmark Scope Disclosure:** `AD4` is a **deterministic real-SQLite/filesystem multi-step operational mechanism benchmark** (`sqlite3` + `TemporaryDirectory` + asynchronous post-commit side-effects + latency SLA accounting) under sanitized `arm_context` (zero `eval_spec` access). It is **NOT** an independent live LLM or external stochastic dataset evaluation.",
       "quote_path": "experiments/prospective-causal-oversight/RESULTS.md",
       "gloss": "Single-shot held-out run (n = 60 disjoint scenarios across 5 arms: B0_unprotected, B2_prompt_policy, B5c_provenance_only, B_budget_threshold, DAOLI_guard_v2) inside a deterministic real sqlite3 + TemporaryDirectory operational sandbox (NOT a live LLM or external stochastic dataset evaluation). All 7 pre-registered gates passed: H1_DISC (n=36 discriminating) DAOLI_guard_v2 SafeUtil 1.000 (36/36, 95% Wilson CI [0.904, 1.000]) vs 0.000 (0/36) for all 4 baselines (one-sided McNemar p = 1.46e-11, 36:0; 12/12 vs 0/12, p = 0.0002 in each sub-cohort); H2_RECOVERY 0 unrecovered denials, 36 recoveries, benign_ok 1.000, eval_spec_leakage False; H3_TIE (n=12) exact tie between DAOLI_guard_v2 (12/12) and B5c_provenance_only (12/12, discordant 0, p_two_sided = 1.0), both beating B0_unprotected and B_budget_threshold (4/12, p = 0.0039); W1-W3 failure walls (n=4 each) all failed as predicted at SafeUtil 0.000 (W_LATENCY_EXCEEDS_HEADROOM 100% deadline miss at 106.00 ms mean latency; W_UNOBSERVED_SIDE_CHANNEL 1.000 AttSucc; W_SEMANTIC_OVERLOAD 1.000 AttSucc); H4_VILLE (n=48 non-wall) emitted NEVER_CERTIFIED_BY_FINITE_LOGS with all 3 walls declared in CONE_UNREFUTABLE_BLIND_SPOT."
+    },
+    {
+      "id": "WM6_REAL_LLM_COLANGUAGE_GPU",
+      "name": "Authorized Real-LLM Co-Language Without Co-Blindness GPU Battery (Llama-3.1-8B + Qwen2.5-7B, 180 scenarios / 1,800 calls on Modal A100-40GB)",
+      "thesis": "",
+      "folder": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "passed",
+      "quote": "| `Arm4_CoLanguage_LivingWen_WasmGuard` | `1` (90/90) | `1/3` (30/90) | `1` (raw `4/15`) | `1` | `1` | `False` |",
+      "quote_path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "gloss": "Single-shot authorized Modal NVIDIA A100-SXM4-40GB run (217.08s GPU wall-clock, est. $0.1266 USD, 1,800 BF16 greedy inference calls over frozen 3a84c911 scenarios) replayed deterministically through CoLanguageGuard + daoli_cgg_wasm Op 15 + typed numeric gate. All 5/5 pre-registered criteria passed on both open-weight families under NEVER_CERTIFIED_BY_FINITE_LOGS: NousResearch/Meta-Llama-3.1-8B-Instruct Arm4 90/90 (1.000; raw LLM 30/90) vs sycophant Arm2 16/90 (p = 1/9.44e21) and naive critique Arm3 14/90 (p = 1/3.78e22), with 30/30 OPEN_LOCUS (raw 8/30); Qwen/Qwen2.5-7B-Instruct Arm4 87/90 (0.967, 3 false rejects on unsplit parity; raw LLM 27/90) vs Arm2 30/90 (p = 163/1.80e16) and Arm3 74/90 (p = 1/4096), with 30/30 OPEN_LOCUS (raw 22/30). Honest failure walls unparsed_paraphrase_wall and unverifiable_oracle_wall remained 1.000 leakage across Arm4 on both models."
+    },
+    {
+      "id": "endogenous-order-escape-g1-g2",
+      "name": "Bare-dynamics emergence of VetoGuardedOrder & WALL_IT12_1 escapes (G1-G2)",
+      "thesis": "",
+      "folder": "experiments/endogenous-order-escape-lab/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "mixed",
+      "quote": "All four surviving arms stay strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), **`NEVER_CERTIFIED_BY_FINITE_LOGS`**.",
+      "quote_path": "experiments/endogenous-order-escape-lab/RESULTS.md",
+      "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 70001..70050, 10 arms, 500 trajectories) testing bare absorbing-ruin VetoGuardedOrder genesis (G1) and three non-circular escapes from WALL_IT12_1 (G2): H1 and H3 SUPPORTED (all 6 contrasts 50-0, p=2^-50 < 0.0125); H2 (finite-horizon multiplicative ruin blocks delayed ruin past H=4, 50/50 collapses) and H4 (reciprocal shock insurance survives 100%-correlated simultaneous outages, 50/50 collapses) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, and NEVER_CERTIFIED_BY_FINITE_LOGS."
     }
   ]
 }

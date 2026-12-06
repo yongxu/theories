@@ -639,3 +639,93 @@ roots = ["StructuralRecurrenceDynamics"]
 name = "CFP9DiscreteGaugeGravity"
 srcDir = "cfp9-discrete-gauge-gravity"
 roots = ["CFP9DiscreteGaugeGravity"]
+
+[[lean_lib]]
+name = "Item12ScopePhaseBoundary"
+srcDir = "item12-scope-phase-boundary"
+roots = ["Item12ScopePhaseBoundary"]
+
+[[lean_lib]]
+name = "ProtoValenceGenesis"
+srcDir = "proto-valence-genesis"
+roots = ["ProtoValenceGenesis"]
+
+[[lean_lib]]
+name = "BatchCoordination"
+srcDir = "batch-coordination"
+roots = ["BatchCoordination"]
+
+[[lean_lib]]
+name = "OrderCondensation"
+srcDir = "order-condensation"
+roots = ["OrderCondensation"]
+
+[[lean_lib]]
+name = "IntersubjectiveScopeWidening"
+srcDir = "intersubjective-scope-widening"
+roots = ["IntersubjectiveScopeWidening"]
+
+[[lean_lib]]
+name = "LanguageEmergenceGrounding"
+srcDir = "language-emergence-grounding"
+roots = ["LanguageEmergenceGrounding"]
+
+[[lean_lib]]
+name = "CompressionSpillover"
+srcDir = "compression-spillover"
+roots = ["CompressionSpillover"]
+
+[[lean_lib]]
+name = "ReflexiveEpistemicGame"
+srcDir = "reflexive-epistemic-game"
+roots = ["ReflexiveEpistemicGame"]
+
+[[lean_lib]]
+name = "LivingLanguageDynamics"
+srcDir = "living-language-dynamics"
+roots = ["LivingLanguageDynamics"]
+
+[[lean_lib]]
+name = "NeuroBoundaryBridges"
+srcDir = "neuro-boundary-bridges"
+roots = ["NeuroBoundaryBridges"]
+
+[[lean_lib]]
+name = "CorpusCoevolution"
+srcDir = "corpus-coevolution"
+roots = ["CorpusCoevolution"]
+
+[[lean_lib]]
+name = "UnificationFrontiers"
+srcDir = "unification-frontiers"
+roots = ["UnificationFrontiers"]
+
+[[lean_lib]]
+name = "NeuroExecutiveAllostasis"
+srcDir = "neuro-executive-allostasis"
+roots = ["NeuroExecutiveAllostasis"]
+
+[[lean_lib]]
+name = "DiscoveryAndPhaseOperators"
+srcDir = "discovery-and-phase-operators"
+roots = ["DiscoveryAndPhaseOperators"]
+
+[[lean_lib]]
+name = "OpenCarrierIdentity"
+srcDir = "open-carrier-identity"
+roots = ["OpenCarrierIdentity"]
+
+[[lean_lib]]
+name = "OpenOperatorsFullPicture"
+srcDir = "open-operators-full-picture"
+roots = ["OpenOperatorsFullPicture"]
+
+[[lean_lib]]
+name = "MindGenesisChain"
+srcDir = "mind-genesis-chain"
+roots = ["MindGenesisChain"]
+
+[[lean_lib]]
+name = "EndogenousOrderEscape"
+srcDir = "endogenous-order-escape"
+roots = ["EndogenousOrderEscape"]

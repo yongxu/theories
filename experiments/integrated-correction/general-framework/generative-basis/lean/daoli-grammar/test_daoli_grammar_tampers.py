@@ -64,6 +64,16 @@ class DaoliGrammarTamperTests(unittest.TestCase):
             self.assertTrue(f.is_file(), f"Missing receipt file for {mod}: {rel}")
             actual = hashlib.sha256(f.read_bytes()).hexdigest()
             self.assertEqual(actual, src_hashes.get(mod), f"SHA mismatch on {mod}")
+        mods_by_name = {m["module"]: m for m in data.get("modules") or [] if isinstance(m, dict)}
+        exec_mod = mods_by_name["DaoliGrammar.FormalChinese.ExecutableContract"]
+        ax_deps = exec_mod.get("axiom_dependencies") or {}
+        for req_thm in (
+            "FormalChineseContract.metaLift_self_ref_rejected",
+            "FormalChineseContract.metaLift_inversion_rejected",
+            "FormalChineseContract.metaLift_strict_descent_admitted",
+        ):
+            self.assertIn(req_thm, ax_deps)
+            self.assertEqual(ax_deps[req_thm], [], req_thm)
 
 
 if __name__ == "__main__":

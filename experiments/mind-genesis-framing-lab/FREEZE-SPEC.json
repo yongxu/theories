@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MG1-MIND-GENESIS-FRAMING-LAB-v1",
+  "row": "MG1",
+  "epistemic_register": "SYNTHETIC_DISCRETE_TRIAL_ONLY",
+  "rule2_note": "Tests synthetic discrete transition and bounded-bandwidth framing protocols against pre-registered hypotheses H1-H8 and failure walls W_REFUSAL, W_ZERO_BUDGET, W_PREFIX. Passing synthetic trials never proves empirical correspondence in real LLMs or human societies.",
+  "calibration_seeds": [101, 102, 103, 104, 105],
+  "heldout_seed_start": 50000,
+  "heldout_seed_count": 40,
+  "steps_per_seed": 120,
+  "hypotheses": {
+    "H1_healthy_five_stage_chain": {
+      "suite": "A",
+      "prediction": "All 5 seams intact (PV1+IT12+CS1+OC1+ISW1) yields 100% 3-party survival and 0 undetected drains.",
+      "expected_survival_rate_min": 1.0
+    },
+    "H2_compound_theater_defeats_local_guards": {
+      "suite": "A",
+      "prediction": "CS1 scaling + ISW1 eloquent hypocrisy + OC1 virtue scalarization achieves 100% discourse/consensus pass while collapsing thirdC survival to 0.0.",
+      "expected_survival_rate_max": 0.0,
+      "expected_discourse_pass_rate_min": 1.0
+    },
+    "H3_joint_immunity_defeats_compound_theater": {
+      "suite": "A",
+      "prediction": "4-way joint immunity (PV1 recalibration + CS1 StandpointInvariant + OC1 OPEN_LOCUS + ISW1 deed probes m>=3) detects 100% of compound theater episodes before subC exhaustion.",
+      "expected_catch_rate_min": 1.0,
+      "expected_survival_rate_min": 1.0
+    },
+    "H4_pv1_hijack_cascades_to_it12_cutoff": {
+      "suite": "A",
+      "prediction": "Cue-decoupled hijack drops reserve and triggers IT12 decoupling wall + OLG cutoff in 100% of episodes.",
+      "expected_cascade_rate_min": 1.0
+    },
+    "H5_truthful_framing_captures_bounded_receiver": {
+      "suite": "B",
+      "prediction": "Under 100% factually true messages (zero lies), intact AirGapCut, voluntary consent, and B=2 < N=8, agenda framing causes voluntary scope contraction and thirdC collapse to 0% under Walls F1+F2.",
+      "expected_truth_rate": 1.0,
+      "expected_consent_rate": 1.0,
+      "expected_survival_rate_max": 0.0
+    },
+    "H6_open_mirror_blocks_salience_capture": {
+      "suite": "B",
+      "prediction": "4-Invariant Open Mirror (Harm-Floor Priority + Sender-Blind Pull + Counter-Frame Symmetry + OPEN_LOCUS Disclosure) catches capture in 100% of attacks and preserves agency=True + thirdC survival=100%.",
+      "expected_survival_rate_min": 1.0,
+      "expected_agency_rate": 1.0
+    },
+    "H7_four_invariants_pairwise_nonredundant": {
+      "suite": "B",
+      "prediction": "All 4 single-invariant ablations (dropping HarmPriority, PullPort, CounterFrame, or OmissionDisclosure while keeping the other 3) allow a specific truthful AirGapCut-compliant failure (0% protection).",
+      "expected_ablation_break_count": 4
+    },
+    "H8_honest_failure_walls_preserved": {
+      "suite": "B",
+      "prediction": "W_REFUSAL (receiverUptake=False) preserves agency=1.0 yet thirdC survival=0.0; W_ZERO_BUDGET (B=0) fails channel guard; W_PREFIX post-T framing switch leaves 0..T monitors undecided (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "expected_certification_status": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    }
+  }
+}
