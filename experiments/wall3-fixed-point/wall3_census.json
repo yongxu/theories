@@ -4,7 +4,7 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lakefile": "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
   "single_lakefile_verified": true,
-  "periphery_manifest_module_count": 127,
+  "periphery_manifest_module_count": 128,
   "becoming_dir_total_lean_files": 611,
   "totals": {
     "censused_lean_modules": 97,
