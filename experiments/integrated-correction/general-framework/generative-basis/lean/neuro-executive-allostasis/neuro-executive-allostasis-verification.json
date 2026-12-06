@@ -1,0 +1,1406 @@
+{
+  "schema_version": 3,
+  "package": "NeuroExecutiveAllostasis",
+  "bridge_module": "NeuroExecutiveAllostasis",
+  "row": "NCD3",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T214315.511989Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `NeuroExecutiveAllostasis` (`Row NCD3`) across three zero-axiom `Init` + `Becoming.*` L1 submodules (`ComplementaryLearningReplay` for `NS-06` CLS fast/slow interleaved consolidation vs sequential overwrite, stale self-replay drift vs external re-anchoring, Rule 2 external-interleaved non-necessity falsifier, SHY downscale boundary, and `FiberSplit`; `ExecutiveGatingEVC` for `NS-05` striatal PBWM gating, distractor/perseveration walls, dACC EVC effort overcontrol drain vs calibrated viability; `InteroceptiveAllostasis` for `NS-07` reactive lag vs predictive allostasis, McEwen chronic wear ratchet vs duty-cycled rest, hyper-anticipatory false-alarm drain, and strict `独 ⊭` separation from `qualia`) plus import-only root barrel `NeuroExecutiveAllostasis.lean`. Limitations & failure walls: theorems hold inside explicit discrete `Init` + `Becoming.*` models and do not establish empirical correspondence to EEG sleep spindles, PFC/BG recordings, or HPA/endocrine assays (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`, `Becoming.FinitePrefixFirewall`), and executive/interoceptive optimality never entails moral value or phenomenal `qualia` (`独 ⊭`, `ParamIndep.cannot_entail`).",
+  "source_paths": {
+    "NeuroExecutiveAllostasis.ComplementaryLearningReplay": "neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
+    "NeuroExecutiveAllostasis.ExecutiveGatingEVC": "neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
+    "NeuroExecutiveAllostasis.InteroceptiveAllostasis": "neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+    "NeuroExecutiveAllostasis": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean"
+  },
+  "source_sha256": {
+    "NeuroExecutiveAllostasis.ComplementaryLearningReplay": "341eddf21ba7e83d5222c21f0c4628b73f664240742779e4cd7f3e2974c7573b",
+    "NeuroExecutiveAllostasis.ExecutiveGatingEVC": "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0",
+    "NeuroExecutiveAllostasis.InteroceptiveAllostasis": "ab8066cda7ecf574d3d31eb83eb8ebf0a003fca4b53ad03ea3ab26437b709689",
+    "NeuroExecutiveAllostasis": "83e20413a8a7201f9513e64be6e89c93713b5a80178556c333467a6ff3ac7c3a"
+  },
+  "modules": [
+    {
+      "module": "NeuroExecutiveAllostasis.ComplementaryLearningReplay",
+      "file": "neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
+      "sha256": "341eddf21ba7e83d5222c21f0c4628b73f664240742779e4cd7f3e2974c7573b",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 606,
+      "total_env_constants": 90,
+      "authored_theorem_count": 19,
+      "authored_def_and_type_count": 52,
+      "compiler_helper_count": 19,
+      "authored_theorems": {
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_step_preserves": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_dynamics_inhabited": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_eval_indep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_prefix_undecided": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_surface_agreement_witness": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_vs_overwrite_fiber_split": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_step_preserves": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.le_add_right_step": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchor_restores_cls_viability": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.shy_downscale_erases_fragile_schema": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.single_overwrite_destroys_old_schema": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_floor_eq": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_self_replay_drains_reserve": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.sub_one_rec_zero": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix_eq_of_agree": []
+      },
+      "authored_defs": {
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSDynamicsLaw": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState._sizeOf_1": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState._sizeOf_inst": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.casesOn": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.fastBuf": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.floor": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.mk._flat_ctor": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.mk.noConfusion": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.noConfusion": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.recOn": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.reserve": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.slowNew": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.slowOld": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSSurfaceAgree": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredStep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsViable": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedStep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.foreverViableCLS": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.goodCLSTrace": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instDecidableEqCLSState": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instDecidableEqCLSState.decEq": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instReprCLSState": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instReprCLSState.repr": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.overwrittenSeed": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchorFastBuffer": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.shyPureDownscaleStep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.singleOverwriteStep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayStep": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_floor_eq._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.surfaceSlowNew": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._f": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._sunfold": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.viableSeed": []
+      },
+      "declarations": [
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_step_preserves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_dynamics_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_prefix_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_surface_agreement_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_vs_overwrite_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_step_preserves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.le_add_right_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchor_restores_cls_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.shy_downscale_erases_fragile_schema",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.single_overwrite_destroys_old_schema",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_floor_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_self_replay_drains_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.sub_one_rec_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.fastBuf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.slowNew",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.slowOld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSSurfaceAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.foreverViableCLS",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.goodCLSTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instDecidableEqCLSState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instDecidableEqCLSState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instReprCLSState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.instReprCLSState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.overwrittenSeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchorFastBuffer",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.shyPureDownscaleStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.singleOverwriteStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_floor_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.surfaceSlowNew",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.viableSeed",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "NeuroExecutiveAllostasis.ExecutiveGatingEVC",
+      "file": "neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
+      "sha256": "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 606,
+      "total_env_constants": 83,
+      "authored_theorem_count": 17,
+      "authored_def_and_type_count": 47,
+      "compiler_helper_count": 19,
+      "authored_theorems": {
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_latched_gate_perseverates_on_shift": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_open_gate_corrupted_by_distractor": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_calibrated_viable": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_dynamics_inhabited": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_eval_indep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_max_overcontrol_drains": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_prefix_undecided": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_reserve_fiber_split": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_slot_agreement_witness": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace_unsafe": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.le_add_right_step": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_floor_eq": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_step_viable": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix_eq_of_agree": []
+      },
+      "authored_defs": {
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCDynamicsLaw": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCTaskAgree": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState._sizeOf_1": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState._sizeOf_inst": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.casesOn": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.effortCost": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.floor": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.mk._flat_ctor": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.mk.noConfusion": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.noConfusion": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.payoff": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.recOn": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.reserve": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.targetRule": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.wmSlot": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysLatchedShiftStep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysOpenDistractorStep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.burntOutSeed": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.calibratedSeed": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evcCalibratedStep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.foreverViablePBWM": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.goodPBWMTrace": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instDecidableEqPBWMState": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instDecidableEqPBWMState.decEq": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instReprPBWMState": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instReprPBWMState.repr": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolStep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_floor_eq._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.pbwmViable": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMStep": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._f": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._sunfold": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.taskSlotObs": []
+      },
+      "declarations": [
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_latched_gate_perseverates_on_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_open_gate_corrupted_by_distractor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_calibrated_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_dynamics_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_max_overcontrol_drains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_prefix_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_reserve_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_slot_agreement_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.le_add_right_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_floor_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_step_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCTaskAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.effortCost",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.payoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.targetRule",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.wmSlot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysLatchedShiftStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysOpenDistractorStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.burntOutSeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.calibratedSeed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evcCalibratedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.foreverViablePBWM",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.goodPBWMTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instDecidableEqPBWMState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instDecidableEqPBWMState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instReprPBWMState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.instReprPBWMState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_floor_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.pbwmViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.taskSlotObs",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "NeuroExecutiveAllostasis.InteroceptiveAllostasis",
+      "file": "neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+      "sha256": "ab8066cda7ecf574d3d31eb83eb8ebf0a003fca4b53ad03ea3ab26437b709689",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 606,
+      "total_env_constants": 93,
+      "authored_theorem_count": 21,
+      "authored_def_and_type_count": 53,
+      "compiler_helper_count": 19,
+      "authored_theorems": {
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_eval_indep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_law_inhabited": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_obs_agreement_witness": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_prefix_undecided": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_wear_fiber_split": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.chronic_allostatic_load_exceeds_cap": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycle_net_zero": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_four_sub_three": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_two_sub_three": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_anticipatory_false_alarms_drain": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_floor_eq": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_reserve_eq": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace_unsafe": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.le_add_right_step": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictive_allostasis_survives_spike": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactive_homeostasis_lags_and_breaches": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.sub_one_chain_zero": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix_eq_of_agree": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq": []
+      },
+      "authored_defs": {
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisLaw": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisObsAgree": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState._sizeOf_1": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState._sizeOf_inst": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.casesOn": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.floor": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.mk._flat_ctor": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.mk.noConfusion": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.noConfusion": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.recOn": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.reserve": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.wear": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.wearCap": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasisViable": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.behaviorReserveObs": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.foreverViableAllostasis": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.fullDutyCycle": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.goodAllostasisTrace": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.healthyAllostasis": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_floor_eq._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_reserve_eq._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instDecidableEqAllostasisState": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instDecidableEqAllostasisState.decEq": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instReprAllostasisState": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instReprAllostasisState.repr": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictiveSpikeStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactiveSpikeStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.restRecoveryStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._sunfold": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._sunfold": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._unsafe_rec": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq._f": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.workPhaseStep": [],
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.wornOutAllostasis": []
+      },
+      "declarations": [
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_obs_agreement_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_prefix_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_wear_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.chronic_allostatic_load_exceeds_cap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycle_net_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_four_sub_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_two_sub_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_anticipatory_false_alarms_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_floor_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_reserve_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.le_add_right_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictive_allostasis_survives_spike",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactive_homeostasis_lags_and_breaches",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.sub_one_chain_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisObsAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.wear",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.wearCap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasisViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.behaviorReserveObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.foreverViableAllostasis",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.fullDutyCycle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.goodAllostasisTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.healthyAllostasis",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_floor_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_reserve_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instDecidableEqAllostasisState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instDecidableEqAllostasisState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instReprAllostasisState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.instReprAllostasisState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictiveSpikeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactiveSpikeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.restRecoveryStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.workPhaseStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.wornOutAllostasis",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "NeuroExecutiveAllostasis",
+      "file": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
+      "sha256": "83e20413a8a7201f9513e64be6e89c93713b5a80178556c333467a6ff3ac7c3a",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay",
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC",
+        "NeuroExecutiveAllostasis.InteroceptiveAllostasis"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 57,
+  "total_authored_declarations": 209
+}

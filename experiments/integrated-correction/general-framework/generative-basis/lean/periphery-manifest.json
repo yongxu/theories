@@ -1792,6 +1792,48 @@
       "receipt": "corpus-coevolution/corpus-coevolution-verification.json",
       "checker": "corpus-coevolution/check_corpus_coevolution.py",
       "tamper_test": "corpus-coevolution/test_corpus_coevolution_tampers.py"
+    },
+    {
+      "module": "UnificationFrontiers",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-grand-unification-nonlinear-deception-scope-order-four-wall-fold-individuation-and-relational-necessity",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "unification-frontiers/UnificationFrontiers.lean",
+      "receipt": "unification-frontiers/unification-frontiers-verification.json",
+      "checker": "unification-frontiers/check_unification_frontiers.py",
+      "tamper_test": "unification-frontiers/test_unification_frontiers_tampers.py"
+    },
+    {
+      "module": "NeuroExecutiveAllostasis",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-executive-gating-evc-complementary-learning-replay-and-interoceptive-allostasis",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
+      "receipt": "neuro-executive-allostasis/neuro-executive-allostasis-verification.json",
+      "checker": "neuro-executive-allostasis/check_neuro_executive_allostasis.py",
+      "tamper_test": "neuro-executive-allostasis/test_neuro_executive_allostasis_tampers.py"
+    },
+    {
+      "module": "DiscoveryAndPhaseOperators",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-discovery-loop-phase-arrow-and-coupled-engine-operators",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
+      "receipt": "discovery-and-phase-operators/discovery-and-phase-operators-verification.json",
+      "checker": "discovery-and-phase-operators/check_discovery_and_phase_operators.py",
+      "tamper_test": "discovery-and-phase-operators/test_discovery_and_phase_operators_tampers.py"
     }
   ]
 }
