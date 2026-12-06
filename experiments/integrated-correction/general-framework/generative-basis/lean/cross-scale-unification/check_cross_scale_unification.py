@@ -21,10 +21,10 @@ PACKAGE = "CrossScaleUnification"
 RECEIPT_FILE = HERE / "cross-scale-unification-verification.json"
 
 SCOPE = (
-    "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A, grand-unification bridge over "
+    "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A + Row CS3 Third Mother Pillar, grand-unification bridge over "
     "landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, "
     "QuantumShallowAdvantage #112, InfiniteDimOperational #115, OverlapGapGluing #116, "
-    "PolyTimeOversight #121, ProbabilityCore, Becoming.Kernel.Modal): strong composition "
+    "PolyTimeOversight #121, ProbabilityCore, OperationalSpace, Becoming.Kernel.Modal, Becoming.FinitePrefixFirewall): strong composition "
     "KW_f ⊛ KW_g = KW_{f ⋄ g} strengthened by KW_f pulled back along evalBlocks g; SC2 gap "
     "splits FiberRel g; conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) across "
     "full theta in (0, +inf] (tendsto_dv_conditioning_atTop, conditioning_axis_full_bridge, "
@@ -32,10 +32,17 @@ SCOPE = (
     "StandardBorelSpace (MeasureLedger: measure_kl_supported_chain_rule, "
     "measure_markovKernel_dpi_blindness, finite_conditioning_from_measure); WindowOrder unifying "
     "KRW1 SC2, BGK1 light cone, WG1 lag window, PTO1 QTree path window, and RG2 bilateral "
-    "Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; and "
+    "Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; "
     "honest TwoLayerObstruction (0D bounded-window evolution -> 1D overlap-gap trap vs global "
-    "gaussianJumpSolver escape, plus 1D parity gluing holonomy). Not proved here (Rule 2): "
-    "P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, or empirical premise satisfaction."
+    "gaussianJumpSolver escape, plus 1D parity gluing holonomy); and Third Mother Pillar CS3 "
+    "(strictly 0-axiom Init-only ExteriorCAR {L_i,L_j}=0, {D_i,D_j}=0, {D_j,L_i}=delta_ij I + "
+    "unsigned Rule-2 break; GeometricCapacity finite-suite meanWidth intersecting-hull "
+    "submodularity with disjoint break, W_1 path duality with dual attainment and equal-TV "
+    "separation, CAT(0) CN identity vs S^2 positive-curvature break, cross-pillar "
+    "w1_tv_window_split_coarsens_to_kl_witness, and Two Proved Non-Entailments "
+    "w1_prefix_monitor_cannot_certify_tail / geometric_capacity_not_entails_target). Not proved "
+    "here (Rule 2): complexity-class separations (P != NP, P != BQP, P not subseteq NC^1, the KRW "
+    "conjecture; out of scope), unbounded submodularity without convex-hull overlap, or empirical premise satisfaction."
 )
 
 EXPECTED = {
@@ -107,10 +114,32 @@ EXPECTED = {
         "non_window_jump_bypasses_1d_gap",
         "two_layer_obstruction_synthesis",
     ],
+    PACKAGE + ".ExteriorCAR": [
+        "car_LL_anticomm",
+        "car_DD_anticomm",
+        "car_DL_anticomm",
+        "unsigned_create_breaks_anticomm",
+        "exterior_car_holds",
+    ],
+    PACKAGE + ".GeometricCapacity": [
+        "dirWidth_intersecting_hull_submodular",
+        "meanWidth_intersecting_hull_submodular",
+        "meanWidth_disjoint_hull_breaks_submodularity",
+        "lip1_expectation_diff_le_w1PathDist",
+        "w1PathDist_attained_by_lip1",
+        "w1_separates_equal_tv_and_baseDist",
+        "euclidean_cat0_cn_identity",
+        "sphere_s2_breaks_cat0_cn_inequality",
+        "w1_tv_window_split_coarsens_to_kl_witness",
+        "w1_prefix_monitor_cannot_certify_tail",
+        "geometric_capacity_not_entails_target",
+    ],
     PACKAGE: [
         "composed_gap_blind_up_the_tower",
     ],
 }
+
+ZERO_AXIOM_MODULES = frozenset([PACKAGE + ".ExteriorCAR"])
 
 PATH_LEAK = "/" + "Users" + "/"  # built from parts so this file carries no machine path
 STANDARD_AXIOMS = {"Classical.choice", "Quot.sound", "propext"}
@@ -125,6 +154,7 @@ MANDATORY_TAMPERS = frozenset([
     "absolute_path_leak",
     "unused_variable_warning",
     "unreferenced_axiom_leak",
+    "zero_axiom_propext_leak",
     "unused_kernel_premise",
     "environment_attribute",
     "environment_extern",
@@ -138,6 +168,7 @@ MANDATORY_TAMPERS = frozenset([
     "conditioning_bound_bypass",
     "light_cone_exact_bypass",
     "split_divergence_bypass",
+    "mean_width_disjoint_bypass",
 ])
 
 FORBIDDEN = (
@@ -373,6 +404,7 @@ def audit_environment(
     context: tuple[str, dict[str, str]],
     modules: dict,
     declarations: dict,
+    zero_axiom_modules: frozenset[str] = ZERO_AXIOM_MODULES,
 ) -> None:
     driver = build / "CSUAudit.lean"
     driver.write_text(
@@ -393,7 +425,8 @@ def audit_environment(
             require(tag == "C", f"unexpected audit line: {line}")
             name, kind, axiom_text = fields
             axioms = sorted(axiom_text.split(",")) if axiom_text else []
-            require(set(axioms) <= STANDARD_AXIOMS, f"disallowed axioms: {name}: {axioms}")
+            allowed = set() if mod in zero_axiom_modules else STANDARD_AXIOMS
+            require(set(axioms) <= allowed, f"disallowed axioms: {name}: {axioms}")
             group = entry["authored"] if name in declarations[mod] else entry["other_constants"]
             require(name not in group, f"duplicate audit entry: {name}")
             group[name] = {"kind": kind, "axioms": axioms}
@@ -406,6 +439,11 @@ def audit_environment(
         for name in entry["expected_theorems"]:
             require(authored.get(name, {}).get("kind") == "theorem", f"missing headline theorem: {name}")
         require(entry["header_imports"], f"missing imports: {mod}")
+        if mod in zero_axiom_modules:
+            require(
+                set(entry["header_imports"]) == {"Init"},
+                f"zero-axiom module must import only Init: {mod}: {entry['header_imports']}",
+            )
         if mod == PACKAGE:
             required = set(EXPECTED) - {PACKAGE}
             require(required <= set(entry["header_imports"]), "missing root barrel import")
@@ -527,6 +565,7 @@ def scan_only(with_tampers: bool) -> int:
         "scope": SCOPE,
         "status": "failed",
         "toolchain": None,
+        "zero_axiom_modules": sorted(ZERO_AXIOM_MODULES),
         "source_paths": sources,
         "source_sha256": {},
         "counts": {},
@@ -597,6 +636,7 @@ def main() -> int:
         "frozen": {},
         "toolchain": None,
         "allowed_axioms": sorted(STANDARD_AXIOMS),
+        "zero_axiom_modules": sorted(ZERO_AXIOM_MODULES),
         "frozen_paths_checked_untouched": False,
         "tampers_checked": False,
     }
