@@ -407,7 +407,7 @@ theorem crossed_product_law_paramIndep :
     ParamIndep CrossedProductDynamicsLaw :=
   fun d _ c' _ => crossed_product_law_holds d c'
 
-private def canonicalCrossedProductData : CrossedProductStateData where
+def canonicalCrossedProductData : CrossedProductStateData where
   area₁ := 0
   area₂ := 4
   G := 1
@@ -585,7 +585,7 @@ theorem causalLinkCount_le_comparablePairCount {n : ℕ} (C : FiniteCausalSet n)
     exact Bool.noConfusion h
   · rfl
 
-private theorem mul_pred_add_two_mul : ∀ k : ℕ, k * (k - 1) + 2 * k = (k + 1) * k
+theorem mul_pred_add_two_mul : ∀ k : ℕ, k * (k - 1) + 2 * k = (k + 1) * k
   | 0 => rfl
   | r + 1 => by
     change (r + 1) * r + 2 * (r + 1) = (r + 2) * (r + 1)
@@ -673,14 +673,14 @@ def diamond4RelNat : ℕ → ℕ → Bool
 def diamond4Rel (i j : Fin 4) : Bool :=
   diamond4RelNat i.val j.val
 
-private theorem diamond4RelNat_irrefl : ∀ a : ℕ, diamond4RelNat a a = false
+theorem diamond4RelNat_irrefl : ∀ a : ℕ, diamond4RelNat a a = false
   | 0 => rfl
   | 1 => rfl
   | 2 => rfl
   | 3 => rfl
   | _ + 4 => rfl
 
-private theorem diamond4RelNat_cases {a b : ℕ} (h : diamond4RelNat a b = true) :
+theorem diamond4RelNat_cases {a b : ℕ} (h : diamond4RelNat a b = true) :
     (a = 0 ∧ (b = 1 ∨ b = 2 ∨ b = 3)) ∨ ((a = 1 ∨ a = 2) ∧ b = 3) := by
   match a with
   | 0 =>
@@ -707,7 +707,7 @@ private theorem diamond4RelNat_cases {a b : ℕ} (h : diamond4RelNat a b = true)
   | 3 => exact Bool.noConfusion h
   | _ + 4 => exact Bool.noConfusion h
 
-private theorem diamond4RelNat_trans {a b c : ℕ}
+theorem diamond4RelNat_trans {a b c : ℕ}
     (hab : diamond4RelNat a b = true) (hbc : diamond4RelNat b c = true) :
     diamond4RelNat a c = true := by
   match diamond4RelNat_cases hab, diamond4RelNat_cases hbc with
