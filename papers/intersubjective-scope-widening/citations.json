@@ -3,7 +3,7 @@
   "paper": "intersubjective-scope-widening",
   "row": "ISW1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
-  "receipt_sha256": "2b7e8636a2c42301b82974ceff8c60c5f13d1107d9d839e6bd66099760f65e54",
+  "receipt_sha256": "273eabd3a2fe756e4ac65d8752c047e73289ef58cde6950c62825d8f2371293c",
   "anchors": [
     {"id": "ISW1.1", "module": "RoleSymmetricLanguage", "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean", "full_name": "IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification", "line": 177, "axioms": []},
     {"id": "ISW1.2", "module": "RoleSymmetricLanguage", "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean", "full_name": "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge", "line": 195, "axioms": []},

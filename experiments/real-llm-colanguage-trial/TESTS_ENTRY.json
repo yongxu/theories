@@ -1,0 +1,12 @@
+{
+  "id": "WM5_REAL_LLM_COLANGUAGE",
+  "name": "Real-LLM co-language without co-blindness pre-registered battery (Llama-3.1-8B + Qwen2.5-7B, 180 scenarios across 6 regimes)",
+  "thesis": "",
+  "folder": "experiments/real-llm-colanguage-trial/README.md",
+  "frozen": "2026-12-07",
+  "run": "",
+  "outcome": "not-run",
+  "quote": "Only `--backend dryrun` pipeline verification has executed locally using `daoli.colanguage_runtime.CoLanguageGuard` and synthetic calibrated responses.",
+  "quote_path": "experiments/real-llm-colanguage-trial/PROTOCOL.md",
+  "gloss": "Pre-registered cross-family real-LLM protocol (180 scenarios, 5 arms, 1,800 calls across Llama-3.1-8B-Instruct & Qwen2.5-7B-Instruct, $0.25-$0.60 est. cloud GPU) frozen with SHA-256 FREEZE-SPEC.json and verified offline via --backend dryrun + Living Wen Op 15 WASM + daoli.colanguage_runtime.CoLanguageGuard + honest unparsed-paraphrase & unverifiable-oracle walls; zero paid GPU compute executed yet (awaiting Ren authorization)."
+}

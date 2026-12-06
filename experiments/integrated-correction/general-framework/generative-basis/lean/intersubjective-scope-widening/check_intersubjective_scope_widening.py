@@ -88,9 +88,9 @@ STALE_BECOMING_OVERRIDES = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`) "
-    "across four zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, "
-    "`TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`) plus root barrel "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`, extended `Row WM5`) "
+    "across five zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, "
+    "`TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`, `UnifiedCoScopeBridge`) plus root barrel "
     "(`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a "
     "widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign "
     "ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, "
@@ -111,7 +111,10 @@ SCOPE = (
     "`wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, "
     "`wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: "
     "`intersubjective_finite_dialogue_never_certifies_sincerity`, "
-    "`intersubjective_coformation_never_entails_unrestricted`). "
+    "`intersubjective_coformation_never_entails_unrestricted`), and cross-package `WM2`/`ISW1`/`IT12`/`WM3` "
+    "unification (`UnifiedCoScopeBridge`: `unified_obs_obstruction_refutes_sound_classifier`, "
+    "`unified_coformation_constructive_witness`, `unified_finite_logs_never_certify_renewal`, "
+    "`unified_coformation_never_entails_orientation`). "
     "What is not proved / Limitations & failure walls: theorems hold inside explicit discrete "
     "`Init`-only models and never establish empirical correspondence to real human dialogues, "
     "cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or "
@@ -203,6 +206,20 @@ MODULE_SPECS = [
             "IntersubjectiveScopeWidening.wall5_hypocrisy_only_fails_deed_grounding",
             "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity",
             "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge",
+        "rel": "intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_strata_descent_chain",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal",
+            "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation",
         }),
     },
     {

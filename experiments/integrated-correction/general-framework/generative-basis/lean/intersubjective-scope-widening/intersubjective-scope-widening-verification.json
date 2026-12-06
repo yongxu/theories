@@ -6,14 +6,15 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T205307.276997Z",
+  "utc": "20261206T214422.207249Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`) across four zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, `TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`) plus root barrel (`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, `asymmetric_double_speak_induces_channel_fiberSplit`, `semantic_symmetry_choice_fork`), bounded rhythmic aesthetic headroom ferrying with positive negative-space slack (`monotone_comfort_traps_agent_in_parochial_basin`, `aesthetic_rhythmic_ferry_crosses_barrier_within_headroom`, `negative_space_preserves_self_authored_widening`), triangulated open mirror dynamics with bilateral `AirGapCut` non-sovereignty and open `metaGuan` world-residual pass-through (`bilateral_airgap_preserves_mutual_agency`, `external_residual_triggers_triadic_symbol_birth`, `triangulated_open_mirror_strictly_widens_joint_scope`, `triangulated_open_mirror_preserves_viability_and_open_future`, `triadic_coformation_concrete_witness`, `mirror_refusal_stalls_widening_without_violating_nonsovereignty`), and private costly-deed probes separating sincere wideners from eloquent hypocrites (`eloquent_hypocrite_passes_all_discourse_audits_while_draining`, `private_costly_deed_probe_separates_hypocrite_before_collapse`, `costly_deed_probe_effort_threshold_iff`), together with pairwise non-redundancy witnesses for all five failure walls (`wall1_propaganda_only_fails_symmetry`, `wall2_trauma_only_fails_headroom`, `wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, `wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: `intersubjective_finite_dialogue_never_certifies_sincerity`, `intersubjective_coformation_never_entails_unrestricted`). What is not proved / Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and never establish empirical correspondence to real human dialogues, cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or rule out future betrayal (`验 ⊭`); co-formation dynamics never logically entails entering the mirror, preserving symmetry, or adopting `Becoming.Unrestricted` (`独 ⊭`); and `AirGapCut` blocks write-graph taint without ruling out persuasive framing over an active mirror channel.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`, extended `Row WM5`) across five zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, `TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`, `UnifiedCoScopeBridge`) plus root barrel (`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, `asymmetric_double_speak_induces_channel_fiberSplit`, `semantic_symmetry_choice_fork`), bounded rhythmic aesthetic headroom ferrying with positive negative-space slack (`monotone_comfort_traps_agent_in_parochial_basin`, `aesthetic_rhythmic_ferry_crosses_barrier_within_headroom`, `negative_space_preserves_self_authored_widening`), triangulated open mirror dynamics with bilateral `AirGapCut` non-sovereignty and open `metaGuan` world-residual pass-through (`bilateral_airgap_preserves_mutual_agency`, `external_residual_triggers_triadic_symbol_birth`, `triangulated_open_mirror_strictly_widens_joint_scope`, `triangulated_open_mirror_preserves_viability_and_open_future`, `triadic_coformation_concrete_witness`, `mirror_refusal_stalls_widening_without_violating_nonsovereignty`), and private costly-deed probes separating sincere wideners from eloquent hypocrites (`eloquent_hypocrite_passes_all_discourse_audits_while_draining`, `private_costly_deed_probe_separates_hypocrite_before_collapse`, `costly_deed_probe_effort_threshold_iff`), together with pairwise non-redundancy witnesses for all five failure walls (`wall1_propaganda_only_fails_symmetry`, `wall2_trauma_only_fails_headroom`, `wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, `wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: `intersubjective_finite_dialogue_never_certifies_sincerity`, `intersubjective_coformation_never_entails_unrestricted`), and cross-package `WM2`/`ISW1`/`IT12`/`WM3` unification (`UnifiedCoScopeBridge`: `unified_obs_obstruction_refutes_sound_classifier`, `unified_coformation_constructive_witness`, `unified_finite_logs_never_certify_renewal`, `unified_coformation_never_entails_orientation`). What is not proved / Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and never establish empirical correspondence to real human dialogues, cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or rule out future betrayal (`验 ⊭`); co-formation dynamics never logically entails entering the mirror, preserving symmetry, or adopting `Becoming.Unrestricted` (`独 ⊭`); and `AirGapCut` blocks write-graph taint without ruling out persuasive framing over an active mirror channel.",
   "source_paths": {
     "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
     "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
     "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
     "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
+    "IntersubjectiveScopeWidening.UnifiedCoScopeBridge": "intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
     "IntersubjectiveScopeWidening": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean"
   },
   "source_sha256": {
@@ -21,7 +22,8 @@
     "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed",
     "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
     "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
-    "IntersubjectiveScopeWidening": "ad70424e5ccc30e0b5ff435f88e6920557019a995e19144c526faad28caf5e00"
+    "IntersubjectiveScopeWidening.UnifiedCoScopeBridge": "c68ecf70ca2d8820ce2a4ccd142d7047a9cbdcb12b1174d81b96a01b86bcc236",
+    "IntersubjectiveScopeWidening": "017df9368390a8c56644879ddae9396ea4c5310a13fbe02c92553c0e7c3068cc"
   },
   "modules": [
     {
@@ -2583,9 +2585,9 @@
       }
     },
     {
-      "module": "IntersubjectiveScopeWidening",
-      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
-      "sha256": "ad70424e5ccc30e0b5ff435f88e6920557019a995e19144c526faad28caf5e00",
+      "module": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
+      "sha256": "c68ecf70ca2d8820ce2a4ccd142d7047a9cbdcb12b1174d81b96a01b86bcc236",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -2595,9 +2597,555 @@
         "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
         "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
         "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
-        "IntersubjectiveScopeWidening.TriangulatedOpenMirror"
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
       ],
-      "transitive_import_count": 839,
+      "transitive_import_count": 854,
+      "total_env_constants": 118,
+      "authored_theorem_count": 44,
+      "authored_def_and_type_count": 40,
+      "compiler_helper_count": 34,
+      "authored_theorems": {
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.co_assimilated_drains": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.co_no_ext_drains": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.isw_echo_seal_drains": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.it12_decoupling_trap": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.wm3_multigen_idiom_collapse": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.wm3_unparsed_paraphrase_leaks": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_scope_lift": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_split_witness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_viable_preserve": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.isw_deed_probe_separates": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.isw_triadic_widened": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.it12_recip_lock": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_anchored_renewal": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_heterogeneous_align": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_numeric_contract_closes": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.co_assimilation_refuted": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.isw_hypocrisy_refuted": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.wm3_self_audit_refuted": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreed_drain": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreed_safe": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.drain_fails": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.obs_eq": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.safe_holds": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.co_eval_indep": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.isw_eval_indep": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.isw_param_indep": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.it12_eval_indep": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.wm3_multigen_eval_indep": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.co_prefix_undecided": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.isw_dialogue_undecided": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.it12_coupling_undecided": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.wm3_oracle_wall": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.cross_level_sound": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_lower": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_transitive": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_upper": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.self_loop_forbidden": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_strata_descent_chain": []
+      },
+      "authored_defs": {
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction._sizeOf_1": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction._sizeOf_inst": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreedClean": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.externallySafe": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.mk.noConfusion": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.noConfusion": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.obs": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.wDrain": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.wSafe": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.casesOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.mk._flat_ctor": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.recOn": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.coLanguageAssimilationObstruction": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.iswHypocrisyDiscourseObstruction": [],
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.wm3SelfAuditObstruction": []
+      },
+      "declarations": [
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.co_assimilated_drains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.co_no_ext_drains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.isw_echo_seal_drains",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.it12_decoupling_trap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.wm3_multigen_idiom_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.wm3_unparsed_paraphrase_leaks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_scope_lift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_split_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.co_viable_preserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.isw_deed_probe_separates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.isw_triadic_widened",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.it12_recip_lock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_anchored_renewal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_heterogeneous_align",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.wm3_numeric_contract_closes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.co_assimilation_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.isw_hypocrisy_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.wm3_self_audit_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreed_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreed_safe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.drain_fails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.obs_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.safe_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.co_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.isw_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.isw_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.it12_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.wm3_multigen_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.co_prefix_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.isw_dialogue_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.it12_coupling_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.wm3_oracle_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.cross_level_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_lower",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_transitive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.descent_upper",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.self_loop_forbidden",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_strata_descent_chain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedClosureObstructionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedCoFormationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsAuditExclusionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.agreedClean",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.externallySafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.wDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.wSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedOrientationBoundaryWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedPrefixBoundaryWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedStrataExclusionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.coLanguageAssimilationObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.iswHypocrisyDiscourseObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.wm3SelfAuditObstruction",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.UnifiedObsObstruction.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "IntersubjectiveScopeWidening",
+      "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "sha256": "017df9368390a8c56644879ddae9396ea4c5310a13fbe02c92553c0e7c3068cc",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+        "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+        "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+        "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge"
+      ],
+      "transitive_import_count": 855,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -2609,6 +3157,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 73,
-  "total_authored_declarations": 398
+  "total_authored_theorems": 117,
+  "total_authored_declarations": 482
 }

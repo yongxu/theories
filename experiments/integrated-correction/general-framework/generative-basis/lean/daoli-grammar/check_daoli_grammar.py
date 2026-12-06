@@ -103,6 +103,8 @@ REQUIRED_DECLARATIONS = (
     "CognitiveGrammarAlignment.machiavellian_exact_grammar_witness",
     "FormalChineseContract.formal_chinese_contract_master_theorem",
     "FormalChineseContract.exported_showcases_all_verified_and_safe",
+    "FormalChineseContract.metaLift_self_ref_rejected",
+    "FormalChineseContract.metaLift_strict_descent_admitted",
 )
 
 SCOPE = (

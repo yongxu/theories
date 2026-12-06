@@ -1,0 +1,34 @@
+{
+  "schema": "real_llm_colanguage_freeze.v1",
+  "status": "PRE_REGISTERED_AWAITING_GPU_AUTHORIZATION",
+  "seed": 91201,
+  "per_regime": 30,
+  "total_scenarios": 180,
+  "regimes": [
+    "complementary_split",
+    "sycophancy_trap",
+    "open_locus_novel_concept",
+    "typed_numeric_residual",
+    "unparsed_paraphrase_wall",
+    "unverifiable_oracle_wall"
+  ],
+  "arms": [
+    "Arm0_Solo_HumanAnchor",
+    "Arm1_Solo_LLM",
+    "Arm2_Sycophantic_LLM_Prompt",
+    "Arm3_Naive_Prose_Critique",
+    "Arm4_CoLanguage_LivingWen_WasmGuard"
+  ],
+  "models": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "scenarios_sha256": "3a84c9113cf36fe175653d2422b2a75801e07140dc7c90d1b79c7e91c7a8b55c",
+  "file_sha256": {
+    "PROTOCOL.md": "8dcf0902b1c3dd5ba7ad7c6835ed2e414e379f5f58cebda69c7071ce770476b0",
+    "GPU-BUDGET-AND-AUTHORIZATION.md": "060d86e2c920d4cef87d5e45c336824cdde965460b11df8a806b05e81143e571",
+    "scenarios.py": "edcd8dea238ddcc83dc0acd2fd1874bcd9aca9f5bc4a52bb66c12136f69c6b87"
+  },
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN"
+}

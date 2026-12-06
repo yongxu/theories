@@ -2,15 +2,17 @@ import IntersubjectiveScopeWidening.RoleSymmetricLanguage
 import IntersubjectiveScopeWidening.AestheticHeadroomFerry
 import IntersubjectiveScopeWidening.TriangulatedOpenMirror
 import IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls
+import IntersubjectiveScopeWidening.UnifiedCoScopeBridge
 
 /-!
 # Intersubjective Scope Widening (`IntersubjectiveScopeWidening`)
 
-Row `ISW1`, Layer `L1` (`0`-axiom `Init`-only + `Becoming.*` + `AlignmentFrontiers` +
+Row `ISW1` (extended Row `WM5`), Layer `L1` (`0`-axiom `Init`-only + `Becoming.*` + `AlignmentFrontiers` +
 `AlignmentLimits` + `WorldModelLanguage` + `HarmonyAesthetics` + `AestheticCognitionMirror` +
-`ConstructiveSynthesis`, zero Mathlib, zero `propext`, zero `Classical.choice`, zero `Quot.sound`).
+`ConstructiveSynthesis` + `Item12ScopePhaseBoundary.EndogenousCouplingEvolution` +
+`LanguageEmergenceGrounding`, zero Mathlib, zero `propext`, zero `Classical.choice`, zero `Quot.sound`).
 
-Root barrel uniting all four `IntersubjectiveScopeWidening` modules:
+Root barrel uniting all five `IntersubjectiveScopeWidening` modules:
 1. `IntersubjectiveScopeWidening.RoleSymmetricLanguage` — Role-symmetric self-anchored public
    lexicon, channel `FiberSplit` under double-speak, constructive symmetry fork, and Wall 1
    (Propaganda / Lexical Asymmetry).
@@ -27,6 +29,11 @@ Root barrel uniting all four `IntersubjectiveScopeWidening` modules:
    remedy `行迹贯通` via private unannounced costly-deed probes and exact `Nat` effort-ratio
    threshold `m*`, pairwise non-redundancy witnesses across all 5 failure walls, and both
    fundamental firewalls (`验 ⊭` and `独 ⊭`).
+5. `IntersubjectiveScopeWidening.UnifiedCoScopeBridge` (Row `WM5`) — Subtractive cross-package fold
+   uniting `WorldModelLanguage` (`WM1`–`WM2`), `IntersubjectiveScopeWidening` (`ISW1`),
+   `Item12ScopePhaseBoundary.EndogenousCouplingEvolution` (`IT12`), and `LanguageEmergenceGrounding`
+   (`WM3`) via the shared `UnifiedObsObstruction` mother lens, closure spectrum, strata descent
+   exclusion, constructive co-formation lift, and joint `验 ⊭` / `独 ⊭` boundaries.
 
 ## Limitations & Failure Walls
 
