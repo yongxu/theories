@@ -193,6 +193,17 @@ class TestIntersubjectiveScopeWideningTampers(unittest.TestCase):
                     expected_theorems=frozenset({"onlyOne", "intersubjective_coformation_never_entails_unrestricted"}),
                 )
 
+    def test_14_rejects_unified_coscope_bridge_broken_or_unregistered_axiom(self) -> None:
+        bridge = checker.LEAN_ROOT / "intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean"
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            mutated = Path(td) / "UnifiedCoScopeBridgeTamper.lean"
+            mutated.write_text(
+                bridge.read_text(encoding="utf-8") + "\naxiom wm5_tamper_cheat : False\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*axiom"):
+                checker.scan_source(mutated, checker.CORE_FORBIDDEN_IMPORTS)
+
 
 if __name__ == "__main__":
     unittest.main()
