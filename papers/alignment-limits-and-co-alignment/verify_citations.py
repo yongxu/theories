@@ -90,6 +90,7 @@ def verify_citations(strict_lines: bool = True) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-strict-lines", action="store_true")
+    ap.add_argument("--gate", action="store_true", help="Collection gate mode (strict line & receipt verification)")
     args = ap.parse_args()
     res = verify_citations(strict_lines=not args.no_strict_lines)
     print(json.dumps(res, ensure_ascii=False, indent=2))

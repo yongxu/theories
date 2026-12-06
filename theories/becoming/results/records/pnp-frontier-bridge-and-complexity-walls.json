@@ -232,28 +232,28 @@
         "PnPFrontierBridge.pnp_complexity_invariants_never_entail_orientation",
         "PnPFrontierBridge.spatial_packing_never_entails_p_ne_np"
       ],
-      "sha256": "7a0ebc4b9467dcfe20b853479d76eacd6ae12b901f756e32e86f028d4f8a7ef5"
+      "sha256": "40fdb836df2deca233bb41fddc7c98dadd1103ab658361388418235d962a98b8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/HeadlineContracts.lean",
       "role": "integration",
-      "sha256": "8730d2e3db00a2f6cb22b36bab7d08a594683f65f947f75084e11d6654b1b09e"
+      "sha256": "c36034fd8e263aa57d2b7fab9441514e35ac25acbd6fb173db0c2230898252b2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "76a15e9e82272940bdc71c75453758c52f6c59d316b8d1953f126fc5455205f3"
+      "sha256": "e4c53beeb3414ed24e021c644e7b0a1506ce9d34f57ad83c0a78ea5824c7a4f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
       "role": "integration",
-      "sha256": "49babfd8da3dcb7110bcbd5e99f6007e84056a2f6eecb38d146932acf2df6a81"
+      "sha256": "3eddd2a303f6e1f8bdeb3fd4331e7b6bcd7824a4651315c5bcb3be4bbd16ac3d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py",
       "role": "provenance",
-      "sha256": "d80a9fccca197ddd192461710263ba575807411c0862b56410fd86203ec3d46c"
+      "sha256": "1367d2f1996df0d607c787ce8cc8ee82dbbd4560175aa1e2daf6e3d1314df284"
     }
   ],
   "proof_bindings": [
