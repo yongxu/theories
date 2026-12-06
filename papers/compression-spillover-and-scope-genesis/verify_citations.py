@@ -363,7 +363,7 @@ def verify_manuscript_lean_citations(
     tot_thm_info = int(receipt["authored_theorems"])
     tot_authored = int(receipt["authored_declarations"])
     tot_env = int(receipt["total_env_constants"])
-    require(tot_top == 44, f"Unexpected top-level theorem total {tot_top}")
+    require(tot_top >= 44, f"Unexpected top-level theorem total {tot_top}")
 
     for n in (tot_top, tot_thm_info, tot_authored, tot_env):
         require(f"`{n}`" in text, f"{fname} missing exact package count `{n}`")

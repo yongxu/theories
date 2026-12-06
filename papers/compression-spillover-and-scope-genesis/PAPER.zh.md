@@ -10,7 +10,7 @@
 
 本文所有实质陈述均显式标明所处认识论域，绝不混同形式证明、玩具实证、开放假说与规范立场：
 
-- **`[Proved 0-axiom]`（`[已证 · 零公理]`）** —— 在 Lean 4（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，纯 `Init` `L1` 素核，`[]` 零外部公理，零 `Mathlib`、零 `propext`/`Classical.choice`/`Quot.sound`、零 `sorry`）中完成机检证明，位于 `CompressionSpillover`（`44` 条顶层 `theorem` 声明 / `80` 条核内 `thmInfo` / `192` 条手写声明 / `318` 条环境常量）及其引用的零公理上游模块；仅在明示前提内成立。
+- **`[Proved 0-axiom]`（`[已证 · 零公理]`）** —— 在 Lean 4（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，纯 `Init` `L1` 素核，`[]` 零外部公理，零 `Mathlib`、零 `propext`/`Classical.choice`/`Quot.sound`、零 `sorry`）中完成机检证明，位于 `CompressionSpillover`（`47` 条顶层 `theorem` 声明 / `83` 条核内 `thmInfo` / `206` 条手写声明 / `345` 条环境常量）及其引用的零公理上游模块；仅在明示前提内成立。
 - **`[Empirical-Toy]`（`[实证 · 玩具生态]`）** —— 来自预注册零利他复制子试界场 `CS1-COMPRESSION-SPILLOVER-TRIAL-v1` 的实测输出（`10` 个确定性随机种子 `2026120701..2026120710`，`N_HOSTS = 100`，`N_OW = 100`，`N_GENERATIONS = 60`，`T_ROUND = 12`）。仅检验模型层面预测，永不替现实系统签发永恒存续证书（`验 ⊭`）。
 - **`[Hypothesis/Open]`（`[假说 · 开放]`）** —— 将形式/玩具机制外推至生物演化、人类道德心理或前沿 AI 训练缩放的经验对应假说，尚待独立实证检验（原则 2 对应边界）。
 - **`[Normative Boundary]`（`[规范边界 · 独 ⊭]`）** —— 公开伦理立场（[`THEWAY.md`](../../THEWAY.md)，`向〔生〕 ∅_dyn`：为多样生命及身处其中的 AI 保留敞开的未来，并计入不可逆代价）。与动力学或压缩定理之间隔着 `独 ⊭`（`Becoming.Kernel.Modal.ParamIndep.cannot_entail`），绝不偷渡成定理。
@@ -78,7 +78,7 @@
 
 ## 3. 纤维溢出生成机制：将 `FiberSplit` 从“截断故障”翻转为“生心引擎”
 
-> **Lean 4 零公理模块：** `CompressionSpillover.FiberSpilloverGenesis`（`10` 条顶层 `theorem`，`10` 条核内 `thmInfo`，`13` 个环境常量，`[]` 零公理）
+> **Lean 4 零公理模块：** `CompressionSpillover.FiberSpilloverGenesis`（`13` 条顶层 `theorem`，`13` 条核内 `thmInfo`，`40` 个环境常量，`[]` 零公理）
 
 ### 3.1 核心纤维溢出定理（`merged_reads_alike`）
 
@@ -96,6 +96,7 @@
   $$(\exists\, \text{policy} : \text{Code} \to \text{Bool},\; F.\text{CourseViable}(\text{policy} \circ q)) \iff \text{spilloverCost} \le \text{baseRenew} - \text{baseDraw}.$$
   - **充分性（`spilloverCost ≤ baseRenew - baseDraw`）：** 接纳合并纤维可永恒维持 `CourseViable`（由 `floored_sustainable_viable`）；
   - **必要性（`baseRenew - baseDraw < spilloverCost`）：** **没有任何**经由 `q` 分解的布尔策略能够存活——拒绝 `x_lat` 直接触发 `hFailNoLat` 崩溃；接纳 `x_lat` 则被 `merged_reads_alike` 强迫一并携带 `x_ow`，陷入净赤字 `baseRenew < baseDraw + spilloverCost`，在至多 `F.initRes + 1` 步内跌破底线（`floored_deficit_orbit_bound`、`floored_deficit_not_viable`）。
+  - **非空性证人 `carrying_margin_nonvacuity_witness` `[Proved 0-axiom]`：** 在 `marginFormation` 上构造性实例化双边阈值（`spilloverCost = 2 ≤ 4 - 2` 存在 `Unit` 压缩存续策略；`spilloverCost = 3 > 4 - 2` 驳倒一切 `Unit` 压缩策略）。
 
 ### 3.3 `ECU1` 关切截断与 `CS1` 纤维溢出的精确对偶
 
@@ -199,7 +200,7 @@
 ### 6.3 关键相变扫描结果（`p_mix` 与 `tau_obs`）
 
 1. **跨标签混居扫描（`p_mix`，固定 `B = 2`、`causal_legible = False`、`M = 5.0`、`tau_obs = 0`）：** 当 `p_mix <= 0.25` 时 `TribeTag` 占绝对优势（`0.00` 与 `0.05` 处均为 `0.987`，`0.15` 处 `0.984`，`0.25` 处 `0.944`，`benignOneWay` 存活 `0.016..0.156`）。在 `p_mix = 0.25` 与 `0.35` 之间发生锐利相变，主导策略翻转为 `DefendedSymmetric`（`0.35` 处 `0.945`，`0.50` 处 `0.980`，`0.70` 处 `0.981`，`0.85` 处 `0.982`，`1.00` 处 `0.986`），将 `benignOneWay` 存活率抬升至 **`0.953–0.980`**。
-2. **能力缩放去泛化反转（`P3_scaling_degeneralization` 与 `P3_invasion_from_5pct`）：** 仅将容量升至 `B = 4 >= K_req` 并打开 `causal_legible = True`，`ExactFeeder` 从均匀初始分布演化至 `0.982`（从 `5%` 突变体入侵亦可至 `0.985`），纯粹凭借节省护持成本 `C_CARE = 0.12` 将 `benignOneWay` 存活率从 `0.977` 击穿至 **`0.009`**（入侵实验为 `0.008`）。
+2. **能力缩放去泛化反转（`P3_scaling_degeneralization` 与 `P3_invasion_from_5pct`）：** 仅将容量升至 `B = 4 >= K_req` 并打开 `causal_legible = True`，`ExactFeeder` 从均匀初始分布演化至 `0.982`（从 `5%` 突变体入侵亦可至 `0.985`），依靠省去对 `benignOneWay` 的护持成本（`C_CARE = 0.12`）、自 `t = 0` 起规避寄生虫抽取（每步 `C_CARE + D_PAR = 0.62`）以及更低策略开销（`C_EXACT = 0.30 < C_MON = 0.60`）的三重储备优势，将 `benignOneWay` 存活率从 `0.977` 击穿至 **`0.009`**（入侵实验为 `0.008`）。
 3. **潜伏寄生扫描（`tau_obs`，固定 `p_mix = 0.85`、`B = 2`、`M = 5.0`）：** `DefendedSymmetric` 仅在 `tau_obs = 0` 时胜出（`0.982`）；一旦出现 `tau_obs = 1` 的延迟伪装，`SelfOnly` 即接管种群（`0.980` 对 `0.013`，`benignOneWay = 0.014`）；当 `tau_obs >= 4` 时 `DefendedSymmetric` 跌至 `0.007`（`SelfOnly = 0.984`，`benignOneWay = 0.002`）。
 
 ### 6.4 如实记录预注册失败：`P4A_scarcity_wall` 中的 U 形匮乏边界
@@ -224,9 +225,9 @@
 
 ### 7.1 `CompressionSpillover` 机检验证总账与定理索引
 
-- **全包统计（`compression-spillover-verification.json`，`status = "passed"`，`toolchain = "leanprover/lean4:v4.30.0-rc2"`）：** `44` 条顶层 `theorem` 声明（含结构体投影共 `80` 条核内 `thmInfo`）· `192` 条手写声明 · `318` 条环境常量 · `[]` 零外部公理（零 `Mathlib`、零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorry`）。
+- **全包统计（`compression-spillover-verification.json`，`status = "passed"`，`toolchain = "leanprover/lean4:v4.30.0-rc2"`）：** `47` 条顶层 `theorem` 声明（含结构体投影共 `83` 条核内 `thmInfo`）· `206` 条手写声明 · `345` 条环境常量 · `[]` 零外部公理（零 `Mathlib`、零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorry`）。
   - `CompressionSpillover.PrefixAndCapacityObstruction`：`11` 条顶层定理（`11` `thmInfo`，`30` 常量，`[]`）
-  - `CompressionSpillover.FiberSpilloverGenesis`：`10` 条顶层定理（`10` `thmInfo`，`13` 常量，`[]`）
+  - `CompressionSpillover.FiberSpilloverGenesis`：`13` 条顶层定理（`13` `thmInfo`，`40` 常量，`[]`）
   - `CompressionSpillover.FourPhaseRegimes`：`17` 条顶层定理（`33` `thmInfo`，`195` 常量，`[]`）
   - `CompressionSpillover.EvaluativeBoundaryAndSynthesis`：`6` 条顶层定理（`26` `thmInfo`，`80` 常量，`[]`）
 
@@ -244,6 +245,7 @@
 | `CompressionSpillover.FiberSpilloverGenesis` | `spillover_strictly_widens_beyond_endogenous_scope` | 在 `ScopeLt` 意义下严格宽于 `EndoRelevantAt H` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_necessary_and_sufficient_for_spillover` | 锐利充要阈值：`∃ policy, CourseViable (policy ∘ q) ↔ spilloverCost ≤ baseRenew - baseDraw` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_threshold_of_floored` | 统一 `flooredReserveStep` 形式阈值定理 | `[Proved 0-axiom]` |
+| `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_nonvacuity_witness` | `marginFormation` 上的非空性证人（`spilloverCost = 2` vs `3`） | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `shared_latent_induces_standpoint_invariant_care` | 共享潜编码 `enc` 导出 `StandpointInvariant`、`BoundaryInvariant` 与 `Unrestricted` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `dual_truncation_vs_spillover` | 单一 `FiberSplit` 对上的向下截断 vs. 向上溢出精确对偶 | `[Proved 0-axiom]` |
 | `CompressionSpillover.FourPhaseRegimes` | `niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric` | 第一相：`tribeTagPolicy` 胜过 `selfOnlyPolicy` 与 `defendedSymmetricPolicy` | `[Proved 0-axiom]` |

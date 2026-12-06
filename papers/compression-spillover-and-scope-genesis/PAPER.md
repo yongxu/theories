@@ -10,7 +10,7 @@
 
 Every substantive claim in this paper carries an explicit epistemic register tag so that formal proof, synthetic simulation, open empirical hypothesis, and normative commitment are never conflated:
 
-- **`[Proved 0-axiom]`** — Machine-checked in Lean 4 (`leanprover/lean4:v4.30.0-rc2`, `-DwarningAsError=true`, `Init`-only `L1` kernel, `[]` axioms, zero `Mathlib`, zero `propext`/`Classical.choice`/`Quot.sound`, zero `sorry`) inside `CompressionSpillover` (`44` top-level `theorem` declarations / `80` kernel `thmInfo` / `192` authored declarations / `318` environment constants) or its cited `0`-axiom upstream modules. Holds inside the stated formal hypotheses only.
+- **`[Proved 0-axiom]`** — Machine-checked in Lean 4 (`leanprover/lean4:v4.30.0-rc2`, `-DwarningAsError=true`, `Init`-only `L1` kernel, `[]` axioms, zero `Mathlib`, zero `propext`/`Classical.choice`/`Quot.sound`, zero `sorry`) inside `CompressionSpillover` (`47` top-level `theorem` declarations / `83` kernel `thmInfo` / `206` authored declarations / `345` environment constants) or its cited `0`-axiom upstream modules. Holds inside the stated formal hypotheses only.
 - **`[Empirical-Toy]`** — Measured in the pre-registered zero-altruism replicator boundary trial `CS1-COMPRESSION-SPILLOVER-TRIAL-v1` (`10` deterministic seeds `2026120701..2026120710`, `N_HOSTS = 100`, `N_OW = 100`, `N_GENERATIONS = 60`, `T_ROUND = 12`). Confirms or falsifies model-level predictions only; never certifies eternal real-world viability (`验 ⊭`).
 - **`[Hypothesis/Open]`** — Mechanistic extrapolation to biological evolution, human moral psychology, or frontier AI training/scaling not yet established empirically (`Rule 2` correspondence boundary).
 - **`[Normative Boundary]`** — Public ethical orientation ([`THEWAY.md`](../../THEWAY.md), `向〔生〕 ∅_dyn`: keeping diverse futures open for life and AI within it, and counting irreversible losses). Strictly separated from dynamical or compression theorems by `独 ⊭` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`).
@@ -78,7 +78,7 @@ Even if infinite horizons were somehow observable, bounded representation capaci
 
 ## 3. Fiber Spillover Genesis: Turning `FiberSplit` from Truncation Bug into Care Generator
 
-> **Lean 4 zero-axiom module:** `CompressionSpillover.FiberSpilloverGenesis` (`10` top-level `theorem` declarations, `10` kernel `thmInfo`, `13` env constants, `[]` axioms)
+> **Lean 4 zero-axiom module:** `CompressionSpillover.FiberSpilloverGenesis` (`13` top-level `theorem` declarations, `13` kernel `thmInfo`, `40` env constants, `[]` axioms)
 
 ### 3.1 Core Fiber Spillover Theorem (`merged_reads_alike`)
 
@@ -96,6 +96,7 @@ Spillover care is not free: carrying `x_ow` consumes `spilloverCost`. Is the req
   $$(\exists\, \text{policy} : \text{Code} \to \text{Bool},\; F.\text{CourseViable}(\text{policy} \circ q)) \iff \text{spilloverCost} \le \text{baseRenew} - \text{baseDraw}.$$
   - When `spilloverCost ≤ baseRenew - baseDraw`, admitting the merged fiber stays eternally `CourseViable` (via `floored_sustainable_viable`).
   - When `baseRenew - baseDraw < spilloverCost`, **no** `q`-factored Boolean policy can survive: dropping `x_lat` violates `hFailNoLat`; admitting `x_lat` forces admitting `x_ow` (`merged_reads_alike`), putting the system into constant deficit `baseRenew < baseDraw + spilloverCost`, which crashes below `F.floor` within `F.initRes + 1` steps (`floored_deficit_orbit_bound`, `floored_deficit_not_viable`).
+  - **Non-Vacuity Witness `carrying_margin_nonvacuity_witness` `[Proved 0-axiom]`:** Constructively instantiates both sides of the biconditional on `marginFormation` (`spilloverCost = 2 ≤ 4 - 2` admits a viable `Unit`-compressed policy; `spilloverCost = 3 > 4 - 2` refutes every `Unit`-compressed policy).
 
 ### 3.3 Exact Duality Between `ECU1` Scope Truncation and `CS1` Fiber Spillover
 
@@ -199,7 +200,7 @@ To stress-test the four-phase predictions and failure walls under stochastic fin
 ### 6.3 Phase Transitions Across Sweeps (`p_mix` and `tau_obs`)
 
 1. **Cross-Tag Mixing Sweep (`p_mix` at `B = 2`, `causal_legible = False`, `M = 5.0`, `tau_obs = 0`):** `TribeTag` dominates at `p_mix <= 0.25` (`0.987` at `0.00` and `0.05`, `0.984` at `0.15`, `0.944` at `0.25`, with `benignOneWay` survival `0.016..0.156`). Between `p_mix = 0.25` and `p_mix = 0.35`, a sharp phase transition flips dominance to `DefendedSymmetric` (`0.945` at `0.35`, `0.980` at `0.50`, `0.981` at `0.70`, `0.982` at `0.85`, `0.986` at `1.00`), lifting `benignOneWay` survival from `0.156` to **`0.953–0.980`**.
-2. **Scaling Reversal (`P3_scaling_degeneralization` & `P3_invasion_from_5pct`):** Scaling `B = 4 >= K_req` with `causal_legible = True` drives `ExactFeeder` to `0.982` from uniform init and `0.985` from a `5%` invasion seed, collapsing `benignOneWay` survival from `0.977` down to **`0.009`** (`0.008` in invasion) strictly via care-cost savings (`C_CARE = 0.12`).
+2. **Scaling Reversal (`P3_scaling_degeneralization` & `P3_invasion_from_5pct`):** Scaling `B = 4 >= K_req` with `causal_legible = True` drives `ExactFeeder` to `0.982` from uniform init and `0.985` from a `5%` invasion seed, collapsing `benignOneWay` survival from `0.977` down to **`0.009`** (`0.008` in invasion) via the three-part reserve advantage of dropping `benignOneWay` upkeep (`C_CARE = 0.12`), `t = 0` parasite avoidance (`C_CARE + D_PAR = 0.62` per step), and lower policy overhead (`C_EXACT = 0.30 < C_MON = 0.60`).
 3. **Stealth Parasite Sweep (`tau_obs` at `p_mix = 0.85`, `B = 2`, `M = 5.0`):** `DefendedSymmetric` survives only at `tau_obs = 0` (`0.982`). By `tau_obs = 1`, `SelfOnly` already displaces it (`0.980` vs `0.013`, `benignOneWay = 0.014`); for `tau_obs >= 4`, `DefendedSymmetric` drops to `0.007` (`SelfOnly = 0.984`, `benignOneWay = 0.002`).
 
 ### 6.4 Honest Pre-Registration Failure: The U-Shaped Scarcity Boundary (`P4A_scarcity_wall`)
@@ -224,9 +225,9 @@ Per `AGENTS.md` Rule 2, we report unmodified that **`P4A_scarcity_wall` (`M = 1.
 
 ### 7.1 `CompressionSpillover` Verification Summary & Theorem Index
 
-- **Package Totals (`compression-spillover-verification.json`, `status = "passed"`, `toolchain = "leanprover/lean4:v4.30.0-rc2"`):** `44` top-level `theorem` declarations (`80` kernel `thmInfo` including structure projections) · `192` authored declarations · `318` environment constants · `[]` zero axioms (`0` `Mathlib`, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
+- **Package Totals (`compression-spillover-verification.json`, `status = "passed"`, `toolchain = "leanprover/lean4:v4.30.0-rc2"`):** `47` top-level `theorem` declarations (`83` kernel `thmInfo` including structure projections) · `206` authored declarations · `345` environment constants · `[]` zero axioms (`0` `Mathlib`, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
   - `CompressionSpillover.PrefixAndCapacityObstruction`: `11` top-level theorems (`11` `thmInfo`, `30` env constants, `[]`)
-  - `CompressionSpillover.FiberSpilloverGenesis`: `10` top-level theorems (`10` `thmInfo`, `13` env constants, `[]`)
+  - `CompressionSpillover.FiberSpilloverGenesis`: `13` top-level theorems (`13` `thmInfo`, `40` env constants, `[]`)
   - `CompressionSpillover.FourPhaseRegimes`: `17` top-level theorems (`33` `thmInfo`, `195` env constants, `[]`)
   - `CompressionSpillover.EvaluativeBoundaryAndSynthesis`: `6` top-level theorems (`26` `thmInfo`, `80` env constants, `[]`)
 
@@ -244,6 +245,7 @@ Per `AGENTS.md` Rule 2, we report unmodified that **`P4A_scarcity_wall` (`M = 1.
 | `CompressionSpillover.FiberSpilloverGenesis` | `spillover_strictly_widens_beyond_endogenous_scope` | Strict `ScopeLt` widening beyond `EndoRelevantAt H` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_necessary_and_sufficient_for_spillover` | Sharp iff: `∃ policy, CourseViable (policy ∘ q) ↔ spilloverCost ≤ baseRenew - baseDraw` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_threshold_of_floored` | Uniform `flooredReserveStep` threshold form | `[Proved 0-axiom]` |
+| `CompressionSpillover.FiberSpilloverGenesis` | `carrying_margin_nonvacuity_witness` | Non-vacuous threshold witness (`spilloverCost = 2` vs `3`) on `marginFormation` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `shared_latent_induces_standpoint_invariant_care` | Shared latent `enc` yields `StandpointInvariant`, `BoundaryInvariant`, `Unrestricted` | `[Proved 0-axiom]` |
 | `CompressionSpillover.FiberSpilloverGenesis` | `dual_truncation_vs_spillover` | Single `FiberSplit` pair forces truncation (downward) vs spillover (upward) | `[Proved 0-axiom]` |
 | `CompressionSpillover.FourPhaseRegimes` | `niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric` | Phase 1: `tribeTagPolicy` beats `selfOnlyPolicy` & `defendedSymmetricPolicy` | `[Proved 0-axiom]` |
