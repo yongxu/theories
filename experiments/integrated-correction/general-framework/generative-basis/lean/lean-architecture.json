@@ -270,7 +270,8 @@
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
         "AlignmentLimits",
-        "BipolarOpenTower"
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -332,7 +333,8 @@
         "ContinuousConceptEmergence",
         "WorldModelLanguage",
         "AlignmentLimits",
-        "BipolarOpenTower"
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous"
       ],
       "compat_alias_modules": []
     }

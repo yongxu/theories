@@ -1596,6 +1596,20 @@
       "receipt": "epistemic-concern-unification/epistemic-concern-unification-verification.json",
       "checker": "epistemic-concern-unification/check_epistemic_concern_unification.py",
       "tamper_test": "epistemic-concern-unification/test_epistemic_concern_unification_tampers.py"
+    },
+    {
+      "module": "BipolarOpenTowerContinuous",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "continuous-and-quantum-bipolar-open-tower-operational-seat-tube-continuous-four-wall-cone-and-lossless-symmetry-limit",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+      "receipt": "bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "checker": "bipolar-open-tower-continuous/check_bipolar_open_tower_continuous.py",
+      "tamper_test": "bipolar-open-tower-continuous/test_bipolar_open_tower_continuous_tampers.py"
     }
   ]
 }
