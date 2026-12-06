@@ -1,8 +1,12 @@
-# 见道全句中文语义编译器收敛路线图（`PRC8 v2` → `PRC9 v7` & `v8+` Convergence Roadmap）
+# 见道全句中文语义编译器收敛路线图（`PRC8 v2` → `PRC9` → `PRC10` & `PRC11` Convergence Roadmap）
 
-> **收敛状态（`PRC9 v7`）**：`v2`（`d9b8e71955`）、`v3`（`9dd4eea06e`）、`v4`（`b4257dd64b`）、`v5`（`8e57c04446`）与 `v6`（`M5.4` + `M5.5`）已收束。当前 `PRC9` 深入推进 `v7` 深度统一（`Stage v7a` 已落 `e0ba2554b0` / `refs/salvage/prc9-v7a-20261206` 并通过 Gate 1 & Gate 2 复核；`Stage v7b` 正在交付 `daoli-cgg` Op `14`、`zh-judge --verify-kernel` 与离线 IDE v2 `Op 14`），随后推进有界 `v8+` 第一波（`试界场`、多步组合与原生降维探索）。`v7b` 与 `v8+` 的完整实测台账在各阶段 Gate 通过后记入第二节；本页绝不预记任何未实测数字。真人冷读盲评仍诚实保持 **`awaiting_human_run`**（见第五节第 5 条）。
+> **收敛状态（`PRC9` 已结项 · `PRC10` Checkpoint B + Track 2B 已落地 · `PRC11` Wave 1 在途）**：
+> 1. **`PRC9` 已完结闭环**（`_process/board/closed/PRC9.md`，`HC-TRAIN-58/59/60`：`e0ba2554b07a` / `d2ca24a64f` / `7a2fb294de87`）：`v7a`、`v7b` 与有界 `v8+` 第一波（`19/19` 试界场 [`boundary_trials.py`](boundary_trials.py)、多步组合 [`trajectory_composer.py`](trajectory_composer.py)、Rust [`trajectory_ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs)、[`V8-NATIVE-LOWERING-DESIGN.md`](V8-NATIVE-LOWERING-DESIGN.md)、[`human_eval_harness.py`](human_eval_harness.py) 与 [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json)）均已落入 `main`；结项台账 `148/148` + `24/24` Python、`54/54` Cargo、`16/16` 非 Lean WASM 段、独立审计 `4d71e334` PASS。
+> 2. **`PRC10` Checkpoint B 与 Track 2B 已落地 `main`**（`_process/board/rows/PRC10.md`，`HC-TRAIN-81` `@ 4828a95945f4` 与 `HC-TRAIN-86` `@ 684a21849627`，跨模型三轮审阅 `Fable 5.2` + `audit-opus` Consultation #3 `CLEAN [approved-for-seal]`）：交付 [`FIBER-CHART-SPEC.md`](FIBER-CHART-SPEC.md) + `Op 15` Fiber-Chart（`157` 例黄金/对抗样本）、`spec/` SSOT + `daoli-spec`、[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs) 持久宿主、冻结升级的 `daoli-kernel` v1.1（`178,251 B`）、`Op 14` 独立目标加固与 `Rule 4` 旧解析器退役；Track 2A+2C 由 `07e09017` 并行完成并入队 `HC-TRAIN-94`。
+> 3. **`PRC11` 已在 `Wave 1` 活跃推进**（7 Dec，`_process/board/rows/PRC11.md`）。
+> 4. **真人冷读盲评诚实保持 `awaiting_human_run`**（`completed_sessions: 0`，`fabricated_data: false`，见第五节第 3 条）。
 
-> **定位**：以 [`daoli/canonical_lexicon.py`](../canonical_lexicon.py) 为单一权威词脊、[`daoli/semantic_compiler/`](.)（`algebra.py` · `verb_schemas.py` · `lexicon.py` · `parser.py` · `situation.py`（`UnfoldingState` + `Coupling`）· `evaluator.py` · `bridge_target_b.py` · `bridge_zh_grammar.py` · `bridge_cgg.py` · `cli.py`）作为统一全句中文前端与内生因果展开引擎，收敛 `zh_grammar.py` 与词库碎片，接通 `daoli-cgg` Op `12/13/14`、`daoli-elab` 三表层与 `daoli/lsp.py` `0.2.0`，并严格遵守：**`EXACT_LEAN=0`、零改动冻结 `daoli-kernel`（`155,753 B`）、零新增横向 Lean 包、`验 ⊭`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）、`独 ⊭`（`S3`/`U` 零锚点）、求值器零非 docstring CJK 与零 `_collect_text`**。
+> **定位**：以 [`daoli/canonical_lexicon.py`](../canonical_lexicon.py) 为单一权威词脊、[`spec/daoli_lexicon.json`](../../spec/daoli_lexicon.json) 等 `spec/` 为单一真相源（SSOT）、[`daoli/semantic_compiler/`](.)（`algebra.py` · `verb_schemas.py` · `lexicon.py` · `parser.py`（无状态 `Op 15` 水化器）· `situation.py`（`UnfoldingState` + `Coupling`）· `evaluator.py` · `bridge_target_b.py` · `bridge_zh_grammar.py` · `bridge_cgg.py` · `cli.py`）作为统一全句中文前端与内生因果展开引擎，接通 `daoli-cgg` Op `12/13/14/15`、[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs)、`daoli-elab` 三表层与 `daoli/lsp.py` `0.2.0`，并严格遵守：**`EXACT_LEAN=0`、零改动冻结 `daoli-kernel` v1.1（`178,251 B`）、零新增横向 Lean 包、`验 ⊭`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）、`独 ⊭`（`S3`/`U` 零锚点）、求值器零非 docstring CJK 与零 `_collect_text`**。
 
 ---
 
@@ -75,11 +79,11 @@
 
 ---
 
-## 一·补五、`PRC9 v7` 深度统一（`Stage v7a` 已落，提交 `e0ba2554b0`；`Stage v7b` 在建）
+## 一·补五、`PRC9` 已完结闭环（`v7a` `e0ba2554b07a` · `v7b` `d2ca24a64f` · 有界 `v8+` 第一波 `7a2fb294de87`）
 
-源码层面的结构说明见 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 第十节。
+源码层面的结构说明见 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 第十节，结项台账归档于 `_process/board/closed/PRC9.md`。
 
-### `Stage v7a`（支柱一、三、四 — 已通过 Gate 1 & Gate 2 复核）
+### `Stage v7a`（支柱一、三、四 — 已落地 `HC-TRAIN-58` `@ e0ba2554b07a`）
 
 | 里程碑 | 内容 | 状态 |
 | :--- | :--- | :--- |
@@ -89,13 +93,30 @@
 | **`M7a-4`：三表层 100% 骨架对齐** | [`daoli-elab/src/surface.rs`](../../daoli-wasm/crates/daoli-elab/src/surface.rs) 补齐全部 14 个中文骨架词（`daoli-goal` 零改动）；[`run_all.mjs`](../../daoli-wasm/tests/run_all.mjs) 第 22 段加 `"cgg"` 标签；[`test_elab_wasm.mjs`](../../daoli-wasm/tests/test_elab_wasm.mjs) 与 [`test_web_ide_v1.mjs`](../../daoli-wasm/tests/test_web_ide_v1.mjs) 独立验证 `文` / `中文骨架` / `EN ASCII` 三表层往返 | **已落地**（`v7a` Gate 1 实测通过） |
 | **`M7a-5`：`daoli/lsp.py` `0.2.0` 与 VS Code** | [`daoli/lsp.py`](../lsp.py) 升至 `0.2.0`（保留全部 13 个 `__all__` 导出）：读取 `initializationOptions.school` / `DAOLI_SCHOOL`、支持 `workspace/didChangeConfiguration` 动态流派切换与重诊断、悬停含流派与 `Op 13` 摘要、新增 `daoli/verifyKernel` 光标内核核验；接入 [`tools/vscode-daoli/`](../../tools/vscode-daoli/extension.js)；新增 `test_lsp_v020.py` | **已落地**（`v7a` Gate 1 实测通过） |
 
-### `Stage v7b`（支柱二：`Op 14` + `zh-judge --verify-kernel` + IDE v2 `Op 14` — 本阶段交付）
+### `Stage v7b`（支柱二：`Op 14` + `zh-judge --verify-kernel` + IDE v2 `Op 14` — 已落地 `HC-TRAIN-59` `@ d2ca24a64f`）
 
 | 里程碑 | 内容 | 状态 |
 | :--- | :--- | :--- |
-| **`M7b-1`：`daoli-cgg` Op `14`** | [`unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) + `lib.rs` 注册 `Op 14`（`execute_verb_transition_cert_op`），复用 `cgg_prelude_decls` `1..=34` + `id >= 100` 在冻结 `daoli-kernel` 内核证明 `thm_unfolding_step`、`thm_uncoupled_invariance`、`thm_conditional_non_disturbance`（反冲伪称零反冲 → `REJECTED_BACKACTION_PRESENT`）、`thm_open_future_or_capture`（`QNode.rec` 分案破解有环 `AG EF` 与 `CONST_CLOSED` `自盲吸锁`），并执行 FW2 / Rule 2 / `[U]` / Wall 4 `WALL_UNDECIDABLE_DELEGATE` | 已完成局部实测（`cgg_suite` `25/25` + `op14_kernel_proofs` `5/5`，`daoli_cgg_wasm.wasm` `1,029,099 B`）；整段 Gate 待 `v7b` 终检 |
-| **`M7b-2`：Python Oracle、CLI 与 LSP 衔接** | [`bridge_cgg.py`](bridge_cgg.py) 新增 `CGG_VERB_TRANSITION_OP = 14`、`OP14_THEOREM_TARGETS`、`oracle_verify_verb_transition_op14`、`unfolding_trajectory_to_cgg_spec`、`verify_verb_transition_via_cgg_wasm` 与 `differential_check_verb_transition_wasm`；[`bridge_target_b.py`](bridge_target_b.py) 新增 `inspect_unfolding_couplings` / `situation_to_unfolding_trajectory` / `export_unfolding_correspondence`；`daoli/wasm_dispatch.py` 新增 `call_cgg_verb_transition_cert`；打通 `daoli zh-judge --verify-kernel`（`--trajectory` / `--export-lean` / `--claim-non-disturbance`）与 `daoli zh-verify-transition`；[`daoli/lsp.py`](../lsp.py) 悬停（`SentenceAnalysis.op14_summary`）与 `daoli/verifyKernel` 接入 `Op 14`；新增 `test_op14_bridge_and_cli.py`（`wall3_census.json` 待 Gate 前统一刷新） | 已完成局部实测（`126/126` + `24/24`）；整段 Gate 待 `v7b` 终检 |
-| **`M7b-3`：离线 IDE v2 `Op 14` 与文档** | [`daoli-wasm/web/`](../../daoli-wasm/web/)（`worker.mjs`、`app.mjs`、`examples.mjs`、`viz.mjs`）接入 `Op 14` 四定理、0-公理 Lean 4 文本渲染/复制/下载、`UnfoldingState` 局域与耦合反冲 SVG、`QNode` 轨迹/吸锁 SVG 及 3 个可直证 `中文骨架` 示例；[`test_web_ide_v1.mjs`](../../daoli-wasm/tests/test_web_ide_v1.mjs) 增补 `Op 14` + `viz.mjs` DOM/SVG E2E 断言；更新本架构与路线图文档 | 已完成局部实测（`run_all.mjs --only cgg,22` `6/6`）；整段 Gate 待 `v7b` 终检 |
+| **`M7b-1`：`daoli-cgg` Op `14`** | [`unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) + `lib.rs` 注册 `Op 14`（`execute_verb_transition_cert_op`），复用 `cgg_prelude_decls` `1..=34` + `id >= 100` 在冻结 `daoli-kernel`（彼时 v1.0 `155,753 B`）证明 `thm_unfolding_step`、`thm_uncoupled_invariance`、`thm_conditional_non_disturbance`、`thm_open_future_or_capture`，并执行 FW2 / Rule 2 / `[U]` / Wall 4 | **已落地闭环**（`HC-TRAIN-59`） |
+| **`M7b-2`：Python Oracle、CLI 与 LSP 衔接** | [`bridge_cgg.py`](bridge_cgg.py)、[`bridge_target_b.py`](bridge_target_b.py)、`daoli/wasm_dispatch.py`、`daoli zh-judge --verify-kernel`、`daoli zh-verify-transition`、[`daoli/lsp.py`](../lsp.py) `Op 14` 悬停与 `daoli/verifyKernel`、`test_op14_bridge_and_cli.py` | **已落地闭环**（`HC-TRAIN-59`） |
+| **`M7b-3`：离线 IDE v2 `Op 14` 与文档** | [`daoli-wasm/web/`](../../daoli-wasm/web/) 接入 `Op 14` 四定理、0-公理 Lean 4 导出与 SVG 可视化；[`test_web_ide_v1.mjs`](../../daoli-wasm/tests/test_web_ide_v1.mjs) 增补 E2E 断言；更新架构与路线图 | **已落地闭环**（`HC-TRAIN-59`） |
+
+### 有界 `v8+` 第一波（已落地 `HC-TRAIN-60` `@ 7a2fb294de87`）
+
+- 交付 [`boundary_trials.py`](boundary_trials.py)（`19/19` 试界场，`NEVER_CERTIFIED_BY_FINITE_LOGS`）、多步组合 [`trajectory_composer.py`](trajectory_composer.py)、Rust [`trajectory_ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs)、[`V8-NATIVE-LOWERING-DESIGN.md`](V8-NATIVE-LOWERING-DESIGN.md)、[`human_eval_harness.py`](human_eval_harness.py) 与盲评清单 [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json)（严格保持 `awaiting_human_run`）。
+
+---
+
+## 一·补六、`PRC10` 统一文核（Checkpoint B + Track 2B 已落地）与 `PRC11` 接棒
+
+源码层面的结构说明见 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 第十一节。
+
+| 阶段 / 轨道 | 内容 | 状态 |
+| :--- | :--- | :--- |
+| **`PRC10` Checkpoint B**（`HC-TRAIN-81` `@ 4828a95945f4`） | Phase 0 [`FIBER-CHART-SPEC.md`](FIBER-CHART-SPEC.md) + [`fiber_chart_157.json`](../../daoli-wasm/cgg/tests/fiber_chart_157.json)（`157` 例，SHA-256 `474993dc...`）；[`spec/`](../../spec/daoli_lexicon.json) SSOT + [`daoli_spec_gen.py`](../../tools/daoli_spec_gen.py) `--check` + `daoli-spec`（Band 0/1/2）；[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs) + [`wasm_client.py`](../wasm_client.py) 持久宿主；冻结 `daoli-kernel` 升级至 **v1.1（`178,251 B`）** | **已落地 `main`** |
+| **`PRC10` Track 2B**（`HC-TRAIN-86` `@ 684a21849627`） | `Op 15` SPPF 四态四律引擎（[`fiber_chart/mod.rs`](../../daoli-wasm/cgg/daoli-cgg/src/fiber_chart/mod.rs)）；[`parser.py`](parser.py) 重构为无状态 `Op 15` WASM 客户端与 AST 水化器；`Op 14` 独立目标加固（`build_independent_goal_bundle` / `verify_cert_against_goal_bytes`）；`Rule 4` 减法切流（[`unified_compiler.py`](../unified_compiler.py) 走 `daoli_cgg_wasm`，退役 `cgg_reference.py` 等至 `refs/salvage/prc10-retired-parsers-20261206`）；重编 `daoli_cgg_wasm.wasm`（`1,306,054 B`） | **已落地 `main`**（`audit-opus` Consultation #3 `CLEAN [approved-for-seal]`） |
+| **`PRC10` Track 2A+2C**（`07e09017`） | `DaoliDSL` `MetadataExt`/中文战术、带外 `Lean -> DCERT` 普查（`tools/lean_to_dcert/`）、VS Code `0.3.0` `.wen` 侧伴、对齐信号总线（`daoli/alignment_bus.py`）与离线 IDE v2 `[op15_live]` | **已完成并入队 `HC-TRAIN-94`** |
+| **`PRC11` Wave 1**（`_process/board/rows/PRC11.md`） | Living Wen `OPEN_LOCUS` 交互式 `OverlayLexicon` 与 LSP `codeAction`、`Op 14` 真实 `support_flows`/`fiber_map`/分支分离证成、`daoli_core_wasm` `op 7` 统一步进器退役 `prc_runtime.py`、生产 WASM 矩阵与 `Dump.lean` 覆盖闭环 | **Wave 1 活跃推进中**（7 Dec） |
 
 ---
 
@@ -135,7 +156,15 @@
 | `run_all.mjs --only cgg,22` 与全非 Lean 集 `--only 1,2,2b,3,5,7,8,9,12,14,17,18,20,21,21b,22` | `6` 段 / `16` 段 | **`6/6 PASS`**；**`16/16 PASS`**（`Stage 12` 84/84，`Stage 22` IDE v1+v2 & 3 表层全通） |
 | CLI 实测（`zh-compile --verify-kernel` / `zh-judge --situation ai_healthy`）与 `node --check tools/vscode-daoli/extension.js` | `3` 项 | **全部 `exit 0`**（`KERNEL_VERIFIED`、`UNDECIDED` 依然未知、`NEVER_CERTIFIED_BY_FINITE_LOGS`） |
 
-> 注：`Stage v7b` 各子通道当前已实测：`daoli/semantic_compiler/tests` `126/126`（含 `test_op14_bridge_and_cli.py` `9/9`）与 `test_zh_grammar.py` `24/24`（`M7b-2`）、`cgg_suite` `25/25` + `op14_kernel_proofs` `5/5` + `daoli_cgg_wasm.wasm` `1,029,099 B`（`M7b-1`）、`run_all.mjs --only cgg,22` `6/6`（`M7b-3`）。完整 `v7b` Gate（含全非 Lean `run_all.mjs`、统一 `wall3_census.json` `--fixed-point` 复核）与 `v8+` 第一波的最终数字待阶段 Gate 实测后补入。
+> **`PRC9` 结项完整台账**（引自 `_process/board/closed/PRC9.md`，`HC-TRAIN-58/59/60`）：`148/148` `daoli/semantic_compiler/tests` + `24/24` `test_zh_grammar.py`、`54/54` locked Cargo（`daoli-cgg` + `daoli-elab`）、`16/16` 非 Lean WASM 段、`19/19` Boundary Trials（`NEVER_CERTIFIED_BY_FINITE_LOGS`）、冷读独立审计 `4d71e334` 全通；结项时 `daoli_kernel_wasm.wasm`（v1.0 `155,753 B`，SHA-256 `ed668410...`）未改动。
+>
+> **`PRC10` Checkpoint B & Track 2B 落地审计台账**（引自 `_process/board/rows/PRC10.md`，`HC-TRAIN-81` `@ 4828a95945f4` + `HC-TRAIN-86` `@ 684a21849627`）：`Op 15` 覆盖 `157/157` 黄金用例 + `256` 捕获上界 + Consultation #3 触发矩阵（`< 50 ms`）；`Op 14` 新增 `7/7` 负向篡改/掉包/伪造 `Eq.refl` 测试；[`dcert_referee.py`](../../daoli-wasm/referee-py/dcert_referee.py) 在 `wasm32` 上对齐 `516/519` L0 定理 + `774/774` 定义；`wen-stage2.wasm == wen-stage3.wasm == 92,012 B`；跨模型三轮审阅（`Fable 5.2` + `audit-opus` Consultation #3 `CLEAN [approved-for-seal]`）通过。
+>
+> **当前 worktree（`main @ d08441d77b` 分支）实跑复核台账**（`EXACT_LEAN=0`）：
+> - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s daoli/semantic_compiler/tests`：**`155/155 OK`**（`7.659s`，`0` skipped）；
+> - `daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm`：**`178,251 B`**（SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`）；
+> - `daoli-wasm/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm`：**`1,306,054 B`**（SHA-256 `77b1fa02a85b29f9771a23714c924d183e20ba1a33fa9beef34662f1aaf5e592`）；
+> - `daoli-wasm/cgg/tests/fiber_chart_157.json`：**`3,377,474 B`**（SHA-256 `474993dcd773c60eda346d9d7fda08d25abcfd491b0198cf1045e1869ec8c15d`）。
 
 `v2` 的 19 项覆盖以下验证面：
 
@@ -179,19 +208,19 @@
 
 | 遗留层 | 现存核心文件与符号 | 当前状态 | 收敛分工与演进方向 |
 | :--- | :--- | :--- | :--- |
-| **1. `daoli-cgg`（Rust/WASM）** | `daoli-wasm/cgg/daoli-cgg/src/{surface.rs,ir.rs,lower_ucic.rs,wire_v1.rs,unfolding_cert.rs}` | **23 个组合子已换为互异 μCIC 项（`edbd2d5ab8`）；`v4` Op `12`、`v5` Op `13`、`v6` IDE `语` 标签；`v7b` 新增 `unfolding_cert.rs` Op `14` 将四条见道动力学定理直接编译入 `daoli-kernel`** | `bridge_cgg.py` 产出 `cgg-wall3-v1` 线格式、`VerbSchema` 规格与 `UnfoldingState` 轨迹束；`wire_v1.rs`（Op `12/13`）与 `unfolding_cert.rs`（Op `14`）重判 FW2 / Rule 2 / `[U]` / Wall 4，再由冻结 `daoli-kernel` 独立核验；`differential_check_*` 与 Python 逐项对照 |
-| **2. `daoli/zh_grammar.py` 与词库** | `daoli/canonical_lexicon.py`、`daoli/zh_grammar.py`、`lexicon.py`、`bridge_zh_grammar.py` | **已在 `v7a`（`M7a-1`）收敛至单一权威词脊** | `canonical_lexicon.py` 托管 8 个 `UnfoldingMode`、4 个 `PositionalShiftMode`、`23→11→8` 角色收缩、双不推拆分与 `依然未知` 列表；`zh_grammar.py` 无损重导出全部 `115/115` 符号且通过 `verify_wall3_fixed_point.py` |
-| **3. `experiments/formal-chinese-contract/`** | `lang/{ast_schema.py,chinese_codec.py,...}` | **语义已被取代** | 原 15 类装饰性 `FormalTerm` 标签已由 `algebra.py` 真实算子（`DO_INTERVENE` / `PERSPECTIVE` / `UNFOLD` / 双线性 `AND` / `FIXPOINT`）全面替代 |
-| **4. `daoli/unified_wen.py` 与 `daoli-elab`** | `daoli/unified_wen.py`、`daoli-wasm/crates/daoli-elab/src/surface.rs` | **`M5.3`（`v5`）与 14 个中文骨架词全量对齐（`v7a`）已落地** | `daoli-elab` 承担底层精密/证明片段繁饰，现 100% 对齐 `文` / `中文骨架` / `EN ASCII` 三表层（`daoli-goal` 零改动）；自然中文整句经 `semantic_compiler` 分层与 `BranchTaint` 校验后再按需下沉 |
-| **5. `daoli/target_b.py`、`tools/daoli.py` 与 `lsp.py`** | `daoli/target_b.py`、`daoli/daoli_cli.py`、`tools/daoli.py`、`daoli/lsp.py` | **`target_b`、`zh-compile --verify-kernel` 与 `lsp.py 0.2.0` 已落地；`zh-judge --verify-kernel` 随 `v7b` 打通** | `lsp.py 0.2.0` 支持 `initializationOptions.school` / `DAOLI_SCHOOL`、动态配置重载、`daoli/verifyKernel` 与 VS Code 联动；`zh-judge --verify-kernel` 将情境轨迹送入 Op `14` 内核核验 |
+| **1. `daoli-cgg`（Rust/WASM）** | `daoli-wasm/cgg/daoli-cgg/src/{surface.rs,ir.rs,lower_ucic.rs,wire_v1.rs,unfolding_cert.rs,fiber_chart/mod.rs}` | **23 个组合子已换为互异 μCIC 项（`edbd2d5ab8`）；`Op 12/13/14` + `PRC10` `Op 15` Fiber-Chart 与 `Op 14` 独立目标加固已落地；`daoli_cgg_wasm.wasm` `1,306,054 B` 接入 [`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs)** | `bridge_cgg.py` 产出 `cgg-wall3-v1` 线格式、`VerbSchema` 规格与 `UnfoldingState` 轨迹束；`wire_v1.rs`（Op `12/13`）、`unfolding_cert.rs`（Op `14`，`build_independent_goal_bundle` + `verify_cert_against_goal_bytes`）与 `fiber_chart/mod.rs`（Op `15`）重判 FW2 / Rule 2 / `[U]` / Wall 4，再由冻结 `daoli-kernel` v1.1 独立核验 |
+| **2. `daoli/zh_grammar.py` 与词库** | `daoli/canonical_lexicon.py`、`daoli/zh_grammar.py`、`lexicon.py`、`bridge_zh_grammar.py` | **已在 `v7a`（`M7a-1`）收敛至单一权威词脊，并在 `PRC10` 纳入 `spec/` SSOT 校验** | `canonical_lexicon.py` 托管 8 个 `UnfoldingMode`、4 个 `PositionalShiftMode`、`23→11→8` 角色收缩、双不推拆分与 `依然未知` 列表；`zh_grammar.py` 无损重导出全部 `115/115` 符号且与 `daoli_spec_gen.py --check` / `daoli-spec` 对齐 |
+| **3. `experiments/formal-chinese-contract/`** | `lang/{ast_schema.py,chinese_codec.py,...}` | **语义已被取代** | 原 15 类装饰性 `FormalTerm` 标签已由 `algebra.py` 与 `Op 15` 真实算子全面替代 |
+| **4. `daoli/unified_wen.py`、`unified_compiler.py` 与 `daoli-elab`** | `daoli/unified_wen.py`、[`daoli/unified_compiler.py`](../unified_compiler.py)、[`parser.py`](parser.py)、`daoli-wasm/crates/daoli-elab/src/surface.rs` | **`M5.3`、`v7a` 三表层对齐及 `PRC10` `Rule 4` 减法切流已落地** | [`parser.py`](parser.py) 切换为无状态 `Op 15` WASM 客户端与 AST 水化器；[`unified_compiler.py`](../unified_compiler.py) 由 `daoli_cgg_wasm`（`Op 1..15`）直接支撑，消除全部活体 `cgg_reference` 导入；旧 `cgg_reference.py`、`projection_audit.py`、`unified_reverify_cgg4.py` 及其垫片与 5 个旧 `unify` 子命令正式退役并归档至 `refs/salvage/prc10-retired-parsers-20261206` |
+| **5. `daoli/target_b.py`、`tools/daoli.py` 与 `lsp.py`** | `daoli/target_b.py`、`daoli/daoli_cli.py`、`tools/daoli.py`、`daoli/lsp.py` | **`target_b`、`zh-compile --verify-kernel`、`zh-judge --verify-kernel` 与 `lsp.py 0.2.0` 已落地** | `lsp.py 0.2.0` 支持 `initializationOptions.school` / `DAOLI_SCHOOL`、动态配置重载、`daoli/verifyKernel` 与 VS Code 联动；`PRC11` Wave 1 正推进 `OPEN_LOCUS` `codeAction` 与 `daoli_core_wasm` `op 7` 统一步进 |
 
 ---
 
 ## 四、保留 `PRC7 M5.2`、`daoli-kernel` 冻结边界与 Lean 锚点
 
 1. **可信计算基（TCB）与下游边界**：
-   - **`daoli-kernel`（`daoli-wasm/crates/daoli-kernel/`）**：**绝对冻结、零改动**，不向 0-公理 `μCIC` 内核添加任何自然语言特判。
-   - **`PRC7 M5.2`（`daoli-goal` + `KernelSoundness.lean`）**：完整保留为正式证明下游靶标，有限窗口反驳走 `bridge_target_b.py`，正式核验则经未来 Rust/WASM 降维链路接入。
+   - **`daoli-kernel`（`daoli-wasm/crates/daoli-kernel/`）**：在 `PRC10` 经跨模型审计一次合规升级并重新冻结为 **v1.1（`178,251 B`，SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`）**，此后继续保持**绝对冻结、零改动**，不向 0-公理 `μCIC` 内核添加任何自然语言特判（`daoli-elab` 与 `daoli-goal` 同步保持维护冻结）。
+   - **`PRC7 M5.2`（`daoli-goal` + `KernelSoundness.lean`）**：完整保留为正式证明下游靶标，有限窗口反驳走 `bridge_target_b.py`，正式核验则经 Rust/WASM 降维链路接入。
    - **零新增横向 Lean 包**：所有 `S1`/`S2` 表达式仅引用既有已核验模块，禁止为语义编译器新建横向 `.lean` 包或 `lakefile.toml`（`S3`/`U` 节点严格维持 `lean_anchors = ()`）。
 2. **已核验的 `S1`/`S2` 动力学锚点**（与 [`ARCHITECTURE.zh.md`](ARCHITECTURE.zh.md) 一致）：
    - `Becoming.Kernel.Modal`：`fiberDecode_exact_iff`、`exactSummary_iff_closed_fibers`、`closed_iff_respects`、`closed_iff_process_invariant`、`gfp_fixed`、`lfp_fixed`、`gfp_step_viability`、`postFixed_guardBoxOp_iff`
@@ -202,19 +231,16 @@
 
 ---
 
-## 五、下一步诚实路线（`v8+` 第一波与尚未完成部分）
+## 五、演进消化情况与下一步诚实路线（`PRC9`–`PRC10` 已消化项、`PRC11` 接管项与盲评状态）
 
-为避免过度宣称，明确记录 `v7` 收束后仍开放及进入有界 `v8+` 第一波的工程与语义工作：
-
-1. **词法、古今语料覆盖与长距离指代（`canonical_lexicon.py` / `parser.py`）**：
-   - `v7a` 已解决嵌套否定（`彼不以为不真`、`非不稳`）、`否则 → 不·然·则`、耦合非布尔比较、`常@恒/频/纲` + 28 个 `F5_TEMPORAL_LEXICON` 与 `BranchTaint` 细粒度污点；但未入库实词（例如 `"鲲"`、`"事"`）仍严格按 Rule 2 保留为 `UNMAPPED_YET`（`依然未知`）并令有限判定停在 `UNDECIDED`，绝不视作死字或静默删改。复杂多子句长距离指代与跨句省略仍待持续扩充。
-2. **`v8+` 轨道 1：`试界场` Boundary Trials 压力测试（`boundary_trials.py`）**：
-   - 围绕多主体交互轨迹、对齐护轨运行日志（`S2`）以及《道德经》《墨经》既有仓库语料/模式构造对抗性边界试验，严格检验 `依然未知`、诚实失败边界与 `NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）。
-3. **`v8+` 轨道 2：多步动词组合序列与 `Becoming.*` 动力学对应（`trajectory_composer.py`）**：
-   - 在 `UnfoldingState` 与 `Op 14` 之上构造多步组合轨迹，检验 `AG EF` 开放未来保持、`ReflectiveCapture`（`自盲吸锁`）形成条件与 `SupportFlow` 守恒/耗竭不变量。
-4. **`v8+` 轨道 3：原生 Rust/WASM 降维探索与盲评脚手架（`EXACT_LEAN=0`）**：
-   - 探索将 `semantic_compiler` 核心轨迹表示向纯 Rust/WASM（`daoli-cgg` `trajectory_ir.rs` 原型与 `V8-NATIVE-LOWERING-DESIGN.md`）下沉，评估与自举 `wen-compiler` 汇流路径（不破坏 `Op 1..14`）。
-   - 提供可复现的 `human_eval_harness.py` 与 `human_blind_eval_manifest.json` 盲评脚手架，严格锁定为 `status: "awaiting_human_run"`。
-5. **真人冷读盲评（状态：`awaiting_human_run`）**：
-   - 多模型盲评已完成：`3/3` 本地模型家族共 `15` 轮（`7` Gemini、`4` Codex、`4` Claude Opus），结果见 [`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)。
+1. **已随 `PRC9` 结项与 `PRC10`（Checkpoint B + Track 2B）消化落地**：
+   - **`v8+` 第一波（`7a2fb294de87`）**：[`boundary_trials.py`](boundary_trials.py)（`19/19` 试界场，`NEVER_CERTIFIED_BY_FINITE_LOGS`）、[`trajectory_composer.py`](trajectory_composer.py)、Rust [`trajectory_ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs)、[`V8-NATIVE-LOWERING-DESIGN.md`](V8-NATIVE-LOWERING-DESIGN.md) 与盲评脚手架 [`human_eval_harness.py`](human_eval_harness.py) / [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json)。
+   - **SPPF 纤维格图与四态四律（`Op 15`）**：解决贪心分词吞没歧义、`应当`/`不高兴` 等固化词误触与中性载体词误杀，保留无损 `parse_count` 与 `OPEN_LOCUS`（`依然未知`）单调传播；`parser.py` 重构为无状态 `Op 15` WASM 客户端与 AST 水化器。
+   - **SSOT、持久宿主与 `Rule 4` 减法**：[`spec/`](../../spec/daoli_lexicon.json) + `daoli-spec`、[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs) + [`wasm_client.py`](../wasm_client.py)、`Op 14` 独立目标加固，以及 `cgg_reference.py`/`projection_audit.py`/`unified_reverify_cgg4.py` 正式退役。
+2. **正由 `PRC10` Track 2A+2C（`07e09017`）与 `PRC11` Wave 1（`_process/board/rows/PRC11.md`）接管推进**：
+   - `PRC10` Track 2A+2C（已入队 `HC-TRAIN-94`）：`DaoliDSL` `MetadataExt`/中文战术、带外 `Lean -> DCERT` 三级普查、VS Code `0.3.0` `.wen` 侧伴、对齐信号总线（`daoli-obs-v1`）与离线 IDE v2 `[op15_live]`。
+   - `PRC11` Wave 1/2：Living Wen `OPEN_LOCUS` 交互式分层安全 `OverlayLexicon` 与 `daoli/lsp.py` `codeAction`、`Op 14` 真实 `support_flows`/`fiber_map` 与分支分离证成、`daoli_core_wasm` `op 7` 统一步进器并退役 [`daoli/prc_runtime.py`](../prc_runtime.py)，以及生产 WASM 矩阵与 `Dump.lean` 覆盖闭环。
+   - 语义长距离跨句指代与尚未入库古今实词继续严格按 Rule 2 保留为 `UNMAPPED_YET`（`依然未知`），绝不静默删改。
+3. **真人冷读盲评（状态：`awaiting_human_run`）**：
+   - 多模型盲评已完成：`3/3` 本地模型家族共 `15` 轮（`7` Gemini、`4` Codex、`4` Claude Opus），结果见 [`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)；清单 [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json) 严格保持 `status: "awaiting_human_run"`（`completed_sessions: 0`，`fabricated_data: false`）。
    - 真人冷读的计时与错误率**尚未测量**，需由 Ren 或另一位真人读者按 [`HUMAN-BLIND-PACKET.md`](../../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) 完成；在此之前本页绝不记任何虚假真人分数、计时或时间戳，模型结果亦不代替真人结果。
