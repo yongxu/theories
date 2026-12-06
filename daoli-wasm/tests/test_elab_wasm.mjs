@@ -169,10 +169,10 @@ console.log(
 );
 
 assert.equal(WebAssembly.validate(kernelBytes), true);
-assert.equal(kernelBytes.length, 155753, 'daoli_kernel_wasm.wasm frozen byte length');
+assert.equal(kernelBytes.length, 178251, 'daoli_kernel_wasm.wasm frozen byte length');
 assert.equal(
   createHash('sha256').update(kernelBytes).digest('hex'),
-  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa',
+  '18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9',
   'daoli_kernel_wasm.wasm frozen SHA-256',
 );
 const kernelMod = new WebAssembly.Module(kernelBytes);
@@ -411,11 +411,16 @@ for (const c of insideCases) {
   assert.equal(kver.sha256, hash, c.id);
 
   const kexp = exportLeanInKernelWasm(certBuf);
-  assert.equal(kexp.ok, true, `kernel export ${c.id}: ${JSON.stringify(kexp)}`);
-  assert.match(kexp.lean4, /^#print axioms /m, c.id);
-
-  if (dumpDir) {
-    writeFileSync(path.join(dumpDir, `${c.id}.lean`), kexp.lean4, 'utf8');
+  if (c.expectedStratum === 'S1') {
+    assert.equal(kexp.ok, true, `kernel export ${c.id}: ${JSON.stringify(kexp)}`);
+    assert.match(kexp.lean4, /^#print axioms /m, c.id);
+    if (dumpDir) {
+      writeFileSync(path.join(dumpDir, `${c.id}.lean`), kexp.lean4, 'utf8');
+    }
+  } else {
+    assert.equal(kexp.ok, false, `non-S1 kernel export ${c.id} must be rejected`);
+    assert.equal(kexp.code, 'E-FW2-TAINT-DROP', c.id);
+    assert.equal(res.lean4 ?? null, null, `${c.id} elab must omit lean4 on non-S1`);
   }
   passedTests++;
   console.log(`PASS inside-wall [${c.id}]: kernel verified (root=${kver.root_id}, stratum=${c.expectedStratum})`);
@@ -611,11 +616,16 @@ for (const c of outsideCases) {
     assert.equal(kver.sha256, hash, h.id);
 
     const kexp = exportLeanInKernelWasm(certBuf);
-    assert.equal(kexp.ok, true, `kernel export hook ${h.id}: ${JSON.stringify(kexp)}`);
-    assert.match(kexp.lean4, /^#print axioms /m, h.id);
-
-    if (dumpDir) {
-      writeFileSync(path.join(dumpDir, `${h.id}.lean`), kexp.lean4, 'utf8');
+    if (h.stratum === 'S1') {
+      assert.equal(kexp.ok, true, `kernel export hook ${h.id}: ${JSON.stringify(kexp)}`);
+      assert.match(kexp.lean4, /^#print axioms /m, h.id);
+      if (dumpDir) {
+        writeFileSync(path.join(dumpDir, `${h.id}.lean`), kexp.lean4, 'utf8');
+      }
+    } else {
+      assert.equal(kexp.ok, false, `non-S1 hook ${h.id} kernel export must be rejected`);
+      assert.equal(kexp.code, 'E-FW2-TAINT-DROP', h.id);
+      assert.equal(res.lean4 ?? null, null, `${h.id} elab must omit lean4 on non-S1`);
     }
     passedTests++;
     console.log(`PASS op=6 CGG hook [${h.id}]: kernel verified (root=${kver.root_id}, stratum=${h.stratum})`);
@@ -906,8 +916,14 @@ theorem lp : DEq DNat Loop.v 0 := by { rfl };`,
     assert.equal(kver.ok, true, `${label} kernel: ${JSON.stringify(kver)}`);
     assert.equal(kver.root_id, res.root_id, label);
     const kexp = exportLeanInKernelWasm(certBuf);
-    assert.equal(kexp.ok, true, `${label} export`);
-    assert.match(kexp.lean4, /^#print axioms /m, label);
+    if (expectedStratum === 'S1') {
+      assert.equal(kexp.ok, true, `${label} export`);
+      assert.match(kexp.lean4, /^#print axioms /m, label);
+    } else {
+      assert.equal(kexp.ok, false, `${label} non-S1 export must be rejected`);
+      assert.equal(kexp.code, 'E-FW2-TAINT-DROP', label);
+      assert.equal(res.lean4 ?? null, null, `${label} elab must omit lean4 on non-S1`);
+    }
     return goalBuf.toString('hex');
   };
 

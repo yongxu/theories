@@ -349,7 +349,10 @@ class TestLspV020HoverAndVerifyKernel(unittest.TestCase):
         self.assertEqual(v12["sentence"], "外推则坠。")
         self.assertRegex(v12["sha256"], r"^[0-9a-f]{64}$")
         self.assertGreater(v12["dcert_len"], 0)
-        self.assertIn("DaoliKernelExport", v12["lean4"])
+        # Op 12 lowers via effect-polymorphic combinators (eff_params > 0), so
+        # daoli-kernel v1.1's clean-S1 Lean 4 export gate emits TaintDrop.
+        self.assertIsNone(v12["lean4"])
+        self.assertEqual(v12["op12"].get("lean4_error"), "TaintDrop")
 
         v13_def = by_id[3]["result"]
         self.assertIs(v13_def["ok"], True, v13_def)

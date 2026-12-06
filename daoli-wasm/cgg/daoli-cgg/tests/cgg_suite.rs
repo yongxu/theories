@@ -958,11 +958,14 @@ fn v4_time_support_chang_split_and_fw1_temporal_mix() {
 #[test]
 fn cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants() {
     use daoli_cgg::ir::{CombinatorSymbol, ALL_COMBINATOR_SYMBOLS};
-    use daoli_cgg::lower_ucic::{cgg_prelude_decls, expr_to_ucic_term};
+    use daoli_cgg::lower_ucic::{
+        cgg_prelude_decls, expr_to_ucic_term, CONST_CLOSED, CONST_DYN_OBJ, CONST_REIFY_DYN,
+        CONST_REIFY_UNFOLD_THM, CONST_REL, CONST_UNFOLD_DYN,
+    };
     use daoli_kernel::{
         check::{is_def_eq_with_ctx, LocalEntry},
         encode_dcert, export_env_to_lean4, verify_dcert_against_goal_bundle, CertBundle,
-        DeclInput, KernelBudget, Level, RoleSlot as KRole, Stratum as KStratum,
+        DeclInput, KernelBudget, KernelError, Level, RoleSlot as KRole, Stratum as KStratum,
         TaintEffect as KTaint, Term as KTerm, Totality,
     };
 
@@ -1011,8 +1014,24 @@ fn cgg_lower_ucic_23_distinct_combinators_and_fw2_kernel_invariants() {
     let env = build_cgg_kernel_env().expect("prelude must check cleanly");
     let mut budget = KernelBudget::default();
     for &sym in ALL_COMBINATOR_SYMBOLS.iter() {
-        let exported = export_env_to_lean4(&env, sym.const_id()).expect("lean4 export");
-        assert!(exported.contains(sym.kernel_decl_name()));
+        let res = export_env_to_lean4(&env, sym.const_id());
+        if sym == CombinatorSymbol::K6bOfferFW2 {
+            assert_eq!(res, Err(KernelError::OfferLeanAnchor), "{sym:?}");
+        } else {
+            // K6aMonitorFW1 is S2; all other 21 combinators have eff_params > 0.
+            assert_eq!(res, Err(KernelError::TaintDrop), "{sym:?}");
+        }
+    }
+    for (cid, decl_name) in [
+        (CONST_DYN_OBJ, "CGGDynObj"),
+        (CONST_REIFY_DYN, "reifyDyn"),
+        (CONST_UNFOLD_DYN, "unfoldDyn"),
+        (CONST_REL, "CGGRel"),
+        (CONST_CLOSED, "CGGClosed"),
+        (CONST_REIFY_UNFOLD_THM, "reify_unfold_id"),
+    ] {
+        let exported = export_env_to_lean4(&env, cid).expect("clean-S1 eff_params==0 lean4 export");
+        assert!(exported.contains(decl_name), "missing {decl_name}");
     }
 
     let s1 = KTaint::clean_s1();

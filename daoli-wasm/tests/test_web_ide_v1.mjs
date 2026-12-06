@@ -20,10 +20,10 @@ const manifest = JSON.parse(readFileSync(path.join(root, 'web/dist/manifest.json
 for (const req of ['daoli_core_wasm', 'daoli_kernel_wasm', 'daoli_stage0_wasm', 'daoli_elab_wasm', 'daoli_smt_wasm', 'daoli_cgg_wasm', 'wen-stage2']) {
   assert.ok(manifest[req]?.bytes > 1000, `manifest missing ${req}`);
 }
-assert.equal(manifest.daoli_kernel_wasm.bytes, 155753, 'daoli_kernel_wasm.wasm frozen byte length');
+assert.equal(manifest.daoli_kernel_wasm.bytes, 178251, 'daoli_kernel_wasm.wasm frozen byte length');
 assert.equal(
   manifest.daoli_kernel_wasm.sha256,
-  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa',
+  '18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9',
   'daoli_kernel_wasm.wasm frozen SHA-256',
 );
 {

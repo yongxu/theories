@@ -31,6 +31,7 @@ const hasSiblingPrc1 =
 const ALL_CRATES = [
   "daoli-kernel",
   "daoli-kernel-wasm",
+  "daoli-spec",
   "daoli-core",
   "daoli-core-wasm",
   "daoli-stage0",
@@ -211,6 +212,16 @@ function computePlan(opts) {
         f.startsWith("daoli-wasm/crates/daoli-kernel-wasm/")
       ) {
         addAll();
+      } else if (
+        f.startsWith("daoli-wasm/crates/daoli-spec/") ||
+        f.startsWith("spec/") ||
+        f === "tools/daoli_spec_gen.py"
+      ) {
+        addBuild(
+          ["daoli-spec", ...TAG_CRATES.elab, ...TAG_CRATES.cgg],
+          [...TAG_WASMS.elab, ...TAG_WASMS.cgg],
+          ["12", "13", "21", "21b", "22"],
+        );
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-core/") ||
         f.startsWith("daoli-wasm/crates/daoli-core-wasm/")

@@ -4,7 +4,7 @@
 >
 > **Hard Constraints:**
 > - `#![no_std]`, `#![forbid(unsafe_code)]`, **zero `f32`/`f64` floats**, `0` WASI/host imports, `EXACT_LEAN=0`.
-> - **Frozen TCB:** Zero byte modifications to `daoli-kernel` (`daoli_kernel_wasm.wasm == 155,753 B`, SHA-256 `ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa`).
+> - **Frozen TCB:** Zero byte modifications to `daoli-kernel` v1.1 (`daoli_kernel_wasm.wasm == 178,251 B`, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`).
 > - **Three Registers & Two Non-Entailments:** Model-only checking (`理 ⊢`, `NEVER_CERTIFIED_BY_FINITE_LOGS`, `验 ⊭`), Is–Ought isolation (`独 ⊭`: `S3`/`U` `lean_anchors == []`, `U` isolated via `E-READ-IMPORT`), and Rule 2 (`依然未知`: `如` and unseen tokens remain `OPEN_LOCUS` / `UNMAPPED_YET`, never deleted as deadwood).
 
 ---

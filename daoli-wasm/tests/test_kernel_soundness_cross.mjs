@@ -1,5 +1,5 @@
 // Heterogeneous 3-referee differential test:
-//   1. daoli_kernel_wasm.wasm (frozen Rust micro-kernel, 155,753 B, 0 imports)
+//   1. daoli_kernel_wasm.wasm (frozen Rust micro-kernel, 178,251 B, 0 imports)
 //   2. daoli-wasm/referee-py/dcert_referee.py (independent Python 3.11+ referee)
 //   3. Lean 4.30.0-rc2 + KernelSoundness.lean (0-axiom Init-only Lean referee)
 //
@@ -35,9 +35,9 @@ const LEAN_BIN =
   process.env.DAOLI_LEAN ||
   path.join(homedir(), '.elan', 'toolchains', 'leanprover--lean4---v4.30.0-rc2', 'bin', 'lean');
 
-const FROZEN_KERNEL_SIZE = 155753;
+const FROZEN_KERNEL_SIZE = 178251;
 const FROZEN_KERNEL_SHA256 =
-  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa';
+  '18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9';
 const EXPECTED_LEAN_VERSION_PREFIX = 'Lean (version 4.30.0-rc2,';
 
 // --- 1. Load & authenticate all 3 referees ---

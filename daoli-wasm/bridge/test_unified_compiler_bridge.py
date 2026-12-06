@@ -151,8 +151,13 @@ class UnifiedWasmBridgeTest(unittest.TestCase):
             goal_bytes = bytes(entry["goal_dcert"])
             kver = backend.verify_dcert(cert_bytes, goal_bytes)
             self.assertTrue(kver["ok"], f"kernel verify failed for hook {entry['hook']}: {kver}")
-            lean4 = backend.export_dcert_lean4(cert_bytes)
-            self.assertIn("#print axioms ", lean4)
+            if entry["root_eff"]["stratum"] == "S1":
+                lean4 = backend.export_dcert_lean4(cert_bytes)
+                self.assertIn("#print axioms ", lean4)
+            else:
+                self.assertIsNone(entry.get("lean4"))
+                with self.assertRaisesRegex(ValueError, "E-FW2-TAINT-DROP"):
+                    backend.export_dcert_lean4(cert_bytes)
             self.assertTrue(entry["firewall1_preserved"])
             self.assertTrue(entry["firewall2_preserved"])
             self.assertTrue(entry["offer_s5_isolated"])
