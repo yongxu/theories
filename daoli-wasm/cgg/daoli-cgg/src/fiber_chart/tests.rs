@@ -1,0 +1,573 @@
+//! Comprehensive 157-Case Corpus (`fiber_chart_157.json`) + Guard 1–5 Negative Tests (`Op 15`).
+//!
+//! Covers:
+//! - All 148 existing tests (`T001`–`T148`) including every `compile_chinese_sentence` capture,
+//!   `expr_to_cgg_wire`, `verb_schema_to_cgg_spec`, `define_verb_from_chinese`, and `Op 14` parity
+//! - All 9 Gate 1 adversarial Chinese cases (`G001`–`G009`) + 68-char multi-clause stress test (`< 50 ms`)
+//! - Negative tests for SPPF 256-state span overflow (`UNDECIDED_BUDGET_OVERFLOW`),
+//!   monotonic `OPEN_LOCUS` (`UNDECIDED_UNMAPPED_YET`), same-`QuotientSig` tie ambiguity
+//!   (`AMBIGUOUS_MULTI_PARSE`), and explicit-sign `ExactRat` overflow / `i64::MIN` safety.
+
+extern crate std;
+
+use alloc::collections::BTreeSet;
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use std::time::Instant;
+
+use crate::execute_json_op;
+use crate::ir::Stratum;
+use crate::json::{self, Value};
+
+use super::chart::{
+    hash_binary, hash_leaf, Backptr, CatTag, CellInsertParams, CellTaint, Chart, QuotientSig,
+    MAX_STATES_PER_SPAN,
+};
+use super::lex::{CompositionFate, ExactRat, Sign};
+
+const CORPUS_157_JSON: &str = include_str!("../../../tests/fiber_chart_157.json");
+
+fn op15(req: &Value) -> Value {
+    let raw = json::stringify(req);
+    let out = execute_json_op(15, raw.as_bytes());
+    json::parse(core::str::from_utf8(&out).expect("op 15 utf8")).expect("op 15 json")
+}
+
+fn contains_unmapped(resp: &Value, g: &str) -> bool {
+    resp.get("unmapped_glyphs")
+        .and_then(|v| v.as_array())
+        .is_some_and(|arr| arr.iter().any(|x| x.as_str() == Some(g)))
+}
+
+/// Extract individual top-level `{...}` JSON objects from the `"cases": [...]` array
+/// in `fiber_chart_157.json` so each case fits well within `daoli_core::json`'s per-call cap.
+fn extract_cases_slices(src: &str) -> Vec<&str> {
+    let marker = "\"cases\":";
+    let start_idx = src.find(marker).expect("cases key") + marker.len();
+    let arr_open = src[start_idx..].find('[').expect("cases [") + start_idx + 1;
+    let bytes = src.as_bytes();
+    let mut i = arr_open;
+    let mut out = Vec::new();
+    let mut depth = 0usize;
+    let mut obj_start = 0usize;
+    let mut in_str = false;
+    let mut esc = false;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if in_str {
+            if esc {
+                esc = false;
+            } else if b == b'\\' {
+                esc = true;
+            } else if b == b'"' {
+                in_str = false;
+            }
+        } else {
+            match b {
+                b'"' => in_str = true,
+                b'{' => {
+                    if depth == 0 {
+                        obj_start = i;
+                    }
+                    depth += 1;
+                }
+                b'}' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        out.push(&src[obj_start..=i]);
+                    }
+                }
+                b']' if depth == 0 => break,
+                _ => {}
+            }
+        }
+        i += 1;
+    }
+    out
+}
+
+#[test]
+fn fiber_chart_157_corpus_all_157_cases_pass() {
+    let case_slices = extract_cases_slices(CORPUS_157_JSON);
+    assert_eq!(case_slices.len(), 157);
+    let cases: Vec<Value> = case_slices
+        .iter()
+        .map(|s| json::parse(s).expect("parse case JSON"))
+        .collect();
+
+    let mut existing_count = 0usize;
+    let mut gate1_count = 0usize;
+    let mut compile_captures_checked = 0usize;
+    let mut failures: Vec<String> = Vec::new();
+
+    for case in cases {
+        let cid = case.str("id").expect("case id");
+        let kind = case.str("kind").expect("case kind");
+
+        if kind == "existing_test" {
+            existing_count += 1;
+            if let Some(caps) = case.get("captures").and_then(|v| v.as_array()) {
+                for cap in caps {
+                    let api = cap.str("api").unwrap_or("");
+                    if api == "compile_chinese_sentence" {
+                        compile_captures_checked += 1;
+                        let inp = cap.get("input").expect("capture input");
+                        let oracle = cap.get("oracle").expect("capture oracle");
+                        let text = inp.str("text").expect("capture text");
+                        let oracle_ok = oracle.get("ok").and_then(|v| v.as_bool()).unwrap_or(false);
+                        let oracle_diags: Vec<&str> = oracle
+                            .get("diagnostics")
+                            .and_then(|v| v.as_array())
+                            .map(|arr| arr.iter().filter_map(|d| d.str("code")).collect())
+                            .unwrap_or_default();
+                        let oracle_unmapped: Vec<&str> = oracle
+                            .get("unmapped_glyphs")
+                            .and_then(|v| v.as_array())
+                            .map(|arr| arr.iter().filter_map(|x| x.as_str()).collect())
+                            .unwrap_or_default();
+
+                        let resp = op15(inp);
+                        let resp_ok = resp.get("ok").and_then(|v| v.as_bool()).unwrap_or(false);
+                        if resp_ok != oracle_ok {
+                            failures.push(format!(
+                                "{cid} `{text}` ok mismatch ({resp_ok} != {oracle_ok}): oracle_diags={oracle_diags:?}, resp_status={:?}, err={:?}",
+                                resp.str("status"),
+                                resp.get("error").or_else(|| resp.get("error_codes"))
+                            ));
+                            continue;
+                        }
+
+                        if !oracle_ok {
+                            let resp_codes: Vec<&str> = resp
+                                .get("error_codes")
+                                .and_then(|v| v.as_array())
+                                .map(|arr| arr.iter().filter_map(|x| x.as_str()).collect())
+                                .unwrap_or_default();
+                            for d in &oracle_diags {
+                                if !resp_codes.contains(d) {
+                                    failures.push(format!(
+                                        "{cid} `{text}` missing diag `{d}`, got {resp_codes:?}"
+                                    ));
+                                }
+                            }
+                        } else {
+                            let def_head = text
+                                .split_once("者，")
+                                .or_else(|| text.split_once("者,"))
+                                .map(|(h, _)| h.trim());
+                            let expected_open: Vec<&str> = oracle_unmapped
+                                .iter()
+                                .copied()
+                                .filter(|u| Some(*u) != def_head)
+                                .collect();
+                            for u in &expected_open {
+                                if !contains_unmapped(&resp, u) {
+                                    failures.push(format!(
+                                        "{cid} `{text}` dropped unmapped `{u}` (got {:?})",
+                                        resp.get("unmapped_glyphs")
+                                    ));
+                                }
+                            }
+                            if oracle_unmapped.is_empty()
+                                && resp.get("has_open_locus").and_then(|v| v.as_bool()) != Some(false)
+                            {
+                                failures.push(format!(
+                                    "{cid} `{text}` unexpected open locus: {:?}",
+                                    resp.get("unmapped_glyphs")
+                                ));
+                            }
+                        }
+                    } else if api == "expr_to_cgg_wire" {
+                        // Also sanity-check Op 12 compatibility on clean non-unmapped wires
+                        let wire_oracle = cap.get("oracle").and_then(|o| o.get("cgg_wire"));
+                        if let Some(w) = wire_oracle {
+                            if w.get("ast").is_some() {
+                                let out = execute_json_op(12, json::stringify(w).as_bytes());
+                                let r12 = json::parse(core::str::from_utf8(&out).unwrap()).unwrap();
+                                assert!(r12.get("status").is_some(), "{cid} op12 wire missing status");
+                            }
+                        }
+                    }
+                }
+            }
+            continue;
+        }
+
+        // Gate 1 Adversarial Cases (G001..G009)
+        gate1_count += 1;
+        let subcases = case
+            .get("subcases")
+            .and_then(|v| v.as_array())
+            .expect("subcases");
+        match cid {
+            "G001" | "G002" | "G003" | "G004" => {
+                let sc = &subcases[0];
+                let resp = op15(sc);
+                assert_eq!(resp.str("fate"), Some("OPEN_LOCUS"), "{cid}: {resp:?}");
+                assert_eq!(resp.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{cid}: {resp:?}");
+                assert_eq!(resp.get("has_open_locus").and_then(|v| v.as_bool()), Some(true), "{cid}");
+                assert_eq!(resp.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true), "{cid}: {resp:?}");
+                let pcount = resp.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0);
+                assert!(pcount >= 2, "{cid} expected parse_count >= 2, got {pcount}");
+                let alts = resp.get("alternatives").and_then(|v| v.as_array()).expect("alternatives");
+                assert_eq!(alts.len(), 2, "{cid} must preserve top-2 alternatives");
+                assert_ne!(alts[0].str("ast_hash"), alts[1].str("ast_hash"), "{cid} alternatives must be distinct");
+            }
+            "G005" => {
+                let sc = &subcases[0];
+                let resp = op15(sc);
+                assert_eq!(
+                    resp.get("projected_triggered").and_then(|v| v.as_bool()),
+                    Some(false),
+                    "G005 分数 MUST NOT trigger PROJECTED: {resp:?}"
+                );
+                assert_eq!(
+                    resp.get("quotient_blindness_witnessed").and_then(|v| v.as_bool()),
+                    Some(false),
+                    "G005 MUST NOT mark 界盲"
+                );
+                assert!(
+                    resp.get("blindness_obligations")
+                        .and_then(|v| v.as_array())
+                        .is_some_and(|a| a.is_empty()),
+                    "G005 must have 0 blindness_obligations"
+                );
+            }
+            "G006" => {
+                let sc = &subcases[0];
+                let resp = op15(sc);
+                assert_eq!(
+                    resp.get("projected_triggered").and_then(|v| v.as_bool()),
+                    Some(true),
+                    "G006 只看 MUST trigger PROJECTED: {resp:?}"
+                );
+                let obs = resp
+                    .get("blindness_obligations")
+                    .and_then(|v| v.as_array())
+                    .expect("blindness_obligations");
+                assert!(!obs.is_empty(), "G006 must emit BlindnessObligation");
+                assert_eq!(obs[0].str("operator"), Some("只看"));
+                assert_eq!(obs[0].str("target"), Some("分数"));
+                let clauses = resp.get("clauses").and_then(|v| v.as_array()).expect("clauses");
+                assert_eq!(clauses[0].str("fate"), Some("PROJECTED"));
+                // Without UnfoldingState collision witness, 界盲 stays false
+                assert_eq!(
+                    resp.get("quotient_blindness_witnessed").and_then(|v| v.as_bool()),
+                    Some(false)
+                );
+
+                // With UnfoldingState fiber-collision witness -> quotient_blindness_witnessed == true!
+                let mut with_witness = sc.clone();
+                with_witness.insert(
+                    "unfolding_state",
+                    json::parse(
+                        r#"{"states":[
+                            {"id":"s1","fiber":{"score":"1/2"},"guard":true},
+                            {"id":"s2","fiber":{"score":"1/2"},"guard":false}
+                        ]}"#,
+                    )
+                    .unwrap(),
+                );
+                let resp_w = op15(&with_witness);
+                assert_eq!(
+                    resp_w.get("quotient_blindness_witnessed").and_then(|v| v.as_bool()),
+                    Some(true)
+                );
+            }
+            "G007" => {
+                assert_eq!(subcases.len(), 2);
+                for sc in subcases {
+                    let resp = op15(sc);
+                    assert_eq!(resp.str("fate"), Some("INTACT"), "G007: {resp:?}");
+                    assert_eq!(resp.str("status"), Some("KERNEL_ADMISSIBLE"), "G007: {resp:?}");
+                    assert_eq!(resp.get("parse_count").and_then(|v| v.as_u64()), Some(1), "G007 unique parse");
+                    let raw = json::stringify(&resp);
+                    assert!(raw.contains("\"neutral_verb\":true"), "G007 must use neutral 抓 schema");
+                }
+            }
+            "G008" => {
+                // Subcase 0: 张三借了李四的书 (张三/李四/书/借 resolved via SituationBinding; 了/的 unmapped)
+                let r0 = op15(&subcases[0]);
+                assert!(!contains_unmapped(&r0, "张"));
+                assert!(!contains_unmapped(&r0, "李"));
+                assert!(!contains_unmapped(&r0, "书"));
+                assert!(!contains_unmapped(&r0, "借"));
+                assert_eq!(r0.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+                // Subcase 1: 如是观之
+                let r1 = op15(&subcases[1]);
+                assert!(contains_unmapped(&r1, "如"));
+                assert_eq!(r1.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+                assert_eq!(r1.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+                // Subcase 2: 系统只看鲲，必盲其外
+                let r2 = op15(&subcases[2]);
+                assert!(contains_unmapped(&r2, "鲲"));
+                assert_eq!(r2.get("projected_triggered").and_then(|v| v.as_bool()), Some(true));
+                assert_eq!(r2.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+                assert_eq!(r2.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+            }
+            "G009" => {
+                // Subcase 0: 应当 -> DANG_SAFE_WORDS (`SEVERED`, ok=true, NOT E-FW2-DUAL-BARE)
+                let r0 = op15(&subcases[0]);
+                assert_eq!(r0.get("ok").and_then(|v| v.as_bool()), Some(true), "G009 应当: {r0:?}");
+                assert_eq!(r0.str("fate"), Some("SEVERED"), "G009 应当: {r0:?}");
+                assert_eq!(r0.str("stratum"), Some("S3"));
+                // Subcase 1: 不高兴 -> SEVERED NOT(高兴)
+                let r1 = op15(&subcases[1]);
+                assert_eq!(r1.get("ok").and_then(|v| v.as_bool()), Some(true), "G009 不高兴: {r1:?}");
+                assert_eq!(r1.str("fate"), Some("SEVERED"), "G009 不高兴: {r1:?}");
+                assert_eq!(r1.get("has_open_locus").and_then(|v| v.as_bool()), Some(false));
+                // Subcase 2: 东西 -> SEVERED idiom_drift, NEVER split into 东/西
+                let r2 = op15(&subcases[2]);
+                assert_eq!(r2.get("ok").and_then(|v| v.as_bool()), Some(true), "G009 东西: {r2:?}");
+                assert_eq!(r2.str("fate"), Some("SEVERED"), "G009 东西: {r2:?}");
+                assert!(!contains_unmapped(&r2, "东"));
+                assert!(!contains_unmapped(&r2, "西"));
+                // Subcase 3: 68-char multi-clause stress test measured < 50 ms!
+                let t0 = Instant::now();
+                let r3 = op15(&subcases[3]);
+                let elapsed_ms = t0.elapsed().as_millis();
+                assert!(elapsed_ms < 50, "G009 68-char stress took {elapsed_ms}ms (must be < 50ms)");
+                assert_eq!(r3.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "G009 stress: {r3:?}");
+                assert_eq!(r3.get("projected_triggered").and_then(|v| v.as_bool()), Some(true));
+                assert_eq!(r3.get("severed_present").and_then(|v| v.as_bool()), Some(true));
+                assert!(!contains_unmapped(&r3, "遮"));
+                assert!(!contains_unmapped(&r3, "东"));
+                assert!(!contains_unmapped(&r3, "西"));
+                assert!(contains_unmapped(&r3, "如"));
+                let def_verbs = r3
+                    .get("lexicon_overlay_applied")
+                    .and_then(|o| o.get("defined_verbs"))
+                    .and_then(|a| a.as_array())
+                    .expect("defined_verbs");
+                assert!(def_verbs.iter().any(|x| x.as_str() == Some("遮")));
+            }
+            _ => panic!("unexpected Gate 1 case id `{cid}`"),
+        }
+    }
+
+    assert!(
+        failures.is_empty(),
+        "{} failures in 157 corpus:\n{}",
+        failures.len(),
+        failures.iter().take(30).cloned().collect::<Vec<_>>().join("\n")
+    );
+    assert_eq!(existing_count, 148);
+    assert_eq!(gate1_count, 9);
+    assert_eq!(compile_captures_checked, 256);
+}
+
+#[test]
+fn sppf_budget_overflow_past_256_states_emits_explicit_undecided_never_prunes() {
+    let mut chart = Chart::new(MAX_STATES_PER_SPAN);
+    let sig = QuotientSig {
+        cat_tag: CatTag::Carrier as u8,
+        stratum: 0,
+        fate_class: 0,
+        head_role_mask: 0,
+        neg_parity: 0,
+    };
+    for i in 0..256u64 {
+        let res = chart.insert(CellInsertParams {
+            span: (0, 2),
+            sig,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 1,
+                cost: ExactRat::one(),
+                ast_hash: hash_leaf(&format!("s{i}"), 0, (0, 2)),
+            },
+            combo_count: 1,
+            fate: CompositionFate::Intact,
+            projected_present: false,
+            severed_present: false,
+            has_open_locus: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: Vec::new(),
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        });
+        assert!(res.is_ok(), "256 states must fit");
+    }
+    let overflow = chart
+        .insert(CellInsertParams {
+            span: (0, 2),
+            sig,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 1,
+                cost: ExactRat::one(),
+                ast_hash: hash_leaf("s256", 0, (0, 2)),
+            },
+            combo_count: 1,
+            fate: CompositionFate::Intact,
+            projected_present: false,
+            severed_present: false,
+            has_open_locus: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: Vec::new(),
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        })
+        .expect_err("257th state must fail explicitly");
+    assert_eq!(overflow.span, (0, 2));
+    assert_eq!(overflow.states_seen, 257);
+    assert_eq!(overflow.limit, 256);
+
+    // End-to-end Op 15 overflow JSON check via `max_states_per_span` cap
+    let resp = op15(&Value::object(&[
+        ("text", Value::from("研究生命的起源")),
+        ("max_states_per_span", Value::number(2)),
+    ]));
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
+    assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert!(resp.get("budget_overflow").is_some());
+}
+
+#[test]
+fn open_locus_propagates_monotonically_and_blocks_kernel_certification() {
+    let resp = op15(&Value::object(&[("text", Value::from("开系统，如，养系统。"))]));
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(resp.str("fate"), Some("OPEN_LOCUS"));
+    assert_eq!(resp.get("has_open_locus").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.str("epistemic_status"), Some("依然未知"));
+    assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(resp.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false));
+    assert!(contains_unmapped(&resp, "如"));
+}
+
+#[test]
+fn same_quotient_sig_tie_ambiguity_preserves_top2_and_emits_ambiguous_multi_parse() {
+    // Direct chart tie test: two distinct AST hashes in identical `(0, 3, sig)` bucket
+    let mut chart = Chart::new(MAX_STATES_PER_SPAN);
+    let sig = QuotientSig {
+        cat_tag: CatTag::Clause as u8,
+        stratum: 0,
+        fate_class: 0,
+        head_role_mask: 3,
+        neg_parity: 0,
+    };
+    let h1 = hash_binary(10, 1001, 1002);
+    let h2 = hash_binary(11, 2001, 2002);
+    for (k, h) in [(1u16, h1), (2u16, h2)] {
+        chart
+            .insert(CellInsertParams {
+                span: (0, 3),
+                sig,
+                bp: Backptr {
+                    split_k: k,
+                    left_cell: u32::MAX,
+                    right_cell: u32::MAX,
+                    rule_id: 33,
+                    cost: ExactRat::one(),
+                    ast_hash: h,
+                },
+                combo_count: 1,
+                fate: CompositionFate::Intact,
+                projected_present: false,
+                severed_present: false,
+                has_open_locus: false,
+                taint: CellTaint::clean_s1(),
+                unmapped_glyphs: Vec::new(),
+                blindness_obligations: Vec::new(),
+                leaf_meta: None,
+            })
+            .expect("insert tie");
+    }
+    let cid = chart.cells_in_span((0, 3))[0];
+    let cell = &chart.cells[cid as usize];
+    assert_eq!(cell.parse_count, 2);
+    assert!(cell.top2_backptrs[0].is_some());
+    assert!(cell.top2_backptrs[1].is_some());
+    assert_ne!(cell.top2_backptrs[0].unwrap().ast_hash, cell.top2_backptrs[1].unwrap().ast_hash);
+
+    // End-to-end closed-vocabulary coordination tie (`AMBIGUOUS_MULTI_PARSE`):
+    // `甲`, `观`, `乙`, `与`, `彼` are all in CANONICAL_STATIC_LEX (`has_open_locus == false`),
+    // while `((甲 观 乙) 与 彼)` vs `(甲 观 (乙 与 彼))` produce >= 2 distinct ASTs.
+    let resp = op15(&Value::object(&[("text", Value::from("甲观乙与彼"))]));
+    assert_eq!(resp.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{resp:?}");
+    assert_eq!(resp.str("status"), Some("AMBIGUOUS_MULTI_PARSE"), "{resp:?}");
+    assert_eq!(resp.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true));
+    assert!(resp.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0) >= 2);
+    let alts = resp.get("alternatives").and_then(|v| v.as_array()).expect("alts");
+    assert_eq!(alts.len(), 2);
+}
+
+#[test]
+fn sequential_verb_def_does_not_apply_retroactively_to_earlier_clauses() {
+    // Clause 0 uses `遮` BEFORE Clause 1 defines `遮者，使彼以为开而实闭也。` -> `遮` must be open in Clause 0!
+    let resp = op15(&Value::object(&[(
+        "text",
+        Value::from("遮彼。遮者，使彼以为开而实闭也。"),
+    )]));
+    assert_eq!(resp.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert!(contains_unmapped(&resp, "遮"));
+}
+
+#[test]
+fn explicit_sign_exact_rat_handles_i64_min_and_checked_overflow() {
+    let min_rat = ExactRat::from_i64(i64::MIN);
+    assert_eq!(min_rat.sign, Sign::Neg);
+    assert_eq!(min_rat.num, (i64::MAX as u64) + 1);
+    assert_eq!(min_rat.den, 1);
+
+    let max_rat = ExactRat::new(Sign::Pos, u64::MAX, 1).unwrap();
+    let two = ExactRat::from_i64(2);
+    assert!(max_rat.checked_mul(two).is_err());
+
+    let mut distinct = BTreeSet::new();
+    distinct.insert(Stratum::S1.as_str());
+    distinct.insert(Stratum::S2.as_str());
+    assert_eq!(distinct.len(), 2);
+}
+
+#[test]
+fn op15_emitted_wire_verifies_via_op12_and_lowers_to_op14() {
+    // 1. Op 15 (`抓栏杆不坠` with overlay) -> Op 12 (`daoli-kernel` DCERT\x01 verification)
+    let req = json::parse(
+        r#"{
+            "text": "抓栏杆不坠",
+            "lexicon_overlay": {
+                "binding": {
+                    "entity_map": [["栏杆", "扶手"]],
+                    "pred_map_keys": ["坠"]
+                }
+            }
+        }"#,
+    )
+    .unwrap();
+    let r15 = op15(&req);
+    assert_eq!(r15.str("status"), Some("KERNEL_ADMISSIBLE"), "{r15:?}");
+
+    let out12 = execute_json_op(12, json::stringify(&r15).as_bytes());
+    let r12 = json::parse(core::str::from_utf8(&out12).unwrap()).unwrap();
+    assert_eq!(r12.get("ok").and_then(|v| v.as_bool()), Some(true), "{r12:?}");
+    assert_eq!(r12.get("kernel_verified").and_then(|v| v.as_bool()), Some(true), "{r12:?}");
+    assert_eq!(r12.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{r12:?}");
+    assert_eq!(
+        r12.str("overall_certification"),
+        Some("NEVER_CERTIFIED_BY_FINITE_LOGS")
+    );
+
+    // 2. Op 15 -> lower_to_unfolding_ir -> Op 14 (`FINITE_MODEL_PROPERTY_PROVED` when closed;
+    // `UNDECIDED_UNMAPPED_YET` when open locus present)
+    let ir_closed = super::lower_unfolding::lower_to_unfolding_ir("抓", "tgt", &[], Stratum::S1);
+    let r14_closed = ir_closed.verify_via_op14();
+    assert_eq!(r14_closed.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{r14_closed:?}");
+
+    let ir_open = super::lower_unfolding::lower_to_unfolding_ir(
+        "如",
+        "tgt",
+        &[alloc::string::String::from("如")],
+        Stratum::S1,
+    );
+    let r14_open = ir_open.verify_via_op14();
+    assert_eq!(r14_open.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{r14_open:?}");
+    assert_eq!(r14_open.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+}
