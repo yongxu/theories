@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3067,
-    "distinct_byte_contents": 2687,
+    "lean_paths": 3072,
+    "distinct_byte_contents": 2692,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1873
+      "working-source": 1878
     },
-    "working_named_theorem_lemma_occurrences": 53704,
-    "working_explicit_named_declaration_occurrences": 83253,
+    "working_named_theorem_lemma_occurrences": 53751,
+    "working_explicit_named_declaration_occurrences": 83354,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 595,
+      "becoming-periphery": 600,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -19138,6 +19138,61 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.md",
         "theories/becoming/topics/COMPOSITIONAL-DEPTH.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+      "sha256": "1dd7f2e9d0d7d7f8d48d04c59b952719497c357e9f30d95bf46cfc2f4a2686a1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/EvaluativeBoundaryAndSynthesis.lean",
+      "sha256": "d5126212833437aa996d9a64d80aac5d64e03063db20aad74d8e49d750ac719d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+      "sha256": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+      "sha256": "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
+      "sha256": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -127565,6 +127620,26 @@
       },
       "print_axioms_commands": 0
     },
+    "1dd7f2e9d0d7d7f8d48d04c59b952719497c357e9f30d95bf46cfc2f4a2686a1": {
+      "byte_size": 3865,
+      "line_count": 55,
+      "imports": [
+        "CompressionSpillover.PrefixAndCapacityObstruction",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1dded8d0f75293875b245c57fe05e51034f97c7327bce3869c1b88ac60694f10": {
       "byte_size": 341,
       "line_count": 10,
@@ -191493,6 +191568,121 @@
       },
       "print_axioms_commands": 4
     },
+    "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e": {
+      "byte_size": 17293,
+      "line_count": 319,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "InfoTheoryClosure.ContextSideInfo",
+        "ScopeOrderFormation.EndogenousOrder"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "FiberSplit",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.FiberSplit",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_refutes_exact_oneWay_separator",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_factored_separator_impossible",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "sound_exclusion_rule_drops_latent_feeder",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "memberAt_mem_of_lt",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "memberAt_ne_of_lt_distinct",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_capacity_forces_regime_fiberSplit",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_feeder_tracking_capacity_lower_bound",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "HasExtractionWithin",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.HasExtractionWithin",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetry_of_finite_refutation_vs_certification",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification",
+          "line": 222
+        },
+        {
+          "kind": "def",
+          "name": "natTracePrefix",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "natTracePrefix_agrees_le",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix_agrees_le",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "stealthAfterTrace",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "stealthAfterTrace_prefix_zero",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "natTrace_finite_refutation_vs_certification_witness",
+          "qualified_name_hint": "CompressionSpillover.PrefixAndCapacityObstruction.natTrace_finite_refutation_vs_certification_witness",
+          "line": 297
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "33efd26c3cb7826aa439d1855e3227d2433dcf2638da2a4a5f243c7f463a0f81": {
       "byte_size": 35226,
       "line_count": 569,
@@ -235528,6 +235718,376 @@
         "def": 7,
         "inductive": 2,
         "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc": {
+      "byte_size": 41347,
+      "line_count": 857,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "ScopeOrderFormation.EndogenousOrder",
+        "CompressionSpillover.PrefixAndCapacityObstruction",
+        "CompressionSpillover.FiberSpilloverGenesis"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "Role",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.Role",
+          "line": 44
+        },
+        {
+          "kind": "inductive",
+          "name": "SurfaceTag",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.SurfaceTag",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "roleItems",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleItems",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "functionalNonSelfRoles",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.functionalNonSelfRoles",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "roleToNat",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleToNat",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "roleEq",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleEq",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "roleEq_true_iff",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleEq_true_iff",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "surfaceTag",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.surfaceTag",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "prefixActiveFlag",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.prefixActiveFlag",
+          "line": 122
+        },
+        {
+          "kind": "inductive",
+          "name": "ObsClass3",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.ObsClass3",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "obsClass3List",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.obsClass3List",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "obsClass3List_distinct",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.obsClass3List_distinct",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "functionalNonSelfRoles_distinct",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.functionalNonSelfRoles_distinct",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "roleObsClass",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleObsClass",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "code1Alphabet",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.code1Alphabet",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "code2BoolAlphabet",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.code2BoolAlphabet",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "code2TagAlphabet",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.code2TagAlphabet",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "codeKAlphabet",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.codeKAlphabet",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "selfOnlyDec",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.selfOnlyDec",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "selfOnlyPolicy",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.selfOnlyPolicy",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "tribeTagDec",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.tribeTagDec",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "tribeTagPolicy",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.tribeTagPolicy",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "exactFeederPolicy",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.exactFeederPolicy",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "blindAllCareDec",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.blindAllCareDec",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "blindAllCarePolicy",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.blindAllCarePolicy",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "defendedSymmetricDec",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.defendedSymmetricDec",
+          "line": 238
+        },
+        {
+          "kind": "def",
+          "name": "defendedSymmetricPolicy",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.defendedSymmetricPolicy",
+          "line": 240
+        },
+        {
+          "kind": "structure",
+          "name": "PhaseWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "PhaseWorld.renew",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.renew",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "PhaseWorld.draw",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.draw",
+          "line": 271
+        },
+        {
+          "kind": "def",
+          "name": "PhaseWorld.step",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.step",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "PhaseWorld.toFormation",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.toFormation",
+          "line": 282
+        },
+        {
+          "kind": "def",
+          "name": "PhaseWorld.statDraw",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.statDraw",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "PhaseWorld.step_eq_floored_of_no_stealth",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.PhaseWorld.step_eq_floored_of_no_stealth",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "phaseWorld_viable_of_surplus",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.phaseWorld_viable_of_surplus",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "nicheWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.nicheWorld",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "crossMixWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.crossMixWorld",
+          "line": 335
+        },
+        {
+          "kind": "def",
+          "name": "activeParasiteWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.activeParasiteWorld",
+          "line": 351
+        },
+        {
+          "kind": "def",
+          "name": "mixedBoundedWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.mixedBoundedWorld",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_tag_mixing_kills_tribeTag_and_selfOnly",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.cross_tag_mixing_kills_tribeTag_and_selfOnly",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "active_parasite_kills_blindAllCare",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.active_parasite_kills_blindAllCare",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "roleFinitePrefixObs",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.roleFinitePrefixObs",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "crossLatent_and_oneWay_share_prefixObs",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.crossLatent_and_oneWay_share_prefixObs",
+          "line": 433
+        },
+        {
+          "kind": "structure",
+          "name": "MixedBoundedSelectionWitness",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.MixedBoundedSelectionWitness",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedBounded_viable_forces_active_roles",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.mixedBounded_viable_forces_active_roles",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_bounded_regime_uniquely_selects_defendedSymmetric",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.mixed_bounded_regime_uniquely_selects_defendedSymmetric",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "scarcityWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scarcityWorld",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "scarcity_wall_refutes_defendedSymmetric",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scarcity_wall_refutes_defendedSymmetric",
+          "line": 674
+        },
+        {
+          "kind": "def",
+          "name": "stealthWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.stealthWorld",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "stealthWorld_exactFeeder_step_eq",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.stealthWorld_exactFeeder_step_eq",
+          "line": 705
+        },
+        {
+          "kind": "theorem",
+          "name": "stealth_parasite_wall_breaks_defendedSymmetric",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.stealth_parasite_wall_breaks_defendedSymmetric",
+          "line": 716
+        },
+        {
+          "kind": "def",
+          "name": "scalingWorld",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scalingWorld",
+          "line": 755
+        },
+        {
+          "kind": "theorem",
+          "name": "scalingWorld_defended_orbit",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scalingWorld_defended_orbit",
+          "line": 770
+        },
+        {
+          "kind": "theorem",
+          "name": "scalingWorld_exactFeeder_orbit",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scalingWorld_exactFeeder_orbit",
+          "line": 789
+        },
+        {
+          "kind": "structure",
+          "name": "ScalingReversalWitness",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.ScalingReversalWitness",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "scaling_reversal_restores_exactFeeder_and_drops_oneWay",
+          "qualified_name_hint": "CompressionSpillover.FourPhaseRegimes.scaling_reversal_restores_exactFeeder_and_drops_oneWay",
+          "line": 830
+        }
+      ],
+      "declaration_counts": {
+        "def": 34,
+        "inductive": 3,
+        "structure": 3,
+        "theorem": 17
       },
       "textual_markers": {
         "sorry": [],
@@ -689662,6 +690222,102 @@
       },
       "print_axioms_commands": 0
     },
+    "d5126212833437aa996d9a64d80aac5d64e03063db20aad74d8e49d750ac719d": {
+      "byte_size": 17768,
+      "line_count": 342,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Boundaries",
+        "Becoming.EvaluativeIndependence",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall",
+        "CompressionSpillover.PrefixAndCapacityObstruction",
+        "CompressionSpillover.FiberSpilloverGenesis",
+        "CompressionSpillover.FourPhaseRegimes"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "SpilloverSystem",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.SpilloverSystem",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "canonicalSpilloverSystem",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.canonicalSpilloverSystem",
+          "line": 63
+        },
+        {
+          "kind": "inductive",
+          "name": "EvaluativeStance",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.EvaluativeStance",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "EvaluativeBoundaryWitness",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.EvaluativeBoundaryWitness",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "compression_spillover_admits_evaluative_paramIndep",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compression_spillover_admits_evaluative_paramIndep",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "re_gating_breaks_shared_latent_standpoint_invariance",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.re_gating_breaks_shared_latent_standpoint_invariance",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "role_surface_re_gating_breaks_standpoint_invariance",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.role_surface_re_gating_breaks_standpoint_invariance",
+          "line": 151
+        },
+        {
+          "kind": "structure",
+          "name": "CompressionSpilloverSynthesis",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.CompressionSpilloverSynthesis",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedBounded_step_le_of_admit_nonFeeder",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_step_le_of_admit_nonFeeder",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedBounded_nonFeeder_not_endoRelevant",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_nonFeeder_not_endoRelevant",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "compressionSpilloverSynthesisWitness",
+          "qualified_name_hint": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compressionSpilloverSynthesisWitness",
+          "line": 288
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "inductive": 1,
+        "structure": 3,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d5252265ad1a1212a93a41795f1a5b8c9cbb7fd31e70e6009e80e8c6610b879a": {
       "byte_size": 90939,
       "line_count": 1978,
@@ -801063,6 +801719,139 @@
         "def": 6,
         "structure": 2,
         "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec": {
+      "byte_size": 24898,
+      "line_count": 465,
+      "imports": [
+        "Becoming.Boundaries",
+        "Becoming.EvaluativeIndependence",
+        "ScopeOrderFormation.WideningAndFirewall",
+        "CompressionSpillover.PrefixAndCapacityObstruction"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "viable_compressed_policy_carries_oneWay_bearer",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_policy_carries_oneWay_bearer",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "viable_compressed_formation_policy_carries_oneWay_bearer",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "spillover_strictly_widens_beyond_endogenous_scope",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.spillover_strictly_widens_beyond_endogenous_scope",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "floored_deficit_step_drops",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_step_drops",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "floored_deficit_orbit_bound",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_orbit_bound",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "floored_deficit_not_viable",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_not_viable",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "carrying_margin_necessary_and_sufficient_for_spillover",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "carrying_margin_threshold_of_floored",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_threshold_of_floored",
+          "line": 259
+        },
+        {
+          "kind": "inductive",
+          "name": "MarginItem",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.MarginItem",
+          "line": 290
+        },
+        {
+          "kind": "def",
+          "name": "marginEq",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginEq",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "marginEq_true_iff",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginEq_true_iff",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "marginRenew",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginRenew",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "marginDraw",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginDraw",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "marginFormation",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginFormation",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "marginFormation_noLat_fails",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.marginFormation_noLat_fails",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "carrying_margin_nonvacuity_witness",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_latent_induces_standpoint_invariant_care",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.shared_latent_induces_standpoint_invariant_care",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "dual_truncation_vs_spillover",
+          "qualified_name_hint": "CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover",
+          "line": 432
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "inductive": 1,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],

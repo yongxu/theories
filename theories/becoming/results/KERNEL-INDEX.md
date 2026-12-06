@@ -13,8 +13,8 @@
 
 | Logical Layer | Files | Role in `Seeing the Way` |
 |---|---:|---|
-| `mother_kernel` | `22` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
-| `core_developments` | `418` | Mid-tier theorems & multi-step relational machinery |
+| `mother_kernel` | `23` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
+| `core_developments` | `417` | Mid-tier theorems & multi-step relational machinery |
 | `bridges_and_adapters` | `9` | Thin adapters & cross-carrier connectors |
 | `witnesses_and_instances` | `37` | Sharpness counterexamples, finite plants, runs, and witnesses |
 | `standalone_unmapped_yet` | `123` | Independent zero-importer domain developments preserved under Rule 2 |
@@ -24,13 +24,13 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `172` (`26+146`) | `59` / `76` | `648` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
-| `Becoming.EvaluativeIndependence` | `mother_kernel` | `74` (`5+69`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `175` (`26+149`) | `59` / `76` | `648` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.EvaluativeIndependence` | `mother_kernel` | `76` (`5+71`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.Viability` | `mother_kernel` | `67` (`11+56`) | `49` / `64` | `693` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `55` (`4+51`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `57` (`4+53`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.CoreHelpers` | `mother_kernel` | `54` (`35+19`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
 | `Becoming.LegacyPrelude` | `legacy_debt` | `52` (`50+2`) | `5` / `7` | `73` | [LegacyPrelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LegacyPrelude.lean) |
-| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `46` (`12+34`) | `34` / `44` | `823` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
+| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `48` (`12+36`) | `34` / `44` | `823` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
 | `Becoming.Witnesses` | `witnesses_and_instances` | `43` (`43+0`) | `0` / `9` | `105` | [Witnesses.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Witnesses.lean) |
 | `Becoming.Prelude` | `mother_kernel` | `36` (`26+10`) | `176` / `185` | `1,351` | [Prelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) |
 | `Becoming.Frame` | `mother_kernel` | `33` (`24+9`) | `51` / `75` | `580` | [Frame.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean) |
@@ -46,18 +46,18 @@
 | `Becoming.Significance` | `mother_kernel` | `20` (`9+11`) | `33` / `37` | `541` | [Significance.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean) |
 | `Becoming.Weightings` | `mother_kernel` | `19` (`8+11`) | `387` / `548` | `6,462` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
 | `Becoming.Decidedness` | `mother_kernel` | `19` (`18+1`) | `82` / `90` | `1,200` | [Decidedness.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean) |
+| `Becoming.Boundaries` | `mother_kernel` | `19` (`5+14`) | `69` / `77` | `1,080` | [Boundaries.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean) |
 | `Becoming.OpenComposition` | `mother_kernel` | `19` (`12+7`) | `48` / `123` | `2,719` | [OpenComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean) |
-| `Becoming.Boundaries` | `core_developments` | `17` (`5+12`) | `69` / `77` | `1,080` | [Boundaries.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean) |
 | `Becoming.OplaxHistory` | `core_developments` | `15` (`7+8`) | `17` / `38` | `620` | [OplaxHistory.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean) |
 
 ## 3. Extended Domains Summary (`periphery-manifest.json`)
 
-- **Total active modules:** `125` (`101` Mathlib, `24` non-Mathlib)
+- **Total active modules:** `126` (`101` Mathlib, `25` non-Mathlib)
 
 | Layer | Modules |
 |---|---:|
 | `L0-universal` | `1` |
-| `L1-L3-constructive` | `65` |
+| `L1-L3-constructive` | `66` |
 | `L2-continuous` | `16` |
 | `L3-operator` | `4` |
 | `bridges-domain` | `37` |

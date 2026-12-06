@@ -11,6 +11,263 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 7
 
+<a id="module-e5d1b0fb4a3a"></a>
+
+<details>
+<summary>FrobeniusResidual.lean — 74 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean`
+
+Imports: `RealDynamics.OperationalDichotomy`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Logic.Equiv.Fin.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PassThrough.toLp_inner_eq_eucDot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L41) | 41 |
+| [PassThrough.toLp_norm_sq_eq_eucSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L46) | 46 |
+| [PassThrough.eucSpace_norm_eq_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L51) | 51 |
+| [PassThrough.eucDot_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L56) | 56 |
+| [PassThrough.eucDot_zero_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L60) | 60 |
+| [PassThrough.eucDot_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L64) | 64 |
+| [PassThrough.eucDot_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L68) | 68 |
+| [PassThrough.eucDot_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L73) | 73 |
+| [PassThrough.eucDot_sub_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L78) | 78 |
+| [PassThrough.eucDot_sub_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L83) | 83 |
+| [PassThrough.eucDot_neg_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L88) | 88 |
+| [PassThrough.eucDot_neg_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L92) | 92 |
+| [PassThrough.eucDot_smul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L96) | 96 |
+| [PassThrough.eucDot_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L100) | 100 |
+| [PassThrough.eucSqNorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L104) | 104 |
+| [PassThrough.eucSqNorm_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L109) | 109 |
+| [PassThrough.eucSqNorm_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L113) | 113 |
+| [PassThrough.eucSqNorm_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L117) | 117 |
+| [PassThrough.eucSqNorm_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L121) | 121 |
+| [PassThrough.eucSqNorm_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L126) | 126 |
+| [PassThrough.eucSqNorm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L131) | 131 |
+| [PassThrough.eucNorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L136) | 136 |
+| [PassThrough.eucNorm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L140) | 140 |
+| [PassThrough.eucNorm_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L144) | 144 |
+| [PassThrough.eucNorm_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L148) | 148 |
+| [PassThrough.eucNorm_sub_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L152) | 152 |
+| [PassThrough.eucNorm_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L157) | 157 |
+| [PassThrough.eucNorm_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L162) | 162 |
+| [PassThrough.eucNorm_pos_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L166) | 166 |
+| [PassThrough.eucNorm_fin1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L170) | 170 |
+| [PassThrough.eucDot_sq_le_mul_eucSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L176) | 176 |
+| [PassThrough.abs_eucDot_le_mul_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L184) | 184 |
+| [PassThrough.eucDot_le_mul_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L189) | 189 |
+| [PassThrough.eucNorm_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L195) | 195 |
+| [PassThrough.eucNorm_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L201) | 201 |
+| [PassThrough.unflatten_flattenStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L248) | 248 |
+| [PassThrough.flatten_unflattenStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L253) | 253 |
+| [PassThrough.unflattenStack_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L258) | 258 |
+| [PassThrough.unflattenStack_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L262) | 262 |
+| [PassThrough.frobSqNorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L266) | 266 |
+| [PassThrough.frobNorm_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L270) | 270 |
+| [PassThrough.frobNorm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L274) | 274 |
+| [PassThrough.frobNorm_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L278) | 278 |
+| [PassThrough.frobNorm_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L283) | 283 |
+| [PassThrough.eucNorm_matToVec_eq_frobNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L300) | 300 |
+| [PassThrough.frobNorm_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L317) | 317 |
+| [PassThrough.frobNorm_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L324) | 324 |
+| [PassThrough.matVec_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L331) | 331 |
+| [PassThrough.matVec_eucNorm_le_frobNorm_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L336) | 336 |
+| [PassThrough.nonlinBranch_eucLip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L354) | 354 |
+| [PassThrough.eucSqNorm_eq_sum_frobSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L377) | 377 |
+| [PassThrough.sum_frobNorm_le_sqrt_mul_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L394) | 394 |
+| [PassThrough.sum_frobNorm_le_add_sqrt_mul_eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L417) | 417 |
+| [PassThrough.applyVecStack_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L480) | 480 |
+| [PassThrough.nonlinLayersFrom_beta_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L486) | 486 |
+| [PassThrough.applyVecStack_nonlinLayersFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L499) | 499 |
+| [PassThrough.nonlinStack_passthrough_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L517) | 517 |
+
+Definitions and types:
+
+- `def` [PassThrough.eucDot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L30) (L30)
+- `def` [PassThrough.eucSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L34) (L34)
+- `def` [PassThrough.eucNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L38) (L38)
+- `def` [PassThrough.matRow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L210) (L210)
+- `def` [PassThrough.frobSqNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L214) (L214)
+- `def` [PassThrough.frobNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L218) (L218)
+- `def` [PassThrough.matVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L222) (L222)
+- `def` [PassThrough.IsUnitLip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L226) (L226)
+- `def` [PassThrough.nonlinBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L230) (L230)
+- `def` [PassThrough.unflattenEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L235) (L235)
+- `def` [PassThrough.unflattenStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L239) (L239)
+- `def` [PassThrough.flattenStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L243) (L243)
+- `def` [PassThrough.matToVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L297) (L297)
+- `def` [PassThrough.nonlinResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L439) (L439)
+- `def` [PassThrough.applyNonlinStackAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L455) (L455)
+- `def` [PassThrough.applyNonlinStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L466) (L466)
+- `def` [PassThrough.nonlinLayersFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/FrobeniusResidual.lean#L471) (L471)
+
+</details>
+
+<a id="module-05536b03c99f"></a>
+
+<details>
+<summary>OperationalDichotomy.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean`
+
+Imports: `OperationalSpace.Base`, `OperationalSpace.SimplexBase`, `Mathlib.Analysis.Normed.Group.Basic`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PassThrough.residualChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L67) | 67 |
+| [PassThrough.residualChannel_baseDist_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L74) | 74 |
+| [PassThrough.baseSeminorm_sub_le_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L83) | 83 |
+| [PassThrough.residualChannel_baseDist_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L93) | 93 |
+| [PassThrough.boolDirac_baseDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L134) | 134 |
+| [PassThrough.bitFlip_residual_attains_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L146) | 146 |
+| [PassThrough.bitFlip_half_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L173) | 173 |
+| [PassThrough.composeResidualStack_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L203) | 203 |
+| [PassThrough.composeResidualStack_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L207) | 207 |
+| [PassThrough.prod_one_sub_ge_one_sub_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L214) | 214 |
+| [PassThrough.residualStack_baseDist_lower_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L238) | 238 |
+| [PassThrough.residualStack_baseDist_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L270) | 270 |
+| [PassThrough.operational_passthrough_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L301) | 301 |
+| [PassThrough.residualVec_bilipschitz_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L354) | 354 |
+| [PassThrough.residualVec_bilipschitz_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L371) | 371 |
+| [PassThrough.residualVecStack_lower_prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L382) | 382 |
+| [PassThrough.residualVecStack_uniform_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L410) | 410 |
+| [PassThrough.residual_cancellation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L430) | 430 |
+
+Definitions and types:
+
+- `def` [PassThrough.residualChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L56) (L56)
+- `def` [PassThrough.bitFlipChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L115) (L115)
+- `def` [PassThrough.boolDirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L129) (L129)
+- `structure` [PassThrough.ResidualLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L186) (L186)
+- `def` [PassThrough.ResidualLayer.toChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L193) (L193)
+- `def` [PassThrough.composeResidualStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L198) (L198)
+- `def` [PassThrough.residualVecMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L331) (L331)
+- `def` [PassThrough.IsLipBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L335) (L335)
+- `structure` [PassThrough.ResidualVecLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L339) (L339)
+- `def` [PassThrough.applyVecStack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean#L347) (L347)
+
+</details>
+
+<a id="module-89709f49ef41"></a>
+
+<details>
+<summary>RegimeReals.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue2-conditional-weights/REVIEW-UE2.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean`
+
+Imports: `Mathlib.Topology.Instances.NNReal.Lemmas`, `Mathlib.Topology.Order.MonotoneConvergence`, `Mathlib.Analysis.SpecificLimits.Basic`, `Becoming.RegimeMargin`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.RegimeMargin.Drawn.reals_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L62) | 62 |
+| [Becoming.RegimeMargin.Drawn.tendsto_of_rising](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L66) | 66 |
+| [Becoming.RegimeMargin.Drawn.tendsto_of_falling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L75) | 75 |
+| [Becoming.RegimeMargin.Drawn.converges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L88) | 88 |
+| [Becoming.RegimeMargin.Drawn.limit_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L143) | 143 |
+| [Becoming.RegimeMargin.Drawn.limit_fates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L160) | 160 |
+| [Becoming.RegimeMargin.Drawn.limits_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L169) | 169 |
+| [Becoming.RegimeMargin.Drawn.falls_of_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L184) | 184 |
+| [Becoming.RegimeMargin.Drawn.falls_given](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L193) | 193 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L202) | 202 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.step_low](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L209) | 209 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L213) | 213 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L222) | 222 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.never_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L243) | 243 |
+
+Definitions and types:
+
+- `def` [Becoming.RegimeMargin.Drawn.reals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L44) (L44)
+- `def` [Becoming.RegimeMargin.Drawn.Falls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L180) (L180)
+- `def` [Becoming.RegimeMargin.Drawn.Relaxation.giving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L200) (L200)
+
+</details>
+
+<a id="module-cac9de43b3e1"></a>
+
+<details>
+<summary>Representation.lean — 62 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean`
+
+Imports: `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Analysis.SpecificLimits.Normed`, `Mathlib.Data.Fintype.Pi`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv`, `Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt`, `Becoming.Frequency`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Representation.Course.balance_over](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L113) | 113 |
+| [Becoming.Representation.Course.sample_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L129) | 129 |
+| [Becoming.Representation.Course.givenOver_coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L136) | 136 |
+| [Becoming.Representation.Course.takenOver_coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L144) | 144 |
+| [Becoming.Representation.Oscillation.balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L165) | 165 |
+| [Becoming.Representation.Oscillation.summable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L175) | 175 |
+| [Becoming.Representation.Oscillation.still_at_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L180) | 180 |
+| [Becoming.Representation.Oscillation.changes_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L186) | 186 |
+| [Becoming.Representation.Oscillation.still_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L195) | 195 |
+| [Becoming.Representation.no_whole_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L206) | 206 |
+| [Becoming.Representation.halving_falls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L218) | 218 |
+| [Becoming.Representation.reals_no_whole_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L224) | 224 |
+| [Becoming.Representation.unit_reading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L228) | 228 |
+| [Becoming.Representation.new_without_gain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L237) | 237 |
+| [Becoming.Representation.close_of_cell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L244) | 244 |
+| [Becoming.Representation.separated_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L259) | 259 |
+| [Becoming.Representation.separated_exceeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L278) | 278 |
+| [Becoming.Representation.held_carried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L299) | 299 |
+| [Becoming.Representation.selfLoop_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L311) | 311 |
+| [Becoming.Representation.held_polynomial_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L322) | 322 |
+| [Becoming.Representation.every_carried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L350) | 350 |
+| [Becoming.Representation.every_bounded_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L358) | 358 |
+| [Becoming.Representation.every_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L374) | 374 |
+| [Becoming.Representation.rate_bdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L394) | 394 |
+| [Becoming.Representation.rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L397) | 397 |
+| [Becoming.Representation.pow_rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L401) | 401 |
+| [Becoming.Representation.unbounded_of_one_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L407) | 407 |
+| [Becoming.Representation.vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L413) | 413 |
+| [Becoming.Representation.rate_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L446) | 446 |
+| [Becoming.Representation.webCarried_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L461) | 461 |
+| [Becoming.Representation.web_polynomial_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L472) | 472 |
+| [Becoming.Representation.every_vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L504) | 504 |
+| [Becoming.Representation.dampedWeb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L531) | 531 |
+| [Becoming.Representation.dampedWeb_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L550) | 550 |
+| [Becoming.Representation.rate_pow_le_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L577) | 577 |
+| [Becoming.Representation.dampedWeb_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L586) | 586 |
+| [Becoming.Representation.rate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L618) | 618 |
+| [Becoming.Representation.rate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L622) | 622 |
+| [Becoming.Representation.subexponential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L632) | 632 |
+| [Becoming.Representation.rate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L644) | 644 |
+| [Becoming.Representation.shear_pow_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L653) | 653 |
+| [Becoming.Representation.shear_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L659) | 659 |
+| [Becoming.Representation.expected_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L685) | 685 |
+| [Becoming.Representation.RandomEnd.rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L699) | 699 |
+| [Becoming.Representation.RandomEnd.summable_weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L705) | 705 |
+| [Becoming.Representation.RandomEnd.expected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L715) | 715 |
+| [Becoming.Representation.RandomEnd.rest_not_in_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L727) | 727 |
+
+Definitions and types:
+
+- `structure` [Becoming.Representation.Course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L84) (L84)
+- `def` [Becoming.Representation.Course.Balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L95) (L95)
+- `def` [Becoming.Representation.Course.Summable'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L99) (L99)
+- `def` [Becoming.Representation.Course.givenOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L104) (L104)
+- `def` [Becoming.Representation.Course.takenOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L107) (L107)
+- `def` [Becoming.Representation.Course.sample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L123) (L123)
+- `def` [Becoming.Representation.Oscillation.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L161) (L161)
+- `def` [Becoming.Representation.carried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L290) (L290)
+- `def` [Becoming.Representation.Polynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L295) (L295)
+- `def` [Becoming.Representation.rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L391) (L391)
+- `def` [Becoming.Representation.webCarried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L455) (L455)
+- `def` [Becoming.Representation.dampedWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L524) (L524)
+- `def` [Becoming.Representation.shear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L651) (L651)
+- `def` [Becoming.Representation.RandomEnd.level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L696) (L696)
+- `def` [Becoming.Representation.RandomEnd.weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L703) (L703)
+
+</details>
+
 <a id="module-3782cd3dfeeb"></a>
 
 <details>

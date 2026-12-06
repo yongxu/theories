@@ -5465,6 +5465,16 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md": {
+      "title": "CompressionSpillover (`Row CS1`, L1 `0`-Axiom `Init`-Only)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/EvaluativeBoundaryAndSynthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md": {
       "title": "ComputationalArrow (CB2)",
       "local_links": [
