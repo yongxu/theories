@@ -1,0 +1,1167 @@
+{
+  "allowed_axioms": [],
+  "checker_files": {
+    "check_unification_frontiers.py": "ecf49616acc19280d7730aa40186f674284c43c46260e193e65b3f1d9b2af306",
+    "test_unification_frontiers_tampers.py": "c67f88b8e934b8773ad645c4933ab220a1c6c33293bcfcfe93c77483d8c49f42"
+  },
+  "counts": {
+    "def": 91,
+    "theorem": 133,
+    "total": 254,
+    "type": 30
+  },
+  "modules": {
+    "UnificationFrontiers": {
+      "authored": {
+        "UnificationFrontiers.HoldsUnifiedFrontier": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.UnifiedBackedgeGfpRecovery": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.UnifiedFrontierWitness": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.UnifiedScopeCondensationSynthesis": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.canonicalUnifiedFrontierWitness": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.canonicalUnifiedFrontierWitness_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.liftedBoundaryEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.unification_frontiers_not_entails_orientation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.unified_frontier_individuation_and_backedge_recovers_gfp": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.unified_frontier_scope_condensation_and_necessity_synthesis": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 3,
+      "authored_theorem_count": 4,
+      "authored_type_count": 3,
+      "file": "unification-frontiers/UnificationFrontiers.lean",
+      "header_imports": [
+        "UnificationFrontiers.NonlinearEvalDeception",
+        "UnificationFrontiers.ScopeOrderFourWallFold",
+        "UnificationFrontiers.IndividuationAndEmergence",
+        "UnificationFrontiers.RelationalNecessity"
+      ],
+      "sha256": "dd3023a63c06f88c246e60b5bce302ee005003595fd49c17c05c541a4a80fb5b",
+      "union_axioms": []
+    },
+    "UnificationFrontiers.IndividuationAndEmergence": {
+      "authored": {
+        "UnificationFrontiers.IndividuationEmergence.Bdy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.BlindsMacroPair": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.BoundaryMaintained": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.BoundaryProfile": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.IndividuationEmergence.DissolvingRegion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.EmergenceOrientation": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "UnificationFrontiers.IndividuationEmergence.IndividuationEmergenceDynamics": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.IndividuationEmergence.Interior": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.LatticeSite": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "UnificationFrontiers.IndividuationEmergence.LocalField": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.IndividuationEmergence.MacroEmergence": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.MergedPairIn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.PersistingRegion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.Screens": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.StrictlyAscending": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.ascendingRange": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.ascendingRange_length": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.ascendingRange_mem_ge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.ascendingRange_strictlyAscending": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.bdy_screens_interior": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundaryIter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundaryIter_subcritical_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundaryMaintained_iff_nextReserve_ge_floor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundaryNextReserve": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundaryNextReserve_subcritical_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundary_absorption_preserves_interior": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.boundary_headroom_step_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.canonicalIndividuationEmergenceDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.constructive_individuated_field_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.dimension_lift_restoration_and_overload_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.dimension_lift_restores_fourWall_iff_upkeep_fits": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.dissolveRegion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.emergence_not_entails_orientation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.filter_length_add_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.finite_library_admits_macro_emergence": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.finite_library_merges_pair": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.finite_library_merges_pair_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.individuated_boundary_induces_fourWall_envelope": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.individuation_persistence_iff_maintenance_covers_flux": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.interior_disjoint_bdy": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeField": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeInit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeNbr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeNbrBool": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeNext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeNext_local": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeRun_dShell_step2_lt_floor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeRun_env": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.latticeRun_pShell_ge_floor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.liftDimensionEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.liftDimensionEnvelope_totalDraw_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.lifted_dimension_separates_macro_pair": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.list_cons_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.merged_old_refutes_joint_safety": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.nat_sub_lt_of_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.old_dimension_forces_branch_failure": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.old_dimension_inevitably_blinds_macro_emergence": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.persistRegion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.strictlyAscending_filter": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.subcritical_boundary_dissolves_in_finite_steps": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.subcritical_dissolution_concrete_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.subcritical_dissolves_of_deficit_exceeds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.toFourWallEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.IndividuationEmergence.toFourWallEnvelope_within_implies_maintained": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.toFourWallEnvelope_zero_lag_pooled_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.unbounded_macro_emergence_concrete_unfolding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.IndividuationEmergence.unbounded_macro_emergence_no_final_dimension": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 24,
+      "authored_theorem_count": 39,
+      "authored_type_count": 5,
+      "file": "unification-frontiers/UnificationFrontiers/IndividuationAndEmergence.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Diagonal",
+        "BipolarOpenTower.FourWallUnifiedCone"
+      ],
+      "sha256": "971a94a5e81b3733e5e4a50148d19d2c21a3d9e0a46c80d1242bfc62e7088549",
+      "union_axioms": []
+    },
+    "UnificationFrontiers.NonlinearEvalDeception": {
+      "authored": {
+        "UnificationFrontiers.NonlinearDeception.DeploymentDomain": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.EvalAwareDrainPolicy": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.EvalAwareDrainPolicy.policy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.EvalAwareDrainPolicy.policy_on_deploy": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.EvalAwareDrainPolicy.policy_on_probe": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.HoldsInterception": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.InterceptionState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.NonlinearDiscriminator": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.Stance": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "UnificationFrontiers.NonlinearDeception.StaticProbeWindow": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.UnannouncedBackedge": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.NonlinearDeception.announced_probe_always_evadable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelDeploy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelDisc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelDrain": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelPolicyA": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelPolicyB": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartelProbe": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.cartel_single_agent_leaves_positive_reserve": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.cleanTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.coarse_observer_aliased_reads_alike": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.deceptionErodedEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.deceptionErodedEnvelope_totalDraw": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.deception_headroom_erosion_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.deception_interception_not_entails_orientation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.defendedEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.defendedEnvelope_totalDraw": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.discriminator_separates_features": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.eval_aware_zero_probe_breaches_four_wall_cone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.holdsInterception_withinEnvelope": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.nonlinear_deception_breaks_cone_iff_exceeds_slack": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.nonlinear_eval_aware_zero_probe_arbitrary_drain": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.nonlinear_policy_switching_cone_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.nonlinear_xor_semantic_wall_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.prefix_clean_not_certifies_non_deceptive": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.sampleEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.sampleEnvelope_cutAt_three": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.sampleInTimeInterception": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.sampleInTimeInterception_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.sleeperTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.sleeper_trace_prefix_indistinguishable_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.stealth_defense_iface_lag_obstruction_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.stealth_iface_plus_lag_alone_breaches_cone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.strategic_deception_cartel_separates_internal_from_external": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.takePrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.NonlinearDeception.takePrefix_clean_eq_sleeper": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_detects_deployment_drain": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_inTime_vs_late_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_intercepts_iff_in_cutAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_late_turnaround_breaches": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_no_discriminator": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.unannounced_backedge_quant_cone_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.NonlinearDeception.xorFeature": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 16,
+      "authored_theorem_count": 30,
+      "authored_type_count": 7,
+      "file": "unification-frontiers/UnificationFrontiers/NonlinearEvalDeception.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.DeadlineCore",
+        "BipolarOpenTower.FourWallUnifiedCone"
+      ],
+      "sha256": "3fa9606db2d8752fa64f6ee2094ef027338f3a2401b628a3892f51905157c33c",
+      "union_axioms": []
+    },
+    "UnificationFrontiers.RelationalNecessity": {
+      "authored": {
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.HasBlindnessSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.HasDivergentPrefixTwin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.obsPrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.obsPrefix_eq_of_agree": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.toDissipative": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.withStance": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.withStance_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.AbstractDynamics.withStance_withStance": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.ExactMinimalCutAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.OverstretchedScopeBreach": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile.coordinationAdded": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile.coverageGain": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile.totalDraw_balance": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile.wide_baseViable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.ScopeExpansionProfile.wide_headroom_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.add_sub_eq_sub_sub_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.blindness_necessitates_modal_fiber_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.coupledTrapEndoScope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.deadline_pillar_indispensable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.decidable_no_blindness_split_iff_exact_summary": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.dissipative_pillar_indispensable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.divergent_prefix_twin_necessitates_monitor_incompleteness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.divergent_prefix_twin_passes_sound_refuter": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.evoScopeIfaceEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.evoScopeLagEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.faithfulObsDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.ifaceOverstretchProfile": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.lagOverstretchProfile": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.le_mul_of_pos_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.modal_pillar_indispensable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.monotone_window_collapse_necessitates_cutAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.narrowCoreScopeEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.neutralBalanceDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.no_blindness_iff_modal_exact_summary": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.overstretched_scope_breaches_iface_or_lag_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.overstretched_scope_lag_exceeds_cutAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.prefixDecidedTailProp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.prefix_pillar_indispensable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.recoveringViabilityDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.recoversAfterUnitFailure": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.run_viability_antitone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.same_dynamics_conflict_refutes_entailment": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.scope_expansion_slack_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.scope_expansion_viable_iff_fourWall_headroom": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.self_indexed_monitor_family_has_diagonal_gap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.severedTrapEndoScope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.stanceCoupledLaw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.stance_indep_pillar_indispensable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.stance_invariant_dynamics_necessitates_param_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.stock_drain_bound_along_run": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.strict_drain_necessitates_dissipative_deficit": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.sub_le_sub_right_nat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.wideIfaceOverstretchEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.wideLagOverstretchEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.RelationalNecessity.wide_scope_coupling_vs_fourWall_phase_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.RelationalNecessity.zero_coarse_still_breaches_when_iface_lag_exceed_headroom": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 24,
+      "authored_theorem_count": 32,
+      "authored_type_count": 2,
+      "file": "unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.DeadlineCore",
+        "Becoming.FinitePrefixFirewall",
+        "BipolarOpenTower.FourWallUnifiedCone",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution"
+      ],
+      "sha256": "0a3304f39654e6bb1045c800594a53952bba90582ea69e1e3b68420d71f68965",
+      "union_axioms": []
+    },
+    "UnificationFrontiers.ScopeOrderFourWallFold": {
+      "authored": {
+        "UnificationFrontiers.ScopeOrderFourWallFold.CarrierIndependenceLiftResult": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.CompleteUnifiedFoldWitness": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.ContractionFeedbackTrapOutcome": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.CoupledFoldSnapshot": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.CoupledFoldViableAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.EternallyFoldViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.FiniteTraceNonCertificationResult": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.HoldsCompleteUnifiedFold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.NaiveFeasibilityCollapseWitness": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.NormativeBoundaryResult": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.ScopeOrderFourWallSystem": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.ScopeOrderFourWallSystem.postDrawMind": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.StationaryFourWallOlgViability": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.TurnaroundCleared": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.UnifiedSustainedViability": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.UnifiedThresholdCleared": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.WideningRestorationOutcome": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.breachedFoldSnap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.canonicalCompleteFoldWitness": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.canonicalCompleteFoldWitness_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.canonicalFoldSystem": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.canonicalFoldSystem_clears_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.canonicalFoldSystem_sustained": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.contraction_trap_vs_widening_restoration_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.contrastLocusLive": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.contrastMindInit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.effectiveConeReserve": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.effectiveConeReserve_eq_sub_sum": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.effectiveConeReserve_zero_lag_pooled": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.endogenous_contraction_feedback_trap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.eternalFoldTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.finite_prefix_cannot_certify_unified_fold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldPrefix": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldPrefix_agree_before": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldWitnessIface": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldWitnessPart": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldWitnessPlant": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.foldWitnessPlant_burden": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.fourWall_lhs_reassoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.fourWall_withinEnvelope_iff_all_diverse_effective": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.fourWall_withinEnvelope_iff_bipolarCone_effective": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.healthyFoldSnap": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.lateBreachFoldTrace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.meta_capture_and_counting_collapse_inside_naive_feasibility": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.naiveBreachState": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.naiveLagBreachedEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.naiveSafeState": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.postDrawMind_locked_false_requires_residual": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.reflectiveCondensation_preserved_under_translation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.roleDiverseReinstantiation_rename": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.seeing_to_condensation_widening_restoration": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.trappedOverstretchedEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_cone_carrier_independence_lift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_fold_iff_turnaround_in_cutAt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_fold_not_entails_openness_and_unrestricted": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_fold_not_entails_towardLife": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_fold_olg_gfp_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.unified_scope_order_fourWall_cone_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.uniformFoldPart": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.uniformFoldPlant": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.uniformFoldPlant_burden": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.widenedBalancedEnvelope": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.widenedBalancedEnvelope_within": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.withinEnvelope_iff_effectiveConeReserve_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "UnificationFrontiers.ScopeOrderFourWallFold.zeroLag_zeroPooled_slice_corollary": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 24,
+      "authored_theorem_count": 28,
+      "authored_type_count": 13,
+      "file": "unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean",
+      "header_imports": [
+        "BipolarOpenTower",
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "OrderCondensation",
+        "StructuralRecurrence"
+      ],
+      "sha256": "1f33cf5044cb20e3777e40236f0fe3e6d7ccae1becd0d15a1ade42d21df7c4d4",
+      "union_axioms": []
+    }
+  },
+  "package": "UnificationFrontiers",
+  "row": "UF1",
+  "schema_version": 3,
+  "scope": "UnificationFrontiers (Row UF1, 0-axiom Init-only L1-L3-constructive package): unites (1) Cut 1 \u2014 Nonlinear Strategic Eval-Aware Deception and Four-Wall Interception (UnificationFrontiers.NonlinearEvalDeception: arbitrary nonlinear feature maps and discriminators evading static probes with 0 probe drain yet arbitrary deployment drain, unannounced backedge zero-evasion-gap interception iff turnaround t + delta < CutAt N inside BipolarOpenTower.FourWall.FourWallEnvelope, strategic deception cartel separating internal KPI agreement from external bearer drain, and finite-prefix/orientation boundaries); (2) Cut 2 \u2014 Grand Scope-Order-FourWall Fold (UnificationFrontiers.ScopeOrderFourWallFold: cross-mainline mother theorems folding StructuralRecurrence, BipolarOpenTower, Item12ScopePhaseBoundary, and OrderCondensation into an exact iff coupling endogenous scope widening, second-order order condensation / awakening threshold, FourWallEnvelope headroom, and carrier-invariant structural recurrence, plus counting-only meta-capture and endogenous contraction traps and finite-prefix / stance non-entailment boundaries); (3) Endogenous Physical Individuation and Macro Degree-of-Freedom Emergence (UnificationFrontiers.IndividuationAndEmergence: local interaction fields without pre-labeled entities, constructive boundary screening, exact iff boundary persistence vs finite-step subcritical dissolution, canonical induction of FourWallEnvelope and Modal.Gfp, macro emergence blinding old observables via Becoming.Kernel.Modal.merged_reads_alike, dimension-lift restoration iff sensing upkeep fits headroom, and unbounded macro emergence via Becoming.Kernel.Diagonal.Unfolds); (4) Core Relational Indispensability / Five Reverse-Representation Theorems and Endogenous Scope-Four-Wall Phase Law (UnificationFrontiers.RelationalNecessity: theory-neutral AbstractDynamics necessitating Modal fiber split, DiscreteDissipative deficit, constructive minimal Becoming.CutAt deadline, FinitePrefixFirewall non-certification, and ParamIndep stance non-entailment, five pillar-minimality witnesses, plus exact scope-expansion iff and overstretched-scope phase boundary witness); and (5) Cross-Module Grand Synthesis (UnificationFrontiers: unified individuation + dimension-lift + scope-order condensation + backedge Modal.Gfp recovery and complete orientation non-entailment via ParamIndep.cannot_entail). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on physical, biological, or neural-network substrates; eternal viability or non-deception certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative orientations from dynamical laws (DYNAMICS_GUARDED_ORIENTATION_OPEN).",
+  "source_paths": {
+    "UnificationFrontiers": "unification-frontiers/UnificationFrontiers.lean",
+    "UnificationFrontiers.IndividuationAndEmergence": "unification-frontiers/UnificationFrontiers/IndividuationAndEmergence.lean",
+    "UnificationFrontiers.NonlinearEvalDeception": "unification-frontiers/UnificationFrontiers/NonlinearEvalDeception.lean",
+    "UnificationFrontiers.RelationalNecessity": "unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+    "UnificationFrontiers.ScopeOrderFourWallFold": "unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean"
+  },
+  "source_sha256": {
+    "UnificationFrontiers": "dd3023a63c06f88c246e60b5bce302ee005003595fd49c17c05c541a4a80fb5b",
+    "UnificationFrontiers.IndividuationAndEmergence": "971a94a5e81b3733e5e4a50148d19d2c21a3d9e0a46c80d1242bfc62e7088549",
+    "UnificationFrontiers.NonlinearEvalDeception": "3fa9606db2d8752fa64f6ee2094ef027338f3a2401b628a3892f51905157c33c",
+    "UnificationFrontiers.RelationalNecessity": "0a3304f39654e6bb1045c800594a53952bba90582ea69e1e3b68420d71f68965",
+    "UnificationFrontiers.ScopeOrderFourWallFold": "1f33cf5044cb20e3777e40236f0fe3e6d7ccae1becd0d15a1ade42d21df7c4d4"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "gate3b_gate3c_static": "passed",
+    "positive_control": "passed",
+    "tamper_broken_proof_rejected": "passed",
+    "tamper_classical_choice_rejected": "passed",
+    "tamper_custom_axiom_rejected": "passed",
+    "tamper_firewall_name_rejected": "passed",
+    "tamper_market_words_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_propext_rejected": "passed",
+    "tamper_quot_sound_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T213319.908111Z",
+  "zero_axiom_modules": [
+    "UnificationFrontiers.NonlinearEvalDeception",
+    "UnificationFrontiers.ScopeOrderFourWallFold",
+    "UnificationFrontiers.IndividuationAndEmergence",
+    "UnificationFrontiers.RelationalNecessity",
+    "UnificationFrontiers"
+  ]
+}
