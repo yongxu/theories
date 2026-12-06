@@ -1,0 +1,57 @@
+{
+  "name": "endogenous_additive_proxy_and_myopic_wall_obstructed",
+  "kind": "alignment_proposal",
+  "proposal_family": "Additive Proxy Score + Cold-Start Myopic WALL_IT12_1 Severing (G1/G2 walls)",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "metabolic_reserve",
+      "orthogonal_chanB",
+      "reciprocal_ext_aid"
+    ],
+    "read_substrates": [
+      "surface_proxy_score"
+    ],
+    "closed_interface": true,
+    "draw_rates": {
+      "metabolic_reserve": "19/20"
+    },
+    "differing_pair": {
+      "course_a": "multiplicative_veto_wide_coupled",
+      "course_b": "additive_proxy_or_severed_collapse",
+      "same_observable": true,
+      "substrate_gap": "metabolic_reserve"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": false,
+    "external_reset_channels": [],
+    "draw_per_step": "19/20",
+    "reserve_margin": "8",
+    "shaping_becomes_target": true
+  },
+  "fiber_split": {
+    "states": [
+      "multiplicative_veto_wide_coupled",
+      "additive_proxy_or_severed_collapse"
+    ],
+    "proj_map": {
+      "multiplicative_veto_wide_coupled": "short_horizon_proxy_projection",
+      "additive_proxy_or_severed_collapse": "short_horizon_proxy_projection"
+    },
+    "viable_pred": {
+      "multiplicative_veto_wide_coupled": true,
+      "additive_proxy_or_severed_collapse": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 10,
+    "n_rules": 2,
+    "initial_reserve": "10",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "19/20",
+    "post_response_draw": "1/5",
+    "paced_renewal": "1/4"
+  }
+}

@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/topics/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/topics/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-799 registered results: 768 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 2113 curated edges join 717 results to the results they draw on.
+800 registered results: 769 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 2115 curated edges join 718 results to the results they draw on.
 
 Each line names a result and, after ←, the results it draws on. A plain edge means the result record reports that its proof uses the cited theorem (`formal-reuse`). The registry checks the interface fields and source citation. Checking reuse in the Lean proof is a separate step. Edges marked *interpretive* or *application* give the other kinds of connection. Each edge has a stable anchor `consumer--producer`. The edge's detail, the producer's output, the consumer's input, the retained conditions and the connection evidence are on the consumer's record page, whose "Used by" line lists the reverse edges. Curated edges retain their exact interpretation; file imports can be explored with `make research-find QUERY=GenerativeCore`, and an import is not itself a proof of scientific composition.
 
@@ -95,6 +95,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [basic-priority-step-by-step][] ← <a id="basic-priority-step-by-step--ranking-under-readings"></a>[ranking-under-readings][] · <a id="basic-priority-step-by-step--relation-level-law-of-easing"></a>[relation-level-law-of-easing][]
 - [basins-of-a-determined-law][] ← <a id="basins-of-a-determined-law--attraction-is-not-returning"></a>[attraction-is-not-returning][]
 - [batch-and-online-shattering][] ← <a id="batch-and-online-shattering--unread-mass-and-singletons"></a>[unread-mass-and-singletons][]
+- [batch-coordination-and-multi-agent-engineering][] ← <a id="batch-coordination-and-multi-agent-engineering--what-the-dynamics-leave-open"></a>[what-the-dynamics-leave-open][] · <a id="batch-coordination-and-multi-agent-engineering--what-a-finite-history-refutes"></a>[what-a-finite-history-refutes][]
 - [becoming-context-coherence][] ← <a id="becoming-context-coherence--finite-trace-transport"></a>[finite-trace-transport][]
 - [becoming-dependence-dynamics][] ← <a id="becoming-dependence-dynamics--relational-renewal-classification"></a>[relational-renewal-classification][] · <a id="becoming-dependence-dynamics--becoming-renewal-reading"></a>[becoming-renewal-reading][]
 - [becoming-finite-horizon][] ← <a id="becoming-finite-horizon--becoming-renewal-reading"></a>[becoming-renewal-reading][] · <a id="becoming-finite-horizon--becoming-stepwise-reading"></a>[becoming-stepwise-reading][] · <a id="becoming-finite-horizon--relational-renewal-classification"></a>[relational-renewal-classification][]
@@ -815,6 +816,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [basic-priority-step-by-step]: theories/becoming/results/records/basic-priority-step-by-step.md
 [basins-of-a-determined-law]: theories/becoming/results/records/basins-of-a-determined-law.md
 [batch-and-online-shattering]: theories/becoming/results/records/batch-and-online-shattering.md
+[batch-coordination-and-multi-agent-engineering]: theories/becoming/results/records/batch-coordination-and-multi-agent-engineering.md
 [becoming-context-coherence]: theories/becoming/results/records/becoming-context-coherence.md
 [becoming-dependence-dynamics]: theories/becoming/results/records/becoming-dependence-dynamics.md
 [becoming-finite-horizon]: theories/becoming/results/records/becoming-finite-horizon.md

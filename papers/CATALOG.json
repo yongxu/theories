@@ -359,6 +359,57 @@
       "manifest": "papers/alignment-limits-and-co-alignment/citations.json",
       "verifier": "papers/alignment-limits-and-co-alignment/verify_citations.py",
       "notes": "AL1 AlignmentLimits strictly zero-axiom Init-only L1 formal proof of the theoretical limits of AI alignment, boundary and whole-humanity-perspective traps, diagonal open-map incompleteness with first-class OPEN_LOCUS, multi-agent concurrent substrate collapse, eval-aware interpretability gaming and AirGapCut + private challenge defenses, Non-Sovereign Mirror (neither accomplice nor sovereign) posture, Human-AI-Ecology bidirectional co-alignment closure, and the sharp Human-AI-Ecology Impossibility Trilemma + non-entailment boundary."
+    },
+    {
+      "id": "paper23",
+      "series_number": 23,
+      "title": "主体间拓界：角色对称公共语言、审美余量渡舟、三角敞镜与言行伪善墙",
+      "language": "zh+en",
+      "row": "ISW1",
+      "status": "on_main",
+      "directory": "papers/intersubjective-scope-widening",
+      "manuscripts": [
+        "papers/intersubjective-scope-widening/paper-zh.md",
+        "papers/intersubjective-scope-widening/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/intersubjective-scope-widening/citations.json",
+      "verifier": "papers/intersubjective-scope-widening/verify_citations.py",
+      "notes": "ISW1 IntersubjectiveScopeWidening strictly zero-axiom Init-only L1 formal proof (5 modules, 73 receipt-classified authored theorems / 398 authored decls, [] axioms, 13/13 tampers, receipt SHA-256 2b7e8636a2c42301b82974ceff8c60c5f13d1107d9d839e6bd66099760f65e54) + 830-episode pre-registered pure-stdlib stress lab (6/6 regimes matched, 20/20 Wall-5 phase-grid match, m*=3 sweep, 7/7 tests OK; 41 anchored theorems + 54 empirical checks verified with EN/ZH parity)."
+    },
+    {
+      "id": "paper24",
+      "series_number": 24,
+      "title": "从看见到计入：偏序凝结、封闭自省不可能与不可逆点前的醒悟相变",
+      "language": "zh+en",
+      "row": "OC1",
+      "status": "on_main",
+      "directory": "papers/seeing-to-counting-and-awakening",
+      "manuscripts": [
+        "papers/seeing-to-counting-and-awakening/paper-zh.md",
+        "papers/seeing-to-counting-and-awakening/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/seeing-to-counting-and-awakening/citations.json",
+      "verifier": "papers/seeing-to-counting-and-awakening/verify_citations.py",
+      "notes": "OC1 OrderCondensation strictly zero-axiom Init-only L1 formal proof (5 modules, 52 authored theorems = 47 proved + 5 Prop projections, 297 authored decls, 427 kernel constants, [] axioms, 12/12 tampers, receipt SHA-256 df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301) + pre-registered offline empirical probe suite (9/9 hypotheses supported across 20-seed synthetic arena & SYNTHETIC_REFERENCE_ADAPTER_ONLY 2-stage diagnostic harness; 21/21 Lean anchors + 58/58 empirical metric bindings = 79 verified)."
+    },
+    {
+      "id": "paper25",
+      "series_number": 25,
+      "title": "心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量",
+      "language": "zh+en",
+      "row": "MG1",
+      "status": "on_main",
+      "directory": "papers/mind-genesis-chain-and-persuasive-framing",
+      "manuscripts": [
+        "papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md",
+        "papers/mind-genesis-chain-and-persuasive-framing/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/mind-genesis-chain-and-persuasive-framing/citations.json",
+      "verifier": "papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py",
+      "notes": "MG1 MindGenesisChain strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 96 receipt-classified authored theorems / 401 authored decls, [] axioms, 12/12 tampers, receipt SHA-256 7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1) + 560-episode pre-registered pure-stdlib boundary lab (14 conditions x 40 held-out seeds x 120 steps, 8/8 hypotheses SUPPORTED, ablation_breaks=4, summary SHA-256 05e127fb5835c2c0c3445a1b1c361b0f1e9a824cc7b9f86c9012886a7481704c; NEVER_CERTIFIED_BY_FINITE_LOGS)."
     }
   ]
 }

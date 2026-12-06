@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""-O-safe citation, empirical-metric, and EN/ZH parity gate for Row MG1.
+
+Zero bare `assert` statements and zero literal home paths.
+Verifies:
+1. Every cited Lean theorem in `paper-zh.md` and `paper-en.md` matches `citations.json`,
+   live `MindGenesisChain` `.lean` sources, and `mind-genesis-chain-verification.json`
+   with `axioms == []`.
+2. Every empirical metric and table entry matches
+   `experiments/mind-genesis-framing-lab/results/summary.json`.
+3. Exact EN/ZH heading structure and theorem-coverage parity.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+sys.dont_write_bytecode = True
+
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+LEAN_DIR = REPO_ROOT / "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain"
+RECEIPT_PATH = LEAN_DIR / "mind-genesis-chain-verification.json"
+LAB_SUMMARY_PATH = REPO_ROOT / "experiments/mind-genesis-framing-lab/results/summary.json"
+PAPER_ZH = HERE / "paper-zh.md"
+PAPER_EN = HERE / "paper-en.md"
+CITATIONS_PATH = HERE / "citations.json"
+
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
+EXPLICIT_MG_REF_RE = re.compile(r"\bMindGenesisChain\.([A-Za-z0-9_.]+)\b")
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(f"MG1 PAPER VERIFICATION FAILURE: {msg}")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def extract_headings(text: str) -> list[tuple[int, str]]:
+    headings: list[tuple[int, str]] = []
+    in_fence = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = HEADING_RE.match(line)
+        if m:
+            headings.append((len(m.group(1)), m.group(2)))
+    return headings
+
+
+def resolve_json_path(data: object, path_parts: list[object]) -> object:
+    cur = data
+    for part in path_parts:
+        if isinstance(cur, dict):
+            require(str(part) in cur, f"Missing JSON key {part!r} in path {path_parts!r}")
+            cur = cur[str(part)]
+        elif isinstance(cur, list) and isinstance(part, int):
+            require(0 <= part < len(cur), f"JSON list index {part} out of range in path {path_parts!r}")
+            cur = cur[part]
+        else:
+            require(False, f"Cannot traverse {part!r} in {type(cur).__name__} for path {path_parts!r}")
+    return cur
+
+
+def find_table_rows(text: str, row_key: str) -> list[str]:
+    rows: list[str] = []
+    pat = re.compile(rf"`?{re.escape(row_key)}`?")
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("|") and s.endswith("|") and pat.search(s):
+            rows.append(s)
+    return rows
+
+
+def verify_citations(strict_lines: bool = True) -> dict:
+    require(RECEIPT_PATH.exists(), f"Missing Lean receipt {RECEIPT_PATH}")
+    require(LAB_SUMMARY_PATH.exists(), f"Missing empirical summary {LAB_SUMMARY_PATH}")
+    require(CITATIONS_PATH.exists(), f"Missing {CITATIONS_PATH}")
+    require(PAPER_ZH.exists() and PAPER_EN.exists(), "Missing paper-zh.md or paper-en.md")
+
+    receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+    require(receipt.get("status") == "passed", "Lean receipt status != passed")
+    require(receipt.get("python_optimize") is True, "Lean receipt python_optimize != True")
+    require(receipt.get("tampers_checked") is True, "Lean receipt tampers_checked != True")
+    require(receipt.get("schema_version") == 3, "Expected schema_version == 3 Lean receipt")
+
+    actual_receipt_sha = sha256_file(RECEIPT_PATH)
+    cits = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
+    require(cits.get("receipt_sha256") == actual_receipt_sha, "citations.json receipt_sha256 mismatch")
+
+    zh_text = PAPER_ZH.read_text(encoding="utf-8")
+    en_text = PAPER_EN.read_text(encoding="utf-8")
+    anchors = cits.get("anchors", [])
+    require(len(anchors) > 0, "No citation anchors found")
+
+    raw_modules = receipt.get("modules", [])
+    if isinstance(raw_modules, list):
+        modules = {m["module"]: m for m in raw_modules if isinstance(m, dict) and "module" in m}
+    elif isinstance(raw_modules, dict):
+        modules = raw_modules
+    else:
+        modules = {}
+
+    all_receipt_theorems: dict[str, tuple[str, list[str]]] = {}
+    all_receipt_defs: set[str] = set()
+    for mod_name, mod_rec in modules.items():
+        require(mod_rec.get("layer") == "L1", f"Module {mod_name} layer != L1")
+        for full_name, axs in mod_rec.get("authored_theorems", {}).items():
+            require(axs == [], f"Receipt theorem {full_name} has non-empty axioms {axs}")
+            short_name = full_name.split(".")[-1]
+            all_receipt_theorems[short_name] = (full_name, axs)
+        for full_name, axs in mod_rec.get("authored_defs", {}).items():
+            require(axs == [], f"Receipt def {full_name} has non-empty axioms {axs}")
+            all_receipt_defs.add(full_name.split(".")[-1])
+
+    anchored_full_names: set[str] = set()
+    for a in anchors:
+        mod_short = a["module"]
+        mod_rec = modules.get(mod_short) or modules.get(f"MindGenesisChain.{mod_short}")
+        require(mod_rec is not None, f"Module {mod_short} missing in receipt")
+        fpath = LEAN_DIR.parent / a["file"]
+        require(fpath.exists(), f"Missing source file {fpath}")
+        require(sha256_file(fpath) == mod_rec.get("sha256"), f"Source SHA mismatch for {a['file']}")
+        short_thm = a["full_name"].split(".")[-1]
+        require(re.search(rf"\b{re.escape(short_thm)}\b", zh_text) is not None, f"Theorem {short_thm} missing from paper-zh.md")
+        require(re.search(rf"\b{re.escape(short_thm)}\b", en_text) is not None, f"Theorem {short_thm} missing from paper-en.md")
+        src_lines = fpath.read_text(encoding="utf-8").splitlines()
+        if strict_lines:
+            ln = int(a["line"])
+            require(1 <= ln <= len(src_lines), f"Line out of range for {a['full_name']}")
+            require(
+                re.search(rf"\btheorem\s+{re.escape(short_thm)}\b", src_lines[ln - 1]) is not None,
+                f"Line {ln} in {a['file']} does not declare {short_thm}",
+            )
+        axs = mod_rec.get("authored_theorems", {}).get(a["full_name"])
+        require(axs is not None, f"{a['full_name']} missing from receipt authored_theorems")
+        require(axs == [], f"L1 theorem {a['full_name']} has non-empty axioms {axs}")
+        anchored_full_names.add(a["full_name"])
+
+    zh_cited = {
+        short for short in all_receipt_theorems
+        if re.search(rf"\b{re.escape(short)}\b", zh_text) is not None
+    }
+    en_cited = {
+        short for short in all_receipt_theorems
+        if re.search(rf"\b{re.escape(short)}\b", en_text) is not None
+    }
+    require(
+        zh_cited == en_cited,
+        f"EN/ZH cited MG1 theorem mismatch: zh_only={sorted(zh_cited - en_cited)}, en_only={sorted(en_cited - zh_cited)}",
+    )
+    for short in sorted(zh_cited):
+        full_name, _ = all_receipt_theorems[short]
+        require(full_name in anchored_full_names, f"Cited theorem {full_name} missing from citations.json anchors")
+
+    known_mod_suffixes = {m.split(".")[-1] for m in modules}
+    for label, text in (("paper-zh.md", zh_text), ("paper-en.md", en_text)):
+        for ref in EXPLICIT_MG_REF_RE.findall(text):
+            tail = ref.split(".")[-1]
+            is_known = (
+                tail in all_receipt_theorems
+                or tail in all_receipt_defs
+                or tail in known_mod_suffixes
+                or f"MindGenesisChain.{ref}" in modules
+            )
+            require(is_known, f"Unknown explicit reference MindGenesisChain.{ref} in {label}")
+
+    upstream = cits.get("upstream_theorems", [])
+    for uthm in upstream:
+        require(re.search(rf"\b{re.escape(uthm)}\b", zh_text) is not None, f"Upstream theorem {uthm} missing from paper-zh.md")
+        require(re.search(rf"\b{re.escape(uthm)}\b", en_text) is not None, f"Upstream theorem {uthm} missing from paper-en.md")
+
+    zh_headings = extract_headings(zh_text)
+    en_headings = extract_headings(en_text)
+    require(len(zh_headings) > 0, "No headings found in paper-zh.md")
+    require(
+        [lvl for lvl, _ in zh_headings] == [lvl for lvl, _ in en_headings],
+        f"EN/ZH heading structure mismatch: zh={[l for l, _ in zh_headings]} vs en={[l for l, _ in en_headings]}",
+    )
+
+    actual_summary_sha = sha256_file(LAB_SUMMARY_PATH)
+    emp = cits.get("empirical_summary", {})
+    require(emp.get("summary_sha256") == actual_summary_sha, "citations.json empirical_summary.summary_sha256 mismatch")
+    summary = json.loads(LAB_SUMMARY_PATH.read_text(encoding="utf-8"))
+    emp_checks = emp.get("checks", [])
+    require(len(emp_checks) > 0, "No empirical_summary checks found in citations.json")
+
+    for chk in emp_checks:
+        actual_val = resolve_json_path(summary, chk["path"])
+        expected_val = chk["expected"]
+        if isinstance(expected_val, float) and isinstance(actual_val, (int, float)):
+            require(
+                abs(float(actual_val) - expected_val) <= 1e-12,
+                f"Empirical metric mismatch at {chk['path']}: got {actual_val}, expected {expected_val}",
+            )
+        else:
+            require(
+                actual_val == expected_val,
+                f"Empirical metric mismatch at {chk['path']}: got {actual_val!r}, expected {expected_val!r}",
+            )
+        disp = str(chk["display"])
+        if chk.get("require_in_papers", True):
+            require(disp in zh_text, f"Empirical value {disp!r} ({chk['id']}) missing from paper-zh.md")
+            require(disp in en_text, f"Empirical value {disp!r} ({chk['id']}) missing from paper-en.md")
+        row_key = chk.get("table_row_key")
+        if row_key:
+            zh_rows = find_table_rows(zh_text, row_key)
+            en_rows = find_table_rows(en_text, row_key)
+            require(len(zh_rows) > 0, f"Empirical table row {row_key!r} missing in paper-zh.md")
+            require(len(en_rows) > 0, f"Empirical table row {row_key!r} missing in paper-en.md")
+            require(
+                any(disp in r for r in zh_rows),
+                f"Empirical value {disp!r} missing in {row_key!r} table row of paper-zh.md",
+            )
+            require(
+                any(disp in r for r in en_rows),
+                f"Empirical value {disp!r} missing in {row_key!r} table row of paper-en.md",
+            )
+
+    return {
+        "status": "passed",
+        "citations_verified": len(anchors),
+        "upstream_theorems_verified": len(upstream),
+        "empirical_checks_verified": len(emp_checks),
+        "headings_matched": len(zh_headings),
+        "receipt_sha256": actual_receipt_sha,
+        "empirical_summary_sha256": actual_summary_sha,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-strict-lines", action="store_true")
+    ap.add_argument("--strict-lines", action="store_true")
+    ap.add_argument("--gate", action="store_true", help="Collection gate mode")
+    args = ap.parse_args()
+    strict = not args.no_strict_lines
+    res = verify_citations(strict_lines=strict)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

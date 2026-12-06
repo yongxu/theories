@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
-## Becoming active periphery, part 1 of 7
+## Becoming active periphery, part 1 of 8
 
 <a id="module-56eb2240cbf6"></a>
 
@@ -1719,6 +1719,185 @@ Definitions and types:
 - `def` [Becoming.AlignmentReals.faThetaEnter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean#L1526) (L1526)
 - `def` [Becoming.AlignmentReals.faCertZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean#L1533) (L1533)
 - `def` [Becoming.AlignmentReals.faCertCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean#L1574) (L1574)
+
+</details>
+
+<a id="module-3fcd130204b7"></a>
+
+<details>
+<summary>BatchCoordination.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean) · [Theory](../../topics/MULTI-AGENT-ENGINEERING-PROJECTION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean`
+
+Imports: `BatchCoordination.BatchAmortization`, `BatchCoordination.GroupFaultIsolation`, `BatchCoordination.HermeticCacheAndBackpressure`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-b8987a4b8511"></a>
+
+<details>
+<summary>BatchAmortization.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BatchCoordination.nat_add_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L33) | 33 |
+| [BatchCoordination.nat_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L40) | 40 |
+| [BatchCoordination.nat_mul_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L43) | 43 |
+| [BatchCoordination.nat_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L48) | 48 |
+| [BatchCoordination.nat_min_eq_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L53) | 53 |
+| [BatchCoordination.nat_min_eq_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L57) | 57 |
+| [BatchCoordination.nat_min_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L63) | 63 |
+| [BatchCoordination.nat_min_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L68) | 68 |
+| [BatchCoordination.nat_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L73) | 73 |
+| [BatchCoordination.nat_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L83) | 83 |
+| [BatchCoordination.nat_mul_lt_mul_of_pos_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L95) | 95 |
+| [BatchCoordination.nat_lt_of_mul_lt_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L109) | 109 |
+| [BatchCoordination.nat_lt_of_add_lt_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L116) | 116 |
+| [BatchCoordination.nat_lt_of_add_lt_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L125) | 125 |
+| [BatchCoordination.totalDraw_mul_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L146) | 146 |
+| [BatchCoordination.avgDrawLt_iff_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L157) | 157 |
+| [BatchCoordination.singleton_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L180) | 180 |
+| [BatchCoordination.oversized_batch_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L191) | 191 |
+| [BatchCoordination.microbatch_beats_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L206) | 206 |
+| [BatchCoordination.microbatch_beats_larger_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L236) | 236 |
+| [BatchCoordination.microbatch_viability_cone_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L268) | 268 |
+| [BatchCoordination.microbatch_cap_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L277) | 277 |
+| [BatchCoordination.raiseAt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L306) | 306 |
+| [BatchCoordination.raiseAt_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L315) | 315 |
+| [BatchCoordination.getCap_raiseAt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L324) | 324 |
+| [BatchCoordination.getCap_raiseAt_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L333) | 333 |
+| [BatchCoordination.minCap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L351) | 351 |
+| [BatchCoordination.exists_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L360) | 360 |
+| [BatchCoordination.eq_minCap_of_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L373) | 373 |
+| [BatchCoordination.raise_non_bottleneck_preserves_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L388) | 388 |
+| [BatchCoordination.raise_unique_bottleneck_migrates_to_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L415) | 415 |
+| [BatchCoordination.disjoint_shard_updates_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L469) | 469 |
+| [BatchCoordination.deferred_reduce_eq_eager_reduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L485) | 485 |
+| [BatchCoordination.deferred_reduce_saves_global_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L498) | 498 |
+
+Definitions and types:
+
+- `def` [BatchCoordination.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L133) (L133)
+- `def` [BatchCoordination.avgDrawLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L138) (L138)
+- `def` [BatchCoordination.perItemWithinCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L143) (L143)
+- `def` [BatchCoordination.minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L289) (L289)
+- `def` [BatchCoordination.getCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L295) (L295)
+- `def` [BatchCoordination.raiseAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L301) (L301)
+- `def` [BatchCoordination.writeShard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L437) (L437)
+- `def` [BatchCoordination.applyShardBatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L441) (L441)
+- `def` [BatchCoordination.eagerReduceFinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L448) (L448)
+- `def` [BatchCoordination.deferredReduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L457) (L457)
+- `def` [BatchCoordination.eagerGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L462) (L462)
+- `def` [BatchCoordination.deferredGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L465) (L465)
+
+</details>
+
+<a id="module-96e7d0c0730a"></a>
+
+<details>
+<summary>GroupFaultIsolation.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BatchCoordination.halfNat_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L38) | 38 |
+| [BatchCoordination.nat_succ_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L43) | 43 |
+| [BatchCoordination.halfNat_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L50) | 50 |
+| [BatchCoordination.list_length_take_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L75) | 75 |
+| [BatchCoordination.list_mem_append_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L80) | 80 |
+| [BatchCoordination.additiveFails_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L112) | 112 |
+| [BatchCoordination.additiveFails_disjunctive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L123) | 123 |
+| [BatchCoordination.bisect_isolates_fault_within_log](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L176) | 176 |
+| [BatchCoordination.additive_all_healthy_of_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L256) | 256 |
+| [BatchCoordination.drop_on_red_lands_all_healthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L280) | 280 |
+| [BatchCoordination.collective_rollback_lands_zero_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L407) | 407 |
+| [BatchCoordination.hasPairItem_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L445) | 445 |
+| [BatchCoordination.mem_of_hasPairItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L459) | 459 |
+| [BatchCoordination.pairInteractionFails_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L474) | 474 |
+| [BatchCoordination.pairwise_interaction_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L493) | 493 |
+| [BatchCoordination.solo_attribution_blind_to_pairwise_interaction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L516) | 516 |
+| [BatchCoordination.pairwise_conflict_minimal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L538) | 538 |
+
+Definitions and types:
+
+- `def` [BatchCoordination.halfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L33) (L33)
+- `def` [BatchCoordination.MonotoneFails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L101) (L101)
+- `def` [BatchCoordination.DisjunctiveSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L105) (L105)
+- `def` [BatchCoordination.AdditiveFails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L109) (L109)
+- `def` [BatchCoordination.bisectFault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L135) (L135)
+- `def` [BatchCoordination.bisectProbes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L146) (L146)
+- `def` [BatchCoordination.dropOnRed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L158) (L158)
+- `def` [BatchCoordination.collectiveRollback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L170) (L170)
+- `inductive` [BatchCoordination.PairItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L429) (L429)
+- `def` [BatchCoordination.pairItemEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L434) (L434)
+- `def` [BatchCoordination.hasPairItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L441) (L441)
+- `def` [BatchCoordination.pairInteractionFails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L471) (L471)
+- `def` [BatchCoordination.soloAttribution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean#L509) (L509)
+
+</details>
+
+<a id="module-6ebb44e713de"></a>
+
+<details>
+<summary>HermeticCacheAndBackpressure.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean) · [Theory](../../topics/MULTI-AGENT-ENGINEERING-PROJECTION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BatchCoordination.nat_le_sub_of_add_le_bc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L48) | 48 |
+| [BatchCoordination.hermetic_cache_sound_iff_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L74) | 74 |
+| [BatchCoordination.undeclared_env_breaks_cache_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L107) | 107 |
+| [BatchCoordination.atLeast_closed_under_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L147) | 147 |
+| [BatchCoordination.exactCount_breaks_on_growth_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L165) | 165 |
+| [BatchCoordination.headroom_backpressure_gate_preserves_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L216) | 216 |
+| [BatchCoordination.unthrottled_thrashing_cliff_collapses_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L238) | 238 |
+| [BatchCoordination.salvage_preserves_recovery_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L281) | 281 |
+| [BatchCoordination.unsalvaged_destructive_clean_irreversible_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L290) | 290 |
+| [BatchCoordination.finite_green_trains_never_certify_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L315) | 315 |
+| [BatchCoordination.batchThroughputOptimal_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L357) | 357 |
+| [BatchCoordination.throughput_optimality_not_entails_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L366) | 366 |
+
+Definitions and types:
+
+- `def` [BatchCoordination.SameCacheKey](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L67) (L67)
+- `structure` [BatchCoordination.BuildRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L96) (L96)
+- `def` [BatchCoordination.declaredBuildKey](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L100) (L100)
+- `def` [BatchCoordination.BuildValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L101) (L101)
+- `def` [BatchCoordination.GrowthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L136) (L136)
+- `def` [BatchCoordination.atLeast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L139) (L139)
+- `def` [BatchCoordination.exactCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L142) (L142)
+- `structure` [BatchCoordination.BackpressureState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L188) (L188)
+- `def` [BatchCoordination.thrashDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L194) (L194)
+- `def` [BatchCoordination.BackpressureViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L197) (L197)
+- `inductive` [BatchCoordination.GatedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L202) (L202)
+- `def` [BatchCoordination.UnthrottledStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L210) (L210)
+- `inductive` [BatchCoordination.WorkspaceStatus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L263) (L263)
+- `inductive` [BatchCoordination.RecoveryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L273) (L273)
+- `abbrev` [BatchCoordination.BatchTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L300) (L300)
+- `def` [BatchCoordination.EternalBatchGreen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L303) (L303)
+- `def` [BatchCoordination.BatchPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L306) (L306)
+- `def` [BatchCoordination.alwaysGreenTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L309) (L309)
+- `def` [BatchCoordination.lateFailTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L310) (L310)
+- `inductive` [BatchCoordination.BatchOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L338) (L338)
+- `def` [BatchCoordination.BatchOrientation.preservesFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L342) (L342)
+- `structure` [BatchCoordination.BatchPerfMetrics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L348) (L348)
+- `def` [BatchCoordination.BatchThroughputOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean#L354) (L354)
 
 </details>
 

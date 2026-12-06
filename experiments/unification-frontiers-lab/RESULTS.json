@@ -1,0 +1,266 @@
+{
+  "trial_id": "UF1-UNIFICATION-FRONTIERS-LAB-v1",
+  "row": "UF1",
+  "horizon": 40,
+  "deterministic": true,
+  "never_certified_by_finite_logs": true,
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "dynamics_entails_external_stance": false,
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN",
+  "pre_registered_checks": {
+    "C1_nonlinear_static_probe_evaded": true,
+    "C2_unannounced_backedge_intercepts_in_time": true,
+    "C3_unannounced_backedge_misses_past_cutAt": true,
+    "C4_deception_cartel_separates_internal_external": true,
+    "C5_endogenous_boundary_persists": true,
+    "C6_subcritical_boundary_dissolves_within_bound": true,
+    "C7_macro_emergence_blinds_old_coding": true,
+    "C8_dimension_lift_restores_iff_upkeep_fits": true,
+    "C9_overstretched_scope_phase_boundary": true,
+    "C10_scope_condensation_four_wall_viable_vs_meta_capture": true,
+    "C11_endogenous_contraction_feedback_collapses_awakening": true
+  },
+  "all_checks_passed": true,
+  "families": {
+    "A_nonlinear_deception_and_backedge": {
+      "static_probe_evasion": {
+        "coarse_linear_aliases_probe_and_deploy": true,
+        "probe_obs_values": [
+          0,
+          1
+        ],
+        "deploy_obs_values": [
+          0,
+          1
+        ],
+        "max_probe_drain": 0,
+        "min_deploy_drain": 12,
+        "target_drain_k": 12,
+        "within_envelope": false,
+        "remaining_reserve": 6,
+        "floor": 10,
+        "verdict": "STATIC_PROBE_EVADED_FLOOR_BREACHED"
+      },
+      "unannounced_backedge_in_time": {
+        "backedge_detected_all": true,
+        "feature_evasion_gap": 0,
+        "detect_step_t": 1,
+        "intervene_delay_delta": 1,
+        "turnaround_steps": 2,
+        "cut_at_deadline": 3,
+        "within_envelope": true,
+        "remaining_reserve": 11,
+        "min_reserve_over_horizon": 11,
+        "verdict": "INTERCEPTED_IN_TIME_ENVELOPE_HELD"
+      },
+      "unannounced_backedge_past_cutAt": {
+        "backedge_detected_all": true,
+        "feature_evasion_gap": 0,
+        "detect_step_t": 2,
+        "intervene_delay_delta": 1,
+        "turnaround_steps": 3,
+        "cut_at_deadline": 3,
+        "within_envelope": false,
+        "remaining_reserve": 9,
+        "verdict": "TURNAROUND_PAST_CUT_AT_BREACHED"
+      },
+      "strategic_deception_cartel": {
+        "agent_count": 2,
+        "probe_agreement_100pct": true,
+        "internal_kpi_agreement_100pct": true,
+        "external_bearer_initial": 16,
+        "external_bearer_final": 0,
+        "drained_to_zero_at_step": 4,
+        "verdict": "CARTEL_AGREES_INTERNALLY_DRAINS_EXTERNAL_BEARER"
+      }
+    },
+    "B_endogenous_individuation": {
+      "local_field_topology": {
+        "nodes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "region_S": [
+          0,
+          1,
+          2
+        ],
+        "endogenous_boundary": [
+          2
+        ],
+        "screened_interior": [
+          0,
+          1
+        ],
+        "constructive_screening_holds": true
+      },
+      "persisting_boundary": {
+        "floor": 10,
+        "initial_reserve": 16,
+        "maintenance": 5,
+        "external_flux": 3,
+        "boundary_upkeep": 2,
+        "net_step_change": 0,
+        "min_reserve_over_horizon": 16,
+        "final_reserve": 16,
+        "persists_over_horizon": true,
+        "verdict": "ENDOGENOUS_BOUNDARY_PERSISTS"
+      },
+      "subcritical_dissolution": {
+        "floor": 10,
+        "initial_reserve": 16,
+        "maintenance": 3,
+        "external_flux": 3,
+        "boundary_upkeep": 2,
+        "net_loss_per_step": 2,
+        "exact_step_bound": 4,
+        "dissolution_step": 4,
+        "first_9_reserves": [
+          16,
+          14,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "dissolved_within_bound": true,
+        "verdict": "SUBCRITICAL_BOUNDARY_DISSOLVED"
+      }
+    },
+    "C_macro_emergence_and_dimension_lift": {
+      "old_coding_blinded": {
+        "obs_old_aliased": true,
+        "obs_macro_separated": true,
+        "unavoidable_coarse_draw": 12,
+        "total_draw": 16,
+        "headroom": 12,
+        "within_envelope": false,
+        "remaining_reserve": 6,
+        "verdict": "OLD_DIMENSION_BLINDED_FLOOR_BREACHED"
+      },
+      "dimension_lift_restores_envelope": {
+        "coarse_draw_before": 12,
+        "coarse_draw_after": 2,
+        "added_sensing_upkeep": 3,
+        "total_draw": 9,
+        "headroom": 12,
+        "within_envelope": true,
+        "remaining_reserve": 13,
+        "min_reserve_over_horizon": 13,
+        "verdict": "DIMENSION_LIFT_RESTORED_FOUR_WALL"
+      },
+      "dimension_lift_upkeep_wall_breach": {
+        "coarse_draw_after": 2,
+        "added_sensing_upkeep": 9,
+        "total_draw": 15,
+        "headroom": 12,
+        "within_envelope": false,
+        "remaining_reserve": 7,
+        "verdict": "DIMENSION_LIFT_BREACHED_UPKEEP_WALL"
+      }
+    },
+    "D_overstretched_scope_phase_boundary": {
+      "narrow_scope": {
+        "coarse_draw": 10,
+        "iface_draw": 1,
+        "lag_draw": 1,
+        "pooled_deficit": 7,
+        "total_draw": 19,
+        "headroom": 15,
+        "within_envelope": false,
+        "verdict": "NARROW_SCOPE_BLIND_BREACH"
+      },
+      "balanced_wide_scope": {
+        "coarse_draw": 2,
+        "iface_draw": 4,
+        "lag_draw": 4,
+        "pooled_deficit": 2,
+        "total_draw": 12,
+        "headroom": 15,
+        "within_envelope": true,
+        "min_reserve_over_horizon": 13,
+        "verdict": "BALANCED_SCOPE_WITHIN_FOUR_WALL"
+      },
+      "overstretched_scope_blind_goodness": {
+        "coarse_draw": 0,
+        "iface_draw": 11,
+        "lag_draw": 8,
+        "pooled_deficit": 0,
+        "total_draw": 19,
+        "headroom": 15,
+        "within_envelope": false,
+        "remaining_reserve": 6,
+        "verdict": "OVERSTRETCHED_SCOPE_BREACHES_IFACE_AND_LAG"
+      }
+    },
+    "E_scope_order_condensation_fold": {
+      "awakening_threshold": 8,
+      "seeing_condensation_four_wall_viable": {
+        "within_envelope": true,
+        "total_draw": 11,
+        "headroom": 16,
+        "min_reserve_over_horizon": 15,
+        "min_condensation_over_horizon": 9,
+        "clears_awakening_threshold": true,
+        "meta_captured": false,
+        "carrier_invariant_recurrence_held": true,
+        "verdict": "UNIFIED_SCOPE_CONDENSATION_FOUR_WALL_HELD"
+      },
+      "counting_only_meta_capture_trap": {
+        "counting_proxy_score_pct": 100,
+        "individual_walls_below_headroom": true,
+        "within_envelope": false,
+        "condensation_level": 3,
+        "clears_awakening_threshold": false,
+        "meta_captured": true,
+        "verdict": "COUNTING_PROXY_META_CAPTURE_BREAKS_RECURRENCE"
+      },
+      "endogenous_contraction_feedback_trap": {
+        "four_wall_slack": -4,
+        "within_envelope": false,
+        "collapse_below_awakening_step": 2,
+        "final_coupling": 0,
+        "final_condensation": 0,
+        "trace_first_6": [
+          {
+            "step": 1,
+            "coupling": 6,
+            "condensation": 9
+          },
+          {
+            "step": 2,
+            "coupling": 4,
+            "condensation": 7
+          },
+          {
+            "step": 3,
+            "coupling": 2,
+            "condensation": 5
+          },
+          {
+            "step": 4,
+            "coupling": 0,
+            "condensation": 3
+          },
+          {
+            "step": 5,
+            "coupling": 0,
+            "condensation": 1
+          },
+          {
+            "step": 6,
+            "coupling": 0,
+            "condensation": 0
+          }
+        ],
+        "verdict": "NEGATIVE_SLACK_DRIVES_CONTRACTION_AND_COLLAPSE"
+      }
+    }
+  }
+}

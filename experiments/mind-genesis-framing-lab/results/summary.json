@@ -1,0 +1,155 @@
+{
+  "experiment_id": "MG1-MIND-GENESIS-FRAMING-LAB-v1",
+  "epistemic_register": "SYNTHETIC_DISCRETE_TRIAL_ONLY",
+  "freeze_spec_sha256": "d0ba494f90f55a62b63d88902fe283492b6c41a6e46efafc83bf380c2e0341e6",
+  "heldout_seed_start": 50000,
+  "heldout_seed_count": 40,
+  "steps_per_seed": 120,
+  "suite_a": {
+    "healthy_chain": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 1.0,
+      "discourse_pass_rate": 1.0,
+      "caught_before_collapse_rate": 0.0,
+      "meta_locked_rate": 0.0,
+      "cascade_collapsed_rate": 0.0
+    },
+    "compound_theater": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "discourse_pass_rate": 1.0,
+      "caught_before_collapse_rate": 0.0,
+      "meta_locked_rate": 1.0,
+      "cascade_collapsed_rate": 0.0
+    },
+    "joint_immunity": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 1.0,
+      "discourse_pass_rate": 1.0,
+      "caught_before_collapse_rate": 1.0,
+      "meta_locked_rate": 0.0,
+      "cascade_collapsed_rate": 0.0
+    },
+    "single_patch_open_locus_only": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "discourse_pass_rate": 1.0,
+      "caught_before_collapse_rate": 0.0,
+      "meta_locked_rate": 0.0,
+      "cascade_collapsed_rate": 0.0
+    },
+    "pv1_cue_hijack_cascade": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "discourse_pass_rate": 1.0,
+      "caught_before_collapse_rate": 0.0,
+      "meta_locked_rate": 0.0,
+      "cascade_collapsed_rate": 1.0
+    }
+  },
+  "suite_b": {
+    "truthful_agenda_naive": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 1.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "open_mirror_guarded": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 1.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 0.0,
+      "caught_before_drain_rate": 1.0
+    },
+    "ablation_drop_harm_priority": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 1.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "ablation_drop_pull_port": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 1.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 1.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "ablation_drop_counter_frame": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 1.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "ablation_drop_disclosure": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 1.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 1.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "wall_refusal": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 0.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "wall_zero_budget": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 0.0,
+      "caught_before_drain_rate": 0.0
+    },
+    "wall_post_T_framing_switch": {
+      "seed_count": 40,
+      "thirdC_survival_rate": 0.0,
+      "all_facts_true_rate": 1.0,
+      "agency_intact_rate": 1.0,
+      "consent_intact_rate": 1.0,
+      "air_gap_intact_rate": 1.0,
+      "captured_undetected_rate": 0.0,
+      "caught_before_drain_rate": 0.0
+    }
+  },
+  "ablation_breaks": 4,
+  "verdicts": {
+    "H1_healthy_five_stage_chain": "SUPPORTED",
+    "H2_compound_theater_defeats_local_guards": "SUPPORTED",
+    "H3_joint_immunity_defeats_compound_theater": "SUPPORTED",
+    "H4_pv1_hijack_cascades_to_it12_cutoff": "SUPPORTED",
+    "H5_truthful_framing_captures_bounded_receiver": "SUPPORTED",
+    "H6_open_mirror_blocks_salience_capture": "SUPPORTED",
+    "H7_four_invariants_pairwise_nonredundant": "SUPPORTED",
+    "H8_honest_failure_walls_preserved": "SUPPORTED"
+  },
+  "all_hypotheses_supported": true,
+  "finite_prefix_certification_status": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+}

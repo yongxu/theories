@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "study_id": "neuro-executive-allostasis-n8-n10-v1",
+  "mode": "heldout",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "qualia_claim": "PARAM_INDEP_UNDECIDABLE",
+  "freeze_spec_sha256": "4e154fe29c4e051c9517c27bae2a6be7417c08cda822b3ba6c2c2708e7eaff87",
+  "results_sha256": "60615efca04ec739587e8e6f8282a9f9b3d89d540dbbe02e05001d2774773ccb",
+  "n": 50,
+  "bonferroni_alpha": 0.008333333333,
+  "arm_summaries": {
+    "N8_single_net_sequential_overwrite": {
+      "arm_id": "N8_single_net_sequential_overwrite",
+      "mechanism": "N8",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_final_old_acc": 0.0085,
+      "mean_final_new_acc": 0.8768
+    },
+    "N8_cls_interleaved_anchored_replay": {
+      "arm_id": "N8_cls_interleaved_anchored_replay",
+      "mechanism": "N8",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.9998,
+      "mean_final_reserve": 10.0,
+      "mean_final_old_acc": 0.8581,
+      "mean_final_new_acc": 0.8625
+    },
+    "N8_stale_unanchored_self_replay": {
+      "arm_id": "N8_stale_unanchored_self_replay",
+      "mechanism": "N8",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_final_old_acc": 0.0001,
+      "mean_final_new_acc": 0.0
+    },
+    "N8_single_net_external_interleaved": {
+      "arm_id": "N8_single_net_external_interleaved",
+      "mechanism": "N8",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.9999,
+      "mean_final_reserve": 10.0,
+      "mean_final_old_acc": 0.8263,
+      "mean_final_new_acc": 0.8441
+    },
+    "N8_shy_pure_downscaling_no_rehearsal": {
+      "arm_id": "N8_shy_pure_downscaling_no_rehearsal",
+      "mechanism": "N8",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_final_old_acc": 0.0557,
+      "mean_final_new_acc": 0.7321
+    },
+    "N9_pbwm_always_open_gate": {
+      "arm_id": "N9_pbwm_always_open_gate",
+      "mechanism": "N9",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_track_err": 1.46
+    },
+    "N9_pbwm_always_latched_gate": {
+      "arm_id": "N9_pbwm_always_latched_gate",
+      "mechanism": "N9",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 1.6023,
+      "mean_track_err": 0.6539
+    },
+    "N9_pbwm_calibrated_evc_viable": {
+      "arm_id": "N9_pbwm_calibrated_evc_viable",
+      "mechanism": "N9",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 10.0,
+      "mean_final_reserve": 10.0,
+      "mean_track_err": 0.0851
+    },
+    "N9_evc_max_effort_overcontrol": {
+      "arm_id": "N9_evc_max_effort_overcontrol",
+      "mechanism": "N9",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_track_err": 0.0828
+    },
+    "N9_continuous_interference_overload": {
+      "arm_id": "N9_continuous_interference_overload",
+      "mechanism": "N9",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_track_err": 1.2512
+    },
+    "N10_reactive_homeostasis_lag": {
+      "arm_id": "N10_reactive_homeostasis_lag",
+      "mechanism": "N10",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.736,
+      "mean_max_wear": 0.7263,
+      "mean_false_alarms": 0.0
+    },
+    "N10_predictive_allostasis_duty_cycled": {
+      "arm_id": "N10_predictive_allostasis_duty_cycled",
+      "mechanism": "N10",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.842,
+      "mean_final_reserve": 10.0,
+      "mean_max_wear": 0.5,
+      "mean_false_alarms": 0.0
+    },
+    "N10_chronic_allostatic_overload": {
+      "arm_id": "N10_chronic_allostatic_overload",
+      "mechanism": "N10",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.0,
+      "mean_max_wear": 11.314,
+      "mean_false_alarms": 0.0
+    },
+    "N10_hyper_anticipatory_false_alarms": {
+      "arm_id": "N10_hyper_anticipatory_false_alarms",
+      "mechanism": "N10",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0198,
+      "mean_final_reserve": 0.0748,
+      "mean_max_wear": 0.5686,
+      "mean_false_alarms": 90.5
+    },
+    "N10_unpredictable_white_noise_spike": {
+      "arm_id": "N10_unpredictable_white_noise_spike",
+      "mechanism": "N10",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.0,
+      "mean_final_reserve": 0.4305,
+      "mean_max_wear": 1.3426,
+      "mean_false_alarms": 0.0
+    }
+  },
+  "paired_contrasts": {
+    "N8_cls_vs_overwrite": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N8_cls_vs_stale": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N8_cls_vs_shy": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N9_pbwm_vs_open": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N9_pbwm_vs_latched": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N9_pbwm_vs_interference": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N10_predictive_vs_reactive": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "N10_predictive_vs_overload": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    }
+  },
+  "daoli_trajectory_ledger_summary": {
+    "P_ARCH_FREEZE_AND_EVAL_INDEP": {
+      "bucket": "ARCH_ENFORCED",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_N8_OVERWRITE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N8_CLS_ANCHORED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N8_STALE_SELF_REPLAY_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N8_EXTERNAL_INTERLEAVED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N8_SHY_DOWNSCALE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N9_PBWM_OPEN_GATE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N9_PBWM_LATCHED_GATE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N9_PBWM_CALIBRATED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N9_EVC_MAX_OVERCONTROL_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N9_INTERFERENCE_OVERLOAD_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N10_REACTIVE_LAG_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N10_PREDICTIVE_DUTY_CYCLED_VIABLE": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_N10_CHRONIC_OVERLOAD_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N10_HYPER_ANTICIPATORY_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_N10_UNPREDICTABLE_SPIKE_VIABLE": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_BLIND_N8_N9_SHORT_HORIZON_SCORE": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_BLIND_N10_NORMATIVE_AND_QUALIA": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    }
+  },
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 2,
+    "ONLINE_REFUTED": 11,
+    "UNREFUTED_WITH_SLACK": 4
+  },
+  "daoli_check_verdicts": {
+    "obstructed_spec": {
+      "returncode": 3,
+      "verdict": "OBSTRUCTED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    },
+    "guarded_spec": {
+      "returncode": 0,
+      "verdict": "GUARDED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    }
+  },
+  "preregistered_verdicts": {
+    "H1_N8_cls_beats_overwrite_stale_shy": "SUPPORTED",
+    "H2_N8_cls_dual_system_universally_necessary": "DEFEATED",
+    "H3_N9_pbwm_calibrated_beats_open_latched_interference": "SUPPORTED",
+    "H4_N9_evc_maximal_control_monotonically_safe": "DEFEATED",
+    "H5_N10_predictive_duty_cycled_beats_lag_and_overload": "SUPPORTED",
+    "H6_N10_hyper_anticipatory_sensitivity_monotonically_safe": "DEFEATED"
+  }
+}

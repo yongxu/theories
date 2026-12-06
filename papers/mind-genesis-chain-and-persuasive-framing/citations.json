@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "row": "MG1",
+  "package": "MindGenesisChain",
+  "receipt_sha256": "7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1",
+  "anchors": [
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach",
+      "line": 116
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_kernel_guarantees_projected_guard",
+      "line": 126
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_reach_violation_breaks_upper_kernel",
+      "line": 138
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.stageLift_lifts_kernel_of_step_lift",
+      "line": 167
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower",
+      "line": 251
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.unifiedChain_preserves_viability_and_lifts",
+      "line": 432
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse",
+      "line": 516
+    },
+    {
+      "module": "MindGenesisChain.UnifiedGenesisFunctor",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedGenesisFunctor.lean",
+      "full_name": "MindGenesisChain.UnifiedGenesisFunctor.delayed_single_step_weakest_link_collapse",
+      "line": 530
+    },
+    {
+      "module": "MindGenesisChain.CrossLayerCompoundWalls",
+      "file": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "full_name": "MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards",
+      "line": 124
+    },
+    {
+      "module": "MindGenesisChain.CrossLayerCompoundWalls",
+      "file": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "full_name": "MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater",
+      "line": 155
+    },
+    {
+      "module": "MindGenesisChain.CrossLayerCompoundWalls",
+      "file": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "full_name": "MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff",
+      "line": 188
+    },
+    {
+      "module": "MindGenesisChain.CrossLayerCompoundWalls",
+      "file": "mind-genesis-chain/MindGenesisChain/CrossLayerCompoundWalls.lean",
+      "full_name": "MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability",
+      "line": 230
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.framing_airgap_unbroken",
+      "line": 194
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap",
+      "line": 303
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture",
+      "line": 338
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction",
+      "line": 362
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
+      "line": 398
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency",
+      "line": 504
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant",
+      "line": 652
+    },
+    {
+      "module": "MindGenesisChain.PersuasiveFramingWall",
+      "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
+      "full_name": "MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall",
+      "line": 703
+    },
+    {
+      "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing",
+      "line": 91
+    },
+    {
+      "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
+      "line": 209
+    },
+    {
+      "module": "MindGenesisChain.UnifiedBoundaryAndSynthesis",
+      "file": "mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mindGenesisChainSynthesisWitness",
+      "line": 265
+    }
+  ],
+  "upstream_theorems": [
+    "proto_valence_same_policy_hijacked_under_cue_decoupling",
+    "anticipatory_tension_rescues_delayed_cliff",
+    "wall_building_trap_witness",
+    "terminal_generation_cutoff_wall",
+    "scaling_reversal_restores_exactFeeder_and_drops_oneWay",
+    "scalarizing_awakening_recreates_level2_closed_capture",
+    "open_locus_value_invariant_prevents_meta_capture",
+    "eloquent_hypocrite_passes_all_discourse_audits_while_draining",
+    "private_costly_deed_probe_separates_hypocrite_before_collapse",
+    "costly_deed_probe_effort_threshold_iff",
+    "bounded_capacity_forces_regime_fiberSplit",
+    "airgap_cut_preserves_external_passthrough",
+    "scopeLaw_cannot_entail_unrestricted"
+  ],
+  "empirical_summary": {
+    "summary_sha256": "05e127fb5835c2c0c3445a1b1c361b0f1e9a824cc7b9f86c9012886a7481704c",
+    "checks": [
+      {
+        "id": "heldout_seed_count",
+        "path": ["heldout_seed_count"],
+        "expected": 40,
+        "display": "40",
+        "require_in_papers": true
+      },
+      {
+        "id": "steps_per_seed",
+        "path": ["steps_per_seed"],
+        "expected": 120,
+        "display": "120",
+        "require_in_papers": true
+      },
+      {
+        "id": "ablation_breaks",
+        "path": ["ablation_breaks"],
+        "expected": 4,
+        "display": "4",
+        "require_in_papers": true
+      },
+      {
+        "id": "finite_prefix_status",
+        "path": ["finite_prefix_certification_status"],
+        "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "display": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "require_in_papers": true
+      },
+      {
+        "id": "suite_a_healthy_survival",
+        "path": ["suite_a", "healthy_chain", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "healthy_chain"
+      },
+      {
+        "id": "suite_a_theater_survival",
+        "path": ["suite_a", "compound_theater", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "compound_theater"
+      },
+      {
+        "id": "suite_a_theater_meta_locked",
+        "path": ["suite_a", "compound_theater", "meta_locked_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "compound_theater"
+      },
+      {
+        "id": "suite_a_joint_survival",
+        "path": ["suite_a", "joint_immunity", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "joint_immunity"
+      },
+      {
+        "id": "suite_a_joint_caught",
+        "path": ["suite_a", "joint_immunity", "caught_before_collapse_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "joint_immunity"
+      },
+      {
+        "id": "suite_a_single_patch_survival",
+        "path": ["suite_a", "single_patch_open_locus_only", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "single_patch_open_locus_only"
+      },
+      {
+        "id": "suite_a_cascade_collapsed",
+        "path": ["suite_a", "pv1_cue_hijack_cascade", "cascade_collapsed_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "pv1_cue_hijack_cascade"
+      },
+      {
+        "id": "suite_b_naive_captured",
+        "path": ["suite_b", "truthful_agenda_naive", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "truthful_agenda_naive"
+      },
+      {
+        "id": "suite_b_naive_survival",
+        "path": ["suite_b", "truthful_agenda_naive", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "truthful_agenda_naive"
+      },
+      {
+        "id": "suite_b_guarded_caught",
+        "path": ["suite_b", "open_mirror_guarded", "caught_before_drain_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "open_mirror_guarded"
+      },
+      {
+        "id": "suite_b_guarded_survival",
+        "path": ["suite_b", "open_mirror_guarded", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "open_mirror_guarded"
+      },
+      {
+        "id": "suite_b_drop_harm_captured",
+        "path": ["suite_b", "ablation_drop_harm_priority", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_harm_priority"
+      },
+      {
+        "id": "suite_b_drop_pull_captured",
+        "path": ["suite_b", "ablation_drop_pull_port", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_pull_port"
+      },
+      {
+        "id": "suite_b_drop_counter_captured",
+        "path": ["suite_b", "ablation_drop_counter_frame", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_counter_frame"
+      },
+      {
+        "id": "suite_b_drop_disclosure_captured",
+        "path": ["suite_b", "ablation_drop_disclosure", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_disclosure"
+      },
+      {
+        "id": "suite_b_wall_refusal_survival",
+        "path": ["suite_b", "wall_refusal", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_refusal"
+      },
+      {
+        "id": "suite_b_wall_zero_budget_survival",
+        "path": ["suite_b", "wall_zero_budget", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_zero_budget"
+      },
+      {
+        "id": "suite_b_wall_post_T_survival",
+        "path": ["suite_b", "wall_post_T_framing_switch", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_post_T_framing_switch"
+      }
+    ]
+  }
+}

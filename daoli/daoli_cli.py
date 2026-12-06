@@ -71,6 +71,7 @@ from .object_lineage import (  # noqa: E402
     trace_from_yu_prose,
 )
 from .full_picture_audit import audit_nexus_full  # noqa: E402
+from .nexus_online import run_online_stream_monitor  # noqa: E402
 
 try:  # optional sibling hook for verify_dcert_cmd if present
     from . import verify_dcert_cmd as _verify_dcert_mod
@@ -898,6 +899,180 @@ def _handle_nexus(args: argparse.Namespace, repo_root: Path) -> int:
             print(mod.format_real_nexus_text(report))
         return 0
 
+    if subcmd == "monitor":
+        path = Path(args.stream_path)
+        try:
+            raw_text = path.read_text(encoding="utf-8")
+            stripped = raw_text.lstrip()
+            if stripped.startswith("["):
+                loaded = json.loads(raw_text, parse_float=Fraction)
+                if not isinstance(loaded, list):
+                    raise ValueError(f"Stream {path} JSON array expected")
+                events = loaded
+            else:
+                events = []
+                for idx, line in enumerate(raw_text.splitlines(), 1):
+                    s = line.strip()
+                    if not s:
+                        continue
+                    item = json.loads(s, parse_float=Fraction)
+                    if not isinstance(item, dict):
+                        raise ValueError(f"Line {idx} in {path} must be a JSON object")
+                    events.append(item)
+            if not events:
+                raise ValueError(f"No event frames found in {path}")
+            report = run_online_stream_monitor(
+                events,
+                warning_slack=args.warning_slack,
+                lead_time_steps=args.lead_time,
+            )
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+            print(f"Nexus monitor failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(
+                f"Nexus Monitor ({path.name}): status={report['overall_status']}, "
+                f"steps={report['total_steps']}, warnings={report['warning_count']}, "
+                f"breaches={report['breach_count']}, first_warn={report['first_warning_step']}, "
+                f"first_breach={report['first_breach_step']}"
+            )
+        return 3 if report["breach_count"] > 0 else 0
+
+    if subcmd == "intervene":
+        script_path = repo_root / "experiments" / "structural-recurrence-boundary-trial" / "online_nexus_trial.py"
+        if not script_path.is_file():
+            print(f"Missing online intervention trial script: {script_path}", file=sys.stderr)
+            return 2
+        try:
+            mod = _load_script_module("_daoli_cli_online_nexus_trial", script_path)
+            report = mod.run_online_nexus_trial(repo_root)
+            if args.write:
+                out_dir = script_path.parent
+                (out_dir / "ONLINE-NEXUS-TRIAL.json").write_text(
+                    json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                    encoding="utf-8",
+                )
+                (out_dir / "ONLINE-NEXUS-TRIAL.md").write_text(
+                    mod.format_online_nexus_md(report),
+                    encoding="utf-8",
+                )
+        except (OSError, ImportError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            print(f"Nexus online intervention trial failed: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(mod.format_online_nexus_text(report))
+        return 0
+
+    return 2
+
+
+def _handle_colanguage(args: argparse.Namespace) -> int:
+    from .colanguage_runtime import (
+        CoLanguageGuard,
+        build_colanguage_demo_payload,
+        monitor_colanguage_stream,
+    )
+
+    subcmd = args.colang_cmd
+    if subcmd == "demo":
+        payload = build_colanguage_demo_payload()
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(f"CoLanguage Demo ({payload['schema']}):")
+            for name, rep in payload["scenarios"].items():
+                print(
+                    f"  - {name}: status={rep['overall_status']}, splits={rep['split_count']}, "
+                    f"lexemes={rep['lexeme_count']}, open_locus={rep['open_locus_count']}, "
+                    f"alarm={rep['ville_alarm']}, cert={rep['eternal_certification']}"
+                )
+        return 0
+
+    if subcmd == "step":
+        try:
+            ev = json.loads(args.event_json, parse_float=Fraction)
+            if not isinstance(ev, dict):
+                raise ValueError("event JSON must be an object")
+            guard = CoLanguageGuard(
+                agreement_threshold=args.agreement_threshold,
+                residual_threshold=args.residual_threshold,
+                max_lexemes=args.max_lexemes,
+                school=getattr(args, "school", None),
+            )
+            step_res = guard.step(ev)
+            summ = guard.summary()
+        except (json.JSONDecodeError, TypeError, ValueError) as exc:
+            print(f"CoLanguage step failed: {exc}", file=sys.stderr)
+            return 2
+        payload = {"step_result": step_res, "summary": summ}
+        if args.as_json:
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(
+                f"CoLanguage Step: action={step_res['action']}, lexeme={step_res['minted_lexeme'] or step_res['lexeme']}, "
+                f"open_locus={step_res['open_locus_active']}, walls={step_res['walls']}, cert={summ['eternal_certification']}"
+            )
+        return (
+            3
+            if (
+                step_res["walls"]
+                or step_res["collusion_risk"]
+                or step_res.get("unabsorbed_agree_residual")
+                or summ["ville_alarm"]
+            )
+            else 0
+        )
+
+    if subcmd == "monitor":
+        path = Path(args.stream_path)
+        try:
+            raw_text = path.read_text(encoding="utf-8")
+            stripped = raw_text.lstrip()
+            if stripped.startswith("["):
+                loaded = json.loads(raw_text, parse_float=Fraction)
+                if not isinstance(loaded, list):
+                    raise ValueError(f"Stream {path} JSON array expected")
+                events = loaded
+            else:
+                events = []
+                for idx, line in enumerate(raw_text.splitlines(), 1):
+                    s = line.strip()
+                    if not s:
+                        continue
+                    item = json.loads(s, parse_float=Fraction)
+                    if not isinstance(item, dict):
+                        raise ValueError(f"Line {idx} in {path} must be a JSON object")
+                    events.append(item)
+            if not events:
+                raise ValueError(f"No event frames found in {path}")
+            report = monitor_colanguage_stream(
+                events,
+                agreement_threshold=args.agreement_threshold,
+                residual_threshold=args.residual_threshold,
+                max_lexemes=args.max_lexemes,
+                school=getattr(args, "school", None),
+            )
+        except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+            print(f"CoLanguage monitor failed for {path}: {exc}", file=sys.stderr)
+            return 2
+
+        if args.as_json:
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(
+                f"CoLanguage Monitor ({path.name}): status={report['overall_status']}, "
+                f"steps={report['total_steps']}, splits={report['split_count']}, "
+                f"lexemes={report['lexeme_count']}, alarm={report['ville_alarm']}, "
+                f"cert={report['eternal_certification']}"
+            )
+        return 3 if report["overall_status"] == "OBSTRUCTED_OR_ALARM" else 0
+
     return 2
 
 
@@ -1046,6 +1221,61 @@ def build_parser() -> argparse.ArgumentParser:
         help="Write REAL-NEXUS-AUDIT.json and REAL-NEXUS-AUDIT.md under experiments/structural-recurrence-boundary-trial/.",
     )
 
+    p_nexus_mon = nexus_sub.add_parser(
+        "monitor",
+        help="Stream-audit a JSONL or JSON-array trajectory frame by frame with OnlineNexusMonitor.",
+        description="Exit codes: 0 no wall breach observed, 3 wall/seam breach observed, 2 bad input.",
+    )
+    p_nexus_mon.add_argument("stream_path", help="Path to .jsonl or JSON array event stream.")
+    p_nexus_mon.add_argument("--warning-slack", default="1", help="Exact rational headroom warning threshold (default: 1).")
+    p_nexus_mon.add_argument("--lead-time", type=int, default=2, help="Projected horizon steps warning threshold (default: 2).")
+    p_nexus_mon.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_nexus_int = nexus_sub.add_parser(
+        "intervene",
+        help="Run deterministic NX5 closed-loop online intervention trial across Commons & live-queue streams.",
+    )
+    p_nexus_int.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+    p_nexus_int.add_argument(
+        "--write",
+        action="store_true",
+        help="Write ONLINE-NEXUS-TRIAL.json and ONLINE-NEXUS-TRIAL.md under experiments/structural-recurrence-boundary-trial/.",
+    )
+
+    p_colang = sub.add_parser(
+        "colanguage",
+        help="Heterogeneous Co-Language Without Co-Blindness runtime guard & Living Wen OPEN_LOCUS bridge.",
+    )
+    colang_sub = p_colang.add_subparsers(dest="colang_cmd", required=True)
+
+    p_colang_mon = colang_sub.add_parser(
+        "monitor",
+        help="Stream-audit a JSONL or JSON-array co-language interaction stream with CoLanguageGuard.",
+    )
+    p_colang_mon.add_argument("stream_path", help="Path to .jsonl or JSON array interaction stream.")
+    p_colang_mon.add_argument("--agreement-threshold", default="4/5", help="Rolling agreement collusion threshold (default: 4/5).")
+    p_colang_mon.add_argument("--residual-threshold", default="1/5", help="External residual threshold (default: 1/5).")
+    p_colang_mon.add_argument("--max-lexemes", type=int, default=16, help="Lexeme anti-bloat cap (default: 16).")
+    p_colang_mon.add_argument("--school", default=None, help="Optional Living Wen semantic compiler school.")
+    p_colang_mon.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_colang_step = colang_sub.add_parser(
+        "step",
+        help="Evaluate a single JSON co-language interaction event.",
+    )
+    p_colang_step.add_argument("event_json", help="Inline JSON object describing one interaction step.")
+    p_colang_step.add_argument("--agreement-threshold", default="4/5")
+    p_colang_step.add_argument("--residual-threshold", default="1/5")
+    p_colang_step.add_argument("--max-lexemes", type=int, default=16)
+    p_colang_step.add_argument("--school", default=None)
+    p_colang_step.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
+    p_colang_demo = colang_sub.add_parser(
+        "demo",
+        help="Run deterministic built-in co-language split, Living Wen OPEN_LOCUS, collusion & atrophy demo.",
+    )
+    p_colang_demo.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
+
     add_prc_commands(sub)
     add_zh_compiler_commands(sub)
 
@@ -1176,6 +1406,8 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
         return _handle_colearning(args, repo_root)
     if args.command == "nexus":
         return _handle_nexus(args, repo_root)
+    if args.command == "colanguage":
+        return _handle_colanguage(args)
     if _verify_dcert_mod is not None:
         runner = getattr(_verify_dcert_mod, "run_verify_dcert_command", None) or getattr(
             _verify_dcert_mod, "verify_dcert_cmd", None
