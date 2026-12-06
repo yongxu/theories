@@ -31,7 +31,7 @@
       "working-source": 1827
     },
     "working_named_theorem_lemma_occurrences": 52879,
-    "working_explicit_named_declaration_occurrences": 81479,
+    "working_explicit_named_declaration_occurrences": 81495,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
@@ -35063,7 +35063,7 @@
     },
     {
       "path": "tools/lean_to_dcert/Dump.lean",
-      "sha256": "b6b086c15592ea46d7387d509f54bb24e5b6c3d8959b2cf70732150f4004ba85",
+      "sha256": "8d5cf9ae22ef6e3c2d2bc7ca276ec2ca6c78d5ea3816988f0c05d8985901f77b",
       "role": "working-source",
       "group": "other",
       "package_readme": null,
@@ -468687,6 +468687,262 @@
       },
       "print_axioms_commands": 0
     },
+    "8d5cf9ae22ef6e3c2d2bc7ca276ec2ca6c78d5ea3816988f0c05d8985901f77b": {
+      "byte_size": 61963,
+      "line_count": 1346,
+      "imports": [
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "l0Modules",
+          "qualified_name_hint": "LeanToDcert.l0Modules",
+          "line": 7
+        },
+        {
+          "kind": "structure",
+          "name": "SynthDef",
+          "qualified_name_hint": "LeanToDcert.SynthDef",
+          "line": 19
+        },
+        {
+          "kind": "structure",
+          "name": "LowerCtx",
+          "qualified_name_hint": "LeanToDcert.LowerCtx",
+          "line": 28
+        },
+        {
+          "kind": "structure",
+          "name": "LowerState",
+          "qualified_name_hint": "LeanToDcert.LowerState",
+          "line": 35
+        },
+        {
+          "kind": "abbrev",
+          "name": "LowerM",
+          "qualified_name_hint": "LeanToDcert.LowerM",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "isModuleHelperSeed",
+          "qualified_name_hint": "LeanToDcert.isModuleHelperSeed",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "unaryNatExpr",
+          "qualified_name_hint": "LeanToDcert.unaryNatExpr",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "encodeNatExpr",
+          "qualified_name_hint": "LeanToDcert.encodeNatExpr",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "ensureProjDef",
+          "qualified_name_hint": "LeanToDcert.ensureProjDef",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "lowerExpr",
+          "qualified_name_hint": "LeanToDcert.lowerExpr",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "buildEqOfHeqKfreeVal",
+          "qualified_name_hint": "LeanToDcert.buildEqOfHeqKfreeVal",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "rewriteProdRecLet",
+          "qualified_name_hint": "LeanToDcert.rewriteProdRecLet",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "buildNatDirectRecTwin?",
+          "qualified_name_hint": "LeanToDcert.buildNatDirectRecTwin?",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "isTransparentEqCombinator",
+          "qualified_name_hint": "LeanToDcert.isTransparentEqCombinator",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "hasReflHead",
+          "qualified_name_hint": "LeanToDcert.hasReflHead",
+          "line": 434
+        },
+        {
+          "kind": "def",
+          "name": "singleCtorStructInfo?",
+          "qualified_name_hint": "LeanToDcert.singleCtorStructInfo?",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "buildUnitEqProof?",
+          "qualified_name_hint": "LeanToDcert.buildUnitEqProof?",
+          "line": 465
+        },
+        {
+          "kind": "def",
+          "name": "desugarStructEta",
+          "qualified_name_hint": "LeanToDcert.desugarStructEta",
+          "line": 494
+        },
+        {
+          "kind": "structure",
+          "name": "CseStats",
+          "qualified_name_hint": "LeanToDcert.CseStats",
+          "line": 579
+        },
+        {
+          "kind": "def",
+          "name": "collectCseStats",
+          "qualified_name_hint": "LeanToDcert.collectCseStats",
+          "line": 584
+        },
+        {
+          "kind": "def",
+          "name": "replaceWithMap",
+          "qualified_name_hint": "LeanToDcert.replaceWithMap",
+          "line": 605
+        },
+        {
+          "kind": "def",
+          "name": "applyReplMap",
+          "qualified_name_hint": "LeanToDcert.applyReplMap",
+          "line": 622
+        },
+        {
+          "kind": "def",
+          "name": "cseScope",
+          "qualified_name_hint": "LeanToDcert.cseScope",
+          "line": 625
+        },
+        {
+          "kind": "def",
+          "name": "cseBranches",
+          "qualified_name_hint": "LeanToDcert.cseBranches",
+          "line": 665
+        },
+        {
+          "kind": "def",
+          "name": "cseExpr",
+          "qualified_name_hint": "LeanToDcert.cseExpr",
+          "line": 698
+        },
+        {
+          "kind": "def",
+          "name": "buildBcRightValEqKfreeVal",
+          "qualified_name_hint": "LeanToDcert.buildBcRightValEqKfreeVal",
+          "line": 704
+        },
+        {
+          "kind": "def",
+          "name": "normalizeLevel",
+          "qualified_name_hint": "LeanToDcert.normalizeLevel",
+          "line": 746
+        },
+        {
+          "kind": "def",
+          "name": "levelToJsonNorm",
+          "qualified_name_hint": "LeanToDcert.levelToJsonNorm",
+          "line": 770
+        },
+        {
+          "kind": "def",
+          "name": "levelToJson",
+          "qualified_name_hint": "LeanToDcert.levelToJson",
+          "line": 781
+        },
+        {
+          "kind": "def",
+          "name": "exprToJson",
+          "qualified_name_hint": "LeanToDcert.exprToJson",
+          "line": 784
+        },
+        {
+          "kind": "def",
+          "name": "classifyRejectBucket",
+          "qualified_name_hint": "LeanToDcert.classifyRejectBucket",
+          "line": 811
+        },
+        {
+          "kind": "def",
+          "name": "detectProvenance",
+          "qualified_name_hint": "LeanToDcert.detectProvenance",
+          "line": 822
+        },
+        {
+          "kind": "def",
+          "name": "checkProvenanceExtLoaded",
+          "qualified_name_hint": "LeanToDcert.checkProvenanceExtLoaded",
+          "line": 843
+        },
+        {
+          "kind": "def",
+          "name": "canonConst",
+          "qualified_name_hint": "LeanToDcert.canonConst",
+          "line": 852
+        },
+        {
+          "kind": "def",
+          "name": "emitSynthDeclJson",
+          "qualified_name_hint": "LeanToDcert.emitSynthDeclJson",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "processDecl",
+          "qualified_name_hint": "LeanToDcert.processDecl",
+          "line": 883
+        },
+        {
+          "kind": "structure",
+          "name": "CliOpts",
+          "qualified_name_hint": "LeanToDcert.CliOpts",
+          "line": 1214
+        },
+        {
+          "kind": "def",
+          "name": "parseArgs",
+          "qualified_name_hint": "LeanToDcert.parseArgs",
+          "line": 1225
+        },
+        {
+          "kind": "def",
+          "name": "main",
+          "qualified_name_hint": "main",
+          "line": 1271
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 33,
+        "structure": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8d66a32b95535123f136d91dbab59e1339c60f1e45e6e0db3a34a6f0ad0dc4db": {
       "byte_size": 922,
       "line_count": 30,
@@ -591002,166 +591258,6 @@
         "abbrev": 8,
         "def": 12,
         "theorem": 114
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "b6b086c15592ea46d7387d509f54bb24e5b6c3d8959b2cf70732150f4004ba85": {
-      "byte_size": 34811,
-      "line_count": 785,
-      "imports": [
-        "Lean"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "l0Modules",
-          "qualified_name_hint": "LeanToDcert.l0Modules",
-          "line": 7
-        },
-        {
-          "kind": "structure",
-          "name": "SynthDef",
-          "qualified_name_hint": "LeanToDcert.SynthDef",
-          "line": 19
-        },
-        {
-          "kind": "structure",
-          "name": "LowerCtx",
-          "qualified_name_hint": "LeanToDcert.LowerCtx",
-          "line": 28
-        },
-        {
-          "kind": "structure",
-          "name": "LowerState",
-          "qualified_name_hint": "LeanToDcert.LowerState",
-          "line": 35
-        },
-        {
-          "kind": "abbrev",
-          "name": "LowerM",
-          "qualified_name_hint": "LeanToDcert.LowerM",
-          "line": 41
-        },
-        {
-          "kind": "def",
-          "name": "isModuleHelperSeed",
-          "qualified_name_hint": "LeanToDcert.isModuleHelperSeed",
-          "line": 43
-        },
-        {
-          "kind": "def",
-          "name": "unaryNatExpr",
-          "qualified_name_hint": "LeanToDcert.unaryNatExpr",
-          "line": 56
-        },
-        {
-          "kind": "def",
-          "name": "encodeNatExpr",
-          "qualified_name_hint": "LeanToDcert.encodeNatExpr",
-          "line": 62
-        },
-        {
-          "kind": "def",
-          "name": "ensureProjDef",
-          "qualified_name_hint": "LeanToDcert.ensureProjDef",
-          "line": 81
-        },
-        {
-          "kind": "def",
-          "name": "lowerExpr",
-          "qualified_name_hint": "LeanToDcert.lowerExpr",
-          "line": 153
-        },
-        {
-          "kind": "def",
-          "name": "buildEqOfHeqKfreeVal",
-          "qualified_name_hint": "LeanToDcert.buildEqOfHeqKfreeVal",
-          "line": 196
-        },
-        {
-          "kind": "def",
-          "name": "rewriteProdRecLet",
-          "qualified_name_hint": "LeanToDcert.rewriteProdRecLet",
-          "line": 233
-        },
-        {
-          "kind": "def",
-          "name": "levelToJson",
-          "qualified_name_hint": "LeanToDcert.levelToJson",
-          "line": 296
-        },
-        {
-          "kind": "def",
-          "name": "exprToJson",
-          "qualified_name_hint": "LeanToDcert.exprToJson",
-          "line": 307
-        },
-        {
-          "kind": "def",
-          "name": "classifyRejectBucket",
-          "qualified_name_hint": "LeanToDcert.classifyRejectBucket",
-          "line": 334
-        },
-        {
-          "kind": "def",
-          "name": "detectProvenance",
-          "qualified_name_hint": "LeanToDcert.detectProvenance",
-          "line": 345
-        },
-        {
-          "kind": "def",
-          "name": "checkProvenanceExtLoaded",
-          "qualified_name_hint": "LeanToDcert.checkProvenanceExtLoaded",
-          "line": 366
-        },
-        {
-          "kind": "def",
-          "name": "canonConst",
-          "qualified_name_hint": "LeanToDcert.canonConst",
-          "line": 375
-        },
-        {
-          "kind": "def",
-          "name": "emitSynthDeclJson",
-          "qualified_name_hint": "LeanToDcert.emitSynthDeclJson",
-          "line": 381
-        },
-        {
-          "kind": "def",
-          "name": "processDecl",
-          "qualified_name_hint": "LeanToDcert.processDecl",
-          "line": 406
-        },
-        {
-          "kind": "structure",
-          "name": "CliOpts",
-          "qualified_name_hint": "LeanToDcert.CliOpts",
-          "line": 653
-        },
-        {
-          "kind": "def",
-          "name": "parseArgs",
-          "qualified_name_hint": "LeanToDcert.parseArgs",
-          "line": 664
-        },
-        {
-          "kind": "def",
-          "name": "main",
-          "qualified_name_hint": "main",
-          "line": 710
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 1,
-        "def": 18,
-        "structure": 4
       },
       "textual_markers": {
         "sorry": [],

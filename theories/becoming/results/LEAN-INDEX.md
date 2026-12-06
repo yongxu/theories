@@ -29,7 +29,7 @@ The inventory contains **3,021 `.lean` paths and 2,641 distinct byte contents**,
 | Imported archive | 23 |
 | Working source | 1,827 |
 
-The working-source and audit entries contain **52,879 explicit theorem/lemma occurrences** and 81,479 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **52,879 explicit theorem/lemma occurrences** and 81,495 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -2049,7 +2049,7 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [TwoRoundGrid](../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Names](lean-declarations/other.md#module-143ecd3aed3c) | 3 | 11 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [TwoRoundResponse](../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Names](lean-declarations/other.md#module-3f7ba2898947) | 2 | 2 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [WholeReading](../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Names](lean-declarations/other.md#module-89f448de7125) | 6 | 9 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
-| [Dump](../../../tools/lean_to_dcert/Dump.lean) · [Names](lean-declarations/other.md#module-32cdeb7712e1) | 0 | 23 | No direct documentation link found |
+| [Dump](../../../tools/lean_to_dcert/Dump.lean) · [Names](lean-declarations/other.md#module-32cdeb7712e1) | 0 | 39 | No direct documentation link found |
 | [boundary_check](../../../tools/research/boundary_check.lean) · [Names](lean-declarations/other.md#module-9c753b6e9d67) | 0 | 35 | [Study](../../../_process/research/2026-10-05-repository-reconciliation/architecture/mv/BOUNDARY-FIELD.md) |
 
 <a id="更新目录--refresh-the-catalogue"></a>
