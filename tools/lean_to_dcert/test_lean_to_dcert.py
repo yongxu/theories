@@ -30,12 +30,36 @@ from daoli.verify_dcert_cmd import (  # noqa: E402
 from tools.lean_to_dcert import census  # noqa: E402
 
 
+def _resolve_kernel_wasm_repo_root() -> Path:
+    rel_candidates = (
+        Path("daoli-wasm") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_kernel_wasm.wasm",
+        Path("daoli-wasm") / "web" / "dist" / "daoli_kernel_wasm.wasm",
+    )
+    if any((REPO_ROOT / rel).is_file() for rel in rel_candidates):
+        return REPO_ROOT
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        git_common = Path(proc.stdout.strip())
+        if not git_common.is_absolute():
+            git_common = (REPO_ROOT / git_common).resolve()
+        main_root = git_common.parent
+        if any((main_root / rel).is_file() for rel in rel_candidates):
+            return main_root
+    return REPO_ROOT
+
+
 def _has_kernel_wasm() -> bool:
+    root = _resolve_kernel_wasm_repo_root()
     return any(
         p.is_file()
         for p in (
-            REPO_ROOT / "daoli-wasm" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_kernel_wasm.wasm",
-            REPO_ROOT / "daoli-wasm" / "web" / "dist" / "daoli_kernel_wasm.wasm",
+            root / "daoli-wasm" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_kernel_wasm.wasm",
+            root / "daoli-wasm" / "web" / "dist" / "daoli_kernel_wasm.wasm",
         )
     )
 
@@ -93,12 +117,13 @@ class LeanToDcertPipelineTests(unittest.TestCase):
             self.assertIn("#print axioms", lean_out.read_text(encoding="utf-8"))
 
             # Verify through daoli.verify_dcert_cmd API and argparse hook
+            wasm_repo_root = _resolve_kernel_wasm_repo_root()
             lean_out2 = td_path / "cli_exported.lean"
             v_res = verify_dcert_files(
                 cert_path,
                 goal_path,
                 export_lean_out=lean_out2,
-                repo_root=REPO_ROOT,
+                repo_root=wasm_repo_root,
             )
             self.assertTrue(v_res["ok"], msg=str(v_res))
             self.assertEqual(v_res["stratum"], "S1")
@@ -109,7 +134,7 @@ class LeanToDcertPipelineTests(unittest.TestCase):
             sub = parser.add_subparsers(dest="command", required=True)
             add_verify_dcert_command(sub)
             ns = parser.parse_args(["verify-dcert", str(cert_path), str(goal_path), "--json"])
-            rc = run_verify_dcert_command(ns, repo_root=REPO_ROOT)
+            rc = run_verify_dcert_command(ns, repo_root=wasm_repo_root)
             self.assertEqual(rc, 0)
 
             # Corrupt checksum -> must reject
@@ -117,14 +142,14 @@ class LeanToDcertPipelineTests(unittest.TestCase):
             raw = bytearray(cert_path.read_bytes())
             raw[-1] ^= 0xFF
             bad_cert.write_bytes(bytes(raw))
-            bad_res = verify_dcert_files(bad_cert, goal_path, repo_root=REPO_ROOT)
+            bad_res = verify_dcert_files(bad_cert, goal_path, repo_root=wasm_repo_root)
             self.assertFalse(bad_res["ok"])
             self.assertEqual(bad_res["code"], "E-CERT-BAD-CHECKSUM")
 
             # Trailing byte -> must reject
             trail_cert = td_path / "trail.dcert"
             trail_cert.write_bytes(cert_path.read_bytes() + b"\x00")
-            trail_res = verify_dcert_files(trail_cert, goal_path, repo_root=REPO_ROOT)
+            trail_res = verify_dcert_files(trail_cert, goal_path, repo_root=wasm_repo_root)
             self.assertFalse(trail_res["ok"])
             self.assertEqual(trail_res["code"], "E-CERT-TRAILING-BYTES")
 
@@ -702,10 +727,154 @@ class LeanToDcertPipelineTests(unittest.TestCase):
             self.assertTrue(cert_path.read_bytes().startswith(b"DCERT\x01"))
             self.assertIn("#print axioms", lean_out.read_text(encoding="utf-8"))
 
-            v_res = verify_dcert_files(cert_path, goal_path, repo_root=REPO_ROOT)
+            v_res = verify_dcert_files(cert_path, goal_path, repo_root=_resolve_kernel_wasm_repo_root())
             self.assertTrue(v_res["ok"], msg=str(v_res))
             self.assertEqual(v_res["stratum"], "S1")
             self.assertEqual(v_res["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    def test_10_imax_level_normalization_roundtrip(self) -> None:
+        # Verify `imax 1 (max u v) -> max u v` level normalization so Lean 4.30 roundtrip exports
+        # never emit un-normalized `imax (succ zero) ...` nodes.
+        lean_bin = census.resolve_lean_bin()
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            probe_lean = td_path / "ImaxNormProbe.lean"
+            probe_olean = td_path / "ImaxNormProbe.olean"
+            (td_path / "lean-toolchain").write_text(
+                (census.LEAN_DIR / "lean-toolchain").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            probe_lean.write_text(
+                "universe u v\n"
+                "def imax_norm_probe (A : Sort u) (B : Sort v) : Sort (imax 1 (max u v)) → Sort (imax 1 (max u v)) :=\n"
+                "  fun x => x\n",
+                encoding="utf-8",
+            )
+            env = dict(os.environ)
+            env["LEAN_NUM_THREADS"] = "1"
+            env["BECOMING_LEAN_SLOTS"] = "1"
+            env["LEAN_PATH"] = f"{td_path}{os.pathsep}{census.resolve_lean_path(census.LEAN_DIR)}"
+            comp = subprocess.run(
+                [lean_bin, "-o", str(probe_olean), str(probe_lean)],
+                cwd=str(td_path),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(comp.returncode, 0, msg=comp.stderr + comp.stdout)
+
+            dump_proc = subprocess.run(
+                [lean_bin, "--run", str(census.DUMP_LEAN), "ImaxNormProbe", "imax_norm_probe"],
+                cwd=str(census.LEAN_DIR),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(dump_proc.returncode, 0, msg=dump_proc.stderr + dump_proc.stdout)
+            dump = json.loads(dump_proc.stdout)
+
+        def has_imax_one(node: object) -> bool:
+            if isinstance(node, list):
+                if len(node) == 3 and node[0] == "imax" and node[1] == ["succ", ["zero"]]:
+                    return True
+                return any(has_imax_one(ch) for ch in node)
+            if isinstance(node, dict):
+                return any(has_imax_one(v) for v in node.values())
+            return False
+
+        self.assertFalse(has_imax_one(dump), msg="Found un-normalized imax 1 _ in Dump.lean output")
+        receipt = census.run_census_on_dump(dump, export_lean=True)
+        self.assertEqual(receipt["totals"]["dual_checked"], 1)
+        self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    def test_11_struct_eta_unit_and_pullback_closure(self) -> None:
+        # Unit/PUnit eta (`natTallyDoubleCat`, `weightInterp`) + PullbackElem single-ctor eta (`coprod_pullback_iso`)
+        dk_dump = census.run_dump_lean(
+            ["Becoming.DoubleKernel"],
+            decls=[
+                "Becoming.DoubleKernel.natTallyDoubleCat",
+                "Becoming.DoubleKernel.weightInterp",
+            ],
+        )
+        dk_receipt = census.run_census_on_dump(dk_dump, export_lean=False)
+        self.assertEqual(dk_receipt["totals"]["dual_checked"], 2, msg=str(dk_receipt["items"]))
+        self.assertEqual(dk_receipt["totals"]["failure_buckets"]["struct_eta"], 0)
+
+        oh_dump = census.run_dump_lean(
+            ["Becoming.OplaxHistory"],
+            decls=["Becoming.OplaxHistory.coprod_pullback_iso"],
+        )
+        oh_receipt = census.run_census_on_dump(oh_dump, export_lean=False)
+        self.assertEqual(oh_receipt["totals"]["dual_checked"], 1, msg=str(oh_receipt["items"]))
+        self.assertEqual(oh_receipt["totals"]["failure_buckets"]["struct_eta"], 0)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    def test_12_k_like_and_nat_direct_rec_twins(self) -> None:
+        # K-free twins (`eq_of_heq`, `Nat.eq_of_beq_eq_true`, `bcRight_val_eq_of_eq`) + transparent Init Eq combinators
+        dk_dump = census.run_dump_lean(
+            ["Becoming.DoubleKernel"],
+            decls=[
+                "Becoming.DoubleKernel.pathComp_nil_r",
+                "Becoming.DoubleKernel.SqTerm.noConfusion",
+            ],
+        )
+        dk_receipt = census.run_census_on_dump(dk_dump, export_lean=False)
+        self.assertEqual(dk_receipt["totals"]["dual_checked"], 2, msg=str(dk_receipt["items"]))
+        self.assertEqual(dk_receipt["totals"]["failure_buckets"]["k_like"], 0)
+
+        oh_dump = census.run_dump_lean(
+            ["Becoming.OplaxHistory"],
+            decls=[
+                "Becoming.OplaxHistory.bcRight_val_eq_of_eq",
+                "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc",
+            ],
+        )
+        oh_receipt = census.run_census_on_dump(oh_dump, export_lean=False)
+        self.assertEqual(oh_receipt["totals"]["dual_checked"], 2, msg=str(oh_receipt["items"]))
+        self.assertEqual(oh_receipt["totals"]["failure_buckets"]["k_like"], 0)
+        twin_tags = {
+            tw["twin"]
+            for it in oh_receipt["items"]
+            for tw in (it.get("twins") or [])
+        }
+        self.assertIn("bcRight_val_eq_kfree", twin_tags)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    def test_13_budget_escalation_and_explicit_cap(self) -> None:
+        # Direct Nat.rec twins + staged op 5 budget escalation pass PremiseRecognition witness cert,
+        # while an explicit tight caller cap is still strictly enforced.
+        dump = census.run_dump_lean(
+            ["Becoming.PremiseRecognition"],
+            decls=["Becoming.PremiseRecognition.optVal_misspec_tight_witness_cert"],
+        )
+        ok_receipt = census.run_census_on_dump(dump, export_lean=False)
+        self.assertEqual(ok_receipt["totals"]["dual_checked"], 1, msg=str(ok_receipt["items"]))
+        self.assertEqual(ok_receipt["totals"]["failure_buckets"]["budget"], 0)
+
+        tight_receipt = census.run_census_on_dump(
+            dump,
+            export_lean=False,
+            budget={"max_traversals": 50000},
+        )
+        self.assertEqual(tight_receipt["totals"]["dual_checked"], 0)
+        self.assertEqual(tight_receipt["totals"]["failure_buckets"]["budget"], 1)
+        self.assertEqual(tight_receipt["items"][0]["code"], "E-LIMIT:TRAVERSAL")
 
 
 if __name__ == "__main__":

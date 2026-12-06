@@ -163,18 +163,18 @@ partial def lowerExpr (e : Expr) : LowerM Expr := do
   | .app f a => return .app (← lowerExpr f) (← lowerExpr a)
   | .lam n d b bi =>
     let d' ← lowerExpr d
-    Meta.withLocalDecl n bi d' fun fvar => do
+    Meta.withLocalDecl n bi d fun fvar => do
       let b' ← lowerExpr (b.instantiate1 fvar)
       return .lam n d' (b'.abstract #[fvar]) bi
   | .forallE n d b bi =>
     let d' ← lowerExpr d
-    Meta.withLocalDecl n bi d' fun fvar => do
+    Meta.withLocalDecl n bi d fun fvar => do
       let b' ← lowerExpr (b.instantiate1 fvar)
       return .forallE n d' (b'.abstract #[fvar]) bi
   | .letE n d v b nondep =>
     let d' ← lowerExpr d
     let v' ← lowerExpr v
-    Meta.withLetDecl n d' v' (nondep := nondep) fun fvar => do
+    Meta.withLetDecl n d v (nondep := nondep) fun fvar => do
       let b' ← lowerExpr (b.instantiate1 fvar)
       return .letE n d' v' (b'.abstract #[fvar]) nondep
   | .proj structName idx structExpr =>
@@ -293,16 +293,493 @@ partial def rewriteProdRecLet (e : Expr) : MetaM (Expr × Bool) := do
       return (e, false)
   | _ => return (e, false)
 
-def levelToJson (lparams : List Name) : Level → Json
+def buildNatDirectRecTwin? (canonical : Name) : MetaM (Option (Expr × String)) := do
+  let natTy := mkConst ``Nat
+  let boolTy := mkConst ``Bool
+  let zero := mkConst ``Nat.zero
+  let succ := mkConst ``Nat.succ
+  let bTrue := mkConst ``Bool.true
+  let bFalse := mkConst ``Bool.false
+  let natRecType := mkConst ``Nat.rec [Level.succ Level.zero]
+  let natRecProp := mkConst ``Nat.rec [Level.zero]
+  if canonical == ``Nat.add then
+    let val ← Meta.withLocalDeclD `a natTy fun a =>
+      Meta.withLocalDeclD `b natTy fun b => do
+        let motive ← Meta.withLocalDeclD `_ natTy fun n => Meta.mkLambdaFVars #[n] natTy
+        let step ← Meta.withLocalDeclD `_ natTy fun n =>
+          Meta.withLocalDeclD `ih natTy fun ih =>
+            Meta.mkLambdaFVars #[n, ih] (mkApp succ ih)
+        Meta.mkLambdaFVars #[a, b] (mkAppN natRecType #[motive, a, step, b])
+    return some (val, "nat_add_direct_rec")
+  else if canonical == ``Nat.mul then
+    let val ← Meta.withLocalDeclD `a natTy fun a =>
+      Meta.withLocalDeclD `b natTy fun b => do
+        let motive ← Meta.withLocalDeclD `_ natTy fun n => Meta.mkLambdaFVars #[n] natTy
+        let step ← Meta.withLocalDeclD `_ natTy fun n =>
+          Meta.withLocalDeclD `ih natTy fun ih =>
+            Meta.mkLambdaFVars #[n, ih] (mkApp2 (mkConst ``Nat.add) ih a)
+        Meta.mkLambdaFVars #[a, b] (mkAppN natRecType #[motive, zero, step, b])
+    return some (val, "nat_mul_direct_rec")
+  else if canonical == ``Nat.pred then
+    let val ← Meta.withLocalDeclD `n natTy fun n => do
+      let motive ← Meta.withLocalDeclD `_ natTy fun k => Meta.mkLambdaFVars #[k] natTy
+      let step ← Meta.withLocalDeclD `k natTy fun k =>
+        Meta.withLocalDeclD `_ih natTy fun ih =>
+          Meta.mkLambdaFVars #[k, ih] k
+      Meta.mkLambdaFVars #[n] (mkAppN natRecType #[motive, zero, step, n])
+    return some (val, "nat_pred_direct_rec")
+  else if canonical == ``Nat.sub then
+    let val ← Meta.withLocalDeclD `a natTy fun a =>
+      Meta.withLocalDeclD `b natTy fun b => do
+        let motive ← Meta.withLocalDeclD `_ natTy fun n => Meta.mkLambdaFVars #[n] natTy
+        let step ← Meta.withLocalDeclD `_ natTy fun n =>
+          Meta.withLocalDeclD `ih natTy fun ih =>
+            Meta.mkLambdaFVars #[n, ih] (mkApp (mkConst ``Nat.pred) ih)
+        Meta.mkLambdaFVars #[a, b] (mkAppN natRecType #[motive, a, step, b])
+    return some (val, "nat_sub_direct_rec")
+  else if canonical == ``Nat.ble then
+    let natToBool := Expr.forallE `_ natTy boolTy .default
+    let val ← Meta.withLocalDeclD `a natTy fun a => do
+      let motiveA ← Meta.withLocalDeclD `_ natTy fun k => Meta.mkLambdaFVars #[k] natToBool
+      let baseA ← Meta.withLocalDeclD `_ natTy fun b => Meta.mkLambdaFVars #[b] bTrue
+      let stepA ← Meta.withLocalDeclD `_ natTy fun k =>
+        Meta.withLocalDeclD `ih natToBool fun ih =>
+          Meta.withLocalDeclD `b natTy fun b => do
+            let motiveB ← Meta.withLocalDeclD `_ natTy fun j => Meta.mkLambdaFVars #[j] boolTy
+            let stepB ← Meta.withLocalDeclD `b' natTy fun b' =>
+              Meta.withLocalDeclD `_ihB boolTy fun ihB =>
+                Meta.mkLambdaFVars #[b', ihB] (mkApp ih b')
+            Meta.mkLambdaFVars #[k, ih, b] (mkAppN natRecType #[motiveB, bFalse, stepB, b])
+      Meta.mkLambdaFVars #[a] (mkAppN natRecType #[motiveA, baseA, stepA, a])
+    return some (val, "nat_ble_direct_rec")
+  else if canonical == ``Nat.beq then
+    let natToBool := Expr.forallE `_ natTy boolTy .default
+    let val ← Meta.withLocalDeclD `a natTy fun a => do
+      let motiveA ← Meta.withLocalDeclD `_ natTy fun k => Meta.mkLambdaFVars #[k] natToBool
+      let baseA ← Meta.withLocalDeclD `b natTy fun b => do
+        let motiveB ← Meta.withLocalDeclD `_ natTy fun j => Meta.mkLambdaFVars #[j] boolTy
+        let stepB ← Meta.withLocalDeclD `_ natTy fun b' =>
+          Meta.withLocalDeclD `_ihB boolTy fun ihB =>
+            Meta.mkLambdaFVars #[b', ihB] bFalse
+        Meta.mkLambdaFVars #[b] (mkAppN natRecType #[motiveB, bTrue, stepB, b])
+      let stepA ← Meta.withLocalDeclD `_ natTy fun k =>
+        Meta.withLocalDeclD `ih natToBool fun ih =>
+          Meta.withLocalDeclD `b natTy fun b => do
+            let motiveB ← Meta.withLocalDeclD `_ natTy fun j => Meta.mkLambdaFVars #[j] boolTy
+            let stepB ← Meta.withLocalDeclD `b' natTy fun b' =>
+              Meta.withLocalDeclD `_ihB boolTy fun ihB =>
+                Meta.mkLambdaFVars #[b', ihB] (mkApp ih b')
+            Meta.mkLambdaFVars #[k, ih, b] (mkAppN natRecType #[motiveB, bFalse, stepB, b])
+      Meta.mkLambdaFVars #[a] (mkAppN natRecType #[motiveA, baseA, stepA, a])
+    return some (val, "nat_beq_direct_rec")
+  else if canonical == ``Nat.eq_of_beq_eq_true then
+    let eqNat (a b : Expr) := mkAppN (mkConst ``Eq [Level.succ Level.zero]) #[natTy, a, b]
+    let eqBool (a b : Expr) := mkAppN (mkConst ``Eq [Level.succ Level.zero]) #[boolTy, a, b]
+    let beqApp (a b : Expr) := mkApp2 (mkConst ``Nat.beq) a b
+    let reflNat (a : Expr) := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) natTy a
+    let congrSucc (a b h : Expr) :=
+      mkAppN (mkConst ``congrArg [Level.succ Level.zero, Level.succ Level.zero]) #[natTy, natTy, a, b, succ, h]
+    let boolNoConf (P a b h : Expr) :=
+      mkAppN (mkConst ``Bool.noConfusion [Level.zero]) #[P, a, b, h]
+    let motiveA ← Meta.withLocalDeclD `a natTy fun a =>
+      Meta.withLocalDeclD `b natTy fun b =>
+        Meta.withLocalDeclD `h (eqBool (beqApp a b) bTrue) fun h => do
+          let body ← Meta.mkForallFVars #[b, h] (eqNat a b)
+          Meta.mkLambdaFVars #[a] body
+    let baseA ← Meta.withLocalDeclD `b natTy fun b => do
+      let motive0 ← Meta.withLocalDeclD `b' natTy fun b' =>
+        Meta.withLocalDeclD `h (eqBool (beqApp zero b') bTrue) fun h => do
+          let body ← Meta.mkForallFVars #[h] (eqNat zero b')
+          Meta.mkLambdaFVars #[b'] body
+      let zCase ← Meta.withLocalDeclD `h (eqBool (beqApp zero zero) bTrue) fun h =>
+        Meta.mkLambdaFVars #[h] (reflNat zero)
+      let sCase ← Meta.withLocalDeclD `b' natTy fun b' => do
+        let ih0Ty ← Meta.withLocalDeclD `h (eqBool (beqApp zero b') bTrue) fun h =>
+          Meta.mkForallFVars #[h] (eqNat zero b')
+        Meta.withLocalDeclD `_ih ih0Ty fun ih =>
+          Meta.withLocalDeclD `h (eqBool (beqApp zero (mkApp succ b')) bTrue) fun h =>
+            Meta.mkLambdaFVars #[b', ih, h] (boolNoConf (eqNat zero (mkApp succ b')) bFalse bTrue h)
+      Meta.mkLambdaFVars #[b] (mkAppN natRecProp #[motive0, zCase, sCase, b])
+    let stepA ← Meta.withLocalDeclD `a natTy fun a => do
+      let ihTy ← Meta.withLocalDeclD `b natTy fun b =>
+        Meta.withLocalDeclD `h (eqBool (beqApp a b) bTrue) fun h =>
+          Meta.mkForallFVars #[b, h] (eqNat a b)
+      Meta.withLocalDeclD `ih ihTy fun ih =>
+        Meta.withLocalDeclD `b natTy fun b => do
+          let sa := mkApp succ a
+          let motiveS ← Meta.withLocalDeclD `b' natTy fun b' =>
+            Meta.withLocalDeclD `h (eqBool (beqApp sa b') bTrue) fun h => do
+              let body ← Meta.mkForallFVars #[h] (eqNat sa b')
+              Meta.mkLambdaFVars #[b'] body
+          let zCase ← Meta.withLocalDeclD `h (eqBool (beqApp sa zero) bTrue) fun h =>
+            Meta.mkLambdaFVars #[h] (boolNoConf (eqNat sa zero) bFalse bTrue h)
+          let sCase ← Meta.withLocalDeclD `b' natTy fun b' => do
+            let ihSTy ← Meta.withLocalDeclD `h (eqBool (beqApp sa b') bTrue) fun h =>
+              Meta.mkForallFVars #[h] (eqNat sa b')
+            Meta.withLocalDeclD `_ih2 ihSTy fun ih2 =>
+              Meta.withLocalDeclD `h (eqBool (beqApp sa (mkApp succ b')) bTrue) fun h =>
+                Meta.mkLambdaFVars #[b', ih2, h] (congrSucc a b' (mkApp2 ih b' h))
+          Meta.mkLambdaFVars #[a, ih, b] (mkAppN natRecProp #[motiveS, zCase, sCase, b])
+    let val ← Meta.withLocalDecl `a .implicit natTy fun a =>
+      Meta.withLocalDecl `b .implicit natTy fun b =>
+        Meta.withLocalDeclD `h (eqBool (beqApp a b) bTrue) fun h =>
+          Meta.mkLambdaFVars #[a, b, h] (mkAppN natRecProp #[motiveA, baseA, stepA, a, b, h])
+    return some (val, "nat_eq_of_beq_direct_rec")
+  else
+    return none
+
+def isTransparentEqCombinator (c : Name) : Bool :=
+  c == ``Eq.symm || c == ``congrArg || c == ``Eq.trans || c == ``heq_of_eq
+
+partial def hasReflHead (e : Expr) : Bool :=
+  match e with
+  | .mdata _ b => hasReflHead b
+  | .lam _ _ b _ => hasReflHead b
+  | .letE _ _ _ b _ => hasReflHead b
+  | _ =>
+    let fn := e.getAppFn
+    match fn with
+    | .const n _ =>
+      if n == ``Eq.refl || n == ``rfl || n == ``HEq.refl then true
+      else if n == ``And.intro || n == ``Prod.mk || n == ``PProd.mk then
+        e.getAppArgs.any hasReflHead
+      else false
+    | _ => false
+
+def singleCtorStructInfo? (ty : Expr) :
+    MetaM (Option (Name × InductiveVal × ConstructorVal × RecursorVal × List Level × Array Expr)) := do
+  let tyW ← Meta.whnfD ty
+  let (fn, args) := tyW.getAppFnArgs
+  let env ← getEnv
+  let some (.inductInfo ind) := env.find? fn | return none
+  if ind.all.length != 1 || ind.isNested || ind.isRec || ind.ctors.length != 1 || ind.numIndices != 0 then
+    return none
+  if args.size != ind.numParams then
+    return none
+  let ctorName := ind.ctors.head!
+  let some (.ctorInfo ctor) := env.find? ctorName | return none
+  let recName := mkRecName fn
+  let some (.recInfo recInfo) := env.find? recName | return none
+  return some (fn, ind, ctor, recInfo, tyW.getAppFn.constLevels!, args)
+
+partial def buildUnitEqProof? (expectedTy : Expr) : MetaM (Option Expr) := do
+  let expW ← Meta.whnfD expectedTy
+  match expW with
+  | .forallE n d b bi =>
+    Meta.withLocalDecl n bi d fun x => do
+      let some inner ← buildUnitEqProof? (b.instantiate1 x) | return none
+      return some (← Meta.mkLambdaFVars #[x] inner)
+  | _ =>
+    let (fn, args) := expW.getAppFnArgs
+    if fn != ``Eq || args.size != 3 then
+      return none
+    let tyW ← Meta.whnfD args[0]!
+    let (tyFn, _) := tyW.getAppFnArgs
+    if tyFn != ``PUnit then
+      return none
+    let lvls := tyW.getAppFn.constLevels!
+    if lvls.length != 1 then return none
+    let uLvl := lvls.head!
+    let lhs := args[1]!
+    let rhs := args[2]!
+    let puTy := mkConst ``PUnit [uLvl]
+    let puVal := mkConst ``PUnit.unit [uLvl]
+    let eqPU (a b : Expr) := mkAppN (mkConst ``Eq [uLvl]) #[puTy, a, b]
+    let reflPU := mkApp2 (mkConst ``Eq.refl [uLvl]) puTy puVal
+    let mRhs ← Meta.withLocalDeclD `y puTy fun y => Meta.mkLambdaFVars #[y] (eqPU puVal y)
+    let inner := mkAppN (mkConst ``PUnit.rec [Level.zero, uLvl]) #[mRhs, reflPU, rhs]
+    let mLhs ← Meta.withLocalDeclD `x puTy fun x => Meta.mkLambdaFVars #[x] (eqPU x rhs)
+    return some (mkAppN (mkConst ``PUnit.rec [Level.zero, uLvl]) #[mLhs, inner, lhs])
+
+partial def desugarStructEta (e : Expr) (expectedTy : Expr) : MetaM (Expr × Bool) := do
+  -- Any proof whose expected type reduces to `∀ ..., Eq PUnit.{u} lhs rhs` can be
+  -- replaced directly by the eta-free `PUnit.rec` proof without relying on Unit/PUnit eta.
+  if let some proof ← buildUnitEqProof? expectedTy then
+    return (proof, true)
+  match e with
+  | .mdata _ b => desugarStructEta b expectedTy
+  | .lam n d b bi =>
+    let expW ← Meta.whnfD expectedTy
+    match expW with
+    | .forallE _ _ eb _ =>
+      let mut wrapped : Option Expr := none
+      if eb.hasLooseBVar 0 then
+        if let some (sName, ind, ctor, recInfo, sLvls, sParams) ← singleCtorStructInfo? d then
+          let shouldWrap := (sName == ``Unit || sName == ``PUnit) || hasReflHead b
+          if shouldWrap then
+            wrapped ← Meta.withLocalDecl n bi d fun x => do
+              let ebInst := eb.instantiate1 x
+              let sortTy ← Meta.whnfD (← Meta.inferType ebInst)
+              match sortTy with
+              | .sort motiveLvl =>
+                let largeElim := recInfo.levelParams.length == ind.levelParams.length + 1
+                if largeElim || motiveLvl.isZero then
+                  let motive ← Meta.mkLambdaFVars #[x] ebInst
+                  let recLvls := if largeElim then motiveLvl :: sLvls else sLvls
+                  let mut ctorCt := ctor.type.instantiateLevelParams ctor.levelParams sLvls
+                  let mut okParams := true
+                  for p in sParams do
+                    match ctorCt with
+                    | .forallE _ _ cb _ => ctorCt := cb.instantiate1 p
+                    | _ => okParams := false
+                  if okParams then
+                    let rec buildMinor (i : Nat) (fvars : Array Expr) (ct : Expr) : MetaM (Option Expr) := do
+                      if i == ctor.numFields then
+                        let ctorApp := mkAppN (mkConst ctor.name sLvls) (sParams ++ fvars)
+                        let (body', _) ← desugarStructEta (b.instantiate1 ctorApp) (eb.instantiate1 ctorApp)
+                        return some (← Meta.mkLambdaFVars fvars body')
+                      else
+                        match ct with
+                        | .forallE fn' fd' fb' bi' =>
+                          Meta.withLocalDecl fn' bi' fd' fun fv =>
+                            buildMinor (i + 1) (fvars.push fv) (fb'.instantiate1 fv)
+                        | _ => return none
+                    if let some minor ← buildMinor 0 #[] ctorCt then
+                      let recApp := mkAppN (mkConst recInfo.name recLvls) (sParams ++ #[motive, minor, x])
+                      return some (← Meta.mkLambdaFVars #[x] recApp)
+                return none
+              | _ => return none
+      if let some w := wrapped then
+        return (w, true)
+      Meta.withLocalDecl n bi d fun x => do
+        let (b', ch) ← desugarStructEta (b.instantiate1 x) (eb.instantiate1 x)
+        if ch then
+          return (.lam n d (b'.abstract #[x]) bi, true)
+        return (e, false)
+    | _ => return (e, false)
+  | .letE n d v b nondep =>
+    let (v', ch1) ← desugarStructEta v d
+    Meta.withLetDecl n d v' (nondep := nondep) fun x => do
+      let (b', ch2) ← desugarStructEta (b.instantiate1 x) expectedTy
+      if ch1 || ch2 then
+        return (.letE n d v' (b'.abstract #[x]) nondep, true)
+      return (e, false)
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    let mut fnTy ← Meta.inferType fn
+    let mut newArgs := args
+    let mut anyCh := false
+    for i in [:args.size] do
+      let fnTyW ← Meta.whnfD fnTy
+      match fnTyW with
+      | .forallE _ argExpTy restTy _ =>
+        let (ai', ch) ← desugarStructEta args[i]! argExpTy
+        if ch then
+          newArgs := newArgs.set! i ai'
+          anyCh := true
+        fnTy := restTy.instantiate1 args[i]!
+      | _ => break
+    if anyCh then
+      return (mkAppN fn newArgs, true)
+    return (e, false)
+  | _ => return (e, false)
+
+-- Safe O(|DAG|) memoized tree size and scoped let-sharing CSE to prevent exponential DAG-to-tree blowup.
+structure CseStats where
+  sizes : Std.HashMap Expr Nat := {}
+  inDeg : Std.HashMap Expr Nat := {}
+  deriving Inhabited
+
+partial def collectCseStats (e : Expr) : StateM CseStats Nat := do
+  let st ← get
+  if let some sz := st.sizes.get? e then
+    if !e.hasLooseBVars then
+      modify fun s => { s with inDeg := s.inDeg.insert e (s.inDeg.getD e 0 + 1) }
+    return sz
+  let sz ←
+    match e with
+    | .mdata _ b => collectCseStats b
+    | .app f a => pure (min 1000000 (1 + (← collectCseStats f) + (← collectCseStats a)))
+    | .lam _ d b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats b)))
+    | .forallE _ d b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats b)))
+    | .letE _ d v b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats v) + (← collectCseStats b)))
+    | .proj _ _ b => pure (min 1000000 (1 + (← collectCseStats b)))
+    | _ => pure 1
+  modify fun s => {
+    sizes := s.sizes.insert e sz
+    inDeg := if !e.hasLooseBVars then s.inDeg.insert e (s.inDeg.getD e 0 + 1) else s.inDeg
+  }
+  return sz
+
+partial def replaceWithMap (repl : Std.HashMap Expr Expr) (e : Expr) : StateM (Std.HashMap Expr Expr) Expr := do
+  if let some r := repl.get? e then
+    return r
+  if let some cached := (← get).get? e then
+    return cached
+  let res ←
+    match e with
+    | .mdata md b => pure (.mdata md (← replaceWithMap repl b))
+    | .app f a => pure (.app (← replaceWithMap repl f) (← replaceWithMap repl a))
+    | .lam n d b bi => pure (.lam n (← replaceWithMap repl d) (← replaceWithMap repl b) bi)
+    | .forallE n d b bi => pure (.forallE n (← replaceWithMap repl d) (← replaceWithMap repl b) bi)
+    | .letE n d v b nondep => pure (.letE n (← replaceWithMap repl d) (← replaceWithMap repl v) (← replaceWithMap repl b) nondep)
+    | .proj s i b => pure (.proj s i (← replaceWithMap repl b))
+    | _ => pure e
+  modify fun m => m.insert e res
+  return res
+
+def applyReplMap (repl : Std.HashMap Expr Expr) (e : Expr) : Expr :=
+  (replaceWithMap repl e).run' {}
+
+def cseScope (body : Expr) : MetaM Expr := do
+  let (totalSz, st) := (collectCseStats body).run {}
+  if totalSz <= 2500 then
+    return body
+  let mut cands : Array (Nat × Nat × Expr) := #[]
+  for (sub, deg) in st.inDeg.toList do
+    if deg >= 2 && !sub.hasLooseBVars && sub != body then
+      let isCompound := match sub with
+        | .app .. | .lam .. | .forallE .. => true
+        | _ => false
+      if isCompound then
+        let sz := st.sizes.getD sub 1
+        if sz >= 12 then
+          cands := cands.push ((deg - 1) * sz, sz, sub)
+  if cands.isEmpty then
+    return body
+  -- Pick top 160 by saved nodes, then sort ascending by size for topological let order.
+  let top := (cands.qsort (fun a b => a.1 > b.1)).extract 0 160
+  let ordered := top.qsort (fun a b => a.2.1 < b.2.1)
+  let rec bindLoop (idx : Nat) (repl : Std.HashMap Expr Expr) (fvars : Array Expr) : MetaM Expr := do
+    if idx >= ordered.size then
+      let body' := applyReplMap repl body
+      Meta.mkLetFVars fvars body'
+    else
+      let orig := ordered[idx]!.2.2
+      let val' := applyReplMap repl orig
+      let tyOpt : Option Expr ←
+        try
+          let ty ← Meta.inferType val'
+          if ty.hasLooseBVars || ty.hasMVar then pure none else pure (some ty)
+        catch _ =>
+          pure none
+      match tyOpt with
+      | none => bindLoop (idx + 1) repl fvars
+      | some ty =>
+        let ty' := applyReplMap repl ty
+        Meta.withLetDecl (Name.mkSimple s!"_cse_{idx}") ty' val' fun fv =>
+          bindLoop (idx + 1) (repl.insert orig fv) (fvars.push fv)
+  bindLoop 0 {} #[]
+
+partial def cseBranches (depth : Nat) (e : Expr) : MetaM Expr := do
+  if depth == 0 then return e
+  let (totalSz, _) := (collectCseStats e).run {}
+  if totalSz <= 2500 then
+    return e
+  match e with
+  | .mdata md b => return .mdata md (← cseBranches depth b)
+  | .lam .. =>
+    Meta.lambdaTelescope e fun xs body => do
+      let body1 ← cseBranches (depth - 1) body
+      let body2 ← cseScope body1
+      Meta.mkLambdaFVars xs body2
+  | .letE n d v b nondep =>
+    let v' ← cseBranches (depth - 1) v
+    Meta.withLetDecl n d v' (nondep := nondep) fun x => do
+      let b' ← cseBranches (depth - 1) (b.instantiate1 x)
+      return .letE n d v' (b'.abstract #[x]) nondep
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    let mut newArgs := args
+    let mut anyCh := false
+    for i in [:args.size] do
+      let ai := args[i]!
+      let (aiSz, _) := (collectCseStats ai).run {}
+      if aiSz > 2500 then
+        let ai' ← cseBranches (depth - 1) ai
+        newArgs := newArgs.set! i ai'
+        anyCh := true
+    let cur := if anyCh then mkAppN fn newArgs else e
+    cseScope cur
+  | _ => return e
+
+partial def cseExpr (e : Expr) : MetaM Expr := do
+  let (totalSz, _) := (collectCseStats e).run {}
+  if totalSz <= 2500 then
+    return e
+  cseBranches 6 e
+
+def buildBcRightValEqKfreeVal (origTy : Expr) : MetaM (Option Expr) := do
+  -- `bcRight_val_eq_of_eq` has 16 binders:
+  -- F A D C H K E v w1 w2 hw eq1 eq2 val1 val2 heq
+  Meta.forallBoundedTelescope origTy (some 16) fun xs bodyTy => do
+    if xs.size != 16 then return none
+    let env ← getEnv
+    let bcRightName := `Becoming.OplaxHistory.BCRight
+    let bcMkName := `Becoming.OplaxHistory.BCRight.mk
+    if !env.contains bcRightName || !env.contains bcMkName then return none
+    let F := xs[0]!; let A := xs[1]!; let D := xs[2]!; let C := xs[3]!
+    let H := xs[4]!; let K := xs[5]!; let E := xs[6]!; let v := xs[7]!
+    let w1 := xs[8]!; let w2 := xs[9]!; let hw := xs[10]!
+    let eq1 := xs[11]!; let eq2 := xs[12]!; let val1 := xs[13]!; let val2 := xs[14]!; let heq := xs[15]!
+    let wTy ← Meta.inferType w1
+    let restTy ← Meta.mkForallFVars #[eq2, val2, heq] bodyTy
+    let motive ← Meta.mkLambdaFVars #[w2, hw] restTy
+    let rflW1 := mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) wTy w1
+    let branchTy := (restTy.replaceFVar w2 w1).replaceFVar hw rflW1
+    let branch ← Meta.forallBoundedTelescope branchTy (some 3) fun ys _ => do
+      let eq2' := ys[0]!; let val2' := ys[1]!; let heq' := ys[2]!
+      let bcTy := mkAppN (mkConst bcRightName) #[F, A, D, C, H, K, E, v]
+      let lhsMk := mkAppN (mkConst bcMkName) #[F, A, D, C, H, K, E, v, w1, eq1, val1]
+      let rhsMk := mkAppN (mkConst bcMkName) #[F, A, D, C, H, K, E, v, w1, eq2', val2']
+      let ew1 := mkApp E w1
+      -- Eliminate `heq' : lhsMk = rhsMk` into `HEq val1 b.val` via `Eq.rec`, then `eq_of_heq`!
+      let heqMotive ← Meta.withLocalDeclD `b bcTy fun b => do
+        let eqB := mkAppN (mkConst ``Eq [Level.succ Level.zero]) #[bcTy, lhsMk, b]
+        Meta.withLocalDeclD `_hb eqB fun hb => do
+          let bw := Expr.proj bcRightName 0 b
+          let bval := Expr.proj bcRightName 2 b
+          let res := mkAppN (mkConst ``HEq [Level.succ Level.zero]) #[ew1, val1, mkApp E bw, bval]
+          Meta.mkLambdaFVars #[b, hb] res
+      let heqReflVal1 := mkApp2 (mkConst ``HEq.refl [Level.succ Level.zero]) ew1 val1
+      let hValHeq := mkAppN (mkConst ``Eq.rec [Level.zero, Level.succ Level.zero])
+        #[bcTy, lhsMk, heqMotive, heqReflVal1, rhsMk, heq']
+      let eqProof := mkAppN (mkConst ``eq_of_heq [Level.succ Level.zero]) #[ew1, val1, val2', hValHeq]
+      Meta.mkLambdaFVars ys eqProof
+    let recApp := mkAppN (mkConst ``Eq.rec [Level.zero, Level.succ Level.zero])
+      #[wTy, w1, motive, branch, w2, hw]
+    let full := mkAppN recApp #[eq2, val2, heq]
+    return some (← Meta.mkLambdaFVars xs full)
+
+partial def normalizeLevel (l : Level) : Level :=
+  match l with
+  | .zero => .zero
+  | .param n => .param n
+  | .mvar id => .mvar id
+  | .succ a => .succ (normalizeLevel a)
+  | .max a b =>
+    let a' := normalizeLevel a
+    let b' := normalizeLevel b
+    if a' == .zero then b'
+    else if b' == .zero then a'
+    else if a' == b' then a'
+    else .max a' b'
+  | .imax a b =>
+    let a' := normalizeLevel a
+    let b' := normalizeLevel b
+    match b' with
+    | .zero => .zero
+    | .succ _ => normalizeLevel (.max a' b')
+    | _ =>
+      if a' == .zero || a' == .succ .zero then b'
+      else if a' == b' then a'
+      else .imax a' b'
+
+def levelToJsonNorm (lparams : List Name) : Level → Json
   | .zero => Json.arr #[Json.str "zero"]
-  | .succ l => Json.arr #[Json.str "succ", levelToJson lparams l]
-  | .max a b => Json.arr #[Json.str "max", levelToJson lparams a, levelToJson lparams b]
-  | .imax a b => Json.arr #[Json.str "imax", levelToJson lparams a, levelToJson lparams b]
+  | .succ l => Json.arr #[Json.str "succ", levelToJsonNorm lparams l]
+  | .max a b => Json.arr #[Json.str "max", levelToJsonNorm lparams a, levelToJsonNorm lparams b]
+  | .imax a b => Json.arr #[Json.str "imax", levelToJsonNorm lparams a, levelToJsonNorm lparams b]
   | .param n =>
     match lparams.idxOf? n with
     | some idx => Json.arr #[Json.str "param", Json.num idx]
     | none => Json.arr #[Json.str "bad_param", Json.str n.toString]
   | .mvar _ => Json.arr #[Json.str "mvar"]
+
+def levelToJson (lparams : List Name) (l : Level) : Json :=
+  levelToJsonNorm lparams (normalizeLevel l)
 
 partial def exprToJson (env : Environment) (lparams : List Name) (e : Expr) : Json :=
   match e with
@@ -524,9 +1001,38 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
   | .defnInfo v =>
     if v.safety != .safe then
       return (#[emitReject s!"unsafe:{canonical}" "other"], some s!"unsafe:{canonical}")
+    let mut valExpr := v.value
+    let mut twinTag : Option String := none
+    if ctx.useTwins then
+      if let some (twinVal, tag) ← buildNatDirectRecTwin? canonical then
+        let twinTy ← Meta.inferType twinVal
+        let defEqOk ← Meta.isDefEq twinTy v.type
+        let resEq ← runLower do
+          if !defEqOk then
+            throwError s!"twin_statement_mismatch:{canonical}_defeq"
+          let origTyL ← lowerExpr v.type
+          let twinTyL ← lowerExpr twinTy
+          if (exprToJson env v.levelParams origTyL).compress != (exprToJson env v.levelParams twinTyL).compress then
+            throwError s!"twin_statement_mismatch:{canonical}"
+          pure twinVal
+        match resEq with
+        | .ok (tv, _) =>
+          valExpr := tv
+          twinTag := some tag
+        | .error err =>
+          return (#[emitReject err "other"], some err)
+      else
+        let (rewritten, ch) ← desugarStructEta valExpr v.type
+        if ch then
+          let twinTy ← Meta.inferType rewritten
+          let defEqOk ← Meta.isDefEq twinTy v.type
+          if defEqOk then
+            valExpr := rewritten
+            twinTag := some "struct_eta_free"
+    valExpr ← cseExpr valExpr
     let res ← runLower do
       let ty' ← lowerExpr v.type
-      let val' ← lowerExpr v.value
+      let val' ← lowerExpr valExpr
       pure (ty', val')
     match res with
     | .error err => return (#[emitReject err (classifyRejectBucket err)], some err)
@@ -549,7 +1055,7 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
         ("declared_stratum", Json.str stratum),
         ("provenance_grades", Json.arr (grades.map Json.str)),
         ("axioms", Json.arr #[]),
-        ("twin_applied", Json.null),
+        ("twin_applied", match twinTag with | some s => Json.str s | none => Json.null),
         ("ok", Json.bool true),
         ("reject_reason", Json.null),
         ("reject_bucket", Json.null),
@@ -565,6 +1071,7 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
   | .thmInfo v =>
     let mut valExpr := v.value
     let mut twinTag : Option String := none
+    let mut emitAsTransparentDef := false
     if ctx.useTwins then
       if canonical == ``eq_of_heq && v.levelParams.length == 1 then
         let u := Level.param v.levelParams.head!
@@ -591,8 +1098,49 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
         | .ok (kv, _) =>
           valExpr := kv
           twinTag := some "eq_of_heq_kfree"
+          emitAsTransparentDef := true
         | .error err =>
           return (#[emitReject err "other"], some err)
+      else if canonical == ``Nat.eq_of_beq_eq_true then
+        if let some (twinVal, tag) ← buildNatDirectRecTwin? canonical then
+          let twinTy ← Meta.inferType twinVal
+          let defEqOk ← Meta.isDefEq twinTy v.type
+          let resEq ← runLower do
+            if !defEqOk then
+              throwError "twin_statement_mismatch:Nat.eq_of_beq_eq_true_defeq"
+            let origTyL ← lowerExpr v.type
+            let twinTyL ← lowerExpr twinTy
+            if (exprToJson env v.levelParams origTyL).compress != (exprToJson env v.levelParams twinTyL).compress then
+              throwError "twin_statement_mismatch:Nat.eq_of_beq_eq_true"
+            pure twinVal
+          match resEq with
+          | .ok (tv, _) =>
+            valExpr := tv
+            twinTag := some tag
+            emitAsTransparentDef := true
+          | .error err =>
+            return (#[emitReject err "other"], some err)
+      else if isTransparentEqCombinator canonical then
+        emitAsTransparentDef := true
+        twinTag := some "eq_combinator_transparent"
+      else if canonical == `Becoming.OplaxHistory.bcRight_val_eq_of_eq then
+        if let some kfreeVal ← buildBcRightValEqKfreeVal v.type then
+          let twinTy ← Meta.inferType kfreeVal
+          let defEqOk ← Meta.isDefEq twinTy v.type
+          let resEq ← runLower do
+            if !defEqOk then
+              throwError "twin_statement_mismatch:bcRight_val_eq_of_eq_defeq"
+            let origTyL ← lowerExpr v.type
+            let twinTyL ← lowerExpr twinTy
+            if (exprToJson env v.levelParams origTyL).compress != (exprToJson env v.levelParams twinTyL).compress then
+              throwError "twin_statement_mismatch:bcRight_val_eq_of_eq"
+            pure kfreeVal
+          match resEq with
+          | .ok (kv, _) =>
+            valExpr := kv
+            twinTag := some "bcRight_val_eq_kfree"
+          | .error err =>
+            return (#[emitReject err "other"], some err)
       else if canonical == `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant ||
               canonical == `Becoming.Kernel.DissipativeOpen.cyclic_scale_pair_dissipative_invariant then
         let (rewritten, ch) ← rewriteProdRecLet v.value
@@ -610,6 +1158,15 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
             twinTag := some "prod_eta_free"
           | .error err =>
             return (#[emitReject err "other"], some err)
+      else
+        let (rewritten, ch) ← desugarStructEta valExpr v.type
+        if ch then
+          let twinTy ← Meta.inferType rewritten
+          let defEqOk ← Meta.isDefEq twinTy v.type
+          if defEqOk then
+            valExpr := rewritten
+            twinTag := some "struct_eta_free"
+    valExpr ← cseExpr valExpr
     let res ← runLower do
       let ty' ← lowerExpr v.type
       let val' ← lowerExpr valExpr
@@ -627,9 +1184,10 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
       for sdName in lst.synthOrder do
         if let some sd := lst.synthDefs.get? sdName then
           out := out.push (emitSynthDeclJson env sd)
-      out := out.push (Json.mkObj [
+      let kindStr := if emitAsTransparentDef then "def" else "thm"
+      let mut fields : List (String × Json) := [
         ("name", Json.str canonical.toString),
-        ("kind", Json.str "thm"),
+        ("kind", Json.str kindStr),
         ("module", Json.str mName.toString),
         ("is_target", Json.bool (targets.contains canonical)),
         ("declared_stratum", Json.str stratum),
@@ -645,7 +1203,10 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
         ("deps", Json.arr (canonDeps.toArray.map (Json.str ∘ Name.toString))),
         ("ty", exprToJson env v.levelParams ty'),
         ("val", exprToJson env v.levelParams val')
-      ])
+      ]
+      if emitAsTransparentDef then
+        fields := ("transparent", Json.bool true) :: fields
+      out := out.push (Json.mkObj fields)
       return (out, none)
   | _ =>
     return (#[emitReject s!"unsupported_kind:{canonical}" "other"], some s!"unsupported_kind:{canonical}")
