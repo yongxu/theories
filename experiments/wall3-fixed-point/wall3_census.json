@@ -26655,12 +26655,12 @@
     {
       "module": "DaoliL2HostBridge",
       "path": "daoli-l2/DaoliL2HostBridge.lean",
-      "sha256": "61cd18b5668f0a353ef58e95fe0a61a679f3c9657013c4f0fddbcd425d509bc7",
-      "bytes": 7355,
+      "sha256": "c2fd17e3b62280891f8ddcc0723f838ef5e65134817201c55fcc445e349b0342",
+      "bytes": 7371,
       "lines": 157,
       "imports": [
         "OperationalSpace.RealScale",
-        "FiniteProbKrylov",
+        "ProbabilityCore.FiniteProbKrylov",
         "Becoming.DescriptionComplexity",
         "DaoliGrammar"
       ],
@@ -32508,7 +32508,7 @@
     },
     {
       "from": "DaoliL2HostBridge",
-      "to": "FiniteProbKrylov"
+      "to": "ProbabilityCore.FiniteProbKrylov"
     },
     {
       "from": "DaoliL2HostBridge",
