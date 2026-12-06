@@ -1680,6 +1680,20 @@
       "receipt": "aesthetic-mirror-deepening/aesthetic-mirror-deepening-verification.json",
       "checker": "aesthetic-mirror-deepening/check_aesthetic_mirror_deepening.py",
       "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py"
+    },
+    {
+      "module": "LivingCoexistence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "seedbed-anti-capture-rotating-witness-external-loss-port-pre-asymmetry-custodial-horizon-and-staged-open-future",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "living-coexistence/LivingCoexistence.lean",
+      "receipt": "living-coexistence/living-coexistence-verification.json",
+      "checker": "living-coexistence/check_living_coexistence.py",
+      "tamper_test": "living-coexistence/test_living_coexistence_tampers.py"
     }
   ]
 }
