@@ -1680,6 +1680,34 @@
       "receipt": "batch-coordination/batch-coordination-verification.json",
       "checker": "batch-coordination/check_batch_coordination.py",
       "tamper_test": "batch-coordination/test_batch_coordination_tampers.py"
+    },
+    {
+      "module": "OrderCondensation",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-seeing-vs-counting-second-order-drive-condensation-awakening-phase-transition-and-meta-capture-boundaries",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "order-condensation/OrderCondensation.lean",
+      "receipt": "order-condensation/order-condensation-verification.json",
+      "checker": "order-condensation/check_order_condensation.py",
+      "tamper_test": "order-condensation/test_order_condensation_tampers.py"
+    },
+    {
+      "module": "IntersubjectiveScopeWidening",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-role-symmetric-public-lexicon-aesthetic-headroom-ferrying-triangulated-open-mirror-and-hypocrisy-walls",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "receipt": "intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "checker": "intersubjective-scope-widening/check_intersubjective_scope_widening.py",
+      "tamper_test": "intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py"
     }
   ]
 }

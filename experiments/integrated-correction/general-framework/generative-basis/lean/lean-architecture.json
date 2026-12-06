@@ -276,7 +276,9 @@
         "CFP9DiscreteGaugeGravity",
         "Item12ScopePhaseBoundary",
         "ProtoValenceGenesis",
-        "BatchCoordination"
+        "BatchCoordination",
+        "OrderCondensation",
+        "IntersubjectiveScopeWidening"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -344,7 +346,9 @@
         "CFP9DiscreteGaugeGravity",
         "Item12ScopePhaseBoundary",
         "ProtoValenceGenesis",
-        "BatchCoordination"
+        "BatchCoordination",
+        "OrderCondensation",
+        "IntersubjectiveScopeWidening"
       ],
       "compat_alias_modules": []
     }

@@ -654,3 +654,13 @@ roots = ["ProtoValenceGenesis"]
 name = "BatchCoordination"
 srcDir = "batch-coordination"
 roots = ["BatchCoordination"]
+
+[[lean_lib]]
+name = "OrderCondensation"
+srcDir = "order-condensation"
+roots = ["OrderCondensation"]
+
+[[lean_lib]]
+name = "IntersubjectiveScopeWidening"
+srcDir = "intersubjective-scope-widening"
+roots = ["IntersubjectiveScopeWidening"]
