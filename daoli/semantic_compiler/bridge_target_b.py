@@ -10,6 +10,7 @@ result while preserving ``NEVER_CERTIFIED_BY_FINITE_LOGS`` and any witness.
 
 from __future__ import annotations
 
+from collections import deque
 from typing import Any
 
 from .. import prc_ir
@@ -19,9 +20,15 @@ from .algebra import (
     FirewallError,
     OperatorKind,
     SemExpr,
+    Stratum,
     polarity_check_fw2,
 )
-from .situation import RelationalState, Situation, SituationBinding
+from .bridge_cgg import (
+    oracle_verify_verb_transition_op14,
+    unfolding_trajectory_to_cgg_spec,
+    verify_verb_transition_via_cgg_wasm,
+)
+from .situation import RelationalState, Situation, SituationBinding, UnfoldingState
 
 _SENTINEL = object()
 
@@ -270,12 +277,253 @@ def _build_open_future_bundle_dict(
     }
 
 
+def inspect_unfolding_couplings(situation: Situation) -> dict[str, Any]:
+    """Summarize classical vs performative/backaction couplings across ``situation.states``."""
+    classical_count = 0
+    disturbed: list[dict[str, Any]] = []
+    for st in situation.states:
+        u_st = (
+            st
+            if isinstance(st, UnfoldingState)
+            else UnfoldingState.from_relational_state(st)
+        )
+        for c in u_st.couplings:
+            if c.is_classical:
+                classical_count += 1
+            else:
+                disturbed.append({
+                    "state_id": u_st.state_id,
+                    "observer": c.observer_locus,
+                    "observed": c.observed_locus,
+                    "disturbance": dict(c.disturbance),
+                })
+    return {
+        "classical_coupling_count": classical_count,
+        "backaction_present": bool(disturbed),
+        "disturbed_couplings": disturbed,
+    }
+
+
+def situation_to_unfolding_trajectory(
+    situation: Situation,
+    *,
+    entity: str | None = None,
+    binding: SituationBinding | None = None,
+) -> dict[str, Any]:
+    """Build a finite ``Op 14`` trajectory graph and regime analysis for ``situation``."""
+    states = situation.states
+    if not states:
+        return {
+            "nodes": [],
+            "initial": "",
+            "transitions": [],
+            "viable_nodes": [],
+            "captured_basin": [],
+            "dynamical_regime": "empty_undecided",
+            "open_future": False,
+            "post_fixed_capture": False,
+        }
+    tgt_ent = (
+        binding.resolve_entity(entity or situation.quotient_entity)
+        if binding is not None
+        else (entity or situation.quotient_entity)
+    )
+    nodes = [st.state_id for st in states]
+    node_set = set(nodes)
+    initial = nodes[0]
+    transitions = [
+        [src, dst]
+        for src, _, dst in situation.state_transitions
+        if src in node_set and dst in node_set
+    ]
+    if not transitions:
+        transitions = [[initial, initial]]
+    viable_nodes = [
+        st.state_id
+        for st in states
+        if _is_live_target(st, tgt_ent, situation.ground_attr)
+    ]
+    trap_nodes = {
+        st.state_id
+        for st in states
+        if _is_trap_candidate(st, tgt_ent, situation.ground_attr)
+    }
+
+    adj: dict[str, list[str]] = {n: [] for n in nodes}
+    radj: dict[str, list[str]] = {n: [] for n in nodes}
+    for u, v in transitions:
+        adj[u].append(v)
+        radj[v].append(u)
+
+    reachable_q0: set[str] = {initial}
+    fq: deque[str] = deque([initial])
+    while fq:
+        u = fq.popleft()
+        for v in adj[u]:
+            if v not in reachable_q0:
+                reachable_q0.add(v)
+                fq.append(v)
+
+    viable_set = set(viable_nodes)
+    can_reach_viable: set[str] = set(viable_set)
+    rq: deque[str] = deque(viable_nodes)
+    while rq:
+        v = rq.popleft()
+        for u in radj[v]:
+            if u not in can_reach_viable:
+                can_reach_viable.add(u)
+                rq.append(u)
+
+    open_future = bool(viable_set) and all(n in can_reach_viable for n in reachable_q0)
+    # Closed sink component disjoint from viable_nodes reachable from initial
+    non_returning = sorted(n for n in reachable_q0 if n not in can_reach_viable)
+    closed_trap = [
+        n
+        for n in non_returning
+        if all(dst in non_returning for dst in adj[n])
+    ]
+    if open_future:
+        captured_basin: list[str] = []
+        regime = "open_future"
+    elif initial in non_returning and closed_trap:
+        captured_basin = sorted(reachable_q0)
+        regime = "post_fixed_capture"
+    elif closed_trap:
+        captured_basin = closed_trap
+        regime = "entering_capture_basin"
+    elif trap_nodes:
+        captured_basin = sorted(trap_nodes - viable_set)
+        regime = "post_fixed_capture"
+    else:
+        captured_basin = []
+        regime = "undecided"
+
+    return {
+        "nodes": nodes,
+        "initial": initial,
+        "transitions": transitions,
+        "viable_nodes": viable_nodes,
+        "captured_basin": captured_basin if regime == "post_fixed_capture" else [],
+        "trap_nodes": sorted(trap_nodes),
+        "entering_capture_basin": closed_trap if regime == "entering_capture_basin" else [],
+        "dynamical_regime": regime,
+        "open_future": open_future,
+        "post_fixed_capture": regime in ("post_fixed_capture", "entering_capture_basin"),
+    }
+
+
+def export_unfolding_correspondence(
+    expr: SemExpr,
+    situation: Situation,
+    *,
+    binding: SituationBinding | None = None,
+    verify_op14: bool = False,
+    export_lean: bool = False,
+    claim_non_disturbance: bool = False,
+) -> dict[str, Any]:
+    """Compute ``UnfoldingState`` / ``Op 14`` dynamical correspondence for ``expr`` & ``situation``."""
+    fw_ok, fw_flags = _check_fw2_flags(expr)
+    if not fw_ok:
+        return {
+            "ok": False,
+            "status": "REJECTED_FW2",
+            "dynamical_regime": "firewall2_blocked",
+            "open_future": False,
+            "post_fixed_capture": False,
+            "backaction_present": False,
+            "firewall_flags": fw_flags,
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
+    entity = (
+        binding.resolve_entity(situation.quotient_entity)
+        if binding is not None
+        else situation.quotient_entity
+    )
+    coupling_info = inspect_unfolding_couplings(situation)
+    traj_info = situation_to_unfolding_trajectory(situation, entity=entity, binding=binding)
+
+    if len(situation.states) < 2 and not coupling_info["backaction_present"]:
+        correspondence: dict[str, Any] = {
+            "ok": True,
+            "status": "SINGLETON_UNDECIDED",
+            "dynamical_regime": "singleton_undecided",
+            "open_future": traj_info["open_future"],
+            "post_fixed_capture": traj_info["post_fixed_capture"],
+            "backaction_present": False,
+            "disturbed_couplings": [],
+            "trajectory": traj_info,
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+        if not verify_op14:
+            return correspondence
+
+    u_init = (
+        situation.initial_state()
+        if isinstance(situation.initial_state(), UnfoldingState)
+        else UnfoldingState.from_relational_state(situation.initial_state())
+    )
+    # If entering_capture_basin from viable s0, verify the capture basin rooted at its entry node.
+    op14_traj: dict[str, Any] = {
+        "nodes": traj_info["nodes"],
+        "initial": traj_info["initial"],
+        "transitions": traj_info["transitions"],
+        "viable_nodes": traj_info["viable_nodes"],
+        "captured_basin": traj_info["captured_basin"],
+    }
+    if traj_info["dynamical_regime"] == "entering_capture_basin" and traj_info["entering_capture_basin"]:
+        entry = traj_info["entering_capture_basin"][0]
+        op14_traj = {
+            "nodes": traj_info["nodes"],
+            "initial": entry,
+            "transitions": traj_info["transitions"],
+            "viable_nodes": traj_info["viable_nodes"],
+            "captured_basin": traj_info["entering_capture_basin"],
+        }
+
+    stratum = expr.taint.stratum if isinstance(expr, SemExpr) else Stratum.S1
+    spec = unfolding_trajectory_to_cgg_spec(
+        u_init,
+        trajectory=op14_traj,
+        stratum=stratum,
+        claim_non_disturbance=claim_non_disturbance,
+        export_lean=export_lean,
+    )
+    oracle_res = oracle_verify_verb_transition_op14(spec)
+    op14_res = (
+        verify_verb_transition_via_cgg_wasm(spec, export_lean=export_lean)
+        if verify_op14
+        else oracle_res
+    )
+    regime = (
+        "backaction_present"
+        if coupling_info["backaction_present"]
+        else traj_info["dynamical_regime"]
+    )
+    return {
+        "ok": bool(op14_res.get("ok")),
+        "status": op14_res.get("status", oracle_res.get("status")),
+        "dynamical_regime": regime,
+        "open_future": traj_info["open_future"],
+        "post_fixed_capture": traj_info["post_fixed_capture"],
+        "backaction_present": coupling_info["backaction_present"],
+        "disturbed_couplings": coupling_info["disturbed_couplings"],
+        "open_future_branch": op14_res.get("open_future_branch"),
+        "disturbance_branch": op14_res.get("disturbance_branch"),
+        "trajectory": traj_info,
+        "op14_spec": spec,
+        "op14_result": op14_res,
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
 def export_to_target_b_claim(
     expr: SemExpr,
     situation: Situation,
     *,
     binding: SituationBinding | None = None,
     verify_lean: bool = False,
+    verify_op14: bool = False,
 ) -> dict[str, Any]:
     """Lower a finite situational claim into a ``PrcBundle`` and evaluate via ``daoli.target_b``."""
     fw_ok, fw_flags = _check_fw2_flags(expr)
@@ -323,6 +571,12 @@ def export_to_target_b_claim(
         smt_mode="off",
         verify_lean=verify_lean,
     )
+    unfolding_corr = export_unfolding_correspondence(
+        expr,
+        situation,
+        binding=binding,
+        verify_op14=verify_op14,
+    )
     return {
         "schema": schema,
         "verdict": tb_result["verdict"],
@@ -331,10 +585,14 @@ def export_to_target_b_claim(
         "taint": tb_result.get("taint", ()),
         "bundle": raw_bundle,
         "target_b_result": tb_result,
+        "unfolding_correspondence": unfolding_corr,
         "overall_certification": OVERALL_CERTIFICATION,
     }
 
 
 __all__ = [
     "export_to_target_b_claim",
+    "export_unfolding_correspondence",
+    "inspect_unfolding_couplings",
+    "situation_to_unfolding_trajectory",
 ]

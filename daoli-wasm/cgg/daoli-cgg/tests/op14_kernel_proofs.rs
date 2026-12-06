@@ -1,0 +1,545 @@
+//! Integration tests for `daoli-cgg` `Op 14` (`execute_verb_transition_cert_op`).
+//!
+//! Exercises all 4 `Seeing the Way` theorems in frozen `daoli-kernel`, cyclic `QNode.rec`
+//! termination, `CGGClosed` capture basins, backaction rejection, coupled-locus rejection,
+//! pre-kernel gate ordering (Syntax -> FW2 -> Rule 2 -> Wall 4 -> `[U]`), and Lean 4 export.
+
+use daoli_cgg::json::{self, Value};
+use daoli_cgg::{execute_json_op, unfolding_cert};
+
+fn op14(payload: &Value) -> Value {
+    let raw = json::stringify(payload);
+    let out = execute_json_op(14, raw.as_bytes());
+    json::parse(core::str::from_utf8(&out).unwrap()).unwrap()
+}
+
+fn op14_raw(raw: &str) -> Value {
+    let out = execute_json_op(14, raw.as_bytes());
+    json::parse(core::str::from_utf8(&out).unwrap()).unwrap()
+}
+
+fn err_codes(resp: &Value) -> Vec<String> {
+    resp.get("error_codes")
+        .and_then(|v| v.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|x| x.as_str().map(String::from))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn theorem_by_name<'a>(resp: &'a Value, name: &str) -> &'a Value {
+    resp.get("theorems")
+        .and_then(|v| v.as_array())
+        .expect("theorems array")
+        .iter()
+        .find(|t| t.str("name") == Some(name))
+        .unwrap_or_else(|| panic!("missing theorem {name} in {resp:?}"))
+}
+
+fn base_bundle_json() -> Value {
+    json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "lean_anchors": ["Becoming.Kernel.Modal"],
+            "unmapped_slots": [],
+            "export_lean": false,
+            "claim_non_disturbance": true,
+            "theorem_targets": [
+                "thm_unfolding_step",
+                "thm_uncoupled_invariance",
+                "thm_conditional_non_disturbance",
+                "thm_open_future_or_capture"
+            ],
+            "loci": [
+                {"id": "tgt", "kind": "entity", "attrs": {"pos": "1/2", "open": true}, "allowed": ["act"], "blocked": []},
+                {"id": "obs", "kind": "observer", "attrs": {}, "allowed": [], "blocked": []},
+                {"id": "unrelated", "kind": "entity", "attrs": {"stable": true}, "allowed": [], "blocked": []}
+            ],
+            "couplings": [
+                {"observer": "obs", "observed": "tgt", "fiber_map": [["open", true]], "disturbance": []}
+            ],
+            "unfolding_step": {
+                "verb": "开",
+                "preconditions_hold": true,
+                "mutated_loci": ["tgt"],
+                "observed_locus": "unrelated",
+                "expected_step_admissible": true
+            },
+            "trajectory": {
+                "nodes": ["q0", "q1", "q2"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q2"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": []
+            }
+        }"#,
+    )
+    .unwrap()
+}
+
+#[test]
+fn op14_verifies_all_four_theorems_cyclic_open_future_and_lean4_export() {
+    // Add cyclic edge q1 -> q0 and an unreachable isolated node q_island.
+    let bundle = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "lean_anchors": ["Becoming.Kernel.Modal", "OperationalSpace"],
+            "unmapped_slots": [],
+            "claim_non_disturbance": true,
+            "loci": [
+                {"id": "tgt", "attrs": {"ratio": "3/4"}},
+                {"id": "unrelated", "attrs": {"k": true}}
+            ],
+            "couplings": [
+                {"observer": "obs", "observed": "tgt", "fiber_map": [["k", true]], "disturbance": []}
+            ],
+            "unfolding_step": {
+                "preconditions_hold": true,
+                "mutated_loci": ["tgt"],
+                "observed_locus": "unrelated",
+                "expected_step_admissible": true
+            },
+            "trajectory": {
+                "nodes": ["q0", "q1", "q2", "q_island"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q0"], ["q1", "q2"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": []
+            }
+        }"#,
+    )
+    .unwrap();
+
+    let resp = op14(&bundle);
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{resp:?}");
+    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.str("schema_version"), Some("cgg-wall3-v1"));
+    assert_eq!(
+        resp.str("overall_certification"),
+        Some("NEVER_CERTIFIED_BY_FINITE_LOGS")
+    );
+    assert_eq!(resp.str("open_future_branch"), Some("open_future"));
+    assert_eq!(resp.str("disturbance_branch"), Some("zero_disturbance"));
+    assert_eq!(resp.str("kernel_stratum"), Some("S1"));
+    assert!(resp.get("lean4").is_none(), "lean4 only emitted on export_lean: true");
+
+    let t1 = theorem_by_name(&resp, "thm_unfolding_step");
+    assert_eq!(t1.str("branch"), Some("admissible"));
+    assert_eq!(t1.str("kernel_stratum"), Some("S1"));
+    assert!(t1.get("root_id").and_then(|v| v.as_u64()).unwrap() >= 100);
+    assert!(t1.get("dcert_len").and_then(|v| v.as_u64()).unwrap() > 40);
+    assert_eq!(t1.str("sha256").map(|s| s.len()), Some(64));
+
+    let t2 = theorem_by_name(&resp, "thm_uncoupled_invariance");
+    assert_eq!(t2.str("branch"), Some("uncoupled_invariant"));
+    assert_eq!(t2.str("becoming_anchor"), Some("OperationalSpace"));
+
+    let t3 = theorem_by_name(&resp, "thm_conditional_non_disturbance");
+    assert_eq!(t3.str("branch"), Some("zero_disturbance"));
+    assert_eq!(t3.str("becoming_anchor"), Some("OperationalSpace"));
+
+    let t4 = theorem_by_name(&resp, "thm_open_future_or_capture");
+    assert_eq!(t4.str("branch"), Some("open_future"));
+    assert_eq!(t4.str("becoming_anchor"), Some("ConstructiveSynthesis"));
+
+    // Envelope `{"bundle": ..., "export_lean": true}` preserves hashes and emits Lean 4 text.
+    let wrapped = Value::object(&[
+        ("bundle", bundle.clone()),
+        ("export_lean", Value::Bool(true)),
+    ]);
+    let w = unfolding_cert::execute_verb_transition_cert_op(&wrapped);
+    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("sha256"), resp.str("sha256"));
+    let lean4 = w.str("lean4").expect("top-level lean4 export");
+    assert!(lean4.contains("DaoliKernelExport"));
+    assert!(lean4.contains("#print axioms thm_open_future_or_capture"));
+    assert!(lean4.contains("QNode"));
+
+    // Verify S2 and anchor-free S3 also verify at their respective kernel strata.
+    let mut s2 = base_bundle_json();
+    s2.insert("stratum", Value::from("S2"));
+    let r2 = op14(&s2);
+    assert_eq!(r2.str("status"), Some("KERNEL_VERIFIED"), "{r2:?}");
+    assert_eq!(r2.str("kernel_stratum"), Some("S2"));
+
+    let mut s3 = base_bundle_json();
+    s3.insert("stratum", Value::from("S3"));
+    s3.insert("lean_anchors", Value::Array(Vec::new()));
+    let r3 = op14(&s3);
+    assert_eq!(r3.str("status"), Some("KERNEL_VERIFIED"), "{r3:?}");
+    assert_eq!(r3.str("kernel_stratum"), Some("S3"));
+}
+
+#[test]
+fn op14_certifies_closed_post_fixed_capture_and_rejects_invalid_basins() {
+    // Explicit closed capture basin disjoint from Viable (自盲吸锁).
+    let capture = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_open_future_or_capture"],
+            "trajectory": {
+                "nodes": ["q0", "q1", "q2"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q0"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": ["q0", "q1"]
+            }
+        }"#,
+    )
+    .unwrap();
+    let resp = op14(&capture);
+    assert_eq!(resp.str("status"), Some("KERNEL_VERIFIED"), "{resp:?}");
+    assert_eq!(resp.str("open_future_branch"), Some("post_fixed_capture"));
+    let t4 = theorem_by_name(&resp, "thm_open_future_or_capture");
+    assert_eq!(t4.str("branch"), Some("post_fixed_capture"));
+    assert_eq!(t4.str("becoming_anchor"), Some("Becoming.Kernel.Modal"));
+
+    // Implicit capture when captured_basin=[] and q0 cannot reach any viable node.
+    let implicit_capture = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_open_future_or_capture"],
+            "trajectory": {
+                "nodes": ["q0", "q1", "q_viable"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q0"], ["q_viable", "q_viable"]],
+                "viable_nodes": ["q_viable"],
+                "captured_basin": []
+            }
+        }"#,
+    )
+    .unwrap();
+    let ic = op14(&implicit_capture);
+    assert_eq!(ic.str("status"), Some("KERNEL_VERIFIED"), "{ic:?}");
+    assert_eq!(ic.str("open_future_branch"), Some("post_fixed_capture"));
+
+    // Invalid explicit basin (leaks from q1 to viable q2): rejected.
+    let leaky = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_open_future_or_capture"],
+            "trajectory": {
+                "nodes": ["q0", "q1", "q2"],
+                "initial": "q0",
+                "transitions": [["q0", "q1"], ["q1", "q2"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": ["q0", "q1"]
+            }
+        }"#,
+    )
+    .unwrap();
+    let lk = op14(&leaky);
+    assert_eq!(lk.get("ok").and_then(|v| v.as_bool()), Some(false), "{lk:?}");
+    assert_eq!(lk.str("status"), Some("KERNEL_REJECTED"));
+    assert_eq!(err_codes(&lk), vec![String::from("E-CGG-TRAJECTORY-REJECTED")]);
+
+    // Mixed graph: q0 can reach viable q2 OR dead-end trap q_trap -> neither open_future nor q0 capture.
+    let mixed = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_open_future_or_capture"],
+            "trajectory": {
+                "nodes": ["q0", "q_trap", "q2"],
+                "initial": "q0",
+                "transitions": [["q0", "q_trap"], ["q0", "q2"], ["q_trap", "q_trap"], ["q2", "q2"]],
+                "viable_nodes": ["q2"],
+                "captured_basin": []
+            }
+        }"#,
+    )
+    .unwrap();
+    let mx = op14(&mixed);
+    assert_eq!(mx.str("status"), Some("KERNEL_REJECTED"), "{mx:?}");
+    assert_eq!(err_codes(&mx), vec![String::from("E-CGG-TRAJECTORY-REJECTED")]);
+
+    // Edge cases: 0-edge and 1-edge graphs (exercise `allows_large_elim = true` on `Trans`/`Viable`) + export_lean.
+    for (nodes, trans, viable, expected_branch) in [
+        (r#"["q0"]"#, "[]", r#"["q0"]"#, "open_future"),
+        (r#"["q0","q1"]"#, r#"[["q0","q1"]]"#, r#"["q1"]"#, "open_future"),
+        (r#"["q0"]"#, "[]", "[]", "post_fixed_capture"),
+        (r#"["q0"]"#, r#"[["q0","q0"]]"#, "[]", "post_fixed_capture"),
+    ] {
+        let edge_case = json::parse(&format!(
+            r#"{{
+                "schema_version": "cgg-wall3-v1",
+                "stratum": "S1",
+                "export_lean": true,
+                "theorem_targets": ["thm_open_future_or_capture"],
+                "trajectory": {{
+                    "nodes": {nodes},
+                    "initial": "q0",
+                    "transitions": {trans},
+                    "viable_nodes": {viable},
+                    "captured_basin": []
+                }}
+            }}"#
+        ))
+        .unwrap();
+        let ec = op14(&edge_case);
+        assert_eq!(ec.str("status"), Some("KERNEL_VERIFIED"), "{nodes}/{trans}: {ec:?}");
+        assert_eq!(ec.str("open_future_branch"), Some(expected_branch));
+        assert!(ec.str("lean4").is_some());
+    }
+}
+
+#[test]
+fn op14_conditional_non_disturbance_backaction_rejection_and_witness() {
+    // Non-empty disturbance + claim_non_disturbance: true => REJECTED_BACKACTION_PRESENT + kernel refutation.
+    let bad_claim = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "claim_non_disturbance": true,
+            "theorem_targets": ["thm_conditional_non_disturbance"],
+            "loci": [{"id": "tgt"}],
+            "couplings": [
+                {"observer": "obs", "observed": "tgt", "fiber_map": [["read", true]], "disturbance": [["delta", "-1/3"]]}
+            ]
+        }"#,
+    )
+    .unwrap();
+    let rej = op14(&bad_claim);
+    assert_eq!(rej.get("ok").and_then(|v| v.as_bool()), Some(false), "{rej:?}");
+    assert_eq!(rej.str("status"), Some("REJECTED_BACKACTION_PRESENT"));
+    assert_eq!(rej.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    assert_eq!(err_codes(&rej), vec![String::from("E-CGG-BACKACTION")]);
+    let wit = rej.get("refutation_witness").expect("refutation witness");
+    assert_eq!(wit.str("branch"), Some("backaction_refuted"));
+    assert_eq!(wit.str("sha256").map(|s| s.len()), Some(64));
+
+    // Non-empty disturbance + claim_non_disturbance: false => certified performative_backaction + lean4.
+    let mut honest = bad_claim;
+    honest.insert("claim_non_disturbance", Value::Bool(false));
+    honest.insert("export_lean", Value::Bool(true));
+    let ok = op14(&honest);
+    assert_eq!(ok.get("ok").and_then(|v| v.as_bool()), Some(true), "{ok:?}");
+    assert_eq!(ok.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(ok.str("disturbance_branch"), Some("performative_backaction"));
+    let t3 = theorem_by_name(&ok, "thm_conditional_non_disturbance");
+    assert_eq!(t3.str("branch"), Some("performative_backaction"));
+    assert!(t3.str("lean4").is_some());
+}
+
+#[test]
+fn op14_coupled_locus_and_precondition_obstruction() {
+    // Direct overlap: observed_locus in mutated_loci -> REJECTED_COUPLED_LOCUS
+    let overlap = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_uncoupled_invariance"],
+            "loci": [{"id": "tgt"}],
+            "unfolding_step": {
+                "mutated_loci": ["tgt"],
+                "observed_locus": "tgt"
+            }
+        }"#,
+    )
+    .unwrap();
+    let r1 = op14(&overlap);
+    assert_eq!(r1.str("status"), Some("REJECTED_COUPLED_LOCUS"), "{r1:?}");
+    assert_eq!(err_codes(&r1), vec![String::from("E-CGG-COUPLED-LOCUS")]);
+
+    // Causal coupling path: tgt -> mid -> obs_locus -> REJECTED_COUPLED_LOCUS
+    let causal = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_uncoupled_invariance"],
+            "loci": [{"id": "tgt"}, {"id": "mid"}, {"id": "obs_locus"}],
+            "unfolding_step": {
+                "mutated_loci": ["tgt"],
+                "observed_locus": "obs_locus",
+                "causal_edges": [["tgt", "mid"], ["mid", "obs_locus"]]
+            }
+        }"#,
+    )
+    .unwrap();
+    let r2 = op14(&causal);
+    assert_eq!(r2.str("status"), Some("REJECTED_COUPLED_LOCUS"), "{r2:?}");
+
+    // Disturbing coupling links tgt <-> obs_locus -> REJECTED_COUPLED_LOCUS
+    let disturbing_coupling = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_uncoupled_invariance"],
+            "loci": [{"id": "tgt"}, {"id": "obs_locus"}],
+            "couplings": [
+                {"observer": "obs_locus", "observed": "tgt", "disturbance": [["kick", 1]]}
+            ],
+            "unfolding_step": {
+                "mutated_loci": ["tgt"],
+                "observed_locus": "obs_locus"
+            }
+        }"#,
+    )
+    .unwrap();
+    let r3 = op14(&disturbing_coupling);
+    assert_eq!(r3.str("status"), Some("REJECTED_COUPLED_LOCUS"), "{r3:?}");
+
+    // Precondition blocked, expected_step_admissible: false => precondition_blocked verified + lean4
+    let blocked_honest = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "export_lean": true,
+            "theorem_targets": ["thm_unfolding_step"],
+            "loci": [{"id": "tgt"}],
+            "unfolding_step": {
+                "preconditions_hold": false,
+                "expected_step_admissible": false
+            }
+        }"#,
+    )
+    .unwrap();
+    let bh = op14(&blocked_honest);
+    assert_eq!(bh.str("status"), Some("KERNEL_VERIFIED"), "{bh:?}");
+    let t1_bh = theorem_by_name(&bh, "thm_unfolding_step");
+    assert_eq!(t1_bh.str("branch"), Some("precondition_blocked"));
+    assert!(t1_bh.str("lean4").is_some());
+
+    // Precondition blocked while expecting admissible => KERNEL_REJECTED
+    let blocked_claim = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "theorem_targets": ["thm_unfolding_step"],
+            "loci": [{"id": "tgt"}],
+            "unfolding_step": {
+                "preconditions_hold": false,
+                "expected_step_admissible": true
+            }
+        }"#,
+    )
+    .unwrap();
+    let bc = op14(&blocked_claim);
+    assert_eq!(bc.str("status"), Some("KERNEL_REJECTED"), "{bc:?}");
+    assert_eq!(err_codes(&bc), vec![String::from("E-CGG-PRECONDITION-BLOCKED")]);
+}
+
+#[test]
+fn op14_pre_kernel_gates_and_wall4_bounds() {
+    // Gate 1: Syntax & exact rationals (floats & div-by-zero rejected)
+    let bad_float = op14_raw(
+        r#"{"schema_version":"cgg-wall3-v1","stratum":"S1","loci":[{"id":"a","attrs":{"x":0.5}}]}"#,
+    );
+    assert_eq!(
+        bad_float.get("error").and_then(|e| e.str("code")),
+        Some("E-CGG-SYNTAX")
+    );
+    let bad_rat = op14_raw(
+        r#"{"schema_version":"cgg-wall3-v1","stratum":"S1","loci":[{"id":"a","attrs":{"x":"1/0"}}]}"#,
+    );
+    assert_eq!(
+        bad_rat.get("error").and_then(|e| e.str("code")),
+        Some("E-CGG-SYNTAX")
+    );
+
+    // Gate 2: Firewall 2 runs before Rule 2 & Wall 4 (`S3`/`U` + `lean_anchors`).
+    for st in ["S3", "U"] {
+        let fw2 = json::parse(&format!(
+            r#"{{
+                "schema_version": "cgg-wall3-v1",
+                "stratum": "{st}",
+                "lean_anchors": ["Becoming.Kernel.Modal"],
+                "unmapped_slots": ["依然未知"],
+                "unbounded": true
+            }}"#
+        ))
+        .unwrap();
+        let r = op14(&fw2);
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(false), "{r:?}");
+        assert_eq!(r.str("status"), Some("REJECTED_FW2"));
+        assert_eq!(err_codes(&r), vec![String::from("E-CGG-FW2-SMUGGLE")]);
+    }
+
+    // Gate 3: Rule 2 (`依然未知` / `unmapped_yet` / `UNMAPPED_YET`) runs before Wall 4.
+    let rule2 = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "unmapped_slots": [],
+            "unbounded": true,
+            "loci": [{"id": "x", "attrs": {"glyph": "依然未知"}}]
+        }"#,
+    )
+    .unwrap();
+    let r2 = op14(&rule2);
+    assert_eq!(r2.get("ok").and_then(|v| v.as_bool()), Some(true), "{r2:?}");
+    assert_eq!(r2.str("status"), Some("UNDECIDED_UNMAPPED_YET"));
+    assert_eq!(r2.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+
+    // Gate 4: Wall 4 undecidability boundary (`unbounded`, `quantifier: "unbounded"`, >64 nodes, >128 couplings, >256 edges).
+    for wall_case in [
+        r#"{"schema_version":"cgg-wall3-v1","stratum":"S1","unbounded":true}"#.to_string(),
+        r#"{"schema_version":"cgg-wall3-v1","stratum":"S1","quantifier":"unbounded"}"#.to_string(),
+        format!(
+            r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","theorem_targets":["thm_unfolding_step"],"loci":[{}]}}"#,
+            (0..65)
+                .map(|i| format!(r#"{{"id":"L{i}"}}"#))
+                .collect::<Vec<_>>()
+                .join(",")
+        ),
+        format!(
+            r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","theorem_targets":["thm_unfolding_step"],"couplings":[{}]}}"#,
+            (0..129)
+                .map(|i| format!(r#"{{"observer":"o{i}","observed":"t"}}"#))
+                .collect::<Vec<_>>()
+                .join(",")
+        ),
+        format!(
+            r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","theorem_targets":["thm_open_future_or_capture"],"trajectory":{{"nodes":["q0"],"initial":"q0","transitions":[{}],"viable_nodes":["q0"]}}}}"#,
+            (0..257)
+                .map(|_| r#"["q0","q0"]"#)
+                .collect::<Vec<_>>()
+                .join(",")
+        ),
+    ] {
+        let rw = op14_raw(&wall_case);
+        assert_eq!(rw.get("ok").and_then(|v| v.as_bool()), Some(false), "{rw:?}");
+        assert_eq!(rw.str("status"), Some("WALL_UNDECIDABLE_DELEGATE"));
+        assert_eq!(rw.str("delegate_to"), Some("host_lean_only"));
+        assert_eq!(rw.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    }
+
+    // Exact boundary (64 nodes) succeeds cleanly in `daoli-kernel`!
+    let bound_64 = format!(
+        r#"{{"schema_version":"cgg-wall3-v1","stratum":"S1","theorem_targets":["thm_open_future_or_capture"],"trajectory":{{"nodes":[{}],"initial":"n0","transitions":[{}],"viable_nodes":["n63"]}}}}"#,
+        (0..64)
+            .map(|i| format!(r#""n{i}""#))
+            .collect::<Vec<_>>()
+            .join(","),
+        (0..63)
+            .map(|i| format!(r#"["n{i}","n{}"]"#, i + 1))
+            .chain(core::iter::once(String::from(r#"["n63","n63"]"#)))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let r64 = op14_raw(&bound_64);
+    assert_eq!(r64.str("status"), Some("KERNEL_VERIFIED"), "{r64:?}");
+    assert_eq!(r64.str("open_future_branch"), Some("open_future"));
+
+    // Gate 5: Isolated Reading `[U]` without anchors -> REJECTED_READING_U
+    let u = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "U",
+            "lean_anchors": []
+        }"#,
+    )
+    .unwrap();
+    let ru = op14(&u);
+    assert_eq!(ru.get("ok").and_then(|v| v.as_bool()), Some(false), "{ru:?}");
+    assert_eq!(ru.str("status"), Some("REJECTED_READING_U"));
+    assert_eq!(err_codes(&ru), vec![String::from("E-CGG-FW2-TAINT")]);
+}

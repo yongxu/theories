@@ -59,12 +59,16 @@ from .semantic_compiler.bridge_cgg import (
     _build_verb_schema_spec,
     expr_to_cgg_wire,
     operator_to_combinator,
+    oracle_verify_verb_transition_op14,
+    unfolding_trajectory_to_cgg_spec,
     verify_expr_via_cgg_wasm,
     verify_verb_schema_via_cgg_wasm,
+    verify_verb_transition_via_cgg_wasm,
 )
 from .semantic_compiler.evaluator import define_verb_from_chinese
 from .semantic_compiler.lexicon import LEXICON
 from .semantic_compiler.parser import ParseResult, compile_chinese_sentence, render_natural_zh
+from .semantic_compiler.situation import Coupling, Locus, UnfoldingState
 from .semantic_compiler.verb_schemas import (
     VerbRegistry,
     VerbSchema,
@@ -725,7 +729,7 @@ def render_hover_markdown(
     lines.append(f"- Clause structure: `{result.clause_structure}`")
     lines.append("")
 
-    # 5. Op 14 unfolding theorem summary slot (ready for v7b live data)
+    # 5. Op 14 unfolding theorem summary (live WASM result when cached, else Python oracle preview)
     lines.append("**5 · Op 14 unfolding theorems**")
     if sent.op14_summary is not None:
         lines.append(
@@ -733,13 +737,64 @@ def render_hover_markdown(
             f"(sha256 `{sent.op14_summary.get('sha256')}`, "
             f"dcert_len `{sent.op14_summary.get('dcert_len')}`)"
         )
+        if sent.op14_summary.get("open_future_branch") is not None:
+            lines.append(
+                f"- Op 14 branches: `open_future_branch={sent.op14_summary.get('open_future_branch')}`, "
+                f"`disturbance_branch={sent.op14_summary.get('disturbance_branch')}`"
+            )
         for thm_name in _OP14_THEOREM_TARGETS:
             thm_val = sent.op14_summary.get(thm_name)
             if thm_val is not None:
                 lines.append(f"  - `{thm_name}`: `{thm_val}`")
     else:
-        targets = ", ".join(f"`{t}`" for t in _OP14_THEOREM_TARGETS)
-        lines.append(f"- Op 14 slot: awaiting live `Op 14` verification (targets: {targets})")
+        preview_oracle: dict[str, Any] | None = None
+        if schema is not None or node.kind in (
+            OperatorKind.VERB_ACTION,
+            OperatorKind.OBSERVE,
+            OperatorKind.DO_INTERVENE,
+            OperatorKind.FIXPOINT,
+            OperatorKind.PERSPECTIVE,
+        ):
+            preview_loci = (("agent", Locus("agent")), ("target", Locus("target")))
+            preview_couplings = (
+                (Coupling("agent", "target", (("observed", True),), ()),)
+                if node.kind in (OperatorKind.OBSERVE, OperatorKind.PERSPECTIVE)
+                else ()
+            )
+            preview_state = UnfoldingState(
+                state_id="hover_q0",
+                loci=preview_loci,
+                couplings=preview_couplings,
+            )
+            preview_unmapped = [
+                g
+                for g in result.unmapped_glyphs
+                if not (sent.defined_schema is not None and g == sent.defined_schema.name)
+            ]
+            try:
+                preview_spec = unfolding_trajectory_to_cgg_spec(
+                    preview_state,
+                    verb_schema=schema,
+                    stratum=root_stratum,
+                    unmapped_slots=preview_unmapped,
+                )
+                preview_oracle = oracle_verify_verb_transition_op14(preview_spec)
+            except (FirewallError, TypeError, ValueError):
+                preview_oracle = None
+        if preview_oracle is not None:
+            lines.append(
+                f"- Op 14 oracle preview: `{preview_oracle.get('status')}` "
+                f"(open_future=`{preview_oracle.get('open_future_branch')}`, "
+                f"disturbance=`{preview_oracle.get('disturbance_branch')}`)"
+            )
+            for thm in preview_oracle.get("theorems") or ():
+                lines.append(
+                    f"  - `{thm.get('name')}`: `{thm.get('branch')}` "
+                    f"(anchor `{thm.get('becoming_anchor')}`)"
+                )
+        else:
+            targets = ", ".join(f"`{t}`" for t in _OP14_THEOREM_TARGETS)
+            lines.append(f"- Op 14 slot: awaiting live `Op 14` verification (targets: {targets})")
     return "\n".join(lines)
 
 
@@ -1059,6 +1114,7 @@ class DaoliLspServer:
             verb: str | None = None,
             op12: dict[str, Any] | None = None,
             op13: dict[str, Any] | None = None,
+            op14: dict[str, Any] | None = None,
         ) -> dict[str, Any]:
             return _json_safe_value(
                 {
@@ -1079,9 +1135,113 @@ class DaoliLspServer:
                     "unmapped_slots": unmapped_slots if unmapped_slots is not None else [],
                     "op12": op12,
                     "op13": op13,
-                    "op14": None,
+                    "op14": op14,
                 }
             )
+
+        def _run_op14(
+            target_sent: SentenceAnalysis,
+            target_schema: VerbSchema | None,
+            target_stratum: Stratum,
+        ) -> dict[str, Any]:
+            unmapped_body = (
+                [
+                    g
+                    for g in target_sent.result.unmapped_glyphs
+                    if not (target_sent.defined_schema is not None and g == target_sent.defined_schema.name)
+                ]
+                if target_sent.result is not None
+                else []
+            )
+            raw_loci = params.get("loci")
+            if isinstance(raw_loci, list) and raw_loci:
+                u_loci = tuple(
+                    (
+                        str(item.get("id") or item.get("locus_id") or f"l_{idx}"),
+                        Locus(
+                            locus_id=str(item.get("id") or item.get("locus_id") or f"l_{idx}"),
+                            kind=str(item.get("kind") or "entity"),
+                            allowed_transitions=tuple(str(a) for a in (item.get("allowed") or ())),
+                            blocked_transitions=tuple(str(b) for b in (item.get("blocked") or ())),
+                        ),
+                    )
+                    for idx, item in enumerate(raw_loci)
+                    if isinstance(item, dict)
+                )
+            else:
+                u_loci = (("agent", Locus("agent")), ("target", Locus("target")))
+            raw_couplings = params.get("couplings")
+            if isinstance(raw_couplings, list):
+                u_couplings = tuple(
+                    Coupling(
+                        observer_locus=str(c.get("observer") or c.get("observer_locus") or "agent"),
+                        observed_locus=str(c.get("observed") or c.get("observed_locus") or "target"),
+                        fiber_map=tuple(
+                            c.get("fiber_map").items()
+                            if isinstance(c.get("fiber_map"), dict)
+                            else tuple((str(k), v) for k, v in (c.get("fiber_map") or ()))
+                        ),
+                        disturbance=tuple(
+                            c.get("disturbance").items()
+                            if isinstance(c.get("disturbance"), dict)
+                            else tuple((str(k), v) for k, v in (c.get("disturbance") or ()))
+                        ),
+                    )
+                    for c in raw_couplings
+                    if isinstance(c, dict)
+                )
+            else:
+                dist_tuple = (
+                    tuple((dk, True) for dk in target_schema.disturbance_keys)
+                    if target_schema is not None and getattr(target_schema, "disturbance_keys", ())
+                    else ()
+                )
+                u_couplings = (Coupling("agent", "target", (("observed", True),), dist_tuple),)
+
+            u_state = UnfoldingState(state_id="lsp_q0", loci=u_loci, couplings=u_couplings)
+            spec_kwargs: dict[str, Any] = {
+                "verb_schema": target_schema,
+                "stratum": target_stratum,
+                "claim_non_disturbance": bool(params.get("claim_non_disturbance", False)),
+                "unmapped_slots": unmapped_body,
+                "unbounded": bool(params.get("unbounded", False)),
+                "quantifier": params.get("quantifier"),
+                "export_lean": export_lean,
+            }
+            if isinstance(params.get("trajectory"), dict):
+                spec_kwargs["trajectory"] = params["trajectory"]
+            if isinstance(params.get("unfolding_step"), dict):
+                spec_kwargs["unfolding_step"] = params["unfolding_step"]
+            if isinstance(params.get("theorem_targets"), list):
+                spec_kwargs["theorem_targets"] = params["theorem_targets"]
+            op14_spec = unfolding_trajectory_to_cgg_spec(u_state, **spec_kwargs)
+            op14_res = verify_verb_transition_via_cgg_wasm(op14_spec, export_lean=export_lean)
+            summary: dict[str, Any] = {
+                "status": op14_res.get("status", "UNKNOWN"),
+                "sha256": op14_res.get("sha256"),
+                "dcert_len": op14_res.get("dcert_len"),
+                "open_future_branch": op14_res.get("open_future_branch"),
+                "disturbance_branch": op14_res.get("disturbance_branch"),
+            }
+            for thm in op14_res.get("theorems") or ():
+                if isinstance(thm, dict) and thm.get("name"):
+                    summary[str(thm["name"])] = f"{thm.get('branch')} ({thm.get('becoming_anchor')})"
+            target_sent.op14_summary = summary
+            return op14_res
+
+        has_op14_payload = any(
+            k in params
+            for k in (
+                "trajectory",
+                "unfolding_step",
+                "loci",
+                "couplings",
+                "claim_non_disturbance",
+                "unbounded",
+                "quantifier",
+            )
+        ) or params.get("op") == 14
+        verify_op14_flag = bool(params.get("verify_op14", True))
 
         if doc is None or analysis is None:
             return _base_verdict(
@@ -1199,19 +1359,58 @@ class DaoliLspServer:
                 stratum=schema_stratum,
                 export_lean=export_lean,
             )
+            op14_res: dict[str, Any] | None = None
+            if op13_res.get("status") == "KERNEL_VERIFIED" and verify_op14_flag:
+                op14_res = _run_op14(sent, sent.defined_schema, schema_stratum)
+            eff_ok = bool(op13_res.get("ok")) and (op14_res is None or bool(op14_res.get("ok")))
+            op14_unverified = op14_res is not None and (
+                not op14_res.get("ok") or not op14_res.get("kernel_verified")
+            )
+            eff_status = (
+                str(op14_res.get("status", "UNKNOWN"))
+                if op14_unverified
+                else str(op13_res.get("status", "UNKNOWN"))
+            )
+            eff_kv = bool(op13_res.get("kernel_verified")) and (
+                op14_res is None or bool(op14_res.get("kernel_verified"))
+            )
+            eff_err_codes = (
+                list(op14_res.get("error_codes") or [])
+                if op14_unverified
+                else list(op13_res.get("error_codes") or [])
+            )
+            eff_unmapped_slots = list(
+                dict.fromkeys([
+                    *(str(s) for s in (op13_res.get("unmapped_slots") or ())),
+                    *(
+                        str(s)
+                        for s in (
+                            (op14_res.get("unmapped_slots") or ())
+                            if op14_res is not None
+                            else ()
+                        )
+                    ),
+                ])
+            )
+            use_op14_top = params.get("op") == 14 and op14_res is not None
             return _base_verdict(
-                ok=bool(op13_res.get("ok")),
-                status=str(op13_res.get("status", "UNKNOWN")),
-                kernel_verified=bool(op13_res.get("kernel_verified")),
-                op=13,
+                ok=eff_ok,
+                status=eff_status,
+                kernel_verified=eff_kv,
+                op=14 if use_op14_top else 13,
                 sentence=sent.text,
-                sha256=op13_res.get("sha256"),
-                dcert_len=op13_res.get("dcert_len"),
-                lean4=op13_res.get("lean4"),
-                error_codes=list(op13_res.get("error_codes") or []),
-                unmapped_slots=list(op13_res.get("unmapped_slots") or []),
+                sha256=(op14_res.get("sha256") if use_op14_top else op13_res.get("sha256")),
+                dcert_len=(op14_res.get("dcert_len") if use_op14_top else op13_res.get("dcert_len")),
+                lean4=(
+                    op14_res.get("lean4")
+                    if use_op14_top
+                    else (op13_res.get("lean4") or (op14_res.get("lean4") if op14_res else None))
+                ),
+                error_codes=eff_err_codes,
+                unmapped_slots=eff_unmapped_slots,
                 verb=sent.defined_schema.name,
                 op13=op13_res,
+                op14=op14_res,
             )
 
         # Case 2: Compilation produced no expression (FirewallError / empty / syntax error)
@@ -1284,20 +1483,81 @@ class DaoliLspServer:
                 stratum=schema_stratum,
                 export_lean=export_lean,
             )
+            op14_res: dict[str, Any] | None = None
+            if op13_res.get("status") == "KERNEL_VERIFIED" and verify_op14_flag:
+                op14_res = _run_op14(sent, schema, schema_stratum)
+            eff_ok = bool(op13_res.get("ok")) and (op14_res is None or bool(op14_res.get("ok")))
+            op14_unverified = op14_res is not None and (
+                not op14_res.get("ok") or not op14_res.get("kernel_verified")
+            )
+            eff_status = (
+                str(op14_res.get("status", "UNKNOWN"))
+                if op14_unverified
+                else str(op13_res.get("status", "UNKNOWN"))
+            )
+            eff_kv = bool(op13_res.get("kernel_verified")) and (
+                op14_res is None or bool(op14_res.get("kernel_verified"))
+            )
+            eff_err_codes = (
+                list(op14_res.get("error_codes") or [])
+                if op14_unverified
+                else list(op13_res.get("error_codes") or [])
+            )
+            eff_unmapped_slots = list(
+                dict.fromkeys([
+                    *(str(s) for s in (op13_res.get("unmapped_slots") or ())),
+                    *(
+                        str(s)
+                        for s in (
+                            (op14_res.get("unmapped_slots") or ())
+                            if op14_res is not None
+                            else ()
+                        )
+                    ),
+                ])
+            )
+            use_op14_top = params.get("op") == 14 and op14_res is not None
             return _base_verdict(
-                ok=bool(op13_res.get("ok")),
-                status=str(op13_res.get("status", "UNKNOWN")),
-                kernel_verified=bool(op13_res.get("kernel_verified")),
-                op=13,
+                ok=eff_ok,
+                status=eff_status,
+                kernel_verified=eff_kv,
+                op=14 if use_op14_top else 13,
                 sentence=sent.text,
-                sha256=op13_res.get("sha256"),
-                dcert_len=op13_res.get("dcert_len"),
-                lean4=op13_res.get("lean4"),
-                error_codes=list(op13_res.get("error_codes") or []),
-                unmapped_slots=list(op13_res.get("unmapped_slots") or []),
+                sha256=(op14_res.get("sha256") if use_op14_top else op13_res.get("sha256")),
+                dcert_len=(op14_res.get("dcert_len") if use_op14_top else op13_res.get("dcert_len")),
+                lean4=(
+                    op14_res.get("lean4")
+                    if use_op14_top
+                    else (op13_res.get("lean4") or (op14_res.get("lean4") if op14_res else None))
+                ),
+                error_codes=eff_err_codes,
+                unmapped_slots=eff_unmapped_slots,
                 verb=schema.name,
                 op12=op12_res,
                 op13=op13_res,
+                op14=op14_res,
+            )
+
+        if has_op14_payload and verify_op14_flag:
+            node_stratum = (
+                stratum_override
+                if stratum_override is not None
+                else (node.taint.stratum if node is not None else Stratum.S1)
+            )
+            op14_res = _run_op14(sent, None, node_stratum)
+            return _base_verdict(
+                ok=bool(op14_res.get("ok")),
+                status=str(op14_res.get("status", "UNKNOWN")),
+                kernel_verified=bool(op14_res.get("kernel_verified")),
+                op=14,
+                sentence=sent.text,
+                sha256=op14_res.get("sha256"),
+                dcert_len=op14_res.get("dcert_len"),
+                lean4=op14_res.get("lean4") or op12_res.get("lean4"),
+                error_codes=list(op14_res.get("error_codes") or []),
+                unmapped_slots=list(op14_res.get("unmapped_slots") or []),
+                op12=op12_res,
+                op14=op14_res,
             )
 
         return _base_verdict(

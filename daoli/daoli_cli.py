@@ -790,7 +790,7 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
 
     if args.command in {"refute", "run", "monitor", "compile", "parse", "roundtrip"}:
         return run_prc_command(args, repo_root)
-    if args.command in {"zh-compile", "zh-judge", "zh-target-b"}:
+    if args.command in {"zh-compile", "zh-judge", "zh-target-b", "zh-verify-transition"}:
         return run_zh_compiler_command(args)
     if args.command == "lsp":
         from .lsp import run_lsp_stdio

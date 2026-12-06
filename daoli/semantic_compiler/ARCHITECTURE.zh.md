@@ -1,4 +1,4 @@
-# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2`–`v6`）
+# 见道全句中文语义编译器与开放关系情境引擎架构（`daoli.semantic_compiler` — `PRC8 v2`–`PRC9 v7`）
 
 > `v3` 增量（第六节）：情境绑定自动派生词库、`verb_schemas.py` 定义式编译泛化、否定意动视角、`bridge_zh_grammar.py`、`tools/daoli.py zh-compile|zh-judge|zh-target-b`、`daoli-cgg` 中 23 个互异 μCIC 组合子与 `bridge_cgg.py`。
 >
@@ -6,9 +6,11 @@
 >
 > `v5` 增量（第八节）：`daoli-cgg` Op `13`（`VerbSchema` 规格 → 内核）、Op `12` 一元 `cgg_checker` 修正，以及 `daoli-elab` 的 `M5.3`（`引` 多模块、`构/类/例`、`算`、`化/得/链`）。
 >
-> `v6` 增量（第九节）：`M5.4` Stage 2 自举追平；`M5.5` 本地 VS Code 插件 `tools/vscode-daoli/` 与离线 `见道` IDE v2（`语 · Semantic CGG` 标签、`M5.3` 多模块信封）。各版本的落地提交与实测台账见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md)。
+> `v6` 增量（第九节）：`M5.4` Stage 2 自举追平；`M5.5` 本地 VS Code 插件 `tools/vscode-daoli/` 与离线 `见道` IDE v2（`语 · Semantic CGG` 标签、`M5.3` 多模块信封）。
+>
+> `v7` 深度统一增量（第十节，`PRC9`）：`daoli/canonical_lexicon.py` 单一权威词脊（8 展开模式 + `名动/意动/使动` 位置特化）、`UnfoldingState` + 内生 `Coupling`（无神目 `views` 侧表，无损双向投影回 5 域 `RelationalState`）、细粒度分支污点与深层中文句法（`否则 → 不·然·则`、嵌套否定、非布尔耦合比较、`常@恒/频/纲` + 28 个 `F5_TEMPORAL_LEXICON`）、`daoli-elab` 三表层 14 个中文骨架词补齐、`daoli/lsp.py` `0.2.0`（流派动态切换 + `daoli/verifyKernel`）、`daoli-cgg` Op `14`（4 条见道动力学定理在冻结 `daoli-kernel` 内核证明 + `QNode.rec` 有穷终止 + Lean 4 文本导出）、`daoli zh-judge --verify-kernel` 与离线 IDE v2 `Op 14` 可视化。各版本落地提交与实测台账见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md)。
 
-> 定位：以**开放关系图变换（`GraphOp` + `VerbSchema`）**、**开放类型化关系状态（`RelationalState(E, A, R, V, T)`）**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**零关键词作弊的组合求值器**，建立整句中文直接编译并接入跨领域情境的统一语义引擎。
+> 定位：以**单一权威词脊（[`canonical_lexicon.py`](../canonical_lexicon.py)）**、**内生因果展开模型（`UnfoldingState` + `Coupling`）**、**开放关系图变换（`GraphOp` + `VerbSchema`）**、**古典句法算子真实归约**、**二道不推护栏（`验 ⊭` / `独 ⊭`）**与**零关键词作弊的组合求值器**，在 `EXACT_LEAN=0` 纪律下建立整句中文直接编译、内核机械核验与跨表层协作的统一语义引擎。
 
 ---
 
@@ -242,7 +244,7 @@
 - **传输**：以 `<daoli.pythonPath> -B -O <daoli.cliPath> lsp --stdio` 启动第七节的服务器，按字节计的 `Content-Length` 分帧读写 JSON-RPC 2.0；请求带超时，进程退出时拒绝所有挂起请求。
 - **能力对应**：`initialize`（声明 `positionEncodings: ["utf-16"]`，与服务器及 VS Code 列单位一致）→ `initialized`；全量 `didOpen` / `didChange` / `didClose`（`textDocumentSync: 1`）；`textDocument/hover` → `MarkdownString`（不受信、无 HTML）；`textDocument/documentSymbol` → `DocumentSymbol`（LSP 从 1 起的 `SymbolKind` 换为 VS Code 从 0 起，`12 → Function`、`13 → Variable`）；`publishDiagnostics` 严重度 `1/2/3/4` → `Error/Warning/Information/Hint`，Rule 2 `依然未知` 保持 Information；`daoli.restartLsp` 与配置变更时重启；停用时 `shutdown` → `exit` → 必要时 `SIGTERM`。
 - **语法高亮**：`source.daoli` TextMate 语法覆盖 `[S1]/[S2]/[S3@n]/[U]/[理]/[用]/[向]/[读]`、`文`/中文/EN 声明与战术（含 `M5.3`）、古典虚词 `若 则 故 必 诚 未 已 虽 然 而 以 为 者 也 彼 己 不 非`、整数与 `p/q`、字符串（`"…"`、`「…」`、`『…』`）与注释。
-- **已知缝**：`daoli.school` 经 `initializationOptions.school` 与 `DAOLI_SCHOOL` 转发，但 `daoli/lsp.py` 0.1.0 尚未读取。
+- **已知缝（已在 `v7a` 修复）**：`daoli.school` 经 `initializationOptions.school` 与 `DAOLI_SCHOOL` 转发；`daoli/lsp.py` `0.1.0` 曾尚未读取，已于 `v7a` 升级至 `0.2.0` 并打通流派热切换与 `daoli/verifyKernel`（见第十节 10.4）。
 
 ### 9.3 `M5.5`：离线 `见道` IDE v2（[`daoli-wasm/web/`](../../daoli-wasm/web/README.md)）
 
@@ -254,4 +256,58 @@
 
 ### 9.4 仍开放
 
-真人冷读盲评为 **`awaiting_human_run`**：`3/3` 模型家族 `15` 轮已完成（[`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)），真人计时与错误率须按 [`HUMAN-BLIND-PACKET.md`](../../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) 实测后才记。其余开放项见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md) 第五节。
+真人冷读盲评为 **`awaiting_human_run`**：`3/3` 模型家族 `15` 轮已完成（[`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)），真人计时与错误率须按 [`HUMAN-BLIND-PACKET.md`](../../experiments/prc-phase3-eval/HUMAN-BLIND-PACKET.md) 实测后才记。其余开放项与 `v8+` 演进路线见 [`CONVERGENCE-ROADMAP.zh.md`](CONVERGENCE-ROADMAP.zh.md) 第五节。
+
+---
+
+## 十、`PRC9 v7` 深度统一（`v7a` + `v7b` 四大支柱）
+
+依据 [`08-METHOD.md` §1](../../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)（一体因果展开）与 `2026-12-02` 贯通原则，`v7` 深度统一在保持 `EXACT_LEAN=0`、冻结 `daoli-kernel`（`155,753 B`，零改动）与双不推护栏（`验 ⊭` / `独 ⊭`）的前提下，将词脊、情境本体、深层句法、三表层繁饰、LSP 与动力学内核证明收束为单一架构。
+
+### 10.1 支柱一：`canonical_lexicon.py` 单一词脊与 `UnfoldingState` 内生耦合模型
+
+1. **单一权威词脊（[`daoli/canonical_lexicon.py`](../canonical_lexicon.py)）**：
+   - 纯 Python 3.11+ 标准库（`-B -O` 安全，零 `assert`，零 `float`）。
+   - 定义 **8 个关系展开模式（`UnfoldingMode`）**：`COUPLING_BEARING`（缘承系）、`HALTING_CLOSING`（止闭塞）、`OPENING_PASSTHROUGH`（开通贯）、`SPLITTING_MERGING`（分合归）、`FEEDBACK_FIXPOINT`（复常循）、`PROJECTING_NAMING`（名指观）、`TURNING_REVERSING`（反化返）、`SUSTAINING_DISSIPATING`（养损竭），分别锚定 `K1..K5`（`ConstId 1..23`）。
+   - **古典位置特化（`PositionalShiftMode`）**：将 `名动`（`MING_DONG`）、`意动`（`YI_DONG`）与 `使动`（`SHI_DONG`）统一为同一关系词项在谓位、观位或使役位上的位置展开特化（`specialize_positional_unfolding`），而非外挂的印欧词性转换补丁。
+   - 统一托管双不推拆分与规则 2 词表：`DANG_THREE_WAY_SPLIT`（`当@即/今/应`）、`CHANG_THREE_WAY_SPLIT`（`常@恒/频/纲`）、全部 `28` 个 `F5_TEMPORAL_LEXICON` 时序/体貌词条、`IDIOM_DRIFT_LEXICON`、`UNMAPPED_YET_GLYPHS` / `UNMAPPED_YET_FRAMES`（Rule 2 `依然未知`，绝不视作死字）、`CLASSICAL_REDUCTIONS_WALL3`（含 `否则 → 不·然·则` `fouze_iff_not_then`），以及 `23 RoleSlot → 11 CggRoleSlot → 8 KernelRoleSlot` 角色收缩与 `normalize_school_name`（打通 VS Code `daodejing`/`mozi`/`zhidao`、CLI `daoist`/`mohist`/`cgg`/`legalist`/`zuozhuan`/`neutral` 与词库 `shengsheng` 别名）。
+   - [`daoli/zh_grammar.py`](../zh_grammar.py) 保留全部 `115/115` 公开符号及 4 个源文本枚举定义（供 `verify_wall3_fixed_point.py` 静态扫描），其余共享词表与映射全部改为从 `canonical_lexicon.py` 导出；[`lexicon.py`](lexicon.py) 与 [`bridge_zh_grammar.py`](bridge_zh_grammar.py) 继承同一词脊。
+
+2. **内生因果展开模型（[`situation.py`](situation.py) · [`verb_schemas.py`](verb_schemas.py) · [`evaluator.py`](evaluator.py)）**：
+   - 以五个冻结、精确算术（仅 `int` / `Fraction`）数据类构成 `UnfoldingState`：
+     - `Locus`（`locus_id`、`kind`、`attrs`、`allowed_transitions`、`blocked_transitions`、`extra_transitions`）：将“实体”视为因果展开中相对稳固的局域闭纤维；
+     - `Coupling(observer_locus, observed_locus, fiber_map, disturbance)`：将“观测/指称/以为”收归同一因果流中的**内生耦合**（`disturbance == ()` 仅表示零反冲古典情形，非零 `disturbance` 显式记录测量/表述反冲），取代脱离世界的“上帝视角” `views` 侧表；
+     - `TransitionStep` 与 `SupportFlow`：显式记录步进前提、激活耦合与精确有理数支撑流变化。
+   - **双向无损投影**：`UnfoldingState.to_relational_state()`、`UnfoldingState.from_relational_state()` 与 `relational_states_equivalent()` 确保与旧有 5 域 `RelationalState` 测试（`69/69`）完全语义等价且可逆。
+   - **新增原语与求值纪律**：在 11 个既有 `GraphOp` 之上增加 `BindCoupling` 与 `UpdateSupport`，配套 `apply_graph_ops_unfolding` / `apply_verb_unfolding` / `apply_state_rules_unfolding`；`evaluator.py` 维持 **0 个非 docstring CJK 字面量** 与 **0 个 `_collect_text`**。
+
+### 10.2 支柱四：深层中文句法与细粒度子表达式污点（[`algebra.py`](algebra.py) · [`parser.py`](parser.py)）
+
+- **细粒度分支污点（`BranchTaint` / `_analyze_fw2_with_branches`）**：复用既有 `OperatorKind.OR`（不额外引入 `COND_ALT`），在复合句 AST 上精确定位 `S3` 偷渡或 `[U]` 污染所在分支，避免误染干净兄弟分支。
+- **句法增强**：`parser.py` 将 `否则` 真实归约为 `(IMPLIES P A) AND (IMPLIES (NOT P) B)`（`fouze_iff_not_then`）；支持多层否定（`彼不以为不真`、`非不稳`）与耦合纤维上的非布尔精确数值/序比较（`>` / `>=` / `<` / `<=` / `!=` / `==`）；将 `常@恒/频/纲` 与 `28` 个 `F5_TEMPORAL_LEXICON` 接入 Firewall 1（`S2` 有限窗口监测永不蕴涵 `S1` 永恒定律，`验 ⊭`）；按 `PositionalShiftMode` 合成 `名动/意动/使动`；覆盖 `M5.3` 模块污点与全句中文 `S1/S2/S3/U` 对抗样本（`E-FW2-TAINT-DROP`、`E-FW2-SMUGGLE`、`E-READ-IMPORT`）。
+
+### 10.3 支柱三：三表层 100% 骨架对齐与 `daoli lsp` `0.2.0`
+
+- **三表层全量对齐（[`daoli-elab/src/surface.rs`](../../daoli-wasm/crates/daoli-elab/src/surface.rs)）**：`keyword_of` 补齐与 `SURFACE_ENTRIES` 一一对应的 14 个中文骨架词（`愿景`、`解读`、`形式锚`、`其中`、`命题`、`施用`、`同反`、`重写`、`统一`、`设`、`型类`、`机算`、`既得`、`等链`），**对冻结的 `daoli-goal` 零改动**；`daoli-wasm/tests/run_all.mjs` 第 22 段补入 `"cgg"` 标签，[`test_elab_wasm.mjs`](../../daoli-wasm/tests/test_elab_wasm.mjs) 与 [`test_web_ide_v1.mjs`](../../daoli-wasm/tests/test_web_ide_v1.mjs) 独立验证 `文` / `中文骨架` / `EN ASCII` 三表层的解析、繁饰与内核重放。
+- **`daoli/lsp.py` `0.2.0` 与 [`tools/vscode-daoli/`](../../tools/vscode-daoli/extension.js)**：保留全部 13 个 `__all__` 导出与既有能力，读取 `initializationOptions.school` / `DAOLI_SCHOOL`（经 `normalize_school_name` 统一映射），支持 `workspace/didChangeConfiguration` 动态流派切换并重发全文档诊断；`textDocument/hover` 显示当前流派、`Op 13` 动词模式与 `Op 14` 展开定理摘要；新增自定义请求 `daoli/verifyKernel` 接入光标处内核实时核验并绑定至 VS Code 命令 `daoli.verifyKernel`。
+
+### 10.4 支柱二：`daoli-cgg` Op `14`（见道动力学四定理）与端到端联动（`Stage v7b`）
+
+在不改动冻结 `daoli-kernel`（`155,753 B`）任何一字节的前提下，[`daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) 实现并在 `lib.rs` 注册 **`Op 14`（`execute_verb_transition_cert_op`）**（`daoli-cgg-wasm/src/lib.rs` 零改动）：
+
+1. **前置护栏顺序（同 Op 12/13）**：
+   - `cgg-wall3-v1` 语法与资源有界校验（节点 `<= 64`、耦合 `<= 128`、轨迹边 `<= 256`，全精确整数/有理数）；
+   - **Firewall 2（`REJECTED_FW2`）**：`S3`/`U` 携带非空 `lean_anchors` 在入核前即拒收；
+   - **Rule 2（`UNDECIDED_UNMAPPED_YET`）**：存在 `unmapped_slots` 或 `依然未知` 槽位时保持开放不认证；
+   - **Wall 4 不可判定边界（`WALL_UNDECIDABLE_DELEGATE`）**：遇 `unbounded: true`、无界量词或超限图，返回 `delegate_to: "host_lean_only"`；
+   - **`[U]` 读法隔离（`REJECTED_READING_U`）**。
+2. **复用 `cgg_prelude_decls`（`ConstId 1..=34`）+ `id >= 100` 构造 `"DCERT\x01"` 并在 `daoli-kernel` 中机械核验四条见道定理**：
+   - `thm_unfolding_step`：有穷展开步进在满足前提时给出 `And PreHold (StepWitness s_pre s_post)`（`admissible`），前提不满足时给出 `PreHold -> Empty`（`precondition_blocked`）；
+   - `thm_uncoupled_invariance`：在显式分离且无因果路径前提下证明未耦合局域保持不变（`uncoupled_invariant`）；重叠或耦合输入在内核前/内核中拒收（`REJECTED_COUPLED_LOCUS`）；
+   - `thm_conditional_non_disturbance`：仅当 `Coupling.disturbance == []` 时证明零反冲不变性（`zero_disturbance`）；若存在反冲却声明 `claim_non_disturbance: true`，则以 `CGGEq.rec + UBool.rec` 构造反例见证并拒收（`REJECTED_BACKACTION_PRESENT`）；否则输出建设性扰动见证（`performative_backaction`）；
+   - `thm_open_future_or_capture`：以 **`QNode.rec` 有穷构造子逐一分案策略**避开有环轨迹（如 `q2 -> q2`）上的结构递归终止拒绝，在分支 A 证明 `open_future`（`AG EF` 可达存活节点见证），或在分支 B 复用 `CONST_CLOSED`（`CGGClosed`）证明 `post_fixed_capture`（`自盲吸锁` 封闭陷阱与 `Disjoint InBasin Viable`）。
+3. **Python 差分、CLI 与离线 IDE v2**：
+   - [`bridge_cgg.py`](bridge_cgg.py) 提供纯 Python oracle（`oracle_verify_verb_transition_op14`）、`OP14_THEOREM_TARGETS`、`unfolding_trajectory_to_cgg_spec`、`verify_verb_transition_via_cgg_wasm` 与 `differential_check_verb_transition_wasm`；`daoli/wasm_dispatch.py` 注册 `CGG_VERB_TRANSITION_OP = 14` 与 `call_cgg_verb_transition_cert`；
+   - [`bridge_target_b.py`](bridge_target_b.py) 新增 `inspect_unfolding_couplings`、`situation_to_unfolding_trajectory` 与 `export_unfolding_correspondence`（接入 `export_to_target_b_claim`）；
+   - [`cli.py`](cli.py) / `daoli/daoli_cli.py` 打通 `daoli zh-judge --verify-kernel`（支持 `--situation`/`--spec`/`--trajectory`/`--export-lean`/`--claim-non-disturbance`/`--json`）与 `daoli zh-verify-transition`；[`daoli/lsp.py`](../lsp.py) `0.2.0` 的悬停（`SentenceAnalysis.op14_summary`）与 `daoli/verifyKernel` 同步接入 `Op 14` 摘要与 `lean4`；
+   - 离线 `见道` IDE v2（[`daoli-wasm/web/`](../../daoli-wasm/web/README.md)）：`worker.mjs` 自动识别 `Op 14` 载荷并汇总 `lean4` 导出，`examples.mjs` 新增 3 个可直证中文骨架示例与 3 个 `Op 14` 轨迹示例（`AG EF`、`自盲吸锁`、反冲拒收），`viz.mjs` 绘制 `UnfoldingState` 局域与内生耦合 SVG、`QNode` 可达/吸锁轨迹 SVG、4 定理台账与 0-公理 Lean 4 预览/复制/下载。所有裁决恒带 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`（`验 ⊭`）。

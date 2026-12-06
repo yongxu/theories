@@ -29,7 +29,8 @@ import json
 import os
 import shutil
 import subprocess
-from collections.abc import Mapping
+from collections import deque
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
@@ -44,10 +45,17 @@ from .algebra import (
     Taint,
     polarity_check_fw2,
 )
+from .situation import (
+    Coupling,
+    RelationalState,
+    Situation,
+    UnfoldingState,
+)
 from .verb_schemas import (
     AddEdge,
     AddEntity,
     AllowTransitions,
+    BindCoupling,
     DeltaAttr,
     GraphOp,
     MergeEntities,
@@ -58,6 +66,7 @@ from .verb_schemas import (
     SetAttr,
     SetView,
     SplitEntity,
+    UpdateSupport,
     VerbSchema,
 )
 
@@ -517,6 +526,26 @@ def _serialize_graph_op(op: GraphOp) -> dict[str, Any]:
             "entity": op.entity,
             "blocked_actions": list(op.blocked_actions),
         }
+    if isinstance(op, BindCoupling):
+        return {
+            "op": "bind_coupling",
+            "observer": op.observer,
+            "observed": op.observed,
+            "key": op.key,
+            "value": _reject_float(op.value, f"BindCoupling({op.key!r}).value"),
+            "disturbance": [
+                [str(dk), _reject_float(dv, f"BindCoupling.disturbance[{dk!r}]")]
+                for dk, dv in op.disturbance
+            ],
+        }
+    if isinstance(op, UpdateSupport):
+        return {
+            "op": "update_support",
+            "source": op.source,
+            "sink": op.sink,
+            "channel": op.channel,
+            "delta": _reject_float(op.delta, f"UpdateSupport({op.channel!r}).delta"),
+        }
     return {
         "op": "allow_transitions",
         "entity": op.entity,
@@ -529,6 +558,8 @@ def _is_pure_observe_schema(schema: VerbSchema) -> bool:
         return False
     for op in schema.effects:
         if isinstance(op, SetView):
+            continue
+        if isinstance(op, BindCoupling) and len(op.disturbance) == 0:
             continue
         if isinstance(op, AddEdge) and op.rel == "observed_by":
             continue
@@ -1189,15 +1220,1100 @@ def differential_check_verb_schema_wasm(
     }
 
 
+# ---------------------------------------------------------------------------
+# `daoli-cgg` WASM Op 14: UnfoldingState / Coupling / Trajectory -> daoli-kernel
+# ---------------------------------------------------------------------------
+
+CGG_VERB_TRANSITION_OP: int = 14
+MAX_CGG_UNFOLDING_NODES: int = 64
+MAX_CGG_COUPLINGS: int = 128
+MAX_CGG_TRAJECTORY_EDGES: int = 256
+
+STATUS_WALL_UNDECIDABLE: str = "WALL_UNDECIDABLE_DELEGATE"
+STATUS_REJECTED_COUPLED_LOCUS: str = "REJECTED_COUPLED_LOCUS"
+STATUS_REJECTED_BACKACTION: str = "REJECTED_BACKACTION_PRESENT"
+STATUS_KERNEL_REJECTED: str = "KERNEL_REJECTED"
+
+OP14_THEOREM_TARGETS: tuple[str, ...] = (
+    "thm_unfolding_step",
+    "thm_uncoupled_invariance",
+    "thm_conditional_non_disturbance",
+    "thm_open_future_or_capture",
+)
+
+_OP14_LEGACY_ELEVEN_OPS: frozenset[str] = frozenset(_VERB_SCHEMA_EFFECT_FIELDS.keys())
+
+
+def _normalize_stratum(stratum: Stratum | str) -> Stratum:
+    if isinstance(stratum, Stratum):
+        return stratum
+    return Stratum(str(stratum))
+
+
+def _serialize_coupling(coupling: Coupling) -> dict[str, Any]:
+    return {
+        "observer": coupling.observer_locus,
+        "observed": coupling.observed_locus,
+        "fiber_map": [
+            [str(k), _reject_float(v, f"Coupling.fiber_map[{k!r}]")]
+            for k, v in coupling.fiber_map
+        ],
+        "disturbance": [
+            [str(k), _reject_float(v, f"Coupling.disturbance[{k!r}]")]
+            for k, v in coupling.disturbance
+        ],
+    }
+
+
+def _default_trajectory_from_situation(
+    situation: Situation | None,
+    u_state: UnfoldingState,
+) -> dict[str, Any]:
+    if situation is not None and situation.states:
+        nodes = [st.state_id for st in situation.states]
+        node_set = set(nodes)
+        initial = nodes[0]
+        transitions = [
+            [src, dst]
+            for src, _, dst in situation.state_transitions
+            if src in node_set and dst in node_set
+        ]
+        if not transitions:
+            transitions = [[initial, initial]]
+        q_ent = situation.quotient_entity
+        g_attr = situation.ground_attr
+        viable_nodes = [
+            st.state_id
+            for st in situation.states
+            if bool(st.get_attr(q_ent, g_attr, True))
+            and bool(st.get_attr(q_ent, "revocable", True))
+            and not st.is_transition_blocked(q_ent, "free_move")
+        ]
+        return {
+            "nodes": nodes,
+            "initial": initial,
+            "transitions": transitions,
+            "viable_nodes": viable_nodes,
+            "captured_basin": [],
+        }
+    sid = u_state.state_id or "q0"
+    return {
+        "nodes": [sid],
+        "initial": sid,
+        "transitions": [[sid, sid]],
+        "viable_nodes": [sid],
+        "captured_basin": [],
+    }
+
+
+def unfolding_trajectory_to_cgg_spec(
+    state_or_situation: UnfoldingState | RelationalState | Situation,
+    *,
+    couplings: Sequence[Coupling] | None = None,
+    verb_schema: VerbSchema | Mapping[str, Any] | None = None,
+    trajectory: Mapping[str, Any] | None = None,
+    situation: Situation | None = None,
+    unfolding_step: Mapping[str, Any] | None = None,
+    stratum: Stratum | str = Stratum.S1,
+    theorem_targets: Sequence[str] | None = None,
+    claim_non_disturbance: bool = False,
+    unmapped_slots: Sequence[str] | None = None,
+    lean_anchors: Sequence[str] | None = None,
+    unbounded: bool = False,
+    quantifier: str | None = None,
+    export_lean: bool = False,
+    raise_on_fw2: bool = False,
+) -> dict[str, Any]:
+    """Compile ``UnfoldingState`` + ``Coupling``s + ``VerbSchema`` + trajectory into ``Op 14`` ``cgg-wall3-v1`` spec."""
+    stratum_enum = _normalize_stratum(stratum)
+    eff_situation = situation
+    if isinstance(state_or_situation, Situation):
+        if eff_situation is None:
+            eff_situation = state_or_situation
+        init_st = state_or_situation.initial_state()
+        u_state = (
+            init_st
+            if isinstance(init_st, UnfoldingState)
+            else UnfoldingState.from_relational_state(init_st)
+        )
+    elif isinstance(state_or_situation, UnfoldingState):
+        u_state = state_or_situation
+    elif isinstance(state_or_situation, RelationalState):
+        u_state = UnfoldingState.from_relational_state(state_or_situation)
+    else:
+        raise TypeError(
+            "unfolding_trajectory_to_cgg_spec expects an UnfoldingState, RelationalState, or Situation"
+        )
+
+    eff_couplings = tuple(couplings) if couplings is not None else u_state.couplings
+    loci_wire = [
+        {
+            "id": locus.locus_id,
+            "kind": locus.kind,
+            "attrs": {
+                str(k): _reject_float(v, f"Locus({locus.locus_id!r}).attrs[{k!r}]")
+                for k, v in locus.attrs
+            },
+            "allowed": list(locus.allowed_transitions),
+            "blocked": list(locus.blocked_transitions),
+        }
+        for _, locus in u_state.loci
+    ]
+    couplings_wire = [_serialize_coupling(c) for c in eff_couplings]
+
+    vs_wire: dict[str, Any] | None = None
+    inferred_anchors: list[str] = []
+    if isinstance(verb_schema, VerbSchema):
+        if raise_on_fw2:
+            vs_wire = verb_schema_to_cgg_spec(verb_schema, stratum=stratum_enum)
+        else:
+            vs_wire = _build_verb_schema_spec(verb_schema, stratum_enum)
+        inferred_anchors = list(verb_schema.lean_anchors)
+    elif isinstance(verb_schema, Mapping):
+        raw_vs = _reject_float(dict(verb_schema), "verb_schema")
+        if not isinstance(raw_vs, dict):
+            raise TypeError("verb_schema must normalize to a JSON object")
+        vs_wire = raw_vs
+        raw_vs_anchors = vs_wire.get("lean_anchors")
+        if isinstance(raw_vs_anchors, (list, tuple)):
+            inferred_anchors = [str(a) for a in raw_vs_anchors]
+    elif verb_schema is not None:
+        raise TypeError("verb_schema must be a VerbSchema, mapping, or None")
+
+    anchors_wire = (
+        [str(a) for a in lean_anchors]
+        if lean_anchors is not None
+        else inferred_anchors
+    )
+    if raise_on_fw2 and stratum_enum in (Stratum.S3, Stratum.U) and anchors_wire:
+        raise FirewallError(
+            "E-FW2-SMUGGLE",
+            f"Stratum {stratum_enum.value} Op 14 bundle cannot declare lean_anchors",
+        )
+
+    if unfolding_step is not None:
+        raw_step = _reject_float(dict(unfolding_step), "unfolding_step")
+        if not isinstance(raw_step, dict):
+            raise TypeError("unfolding_step must normalize to a JSON object")
+        step_wire = raw_step
+    else:
+        step_wire = {}
+
+    if "verb" not in step_wire:
+        if isinstance(verb_schema, VerbSchema):
+            step_wire["verb"] = verb_schema.name
+        elif vs_wire is not None and isinstance(vs_wire.get("verb"), str):
+            step_wire["verb"] = vs_wire["verb"]
+        elif u_state.step_relation:
+            step_wire["verb"] = u_state.step_relation[-1].verb
+        else:
+            step_wire["verb"] = "step"
+
+    if "preconditions_hold" not in step_wire:
+        if u_state.step_relation:
+            step_wire["preconditions_hold"] = (
+                u_state.step_relation[-1].outcome_status != "BLOCKED_PRECONDITION"
+            )
+        else:
+            step_wire["preconditions_hold"] = True
+
+    if "expected_step_admissible" not in step_wire:
+        step_wire["expected_step_admissible"] = bool(step_wire["preconditions_hold"])
+
+    if "mutated_loci" not in step_wire:
+        step_wire["mutated_loci"] = []
+
+    if "causal_edges" not in step_wire and u_state.edges:
+        step_wire["causal_edges"] = [[src, dst] for _, src, dst in sorted(u_state.edges)]
+
+    if trajectory is not None:
+        raw_traj = _reject_float(dict(trajectory), "trajectory")
+        if not isinstance(raw_traj, dict):
+            raise TypeError("trajectory must normalize to a JSON object")
+        traj_wire = raw_traj
+    else:
+        traj_wire = _default_trajectory_from_situation(eff_situation, u_state)
+
+    targets_wire = (
+        [str(t) for t in theorem_targets]
+        if theorem_targets is not None
+        else list(OP14_THEOREM_TARGETS)
+    )
+
+    spec: dict[str, Any] = {
+        "schema_version": "cgg-wall3-v1",
+        "stratum": stratum_enum.value,
+        "lean_anchors": anchors_wire,
+        "unmapped_slots": [str(s) for s in (unmapped_slots or ())],
+        "export_lean": bool(export_lean),
+        "claim_non_disturbance": bool(claim_non_disturbance),
+        "theorem_targets": targets_wire,
+        "loci": loci_wire,
+        "couplings": couplings_wire,
+        "unfolding_step": step_wire,
+        "trajectory": traj_wire,
+    }
+    if vs_wire is not None:
+        spec["verb_schema"] = vs_wire
+    if unbounded:
+        spec["unbounded"] = True
+    if quantifier is not None:
+        spec["quantifier"] = str(quantifier)
+    return spec
+
+
+def _op14_syntax_error(message: str) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "schema_version": "cgg-wall3-v1",
+        "status": STATUS_WIRE_ERROR,
+        "kernel_verified": False,
+        "error": {"code": "E-CGG-SYNTAX", "message": message},
+        "error_codes": ["E-CGG-SYNTAX"],
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
+def _op14_is_exact_rational_str(text: str) -> bool:
+    if "/" not in text:
+        return False
+    num, _, den = text.partition("/")
+    if "/" in den:
+        return False
+    num_digits = num[1:] if num.startswith("-") else num
+    if not num_digits or not den:
+        return False
+    if len(num_digits) > 4096 or len(den) > 4096:
+        return False
+    return num_digits.isdigit() and den.isdigit() and any(ch != "0" for ch in den)
+
+
+def _op14_looks_rational(text: str) -> bool:
+    return (
+        "/" in text
+        and any(ch.isdigit() for ch in text)
+        and all(ch.isdigit() or ch in "-/" for ch in text)
+    )
+
+
+def _op14_push_unique(items: list[str], item: str) -> None:
+    if item not in items:
+        items.append(item)
+
+
+def _op14_validate_datum(val: Any, path: str, unmapped: list[str]) -> str | None:
+    if isinstance(val, float):
+        return f"{path} must not contain float"
+    if isinstance(val, Fraction):
+        return None
+    if val is None or isinstance(val, (bool, int)):
+        return None
+    if isinstance(val, str):
+        if _op14_looks_rational(val) and not _op14_is_exact_rational_str(val):
+            return f"`{path}` = `{val}` is not an exact \"p/q\" rational (q > 0)"
+        if _is_unmapped_marker(val):
+            _op14_push_unique(unmapped, path)
+        return None
+    if isinstance(val, (list, tuple)):
+        for i, item in enumerate(val):
+            err = _op14_validate_datum(item, f"{path}[{i}]", unmapped)
+            if err is not None:
+                return err
+        return None
+    if isinstance(val, Mapping):
+        for k, item in val.items():
+            ks = str(k)
+            if _is_unmapped_marker(ks):
+                _op14_push_unique(unmapped, f"{path}.{ks}")
+            err = _op14_validate_datum(item, f"{path}.{ks}", unmapped)
+            if err is not None:
+                return err
+        return None
+    return f"`{path}` has unsupported JSON type {type(val).__name__}"
+
+
+def _op14_validate_kv_or_obj(val: Any, path: str, unmapped: list[str]) -> tuple[int, str | None]:
+    if val is None:
+        return 0, None
+    if isinstance(val, Mapping):
+        for k, item in val.items():
+            ks = str(k)
+            if _is_unmapped_marker(ks):
+                _op14_push_unique(unmapped, f"{path}.{ks}")
+            err = _op14_validate_datum(item, f"{path}.{ks}", unmapped)
+            if err is not None:
+                return 0, err
+        return len(val), None
+    if isinstance(val, (list, tuple)):
+        for i, item in enumerate(val):
+            if not isinstance(item, (list, tuple)) or len(item) != 2:
+                return 0, f"`{path}[{i}]` must be a [key, value] pair of length 2"
+            if not isinstance(item[0], str):
+                return 0, f"`{path}[{i}][0]` key must be a string"
+            k = item[0]
+            if _is_unmapped_marker(k):
+                _op14_push_unique(unmapped, f"{path}[{i}].{k}")
+            err = _op14_validate_datum(item[1], f"{path}[{i}].{k}", unmapped)
+            if err is not None:
+                return 0, err
+        return len(val), None
+    return 0, f"`{path}` must be an object or array of pairs"
+
+
+def _op14_parse_str_list(obj: Mapping[str, Any], key: str) -> tuple[list[str], str | None]:
+    raw = obj.get(key)
+    if raw is None:
+        return [], None
+    if not isinstance(raw, (list, tuple)):
+        return [], f"`{key}` must be an array of strings"
+    out: list[str] = []
+    for i, item in enumerate(raw):
+        if not isinstance(item, str):
+            return [], f"`{key}[{i}]` must be a string"
+        out.append(item)
+    return out, None
+
+
+def oracle_verify_verb_transition_op14(spec: Mapping[str, Any]) -> dict[str, Any]:
+    """Pure-Python oracle mirroring ``daoli-cgg/src/unfolding_cert.rs`` (``Op 14``).
+
+    Enforces exact syntax/rationals, Firewall 2 (``REJECTED_FW2``), Rule 2
+    (``UNDECIDED_UNMAPPED_YET``), Wall 4 (``WALL_UNDECIDABLE_DELEGATE``),
+    ``[U]`` isolation (``REJECTED_READING_U``), coupled-locus rejection
+    (``REJECTED_COUPLED_LOCUS``), backaction rejection
+    (``REJECTED_BACKACTION_PRESENT``), and finite ``thm_open_future_or_capture``
+    classification (``open_future`` vs ``post_fixed_capture``).
+    """
+    if not isinstance(spec, Mapping):
+        return _op14_syntax_error("Op 14 input must be a JSON object")
+    raw_bundle = spec.get("bundle")
+    if "bundle" in spec:
+        if not isinstance(raw_bundle, Mapping):
+            return _op14_syntax_error("`bundle` must be a JSON object")
+        bundle: Mapping[str, Any] = raw_bundle
+    else:
+        bundle = spec
+
+    sv = bundle.get("schema_version")
+    if sv != "cgg-wall3-v1":
+        return _op14_syntax_error(f"unsupported or missing schema_version {sv!r} (expected 'cgg-wall3-v1')")
+
+    stratum = bundle.get("stratum")
+    if not isinstance(stratum, str) or stratum not in ("S1", "S2", "S3", "U"):
+        return _op14_syntax_error("`stratum` must be one of S1/S2/S3/U")
+
+    lean_anchors, err = _op14_parse_str_list(bundle, "lean_anchors")
+    if err is not None:
+        return _op14_syntax_error(err)
+    unmapped_slots, err = _op14_parse_str_list(bundle, "unmapped_slots")
+    if err is not None:
+        return _op14_syntax_error(err)
+    if bundle.get("unmapped_yet") is True or _is_unmapped_marker(bundle.get("epistemic_status")):
+        _op14_push_unique(unmapped_slots, "status")
+
+    raw_unbounded = bundle.get("unbounded")
+    if raw_unbounded is not None and not isinstance(raw_unbounded, bool):
+        return _op14_syntax_error("`unbounded` must be a boolean")
+    raw_quantifier = bundle.get("quantifier")
+    if raw_quantifier is not None and not isinstance(raw_quantifier, str):
+        return _op14_syntax_error("`quantifier` must be a string")
+    unbounded = bool(raw_unbounded) or (raw_quantifier == "unbounded")
+
+    raw_claim_nd = bundle.get("claim_non_disturbance")
+    if raw_claim_nd is not None and not isinstance(raw_claim_nd, bool):
+        return _op14_syntax_error("`claim_non_disturbance` must be a boolean")
+    claim_non_disturbance = bool(raw_claim_nd)
+
+    if "theorem_targets" in bundle and bundle.get("theorem_targets") is not None:
+        theorem_targets, err = _op14_parse_str_list(bundle, "theorem_targets")
+        if err is not None:
+            return _op14_syntax_error(err)
+        for t in theorem_targets:
+            if t not in OP14_THEOREM_TARGETS:
+                return _op14_syntax_error(f"unknown theorem target `{t}`")
+    else:
+        theorem_targets = list(OP14_THEOREM_TARGETS)
+
+    # Optional `verb_schema`
+    vs_forbidden: tuple[str, str] | None = None
+    vs_raw = bundle.get("verb_schema")
+    if vs_raw is not None:
+        if not isinstance(vs_raw, Mapping):
+            return _op14_syntax_error("`verb_schema` must be an object")
+        if _spec_marked_unmapped(vs_raw):
+            _op14_push_unique(unmapped_slots, "verb_schema.status")
+        if "schema_version" in vs_raw and vs_raw.get("schema_version") != "cgg-wall3-v1":
+            return _op14_syntax_error("`verb_schema.schema_version` must be `cgg-wall3-v1`")
+        vs_st = vs_raw.get("stratum", stratum)
+        if vs_st is None:
+            vs_st = stratum
+        if not isinstance(vs_st, str) or vs_st not in ("S1", "S2", "S3", "U"):
+            return _op14_syntax_error("`verb_schema.stratum` must be S1/S2/S3/U")
+        vs_name = str(vs_raw.get("verb") or vs_raw.get("name") or "verb_schema")
+        vs_anchors, err = _op14_parse_str_list(vs_raw, "lean_anchors")
+        if err is not None:
+            return _op14_syntax_error(err)
+        if vs_st in ("S3", "U") and vs_anchors:
+            vs_forbidden = (vs_st, vs_name)
+        datum_err = _op14_validate_datum(vs_raw, "verb_schema", unmapped_slots)
+        if datum_err is not None:
+            return _op14_syntax_error(datum_err)
+
+    # `loci`
+    loci_ids: list[str] = []
+    raw_loci = bundle.get("loci")
+    if raw_loci is not None:
+        if not isinstance(raw_loci, (list, tuple)):
+            return _op14_syntax_error("`loci` must be an array")
+        for i, item in enumerate(raw_loci):
+            if not isinstance(item, Mapping):
+                return _op14_syntax_error(f"`loci[{i}]` must be an object")
+            lid = item.get("id") if item.get("id") is not None else item.get("locus_id")
+            if not isinstance(lid, str) or not lid:
+                return _op14_syntax_error(f"`loci[{i}].id` must be a non-empty string")
+            if _is_unmapped_marker(lid):
+                _op14_push_unique(unmapped_slots, f"loci[{i}].id")
+            lkind = item.get("kind", "entity")
+            if not isinstance(lkind, str):
+                return _op14_syntax_error(f"`loci[{i}].kind` must be a string")
+            if _is_unmapped_marker(lkind):
+                _op14_push_unique(unmapped_slots, f"loci[{i}].kind")
+            if item.get("unmapped_yet") is True:
+                _op14_push_unique(unmapped_slots, f"loci[{i}]")
+            _, kv_err = _op14_validate_kv_or_obj(item.get("attrs"), f"loci[{i}].attrs", unmapped_slots)
+            if kv_err is not None:
+                return _op14_syntax_error(kv_err)
+            allowed, err = _op14_parse_str_list(item, "allowed")
+            if err is not None:
+                return _op14_syntax_error(err)
+            for act in allowed:
+                if _is_unmapped_marker(act):
+                    _op14_push_unique(unmapped_slots, f"loci[{i}].allowed")
+            blocked, err = _op14_parse_str_list(item, "blocked")
+            if err is not None:
+                return _op14_syntax_error(err)
+            for act in blocked:
+                if _is_unmapped_marker(act):
+                    _op14_push_unique(unmapped_slots, f"loci[{i}].blocked")
+            loci_ids.append(lid)
+
+    # `couplings`
+    parsed_couplings: list[tuple[str, str, bool]] = []
+    raw_couplings = bundle.get("couplings")
+    if raw_couplings is not None:
+        if not isinstance(raw_couplings, (list, tuple)):
+            return _op14_syntax_error("`couplings` must be an array")
+        for i, item in enumerate(raw_couplings):
+            if not isinstance(item, Mapping):
+                return _op14_syntax_error(f"`couplings[{i}]` must be an object")
+            obs = item.get("observer") if item.get("observer") is not None else item.get("observer_locus")
+            tgt = item.get("observed") if item.get("observed") is not None else item.get("observed_locus")
+            if not isinstance(obs, str) or not obs or not isinstance(tgt, str) or not tgt:
+                return _op14_syntax_error(f"`couplings[{i}]` observer and observed must be non-empty strings")
+            if _is_unmapped_marker(obs):
+                _op14_push_unique(unmapped_slots, f"couplings[{i}].observer")
+            if _is_unmapped_marker(tgt):
+                _op14_push_unique(unmapped_slots, f"couplings[{i}].observed")
+            _, fm_err = _op14_validate_kv_or_obj(item.get("fiber_map"), f"couplings[{i}].fiber_map", unmapped_slots)
+            if fm_err is not None:
+                return _op14_syntax_error(fm_err)
+            dist_len, d_err = _op14_validate_kv_or_obj(
+                item.get("disturbance"), f"couplings[{i}].disturbance", unmapped_slots
+            )
+            if d_err is not None:
+                return _op14_syntax_error(d_err)
+            parsed_couplings.append((obs, tgt, dist_len > 0))
+
+    # `unfolding_step`
+    raw_step = bundle.get("unfolding_step")
+    if raw_step is not None and not isinstance(raw_step, Mapping):
+        return _op14_syntax_error("`unfolding_step` must be an object")
+    step_map = raw_step if isinstance(raw_step, Mapping) else {}
+    step_verb = step_map.get("verb", "step")
+    if step_verb is None:
+        step_verb = "step"
+    if not isinstance(step_verb, str):
+        return _op14_syntax_error("`unfolding_step.verb` must be a string")
+    if _is_unmapped_marker(step_verb):
+        _op14_push_unique(unmapped_slots, "unfolding_step.verb")
+
+    pre_hold_raw = step_map.get("preconditions_hold")
+    if pre_hold_raw is not None and not isinstance(pre_hold_raw, bool):
+        return _op14_syntax_error("`unfolding_step.preconditions_hold` must be a boolean")
+    preconditions_hold = True if pre_hold_raw is None else pre_hold_raw
+
+    exp_adm_raw = step_map.get("expected_step_admissible")
+    if exp_adm_raw is not None and not isinstance(exp_adm_raw, bool):
+        return _op14_syntax_error("`unfolding_step.expected_step_admissible` must be a boolean")
+    expected_step_admissible = preconditions_hold if exp_adm_raw is None else exp_adm_raw
+
+    mutated_loci, err = _op14_parse_str_list(step_map, "mutated_loci")
+    if err is not None:
+        return _op14_syntax_error(err)
+    for i, m in enumerate(mutated_loci):
+        if _is_unmapped_marker(m):
+            _op14_push_unique(unmapped_slots, f"unfolding_step.mutated_loci[{i}]")
+
+    raw_obs_locus = step_map.get("observed_locus")
+    if raw_obs_locus is None:
+        observed_locus = parsed_couplings[0][1] if parsed_couplings else "_obs_locus"
+    elif isinstance(raw_obs_locus, str) and raw_obs_locus:
+        if _is_unmapped_marker(raw_obs_locus):
+            _op14_push_unique(unmapped_slots, "unfolding_step.observed_locus")
+        observed_locus = raw_obs_locus
+    else:
+        return _op14_syntax_error("`unfolding_step.observed_locus` must be a non-empty string")
+
+    coupled_loci, err = _op14_parse_str_list(step_map, "coupled_loci")
+    if err is not None:
+        return _op14_syntax_error(err)
+    for i, cl in enumerate(coupled_loci):
+        if _is_unmapped_marker(cl):
+            _op14_push_unique(unmapped_slots, f"unfolding_step.coupled_loci[{i}]")
+
+    causal_edges: list[tuple[str, str]] = []
+    raw_ce = step_map.get("causal_edges")
+    if raw_ce is not None:
+        if not isinstance(raw_ce, (list, tuple)):
+            return _op14_syntax_error("`unfolding_step.causal_edges` must be an array")
+        for i, edge in enumerate(raw_ce):
+            if not isinstance(edge, (list, tuple)) or len(edge) != 2:
+                return _op14_syntax_error(f"`unfolding_step.causal_edges[{i}]` must be [src, dst]")
+            if not isinstance(edge[0], str) or not isinstance(edge[1], str):
+                return _op14_syntax_error(f"`unfolding_step.causal_edges[{i}]` entries must be strings")
+            if _is_unmapped_marker(edge[0]) or _is_unmapped_marker(edge[1]):
+                _op14_push_unique(unmapped_slots, f"unfolding_step.causal_edges[{i}]")
+            causal_edges.append((edge[0], edge[1]))
+
+    # `trajectory`
+    raw_traj = bundle.get("trajectory")
+    if raw_traj is not None and not isinstance(raw_traj, Mapping):
+        return _op14_syntax_error("`trajectory` must be an object")
+    traj_map = raw_traj if isinstance(raw_traj, Mapping) else {}
+    traj_nodes, err = _op14_parse_str_list(traj_map, "nodes")
+    if err is not None:
+        return _op14_syntax_error(err)
+    node_set: set[str] = set()
+    for i, n in enumerate(traj_nodes):
+        if not n:
+            return _op14_syntax_error(f"`trajectory.nodes[{i}]` must be non-empty")
+        if _is_unmapped_marker(n):
+            _op14_push_unique(unmapped_slots, f"trajectory.nodes[{i}]")
+        if n in node_set:
+            return _op14_syntax_error(f"duplicate trajectory node `{n}`")
+        node_set.add(n)
+
+    raw_init = traj_map.get("initial")
+    if raw_init is None:
+        traj_initial = traj_nodes[0] if traj_nodes else None
+    elif isinstance(raw_init, str):
+        if _is_unmapped_marker(raw_init):
+            _op14_push_unique(unmapped_slots, "trajectory.initial")
+        if traj_nodes and raw_init not in node_set and not _is_unmapped_marker(raw_init):
+            return _op14_syntax_error(f"`trajectory.initial` `{raw_init}` is not in `trajectory.nodes`")
+        traj_initial = raw_init
+    else:
+        return _op14_syntax_error("`trajectory.initial` must be a string")
+
+    traj_transitions: list[tuple[str, str]] = []
+    raw_trans = traj_map.get("transitions")
+    if raw_trans is not None:
+        if not isinstance(raw_trans, (list, tuple)):
+            return _op14_syntax_error("`trajectory.transitions` must be an array")
+        for i, edge in enumerate(raw_trans):
+            if not isinstance(edge, (list, tuple)) or len(edge) != 2:
+                return _op14_syntax_error(f"`trajectory.transitions[{i}]` must be [src, dst]")
+            if not isinstance(edge[0], str) or not isinstance(edge[1], str):
+                return _op14_syntax_error(f"`trajectory.transitions[{i}]` entries must be strings")
+            u, v = edge[0], edge[1]
+            if _is_unmapped_marker(u) or _is_unmapped_marker(v):
+                _op14_push_unique(unmapped_slots, f"trajectory.transitions[{i}]")
+            elif traj_nodes and (u not in node_set or v not in node_set):
+                return _op14_syntax_error(f"`trajectory.transitions[{i}]` ({u} -> {v}) references unknown node")
+            traj_transitions.append((u, v))
+
+    viable_nodes, err = _op14_parse_str_list(traj_map, "viable_nodes")
+    if err is not None:
+        return _op14_syntax_error(err)
+    for i, vn in enumerate(viable_nodes):
+        if _is_unmapped_marker(vn):
+            _op14_push_unique(unmapped_slots, f"trajectory.viable_nodes[{i}]")
+        elif traj_nodes and vn not in node_set:
+            return _op14_syntax_error(f"`trajectory.viable_nodes[{i}]` `{vn}` is not in `trajectory.nodes`")
+
+    captured_basin, err = _op14_parse_str_list(traj_map, "captured_basin")
+    if err is not None:
+        return _op14_syntax_error(err)
+    for i, cn in enumerate(captured_basin):
+        if _is_unmapped_marker(cn):
+            _op14_push_unique(unmapped_slots, f"trajectory.captured_basin[{i}]")
+        elif traj_nodes and cn not in node_set:
+            return _op14_syntax_error(f"`trajectory.captured_basin[{i}]` `{cn}` is not in `trajectory.nodes`")
+
+    # Gate 2: Firewall 2 (`REJECTED_FW2`)
+    if stratum in ("S3", "U") and lean_anchors:
+        msg = f"E-FW2-SMUGGLE: Stratum {stratum} Op 14 bundle cannot declare lean_anchors"
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_REJECTED_FW2,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "error": {"code": "E-CGG-FW2-SMUGGLE", "message": msg},
+            "errors": [{"code": "E-CGG-FW2-SMUGGLE", "python_code": "E-FW2-SMUGGLE", "message": msg}],
+            "error_codes": ["E-CGG-FW2-SMUGGLE"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+    if vs_forbidden is not None:
+        vs_st, vs_name = vs_forbidden
+        msg = f"E-FW2-SMUGGLE: Stratum {vs_st} VerbSchema '{vs_name}' cannot declare lean_anchors"
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_REJECTED_FW2,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "error": {"code": "E-CGG-FW2-SMUGGLE", "message": msg},
+            "errors": [{"code": "E-CGG-FW2-SMUGGLE", "python_code": "E-FW2-SMUGGLE", "message": msg}],
+            "error_codes": ["E-CGG-FW2-SMUGGLE"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
+    # Gate 3: Rule 2 (`UNDECIDED_UNMAPPED_YET`)
+    if unmapped_slots:
+        return {
+            "ok": True,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_UNMAPPED_YET,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "unmapped_slots": unmapped_slots,
+            "error_codes": [],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
+    # Gate 4: Wall 4 (`WALL_UNDECIDABLE_DELEGATE`)
+    if (
+        unbounded
+        or len(loci_ids) > MAX_CGG_UNFOLDING_NODES
+        or len(traj_nodes) > MAX_CGG_UNFOLDING_NODES
+        or len(parsed_couplings) > MAX_CGG_COUPLINGS
+        or len(traj_transitions) > MAX_CGG_TRAJECTORY_EDGES
+    ):
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_WALL_UNDECIDABLE,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "delegate_to": "host_lean_only",
+            "error_codes": ["E-CGG-WALL4-UNBOUNDED"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
+    # Gate 5: Isolated reading `[U]` (`REJECTED_READING_U`)
+    if stratum == "U":
+        return {
+            "ok": False,
+            "schema_version": "cgg-wall3-v1",
+            "status": STATUS_REJECTED_READING_U,
+            "kernel_verified": False,
+            "stratum": stratum,
+            "error_codes": ["E-CGG-FW2-TAINT"],
+            "overall_certification": OVERALL_CERTIFICATION,
+        }
+
+    # Gate 6: Theorem proofs
+    theorems: list[dict[str, Any]] = []
+    open_future_branch = "none"
+    disturbance_branch = "none"
+
+    for target in theorem_targets:
+        if target == "thm_unfolding_step":
+            if not preconditions_hold and expected_step_admissible:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_KERNEL_REJECTED,
+                    "kernel_verified": False,
+                    "stratum": stratum,
+                    "error_codes": ["E-CGG-PRECONDITION-BLOCKED"],
+                    "refutation_witness": {
+                        "name": "thm_unfolding_step",
+                        "branch": "precondition_blocked",
+                        "becoming_anchor": "Becoming.Kernel.Modal",
+                    },
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+            theorems.append({
+                "name": "thm_unfolding_step",
+                "branch": "admissible" if preconditions_hold else "precondition_blocked",
+                "becoming_anchor": "Becoming.Kernel.Modal",
+            })
+
+        elif target == "thm_uncoupled_invariance":
+            universe: list[str] = []
+            u_index: dict[str, int] = {}
+
+            def _add_locus(name: str) -> None:
+                if name and name not in u_index:
+                    u_index[name] = len(universe)
+                    universe.append(name)
+
+            for lid in loci_ids:
+                _add_locus(lid)
+            for m in mutated_loci:
+                _add_locus(m)
+            _add_locus(observed_locus)
+            for obs, tgt, _ in parsed_couplings:
+                _add_locus(obs)
+                _add_locus(tgt)
+            for cl in coupled_loci:
+                _add_locus(cl)
+            for u, v in causal_edges:
+                _add_locus(u)
+                _add_locus(v)
+            if not universe:
+                _add_locus("_locus_0")
+            if len(universe) > MAX_CGG_UNFOLDING_NODES:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_WIRE_ERROR,
+                    "kernel_verified": False,
+                    "error": {"code": "E-CGG-LIMIT", "message": "combined loci exceed 64"},
+                    "error_codes": ["E-CGG-LIMIT"],
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+
+            obs_idx = u_index[observed_locus]
+            mut_set = {u_index[m] for m in mutated_loci if m in u_index}
+            adj: list[list[int]] = [[] for _ in universe]
+            for u, v in causal_edges:
+                if u in u_index and v in u_index:
+                    adj[u_index[u]].append(u_index[v])
+            for obs, tgt, has_dist in parsed_couplings:
+                if has_dist and obs in u_index and tgt in u_index:
+                    oi, di = u_index[obs], u_index[tgt]
+                    adj[oi].append(di)
+                    adj[di].append(oi)
+
+            coupled_set: set[int] = set()
+            q_bfs: deque[int] = deque()
+            for cl in coupled_loci:
+                if cl in u_index:
+                    ci = u_index[cl]
+                    if ci not in coupled_set:
+                        coupled_set.add(ci)
+                        q_bfs.append(ci)
+            for mi in mut_set:
+                for nxt in adj[mi]:
+                    if nxt not in coupled_set:
+                        coupled_set.add(nxt)
+                        q_bfs.append(nxt)
+            while q_bfs:
+                cur = q_bfs.popleft()
+                for nxt in adj[cur]:
+                    if nxt not in coupled_set:
+                        coupled_set.add(nxt)
+                        q_bfs.append(nxt)
+
+            if obs_idx in mut_set or obs_idx in coupled_set:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_REJECTED_COUPLED_LOCUS,
+                    "kernel_verified": False,
+                    "stratum": stratum,
+                    "error_codes": ["E-CGG-COUPLED-LOCUS"],
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+            theorems.append({
+                "name": "thm_uncoupled_invariance",
+                "branch": "uncoupled_invariant",
+                "becoming_anchor": "OperationalSpace",
+            })
+
+        elif target == "thm_conditional_non_disturbance":
+            has_dist = any(has_d for _, _, has_d in parsed_couplings)
+            if has_dist and claim_non_disturbance:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_REJECTED_BACKACTION,
+                    "kernel_verified": False,
+                    "stratum": stratum,
+                    "disturbance_branch": "backaction_refuted",
+                    "error_codes": ["E-CGG-BACKACTION"],
+                    "refutation_witness": {
+                        "name": "thm_conditional_non_disturbance",
+                        "branch": "backaction_refuted",
+                        "becoming_anchor": "OperationalSpace",
+                    },
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+            disturbance_branch = "performative_backaction" if has_dist else "zero_disturbance"
+            theorems.append({
+                "name": "thm_conditional_non_disturbance",
+                "branch": disturbance_branch,
+                "becoming_anchor": "OperationalSpace",
+            })
+
+        elif target == "thm_open_future_or_capture":
+            n_nodes = len(traj_nodes)
+            if n_nodes == 0:
+                return _op14_syntax_error("`trajectory.nodes` must be non-empty")
+            t_idx = {name: i for i, name in enumerate(traj_nodes)}
+            q0_idx = t_idx[traj_initial] if traj_initial is not None else 0
+            t_adj: list[list[int]] = [[] for _ in range(n_nodes)]
+            t_radj: list[list[int]] = [[] for _ in range(n_nodes)]
+            t_edges = [(t_idx[u], t_idx[v]) for u, v in traj_transitions]
+            for ui, vi in t_edges:
+                t_adj[ui].append(vi)
+                t_radj[vi].append(ui)
+            viable_set = {t_idx[vn] for vn in viable_nodes}
+
+            reachable_q0: set[int] = {q0_idx}
+            fq: deque[int] = deque([q0_idx])
+            while fq:
+                u = fq.popleft()
+                for v in t_adj[u]:
+                    if v not in reachable_q0:
+                        reachable_q0.add(v)
+                        fq.append(v)
+
+            can_reach_viable: set[int] = set(viable_set)
+            rq: deque[int] = deque(viable_set)
+            while rq:
+                v = rq.popleft()
+                for u in t_radj[v]:
+                    if u not in can_reach_viable:
+                        can_reach_viable.add(u)
+                        rq.append(u)
+
+            open_future_holds = bool(viable_set) and all(
+                r in can_reach_viable for r in reachable_q0
+            )
+            explicit_basin = bool(captured_basin)
+            if explicit_basin:
+                basin = {t_idx[cn] for cn in captured_basin}
+            elif not open_future_holds and q0_idx not in can_reach_viable:
+                basin = set(reachable_q0)
+            else:
+                basin = set()
+
+            basin_has_q0 = q0_idx in basin
+            basin_closed = all((u not in basin) or (v in basin) for u, v in t_edges)
+            basin_disjoint = not any((i in basin) and (i in viable_set) for i in range(n_nodes))
+            capture_holds = (
+                (explicit_basin or (not open_future_holds and q0_idx not in can_reach_viable))
+                and basin_has_q0
+                and basin_closed
+                and basin_disjoint
+            )
+
+            if explicit_basin and not capture_holds:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_KERNEL_REJECTED,
+                    "kernel_verified": False,
+                    "stratum": stratum,
+                    "error_codes": ["E-CGG-TRAJECTORY-REJECTED"],
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+            if not open_future_holds and not capture_holds:
+                return {
+                    "ok": False,
+                    "schema_version": "cgg-wall3-v1",
+                    "status": STATUS_KERNEL_REJECTED,
+                    "kernel_verified": False,
+                    "stratum": stratum,
+                    "error_codes": ["E-CGG-TRAJECTORY-REJECTED"],
+                    "overall_certification": OVERALL_CERTIFICATION,
+                }
+
+            if open_future_holds and not explicit_basin:
+                open_future_branch = "open_future"
+                anchor = "ConstructiveSynthesis"
+            else:
+                open_future_branch = "post_fixed_capture"
+                anchor = "Becoming.Kernel.Modal"
+            theorems.append({
+                "name": "thm_open_future_or_capture",
+                "branch": open_future_branch,
+                "becoming_anchor": anchor,
+            })
+
+    return {
+        "ok": True,
+        "schema_version": "cgg-wall3-v1",
+        "status": STATUS_KERNEL_VERIFIED,
+        "kernel_verified": False,
+        "kernel_admissible": True,
+        "stratum": stratum,
+        "theorem_targets": theorem_targets,
+        "open_future_branch": open_future_branch,
+        "disturbance_branch": disturbance_branch,
+        "theorems": theorems,
+        "error_codes": [],
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
+def _op14_spec_for_wasm(
+    spec_or_state: Mapping[str, Any] | UnfoldingState | RelationalState | Situation,
+    kwargs: Mapping[str, Any],
+) -> dict[str, Any]:
+    if isinstance(spec_or_state, Mapping):
+        if kwargs:
+            raise TypeError(
+                "verify_verb_transition_via_cgg_wasm does not accept builder kwargs when given a raw spec mapping"
+            )
+        spec_dict = dict(spec_or_state)
+        normalized = _reject_float(spec_dict, "op14_spec")
+        if not isinstance(normalized, dict):
+            raise TypeError("Op 14 spec must normalize to a JSON object")
+        return normalized
+    return unfolding_trajectory_to_cgg_spec(spec_or_state, **kwargs)
+
+
+def verify_verb_transition_via_cgg_wasm(
+    spec_or_state: Mapping[str, Any] | UnfoldingState | RelationalState | Situation,
+    *,
+    repo_root: Path | None = None,
+    export_lean: bool = False,
+    node_bin: str | None = None,
+    **builder_kwargs: Any,
+) -> dict[str, Any]:
+    """Verify an ``Op 14`` unfolding/transition bundle through ``daoli-cgg`` WASM Op 14."""
+    spec = _op14_spec_for_wasm(spec_or_state, builder_kwargs)
+    payload = dict(spec)
+    if export_lean:
+        payload["export_lean"] = True
+    elif "export_lean" not in payload:
+        payload["export_lean"] = False
+
+    try:
+        result = invoke_cgg_wasm_op(
+            CGG_VERB_TRANSITION_OP,
+            payload,
+            repo_root=repo_root,
+            node_bin=node_bin,
+        )
+    except FileNotFoundError as exc:
+        return _bridge_failure(STATUS_WASM_UNAVAILABLE, "E-CGG-WASM-UNAVAILABLE", str(exc))
+    except (OSError, RuntimeError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+        return _bridge_failure(STATUS_BRIDGE_ERROR, "E-CGG-BRIDGE", str(exc))
+
+    if "status" not in result:
+        err = result.get("error")
+        code = str(err.get("code")) if isinstance(err, Mapping) and err.get("code") else "E-CGG-SYNTAX"
+        result["status"] = STATUS_WIRE_ERROR
+        result.setdefault("error_codes", [code])
+        result.setdefault("kernel_verified", False)
+    result.setdefault("overall_certification", OVERALL_CERTIFICATION)
+    result["engine"] = "daoli-cgg-wasm op 14"
+    result["python_spec"] = spec
+    return result
+
+
+def differential_check_verb_transition_wasm(
+    spec_or_state: Mapping[str, Any] | UnfoldingState | RelationalState | Situation,
+    *,
+    repo_root: Path | None = None,
+    export_lean: bool = False,
+    node_bin: str | None = None,
+    **builder_kwargs: Any,
+) -> dict[str, Any]:
+    """Compare the pure-Python ``Op 14`` oracle against ``daoli-cgg`` WASM Op 14."""
+    spec = _op14_spec_for_wasm(spec_or_state, builder_kwargs)
+    py = oracle_verify_verb_transition_op14(spec)
+    wasm = verify_verb_transition_via_cgg_wasm(
+        spec,
+        repo_root=repo_root,
+        export_lean=export_lean,
+        node_bin=node_bin,
+    )
+    wasm_status = str(wasm.get("status", ""))
+    raw_codes = wasm.get("error_codes")
+    wasm_codes = sorted({str(c) for c in raw_codes}) if isinstance(raw_codes, list) else []
+    py_codes = sorted({str(c) for c in py.get("error_codes", ())})
+
+    checks: dict[str, bool] = {
+        "status": wasm_status == py["status"],
+        "ok": bool(wasm.get("ok")) == bool(py["ok"]),
+        "error_codes": wasm_codes == py_codes,
+    }
+    if py["status"] == STATUS_UNMAPPED_YET:
+        raw_slots = wasm.get("unmapped_slots")
+        wasm_slots = [str(s) for s in raw_slots] if isinstance(raw_slots, list) else []
+        checks["unmapped_slots"] = wasm_slots == list(py.get("unmapped_slots", ()))
+    if py["status"] == STATUS_WALL_UNDECIDABLE:
+        checks["delegate_to"] = wasm.get("delegate_to") == py.get("delegate_to")
+    if py["status"] == STATUS_REJECTED_BACKACTION:
+        checks["disturbance_branch"] = wasm.get("disturbance_branch") == "backaction_refuted"
+        ref_wit = wasm.get("refutation_witness")
+        checks["refutation_witness_branch"] = (
+            isinstance(ref_wit, Mapping) and ref_wit.get("branch") == "backaction_refuted"
+        )
+    if py["status"] == STATUS_KERNEL_VERIFIED:
+        checks["kernel_verified"] = wasm.get("kernel_verified") is True
+        checks["open_future_branch"] = wasm.get("open_future_branch") == py.get("open_future_branch")
+        checks["disturbance_branch"] = wasm.get("disturbance_branch") == py.get("disturbance_branch")
+        raw_thms = wasm.get("theorems")
+        wasm_thms = (
+            [
+                (str(t.get("name")), str(t.get("branch")), str(t.get("becoming_anchor")))
+                for t in raw_thms
+                if isinstance(t, Mapping)
+            ]
+            if isinstance(raw_thms, list)
+            else []
+        )
+        py_thms = [
+            (str(t["name"]), str(t["branch"]), str(t["becoming_anchor"]))
+            for t in py.get("theorems", ())
+        ]
+        checks["theorems"] = wasm_thms == py_thms
+
+    mismatches = sorted(name for name, passed in checks.items() if not passed)
+    return {
+        "agree": not mismatches,
+        "checks": checks,
+        "mismatches": mismatches,
+        "wasm_available": wasm_status not in ENVIRONMENT_STATUSES,
+        "python_oracle": py,
+        "wasm_result": wasm,
+        "spec": spec,
+        "overall_certification": OVERALL_CERTIFICATION,
+    }
+
+
 __all__ = [
     "CGG_WIRE_OP",
     "CGG_VERB_SCHEMA_OP",
+    "CGG_VERB_TRANSITION_OP",
+    "MAX_CGG_UNFOLDING_NODES",
+    "MAX_CGG_COUPLINGS",
+    "MAX_CGG_TRAJECTORY_EDGES",
+    "OP14_THEOREM_TARGETS",
+    "STATUS_KERNEL_VERIFIED",
+    "STATUS_UNMAPPED_YET",
+    "STATUS_REJECTED_FW2",
+    "STATUS_REJECTED_READING_U",
+    "STATUS_WALL_UNDECIDABLE",
+    "STATUS_REJECTED_COUPLED_LOCUS",
+    "STATUS_REJECTED_BACKACTION",
+    "STATUS_KERNEL_REJECTED",
     "CombinatorSpec",
     "operator_to_combinator",
     "map_fw2_error",
     "check_cgg_fw2",
     "expr_to_cgg_wire",
     "verb_schema_to_cgg_spec",
+    "unfolding_trajectory_to_cgg_spec",
+    "oracle_verify_verb_transition_op14",
     "cgg_wasm_path",
     "invoke_cgg_wasm_op",
     "verify_expr_via_cgg_wasm",
@@ -1208,4 +2324,6 @@ __all__ = [
     "python_verb_schema_verdict",
     "verify_verb_schema_via_cgg_wasm",
     "differential_check_verb_schema_wasm",
+    "verify_verb_transition_via_cgg_wasm",
+    "differential_check_verb_transition_wasm",
 ]
