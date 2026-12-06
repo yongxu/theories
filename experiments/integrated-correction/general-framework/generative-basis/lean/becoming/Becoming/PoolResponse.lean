@@ -230,7 +230,13 @@ theorem response_not_fixed_by_coupling
         law.take t g l c ≠ law.take t g l' c) ∧
       ∃ law : ExchangeLaw F C, law.Through W obs (fun _ => false) ∧
         ∀ s h m m', law.GivesAlike s h m m' :=
-  ⟨⟨ofClass W obs l decided, ofClass_through, fun same => apart (ofClass_take_iff.mp same)⟩,
+  ⟨⟨ofClass W obs l decided, ofClass_through, fun same =>
+      apart (_root_.Becoming.Kernel.Modal.merged_reads_alike
+        (reads := fun w b => (ofClass W obs l decided).take t g l c = w ↔ b)
+        (same := fun a b => a → b) (fun _ _ _ h1 h2 ha => h2.mp (h1.mpr ha))
+        (judge := fun x : Nat => x) same
+        ⟨fun _ s _ => Web.AlikeThrough.refl s, fun _ => rfl⟩ ofClass_take_iff
+        (fun s _ => Web.AlikeThrough.refl s))⟩,
    zero, zero_through, fun _ _ _ _ _ => ⟨rfl, rfl⟩⟩
 
 end ExchangeLaw

@@ -215,7 +215,14 @@ theorem waitsAll_withholding_stays_le {n m : Nat} {a : α}
 of `k` waits to `a` makes `a` withhold at every step from `k` on.** -/
 theorem withholding_spreads {b a : α} {k n : Nat} (out : ¬ s b) (ch : Chain up k b a)
     (le : k ≤ n) : ¬ (Law.run (waitsAll up) s).state n a :=
-  fun gives => out ((waitsAll_closed up s n a).mp gives b ⟨k, le, ch⟩)
+  _root_.Becoming.Kernel.Modal.Closed.not_entails
+    (R := fun p q : Nat × α => q.1 = 0 ∧ Within up p.1 q.2 p.2)
+    (P := fun p : Nat × α => (Law.run (waitsAll up) s).state p.1 p.2)
+    (Target := fun p : Nat × α => p.1 = 0 → p.2 = b → s b)
+    (fun p hp q ⟨hq, within⟩ => hq ▸ (waitsAll_closed up s p.1 p.2).mp hp q.2 within)
+    (fun | (0, _), hp, _, hb => hb ▸ hp
+         | (_ + 1, _), _, h0, _ => Nat.noConfusion h0)
+    (u := (n, a)) (u₀ := (0, b)) ⟨rfl, k, le, ch⟩ (fun h => out (h rfl rfl))
 
 /-- **One withholding ends all giving in a family reached from it.** Where every formation lies
 within `d` waits of `b`, and `b` withholds at the start, every formation withholds at every step

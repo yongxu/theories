@@ -540,32 +540,39 @@ theorem alike_within_closed {region : F → Prop}
       ∀ g c, region g → W.CoupledInto obs g c →
         L.take t h c = L'.take t h c ∧ L.give t h c = L'.give t h c) :
     ∀ t g, region g → W.AlikeThrough obs g W.level W'.level t :=
-  have alikeOf : ∀ t, (∀ g, region g → ∀ c, W.CoupledInto obs g c → W.level t c = W'.level t c) →
+  have alikeOf : ∀ t, (∀ c, (∃ g, region g ∧ W.CoupledInto obs g c) → W.level t c = W'.level t c) →
       ∀ g, region g → W.AlikeThrough obs g W.level W'.level t := fun t same g member =>
     ⟨⟨fun admits c requires => Nat.le_trans (admits c requires)
-        (Nat.le_of_eq (same g member c (.inl ⟨t, requires⟩))),
+        (Nat.le_of_eq (same c ⟨g, member, .inl ⟨t, requires⟩⟩)),
       fun admits c requires => Nat.le_trans (admits c requires)
-        (Nat.le_of_eq (same g member c (.inl ⟨t, requires⟩)).symm)⟩,
-     fun c observed => same g member c (.inr observed)⟩
-  fun t g member => alikeOf t (fun g' inside c registers =>
-    levels_related_until (L := L) (L' := L') (W := W) (W' := W') keptByExchange_eq
-      (A := fun _ c => ∃ g, region g ∧ W.CoupledInto obs g c) (N := t)
-      (fun s _ c ⟨g, m, r⟩ => balanced s g c m r c (.head _))
-      (fun s _ c ⟨g, m, r⟩ => balanced' s g c m r c (.head _))
-      (fun _ _ _ h => h)
-      (fun c ⟨g, m, r⟩ => start g m c r)
-      (fun s _ hist c ⟨g, m, r⟩ =>
-        have each : ∀ h, h ∈ L.present s →
-            L.take s h c = L'.take s h c ∧ L.give s h c = L'.give s h c := fun h mem =>
-          exchange_agrees_within closed closed' (present s) m r mem fun inside' =>
-            responds h inside' s
-              (fun q le => alikeOf q (fun g'' m'' d reg => hist q le d ⟨g'', m'', reg⟩) h inside')
-              g c m r
-        ⟨(total_congr_on fun h mem => (each h mem).1).trans
-            (congrArg (fun as => total as fun h => L'.take s h c) (present s)),
-         (total_congr_on fun h mem => (each h mem).2).trans
-            (congrArg (fun as => total as fun h => L'.give s h c) (present s))⟩)
-      t (Nat.le_refl t) c ⟨g', inside, registers⟩) g member
+        (Nat.le_of_eq (same c ⟨g, member, .inl ⟨t, requires⟩⟩).symm)⟩,
+     fun c observed => same c ⟨g, member, .inr observed⟩⟩
+  let run := levelRun (L := L) (W := W) (fun c => ∃ g, region g ∧ W.CoupledInto obs g c)
+    fun t c ⟨g, member, registers⟩ => balanced t g c member registers
+  let run' := levelRun (L := L') (W := W') (fun c => ∃ g, region g ∧ W.CoupledInto obs g c)
+    fun t c ⟨g, member, registers⟩ => balanced' t g c member registers
+  have levels := runs_related (P := levelProcess L (fun c => ∃ g, region g ∧ W.CoupledInto obs g c))
+    (P' := levelProcess L' (fun c => ∃ g, region g ∧ W.CoupledInto obs g c))
+    (fun l l' => ∀ c, (∃ g, region g ∧ W.CoupledInto obs g c) → l c = l' c)
+    (fun t t' => t = t' ∧ ∀ c, (∃ g, region g ∧ W.CoupledInto obs g c) →
+      L.taken t c = L'.taken t' c ∧ L.given t c = L'.given t' c)
+    (fun _ s' _ _ _ u' same ⟨rfl, agree⟩ step step' c hc =>
+      add_right_cancel (L.taken _ c)
+        ((step c hc).trans ((congrArg (· + _) (same c hc)).trans
+          ((congrArg (s' c + ·) (agree c hc).2).trans
+            ((step' c hc).symm.trans (congrArg (u' c + ·) (agree c hc).1.symm))))))
+    run run' (fun c ⟨g, member, registers⟩ => start g member c registers)
+    (fun n upto => ⟨rfl, fun c ⟨g, member, registers⟩ =>
+      have each : ∀ h, h ∈ L.present n →
+          L.take n h c = L'.take n h c ∧ L.give n h c = L'.give n h c := fun h mem =>
+        exchange_agrees_within closed closed' (present n) member registers mem
+          fun inside => responds h inside n (fun r le => alikeOf r (upto r le) h inside)
+            g c member registers
+      ⟨(total_congr_on fun h mem => (each h mem).1).trans
+          (congrArg (fun as => total as fun h => L'.take n h c) (present n)),
+       (total_congr_on fun h mem => (each h mem).2).trans
+          (congrArg (fun as => total as fun h => L'.give n h c) (present n))⟩⟩)
+  fun t g member => alikeOf t (levels t t (Nat.le_refl t)) g member
 
 /-- Reach blindness where the members respond, for `f`'s coupling closure drawn through both
 flows. -/

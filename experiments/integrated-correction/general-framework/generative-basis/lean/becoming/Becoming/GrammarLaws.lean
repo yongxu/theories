@@ -2,6 +2,10 @@ import Becoming.Grammar
 import Becoming.GrammarMap
 import Becoming.Prelude
 import Becoming.Kernel.Modal
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Kernel.Enriched
+import Becoming.Kernel.Diagonal
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # The five shared laws on the grammar (共律)
@@ -1812,6 +1816,14 @@ theorem «线或在所闭» {Q : «际» α} {g : Nat → α} {T : Nat}
   | k + 1, no => «线或在所闭» still k fun within =>
       still (T + k) (Nat.le_add_right T k) fun step => no («所闭之传递» within («缘在所闭» step))
 
+/-- Ending on every branch (`«尽» R L`) instantiates `Kernel.Modal.Lfp (Kernel.Modal.Box («续» R L))`. -/
+theorem «尽_iff_lfp» {α : Type u} (R L : «际» α) (x : α) :
+    «尽» R L x ↔ Kernel.Modal.Lfp (Kernel.Modal.Box («续» R L)) x :=
+  ⟨fun h K hPre => by
+     induction h with
+     | mk _ ih => exact hPre _ fun y hy => ih y hy,
+   fun h => h («尽» R L) fun _ hBox => .mk hBox⟩
+
 /-- **Falls that end do not recur** (尽则不或屡). Where the steps of a line from `T` on are steps of
 `Q`, each as far as can be refuted, and every course of `Q` steps then an `F` step ends from the
 line's place at `T` (`«尽» («而» («所闭» Q) F) «一»`), it is not the case that the line's `F` steps
@@ -1820,20 +1832,11 @@ inductive, and each `F` step found is one step further along a course that ends.
 theorem «尽则不或屡» {Q F : «际» α} {g : Nat → α} {T : Nat}
     (still : ∀ t, T ≤ t → ¬¬ Q (g t) (g (t + 1))) (ends : «尽» («而» («所闭» Q) F) «一» (g T)) :
     ¬ «或屡» F g T :=
-  have key : ∀ {x : α}, «尽» («而» («所闭» Q) F) «一» x → ∀ T, g T = x →
-      (∀ t, T ≤ t → ¬¬ Q (g t) (g (t + 1))) → ¬ «或屡» F g T := by
-    intro x ends
-    induction ends with
-    | mk _ ih =>
-      intro T at_x still recurs
-      exact recurs T (Nat.le_refl T) fun ⟨t, later, fall⟩ =>
-        match le_dest later with
-        | ⟨k, gap⟩ => «线或在所闭» still k fun within =>
-          ih (g (t + 1)) ⟨⟨g t, Eq.subst (motive := fun w => «所闭» Q w (g t)) at_x
-              (Eq.subst (motive := fun u => «所闭» Q (g T) (g u)) gap.symm within), fall⟩, trivial⟩
-            (t + 1) rfl (fun u from_ => still u (Nat.le_trans later (Nat.le_of_succ_le from_)))
-            (fun N from_ => recurs N (Nat.le_trans later (Nat.le_of_succ_le from_)))
-  key ends T rfl still
+  Kernel.Modal.lfp_box_closure_nonrecurrent still
+    (Kernel.Modal.lfp_mono
+      (fun _ _ hBox y ⟨w, hw, hf⟩ =>
+        hBox y ⟨⟨w, fun P hC hp => hw P (fun x' hx' y' hr' => hC x' y' hx' hr') hp, hf⟩, trivial⟩)
+      (g T) ((«尽_iff_lfp» («而» («所闭» Q) F) «一» (g T)).mp ends))
 
 /-- **Falls that end, outright, do not recur.** -/
 theorem «尽则不屡» {Q F : «际» α} {g : Nat → α} {T : Nat}
@@ -2751,10 +2754,10 @@ alike.** The read-alone part carries a law, possibly partial (nothing is said ab
 existing), exactly where what the map leaves out makes no difference to where it goes. -/
 theorem «像定后当且仅当同行» {π : α → κ} {R : «际» α} :
     «定后» («像» π R) ↔ «同行» R (fun s s' => π s = π s') :=
-  ⟨fun fixed => «同行之逐点».mpr fun s s' e u u' r r' =>
-      fixed (π u) (π u') ⟨π s, ⟨s, u, rfl, r, rfl⟩, ⟨s', u', e.symm, r', rfl⟩⟩,
-   fun alike _ _ ⟨_, ⟨s, u, at_k, r, to⟩, ⟨s', u', at_k', r', to'⟩⟩ =>
-    to.symm.trans ((«同行之逐点».mp alike s s' (at_k.trans at_k'.symm) u u' r r').trans to')⟩
+  ⟨fun fixed => «同行之逐点».mpr
+     ((Kernel.Modal.quotRel_functional_iff π R).mp fun _ _ _ h₁ h₂ => fixed _ _ ⟨_, h₁, h₂⟩),
+   fun alike _ _ ⟨k, h₁, h₂⟩ =>
+     (Kernel.Modal.quotRel_functional_iff π R).mpr («同行之逐点».mp alike) k _ _ h₁ h₂⟩
 
 /-- Going alike under identity (`«静»`) is having a fixed successor (同行静当且仅当定后). -/
 theorem «同行静当且仅当定后» {R : «际» α} : «同行» R «静» ↔ «定后» R :=
@@ -2957,5 +2960,271 @@ theorem «生生_iff_gfp» {α : Type u} (R E : «际» α) (x : α) :
 theorem «延_iff_gfp» {α : Type u} (R L : «际» α) (x : α) :
     «延» R L x ↔ Kernel.Modal.Gfp (fun S z => ∃ w, S w ∧ «续» R L z w) x :=
   ⟨fun ⟨S, hx, hPost⟩ => ⟨S, hPost, hx⟩, fun ⟨S, hPost, hx⟩ => ⟨S, hx, hPost⟩⟩
+
+/-- Grammar continuation `«延» R L` instantiates `Kernel.Modal.Gfp (Kernel.Modal.Diamond («续» R L))`. -/
+theorem «延_iff_gfp_diamond» {α : Type u} (R L : «际» α) (x : α) :
+    «延» R L x ↔ Kernel.Modal.Gfp (Kernel.Modal.Diamond («续» R L)) x :=
+  ⟨fun ⟨S, hx, hPost⟩ => ⟨S, fun z hz => match hPost z hz with | ⟨w, hw, hc⟩ => ⟨w, hc, hw⟩, hx⟩,
+   fun ⟨S, hPost, hx⟩ => ⟨S, hx, fun z hz => match hPost z hz with | ⟨w, hc, hw⟩ => ⟨w, hw, hc⟩⟩⟩
+
+/-- Grammar ceasing `«息» R E` instantiates `Kernel.Modal.Lfp (Kernel.Modal.Box («复生至» R E))`. -/
+theorem «息_iff_lfp» {α : Type u} (R E : «际» α) (x : α) :
+    «息» R E x ↔ Kernel.Modal.Lfp (Kernel.Modal.Box («复生至» R E)) x :=
+  ⟨fun h K hPre => by
+     induction h with
+     | mk _ ih => exact hPre _ fun w hw => ih w hw,
+   fun h => h («息» R E) fun _ hBox => .mk hBox⟩
+
+/-- Grammar renewal without end `«生生» R E` instantiates `Kernel.Modal.Gfp (Kernel.Modal.Diamond («复生至» R E))`. -/
+theorem «生生_iff_gfp_diamond» {α : Type u} (R E : «际» α) (x : α) :
+    «生生» R E x ↔ Kernel.Modal.Gfp (Kernel.Modal.Diamond («复生至» R E)) x :=
+  ⟨fun ⟨S, hPost, hx⟩ =>
+     ⟨S, fun z hz => match hPost z hz with | ⟨y, w, hr, hb, hl, hw⟩ => ⟨w, ⟨y, hr, hb, hl⟩, hw⟩, hx⟩,
+   fun ⟨S, hPost, hx⟩ =>
+     ⟨S, fun z hz => match hPost z hz with | ⟨w, ⟨y, hr, hb, hl⟩, hw⟩ => ⟨y, w, hr, hb, hl, hw⟩, hx⟩⟩
+
+/-- Derivation of `«延尽不并»` directly from `Kernel.Modal.lfp_box_not_gfp_diamond`. -/
+theorem «延尽不并_of_kernel» {α : Type u} {R L : «际» α} {x : α} (h : «尽» R L x) :
+    ¬ «延» R L x :=
+  fun hy => Kernel.Modal.lfp_box_not_gfp_diamond
+    ((«尽_iff_lfp» R L x).mp h) ((«延_iff_gfp_diamond» R L x).mp hy)
+
+/-- Derivation of `«生生不息»` directly from `Kernel.Modal.lfp_box_not_gfp_diamond`. -/
+theorem «生生不息_of_kernel» {α : Type u} {R E : «际» α} {x : α} (h : «生生» R E x) :
+    ¬ «息» R E x :=
+  fun hc => Kernel.Modal.lfp_box_not_gfp_diamond
+    ((«息_iff_lfp» R E x).mp hc) ((«生生_iff_gfp_diamond» R E x).mp h)
+
+/-! ## Bridges to `Becoming.Kernel.{Enriched,DissipativeOpen,FiniteCounting,Diagonal}` -/
+
+section KernelBridges
+
+universe w
+
+/-- A relation as a process with one unlabeled move. -/
+def relProc {α : Type u} (R : «际» α) : Generative.Process α Unit :=
+  ⟨fun x _ y => R x y⟩
+
+/-- The self-simulation a constant class gives: nearness is the class at every radius. -/
+def constantSim {V : Type v} (M : Kernel.DissipativeOpen.OrderedScale V) {α : Type u}
+    {R E : «际» α} (h : «有常» R E) :
+    Kernel.Enriched.VSimulation M (relProc R) (relProc R) where
+  near := fun s q _ => E s q
+  gain := fun r => r
+  near_mono := fun _ hn => hn
+  gain_mono := fun hr => hr
+  step_sim := @fun s _ s' q _ hstep hnear =>
+    match («有常之逐点» R E).mp h s q hnear s' hstep with
+    | ⟨q', hr, he⟩ => ⟨(), q', hr, he⟩
+
+/-- Constancy (`«有常»`) is having a self-simulation whose nearness is the class at every radius. -/
+theorem constancy_iff_self_simulation {V : Type v} (M : Kernel.DissipativeOpen.OrderedScale V)
+    {α : Type u} (R E : «际» α) :
+    «有常» R E ↔
+      ∃ sim : Kernel.Enriched.VSimulation M (relProc R) (relProc R),
+        ∀ s q r, sim.near s q r ↔ E s q :=
+  ⟨fun h => ⟨constantSim M h, fun _ _ _ => Iff.rfl⟩,
+   fun ⟨sim, hn⟩ => («有常之逐点» R E).mpr fun u u' he v hr =>
+     match sim.step_sim (a := ()) hr ((hn u u' M.zero).mpr he) with
+     | ⟨_, v', hr', hnear⟩ => ⟨v', hr', (hn v v' _).mp hnear⟩⟩
+
+/-- A constant class is kept along every trace (`Kernel.Enriched.VSimulation.trace_sim`). -/
+theorem constancy_along_traces {α : Type u} {R E : «际» α} (h : «有常» R E)
+    {s s' : α} {as : List Unit} {q : α} (tr : Generative.Trace (relProc R) s as s') (he : E s q) :
+    ∃ (bs : List Unit) (q' : α),
+      bs.length = as.length ∧ Generative.Trace (relProc R) q bs q' ∧ E s' q' :=
+  (constantSim Kernel.DissipativeOpen.natOrderedScale h).trace_sim (r := 0) tr he
+
+/-- The core (`«核»`): related by a symmetric self-simulation inside the class. -/
+theorem core_iff_self_simulation {V : Type v} (M : Kernel.DissipativeOpen.OrderedScale V)
+    {α : Type u} (R E : «际» α) (x y : α) :
+    «核» R E x y ↔
+      ∃ S : «际» α, «则» S E ∧ «则» S («逆» S) ∧
+        (∃ sim : Kernel.Enriched.VSimulation M (relProc R) (relProc R),
+          ∀ s q r, sim.near s q r ↔ S s q) ∧ S x y :=
+  ⟨fun ⟨S, hE, hs, hc, hxy⟩ => ⟨S, hE, hs, (constancy_iff_self_simulation M R S).mp hc, hxy⟩,
+   fun ⟨S, hE, hs, hsim, hxy⟩ => ⟨S, hE, hs, (constancy_iff_self_simulation M R S).mpr hsim, hxy⟩⟩
+
+/-- A step-wise pairing `«对» R (L t ++ G t) (L (t + 1) ++ K t)` induces a `DiscreteDissipative`
+component over `Kernel.DissipativeOpen.natEqScale`. -/
+def pairingDissipative {α : Type u} {R : «际» α} (L G K : Nat → List α)
+    (across : ∀ t, «对» R (L t ++ G t) (L (t + 1) ++ K t)) :
+    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natEqScale Nat Nat Unit where
+  step := fun t u t' => t = u ∧ t' = t + 1
+  out := fun _ _ => ()
+  storage := fun t => (L t).length
+  inRate := fun t _ => (G t).length
+  outRate := fun t _ => (K t).length
+  dissipative := fun _ _ _ ⟨rfl, rfl⟩ => «对则守数» (across _)
+
+/-- Any step of a `DiscreteDissipative Nat natEqScale` component is equivalent to a unit pairing
+under `«一»` (`«守数当且仅当可对»`). -/
+theorem dissipative_step_iff_paired {X : Type u} {U : Type v} {Y : Type w}
+    (D : Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natEqScale X U Y)
+    {x x' : X} {u : U} :
+    (D.storage x' + D.outRate u (D.out x u) = D.storage x + D.inRate u (D.out x u)) ↔
+      ∃ before given after taken : List Unit,
+        before.length = D.storage x ∧ given.length = D.inRate u (D.out x u) ∧
+          after.length = D.storage x' ∧ taken.length = D.outRate u (D.out x u) ∧
+          «对» «一» (before ++ given) (after ++ taken) :=
+  «守数当且仅当可对»
+
+/-- Any run of a `DiscreteDissipative Nat natEqScale` component yields a stretch unit pairing via
+`Kernel.DissipativeOpen.DiscreteDissipative.stretch_paired_le` and `«程守数当且仅当可对»`. -/
+theorem dissipative_stretch_paired {X : Type u} {U : Type v} {Y : Type w}
+    (D : Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natEqScale X U Y)
+    (x : Nat → X) (u : Nat → U) (hRun : ∀ t, D.step (x t) (u t) (x (t + 1))) (S n : Nat) :
+    ∃ (level lost gained : Nat → List Unit),
+      (∀ t, (level t).length = D.storage (x t)) ∧
+      (∀ t, (lost t).length = D.outRate (u t) (D.out (x t) (u t))) ∧
+      (∀ t, (gained t).length = D.inRate (u t) (D.out (x t) (u t))) ∧
+      «对» «一» (level S ++ «聚» gained (steps S n)) (level (S + n) ++ «聚» lost (steps S n)) :=
+  have hStretch := D.stretch_paired_le Kernel.DissipativeOpen.natEqScale_interchange x u hRun n S
+  have hOut := Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl)
+    (fun t => D.outRate (u t) (D.out (x t) (u t))) (steps S n)
+  have hIn := Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl)
+    (fun t => D.inRate (u t) (D.out (x t) (u t))) (steps S n)
+  «程守数当且仅当可对».mp
+    ((Naturals.add_congr rfl hOut.symm).trans (hStretch.trans (Naturals.add_congr rfl hIn)))
+
+/-- Stretch balance of `pairingDissipative` matches the cardinality of `«对之程»`. -/
+theorem pairingDissipative_stretch_eq {α : Type u} {R : «际» α} (L G K : Nat → List α)
+    (across : ∀ t, «对» R (L t ++ G t) (L (t + 1) ++ K t)) (S n : Nat) :
+    (L (S + n)).length + («聚» K (steps S n)).length =
+      (L S).length + («聚» G (steps S n)).length :=
+  «对则守数» («对之程» S n fun t _ _ => across t)
+
+/-- Vertices of a finite positive-length reach path. -/
+def pathVerts {α : Type u} {R : «际» α} :
+    ∀ {a b : α}, Kernel.FiniteCounting.Reach R a b → List α
+  | a, b, .one _ => [a, b]
+  | a, _, .more _ rest => a :: pathVerts rest
+
+theorem pathVerts_ne {α : Type u} {R : «际» α} :
+    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b), pathVerts p ≠ []
+  | _, _, .one _ => fun h => List.noConfusion h
+  | _, _, .more _ _ => fun h => List.noConfusion h
+
+theorem pathVerts_pred_or_head {α : Type u} {R : «际» α} :
+    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b) {z : α}, z ∈ pathVerts p →
+      z = a ∨ ∃ y, y ∈ pathVerts p ∧ R y z
+  | a, b, .one r, z, mem => match mem_cons_cases mem with
+    | .inl hz => .inl hz
+    | .inr hmem => match mem_cons_cases hmem with
+      | .inl hz => .inr ⟨a, .head [b], hz.symm ▸ r⟩
+      | .inr hnil => nomatch hnil
+  | a, _, .more (b := m) r rest, z, mem => match mem_cons_cases mem with
+    | .inl hz => .inl hz
+    | .inr hmem => match pathVerts_pred_or_head rest hmem with
+      | .inl hz => .inr ⟨a, .head _, hz.symm ▸ r⟩
+      | .inr ⟨y, hy, hry⟩ => .inr ⟨y, .tail a hy, hry⟩
+
+theorem pathVerts_last_pred {α : Type u} {R : «际» α} :
+    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b), ∃ y, y ∈ pathVerts p ∧ R y b
+  | a, b, .one r => ⟨a, .head [b], r⟩
+  | a, _, .more _ rest => match pathVerts_last_pred rest with
+    | ⟨y, hy, hry⟩ => ⟨y, .tail a hy, hry⟩
+
+theorem pathVerts_cycle_hasPred {α : Type u} {R : «际» α} {x : α}
+    (p : «及» R x x) : Kernel.FiniteCounting.HasPredecessors (pathVerts p) R :=
+  fun z hz => match pathVerts_pred_or_head p hz with
+    | .inl same => same ▸ pathVerts_last_pred p
+    | .inr found => found
+
+/-- `«无环» R` holds iff no nonempty finite list has a listed predecessor for every member
+(`Kernel.FiniteCounting.hasPredecessors_iff_reached_from_cycle`). -/
+theorem acyclic_iff_no_nonempty_hasPredecessors {α : Type u} (R : «际» α) :
+    «无环» R ↔ ∀ xs : List α, xs ≠ [] → ¬ Kernel.FiniteCounting.HasPredecessors xs R :=
+  ⟨fun hAcyclic xs hNe hPred =>
+     match (Kernel.FiniteCounting.exists_cycle_iff_nonempty hPred).mpr hNe with
+     | ⟨c, loop⟩ => hAcyclic c («保之及» (fun x => x) (fun _ _ e => e.2.2) loop),
+   fun hNo x hx => hNo (pathVerts hx) (pathVerts_ne hx) (pathVerts_cycle_hasPred hx)⟩
+
+def findPredIn {α : Type u} (R : «际» α) (dec : ∀ y x, Decidable (R y x)) :
+    ∀ (ys : List α) (x : α), Sum { y : α // y ∈ ys ∧ R y x } (PLift (∀ y, y ∈ ys → ¬ R y x))
+  | [], _ => .inr ⟨fun _ h => nomatch h⟩
+  | a :: ys, x => match dec a x with
+    | isTrue ha => .inl ⟨a, .head ys, ha⟩
+    | isFalse hna => match findPredIn R dec ys x with
+      | .inl ⟨y, hy, hry⟩ => .inl ⟨y, .tail a hy, hry⟩
+      | .inr ⟨hnone⟩ => .inr ⟨fun y hy => match mem_cons_cases hy with
+        | .inl same => same ▸ hna
+        | .inr rest => hnone y rest⟩
+
+def findAllPredsIn {α : Type u} (R : «际» α) (dec : ∀ y x, Decidable (R y x)) (xs : List α) :
+    ∀ (zs : List α), Sum { x : α // x ∈ zs ∧ ∀ y, y ∈ xs → ¬ R y x }
+      (PLift (∀ x, x ∈ zs → ∃ y, y ∈ xs ∧ R y x))
+  | [] => .inr ⟨fun _ h => nomatch h⟩
+  | x :: zs => match findPredIn R dec xs x with
+    | .inr ⟨hnone⟩ => .inl ⟨x, .head zs, hnone⟩
+    | .inl ⟨y, hy, hry⟩ => match findAllPredsIn R dec xs zs with
+      | .inl ⟨w, hw, hwnone⟩ => .inl ⟨w, .tail x hw, hwnone⟩
+      | .inr ⟨hall⟩ => .inr ⟨fun z hz => match mem_cons_cases hz with
+        | .inl same => ⟨y, hy, same ▸ hry⟩
+        | .inr rest => hall z rest⟩
+
+/-- Every nonempty finite list in an acyclic decidable relation has a local `«生»` within the list. -/
+theorem acyclic_exists_local_beginning {α : Type u} {R : «际» α}
+    (hAcyclic : «无环» R) (dec : ∀ y x, Decidable (R y x))
+    {xs : List α} (hNe : xs ≠ []) :
+    ∃ x, x ∈ xs ∧ «生» (Kernel.FiniteCounting.StepIn xs R) «一» x :=
+  match findAllPredsIn R dec xs xs with
+  | .inl ⟨x, hx, hnone⟩ => ⟨x, hx, fun ⟨y, ⟨hy, _, hry⟩, _⟩ => hnone y hy hry⟩
+  | .inr ⟨hPred⟩ => absurd hPred ((acyclic_iff_no_nonempty_hasPredecessors R).mp hAcyclic xs hNe)
+
+/-- Strict expressive-scope extension between stages of a diagonal unfolding. -/
+def unfoldExt {A : Type u} {B : Type v} (same : B → B → Prop) (φ : Nat → A → A → B) :
+    «际» Nat :=
+  fun n m =>
+    (∀ g : A → B, Kernel.Diagonal.Says same (φ n) g → Kernel.Diagonal.Says same (φ m) g) ∧
+      ∃ g : A → B, Kernel.Diagonal.Says same (φ m) g ∧ ¬ Kernel.Diagonal.Says same (φ n) g
+
+theorem unfoldExt_trans {A : Type u} {B : Type v} {same : B → B → Prop} {φ : Nat → A → A → B}
+    {m n p : Nat} (h₁ : unfoldExt same φ m n) (h₂ : unfoldExt same φ n p) :
+    unfoldExt same φ m p :=
+  ⟨fun g hg => h₂.1 g (h₁.1 g hg),
+   match h₁.2 with
+   | ⟨g, hgn, hgm⟩ => ⟨g, h₂.1 g hgn, hgm⟩⟩
+
+/-- Strict expressive-scope extension is acyclic (`«无环»`). -/
+theorem unfoldExt_acyclic {A : Type u} {B : Type v} (same : B → B → Prop) (φ : Nat → A → A → B) :
+    «无环» (unfoldExt same φ) := by
+  intro n hn
+  have key : ∀ {x y : Nat}, «及» (unfoldExt same φ) x y → unfoldExt same φ x y := by
+    intro x y h
+    induction h with
+    | one r => exact r
+    | more r _ ih => exact unfoldExt_trans r ih
+  match key hn with
+  | ⟨_, ⟨g, hg, hng⟩⟩ => exact hng hg
+
+/-- Each stage of a `Kernel.Diagonal.Unfolds` strictly extends the previous stage. -/
+theorem unfoldExt_step {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
+    {φ : Nat → A → A → B} (U : Kernel.Diagonal.Unfolds same f φ) (moves : Kernel.Diagonal.Moves same f)
+    (n : Nat) : unfoldExt same φ n (n + 1) :=
+  ⟨U.keeps n, ⟨Kernel.Diagonal.gap f (φ n), U.chases n, U.incomplete moves n⟩⟩
+
+/-- Every stage of a `Kernel.Diagonal.Unfolds` continues without end (`«延»`) along strict
+expressive-scope extension. -/
+theorem unfoldExt_yan {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
+    {φ : Nat → A → A → B} (U : Kernel.Diagonal.Unfolds same f φ) (moves : Kernel.Diagonal.Moves same f)
+    (n : Nat) : «延» (unfoldExt same φ) «一» n :=
+  yan_of_line (fun k => n + k) (Nat.add_zero n) fun k => ⟨unfoldExt_step U moves (n + k), trivial⟩
+
+/-- Every earlier stage of a `Kernel.Diagonal.Unfolds` is strictly extended by every later stage. -/
+theorem unfoldExt_of_lt {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
+    {φ : Nat → A → A → B} (U : Kernel.Diagonal.Unfolds same f φ) (moves : Kernel.Diagonal.Moves same f)
+    {n m : Nat} (hlt : n < m) : unfoldExt same φ n m :=
+  match gap_of_lt hlt with
+  | ⟨k, hk⟩ =>
+    have shift : n + (k + 1) = (n + 1) + k := (Nat.add_succ n k).trans (Nat.succ_add n k).symm
+    Eq.subst (motive := fun z => unfoldExt same φ n z) hk.symm
+      ⟨fun g hg => U.keeps_on n (k + 1) hg,
+       ⟨Kernel.Diagonal.gap f (φ n),
+        Eq.subst (motive := fun z => Kernel.Diagonal.Says same (φ z) (Kernel.Diagonal.gap f (φ n)))
+          shift.symm (U.keeps_on (n + 1) k (U.chases n)),
+        U.incomplete moves n⟩⟩
+
+end KernelBridges
 
 end Becoming

@@ -962,7 +962,12 @@ theorem WithinMoves.after_course {n : Nat} :
       WithinMoves P realized s (xs.length + n) bundle :=
   fun path within => match withinMoves_iff_withinSteps.mp within with
   | ⟨u, rest, holds⟩ =>
-    withinMoves_iff_withinSteps.mpr ⟨u, «迭内之接» ⟨_, Nat.le_refl _, trace_steps path⟩ rest, holds⟩
+    withinMoves_iff_withinSteps.mpr
+      (_root_.Becoming.Kernel.Modal.diamond_mono_rel
+        (R := fun _ y => «迭内» (Steps P) n t y)
+        (R' := «迭内» (Steps P) (xs.length + n))
+        (fun _ _ rest' => «迭内之接» ⟨_, Nat.le_refl _, trace_steps path⟩ rest')
+        (x := s) ⟨u, rest, holds⟩)
 
 /-- **Realizable together within some bound is a reachable configuration realizing the
 bundle.** -/

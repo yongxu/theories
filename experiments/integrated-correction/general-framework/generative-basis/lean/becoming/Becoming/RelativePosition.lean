@@ -169,8 +169,14 @@ theorem rise_needs_fall {ps : List P} {p : P} (mem : p ∈ ps) {a b : P → Nat}
     ∃ q, q ∈ ps ∧ riseCount ps a b q < fallCount ps a b q :=
   match below_somewhere_or_not (fallCount ps a b) (riseCount ps a b) ps with
   | .inl found => found
-  | .inr le => absurd (change_balances ps a b) fun same => Nat.lt_irrefl _
-      (Nat.lt_of_lt_of_le (total_lt_of_mem mem rises le) (Nat.le_of_eq same))
+  | .inr le => absurd
+      (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+        (c := total ps (fallCount ps a b))
+        (Nat.le_trans (Nat.le_of_eq (Nat.add_comm 1 _))
+          (Nat.le_trans (total_lt_of_mem mem rises le)
+            (_root_.Becoming.Kernel.DissipativeOpen.natOrderedScale.le_of_eq
+              ((change_balances ps a b).trans (Nat.zero_add _).symm)))))
+      (Nat.not_succ_le_zero 0)
 
 /-! ## Greatest parts -/
 
