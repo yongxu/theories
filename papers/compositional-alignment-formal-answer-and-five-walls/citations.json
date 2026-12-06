@@ -14,7 +14,7 @@
     },
     "survival_distinguishability": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
-      "sha256": "02fa5f009d0c7c9caa69749aee2072f6f201641a606dbd5c77e780735c491933"
+      "sha256": "d85e9a2b3dceb79416cbc386de1214c147cc937702d5413b86213aa7778b1ce5"
     },
     "operational_space": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
