@@ -251,21 +251,19 @@ theorem falls_end {ε : A} : ∀ (m : Nat) (a : A), ¬ M.le (M.times m ε) a →
 /-- **The least-loss law of rest.** Where an amount does not rise from `T` on, falls by at least
 `ε` across each step at which `P` holds, each as far as can be refuted, and `m` copies of `ε` are
 not within its value at `T`, it is not the case that after every step from `T` on a later step at
-which `P` holds stays unrefuted. Routed through `Kernel.Modal.lfp_box_closure_nonrecurrent`
-(and `lfp_box_nonrecurrent`) with `Kernel.DissipativeOpen.orderedScale_times_lfp`. -/
+which `P` holds stays unrefuted. Two premises carry the conclusion: the least loss `ε` at each
+step at which `P` holds, and the amount at `T` lying within fewer than `m` least losses. Routed
+through the grammar's law of rest (`«尽则不或屡»`, which instantiates `Kernel.Modal.lfp_box_closure_nonrecurrent`)
+with `Amounts.falls_end` (routed through `Kernel.DissipativeOpen.orderedScale_times_lfp`). -/
 theorem rests_unrefuted {s : Nat → A} {ε : A} {P : Nat → Prop} {T m : Nat}
     (still : ∀ t, T ≤ t → ¬¬ M.le (s (t + 1)) (s t))
     (loses : ∀ t, T ≤ t → P t → ¬¬ M.le (M.add (s (t + 1)) ε) (s t))
     (within : ¬ M.le (M.times m ε) (s T)) :
     ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ P t :=
-  fun recurs =>
-    Kernel.Modal.lfp_box_closure_nonrecurrent
-      (Q := fun a b => M.le b a) (F := fun a b => M.le (M.add b ε) a)
-      still
-      (Kernel.DissipativeOpen.orderedScale_times_lfp M.toOrderedScale M.zero_le (ε := ε) m (s T)
-        (times_eq_scale_times m ε ▸ within))
-      fun N from_ no => recurs N from_ fun ⟨t, later, holds⟩ =>
-        loses t (Nat.le_trans from_ later) holds fun fall => no ⟨t, later, fall⟩
+  fun recurs => «尽则不或屡» (Q := fun a b => M.le b a) (F := fun a b => M.le (M.add b ε) a)
+    (g := s) still (falls_end m (s T) within)
+    (fun N from_ no => recurs N from_ fun ⟨t, later, holds⟩ =>
+      loses t (Nat.le_trans from_ later) holds fun fall => no ⟨t, later, fall⟩)
 
 /-- So, with the premises holding outright, steps at which `P` holds do not recur. -/
 theorem rests {s : Nat → A} {ε : A} {P : Nat → Prop} {T m : Nat}

@@ -245,19 +245,26 @@
       "sha256": "1fec9d5814bb72a5406cfd12bcb63dd6cac72adbae7f65c219d00b715c50b376"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Amounts.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Amounts.network_sublevel_closed",
         "Becoming.Amounts.toOrderedScale",
         "Becoming.Amounts.toOrderedScale_interchange",
-        "Becoming.Amounts.toOrderedScale_rightCancellative",
+        "Becoming.Amounts.toOrderedScale_rightCancellative"
+      ],
+      "sha256": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
+      "role": "proof",
+      "declarations": [
         "Becoming.Stock.Balanced.toKernel",
         "Becoming.Stock.FallsBy.toKernel",
         "Becoming.Stock.trace_balance",
         "Becoming.Stock.trace_falls"
       ],
-      "sha256": "17f9e85bfb7ad02fde57270d9459843230621211df085b5a2ba38b302ded162b"
+      "sha256": "251db13460aeb21698489de63af3d4b3d532fb93438c52c01caf096ae42daaf4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -326,6 +333,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Kernel.DissipativeOpen",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Amounts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Amounts",
       "success_pointer": "/status",
       "success_value": "passed"
     },
