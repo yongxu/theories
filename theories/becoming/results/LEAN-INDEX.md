@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **3,023 `.lean` paths and 2,643 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **3,027 `.lean` paths and 2,647 distinct byte contents**, including 115 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **3,023 `.lean` paths and 2,643 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,829 |
+| Working source | 1,833 |
 
-The working-source and audit entries contain **52,276 explicit theorem/lemma occurrences** and 80,387 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **52,513 explicit theorem/lemma occurrences** and 80,795 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 594 |
 | [Becoming instances and applications](#group-becoming-ring) | 19 |
-| [Becoming active periphery](#group-becoming-periphery) | 551 |
+| [Becoming active periphery](#group-becoming-periphery) | 555 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -1250,6 +1250,10 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [UniversalLaws](../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-75e7ec686e56) | 8 | 1 | [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [FoldBifurcation](../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-daa761f686b4) | 15 | 0 | [Theory](../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [SlowingDown](../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-c24e6fba1313) | 24 | 8 | [Theory](../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [WorldModelLanguage](../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean) · [Names](lean-declarations/becoming-periphery-part-6.md#module-744d8609f162) | 0 | 0 | [Theory](../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [LanguageToLearning](../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean) · [Names](lean-declarations/becoming-periphery-part-7.md#module-75e22988e59b) | 27 | 29 | [Theory](../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [MetaPolarity](../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean) · [Names](lean-declarations/becoming-periphery-part-7.md#module-4799e784eb67) | 152 | 111 | [Theory](../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
+| [NeuralToLanguage](../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean) · [Names](lean-declarations/becoming-periphery-part-7.md#module-165b7c0612df) | 58 | 31 | [Theory](../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 
 <a id="group-ethics"></a>
 

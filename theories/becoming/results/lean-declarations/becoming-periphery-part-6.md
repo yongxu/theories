@@ -7,9 +7,9 @@
 
 Theorems and lemmas are individually listed; definitions and type declarations share each module's foldout. Namespace-qualified names are textual hints; Lean determines private, internal and generated names.
 
-[All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
+[All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md) · [part 7](../lean-declarations/becoming-periphery-part-7.md)
 
-## Becoming active periphery, part 6 of 6
+## Becoming active periphery, part 6 of 7
 
 <a id="module-7a1cca0d6488"></a>
 
@@ -5140,5 +5140,20 @@ Definitions and types:
 
 </details>
 
-[All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
+<a id="module-744d8609f162"></a>
+
+<details>
+<summary>WorldModelLanguage.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean`
+
+Imports: `WorldModelLanguage.MetaPolarity`, `WorldModelLanguage.NeuralToLanguage`, `WorldModelLanguage.LanguageToLearning`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+[All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md) · [part 7](../lean-declarations/becoming-periphery-part-7.md)
 
