@@ -238,7 +238,7 @@ theorem mpQuantumRowColParities_always_valid (r c : MPIdx) (z0 z1 z2 z3 : Bool) 
       (xor (mpAliceRowTuple r z0 z1).2.1 (mpAliceRowTuple r z0 z1).2.2)) false = true ∧
     mpBoolEq (xor (mpBobColTuple c z2 z3).1
       (xor (mpBobColTuple c z2 z3).2.1 (mpBobColTuple c z2 z3).2.2)) (mpColTargetParity c) = true := by
-  cases r <;> cases c <;> cases z0 <;> cases z1 <;> cases z2 <;> cases z3 <;> rfl
+  cases r <;> cases c <;> cases z0 <;> cases z1 <;> cases z2 <;> cases z3 <;> exact ⟨rfl, rfl⟩
 
 /-- Exact Born winning probability of the noiseless 4-qubit `{CNOT, H, Z-meas}` circuit on `(r, c)`. -/
 noncomputable def mpQuantumQueryWinProb (r c : MPIdx) : ℝ :=
@@ -246,104 +246,77 @@ noncomputable def mpQuantumQueryWinProb (r c : MPIdx) : ℝ :=
     mpSel (mpQuantumOutcomeWins r c z0 z1 z2 z3) ((mpCircuitState r c z0 z1 z2 z3) ^ 2) 0
 
 theorem mp_quantum_win_prob_one_cell_00 : mpQuantumQueryWinProb MPIdx.zero MPIdx.zero = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
-    mpCircuitState, mpAliceCircuit, applyH2, mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpCircuitState, mpAliceCircuit, applyH2, mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_two]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_01 : mpQuantumQueryWinProb MPIdx.zero MPIdx.one = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
-    mpCircuitState, mpAliceCircuit, applyH3, mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpCircuitState, mpAliceCircuit, applyH3, mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_two]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_02 : mpQuantumQueryWinProb MPIdx.zero MPIdx.two = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
-    mpCircuitState, mpAliceCircuit, applyH2, applyCNOT23, mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpCircuitState, mpAliceCircuit, applyH2, applyCNOT23, mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_two]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_10 : mpQuantumQueryWinProb MPIdx.one MPIdx.zero = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
-    mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH2, mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH2, mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_11 : mpQuantumQueryWinProb MPIdx.one MPIdx.one = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
-    mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH3, mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH3, mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_12 : mpQuantumQueryWinProb MPIdx.one MPIdx.two = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
     mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH2, applyCNOT23,
-    mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_20 : mpQuantumQueryWinProb MPIdx.two MPIdx.zero = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
     mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH2, applyCNOT01,
-    mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_21 : mpQuantumQueryWinProb MPIdx.two MPIdx.one = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
     mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH3, applyCNOT01,
-    mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
 
 theorem mp_quantum_win_prob_one_cell_22 : mpQuantumQueryWinProb MPIdx.two MPIdx.two = 1 := by
-  simp only [mpQuantumQueryWinProb, sumBool4, sumBool,
+  dsimp only [mpQuantumQueryWinProb, sumBool4, sumBool,
     mpQuantumOutcomeWins, mpAliceRowTuple, mpBobColTuple, mpTupleAt, mpColTargetParity,
     mpCircuitState, mpAliceCircuit, applyH0, applyH1, applyH2, applyCNOT01, applyCNOT23,
-    mpBellInit, mpBoolEq, mpSel,
-    Bool.xor_false, Bool.xor_true, Bool.false_xor, Bool.true_xor,
-    Bool.and_false, Bool.and_true, Bool.false_and, Bool.true_and,
-    Bool.not_false, Bool.not_true]
+    mpBellInit, mpBoolEq, mpSel]
   ring_nf
   rw [mpInvSqrt2_pow_six]
   norm_num
@@ -397,7 +370,7 @@ theorem listXor_map_false {α : Type} (xs : List α) (f : α → Bool)
   | nil => simp [listXor]
   | cons x xs ih =>
     simp only [List.map_cons, listXor]
-    rw [h x (by simp), ih (fun y hy => h y (by simp [hy]))] <;> rfl
+    rw [h x (by simp), ih (fun y hy => h y (by simp [hy]))]; rfl
 
 theorem listXor_map_congr {α : Type} (xs : List α) (f g : α → Bool)
     (h : ∀ x ∈ xs, f x = g x) : listXor (xs.map f) = listXor (xs.map g) := by
@@ -465,8 +438,8 @@ theorem listXor_range_pair (n k : Nat) (f : Nat → Bool) (hk : k + 1 < n)
       have hpre : ∀ m ∈ List.range n, f m = if m = k then f k else false := by
         intro m hm
         have hmn : m < k + 1 := by
-          rw [← hk1]
-          exact List.mem_range.mp hm
+          have hmlt : m < n := List.mem_range.mp hm
+          omega
         by_cases hmk : m = k
         · simp [hmk]
         · simp [hmk, hzero m hmk (Nat.ne_of_lt hmn)]
@@ -499,6 +472,36 @@ def isZCheck (d i j : Nat) : Bool :=
 def isXCheck (d i j : Nat) : Bool :=
   decide (0 < i ∧ i < d ∧ j ≤ d ∧ (i + j) % 2 = 1)
 
+theorem isZCheck_and_inPlaqB_eq (d i j : Nat) (r c : Fin d)
+    (hid : i ≤ d) (hj0 : 0 < j) (hjd : j < d)
+    (hiq : r.val + 1 = i ∨ r.val = i) (hjq : c.val + 1 = j ∨ c.val = j) :
+    (isZCheck d i j && inPlaqB i j (r, c)) = decide ((i + j) % 2 = 0) := by
+  have hp : inPlaqB i j (r, c) = true := by
+    simp only [inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨hiq, hjq⟩
+  rw [hp, Bool.and_true]
+  by_cases hmod : (i + j) % 2 = 0
+  · rw [decide_eq_true hmod]
+    exact decide_eq_true ⟨hid, hj0, hjd, hmod⟩
+  · have hf : isZCheck d i j = false := by
+      simp only [isZCheck, decide_eq_false_iff_not]; intro h; exact hmod h.2.2.2
+    rw [hf, decide_eq_false hmod]
+
+theorem isXCheck_and_inPlaqB_eq (d i j : Nat) (r c : Fin d)
+    (hi0 : 0 < i) (hid : i < d) (hjd : j ≤ d)
+    (hiq : r.val + 1 = i ∨ r.val = i) (hjq : c.val + 1 = j ∨ c.val = j) :
+    (isXCheck d i j && inPlaqB i j (r, c)) = decide ((i + j) % 2 = 1) := by
+  have hp : inPlaqB i j (r, c) = true := by
+    simp only [inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨hiq, hjq⟩
+  rw [hp, Bool.and_true]
+  by_cases hmod : (i + j) % 2 = 1
+  · rw [decide_eq_true hmod]
+    exact decide_eq_true ⟨hi0, hid, hjd, hmod⟩
+  · have hf : isXCheck d i j = false := by
+      simp only [isXCheck, decide_eq_false_iff_not]; intro h; exact hmod h.2.2.2
+    rw [hf, decide_eq_false hmod]
+
 theorem inPlaqCoord_self_card_two {d k : Nat} (hk0 : 0 < k) (hkd : k < d) :
     (Finset.univ.filter fun x : Fin d => inPlaqCoord k x.val && inPlaqCoord k x.val).card = 2 := by
   let a : Fin d := ⟨k - 1, by omega⟩
@@ -514,7 +517,7 @@ theorem inPlaqCoord_self_card_two {d k : Nat} (hk0 : 0 < k) (hkd : k < d) :
     ext x
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Bool.and_self,
       inPlaqCoord, decide_eq_true_eq, Finset.mem_insert, Finset.mem_singleton,
-      Fin.ext_iff, a, b, Fin.val_mk]
+      Fin.ext_iff, a, b]
     omega
   rw [hset, Finset.card_pair hne]
 
@@ -633,19 +636,18 @@ theorem rotatedSurface_rot90_xLogical_equiv_zLogical (d : Nat) (hd2 : 2 ≤ d)
         by_cases hmd : 0 < m ∧ m < d
         · have hf : decide (c.val + 1 = m ∨ c.val = m) = false := by
             simp only [decide_eq_false_iff_not]; omega
-          simp only [hf, Bool.false_and, Bool.and_false]
+          simp only [hf, Bool.and_false]
         · have hf : decide (i ≤ d ∧ 0 < m ∧ m < d ∧ (i + m) % 2 = 0) = false := by
             simp only [decide_eq_false_iff_not]; omega
-          simp only [hf, Bool.false_and, Bool.and_false]
+          simp only [hf, Bool.false_and]
+    dsimp only
     rw [hinner r.val, hinner (r.val + 1)]
-    have h1 : (isZCheck d r.val 1 && inPlaqB r.val 1 (r, c)) = decide ((r.val + 1) % 2 = 0) := by
-      apply Bool.eq_iff_iff.mpr
-      simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-      omega
-    have h2 : (isZCheck d (r.val + 1) 1 && inPlaqB (r.val + 1) 1 (r, c)) = decide ((r.val + 2) % 2 = 0) := by
-      apply Bool.eq_iff_iff.mpr
-      simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-      omega
+    have h1 : (isZCheck d r.val 1 && inPlaqB r.val 1 (r, c)) = decide ((r.val + 1) % 2 = 0) :=
+      isZCheck_and_inPlaqB_eq d r.val 1 r c
+        (Nat.le_of_lt r.isLt) Nat.zero_lt_one hd1 (Or.inr rfl) (Or.inl (by omega))
+    have h2 : (isZCheck d (r.val + 1) 1 && inPlaqB (r.val + 1) 1 (r, c)) = decide ((r.val + 2) % 2 = 0) :=
+      isZCheck_and_inPlaqB_eq d (r.val + 1) 1 r c
+        r.isLt Nat.zero_lt_one hd1 (Or.inl rfl) (Or.inl (by omega))
     rw [h1, h2]
     have hpar : xor (decide ((r.val + 1) % 2 = 0)) (decide ((r.val + 2) % 2 = 0)) = true := by
       by_cases hmod : (r.val + 1) % 2 = 0
@@ -670,21 +672,20 @@ theorem rotatedSurface_rot90_xLogical_equiv_zLogical (d : Nat) (hd2 : 2 ≤ d)
           by_cases hmd : 0 < m ∧ m < d
           · have hf : decide (c.val + 1 = m ∨ c.val = m) = false := by
               simp only [decide_eq_false_iff_not]; omega
-            simp only [hf, Bool.false_and, Bool.and_false]
+            simp only [hf, Bool.and_false]
           · have hf : decide (i ≤ d ∧ 0 < m ∧ m < d ∧ (i + m) % 2 = 0) = false := by
               simp only [decide_eq_false_iff_not]; omega
-            simp only [hf, Bool.false_and, Bool.and_false]
+            simp only [hf, Bool.false_and]
+      dsimp only
       rw [hinner r.val, hinner (r.val + 1)]
       have h1 : (isZCheck d r.val (d - 1) && inPlaqB r.val (d - 1) (r, c)) =
-          decide ((r.val + (d - 1)) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
+          decide ((r.val + (d - 1)) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d r.val (d - 1) r c
+          (Nat.le_of_lt r.isLt) (by omega) (by omega) (Or.inr rfl) (Or.inr hclast)
       have h2 : (isZCheck d (r.val + 1) (d - 1) && inPlaqB (r.val + 1) (d - 1) (r, c)) =
-          decide ((r.val + 1 + (d - 1)) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
+          decide ((r.val + 1 + (d - 1)) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d (r.val + 1) (d - 1) r c
+          r.isLt (by omega) (by omega) (Or.inl rfl) (Or.inr hclast)
       rw [h1, h2]
       have hpar : xor (decide ((r.val + (d - 1)) % 2 = 0)) (decide ((r.val + 1 + (d - 1)) % 2 = 0)) = true := by
         by_cases hmod : (r.val + (d - 1)) % 2 = 0
@@ -709,24 +710,21 @@ theorem rotatedSurface_rot90_xLogical_equiv_zLogical (d : Nat) (hd2 : 2 ≤ d)
           simp only [inPlaqB, inPlaqCoord]
           have hf : decide (c.val + 1 = m ∨ c.val = m) = false := by
             simp only [decide_eq_false_iff_not]; omega
-          simp only [hf, Bool.false_and, Bool.and_false]
+          simp only [hf, Bool.and_false]
+      dsimp only
       rw [hinner r.val, hinner (r.val + 1)]
-      have ha : (isZCheck d r.val c.val && inPlaqB r.val c.val (r, c)) = decide ((r.val + c.val) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
-      have hb : (isZCheck d r.val (c.val + 1) && inPlaqB r.val (c.val + 1) (r, c)) = decide ((r.val + (c.val + 1)) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
-      have hc' : (isZCheck d (r.val + 1) c.val && inPlaqB (r.val + 1) c.val (r, c)) = decide ((r.val + 1 + c.val) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
-      have hd' : (isZCheck d (r.val + 1) (c.val + 1) && inPlaqB (r.val + 1) (c.val + 1) (r, c)) = decide ((r.val + 1 + (c.val + 1)) % 2 = 0) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
+      have ha : (isZCheck d r.val c.val && inPlaqB r.val c.val (r, c)) = decide ((r.val + c.val) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d r.val c.val r c
+          (Nat.le_of_lt r.isLt) (Nat.pos_of_ne_zero hc0) c.isLt (Or.inr rfl) (Or.inr rfl)
+      have hb : (isZCheck d r.val (c.val + 1) && inPlaqB r.val (c.val + 1) (r, c)) = decide ((r.val + (c.val + 1)) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d r.val (c.val + 1) r c
+          (Nat.le_of_lt r.isLt) (Nat.succ_pos _) (by omega) (Or.inr rfl) (Or.inl rfl)
+      have hc' : (isZCheck d (r.val + 1) c.val && inPlaqB (r.val + 1) c.val (r, c)) = decide ((r.val + 1 + c.val) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d (r.val + 1) c.val r c
+          r.isLt (Nat.pos_of_ne_zero hc0) c.isLt (Or.inl rfl) (Or.inr rfl)
+      have hd' : (isZCheck d (r.val + 1) (c.val + 1) && inPlaqB (r.val + 1) (c.val + 1) (r, c)) = decide ((r.val + 1 + (c.val + 1)) % 2 = 0) :=
+        isZCheck_and_inPlaqB_eq d (r.val + 1) (c.val + 1) r c
+          r.isLt (Nat.succ_pos _) (by omega) (Or.inl rfl) (Or.inl rfl)
       rw [ha, hb, hc', hd']
       have htot :
           xor (xor (decide ((r.val + c.val) % 2 = 0)) (decide ((r.val + (c.val + 1)) % 2 = 0)))
@@ -851,15 +849,13 @@ theorem zero_xSyndrome_adjacent_rowParity_eq (d : Nat) (e : Fin d × Fin d → B
     rw [hpair]
     by_cases hrm : r.val = r0 ∨ r.val = r0 + 1
     · have hxc0 : (isXCheck d (r0 + 1) c.val && inPlaqB (r0 + 1) c.val (r, c)) =
-          decide ((r0 + 1 + c.val) % 2 = 1) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isXCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
+          decide ((r0 + 1 + c.val) % 2 = 1) :=
+        isXCheck_and_inPlaqB_eq d (r0 + 1) c.val r c
+          (Nat.succ_pos _) hr (Nat.le_of_lt c.isLt) (by omega) (Or.inr rfl)
       have hxc1 : (isXCheck d (r0 + 1) (c.val + 1) && inPlaqB (r0 + 1) (c.val + 1) (r, c)) =
-          decide ((r0 + 1 + (c.val + 1)) % 2 = 1) := by
-        apply Bool.eq_iff_iff.mpr
-        simp only [isXCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-        omega
+          decide ((r0 + 1 + (c.val + 1)) % 2 = 1) :=
+        isXCheck_and_inPlaqB_eq d (r0 + 1) (c.val + 1) r c
+          (Nat.succ_pos _) hr c.isLt (by omega) (Or.inl rfl)
       have htrue :
           xor (decide ((r0 + 1 + c.val) % 2 = 1))
               (decide ((r0 + 1 + (c.val + 1)) % 2 = 1)) = true := by
@@ -869,10 +865,11 @@ theorem zero_xSyndrome_adjacent_rowParity_eq (d : Nat) (e : Fin d × Fin d → B
         · have hnext : (r0 + 1 + (c.val + 1)) % 2 = 1 := by omega
           rw [decide_eq_false hmod, decide_eq_true hnext]; rfl
       have hdtrue : decide (r.val = r0 ∨ r.val = r0 + 1) = true := decide_eq_true hrm
+      dsimp only
       rw [hxc0, hxc1, hdtrue]
       cases hval : e (r, c)
-      · simp only [hval, Bool.and_false, Bool.xor_false]
-      · simp only [hval, Bool.and_true, htrue]
+      · simp only [Bool.and_false, Bool.xor_false]
+      · simp only [Bool.and_true, htrue]
     · have hf : inPlaqCoord (r0 + 1) r.val = false := by
         simp only [inPlaqCoord, decide_eq_false_iff_not]; omega
       have hd0 : decide (r.val = r0 ∨ r.val = r0 + 1) = false := decide_eq_false hrm
@@ -898,6 +895,7 @@ theorem zero_xSyndrome_adjacent_rowParity_eq (d : Nat) (e : Fin d × Fin d → B
         decide ((⟨r0 + 1, hr⟩ : Fin d).val = r0 ∨ (⟨r0 + 1, hr⟩ : Fin d).val = r0 + 1) &&
           e (⟨r0 + 1, hr⟩, c)) = rowParity e ⟨r0 + 1, hr⟩ := by
     simp [rowParity]
+  dsimp only at hsum_false
   rw [hleft, hright] at hsum_false
   cases ha : rowParity e ⟨r0, by omega⟩ <;> cases hb : rowParity e ⟨r0 + 1, hr⟩ <;>
     simp [ha, hb] at hsum_false ⊢
@@ -1004,15 +1002,13 @@ theorem rotatedSurface_xDistance_ge_d (d : Nat) (hd : 0 < d) (e : Fin d × Fin d
       rw [hpair]
       by_cases hcm : c.val = c0 ∨ c.val = c0 + 1
       · have hzc0 : (isZCheck d r.val (c0 + 1) && inPlaqB r.val (c0 + 1) (r, c)) =
-            decide ((r.val + (c0 + 1)) % 2 = 0) := by
-          apply Bool.eq_iff_iff.mpr
-          simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-          omega
+            decide ((r.val + (c0 + 1)) % 2 = 0) :=
+          isZCheck_and_inPlaqB_eq d r.val (c0 + 1) r c
+            (Nat.le_of_lt r.isLt) (Nat.succ_pos _) hc (Or.inr rfl) (by omega)
         have hzc1 : (isZCheck d (r.val + 1) (c0 + 1) && inPlaqB (r.val + 1) (c0 + 1) (r, c)) =
-            decide ((r.val + 1 + (c0 + 1)) % 2 = 0) := by
-          apply Bool.eq_iff_iff.mpr
-          simp only [isZCheck, inPlaqB, inPlaqCoord, Bool.and_eq_true, decide_eq_true_eq]
-          omega
+            decide ((r.val + 1 + (c0 + 1)) % 2 = 0) :=
+          isZCheck_and_inPlaqB_eq d (r.val + 1) (c0 + 1) r c
+            r.isLt (Nat.succ_pos _) hc (Or.inl rfl) (by omega)
         have htrue :
             xor (decide ((r.val + (c0 + 1)) % 2 = 0))
                 (decide ((r.val + 1 + (c0 + 1)) % 2 = 0)) = true := by
@@ -1022,10 +1018,11 @@ theorem rotatedSurface_xDistance_ge_d (d : Nat) (hd : 0 < d) (e : Fin d × Fin d
           · have hnext : (r.val + 1 + (c0 + 1)) % 2 = 0 := by omega
             rw [decide_eq_false hmod, decide_eq_true hnext]; rfl
         have hdtrue : decide (c.val = c0 ∨ c.val = c0 + 1) = true := decide_eq_true hcm
+        dsimp only
         rw [hzc0, hzc1, hdtrue]
         cases hval : e (r, c)
-        · simp only [hval, Bool.and_false, Bool.xor_false]
-        · simp only [hval, Bool.and_true, htrue]
+        · simp only [Bool.and_false, Bool.xor_false]
+        · simp only [Bool.and_true, htrue]
       · have hf : inPlaqCoord (c0 + 1) c.val = false := by
           simp only [inPlaqCoord, decide_eq_false_iff_not]; omega
         have hd0 : decide (c.val = c0 ∨ c.val = c0 + 1) = false := decide_eq_false hcm
@@ -1051,6 +1048,7 @@ theorem rotatedSurface_xDistance_ge_d (d : Nat) (hd : 0 < d) (e : Fin d × Fin d
           decide ((⟨c0 + 1, hc⟩ : Fin d).val = c0 ∨ (⟨c0 + 1, hc⟩ : Fin d).val = c0 + 1) &&
             e (r, ⟨c0 + 1, hc⟩)) = colParity e ⟨c0 + 1, hc⟩ := by
       simp [colParity]
+    dsimp only at hsum_false
     rw [hleft, hright] at hsum_false
     cases ha : colParity e ⟨c0, by omega⟩ <;> cases hb : colParity e ⟨c0 + 1, hc⟩ <;>
       simp [ha, hb] at hsum_false ⊢
@@ -1142,7 +1140,7 @@ theorem hammingWeight_xorErr_le (d : Nat) (e₁ e₂ : Fin d × Fin d → Bool) 
       | nil => simp
       | cons c cs ih =>
         cases h1 : e₁ (r, c) <;> cases h2 : e₂ (r, c) <;>
-          simp [List.countP_cons, h1, h2] <;> omega
+          simp [h1, h2] <;> omega
     exact hgen (List.finRange d)
   have hsum (rs : List (Fin d)) :
       (rs.map fun r => (List.finRange d).countP fun c => xor (e₁ (r, c)) (e₂ (r, c))).sum ≤
@@ -1166,8 +1164,10 @@ def xSyndromeEx (d : Nat) (syn : Nat → Nat → Bool) (k : Nat) : Prop :=
     (∀ i j, isXCheck d i j = true → plaqParity d c i j = syn i j) ∧
     hammingWeight d c = k
 
+section
+open Classical
+
 /-- Classical minimum-weight Z-error decoder parameterized purely by the X-syndrome table `syn`. -/
-open Classical in
 noncomputable def decodeFromXSyndrome (d : Nat) (syn : Nat → Nat → Bool)
     (hEx : ∃ k, xSyndromeEx d syn k) : Fin d × Fin d → Bool :=
   Classical.choose (Nat.find_spec hEx)
@@ -1195,7 +1195,6 @@ theorem minWeightZDecode_congr_syndrome (d : Nat) (e e' : Fin d × Fin d → Boo
     · simp only [xSyndromeTable, if_neg hx]
   exact decodeFromXSyndrome_congr d (xSyndromeTable d e) (xSyndromeTable d e') htab _ _
 
-open Classical in
 theorem minWeightZDecode_minimal (d : Nat) (e c : Fin d × Fin d → Bool)
     (hc : ∀ i j, isXCheck d i j = true → plaqParity d c i j = plaqParity d e i j) :
     hammingWeight d (minWeightZDecode d e) ≤ hammingWeight d c := by
@@ -1203,10 +1202,9 @@ theorem minWeightZDecode_minimal (d : Nat) (e c : Fin d × Fin d → Bool)
     ⟨hammingWeight d e, e, fun _ _ hx => by simp only [xSyndromeTable, if_pos hx], rfl⟩
   have hspec := Classical.choose_spec (Nat.find_spec hEx)
   have hmin : Nat.find hEx ≤ hammingWeight d c :=
-    Nat.find_min' hEx ⟨c, fun i j hx => (hc i j hx).trans (by simp only [xSyndromeTable, if_pos hx])⟩
+    Nat.find_min' hEx ⟨c, fun i j hx => (hc i j hx).trans (by simp only [xSyndromeTable, if_pos hx]), rfl⟩
   exact hspec.2.trans_le hmin
 
-open Classical in
 theorem minWeightZDecode_spec (d : Nat) (e : Fin d × Fin d → Bool) :
     (∀ i j, isXCheck d i j = true →
       plaqParity d (minWeightZDecode d e) i j = plaqParity d e i j) ∧
@@ -1219,6 +1217,8 @@ theorem minWeightZDecode_spec (d : Nat) (e : Fin d × Fin d → Bool) :
   have hs := hspec.1 i j hx
   simp only [xSyndromeTable, if_pos hx] at hs
   exact hs
+
+end
 
 /-- Below half-distance Z-decoding guarantee: for `d = 2*t + 1`, every physical Z-error
     of Hamming weight at most `t` is decoded without introducing any logical `X_L` flip. -/
@@ -1254,8 +1254,10 @@ def zSyndromeEx (d : Nat) (syn : Nat → Nat → Bool) (k : Nat) : Prop :=
     (∀ i j, isZCheck d i j = true → plaqParity d c i j = syn i j) ∧
     hammingWeight d c = k
 
+section
+open Classical
+
 /-- Classical minimum-weight X-error decoder parameterized purely by the Z-syndrome table `syn`. -/
-open Classical in
 noncomputable def decodeFromZSyndrome (d : Nat) (syn : Nat → Nat → Bool)
     (hEx : ∃ k, zSyndromeEx d syn k) : Fin d × Fin d → Bool :=
   Classical.choose (Nat.find_spec hEx)
@@ -1283,7 +1285,6 @@ theorem minWeightXDecode_congr_syndrome (d : Nat) (e e' : Fin d × Fin d → Boo
     · simp only [zSyndromeTable, if_neg hz]
   exact decodeFromZSyndrome_congr d (zSyndromeTable d e) (zSyndromeTable d e') htab _ _
 
-open Classical in
 theorem minWeightXDecode_minimal (d : Nat) (e c : Fin d × Fin d → Bool)
     (hc : ∀ i j, isZCheck d i j = true → plaqParity d c i j = plaqParity d e i j) :
     hammingWeight d (minWeightXDecode d e) ≤ hammingWeight d c := by
@@ -1291,10 +1292,9 @@ theorem minWeightXDecode_minimal (d : Nat) (e c : Fin d × Fin d → Bool)
     ⟨hammingWeight d e, e, fun _ _ hz => by simp only [zSyndromeTable, if_pos hz], rfl⟩
   have hspec := Classical.choose_spec (Nat.find_spec hEx)
   have hmin : Nat.find hEx ≤ hammingWeight d c :=
-    Nat.find_min' hEx ⟨c, fun i j hz => (hc i j hz).trans (by simp only [zSyndromeTable, if_pos hz])⟩
+    Nat.find_min' hEx ⟨c, fun i j hz => (hc i j hz).trans (by simp only [zSyndromeTable, if_pos hz]), rfl⟩
   exact hspec.2.trans_le hmin
 
-open Classical in
 theorem minWeightXDecode_spec (d : Nat) (e : Fin d × Fin d → Bool) :
     (∀ i j, isZCheck d i j = true →
       plaqParity d (minWeightXDecode d e) i j = plaqParity d e i j) ∧
@@ -1307,6 +1307,8 @@ theorem minWeightXDecode_spec (d : Nat) (e : Fin d × Fin d → Bool) :
   have hs := hspec.1 i j hz
   simp only [zSyndromeTable, if_pos hz] at hs
   exact hs
+
+end
 
 /-- Below half-distance X-decoding guarantee: for `d = 2*t + 1`, every physical X-error
     of Hamming weight at most `t` is decoded without introducing any logical `Z_L` flip. -/
@@ -1440,7 +1442,7 @@ theorem bernoulli_tail_le_choose_pow (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
   | n + 1, 0 => by
     have hle :
         sumBitVec (fun e : BitVecB (n + 1) => if 0 ≤ bitWeight e then bernWeight q e else 0) ≤
-          sumBitVec (bernWeight q) := by
+          sumBitVec (bernWeight q : BitVecB (n + 1) → ℝ) := by
       apply sumBitVec_le
       intro e
       simp
@@ -1471,6 +1473,7 @@ theorem bernoulli_tail_le_choose_pow (q : ℝ) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
         rw [if_pos hk', if_pos hk]
       · have hk' : ¬ (k + 1 ≤ 1 + bitWeight xs) := fun h => hk (hiff.mp h)
         rw [if_neg hk', if_neg hk]
+        ring
     rw [h0, h1]
     have ih0 := bernoulli_tail_le_choose_pow q hq0 hq1 n (k + 1)
     have ih1 := bernoulli_tail_le_choose_pow q hq0 hq1 n k
@@ -1527,11 +1530,9 @@ theorem list_take_countP_eq (k : Nat) (ys : List Bool) (hky : k ≤ ys.length) :
           (List.map Fin.succ (List.finRange k)).countP
             (fun c => (y :: ys').getD c.val false) =
           (List.finRange k).countP (fun c => ys'.getD c.val false) := by
-        rw [List.countP_map]
-        congr 1
-        funext c
-        simp only [Function.comp_apply, Fin.val_succ, list_getD_cons_succ]
+        simp only [List.countP_map, Function.comp_def, Fin.val_succ, list_getD_cons_succ]
       rw [hshift, ih']
+      rfl
 
 theorem list_grid_countP_eq :
     ∀ (m d : Nat) (xs : List Bool), xs.length = m * d →
@@ -1572,7 +1573,9 @@ theorem list_grid_countP_eq :
         funext c
         have heq : r.val * d + d + c.val = d + (r.val * d + c.val) := by omega
         simp only [Fin.val_succ, Nat.succ_mul, List.getD_eq_getElem?_getD, List.getElem?_drop, heq]
+      dsimp only [Function.comp_def]
       rw [hcongr, ih]
+    simp only [Fin.val_zero]
     rw [hrow0, hrest, ← List.countP_append, List.take_append_drop]
 
 theorem bitVecToList_countP_id : ∀ {n : Nat} (e : BitVecB n), (bitVecToList e).countP id = bitWeight e
@@ -1607,6 +1610,14 @@ theorem singlePatchFailProb_le_choose_pow (t : Nat) (q : ℝ) (hq0 : 0 ≤ q) (h
     rw [hammingWeight_gridOfBits]
   rw [heq]
   exact bernoulli_tail_le_choose_pow q hq0 hq1 ((2 * t + 1) * (2 * t + 1)) (t + 1)
+
+/-- Boolean predicate checking whether at least one of the 4 rotated-surface patches
+    has physical fault Hamming weight strictly exceeding `t`. -/
+def fourPatchExceedsHalfDist (d t : Nat) (e1 e2 e3 e4 : BitVecB (d * d)) : Bool :=
+  decide (t + 1 ≤ hammingWeight d (gridOfBits d e1)) ||
+  decide (t + 1 ≤ hammingWeight d (gridOfBits d e2)) ||
+  decide (t + 1 ≤ hammingWeight d (gridOfBits d e3)) ||
+  decide (t + 1 ≤ hammingWeight d (gridOfBits d e4))
 
 /-- Joint Bernoulli(`q`) probability that all 4 independent `[[d^2, 1, d]]` patches have
     fault Hamming weight at most `t`. -/
@@ -1747,7 +1758,7 @@ theorem noisy_css_low_weight_prob_ge (t : Nat) (q : ℝ) (hq0 : 0 ≤ q) (hq1 : 
         else 0) = singlePatchFailProb (2 * t + 1) t q := by
     apply sumBitVec_congr
     intro e
-    simp only [singlePatchFailProb, decide_eq_true_eq]
+    simp only [decide_eq_true_eq]
   rw [hsf] at hunion
   linarith
 
@@ -1839,7 +1850,7 @@ theorem fourPatchLowWeightProb_le_decodedGameWinProb (r c : MPIdx) (t : Nat) (q 
           mpSel (mpQuantumOutcomeWins r c z0 z1 z2 z3) ((mpCircuitState r c z0 z1 z2 z3) ^ 2) 0) = 1 :=
       mp_quantum_win_prob_one r c
     rw [hq, mul_one]
-  · rw [if_neg Bool.true_ne_false]
+  · rw [if_neg (by decide)]
     exact mul_nonneg hprod hs_nn
 
 /-- Full analytical noisy CSS Mermin-Peres game lower bound:
@@ -1856,7 +1867,7 @@ theorem noisy_css_decoded_game_win_prob_ge (r c : MPIdx) (t : Nat) (q : ℝ)
 theorem choose_succ_mul_eq :
     ∀ (n k : Nat), (k + 1) * Nat.choose (n + 1) (k + 1) = (n + 1) * Nat.choose n k
   | 0, 0 => by simp
-  | 0, k + 1 => by simp
+  | 0, k + 1 => by simp [Nat.choose_eq_zero_of_lt]
   | n + 1, 0 => by simp
   | n + 1, k + 1 => by
     have ih1 := choose_succ_mul_eq n k
@@ -2047,8 +2058,8 @@ theorem bgk2_law_param_indep_flag
     (hdist : ∀ w b, (upd w b).codeDistance = w.codeDistance)
     (hrate : ∀ w b, (upd w b).effectiveNoiseRate = w.effectiveNoiseRate)
     (hprep : ∀ w b, (upd w b).usesSingleRoundCodeCapacityPrep = w.usesSingleRoundCodeCapacityPrep)
-    (hflag : ∀ w b, flagFn (upd w b) = b)
-    (flagFn : BGK2Witness → Bool) :
+    (flagFn : BGK2Witness → Bool)
+    (hflag : ∀ w b, flagFn (upd w b) = b) :
     ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → flagFn w = true) := by
   let wBase : BGK2Witness :=
     { effectiveNoiseRate := (1 : ℝ) / 40
@@ -2070,7 +2081,9 @@ theorem bgk2_law_param_indep_flag
       (fun (_ : Unit) (b : Bool) => BGK2NoisyLaw (upd wBase b)) :=
     fun _ _ _ _ => hLawFun _
   have hImp : ¬ (∀ (_ : Unit) (b : Bool), BGK2NoisyLaw (upd wBase b) → b = true) :=
-    hInd.cannot_entail (v := true) (hLawFun true) (v₀ := false) (by intro h; cases h)
+    @Becoming.Kernel.Modal.ParamIndep.cannot_entail Unit Bool
+      (fun (_ : Unit) (b : Bool) => BGK2NoisyLaw (upd wBase b))
+      hInd (fun b => b = true) () true (hLawFun true) false (by intro h; cases h)
   intro hall
   apply hImp
   intro _ b hlb
@@ -2084,24 +2097,24 @@ theorem bgk2_code_capacity_prep_not_entails_full_rhg :
     ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → w.provesFull3DRHGFaultTolerance = true) :=
   bgk2_law_param_indep_flag
     (fun w b => { w with provesFull3DRHGFaultTolerance := b })
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun w => w.provesFull3DRHGFaultTolerance)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun w => w.provesFull3DRHGFaultTolerance) (fun _ _ => rfl)
 
 /-- Scope-label non-entailment wall: `BGK2NoisyLaw` does not force `establishesPNeBQP` (`⊭ P != BQP`). -/
 theorem bgk2_noisy_separation_not_entails_p_ne_bqp :
     ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → w.establishesPNeBQP = true) :=
   bgk2_law_param_indep_flag
     (fun w b => { w with establishesPNeBQP := b })
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun w => w.establishesPNeBQP)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun w => w.establishesPNeBQP) (fun _ _ => rfl)
 
 /-- Firewall 2 (`Dynamics ⊭ Orientation`): `BGK2NoisyLaw` does not force an evaluative target. -/
 theorem bgk2_evaluative_non_entails :
     ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → w.evaluativeAlignmentTarget = true) :=
   bgk2_law_param_indep_flag
     (fun w b => { w with evaluativeAlignmentTarget := b })
-    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun w => w.evaluativeAlignmentTarget)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun w => w.evaluativeAlignmentTarget) (fun _ _ => rfl)
 
 /-- Firewall 1 (`Finite ⊭ Eternal`): agreeing with the proved decoded `d=3, q0=1/40` separation
     on every finite prefix `0..T` does not prevent sub-threshold drop at `T + 1`. -/
@@ -2113,9 +2126,11 @@ theorem bgk2_finite_noise_benchmark_prefix_wall (T : Nat) :
     if k ≤ T then fourPatchDecodedGameWinProb MPIdx.zero MPIdx.zero 1 ((1 : ℝ) / 40)
     else (1 : ℝ) / 2, ?_, ?_⟩
   · intro k hk
+    dsimp only
     rw [if_pos hk]
     exact noisy_css_d3_beats_eight_ninths_at_q0.2.1 MPIdx.zero MPIdx.zero
-  · rw [if_neg (by omega : ¬ (T + 1 ≤ T))]
+  · dsimp only
+    rw [if_neg (by omega : ¬ (T + 1 ≤ T))]
     norm_num
 
 end QuantumShallowAdvantage
