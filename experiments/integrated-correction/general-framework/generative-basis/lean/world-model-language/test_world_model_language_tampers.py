@@ -58,6 +58,27 @@ class TestWorldModelLanguageTampers(unittest.TestCase):
         with self.assertRaises(AssertionError):
             checker.compile_and_audit(self.lean_bin, mutated)
 
+    def test_tamper_nonlinear_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.NonlinearDecomposition"
+        mutated[target] = mutated[target] + "\ntheorem wml_nonlinear_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
+    def test_tamper_minimax_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.CompressionSlackMinimax"
+        mutated[target] = mutated[target] + "\ntheorem wml_minimax_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
+    def test_tamper_kernel_folding_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "WorldModelLanguage.KernelFolding"
+        mutated[target] = mutated[target] + "\ntheorem wml_folding_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
 
 if __name__ == "__main__":
     unittest.main()

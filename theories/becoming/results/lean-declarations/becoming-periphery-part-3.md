@@ -11,254 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 8
 
-<a id="module-54488d5c03be"></a>
-
-<details>
-<summary>MeasureLedger.lean — 9 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean`
-
-Imports: `InfiniteDimOperational.MeasureDonskerVaradhan`, `CrossScaleUnification.ConditioningLedger`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CrossScaleUnification.condMeasure_univ_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L42) | 42 |
-| [CrossScaleUnification.condMeasure_ac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L50) | 50 |
-| [CrossScaleUnification.ac_restrict_of_compl_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L59) | 59 |
-| [CrossScaleUnification.measure_kl_supported_chain_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L80) | 80 |
-| [CrossScaleUnification.measure_log_inv_mass_le_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L139) | 139 |
-| [CrossScaleUnification.measure_dv_conditioning_gap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L153) | 153 |
-| [CrossScaleUnification.measure_markovKernel_dpi_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L174) | 174 |
-| [CrossScaleUnification.finite_conditioning_from_measure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L190) | 190 |
-
-Definitions and types:
-
-- `def` [CrossScaleUnification.condMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L37) (L37)
-
-</details>
-
-<a id="module-5952cf083a9b"></a>
-
-<details>
-<summary>SplitDivergence.lean — 7 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean`
-
-Imports: `ProbabilityCore.RelativeEntropyDPI`, `ScaleRenormalization.RenormalizationCore`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CrossScaleUnification.push_massShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L44) | 44 |
-| [CrossScaleUnification.massShift_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L54) | 54 |
-| [CrossScaleUnification.fiber_split_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L79) | 79 |
-| [CrossScaleUnification.fiberSplit_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L128) | 128 |
-| [CrossScaleUnification.kl_witness_implies_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L144) | 144 |
-| [CrossScaleUnification.fiberSplit_iff_exists_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L191) | 191 |
-
-Definitions and types:
-
-- `def` [CrossScaleUnification.massShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L39) (L39)
-
-</details>
-
-<a id="module-86df60fb4b35"></a>
-
-<details>
-<summary>TwoLayerObstruction.lean — 4 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean`
-
-Imports: `OverlapGapGluing.OverlapGapCore`, `OverlapGapGluing.LocalGlobalGluing`, `OverlapGapGluing.XorSatJumpWall`, `CrossScaleUnification.WindowOrder`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CrossScaleUnification.bounded_window_evolution_hits_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L39) | 39 |
-| [CrossScaleUnification.non_window_jump_bypasses_1d_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L53) | 53 |
-| [CrossScaleUnification.two_layer_obstruction_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L90) | 90 |
-
-Definitions and types:
-
-- `structure` [CrossScaleUnification.TwoLayerObstructionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L71) (L71)
-
-</details>
-
-<a id="module-943f0b3affa7"></a>
-
-<details>
-<summary>WindowOrder.lean — 12 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean`
-
-Imports: `ScaleRenormalization.RenormalizationCore`, `ScaleRenormalization.BilateralTower`, `OpenCarrierEmergence.MultiAgentHistory`, `QuantumShallowAdvantage.ClassicalLightCone`, `PolyTimeOversight.DelegatedVerification`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CrossScaleUnification.fiberSplit_coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L52) | 52 |
-| [CrossScaleUnification.readable_refine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L61) | 61 |
-| [CrossScaleUnification.rg_comp_preserves_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L71) | 71 |
-| [CrossScaleUnification.lightCone_blind_to_split_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L83) | 83 |
-| [CrossScaleUnification.lag_window_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L98) | 98 |
-| [CrossScaleUnification.lag_window_wall_via_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L107) | 107 |
-| [CrossScaleUnification.qtree_path_window_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L125) | 125 |
-| [CrossScaleUnification.qtree_path_window_wall_via_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L132) | 132 |
-| [CrossScaleUnification.bilateralTower_window_coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L152) | 152 |
-| [CrossScaleUnification.bilateralTower_preserves_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L167) | 167 |
-| [CrossScaleUnification.bilateralTower_originAligned_vs_unaligned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L176) | 176 |
-
-Definitions and types:
-
-- `def` [CrossScaleUnification.sampleWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean#L146) (L146)
-
-</details>
-
-<a id="module-b3387d9b530a"></a>
-
-<details>
-<summary>CryptoClosure.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean`
-
-Imports: `CryptoClosure.CommitmentAndAntiRewrite`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `CryptoClosure.ThresholdAndAPSBridge`, `Becoming.Kernel.Modal`, `Becoming.EvaluativeIndependence`, `Becoming.FinitePrefixFirewall`, `Mathlib.Algebra.Field.ZMod`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CryptoClosure.auditPrefix_delayedBreachTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L62) | 62 |
-| [CryptoClosure.finite_crypto_audit_prefix_cannot_certify_eternal_security](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L73) | 73 |
-| [CryptoClosure.sound_crypto_prefix_monitor_passes_delayed_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L91) | 91 |
-| [CryptoClosure.cryptoVerifiedSpec_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L119) | 119 |
-| [CryptoClosure.crypto_verifiability_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L132) | 132 |
-| [CryptoClosure.crypto_verifiability_not_entails_normative_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L140) | 140 |
-| [CryptoClosure.crypto_verifiability_not_entails_normative_worth_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L152) | 152 |
-| [CryptoClosure.crypto_verifiability_firewall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L165) | 165 |
-| [CryptoClosure.zmod5Points_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L183) | 183 |
-| [CryptoClosure.zmod5Points_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L187) | 187 |
-| [CryptoClosure.crypto_closure_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L209) | 209 |
-
-Definitions and types:
-
-- `def` [CryptoClosure.auditPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L55) (L55)
-- `def` [CryptoClosure.delayedBreachTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L59) (L59)
-- `def` [CryptoClosure.CryptoVerifiedSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L109) (L109)
-- `abbrev` [CryptoClosure.zmod5Field](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L176) (L176)
-- `def` [CryptoClosure.zmod5Points](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean#L180) (L180)
-
-</details>
-
-<a id="module-4bf9b9bfbcba"></a>
-
-<details>
-<summary>CommitmentAndAntiRewrite.lean — 28 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.SeamLoop`, `Becoming.PerformativeRecognition`, `Becoming.FinitePrefixFirewall`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CryptoClosure.PerfectBinding.commit_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L57) | 57 |
-| [CryptoClosure.perfectHiding_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L65) | 65 |
-| [CryptoClosure.perfect_hiding_and_binding_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L84) | 84 |
-| [CryptoClosure.xor_involutive_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L105) | 105 |
-| [CryptoClosure.bindingOnlyCommit_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L109) | 109 |
-| [CryptoClosure.xorHidingCommit_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L121) | 121 |
-| [CryptoClosure.binding_blocks_retroactive_rewrite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L136) | 136 |
-| [CryptoClosure.committed_prefix_preserves_monitor_refutation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L148) | 148 |
-| [CryptoClosure.natEqBool_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L162) | 162 |
-| [CryptoClosure.eq_of_natEqBool_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L166) | 166 |
-| [CryptoClosure.listNatEq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L177) | 177 |
-| [CryptoClosure.eq_of_listNatEq_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L184) | 184 |
-| [CryptoClosure.listNatEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L198) | 198 |
-| [CryptoClosure.listNatBindingCommit_perfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L207) | 207 |
-| [CryptoClosure.sharedFacadePlant_committed_audit_saves_vs_equivocation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L225) | 225 |
-| [CryptoClosure.committed_initial_obs_blocks_retroactive_coarsening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L251) | 251 |
-| [CryptoClosure.hiding_challenge_enforces_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L283) | 283 |
-| [CryptoClosure.binding_response_prevents_adaptive_gaming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L317) | 317 |
-| [CryptoClosure.non_hiding_challenge_enables_frontrunning](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L341) | 341 |
-
-Definitions and types:
-
-- `structure` [CryptoClosure.CommitScheme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L42) (L42)
-- `def` [CryptoClosure.PerfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L48) (L48)
-- `def` [CryptoClosure.PerfectHiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L53) (L53)
-- `def` [CryptoClosure.bindingOnlyCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L94) (L94)
-- `def` [CryptoClosure.xorHidingCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L100) (L100)
-- `def` [CryptoClosure.natEqBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L158) (L158)
-- `def` [CryptoClosure.listNatEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L173) (L173)
-- `def` [CryptoClosure.listNatBindingCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L202) (L202)
-- `def` [CryptoClosure.equivocableLogCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean#L213) (L213)
-
-</details>
-
-<a id="module-375be5e6a744"></a>
-
-<details>
-<summary>ComputationalIndistinguishability.lean — 39 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean`
-
-Imports: `ObservationalChannels.ObservationalFidelity`, `OperationalSpace.Base`, `ObservationalChannels.ClassicalL2`, `Becoming.Kernel.Modal`, `CryptoClosure.CommitmentAndAntiRewrite`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CryptoClosure.distAdv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L67) | 67 |
-| [CryptoClosure.distAdv_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L71) | 71 |
-| [CryptoClosure.distAdv_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L75) | 75 |
-| [CryptoClosure.distAdv_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L80) | 80 |
-| [CryptoClosure.compIndist_anti_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L86) | 86 |
-| [CryptoClosure.compIndist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L92) | 92 |
-| [CryptoClosure.acceptProb_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L99) | 99 |
-| [CryptoClosure.compIndist_postprocess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L128) | 128 |
-| [CryptoClosure.accept_diff_add_reject_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L142) | 142 |
-| [CryptoClosure.distAdv_le_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L157) | 157 |
-| [CryptoClosure.distAdv_le_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L195) | 195 |
-| [CryptoClosure.distAdv_optimalDistinguisher_eq_tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L211) | 211 |
-| [CryptoClosure.unbounded_compIndist_iff_tvDist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L255) | 255 |
-| [CryptoClosure.flipBit_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L284) | 284 |
-| [CryptoClosure.flipBit_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L291) | 291 |
-| [CryptoClosure.foldl_xor_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L295) | 295 |
-| [CryptoClosure.foldl_xor_eq_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L304) | 304 |
-| [CryptoClosure.foldl_xor_flip_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L316) | 316 |
-| [CryptoClosure.bitParity_flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L338) | 338 |
-| [CryptoClosure.card_parity_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L350) | 350 |
-| [CryptoClosure.tvDist_parityDist_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L401) | 401 |
-| [CryptoClosure.parity_steganography_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L425) | 425 |
-| [CryptoClosure.bitParity_parityBoundedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L506) | 506 |
-| [CryptoClosure.parityBoundedCommit_perfectBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L528) | 528 |
-| [CryptoClosure.commitDist_parityBoundedCommit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L538) | 538 |
-| [CryptoClosure.bounded_hiding_and_perfect_binding_coexist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L604) | 604 |
-
-Definitions and types:
-
-- `def` [CryptoClosure.acceptProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L52) (L52)
-- `def` [CryptoClosure.distAdv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L57) (L57)
-- `def` [CryptoClosure.CompIndist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L63) (L63)
-- `def` [CryptoClosure.optimalDistinguisher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L205) (L205)
-- `def` [CryptoClosure.DependsOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L268) (L268)
-- `def` [CryptoClosure.QueryBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L273) (L273)
-- `def` [CryptoClosure.bitParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L277) (L277)
-- `def` [CryptoClosure.flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L281) (L281)
-- `def` [CryptoClosure.parityDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L389) (L389)
-- `def` [CryptoClosure.unifDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L479) (L479)
-- `def` [CryptoClosure.commitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L488) (L488)
-- `def` [CryptoClosure.CompHiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L494) (L494)
-- `def` [CryptoClosure.parityBoundedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L500) (L500)
-
-</details>
-
 <a id="module-612a61cd6c1e"></a>
 
 <details>
@@ -4342,6 +4094,336 @@ Definitions and types:
 - `structure` [DaoliUCIC.InductiveWF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Typing.lean#L759) (L759)
 - `inductive` [DaoliUCIC.EnvWF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Typing.lean#L782) (L782)
 - `inductive` [DaoliUCIC.acceptsDeclInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Typing.lean#L800) (L800)
+
+</details>
+
+<a id="module-0913964b6b4f"></a>
+
+<details>
+<summary>KolmogorovCodes.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp2-six-pieces-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean`
+
+Imports: `Mathlib.Computability.PartrecCode`, `Becoming.DescriptionComplexity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KolmogorovCodes.codeRun_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L50) | 50 |
+| [KolmogorovCodes.computes_iff_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L54) | 54 |
+| [KolmogorovCodes.index_partrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L58) | 58 |
+| [KolmogorovCodes.every_partrec_has_index](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L62) | 62 |
+| [KolmogorovCodes.word_inj_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L67) | 67 |
+| [KolmogorovCodes.word_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L87) | 87 |
+| [KolmogorovCodes.word'_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L94) | 94 |
+| [KolmogorovCodes.primrec_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L108) | 108 |
+| [KolmogorovCodes.primrec_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L110) | 110 |
+| [KolmogorovCodes.size_eq_rec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L118) | 118 |
+| [KolmogorovCodes.primrec_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L130) | 130 |
+| [KolmogorovCodes.primrec_word'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L138) | 138 |
+| [KolmogorovCodes.partrec_decodeRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L157) | 157 |
+| [KolmogorovCodes.decodeRun_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L172) | 172 |
+| [KolmogorovCodes.exists_universal_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L190) | 190 |
+| [KolmogorovCodes.exists_universal_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L199) | 199 |
+| [KolmogorovCodes.exists_universal_word'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L203) | 203 |
+| [KolmogorovCodes.const_computes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L207) | 207 |
+| [KolmogorovCodes.exists_described](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L212) | 212 |
+| [KolmogorovCodes.K_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L226) | 226 |
+| [KolmogorovCodes.K_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L231) | 231 |
+| [KolmogorovCodes.K_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L238) | 238 |
+| [KolmogorovCodes.K_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L244) | 244 |
+| [KolmogorovCodes.few_described_codes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L251) | 251 |
+| [KolmogorovCodes.sound_of_K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L255) | 255 |
+| [KolmogorovCodes.chaitin_K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L262) | 262 |
+| [KolmogorovCodes.chaitin_K_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L268) | 268 |
+| [KolmogorovCodes.chaitin_K_word'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L275) | 275 |
+
+Definitions and types:
+
+- `def` [KolmogorovCodes.codeRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L47) (L47)
+- `def` [KolmogorovCodes.sizeRecStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L116) (L116)
+- `def` [KolmogorovCodes.decodeRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L153) (L153)
+- `def` [KolmogorovCodes.K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean#L223) (L223)
+
+</details>
+
+<a id="module-57b6e157df78"></a>
+
+<details>
+<summary>KolmogorovHalting.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean`
+
+Imports: `Mathlib.Computability.RE`, `KolmogorovPairing`, `Becoming.HaltingGap`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KolmogorovHalting.halts_iff_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L33) | 33 |
+| [KolmogorovHalting.codeRun_gate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L37) | 37 |
+| [KolmogorovHalting.exists_diagonal_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L53) | 53 |
+| [KolmogorovHalting.eval_onDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L60) | 60 |
+| [KolmogorovHalting.codeRun_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L65) | 65 |
+| [KolmogorovHalting.codeRun_diagonal_halts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L72) | 72 |
+| [KolmogorovHalting.codeRun_diagonal_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L80) | 80 |
+| [KolmogorovHalting.codeRun_succ_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L90) | 90 |
+| [KolmogorovHalting.diagonal_halting_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L99) | 99 |
+| [KolmogorovHalting.diagonal_eval_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L104) | 104 |
+| [KolmogorovHalting.diagonal_not_computablePred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L112) | 112 |
+| [KolmogorovHalting.universal_halting_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L127) | 127 |
+| [KolmogorovHalting.universal_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L132) | 132 |
+| [KolmogorovHalting.universal_no_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L138) | 138 |
+| [KolmogorovHalting.exists_universal_halting_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L144) | 144 |
+
+Definitions and types:
+
+- `def` [KolmogorovHalting.onDiagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L57) (L57)
+- `def` [KolmogorovHalting.succAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean#L86) (L86)
+
+</details>
+
+<a id="module-6cdada0e9f52"></a>
+
+<details>
+<summary>KolmogorovPairing.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean`
+
+Imports: `KolmogorovCodes`, `Becoming.DescriptionPairing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KolmogorovPairing.primrec_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L23) | 23 |
+| [KolmogorovPairing.exists_universal_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L29) | 29 |
+| [KolmogorovPairing.chaitin_K_word''](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L36) | 36 |
+| [KolmogorovPairing.chaitin_K_word''_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean#L45) | 45 |
+
+</details>
+
+<a id="module-320974d46d47"></a>
+
+<details>
+<summary>DiscoveryAndPhaseOperators.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean) · [Theory](../../topics/DISCOVERY-AND-PHASE-OPERATORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean`
+
+Imports: `DiscoveryAndPhaseOperators.DiscoveryLoop`, `DiscoveryAndPhaseOperators.PhaseArrow`, `DiscoveryAndPhaseOperators.CoupledEngine`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-280a13a0972f"></a>
+
+<details>
+<summary>CoupledEngine.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean) · [Theory](../../topics/DISCOVERY-AND-PHASE-OPERATORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `DiscoveryAndPhaseOperators.DiscoveryLoop`, `DiscoveryAndPhaseOperators.PhaseArrow`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DiscoveryAndPhaseOperators.CoupledEngine.precursor_triggers_doubt_before_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L58) | 58 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.proactiveStep_adapted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L95) | 95 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.proactive_invariant_adapted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L100) | 100 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.proactive_probe_avoids_scar_and_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L120) | 120 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.reactiveStep_adapted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L170) | 170 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.reactive_invariant_scarred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L175) | 175 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.reactive_surprise_refines_with_irreversible_scar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L192) | 192 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.proactive_vs_reactive_scar_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L218) | 218 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.probe_delay_beyond_lead_forces_scar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L232) | 232 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.coupled_finite_calm_never_certifies_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L250) | 250 |
+| [DiscoveryAndPhaseOperators.CoupledEngine.coupled_engine_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L274) | 274 |
+
+Definitions and types:
+
+- `structure` [DiscoveryAndPhaseOperators.CoupledEngine.CoupledState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L38) (L38)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.coupledSurfaceOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L45) (L45)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.CoupledSurfaceAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L48) (L48)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.NoHiddenPrecursorLoad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L51) (L51)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.proactiveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L72) (L72)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.reactiveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L147) (L147)
+- `structure` [DiscoveryAndPhaseOperators.CoupledEngine.CoupledRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L258) (L258)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.CoupledDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L264) (L264)
+- `def` [DiscoveryAndPhaseOperators.CoupledEngine.coupledDynamicsWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean#L269) (L269)
+
+</details>
+
+<a id="module-8c8df282f745"></a>
+
+<details>
+<summary>DiscoveryLoop.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean) · [Theory](../../topics/DISCOVERY-AND-PHASE-OPERATORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.ltBool_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L49) | 49 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.ltBool_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L54) | 54 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.ltBool_false_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L58) | 58 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.eqBool_false_of_ne_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L71) | 71 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.nat_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L83) | 83 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.iterStep_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L95) | 95 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.doubt_is_not_negation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L150) | 150 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.premature_closure_refutes_sound_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L165) | 165 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.suspension_preserves_settled_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L176) | 176 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbe_step_resolved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L215) | 215 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbe_invariant_resolved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L220) | 220 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.bounded_probe_resolves_doubt_within_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L234) | 234 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.probe_headroom_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L258) | 258 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.uninformative_probe_drains_without_resolving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L265) | 265 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.monotonic_implication_breaks_under_exception](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L299) | 299 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.concessive_override_consistent_and_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L307) | 307 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.surprise_triggers_rule_refinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L330) | 330 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_cycle_stabilizes_within_rank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L337) | 337 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_self_oracle_diagonal_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L344) | 344 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.finite_trials_never_certify_no_surprise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L350) | 350 |
+| [DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L374) | 374 |
+
+Definitions and types:
+
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.ltBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L44) (L44)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.eqBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L65) (L65)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.iterStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L91) (L91)
+- `inductive` [DiscoveryAndPhaseOperators.DiscoveryLoop.ThreeValuedReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L104) (L104)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.Doubtful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L111) (L111)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.SettledSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L115) (L115)
+- `inductive` [DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L120) (L120)
+- `inductive` [DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L127) (L127)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.probeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L132) (L132)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.probeObsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L138) (L138)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.probeSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L141) (L141)
+- `structure` [DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeWorldState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L190) (L190)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L198) (L198)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.blindProbeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L210) (L210)
+- `structure` [DiscoveryAndPhaseOperators.DiscoveryLoop.DefeasibleRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L287) (L287)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.defeasibleRuleHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L294) (L294)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.refineDefeasibleBySurprise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L323) (L323)
+- `structure` [DiscoveryAndPhaseOperators.DiscoveryLoop.DiscoveryRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L358) (L358)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.DiscoveryDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L364) (L364)
+- `def` [DiscoveryAndPhaseOperators.DiscoveryLoop.discoveryDynamicsWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean#L369) (L369)
+
+</details>
+
+<a id="module-1bc11e5492b5"></a>
+
+<details>
+<summary>PhaseArrow.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean) · [Theory](../../topics/DISCOVERY-AND-PHASE-OPERATORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `DiscoveryAndPhaseOperators.DiscoveryLoop`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DiscoveryAndPhaseOperators.PhaseArrow.notYet_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L41) | 41 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.notYet_strictly_weaker_than_never](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L48) | 48 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.iter_waitDrain_eq_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L69) | 69 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.waitStep_ready_ge_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L76) | 76 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.waitStep_invariant_ge_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L86) | 86 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.gated_wait_succeeds_before_depletion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L98) | 98 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.late_readiness_breaches_wait_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L115) | 115 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.gradual_accumulation_invariant_below_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L139) | 139 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.abrupt_phase_flip_at_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L151) | 151 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.precursorClamped_below_thresh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L191) | 191 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.precursor_window_enables_intervention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L209) | 209 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.missing_precursor_or_insufficient_lead_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L229) | 229 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.scar_monotone_along_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L265) | 265 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.surface_restoration_does_not_erase_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L275) | 275 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.calm_prefix_never_certifies_no_phase_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L291) | 291 |
+| [DiscoveryAndPhaseOperators.PhaseArrow.phase_arrow_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L315) | 315 |
+
+Definitions and types:
+
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.NotYetAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L38) (L38)
+- `structure` [DiscoveryAndPhaseOperators.PhaseArrow.WaitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L55) (L55)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.waitStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L61) (L61)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.waitDrainOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L67) (L67)
+- `inductive` [DiscoveryAndPhaseOperators.PhaseArrow.MacroPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L123) (L123)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.gradualLoad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L128) (L128)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.phaseOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L132) (L132)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.PrecursorAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L179) (L179)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.precursorClampedLoad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L186) (L186)
+- `structure` [DiscoveryAndPhaseOperators.PhaseArrow.ScarState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L255) (L255)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.scarSurface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L259) (L259)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.ScarAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L260) (L260)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.TrulyUnscarred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L261) (L261)
+- `structure` [DiscoveryAndPhaseOperators.PhaseArrow.PhaseArrowRecord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L299) (L299)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.PhaseArrowDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L305) (L305)
+- `def` [DiscoveryAndPhaseOperators.PhaseArrow.phaseArrowWithEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean#L310) (L310)
+
+</details>
+
+<a id="module-555c7c67f1e7"></a>
+
+<details>
+<summary>EndogenousDiscovery.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean`
+
+Imports: `EndogenousDiscovery.MeasurementAndHandoff`, `EndogenousDiscovery.SemanticGrounding`, `EndogenousDiscovery.CrossTrackBridges`, `EndogenousDiscovery.HistorySplitting`, `EndogenousDiscovery.DynamicStageHandoff`, `EndogenousDiscovery.DistributionalWall`, `EndogenousDiscovery.DiscoveryPhaseBoundary`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-1b6e306ad88b"></a>
+
+<details>
+<summary>CrossTrackBridges.lean — 24 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `GenerativeViability.Core`, `OpenOntology.Core`, `EndogenousDiscovery.MeasurementAndHandoff`, `EndogenousDiscovery.SemanticGrounding`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EndogenousDiscovery.CrossTrackBridges.groundingWorld_toCausalSystem_passive_vs_do](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L62) | 62 |
+| [EndogenousDiscovery.CrossTrackBridges.passiveMimic_factors_passive_but_refutes_exactCausalAbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L91) | 91 |
+| [EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L151) | 151 |
+| [EndogenousDiscovery.CrossTrackBridges.rate_burden_duplicate_vs_grounded_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L218) | 218 |
+| [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.category_laws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L303) | 303 |
+| [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.sandwich_with_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L320) | 320 |
+| [EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L379) | 379 |
+
+Definitions and types:
+
+- `def` [EndogenousDiscovery.CrossTrackBridges.groundedMacroCausalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L72) (L72)
+- `def` [EndogenousDiscovery.CrossTrackBridges.symbolOutcomeProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L79) (L79)
+- `def` [EndogenousDiscovery.CrossTrackBridges.ContextConfusable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L129) (L129)
+- `def` [EndogenousDiscovery.CrossTrackBridges.AcquiredFiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L134) (L134)
+- `def` [EndogenousDiscovery.CrossTrackBridges.AcquiredSideInfoDecodable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L141) (L141)
+- `def` [EndogenousDiscovery.CrossTrackBridges.sweetSpotStepDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L194) (L194)
+- `def` [EndogenousDiscovery.CrossTrackBridges.sweetSpotCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L197) (L197)
+- `def` [EndogenousDiscovery.CrossTrackBridges.sweetSpotDupProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L201) (L201)
+- `def` [EndogenousDiscovery.CrossTrackBridges.sweetSpotSepProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L205) (L205)
+- `structure` [EndogenousDiscovery.CrossTrackBridges.DiscoveryFibrationStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L237) (L237)
+- `structure` [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L252) (L252)
+- `def` [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L265) (L265)
+- `def` [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L276) (L276)
+- `def` [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.PointwiseEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L295) (L295)
+- `def` [EndogenousDiscovery.CrossTrackBridges.DiscoveryPullback.IsSealing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L338) (L338)
+- `def` [EndogenousDiscovery.CrossTrackBridges.ontologyStageToFibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L344) (L344)
+- `def` [EndogenousDiscovery.CrossTrackBridges.refiningExtensionToDiscoveryPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean#L358) (L358)
 
 </details>
 

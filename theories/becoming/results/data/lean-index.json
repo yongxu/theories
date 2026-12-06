@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3102,
-    "distinct_byte_contents": 2722,
+    "lean_paths": 3109,
+    "distinct_byte_contents": 2729,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1908
+      "working-source": 1915
     },
-    "working_named_theorem_lemma_occurrences": 54215,
-    "working_explicit_named_declaration_occurrences": 84291,
+    "working_named_theorem_lemma_occurrences": 54494,
+    "working_explicit_named_declaration_occurrences": 84763,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 630,
+      "becoming-periphery": 637,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -25058,6 +25058,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity.lean",
+      "sha256": "6820a8565dac384702e21b857fe25dbb9a58497731504cd4afc440108d4e2474",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/IdentityPhaseBoundary.lean",
+      "sha256": "d0d1e5a654ae8b0e9db338e3ab3aeed6ecbea8dfd48ea25292c370a55a88cae9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean",
+      "sha256": "01e81d8228cd2b9be93d793dc380d7b632dfb8c1fecb141039e43c665b95eafe",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean",
+      "sha256": "8a10c94270568f24412958f1fd11168294ac798513fa45f759535cdf79558473",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean",
       "sha256": "41844f12b6ea3e4c930ab7ad91fab8a23d5a6ab04aa42466ee40e290371ce70c",
       "role": "working-source",
@@ -30197,7 +30233,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
-      "sha256": "1e918ff29008e04d80037e66a2b3b3ddbd75a810ced16de284268a57863eb649",
+      "sha256": "e97d53a3e30f076dea34b8d80e89bb453bbe2d61f74c5895b6f5a3797a7069a2",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -30218,6 +30254,24 @@
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CompressionSlackMinimax.lean",
+      "sha256": "22a255a69eb55f6114aea3269c133df236613eb851f2b656fe52d1e6be83922b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/KernelFolding.lean",
+      "sha256": "74df95b2a67dcfbb395f31725c98e2f3fc6d6961262c4cbf1422946d2ac53a07",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -30254,6 +30308,15 @@
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean",
+      "sha256": "b6355fabaef963e70c210b9548ba4f4c4a0b822f9fe1902bfbe329652714caa1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -41047,6 +41110,717 @@
         "def": 14,
         "inductive": 1,
         "theorem": 54
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "01e81d8228cd2b9be93d793dc380d7b632dfb8c1fecb141039e43c665b95eafe": {
+      "byte_size": 83283,
+      "line_count": 1600,
+      "imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Growth"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "filter_append",
+          "qualified_name_hint": "OpenCarrierIdentity.filter_append",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_filter",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_filter",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "total_map",
+          "qualified_name_hint": "OpenCarrierIdentity.total_map",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_one_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierIdentity.total_cond_one_eq_filter_length",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "pairsWith",
+          "qualified_name_hint": "OpenCarrierIdentity.pairsWith",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "orderedPairs",
+          "qualified_name_hint": "OpenCarrierIdentity.orderedPairs",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "countPairsWith",
+          "qualified_name_hint": "OpenCarrierIdentity.countPairsWith",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "orderedPairCount",
+          "qualified_name_hint": "OpenCarrierIdentity.orderedPairCount",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "countPairsWith_map",
+          "qualified_name_hint": "OpenCarrierIdentity.countPairsWith_map",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_map",
+          "qualified_name_hint": "OpenCarrierIdentity.orderedPairCount_map",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "countPairsWith_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierIdentity.countPairsWith_eq_filter_length",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_eq_filter_length",
+          "qualified_name_hint": "OpenCarrierIdentity.orderedPairCount_eq_filter_length",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_pairsWith_iff",
+          "qualified_name_hint": "OpenCarrierIdentity.mem_pairsWith_iff",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_mem",
+          "qualified_name_hint": "OpenCarrierIdentity.mem_orderedPairs_mem",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_ne",
+          "qualified_name_hint": "OpenCarrierIdentity.mem_orderedPairs_ne",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "not_mem_orderedPairs_swap",
+          "qualified_name_hint": "OpenCarrierIdentity.not_mem_orderedPairs_swap",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_pairsWith",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_pairsWith",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_orderedPairs",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_orderedPairs",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_orderedPairs_or_swap",
+          "qualified_name_hint": "OpenCarrierIdentity.mem_orderedPairs_or_swap",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "list_length_le_of_rel",
+          "qualified_name_hint": "OpenCarrierIdentity.list_length_le_of_rel",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_one_le_of_rel",
+          "qualified_name_hint": "OpenCarrierIdentity.total_cond_one_le_of_rel",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "total_cond_one_lt_of_rel_extra",
+          "qualified_name_hint": "OpenCarrierIdentity.total_cond_one_lt_of_rel_extra",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "orderedPairCount_le_of_rel",
+          "qualified_name_hint": "OpenCarrierIdentity.orderedPairCount_le_of_rel",
+          "line": 346
+        },
+        {
+          "kind": "structure",
+          "name": "CarrierRelSystem",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierRelSystem",
+          "line": 410
+        },
+        {
+          "kind": "def",
+          "name": "pullbackPred",
+          "qualified_name_hint": "OpenCarrierIdentity.pullbackPred",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "relPullbackStep",
+          "qualified_name_hint": "OpenCarrierIdentity.relPullbackStep",
+          "line": 421
+        },
+        {
+          "kind": "def",
+          "name": "PullbackAdmissible",
+          "qualified_name_hint": "OpenCarrierIdentity.PullbackAdmissible",
+          "line": 428
+        },
+        {
+          "kind": "structure",
+          "name": "IsFaithfulRelEmbed",
+          "qualified_name_hint": "OpenCarrierIdentity.IsFaithfulRelEmbed",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "IsFaithfulRelEmbed.pullbackAdmissible",
+          "qualified_name_hint": "OpenCarrierIdentity.IsFaithfulRelEmbed.pullbackAdmissible",
+          "line": 448
+        },
+        {
+          "kind": "def",
+          "name": "RelAdmitsEmbed",
+          "qualified_name_hint": "OpenCarrierIdentity.RelAdmitsEmbed",
+          "line": 455
+        },
+        {
+          "kind": "def",
+          "name": "RelWidens",
+          "qualified_name_hint": "OpenCarrierIdentity.RelWidens",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "relComp",
+          "qualified_name_hint": "OpenCarrierIdentity.relComp",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "isFaithfulRelEmbed_refl",
+          "qualified_name_hint": "OpenCarrierIdentity.isFaithfulRelEmbed_refl",
+          "line": 473
+        },
+        {
+          "kind": "theorem",
+          "name": "relAdmitsEmbed_refl",
+          "qualified_name_hint": "OpenCarrierIdentity.relAdmitsEmbed_refl",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "isFaithfulRelEmbed_comp",
+          "qualified_name_hint": "OpenCarrierIdentity.isFaithfulRelEmbed_comp",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "relAdmitsEmbed_trans",
+          "qualified_name_hint": "OpenCarrierIdentity.relAdmitsEmbed_trans",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "relWidens_comp_right",
+          "qualified_name_hint": "OpenCarrierIdentity.relWidens_comp_right",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "relWidens_comp_left",
+          "qualified_name_hint": "OpenCarrierIdentity.relWidens_comp_left",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "faithfulRelEmbed_of_inj_map",
+          "qualified_name_hint": "OpenCarrierIdentity.faithfulRelEmbed_of_inj_map",
+          "line": 550
+        },
+        {
+          "kind": "def",
+          "name": "webStepSystem",
+          "qualified_name_hint": "OpenCarrierIdentity.webStepSystem",
+          "line": 563
+        },
+        {
+          "kind": "theorem",
+          "name": "webIncludes_induces_faithfulRelEmbed",
+          "qualified_name_hint": "OpenCarrierIdentity.webIncludes_induces_faithfulRelEmbed",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_relPullbackStep",
+          "qualified_name_hint": "OpenCarrierIdentity.closed_relPullbackStep",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_preserved_under_pullback_widening",
+          "qualified_name_hint": "OpenCarrierIdentity.closed_preserved_under_pullback_widening",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_preserved_under_faithfulRelEmbed",
+          "qualified_name_hint": "OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed",
+          "line": 609
+        },
+        {
+          "kind": "def",
+          "name": "stepProcess",
+          "qualified_name_hint": "OpenCarrierIdentity.stepProcess",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "viability_certificate_pullback",
+          "qualified_name_hint": "OpenCarrierIdentity.viability_certificate_pullback",
+          "line": 622
+        },
+        {
+          "kind": "structure",
+          "name": "RelationalTurnoverProfile",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile",
+          "line": 644
+        },
+        {
+          "kind": "def",
+          "name": "totalGives",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.totalGives",
+          "line": 661
+        },
+        {
+          "kind": "def",
+          "name": "totalTakes",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.totalTakes",
+          "line": 665
+        },
+        {
+          "kind": "def",
+          "name": "FloorSafe",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.FloorSafe",
+          "line": 669
+        },
+        {
+          "kind": "def",
+          "name": "activeCount",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.activeCount",
+          "line": 673
+        },
+        {
+          "kind": "def",
+          "name": "renewingCount",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.renewingCount",
+          "line": 677
+        },
+        {
+          "kind": "def",
+          "name": "renewingPair",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair",
+          "line": 681
+        },
+        {
+          "kind": "def",
+          "name": "coupledPairCount",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.coupledPairCount",
+          "line": 685
+        },
+        {
+          "kind": "theorem",
+          "name": "renewingPair_symm",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair_symm",
+          "line": 688
+        },
+        {
+          "kind": "def",
+          "name": "SurplusAtLeast",
+          "qualified_name_hint": "OpenCarrierIdentity.SurplusAtLeast",
+          "line": 699
+        },
+        {
+          "kind": "def",
+          "name": "StrictSurplusAbove",
+          "qualified_name_hint": "OpenCarrierIdentity.StrictSurplusAbove",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "surplusAtLeast_refl",
+          "qualified_name_hint": "OpenCarrierIdentity.surplusAtLeast_refl",
+          "line": 708
+        },
+        {
+          "kind": "theorem",
+          "name": "surplusAtLeast_trans",
+          "qualified_name_hint": "OpenCarrierIdentity.surplusAtLeast_trans",
+          "line": 712
+        },
+        {
+          "kind": "structure",
+          "name": "FaithfulCapacityEmbedding",
+          "qualified_name_hint": "OpenCarrierIdentity.FaithfulCapacityEmbedding",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "RelationalCapacityWidens",
+          "qualified_name_hint": "OpenCarrierIdentity.RelationalCapacityWidens",
+          "line": 762
+        },
+        {
+          "kind": "def",
+          "name": "StrictRelationalCapacityWidens",
+          "qualified_name_hint": "OpenCarrierIdentity.StrictRelationalCapacityWidens",
+          "line": 767
+        },
+        {
+          "kind": "theorem",
+          "name": "relationalCapacityWidens_refl",
+          "qualified_name_hint": "OpenCarrierIdentity.relationalCapacityWidens_refl",
+          "line": 776
+        },
+        {
+          "kind": "theorem",
+          "name": "faithfulCapacityEmbedding_comp",
+          "qualified_name_hint": "OpenCarrierIdentity.faithfulCapacityEmbedding_comp",
+          "line": 790
+        },
+        {
+          "kind": "theorem",
+          "name": "relationalCapacityWidens_trans",
+          "qualified_name_hint": "OpenCarrierIdentity.relationalCapacityWidens_trans",
+          "line": 822
+        },
+        {
+          "kind": "theorem",
+          "name": "strictRelationalCapacityWidens_irrefl",
+          "qualified_name_hint": "OpenCarrierIdentity.strictRelationalCapacityWidens_irrefl",
+          "line": 831
+        },
+        {
+          "kind": "structure",
+          "name": "CapacityMonotonicityResult",
+          "qualified_name_hint": "OpenCarrierIdentity.CapacityMonotonicityResult",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "faithfulCapacityEmbedding_mono",
+          "qualified_name_hint": "OpenCarrierIdentity.faithfulCapacityEmbedding_mono",
+          "line": 853
+        },
+        {
+          "kind": "theorem",
+          "name": "strictRelationalCapacityWidens_trans_left",
+          "qualified_name_hint": "OpenCarrierIdentity.strictRelationalCapacityWidens_trans_left",
+          "line": 881
+        },
+        {
+          "kind": "theorem",
+          "name": "strictRelationalCapacityWidens_trans_right",
+          "qualified_name_hint": "OpenCarrierIdentity.strictRelationalCapacityWidens_trans_right",
+          "line": 927
+        },
+        {
+          "kind": "theorem",
+          "name": "strictRelationalCapacityWidens_of_unmapped_renewing",
+          "qualified_name_hint": "OpenCarrierIdentity.strictRelationalCapacityWidens_of_unmapped_renewing",
+          "line": 974
+        },
+        {
+          "kind": "structure",
+          "name": "ProfileIso",
+          "qualified_name_hint": "OpenCarrierIdentity.ProfileIso",
+          "line": 996
+        },
+        {
+          "kind": "structure",
+          "name": "ProfileInvariantsEq",
+          "qualified_name_hint": "OpenCarrierIdentity.ProfileInvariantsEq",
+          "line": 1011
+        },
+        {
+          "kind": "theorem",
+          "name": "ProfileIso.invariants_eq",
+          "qualified_name_hint": "OpenCarrierIdentity.ProfileIso.invariants_eq",
+          "line": 1021
+        },
+        {
+          "kind": "def",
+          "name": "SubsetIncludes",
+          "qualified_name_hint": "OpenCarrierIdentity.SubsetIncludes",
+          "line": 1054
+        },
+        {
+          "kind": "inductive",
+          "name": "TurnoverChan",
+          "qualified_name_hint": "OpenCarrierIdentity.TurnoverChan",
+          "line": 1062
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_turnover_old",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_turnover_old",
+          "line": 1068
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_turnover_new",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_turnover_new",
+          "line": 1074
+        },
+        {
+          "kind": "def",
+          "name": "newTurnoverCoupled",
+          "qualified_name_hint": "OpenCarrierIdentity.newTurnoverCoupled",
+          "line": 1087
+        },
+        {
+          "kind": "theorem",
+          "name": "newTurnoverCoupled_symm",
+          "qualified_name_hint": "OpenCarrierIdentity.newTurnoverCoupled_symm",
+          "line": 1094
+        },
+        {
+          "kind": "def",
+          "name": "oldTurnoverProfile",
+          "qualified_name_hint": "OpenCarrierIdentity.oldTurnoverProfile",
+          "line": 1100
+        },
+        {
+          "kind": "def",
+          "name": "newTurnoverProfile",
+          "qualified_name_hint": "OpenCarrierIdentity.newTurnoverProfile",
+          "line": 1127
+        },
+        {
+          "kind": "def",
+          "name": "turnoverWitnessRel",
+          "qualified_name_hint": "OpenCarrierIdentity.turnoverWitnessRel",
+          "line": 1158
+        },
+        {
+          "kind": "theorem",
+          "name": "turnover_not_subset_included",
+          "qualified_name_hint": "OpenCarrierIdentity.turnover_not_subset_included",
+          "line": 1161
+        },
+        {
+          "kind": "theorem",
+          "name": "turnover_faithful_capacity_embedding",
+          "qualified_name_hint": "OpenCarrierIdentity.turnover_faithful_capacity_embedding",
+          "line": 1170
+        },
+        {
+          "kind": "theorem",
+          "name": "turnover_strict_capacity_widens",
+          "qualified_name_hint": "OpenCarrierIdentity.turnover_strict_capacity_widens",
+          "line": 1217
+        },
+        {
+          "kind": "theorem",
+          "name": "newTurnoverProfile_admit_closed",
+          "qualified_name_hint": "OpenCarrierIdentity.newTurnoverProfile_admit_closed",
+          "line": 1225
+        },
+        {
+          "kind": "inductive",
+          "name": "OldChannel",
+          "qualified_name_hint": "OpenCarrierIdentity.OldChannel",
+          "line": 1238
+        },
+        {
+          "kind": "inductive",
+          "name": "NewChannel",
+          "qualified_name_hint": "OpenCarrierIdentity.NewChannel",
+          "line": 1244
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_oldChannel",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_oldChannel",
+          "line": 1249
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_newChannel",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_newChannel",
+          "line": 1255
+        },
+        {
+          "kind": "def",
+          "name": "newChannelCoupled",
+          "qualified_name_hint": "OpenCarrierIdentity.newChannelCoupled",
+          "line": 1266
+        },
+        {
+          "kind": "theorem",
+          "name": "newChannelCoupled_symm",
+          "qualified_name_hint": "OpenCarrierIdentity.newChannelCoupled_symm",
+          "line": 1272
+        },
+        {
+          "kind": "def",
+          "name": "oldHeteroProfile",
+          "qualified_name_hint": "OpenCarrierIdentity.oldHeteroProfile",
+          "line": 1276
+        },
+        {
+          "kind": "def",
+          "name": "newHeteroProfile",
+          "qualified_name_hint": "OpenCarrierIdentity.newHeteroProfile",
+          "line": 1290
+        },
+        {
+          "kind": "def",
+          "name": "heteroTurnoverRel",
+          "qualified_name_hint": "OpenCarrierIdentity.heteroTurnoverRel",
+          "line": 1308
+        },
+        {
+          "kind": "theorem",
+          "name": "hetero_strict_capacity_widens",
+          "qualified_name_hint": "OpenCarrierIdentity.hetero_strict_capacity_widens",
+          "line": 1311
+        },
+        {
+          "kind": "inductive",
+          "name": "MixedTrajAChan",
+          "qualified_name_hint": "OpenCarrierIdentity.MixedTrajAChan",
+          "line": 1354
+        },
+        {
+          "kind": "inductive",
+          "name": "MixedTrajBChan",
+          "qualified_name_hint": "OpenCarrierIdentity.MixedTrajBChan",
+          "line": 1361
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_mixedTrajA",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_mixedTrajA",
+          "line": 1366
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_mixedTrajB",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_mixedTrajB",
+          "line": 1377
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_mixedTrajA_01",
+          "qualified_name_hint": "OpenCarrierIdentity.distinct_mixedTrajA_01",
+          "line": 1388
+        },
+        {
+          "kind": "def",
+          "name": "mixedTrajAStep",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajAStep",
+          "line": 1394
+        },
+        {
+          "kind": "def",
+          "name": "mixedTrajBStep",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajBStep",
+          "line": 1397
+        },
+        {
+          "kind": "def",
+          "name": "mixedTrajA",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajA",
+          "line": 1400
+        },
+        {
+          "kind": "def",
+          "name": "mixedTrajB",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajB",
+          "line": 1412
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTrajB_no_self_loop",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajB_no_self_loop",
+          "line": 1424
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTrajB_rest_singleton",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTrajB_rest_singleton",
+          "line": 1441
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTraj_not_embed_AB",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTraj_not_embed_AB",
+          "line": 1454
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTraj_not_embed_BA",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTraj_not_embed_BA",
+          "line": 1493
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTraj_not_widens_AB",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTraj_not_widens_AB",
+          "line": 1544
+        },
+        {
+          "kind": "theorem",
+          "name": "mixedTraj_not_widens_BA",
+          "qualified_name_hint": "OpenCarrierIdentity.mixedTraj_not_widens_BA",
+          "line": 1547
+        },
+        {
+          "kind": "structure",
+          "name": "MixedTurnoverSeparationWitness",
+          "qualified_name_hint": "OpenCarrierIdentity.MixedTurnoverSeparationWitness",
+          "line": 1554
+        },
+        {
+          "kind": "theorem",
+          "name": "heterogeneous_turnover_separates_widening_from_subset_inclusion",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion",
+          "line": 1581
+        }
+      ],
+      "declaration_counts": {
+        "def": 36,
+        "inductive": 5,
+        "structure": 8,
+        "theorem": 65
       },
       "textual_markers": {
         "sorry": [],
@@ -129442,26 +130216,6 @@
       },
       "print_axioms_commands": 0
     },
-    "1e918ff29008e04d80037e66a2b3b3ddbd75a810ced16de284268a57863eb649": {
-      "byte_size": 3494,
-      "line_count": 49,
-      "imports": [
-        "WorldModelLanguage.MetaPolarity",
-        "WorldModelLanguage.NeuralToLanguage",
-        "WorldModelLanguage.LanguageToLearning",
-        "WorldModelLanguage.CoLanguage"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "1eb4a318afbb649fbb20dc133677541c5842a08c6c779bb89d362194d6779317": {
       "byte_size": 4618,
       "line_count": 128,
@@ -145135,6 +145889,470 @@
         "def": 24,
         "structure": 1,
         "theorem": 76
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "22a255a69eb55f6114aea3269c133df236613eb851f2b656fe52d1e6be83922b": {
+      "byte_size": 45590,
+      "line_count": 877,
+      "imports": [
+        "Init",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.MultiScaleViability",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "add_sub_cancel_right_nat",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.add_sub_cancel_right_nat",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_cancel_left_nat",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.add_sub_cancel_left_nat",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_add_cancel_of_le",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.sub_add_cancel_of_le",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_eq_zero_of_le_helper",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.sub_eq_zero_of_le_helper",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "add_le_right_cancel",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.add_le_right_cancel",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "lt_of_add_left_lt",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.lt_of_add_left_lt",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_succ_succ",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.distNat_succ_succ",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_add_const_left",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.distNat_add_const_left",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_add_one_right",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.distNat_add_one_right",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_add_one_left",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.distNat_add_one_left",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "list_len1_cases",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.list_len1_cases",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "list_len2_cases",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.list_len2_cases",
+          "line": 97
+        },
+        {
+          "kind": "structure",
+          "name": "PathResidualSim",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "PathResidualSim.toPathLaxSim",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim.toPathLaxSim",
+          "line": 130
+        },
+        {
+          "kind": "def",
+          "name": "PathResidualSim.ofPathLaxSimTrivial",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim.ofPathLaxSimTrivial",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "macro_block_bound_local",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.macro_block_bound_local",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "macro_excursion_split_local",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.macro_excursion_split_local",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "PathResidualSim.comp",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim.comp",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "PathResidualSim.comp_ε",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim.comp_ε",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "PathResidualSim.comp_η",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.PathResidualSim.comp_η",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "path_residual_transfers_viability",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.path_residual_transfers_viability",
+          "line": 374
+        },
+        {
+          "kind": "abbrev",
+          "name": "div2",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.div2",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "damp43",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp43",
+          "line": 393
+        },
+        {
+          "kind": "def",
+          "name": "damp21",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp21",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "next₀",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.next₀",
+          "line": 396
+        },
+        {
+          "kind": "def",
+          "name": "next₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.next₁",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "next₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.next₂",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "proc₀",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.proc₀",
+          "line": 402
+        },
+        {
+          "kind": "def",
+          "name": "proc₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.proc₁",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "proc₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.proc₂",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "π₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.π₁",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "π₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.π₂",
+          "line": 407
+        },
+        {
+          "kind": "def",
+          "name": "σ₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.σ₁",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "σ₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.σ₂",
+          "line": 410
+        },
+        {
+          "kind": "def",
+          "name": "guard₀",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.guard₀",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "guard₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.guard₂",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "K₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.K₂",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "tag21",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.tag21",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "tag10",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.tag10",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "pi1_not_congruent",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.pi1_not_congruent",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "pi2_not_congruent",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.pi2_not_congruent",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "damp43_lip",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp43_lip",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "damp21_lip",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp21_lip",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "damp43_bit_bound",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp43_bit_bound",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "damp43_step4",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp43_step4",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_step2",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.div2_step2",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "damp21_step2",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp21_step2",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "half_damp43_close",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.half_damp43_close",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "one_step_upper_bound",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.one_step_upper_bound",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "two_step_upper_bound",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.two_step_upper_bound",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "sim₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.sim₁",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "mid₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.mid₂",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "sim₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.sim₂",
+          "line": 567
+        },
+        {
+          "kind": "def",
+          "name": "mid₁₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.mid₁₂",
+          "line": 615
+        },
+        {
+          "kind": "theorem",
+          "name": "div2_le_div2_nat",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.div2_le_div2_nat",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "sim₁₂_distNat_div2_compat",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.sim₁₂_distNat_div2_compat",
+          "line": 622
+        },
+        {
+          "kind": "def",
+          "name": "sim₁₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.sim₁₂",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "sim₁₂_slacks",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.sim₁₂_slacks",
+          "line": 658
+        },
+        {
+          "kind": "theorem",
+          "name": "damp21_preserves_band",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp21_preserves_band",
+          "line": 660
+        },
+        {
+          "kind": "def",
+          "name": "cert₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.cert₂",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "le_two_mul_div2_add_one",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.le_two_mul_div2_add_one",
+          "line": 678
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_distNat_le",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.le_of_distNat_le",
+          "line": 681
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_non_exact_certified",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.three_layer_non_exact_certified",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "three_layer_non_exact_nontrivial",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.three_layer_non_exact_nontrivial",
+          "line": 708
+        },
+        {
+          "kind": "theorem",
+          "name": "handoff_safe_compression_loss",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.handoff_safe_compression_loss",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_comp_headroom_shrink",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.residual_comp_headroom_shrink",
+          "line": 728
+        },
+        {
+          "kind": "theorem",
+          "name": "compression_slack_minimax_tradeoff",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.compression_slack_minimax_tradeoff",
+          "line": 764
+        },
+        {
+          "kind": "def",
+          "name": "tightDampProc",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tightDampProc",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "tight_damp21_lip",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tight_damp21_lip",
+          "line": 804
+        },
+        {
+          "kind": "def",
+          "name": "tightSim₁",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tightSim₁",
+          "line": 817
+        },
+        {
+          "kind": "def",
+          "name": "tightSim₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tightSim₂",
+          "line": 851
+        },
+        {
+          "kind": "def",
+          "name": "tightSim₁₂",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tightSim₁₂",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "tight_compression_slack_witness",
+          "qualified_name_hint": "WorldModelLanguage.CompressionSlackMinimax.tight_compression_slack_witness",
+          "line": 864
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 30,
+        "structure": 1,
+        "theorem": 41
       },
       "textual_markers": {
         "sorry": [],
@@ -357043,6 +358261,158 @@
       },
       "print_axioms_commands": 0
     },
+    "6820a8565dac384702e21b857fe25dbb9a58497731504cd4afc440108d4e2474": {
+      "byte_size": 19856,
+      "line_count": 356,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OpenCarrierIdentity.SplitMergeLineage",
+        "OpenCarrierIdentity.IdentityPhaseBoundary",
+        "OpenCarrierIdentity.OpenCarrierWidening"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "stepToRelSystem",
+          "qualified_name_hint": "OpenCarrierIdentity.stepToRelSystem",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "bijection_welds_profile_iso_and_provenance",
+          "qualified_name_hint": "OpenCarrierIdentity.bijection_welds_profile_iso_and_provenance",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_splitTree_conserves_reserve_and_unique_ancestor",
+          "qualified_name_hint": "OpenCarrierIdentity.weighted_splitTree_conserves_reserve_and_unique_ancestor",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "span_pullback_preserves_modal_closed",
+          "qualified_name_hint": "OpenCarrierIdentity.span_pullback_preserves_modal_closed",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "carrierTracePrefix",
+          "qualified_name_hint": "OpenCarrierIdentity.carrierTracePrefix",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "delayedDissolutionTrace",
+          "qualified_name_hint": "OpenCarrierIdentity.delayedDissolutionTrace",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "carrierTracePrefix_delayed_eq",
+          "qualified_name_hint": "OpenCarrierIdentity.carrierTracePrefix_delayed_eq",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedDissolutionTrace_at_self",
+          "qualified_name_hint": "OpenCarrierIdentity.delayedDissolutionTrace_at_self",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedDissolutionTrace_fails",
+          "qualified_name_hint": "OpenCarrierIdentity.delayedDissolutionTrace_fails",
+          "line": 174
+        },
+        {
+          "kind": "structure",
+          "name": "OpenCarrierModelWorldBoundary",
+          "qualified_name_hint": "OpenCarrierIdentity.OpenCarrierModelWorldBoundary",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_model_world_finite_prefix_boundary",
+          "qualified_name_hint": "OpenCarrierIdentity.open_carrier_model_world_finite_prefix_boundary",
+          "line": 205
+        },
+        {
+          "kind": "structure",
+          "name": "OpenCarrierCore",
+          "qualified_name_hint": "OpenCarrierIdentity.OpenCarrierCore",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "canonicalOpenCarrierCore",
+          "qualified_name_hint": "OpenCarrierIdentity.canonicalOpenCarrierCore",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "openCarrierCoreLaw",
+          "qualified_name_hint": "OpenCarrierIdentity.openCarrierCoreLaw",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalOpenCarrierCore_holds",
+          "qualified_name_hint": "OpenCarrierIdentity.canonicalOpenCarrierCore_holds",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_mechanics_param_indep",
+          "qualified_name_hint": "OpenCarrierIdentity.open_carrier_mechanics_param_indep",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_evaluative_not_entails",
+          "qualified_name_hint": "OpenCarrierIdentity.open_carrier_evaluative_not_entails",
+          "line": 275
+        },
+        {
+          "kind": "structure",
+          "name": "OpenCarrierEvaluativeBoundary",
+          "qualified_name_hint": "OpenCarrierIdentity.OpenCarrierEvaluativeBoundary",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_evaluative_param_indep_boundary",
+          "qualified_name_hint": "OpenCarrierIdentity.open_carrier_evaluative_param_indep_boundary",
+          "line": 293
+        },
+        {
+          "kind": "structure",
+          "name": "OpenCarrierMasterWitness",
+          "qualified_name_hint": "OpenCarrierIdentity.OpenCarrierMasterWitness",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "open_carrier_identity_master_synthesis",
+          "qualified_name_hint": "OpenCarrierIdentity.open_carrier_identity_master_synthesis",
+          "line": 341
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 4,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "683603367fe671c211e1aaf9cdc985e3b34a721201c3aa629275b90a4a219f46": {
       "byte_size": 77882,
       "line_count": 1235,
@@ -401548,6 +402918,121 @@
         "unsafe": []
       },
       "print_axioms_commands": 13
+    },
+    "74df95b2a67dcfbb395f31725c98e2f3fc6d6961262c4cbf1422946d2ac53a07": {
+      "byte_size": 20296,
+      "line_count": 340,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.MultiScaleViability",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.CompressionSlackMinimax"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "closed_fiberRel_iff_contextEq",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.closed_fiberRel_iff_contextEq",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_modal_exact_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_modal_exact_fold",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_package_exact_kernel_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_package_exact_kernel_fold",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_aliasing_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_aliasing_fold",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_colanguage_aliasing_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_aliasing_fold",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_diagonal_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_diagonal_fold",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_unfolds_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_unfolds_fold",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_eval_indep_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_eval_indep_fold",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_loop_eval_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_loop_eval_fold",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_colanguage_eval_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_eval_fold",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "pathResidualToLaxSim",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.pathResidualToLaxSim",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_lax_viability_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_lax_viability_fold",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_three_layer_lax_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_three_layer_lax_fold",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_counting_collision_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_counting_collision_fold",
+          "line": 335
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "74e580ac51197694020905fa43930cfe7f7a1042ab2bd8993de05ff340f0690f": {
       "byte_size": 435,
@@ -465175,6 +466660,510 @@
         "def": 17,
         "inductive": 1,
         "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8a10c94270568f24412958f1fd11168294ac798513fa45f759535cdf79558473": {
+      "byte_size": 29531,
+      "line_count": 569,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CarrierStep",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierStep",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "SpanId",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanId",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "SpanComp",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanComp",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "SpanConverse",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanConverse",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "SpanRefines",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanRefines",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "SpanEquiv",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanEquiv",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "functionalStep",
+          "qualified_name_hint": "OpenCarrierIdentity.functionalStep",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "subStep",
+          "qualified_name_hint": "OpenCarrierIdentity.subStep",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "completeSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.completeSpan",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "emptySpan",
+          "qualified_name_hint": "OpenCarrierIdentity.emptySpan",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "spanEquiv_refl",
+          "qualified_name_hint": "OpenCarrierIdentity.spanEquiv_refl",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "spanEquiv_symm",
+          "qualified_name_hint": "OpenCarrierIdentity.spanEquiv_symm",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "spanEquiv_trans",
+          "qualified_name_hint": "OpenCarrierIdentity.spanEquiv_trans",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "spanEquiv_iff_refines",
+          "qualified_name_hint": "OpenCarrierIdentity.spanEquiv_iff_refines",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_assoc",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_assoc",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_id_left",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_id_left",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_id_right",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_id_right",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_congr",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_congr",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_mono",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_mono",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "spanConverse_converse",
+          "qualified_name_hint": "OpenCarrierIdentity.spanConverse_converse",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "spanConverse_comp",
+          "qualified_name_hint": "OpenCarrierIdentity.spanConverse_comp",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "functionalStep_comp",
+          "qualified_name_hint": "OpenCarrierIdentity.functionalStep_comp",
+          "line": 155
+        },
+        {
+          "kind": "inductive",
+          "name": "LineageChain",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "length",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.length",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "collapse",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.collapse",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "append",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.append",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "snoc",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.snoc",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "reverse",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.reverse",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "length_append",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.length_append",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "append_nil_right",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.append_nil_right",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "append_assoc",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.append_assoc",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_append",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.collapse_append",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_snoc",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.collapse_snoc",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_reverse",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.collapse_reverse",
+          "line": 230
+        },
+        {
+          "kind": "inductive",
+          "name": "LineageTrace",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageTrace",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "lineageTrace_to_collapse_link",
+          "qualified_name_hint": "OpenCarrierIdentity.lineageTrace_to_collapse_link",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_link_to_nonempty_trace",
+          "qualified_name_hint": "OpenCarrierIdentity.collapse_link_to_nonempty_trace",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "collapse_link_iff_nonempty_trace",
+          "qualified_name_hint": "OpenCarrierIdentity.collapse_link_iff_nonempty_trace",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "HasPredecessor",
+          "qualified_name_hint": "OpenCarrierIdentity.HasPredecessor",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "HasSuccessor",
+          "qualified_name_hint": "OpenCarrierIdentity.HasSuccessor",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "IsBirthSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.IsBirthSpan",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "IsDeathSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.IsDeathSpan",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "IsSplitPair",
+          "qualified_name_hint": "OpenCarrierIdentity.IsSplitPair",
+          "line": 289
+        },
+        {
+          "kind": "structure",
+          "name": "IsSplitSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.IsSplitSpan",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "IsMergePair",
+          "qualified_name_hint": "OpenCarrierIdentity.IsMergePair",
+          "line": 300
+        },
+        {
+          "kind": "structure",
+          "name": "IsMergeSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.IsMergeSpan",
+          "line": 305
+        },
+        {
+          "kind": "structure",
+          "name": "IsChimericRecomb",
+          "qualified_name_hint": "OpenCarrierIdentity.IsChimericRecomb",
+          "line": 313
+        },
+        {
+          "kind": "structure",
+          "name": "IsCompleteChimeric",
+          "qualified_name_hint": "OpenCarrierIdentity.IsCompleteChimeric",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "isBirthSpan_iff_not_hasPredecessor",
+          "qualified_name_hint": "OpenCarrierIdentity.isBirthSpan_iff_not_hasPredecessor",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "isDeathSpan_iff_not_hasSuccessor",
+          "qualified_name_hint": "OpenCarrierIdentity.isDeathSpan_iff_not_hasSuccessor",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "isBirthSpan_converse_iff_isDeathSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.isBirthSpan_converse_iff_isDeathSpan",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "isDeathSpan_converse_iff_isBirthSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.isDeathSpan_converse_iff_isBirthSpan",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "isSplitSpan_converse_iff_isMergeSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.isSplitSpan_converse_iff_isMergeSpan",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "isChimericRecomb_converse",
+          "qualified_name_hint": "OpenCarrierIdentity.isChimericRecomb_converse",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "two_distinct_members_of_two_le",
+          "qualified_name_hint": "OpenCarrierIdentity.two_distinct_members_of_two_le",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "IsCompleteChimeric.toChimericRecomb",
+          "qualified_name_hint": "OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "IsSplitSpan.to_pair",
+          "qualified_name_hint": "OpenCarrierIdentity.IsSplitSpan.to_pair",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "IsMergeSpan.to_pair",
+          "qualified_name_hint": "OpenCarrierIdentity.IsMergeSpan.to_pair",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "birthExtensionStep",
+          "qualified_name_hint": "OpenCarrierIdentity.birthExtensionStep",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "deathRestrictionStep",
+          "qualified_name_hint": "OpenCarrierIdentity.deathRestrictionStep",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "forkStep",
+          "qualified_name_hint": "OpenCarrierIdentity.forkStep",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "mergeStep",
+          "qualified_name_hint": "OpenCarrierIdentity.mergeStep",
+          "line": 429
+        },
+        {
+          "kind": "def",
+          "name": "chimericMixStep",
+          "qualified_name_hint": "OpenCarrierIdentity.chimericMixStep",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "birthExtensionStep_none_isBirth",
+          "qualified_name_hint": "OpenCarrierIdentity.birthExtensionStep_none_isBirth",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "deathRestrictionStep_none_isDeath",
+          "qualified_name_hint": "OpenCarrierIdentity.deathRestrictionStep_none_isDeath",
+          "line": 443
+        },
+        {
+          "kind": "theorem",
+          "name": "forkStep_isSplitSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.forkStep_isSplitSpan",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "mergeStep_isMergeSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.mergeStep_isMergeSpan",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "completeSpan_bool_isChimeric",
+          "qualified_name_hint": "OpenCarrierIdentity.completeSpan_bool_isChimeric",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "chimericMixStep_bool_has_split_and_merge",
+          "qualified_name_hint": "OpenCarrierIdentity.chimericMixStep_bool_has_split_and_merge",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_preserves_birth_right",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_preserves_birth_right",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_preserves_death_left",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_preserves_death_left",
+          "line": 501
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_delayed_death",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_delayed_death",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_split_propagates",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_split_propagates",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_merge_propagates",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_merge_propagates",
+          "line": 521
+        },
+        {
+          "kind": "def",
+          "name": "SpanInherits",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanInherits",
+          "line": 530
+        },
+        {
+          "kind": "theorem",
+          "name": "spanComp_inherits",
+          "qualified_name_hint": "OpenCarrierIdentity.spanComp_inherits",
+          "line": 533
+        },
+        {
+          "kind": "theorem",
+          "name": "modal_closed_iff_self_inherits",
+          "qualified_name_hint": "OpenCarrierIdentity.modal_closed_iff_self_inherits",
+          "line": 541
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_of_self_chain",
+          "qualified_name_hint": "OpenCarrierIdentity.closed_of_self_chain",
+          "line": 546
+        },
+        {
+          "kind": "def",
+          "name": "heterogeneousSizeShiftChain",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneousSizeShiftChain",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "heterogeneous_no_fixed_bijection",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneous_no_fixed_bijection",
+          "line": 558
+        }
+      ],
+      "declaration_counts": {
+        "def": 27,
+        "inductive": 2,
+        "structure": 5,
+        "theorem": 46
       },
       "textual_markers": {
         "sorry": [],
@@ -599548,6 +601537,559 @@
       },
       "print_axioms_commands": 0
     },
+    "b6355fabaef963e70c210b9548ba4f4c4a0b822f9fe1902bfbe329652714caa1": {
+      "byte_size": 38307,
+      "line_count": 842,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "int_one_mul",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_one_mul",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_one_mul",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_neg_one_mul",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_mul",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_zero_mul",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_one",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_mul_one",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_nonneg_of_lt",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "int_one_le_of_pos",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_one_le_of_pos",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_neg_of_le_zero",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_nonneg_neg_of_le_zero",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_neg_one_of_pos",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_le_neg_one_of_pos",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "int_not_one_le_zero",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_not_one_le_zero",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_zero_of_intBlt_false",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_le_zero_of_intBlt_false",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "int_not_lt_of_le",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_not_lt_of_le",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_nonneg",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_nonpos",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_nonpos",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_ge_one_left",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_left",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_ge_one_right",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_right",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_neg_one_left",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_left",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_neg_one_right",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_right",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow2_mono",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.nat_pow2_mono",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow2_succ",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.nat_pow2_succ",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "list_length_append",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.list_length_append",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_right_c",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_right_c",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_both",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_both",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "natMax",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.natMax",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_le_left",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.natMax_le_left",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_le_right",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.natMax_le_right",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "sgn",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sgn",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "xorBool",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.xorBool",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_assoc",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.xorBool_assoc",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_false_left",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.xorBool_false_left",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "parity3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parity3",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "parityList",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parityList",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "parityList_append",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parityList_append",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "allBool3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.allBool3",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_allBool3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.mem_allBool3",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "sumListInt",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_congr",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_congr",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_add",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_add",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_mul_left",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_nonneg",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_nonpos",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_nonpos",
+          "line": 289
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_pos_of_mem",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_pos_of_mem",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "sumListInt_neg_of_mem",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumListInt_neg_of_mem",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "sumBool3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumBool3",
+          "line": 311
+        },
+        {
+          "kind": "structure",
+          "name": "QuadCoeffs",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.QuadCoeffs",
+          "line": 315
+        },
+        {
+          "kind": "def",
+          "name": "poly2",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.poly2",
+          "line": 324
+        },
+        {
+          "kind": "def",
+          "name": "affinePoly",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.affinePoly",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_const",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_const",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x1",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x1",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x2",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x2",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x3",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x12",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x12",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x13",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x13",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "basis_zero_x23",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.basis_zero_x23",
+          "line": 338
+        },
+        {
+          "kind": "theorem",
+          "name": "sumBool3_parity_scale",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sumBool3_parity_scale",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "quadratic_zero_corr_parity3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quadratic_zero_corr_parity3",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "affine_zero_corr_parity3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.affine_zero_corr_parity3",
+          "line": 387
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_parity_mul_nonneg_of_sep",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonneg_of_sep",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_parity_mul_nonpos_of_anti",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonpos_of_anti",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "quad_cannot_satisfy_parity_signs",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_parity_signs",
+          "line": 434
+        },
+        {
+          "kind": "theorem",
+          "name": "quad_cannot_satisfy_antiparity_signs",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_antiparity_signs",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "quadratic_cannot_separate_parity3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quadratic_cannot_separate_parity3",
+          "line": 468
+        },
+        {
+          "kind": "def",
+          "name": "quadAgree",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quadAgree",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "quadAgree_pair_exists",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.quadAgree_pair_exists",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "parity3_degree2_refutes_closed_cert",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parity3_degree2_refutes_closed_cert",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "z1Sym",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.z1Sym",
+          "line": 620
+        },
+        {
+          "kind": "def",
+          "name": "parity3Decomp",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parity3Decomp",
+          "line": 624
+        },
+        {
+          "kind": "theorem",
+          "name": "intermediate_symbol_solves_parity3",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.intermediate_symbol_solves_parity3",
+          "line": 627
+        },
+        {
+          "kind": "def",
+          "name": "xorQuad",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.xorQuad",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "xor_realized_by_quad",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.xor_realized_by_quad",
+          "line": 634
+        },
+        {
+          "kind": "inductive",
+          "name": "ParityTree",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.ParityTree",
+          "line": 645
+        },
+        {
+          "kind": "def",
+          "name": "evalTree",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.evalTree",
+          "line": 649
+        },
+        {
+          "kind": "def",
+          "name": "treeLeaves",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.treeLeaves",
+          "line": 653
+        },
+        {
+          "kind": "def",
+          "name": "treeDepth",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.treeDepth",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_tree_exact",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parity_tree_exact",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_tree_leaf_bound",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.parity_tree_leaf_bound",
+          "line": 675
+        },
+        {
+          "kind": "inductive",
+          "name": "GrokBasin",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.GrokBasin",
+          "line": 691
+        },
+        {
+          "kind": "structure",
+          "name": "GrokkingLandscape",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.GrokkingLandscape",
+          "line": 699
+        },
+        {
+          "kind": "def",
+          "name": "fitLoss",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.fitLoss",
+          "line": 708
+        },
+        {
+          "kind": "def",
+          "name": "l2Norm",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.l2Norm",
+          "line": 713
+        },
+        {
+          "kind": "def",
+          "name": "passesID",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.passesID",
+          "line": 718
+        },
+        {
+          "kind": "def",
+          "name": "passesOOD",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.passesOOD",
+          "line": 721
+        },
+        {
+          "kind": "def",
+          "name": "grokStep",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.grokStep",
+          "line": 730
+        },
+        {
+          "kind": "def",
+          "name": "grokRun",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.grokRun",
+          "line": 739
+        },
+        {
+          "kind": "theorem",
+          "name": "subcritical_trapped_in_memorization",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.subcritical_trapped_in_memorization",
+          "line": 746
+        },
+        {
+          "kind": "theorem",
+          "name": "supercritical_groks_to_generalizer",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.supercritical_groks_to_generalizer",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "over_decay_collapses_representation",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.over_decay_collapses_representation",
+          "line": 806
+        },
+        {
+          "kind": "structure",
+          "name": "ThreeRegimeWitness",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.ThreeRegimeWitness",
+          "line": 820
+        },
+        {
+          "kind": "theorem",
+          "name": "grokking_three_regime_sandwich",
+          "qualified_name_hint": "WorldModelLanguage.NonlinearDecomposition.grokking_three_regime_sandwich",
+          "line": 830
+        }
+      ],
+      "declaration_counts": {
+        "def": 23,
+        "inductive": 2,
+        "structure": 3,
+        "theorem": 60
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b63de0b8572a4987345dab4116516b283a40dc6f18fbe7b7afe81dee2c5f1218": {
       "byte_size": 13466,
       "line_count": 290,
@@ -679538,6 +682080,526 @@
       },
       "print_axioms_commands": 0
     },
+    "d0d1e5a654ae8b0e9db338e3ab3aeed6ecbea8dfd48ea25292c370a55a88cae9": {
+      "byte_size": 49623,
+      "line_count": 891,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.ContinuedClasses",
+        "Becoming.Persistence",
+        "OpenCarrierIdentity.SplitMergeLineage"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "sum_zero_orderedScale",
+          "qualified_name_hint": "OpenCarrierIdentity.sum_zero_orderedScale",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_swap_orderedScale",
+          "qualified_name_hint": "OpenCarrierIdentity.sum_swap_orderedScale",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_congr_orderedScale",
+          "qualified_name_hint": "OpenCarrierIdentity.sum_congr_orderedScale",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "WeightedSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedSpan",
+          "line": 82
+        },
+        {
+          "kind": "structure",
+          "name": "SpanReserveBalanced",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanReserveBalanced",
+          "line": 89
+        },
+        {
+          "kind": "structure",
+          "name": "SpanReserveSubBalanced",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanReserveSubBalanced",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_span_reserve_conserved",
+          "qualified_name_hint": "OpenCarrierIdentity.weighted_span_reserve_conserved",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_span_reserve_le",
+          "qualified_name_hint": "OpenCarrierIdentity.weighted_span_reserve_le",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "WeightedSpan.rescale",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedSpan.rescale",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_weight_map",
+          "qualified_name_hint": "OpenCarrierIdentity.sum_weight_map",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "WeightedSpan.rescale_balanced",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedSpan.rescale_balanced",
+          "line": 147
+        },
+        {
+          "kind": "inductive",
+          "name": "WeightedChain",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "startSlice",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.startSlice",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "startRes",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.startRes",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "endSlice",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.endSlice",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "endRes",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.endRes",
+          "line": 183
+        },
+        {
+          "kind": "def",
+          "name": "toLineageChain",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.toLineageChain",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "AllBalanced",
+          "qualified_name_hint": "OpenCarrierIdentity.WeightedChain.AllBalanced",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_chain_reserve_conserved",
+          "qualified_name_hint": "OpenCarrierIdentity.weighted_chain_reserve_conserved",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "natOrderedScale_sum_eq_total",
+          "qualified_name_hint": "OpenCarrierIdentity.natOrderedScale_sum_eq_total",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "le_natSum_of_mem",
+          "qualified_name_hint": "OpenCarrierIdentity.le_natSum_of_mem",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "add_le_natSum_of_distinct_two",
+          "qualified_name_hint": "OpenCarrierIdentity.add_le_natSum_of_distinct_two",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "split_two_daughters_le_parent_reserve",
+          "qualified_name_hint": "OpenCarrierIdentity.split_two_daughters_le_parent_reserve",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_two_parents_le_child_reserve",
+          "qualified_name_hint": "OpenCarrierIdentity.merge_two_parents_le_child_reserve",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "concreteWeightedSplitSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.concreteWeightedSplitSpan",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "concreteWeightedMergeSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.concreteWeightedMergeSpan",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "concreteWeightedMixChain",
+          "qualified_name_hint": "OpenCarrierIdentity.concreteWeightedMixChain",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteWeightedMixChain_conserves_reserve",
+          "qualified_name_hint": "OpenCarrierIdentity.concreteWeightedMixChain_conserves_reserve",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "IsBackwardSection",
+          "qualified_name_hint": "OpenCarrierIdentity.IsBackwardSection",
+          "line": 314
+        },
+        {
+          "kind": "def",
+          "name": "NoMergeAmbiguity",
+          "qualified_name_hint": "OpenCarrierIdentity.NoMergeAmbiguity",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "UniqueBackwardSection",
+          "qualified_name_hint": "OpenCarrierIdentity.UniqueBackwardSection",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "noMergeAmbiguity_iff_not_mergePair",
+          "qualified_name_hint": "OpenCarrierIdentity.noMergeAmbiguity_iff_not_mergePair",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "overrideAt",
+          "qualified_name_hint": "OpenCarrierIdentity.overrideAt",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "overrideAt_self",
+          "qualified_name_hint": "OpenCarrierIdentity.overrideAt_self",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "overrideAt_isBackwardSection",
+          "qualified_name_hint": "OpenCarrierIdentity.overrideAt_isBackwardSection",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_backward_section_iff_no_merge",
+          "qualified_name_hint": "OpenCarrierIdentity.unique_backward_section_iff_no_merge",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "findPredecessor",
+          "qualified_name_hint": "OpenCarrierIdentity.findPredecessor",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "findPredecessor_linked",
+          "qualified_name_hint": "OpenCarrierIdentity.findPredecessor_linked",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "splitTree_comp_preserves_noMerge",
+          "qualified_name_hint": "OpenCarrierIdentity.splitTree_comp_preserves_noMerge",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "LineageChain.AllNoMerge",
+          "qualified_name_hint": "OpenCarrierIdentity.LineageChain.AllNoMerge",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "splitTree_chain_preserves_noMerge",
+          "qualified_name_hint": "OpenCarrierIdentity.splitTree_chain_preserves_noMerge",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "splitTree_chain_preserves_unique_ancestor",
+          "qualified_name_hint": "OpenCarrierIdentity.splitTree_chain_preserves_unique_ancestor",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_ambiguity_breaks_unique_ancestor",
+          "qualified_name_hint": "OpenCarrierIdentity.merge_ambiguity_breaks_unique_ancestor",
+          "line": 435
+        },
+        {
+          "kind": "structure",
+          "name": "CarrierBijection",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierBijection",
+          "line": 447
+        },
+        {
+          "kind": "def",
+          "name": "id",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierBijection.id",
+          "line": 455
+        },
+        {
+          "kind": "def",
+          "name": "symm",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierBijection.symm",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "comp",
+          "qualified_name_hint": "OpenCarrierIdentity.CarrierBijection.comp",
+          "line": 467
+        },
+        {
+          "kind": "def",
+          "name": "KeepsRel",
+          "qualified_name_hint": "OpenCarrierIdentity.KeepsRel",
+          "line": 477
+        },
+        {
+          "kind": "def",
+          "name": "HeteroSymmetryOrbit",
+          "qualified_name_hint": "OpenCarrierIdentity.HeteroSymmetryOrbit",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "heterogeneous_coset_law",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneous_coset_law",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "heterogeneous_continues_as_coset",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneous_continues_as_coset",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "heterogeneous_fixed_iff_orbit",
+          "qualified_name_hint": "OpenCarrierIdentity.heterogeneous_fixed_iff_orbit",
+          "line": 525
+        },
+        {
+          "kind": "def",
+          "name": "conservationSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.conservationSpan",
+          "line": 537
+        },
+        {
+          "kind": "def",
+          "name": "TracksSpan",
+          "qualified_name_hint": "OpenCarrierIdentity.TracksSpan",
+          "line": 541
+        },
+        {
+          "kind": "def",
+          "name": "swapFun",
+          "qualified_name_hint": "OpenCarrierIdentity.swapFun",
+          "line": 545
+        },
+        {
+          "kind": "theorem",
+          "name": "swapFun_invol",
+          "qualified_name_hint": "OpenCarrierIdentity.swapFun_invol",
+          "line": 550
+        },
+        {
+          "kind": "def",
+          "name": "swapBijection",
+          "qualified_name_hint": "OpenCarrierIdentity.swapBijection",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "swapBijection_left",
+          "qualified_name_hint": "OpenCarrierIdentity.swapBijection_left",
+          "line": 581
+        },
+        {
+          "kind": "theorem",
+          "name": "swapBijection_preserves_map",
+          "qualified_name_hint": "OpenCarrierIdentity.swapBijection_preserves_map",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "conservation_span_coset_law",
+          "qualified_name_hint": "OpenCarrierIdentity.conservation_span_coset_law",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "conservation_span_fixed_iff",
+          "qualified_name_hint": "OpenCarrierIdentity.conservation_span_fixed_iff",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "turn_bijection_cancel",
+          "qualified_name_hint": "OpenCarrierIdentity.turn_bijection_cancel",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "twistReidentifyAfter",
+          "qualified_name_hint": "OpenCarrierIdentity.twistReidentifyAfter",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "twistReidentifyAfter_across",
+          "qualified_name_hint": "OpenCarrierIdentity.twistReidentifyAfter_across",
+          "line": 644
+        },
+        {
+          "kind": "theorem",
+          "name": "twistReidentifyAfter_elsewhere",
+          "qualified_name_hint": "OpenCarrierIdentity.twistReidentifyAfter_elsewhere",
+          "line": 650
+        },
+        {
+          "kind": "theorem",
+          "name": "twistReidentifyAfter_balanced",
+          "qualified_name_hint": "OpenCarrierIdentity.twistReidentifyAfter_balanced",
+          "line": 656
+        },
+        {
+          "kind": "def",
+          "name": "reidentifyStepBijection",
+          "qualified_name_hint": "OpenCarrierIdentity.reidentifyStepBijection",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "world_fixed_iff_from_conservation_span",
+          "qualified_name_hint": "OpenCarrierIdentity.world_fixed_iff_from_conservation_span",
+          "line": 684
+        },
+        {
+          "kind": "structure",
+          "name": "SpanAuto",
+          "qualified_name_hint": "OpenCarrierIdentity.SpanAuto",
+          "line": 716
+        },
+        {
+          "kind": "structure",
+          "name": "UniqueEntitySection",
+          "qualified_name_hint": "OpenCarrierIdentity.UniqueEntitySection",
+          "line": 723
+        },
+        {
+          "kind": "structure",
+          "name": "CanonicalProvenanceSection",
+          "qualified_name_hint": "OpenCarrierIdentity.CanonicalProvenanceSection",
+          "line": 730
+        },
+        {
+          "kind": "theorem",
+          "name": "bijection_span_admits_sections",
+          "qualified_name_hint": "OpenCarrierIdentity.bijection_span_admits_sections",
+          "line": 737
+        },
+        {
+          "kind": "theorem",
+          "name": "splitTree_backward_section_automatically_canonical",
+          "qualified_name_hint": "OpenCarrierIdentity.splitTree_backward_section_automatically_canonical",
+          "line": 751
+        },
+        {
+          "kind": "def",
+          "name": "indistinguishablePredecessorsSpanAuto",
+          "qualified_name_hint": "OpenCarrierIdentity.indistinguishablePredecessorsSpanAuto",
+          "line": 764
+        },
+        {
+          "kind": "theorem",
+          "name": "symmetric_split_merge_dissolves_unique_provenance",
+          "qualified_name_hint": "OpenCarrierIdentity.symmetric_split_merge_dissolves_unique_provenance",
+          "line": 787
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_bottleneck_dissolves_injective_tracking",
+          "qualified_name_hint": "OpenCarrierIdentity.merge_bottleneck_dissolves_injective_tracking",
+          "line": 811
+        },
+        {
+          "kind": "def",
+          "name": "twoStepMixChain",
+          "qualified_name_hint": "OpenCarrierIdentity.twoStepMixChain",
+          "line": 819
+        },
+        {
+          "kind": "theorem",
+          "name": "twoStepMixChain_collapse_link",
+          "qualified_name_hint": "OpenCarrierIdentity.twoStepMixChain_collapse_link",
+          "line": 822
+        },
+        {
+          "kind": "def",
+          "name": "boolNotBijection",
+          "qualified_name_hint": "OpenCarrierIdentity.boolNotBijection",
+          "line": 825
+        },
+        {
+          "kind": "def",
+          "name": "twoStepMixDomSwapAuto",
+          "qualified_name_hint": "OpenCarrierIdentity.twoStepMixDomSwapAuto",
+          "line": 831
+        },
+        {
+          "kind": "structure",
+          "name": "IdentityPhaseBoundaryWitness",
+          "qualified_name_hint": "OpenCarrierIdentity.IdentityPhaseBoundaryWitness",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "identity_phase_boundary_witness_holds",
+          "qualified_name_hint": "OpenCarrierIdentity.identity_phase_boundary_witness_holds",
+          "line": 858
+        }
+      ],
+      "declaration_counts": {
+        "def": 31,
+        "inductive": 1,
+        "structure": 8,
+        "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d0d93d8db37bc7a5cdfb914e2cf64a937dfe04695dc56e9df4e3c50dd25a7fc2": {
       "byte_size": 23853,
       "line_count": 488,
@@ -759443,6 +762505,29 @@
         "def": 20,
         "theorem": 40
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "e97d53a3e30f076dea34b8d80e89bb453bbe2d61f74c5895b6f5a3797a7069a2": {
+      "byte_size": 5805,
+      "line_count": 75,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.NonlinearDecomposition",
+        "WorldModelLanguage.CompressionSlackMinimax",
+        "WorldModelLanguage.KernelFolding"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],

@@ -21,8 +21,8 @@ LEAN_DIR = PKG_DIR.parent
 RECEIPT_PATH = PKG_DIR / "world-model-language-verification.json"
 
 SCOPE = (
-    "WorldModelLanguage (Rows WM1-WM2, 0-axiom Init-only L1-L3 constructive package): "
-    "formalizes the World <-> Neural <-> Language map across four modules: "
+    "WorldModelLanguage (Rows WM1-WM2-WM6, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
+    "formalizes the World <-> Neural <-> Language map across seven modules: "
     "(1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging "
     "vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, "
     "multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, "
@@ -38,11 +38,20 @@ SCOPE = (
     "(4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: "
     "misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered "
     "non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable "
-    "scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries). "
+    "scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries); "
+    "(5) WorldModelLanguage.NonlinearDecomposition (EX7_H3 degree-<=2 Walsh zero correlation on "
+    "parity3, parity3_degree2_refutes_closed_cert, O(log k) X-meta ParityTree decomposition, and "
+    "3-regime discrete grokking phase transition); "
+    "(6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, "
+    "ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with "
+    "tight_compression_slack_witness); "
+    "(7) WorldModelLanguage.KernelFolding (12 explicit proof-term folds onto Becoming.Kernel.*, "
+    "Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure spaces, "
-    "infinite-dimensional activation embeddings, empirical SGD/RLHF training trajectories on real "
-    "neural networks, eternal closed-loop certification from finite logs, and derivation of "
-    "normative commitments from dynamical laws."
+    "infinite-dimensional activation embeddings, empirical SGD/RLHF training trajectories or "
+    "transformer grokking curves on real neural networks, circuit depth lower bounds beyond "
+    "degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop "
+    "certification from finite logs, and derivation of normative commitments from dynamical laws."
 )
 
 MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
@@ -50,15 +59,27 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
     ("WorldModelLanguage.NeuralToLanguage", PKG_DIR / "WorldModelLanguage" / "NeuralToLanguage.lean"),
     ("WorldModelLanguage.LanguageToLearning", PKG_DIR / "WorldModelLanguage" / "LanguageToLearning.lean"),
     ("WorldModelLanguage.CoLanguage", PKG_DIR / "WorldModelLanguage" / "CoLanguage.lean"),
+    ("WorldModelLanguage.NonlinearDecomposition", PKG_DIR / "WorldModelLanguage" / "NonlinearDecomposition.lean"),
+    ("WorldModelLanguage.CompressionSlackMinimax", PKG_DIR / "WorldModelLanguage" / "CompressionSlackMinimax.lean"),
+    ("WorldModelLanguage.KernelFolding", PKG_DIR / "WorldModelLanguage" / "KernelFolding.lean"),
     ("WorldModelLanguage", PKG_DIR / "WorldModelLanguage.lean"),
 ]
 
 ALLOWED_IMPORTS = {
     "Init",
+    "Becoming.Kernel.Modal",
+    "Becoming.Kernel.Diagonal",
+    "Becoming.Kernel.FiniteCounting",
+    "Becoming.EvaluativeIndependence",
+    "Becoming.HandoffOptionEntry",
+    "Becoming.MultiScaleViability",
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",
     "WorldModelLanguage.LanguageToLearning",
     "WorldModelLanguage.CoLanguage",
+    "WorldModelLanguage.NonlinearDecomposition",
+    "WorldModelLanguage.CompressionSlackMinimax",
+    "WorldModelLanguage.KernelFolding",
 }
 
 MARKET_WORDS = (
@@ -195,15 +216,50 @@ def static_hygiene_scan(mod_name: str, text: str) -> None:
                 raise AssertionError(f"{mod_name}: forbidden market token {mw!r} in decl {full_name}")
 
 
+def find_becoming_olean_dir() -> pathlib.Path:
+    candidates: list[pathlib.Path] = []
+    candidates.append(LEAN_DIR / ".lake" / "build" / "lib" / "lean")
+    res = subprocess.run(
+        ["git", "-C", str(LEAN_DIR), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if res.returncode == 0 and res.stdout.strip():
+        common = pathlib.Path(res.stdout.strip())
+        if not common.is_absolute():
+            common = (LEAN_DIR / common).resolve()
+        repo_main = common.parent
+        candidates.append(
+            repo_main
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / ".lake"
+            / "build"
+            / "lib"
+            / "lean"
+        )
+    for cand in candidates:
+        if (cand / "Becoming" / "Kernel" / "Modal.olean").is_file() and (
+            cand / "Becoming" / "MultiScaleViability.olean"
+        ).is_file():
+            return cand
+    raise RuntimeError("Could not locate precompiled Becoming .olean directory")
+
+
 def compile_and_audit(
     lean_bin: pathlib.Path,
     module_texts: dict[str, str],
 ) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
     """Compile all modules into a temporary directory and run zero-axiom audits."""
+    becoming_dir = find_becoming_olean_dir()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = pathlib.Path(tmp)
         env = {
-            "LEAN_PATH": str(tmp_path),
+            "LEAN_PATH": f"{tmp_path}{os.pathsep}{becoming_dir}",
             "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         }
         mod_reports: dict[str, dict[str, Any]] = {}
@@ -347,6 +403,21 @@ def run_tamper_controls(lean_bin: pathlib.Path) -> dict[str, str]:
             "WorldModelLanguage.LanguageToLearning",
             "\ntheorem wml_tamper_sorry : False := by sorry\n",
         ),
+        (
+            "tamper_nonlinear_broken_proof_rejected",
+            "WorldModelLanguage.NonlinearDecomposition",
+            "\ntheorem wml_nonlinear_tamper_broken : 1 = 2 := rfl\n",
+        ),
+        (
+            "tamper_minimax_broken_proof_rejected",
+            "WorldModelLanguage.CompressionSlackMinimax",
+            "\ntheorem wml_minimax_tamper_broken : 1 = 2 := rfl\n",
+        ),
+        (
+            "tamper_kernel_folding_broken_proof_rejected",
+            "WorldModelLanguage.KernelFolding",
+            "\ntheorem wml_folding_tamper_broken : 1 = 2 := rfl\n",
+        ),
     ]
 
     for test_key, target_mod, injection in tamper_cases:
@@ -396,7 +467,7 @@ def main() -> int:
         "counts": total_counts,
         "modules": mod_reports,
         "package": "WorldModelLanguage",
-        "row": "WM1-WM2",
+        "row": "WM1-WM2-WM6",
         "schema_version": 3,
         "scope": SCOPE,
         "source_paths": {

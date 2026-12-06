@@ -1834,6 +1834,20 @@
       "receipt": "discovery-and-phase-operators/discovery-and-phase-operators-verification.json",
       "checker": "discovery-and-phase-operators/check_discovery_and_phase_operators.py",
       "tamper_test": "discovery-and-phase-operators/test_discovery_and_phase_operators_tampers.py"
+    },
+    {
+      "module": "OpenCarrierIdentity",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-open-carrier-split-merge-lineage-identity-phase-boundary-and-scope-widening",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "open-carrier-identity/OpenCarrierIdentity.lean",
+      "receipt": "open-carrier-identity/open-carrier-identity-verification.json",
+      "checker": "open-carrier-identity/check_open_carrier_identity.py",
+      "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py"
     }
   ]
 }

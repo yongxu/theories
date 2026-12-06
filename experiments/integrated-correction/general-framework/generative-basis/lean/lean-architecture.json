@@ -287,7 +287,8 @@
         "CorpusCoevolution",
         "UnificationFrontiers",
         "NeuroExecutiveAllostasis",
-        "DiscoveryAndPhaseOperators"
+        "DiscoveryAndPhaseOperators",
+        "OpenCarrierIdentity"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -366,7 +367,8 @@
         "CorpusCoevolution",
         "UnificationFrontiers",
         "NeuroExecutiveAllostasis",
-        "DiscoveryAndPhaseOperators"
+        "DiscoveryAndPhaseOperators",
+        "OpenCarrierIdentity"
       ],
       "compat_alias_modules": []
     }
