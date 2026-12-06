@@ -20,29 +20,29 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3012,
-    "distinct_byte_contents": 2632,
+    "lean_paths": 3015,
+    "distinct_byte_contents": 2635,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1818
+      "working-source": 1821
     },
     "working_named_theorem_lemma_occurrences": 52200,
-    "working_explicit_named_declaration_occurrences": 80142,
+    "working_explicit_named_declaration_occurrences": 80203,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
       "becoming-periphery": 544,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 183,
+      "core": 185,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 78,
+      "other": 79,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -18726,7 +18726,25 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL.lean",
-      "sha256": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f",
+      "sha256": "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean",
+      "sha256": "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Notation.lean",
+      "sha256": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -35036,6 +35054,15 @@
       "path": "sources/26-deeper-root-code-audit-2026-10-06/OperationMonismBridge.lean",
       "sha256": "8672e31c90a1b2fc088539e62878a72703af0f9adecb5abbbe60f7b095f47e4e",
       "role": "imported-archive",
+      "group": "other",
+      "package_readme": null,
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "tools/lean_to_dcert/Dump.lean",
+      "sha256": "b6b086c15592ea46d7387d509f54bb24e5b6c3d8959b2cf70732150f4004ba85",
+      "role": "working-source",
       "group": "other",
       "package_readme": null,
       "direct_documentation_links_from": [],
@@ -78151,6 +78178,296 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e": {
+      "byte_size": 34714,
+      "line_count": 824,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs",
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "CausalPolicy",
+          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
+          "line": 20
+        },
+        {
+          "kind": "structure",
+          "name": "Reading",
+          "qualified_name_hint": "Daoli.DSL.Reading",
+          "line": 22
+        },
+        {
+          "kind": "structure",
+          "name": "Offer",
+          "qualified_name_hint": "Daoli.DSL.Offer",
+          "line": 29
+        },
+        {
+          "kind": "structure",
+          "name": "CheckedMonitor",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "CheckedMonitor.atTime",
+          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
+          "line": 39
+        },
+        {
+          "kind": "inductive",
+          "name": "Grade",
+          "qualified_name_hint": "Daoli.DSL.Grade",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "Grade.label",
+          "qualified_name_hint": "Daoli.DSL.Grade.label",
+          "line": 48
+        },
+        {
+          "kind": "structure",
+          "name": "Origin",
+          "qualified_name_hint": "Daoli.DSL.Origin",
+          "line": 54
+        },
+        {
+          "kind": "abbrev",
+          "name": "Marks",
+          "qualified_name_hint": "Daoli.DSL.Marks",
+          "line": 59
+        },
+        {
+          "kind": "abbrev",
+          "name": "Entry",
+          "qualified_name_hint": "Daoli.DSL.Entry",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "insertMark",
+          "qualified_name_hint": "Daoli.DSL.insertMark",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "closeMarks",
+          "qualified_name_hint": "Daoli.DSL.closeMarks",
+          "line": 68
+        },
+        {
+          "kind": "inductive",
+          "name": "MetadataEntry",
+          "qualified_name_hint": "Daoli.DSL.MetadataEntry",
+          "line": 103
+        },
+        {
+          "kind": "structure",
+          "name": "MetadataState",
+          "qualified_name_hint": "Daoli.DSL.MetadataState",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataImported",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataImported",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "insertMetadataLocal",
+          "qualified_name_hint": "Daoli.DSL.insertMetadataLocal",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "provenanceOf",
+          "qualified_name_hint": "Daoli.DSL.provenanceOf",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "resolveMetaName",
+          "qualified_name_hint": "Daoli.DSL.resolveMetaName",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "termRefs",
+          "qualified_name_hint": "Daoli.DSL.termRefs",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "extractStrLit",
+          "qualified_name_hint": "Daoli.DSL.extractStrLit",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "extractStrList",
+          "qualified_name_hint": "Daoli.DSL.extractStrList",
+          "line": 175
+        },
+        {
+          "kind": "def",
+          "name": "extractNatLit",
+          "qualified_name_hint": "Daoli.DSL.extractNatLit",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "extractNameLit",
+          "qualified_name_hint": "Daoli.DSL.extractNameLit",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "collectAdoptedOffers",
+          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "collectIdentRefs",
+          "qualified_name_hint": "Daoli.DSL.collectIdentRefs",
+          "line": 230
+        },
+        {
+          "kind": "inductive",
+          "name": "Check",
+          "qualified_name_hint": "Daoli.DSL.Check",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "resolveDeclaredOffers",
+          "qualified_name_hint": "Daoli.DSL.resolveDeclaredOffers",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "precheckMetadataRefs",
+          "qualified_name_hint": "Daoli.DSL.precheckMetadataRefs",
+          "line": 257
+        },
+        {
+          "kind": "def",
+          "name": "declareChecked",
+          "qualified_name_hint": "Daoli.DSL.declareChecked",
+          "line": 281
+        },
+        {
+          "kind": "def",
+          "name": "isHan",
+          "qualified_name_hint": "Daoli.DSL.isHan",
+          "line": 382
+        },
+        {
+          "kind": "def",
+          "name": "isWenIdRest",
+          "qualified_name_hint": "Daoli.DSL.isWenIdRest",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentFn",
+          "qualified_name_hint": "Daoli.DSL.wenIdentFn",
+          "line": 392
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot",
+          "line": 414
+        },
+        {
+          "kind": "def",
+          "name": "wenIdent",
+          "qualified_name_hint": "Daoli.DSL.wenIdent",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.formatter",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.formatter",
+          "line": 423
+        },
+        {
+          "kind": "def",
+          "name": "wenIdentNoAntiquot.parenthesizer",
+          "qualified_name_hint": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
+          "line": 427
+        },
+        {
+          "kind": "def",
+          "name": "suffixed",
+          "qualified_name_hint": "Daoli.DSL.suffixed",
+          "line": 444
+        },
+        {
+          "kind": "def",
+          "name": "sectionRef",
+          "qualified_name_hint": "Daoli.DSL.sectionRef",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "atomicDecls",
+          "qualified_name_hint": "Daoli.DSL.atomicDecls",
+          "line": 460
+        },
+        {
+          "kind": "def",
+          "name": "isStd3Profile",
+          "qualified_name_hint": "Daoli.DSL.isStd3Profile",
+          "line": 514
+        },
+        {
+          "kind": "def",
+          "name": "nameToTerm",
+          "qualified_name_hint": "Daoli.DSL.nameToTerm",
+          "line": 525
+        },
+        {
+          "kind": "def",
+          "name": "elabStructDecl",
+          "qualified_name_hint": "Daoli.DSL.elabStructDecl",
+          "line": 571
+        },
+        {
+          "kind": "def",
+          "name": "elabInductiveDecl",
+          "qualified_name_hint": "Daoli.DSL.elabInductiveDecl",
+          "line": 579
+        },
+        {
+          "kind": "def",
+          "name": "checkUnusedMetaName",
+          "qualified_name_hint": "Daoli.DSL.checkUnusedMetaName",
+          "line": 665
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 3,
+        "def": 33,
+        "inductive": 3,
+        "structure": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -128324,6 +128641,98 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8": {
+      "byte_size": 10714,
+      "line_count": 123,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "SurfaceStratum",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.SurfaceStratum",
+          "line": 12
+        },
+        {
+          "kind": "inductive",
+          "name": "Fiber",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.Fiber",
+          "line": 16
+        },
+        {
+          "kind": "structure",
+          "name": "WenKeywordSpec",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.WenKeywordSpec",
+          "line": 20
+        },
+        {
+          "kind": "structure",
+          "name": "SurfaceExtensionSpec",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.SurfaceExtensionSpec",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "surfaceKeywordsSha256",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.surfaceKeywordsSha256",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "unifiedWen18Heads",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.unifiedWen18Heads",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "unmappedYetGlyphs",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.unmappedYetGlyphs",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "unifiedWenKeywords",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.unifiedWenKeywords",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "surfaceExtensions",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.surfaceExtensions",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "fw2ForbiddenTokens",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.fw2ForbiddenTokens",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "isForbiddenLeanAnchorStratum",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.isForbiddenLeanAnchorStratum",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "lookupWenKeyword?",
+          "qualified_name_hint": "Daoli.DSL.Glyphs.lookupWenKeyword?",
+          "line": 119
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "inductive": 2,
+        "structure": 2
       },
       "textual_markers": {
         "sorry": [],
@@ -434518,138 +434927,6 @@
       },
       "print_axioms_commands": 15
     },
-    "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f": {
-      "byte_size": 15004,
-      "line_count": 376,
-      "imports": [
-        "CompilerTarget",
-        "Lean"
-      ],
-      "declarations": [
-        {
-          "kind": "abbrev",
-          "name": "CausalPolicy",
-          "qualified_name_hint": "Daoli.DSL.CausalPolicy",
-          "line": 17
-        },
-        {
-          "kind": "structure",
-          "name": "Reading",
-          "qualified_name_hint": "Daoli.DSL.Reading",
-          "line": 19
-        },
-        {
-          "kind": "structure",
-          "name": "Offer",
-          "qualified_name_hint": "Daoli.DSL.Offer",
-          "line": 25
-        },
-        {
-          "kind": "structure",
-          "name": "CheckedMonitor",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor",
-          "line": 29
-        },
-        {
-          "kind": "def",
-          "name": "CheckedMonitor.atTime",
-          "qualified_name_hint": "Daoli.DSL.CheckedMonitor.atTime",
-          "line": 34
-        },
-        {
-          "kind": "inductive",
-          "name": "Grade",
-          "qualified_name_hint": "Daoli.DSL.Grade",
-          "line": 60
-        },
-        {
-          "kind": "structure",
-          "name": "Origin",
-          "qualified_name_hint": "Daoli.DSL.Origin",
-          "line": 64
-        },
-        {
-          "kind": "abbrev",
-          "name": "Marks",
-          "qualified_name_hint": "Daoli.DSL.Marks",
-          "line": 69
-        },
-        {
-          "kind": "abbrev",
-          "name": "Entry",
-          "qualified_name_hint": "Daoli.DSL.Entry",
-          "line": 70
-        },
-        {
-          "kind": "def",
-          "name": "insertMark",
-          "qualified_name_hint": "Daoli.DSL.insertMark",
-          "line": 72
-        },
-        {
-          "kind": "def",
-          "name": "closeMarks",
-          "qualified_name_hint": "Daoli.DSL.closeMarks",
-          "line": 78
-        },
-        {
-          "kind": "def",
-          "name": "termRefs",
-          "qualified_name_hint": "Daoli.DSL.termRefs",
-          "line": 113
-        },
-        {
-          "kind": "def",
-          "name": "collectAdoptedOffers",
-          "qualified_name_hint": "Daoli.DSL.collectAdoptedOffers",
-          "line": 123
-        },
-        {
-          "kind": "inductive",
-          "name": "Check",
-          "qualified_name_hint": "Daoli.DSL.Check",
-          "line": 143
-        },
-        {
-          "kind": "def",
-          "name": "declareChecked",
-          "qualified_name_hint": "Daoli.DSL.declareChecked",
-          "line": 152
-        },
-        {
-          "kind": "def",
-          "name": "suffixed",
-          "qualified_name_hint": "Daoli.DSL.suffixed",
-          "line": 252
-        },
-        {
-          "kind": "def",
-          "name": "sectionRef",
-          "qualified_name_hint": "Daoli.DSL.sectionRef",
-          "line": 257
-        },
-        {
-          "kind": "def",
-          "name": "atomicDecls",
-          "qualified_name_hint": "Daoli.DSL.atomicDecls",
-          "line": 268
-        }
-      ],
-      "declaration_counts": {
-        "abbrev": 3,
-        "def": 9,
-        "inductive": 2,
-        "structure": 4
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "831daf41605a3eed8309e250460d70969dccd1e577b04164f16d2619bfda5dc0": {
       "byte_size": 57223,
       "line_count": 825,
@@ -586378,6 +586655,166 @@
       },
       "print_axioms_commands": 0
     },
+    "b6b086c15592ea46d7387d509f54bb24e5b6c3d8959b2cf70732150f4004ba85": {
+      "byte_size": 34811,
+      "line_count": 785,
+      "imports": [
+        "Lean"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "l0Modules",
+          "qualified_name_hint": "LeanToDcert.l0Modules",
+          "line": 7
+        },
+        {
+          "kind": "structure",
+          "name": "SynthDef",
+          "qualified_name_hint": "LeanToDcert.SynthDef",
+          "line": 19
+        },
+        {
+          "kind": "structure",
+          "name": "LowerCtx",
+          "qualified_name_hint": "LeanToDcert.LowerCtx",
+          "line": 28
+        },
+        {
+          "kind": "structure",
+          "name": "LowerState",
+          "qualified_name_hint": "LeanToDcert.LowerState",
+          "line": 35
+        },
+        {
+          "kind": "abbrev",
+          "name": "LowerM",
+          "qualified_name_hint": "LeanToDcert.LowerM",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "isModuleHelperSeed",
+          "qualified_name_hint": "LeanToDcert.isModuleHelperSeed",
+          "line": 43
+        },
+        {
+          "kind": "def",
+          "name": "unaryNatExpr",
+          "qualified_name_hint": "LeanToDcert.unaryNatExpr",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "encodeNatExpr",
+          "qualified_name_hint": "LeanToDcert.encodeNatExpr",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "ensureProjDef",
+          "qualified_name_hint": "LeanToDcert.ensureProjDef",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "lowerExpr",
+          "qualified_name_hint": "LeanToDcert.lowerExpr",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "buildEqOfHeqKfreeVal",
+          "qualified_name_hint": "LeanToDcert.buildEqOfHeqKfreeVal",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "rewriteProdRecLet",
+          "qualified_name_hint": "LeanToDcert.rewriteProdRecLet",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "levelToJson",
+          "qualified_name_hint": "LeanToDcert.levelToJson",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "exprToJson",
+          "qualified_name_hint": "LeanToDcert.exprToJson",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "classifyRejectBucket",
+          "qualified_name_hint": "LeanToDcert.classifyRejectBucket",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "detectProvenance",
+          "qualified_name_hint": "LeanToDcert.detectProvenance",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "checkProvenanceExtLoaded",
+          "qualified_name_hint": "LeanToDcert.checkProvenanceExtLoaded",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "canonConst",
+          "qualified_name_hint": "LeanToDcert.canonConst",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "emitSynthDeclJson",
+          "qualified_name_hint": "LeanToDcert.emitSynthDeclJson",
+          "line": 381
+        },
+        {
+          "kind": "def",
+          "name": "processDecl",
+          "qualified_name_hint": "LeanToDcert.processDecl",
+          "line": 406
+        },
+        {
+          "kind": "structure",
+          "name": "CliOpts",
+          "qualified_name_hint": "LeanToDcert.CliOpts",
+          "line": 653
+        },
+        {
+          "kind": "def",
+          "name": "parseArgs",
+          "qualified_name_hint": "LeanToDcert.parseArgs",
+          "line": 664
+        },
+        {
+          "kind": "def",
+          "name": "main",
+          "qualified_name_hint": "main",
+          "line": 710
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 18,
+        "structure": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b6b60fb731d9605713c84f17bf580e020a644203ac588ecfa6e0e5eaa0e4ca3e": {
       "byte_size": 1525,
       "line_count": 17,
@@ -641897,6 +642334,21 @@
         "structure": 2,
         "theorem": 30
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563": {
+      "byte_size": 1444,
+      "line_count": 39,
+      "imports": [],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
