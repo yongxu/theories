@@ -673,8 +673,10 @@ def _handle_guard(args: argparse.Namespace, repo_root: Path) -> int:
 def _register_optional_verify_dcert(sub: argparse._SubParsersAction) -> None:
     if _verify_dcert_mod is None:
         return
-    reg = getattr(_verify_dcert_mod, "register_verify_dcert_subcommand", None) or getattr(
-        _verify_dcert_mod, "add_verify_dcert_commands", None
+    reg = (
+        getattr(_verify_dcert_mod, "register_verify_dcert_subcommand", None)
+        or getattr(_verify_dcert_mod, "add_verify_dcert_commands", None)
+        or getattr(_verify_dcert_mod, "add_verify_dcert_command", None)
     )
     if callable(reg):
         reg(sub)
