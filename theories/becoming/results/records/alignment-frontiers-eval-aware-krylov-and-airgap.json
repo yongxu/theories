@@ -244,7 +244,7 @@
     {
       "path": "experiments/alignment-frontiers-lab/results/af1_lab.json",
       "role": "counterexample",
-      "sha256": "23d97009bb5a3d80338275d72a494bb0d72bd1e8fd5875f7887990159d5e218e"
+      "sha256": "c72588c29dcc669abfd4f7c4b6a23783b9d51b81c0e0e9a8bae7a2b7a68b7a23"
     }
   ],
   "proof_bindings": [
