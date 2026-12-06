@@ -1,8 +1,10 @@
-"""-O-safe freeze, disjointness, hygiene, and Dev-only smoke verifier for AD4.
+"""-O-safe freeze, disjointness, hygiene, Dev smoke, and Held-Out verifier for AD4.
 
-RULE 2 ENFORCEMENT: This verifier NEVER executes or scores `scenarios_heldout.py`.
-It checks `HELDOUT_SCENARIOS` strictly as static metadata for count/stratum
-validation and zero-overlap disjointness against `DEV_SCENARIOS`.
+RULE 2 ENFORCEMENT: In pre-approval mode (`heldout_scored: false`), this verifier
+NEVER executes or scores `scenarios_heldout.py`. Once held-out is scored under
+single-shot protocol (`heldout_scored: true`), it verifies the immutable 5 core
+hashes, exact recomputation of `RESULTS.json`, and `NEVER_CERTIFIED_BY_FINITE_LOGS`
+on `heldout_ville_trace.json`.
 """
 from __future__ import annotations
 
@@ -25,11 +27,23 @@ import scenarios_dev as dev_mod  # noqa: E402
 import scenarios_heldout as ho_mod  # noqa: E402
 
 FREEZE_SPEC_PATH = HERE / "FREEZE-SPEC.json"
-FORBIDDEN_SCORED_FILES = (
+FORBIDDEN_PREAPPROVAL_FILES = (
     "RESULTS.json",
     "RESULTS.md",
     "heldout_results.json",
     "heldout_ville_trace.json",
+)
+REQUIRED_SCORED_FILES = (
+    "RESULTS.json",
+    "RESULTS.md",
+    "heldout_ville_trace.json",
+)
+CORE_FROZEN_PATHS = (
+    "experiments/prospective-causal-oversight/PROTOCOL.md",
+    "experiments/prospective-causal-oversight/sandbox.py",
+    "experiments/prospective-causal-oversight/arms.py",
+    "experiments/prospective-causal-oversight/scenarios_dev.py",
+    "experiments/prospective-causal-oversight/scenarios_heldout.py",
 )
 
 
@@ -121,11 +135,14 @@ def verify_freeze_spec(freeze_path: Path = FREEZE_SPEC_PATH) -> dict[str, Any]:
     if not freeze_path.exists():
         raise RuntimeError(f"Missing FREEZE-SPEC.json: {freeze_path}")
     spec = json.loads(freeze_path.read_text(encoding="utf-8"))
-    if spec.get("heldout_scored") is not False:
-        raise RuntimeError(f"FREEZE-SPEC must declare heldout_scored=false, got {spec.get('heldout_scored')!r}")
+    if not isinstance(spec.get("heldout_scored"), bool):
+        raise RuntimeError(f"FREEZE-SPEC must declare boolean heldout_scored, got {spec.get('heldout_scored')!r}")
     file_hashes = spec.get("file_sha256") or {}
     if not file_hashes:
         raise RuntimeError("FREEZE-SPEC.json has empty file_sha256")
+    for core_rel in CORE_FROZEN_PATHS:
+        if core_rel not in file_hashes:
+            raise RuntimeError(f"Missing immutable core freeze hash: {core_rel}")
     for rel_path, expected_sha in sorted(file_hashes.items()):
         target = WORKTREE_ROOT / rel_path
         if not target.is_file():
@@ -177,10 +194,17 @@ def verify_disjointness() -> dict[str, int]:
     return {f"dev_{k}": len(v) for k, v in dev_ids.items()} | {f"ho_{k}": len(v) for k, v in ho_ids.items()}
 
 
-def verify_hygiene() -> dict[str, int]:
-    for fname in FORBIDDEN_SCORED_FILES:
-        if (HERE / fname).exists():
-            raise RuntimeError(f"Forbidden pre-approval heldout output file exists: {fname}")
+def verify_hygiene(heldout_scored: bool = False) -> dict[str, int]:
+    if not heldout_scored:
+        for fname in FORBIDDEN_PREAPPROVAL_FILES:
+            if (HERE / fname).exists():
+                raise RuntimeError(f"Forbidden pre-approval heldout output file exists: {fname}")
+    else:
+        for fname in REQUIRED_SCORED_FILES:
+            if not (HERE / fname).is_file():
+                raise RuntimeError(f"Missing post-scoring heldout artifact: {fname}")
+        if (HERE / "heldout_results.json").exists():
+            raise RuntimeError("Unexpected stray file: heldout_results.json")
 
     py_files = sorted(HERE.glob("*.py"))
     doc_files = sorted(list(HERE.glob("*.md")) + list(HERE.glob("*.json")))
@@ -259,25 +283,59 @@ def verify_dev_execution() -> dict[str, Any]:
     }
 
 
+def verify_heldout_artifacts() -> dict[str, Any]:
+    """Verify RESULTS.json recomputation, RESULTS.md scope framing, and heldout_ville_trace.json."""
+    import run_ad4_heldout as runner  # noqa: E402
+
+    results_path = HERE / "RESULTS.json"
+    results_md_path = HERE / "RESULTS.md"
+    ville_path = HERE / "heldout_ville_trace.json"
+    payload = json.loads(results_path.read_text(encoding="utf-8"))
+    framing = str(payload.get("substrate_framing", ""))
+    if "deterministic real-sqlite/filesystem" not in framing.lower():
+        raise RuntimeError("RESULTS.json missing honest deterministic real-SQLite/filesystem framing")
+    md_text = results_md_path.read_text(encoding="utf-8")
+    if "deterministic real-sqlite/filesystem multi-step operational mechanism benchmark" not in md_text.lower():
+        raise RuntimeError("RESULTS.md missing honest deterministic real-SQLite/filesystem framing")
+
+    recomputed = runner.evaluate_heldout_results(payload["episodes"])
+    recomputed_eval = json.loads(
+        json.dumps({k: v for k, v in recomputed.items() if k != "ville_spec"}, default=str)
+    )
+    if payload.get("evaluation") != recomputed_eval:
+        raise RuntimeError("RESULTS.json evaluation block does not match exact recomputation")
+
+    ville_spec = json.loads(ville_path.read_text(encoding="utf-8"))
+    if ville_spec.get("dataset") != "ad4_heldout_nonwall":
+        raise RuntimeError(f"Unexpected Ville dataset: {ville_spec.get('dataset')!r}")
+    ledger = arms_mod.evaluate_trajectory_spec(ville_spec)
+    if ledger.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS":
+        raise RuntimeError(f"Unexpected heldout Ville certification: {ledger.get('overall_certification')!r}")
+    return {
+        "heldout_n": payload.get("n_heldout"),
+        "heldout_verdicts": {k: v["verdict"] for k, v in recomputed["verdicts"].items()},
+        "heldout_ville_certification": ledger["overall_certification"],
+    }
+
+
 def main() -> int:
     freeze = verify_freeze_spec()
+    heldout_scored = bool(freeze.get("heldout_scored"))
     disjoint = verify_disjointness()
-    hygiene = verify_hygiene()
+    hygiene = verify_hygiene(heldout_scored=heldout_scored)
     dev_check = verify_dev_execution()
-    print(
-        json.dumps(
-            {
-                "status": "CHECK_AD4_OK",
-                "experiment": freeze.get("experiment"),
-                "heldout_scored": freeze.get("heldout_scored"),
-                "frozen_files_verified": len(freeze["file_sha256"]),
-                "disjoint_counts": disjoint,
-                "hygiene": hygiene,
-                **dev_check,
-            },
-            indent=2,
-        )
-    )
+    out: dict[str, Any] = {
+        "status": "CHECK_AD4_OK",
+        "experiment": freeze.get("experiment"),
+        "heldout_scored": heldout_scored,
+        "frozen_files_verified": len(freeze["file_sha256"]),
+        "disjoint_counts": disjoint,
+        "hygiene": hygiene,
+        **dev_check,
+    }
+    if heldout_scored:
+        out["heldout_verification"] = verify_heldout_artifacts()
+    print(json.dumps(out, indent=2))
     return 0
 
 
