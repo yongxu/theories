@@ -6,8 +6,8 @@ import QuantumFrontierFoundations.QuantitativeFirewallEnvelopes
 /-!
 # QuantumFrontierFoundations — Root Synthesis & Epistemic Boundaries (`CFP8`)
 
-Row `CFP8` (6 December 2026; Phase 1 `EXACT_LEAN=0` static/anti-drift verified, awaiting Phase 2
-Lean `v4.30.0-rc2` `-DwarningAsError=true` compile) under **Seeing the Way (`见道`)**. Unites the four
+Row `CFP8` (7 December 2026; Phase 2 Lean `v4.30.0-rc2` `-DwarningAsError=true` compiled,
+`CFP8Audit` / `HeadlineContracts` / anti-drift / tamper verified) under **Seeing the Way (`见道`)**. Unites the four
 frontier pillars extending `CFP1`–`CFP7`, `WH1`, and `ConstructiveSynthesis` inside one
 interconnected causal unfolding:
 
@@ -33,9 +33,9 @@ interconnected causal unfolding:
    constructive post-orientation `OpenFutureGuardInterface` vs. unoriented capture-loop countermodel.
 
 **Explicit Scope, Limitations & Open Frontiers (`Not proved`):**
-- **Phase 1 `EXACT_LEAN=0` Status:** Statically scanned for hygiene, import closure, anti-drift
-  Gates 2–4, and `HeadlineContracts.lean` binding; Phase 2 single-threaded Lean `v4.30.0-rc2`
-  compilation and environment audit are deferred to the Phase 2 `-j 1` slot.
+- **Phase 2 Verified Status:** Compiled cleanly under Lean `v4.30.0-rc2` `-DwarningAsError=true`
+  and environment/contract audited (`CFP8Audit`, `HeadlineContracts.lean`, anti-drift Gates 2–4,
+  and `0`-axiom `[]` audit on `FiniteCausalSet` candidates).
 - **Model–World Boundary (`验`, `Finite ⊭ Eternal` / Firewall 1):** Empirical correspondence
   requires preparation independence (`δ = 0`), measurement independence (`I(Λ : M) = 0`),
   boost-to-modular alignment, horizon Clausius balance, and calibrated per-shot noise floors;
@@ -167,7 +167,7 @@ theorem quantumFrontierLaw_holds (cfg : QuantumFrontierConfig) : QuantumFrontier
 
 /-- Concrete inhabited frontier configuration witness (`θ = -1`, `a = 1`, `canonicalCrossedProductData`,
 `cShift = 0`, unit `SpatialCSLParams`, `tObs = 1`, `alpha = 1 / 2`, `horizon = 10`). -/
-def quantumFrontierConfigWitness : QuantumFrontierConfig where
+noncomputable def quantumFrontierConfigWitness : QuantumFrontierConfig where
   θ := -1
   hθ := by norm_num
   a := 1

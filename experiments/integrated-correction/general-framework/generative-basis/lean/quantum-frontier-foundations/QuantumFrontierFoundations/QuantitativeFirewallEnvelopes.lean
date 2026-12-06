@@ -60,10 +60,11 @@ interacting Yang–Mills AQFT existence or curved-spacetime quantum gravity, and
 
 namespace QuantumFrontierFoundations
 
-open scoped BigOperators
+open scoped Matrix Kronecker BigOperators
 open OperationalSpace
 open OperationalSpace.SimplexBase
 open OperationalSpace.Models.QuantumL3
+open QuantumOperatorLayer
 open QuantumDeepFoundations
 open QuantumOnticFoundations
 open CausalSpaceProjection
@@ -193,7 +194,9 @@ theorem binaryKL_half_quadratic_csl_bound (p : SpatialCSLParams) (t : ℝ) (ht :
   have hbd := cslFringeErrorProb_bounds p t ht
   have hp0 : 0 < 1 / 2 - cslFringeErrorProb p t := by linarith [hbd.2]
   have hp1 : 1 / 2 - cslFringeErrorProb p t < 1 := by linarith [hbd.1]
-  have hchi := binaryKL_le_chiSq hp0 hp1 (by norm_num) (by norm_num)
+  have hq0 : (0 : ℝ) < 1 / 2 := by norm_num
+  have hq1 : (1 / 2 : ℝ) < 1 := by norm_num
+  have hchi := binaryKL_le_chiSq hp0 hp1 hq0 hq1
   have hexp_bound : 1 - Real.exp (-(spatialCollapseRate p * t)) ≤ spatialCollapseRate p * t := by
     linarith [Real.add_one_le_exp (-(spatialCollapseRate p * t))]
   have hfringe_le : cslFringeErrorProb p t ≤ (spatialCollapseRate p * t) / 2 := by
@@ -205,8 +208,10 @@ theorem binaryKL_half_quadratic_csl_bound (p : SpatialCSLParams) (t : ℝ) (ht :
       4 * cslFringeErrorProb p t ^ 2 := by
     ring
   rw [hnum] at hchi
+  have hsq_eq : ((spatialCollapseRate p * t) / 2) ^ 2 = (spatialCollapseRate p * t) ^ 2 / 4 := by
+    ring
   have hquad : 4 * cslFringeErrorProb p t ^ 2 ≤ (spatialCollapseRate p * t) ^ 2 := by
-    nlinarith
+    linarith [hsq, hsq_eq]
   exact le_trans hchi hquad
 
 /-- Null channel for symmetric fringe-error detection (`Bern(1 / 2)`). -/
@@ -216,14 +221,18 @@ noncomputable def cslFringeBinChannel0 (_ : Unit) : ObservationalFidelity.FinDis
 /-- Alternative channel for symmetric fringe-error detection (`Bern(1 / 2 - cslFringeErrorProb p t)`). -/
 noncomputable def cslFringeBinChannel1 (p : SpatialCSLParams) (t : ℝ) (ht : 0 ≤ t) (_ : Unit) :
     ObservationalFidelity.FinDist Bool :=
-  let q := 1 / 2 - cslFringeErrorProb p t
   have hbd := cslFringeErrorProb_bounds p t ht
-  bernFinDist q (by linarith [hbd.2]) (by linarith [hbd.1, hbd.2])
+  bernFinDist (1 / 2 - cslFringeErrorProb p t) (by linarith [hbd.2]) (by linarith [hbd.1])
 
 theorem cslFringeBinChannel_actionAbsCont (p : SpatialCSLParams) (t : ℝ) (ht : 0 ≤ t) :
     ActionAbsCont (cslFringeBinChannel1 p t ht) cslFringeBinChannel0 := by
   intro _ o h
-  cases o <;> simp [cslFringeBinChannel0, fairCoin, bernFinDist, bernWeight] at h <;> norm_num at h
+  dsimp [cslFringeBinChannel0, fairCoin, bernFinDist, bernWeight] at h
+  cases o
+  · simp only [Bool.false_eq_true, ↓reduceIte] at h
+    norm_num at h
+  · simp only [↓reduceIte] at h
+    norm_num at h
 
 theorem cslFringeBinChannel_maxActionKL_le (p : SpatialCSLParams) (t : ℝ) (ht : 0 ≤ t) :
     maxActionKL (cslFringeBinChannel1 p t ht) cslFringeBinChannel0 ≤
@@ -231,7 +240,7 @@ theorem cslFringeBinChannel_maxActionKL_le (p : SpatialCSLParams) (t : ℝ) (ht 
   have hact : actionKL (cslFringeBinChannel1 p t ht) cslFringeBinChannel0 () =
       binaryKL (1 / 2 - cslFringeErrorProb p t) (1 / 2) := by
     unfold actionKL binaryKL
-    simp [cslFringeBinChannel1, cslFringeBinChannel0, fairCoin]
+    simp [cslFringeBinChannel1, cslFringeBinChannel0, fairCoin, bernFinDist]
   have hmax : maxActionKL (cslFringeBinChannel1 p t ht) cslFringeBinChannel0 =
       actionKL (cslFringeBinChannel1 p t ht) cslFringeBinChannel0 () := by
     refine le_antisymm ?_ (actionKL_le_maxActionKL _ _ ())
@@ -380,6 +389,7 @@ theorem finite_observations_never_certify_zero_collapse
   have hgamma_sq : (spatialCollapseRate p * t) ^ 2 ≤ lam ^ 2 * t ^ 2 := by
     have hmul : spatialCollapseRate p * t ≤ lam * t :=
       mul_le_mul_of_nonneg_right hrate_lt.le ht.le
+    rw [← mul_pow]
     exact pow_le_pow_left₀ (mul_nonneg hrate_nn ht.le) hmul 2
   have hbound : (N : ℝ) * (spatialCollapseRate p * t) ^ 2 < binaryKL (1 - βBar) αBar := by
     have hN_nn : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
@@ -520,7 +530,7 @@ structure FrontierLawConfig where
   horizon : ℕ
 
 /-- Concrete inhabited frontier configuration witness. -/
-def frontierConfigWitness : FrontierLawConfig where
+noncomputable def frontierConfigWitness : FrontierLawConfig where
   csl :=
     { lam := 1
       hlam := one_pos
@@ -717,7 +727,7 @@ theorem microcausality_spacelike_reread_zero
 (`BaseNormSpace`, `PositiveUnitMap.id` DPI & no-signaling, `Effect.unitEff` normalization) hold,
 yet `liveState = classicalDiracState true` drifts maximally (`baseDist = 1 > rereadTol = 1/4`)
 from `refState = classicalDiracState false` while emitting zero probe signal (`0 < epsProbe = 1/2`). -/
-def unorientedCaptureGuard : OpenFutureGuardInterface (classicalBaseNormSpace Bool) where
+noncomputable def unorientedCaptureGuard : OpenFutureGuardInterface (classicalBaseNormSpace Bool) where
   holdsOpenFuture := False
   refState := classicalDiracState false
   liveState := classicalDiracState true
@@ -729,7 +739,6 @@ def unorientedCaptureGuard : OpenFutureGuardInterface (classicalBaseNormSpace Bo
   hRereadTol := by norm_num
   refRereadInvariant := by
     simp [PositiveUnitMap.id, PositiveUnitMap.applyState, Effect.unitEff, Effect.eval]
-    norm_num
   unaliasedSensitivity := fun h _ => False.elim h
 
 /-- **Physics-Without-Orientation Capture Countermodel (`physics_without_orientation_admits_capture_loop`):**

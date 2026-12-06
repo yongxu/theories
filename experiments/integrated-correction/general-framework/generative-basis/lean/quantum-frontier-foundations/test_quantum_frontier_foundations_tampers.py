@@ -17,8 +17,8 @@ import check_quantum_frontier_foundations as check
 
 PRELUDE = '''import QuantumFrontierFoundations
 open QuantumFrontierFoundations MeasureTheory InfiniteDimOperational
-open OperationalSpace CausalSpaceProjection InevitableLaws
-open ConstructiveSynthesis Becoming.Kernel.Modal
+open OperationalSpace CausalSpaceProjection InevitableLaws QuantumDeepFoundations
+open ConstructiveSynthesis ConstructiveSynthesis.WaldChernoff Becoming.Kernel.Modal
 open scoped Matrix Kronecker BigOperators ENNReal
 '''
 

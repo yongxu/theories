@@ -26,8 +26,8 @@ RECEIPT_FILE = HERE / 'quantum-frontier-foundations-verification.json'
 PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
-    'Quantum frontier foundations (CFP8, Phase 1 EXACT_LEAN=0 static/anti-drift/tamper audited; '
-    'awaiting Phase 2 Lean 4.30 -DwarningAsError=true compile): '
+    'Quantum frontier foundations (CFP8, Phase 2 Lean 4.30 -DwarningAsError=true compiled, '
+    'CFP8Audit / HeadlineContracts / anti-drift / tamper verified): '
     '(1) RelaxedPBR: continuous n=2 FGM copula & extremal Frechet-Hoeffding non-product countermodels '
     'preserving single-copy marginals, quantitative delta-relaxed TV stability of PBR overlap, and '
     'measurement-dependent / retrocausal single-bit loophole separated via OperationalSituationSplit; '

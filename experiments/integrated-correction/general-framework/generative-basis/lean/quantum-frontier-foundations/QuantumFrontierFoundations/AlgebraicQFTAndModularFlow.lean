@@ -115,7 +115,7 @@ noncomputable def topVonNeumannAlgebra (H : Type*) [NormedAddCommGroup H]
 theorem topVonNeumannAlgebra_mem {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (a : H →L[ℂ] H) :
     a ∈ topVonNeumannAlgebra H :=
-  Set.mem_univ a
+  @id (a ∈ topVonNeumannAlgebra H) (Set.mem_univ a)
 
 theorem vonNeumann_isClosed {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (M : VonNeumannAlgebra H) :
@@ -124,11 +124,13 @@ theorem vonNeumann_isClosed {H : Type*} [NormedAddCommGroup H] [InnerProductSpac
   exact Set.isClosed_centralizer _
 
 /-- Every concrete `VonNeumannAlgebra H` is a norm-closed `C*`-subalgebra of `H →L[ℂ] H`. -/
+@[implicit_reducible]
 noncomputable def vonNeumannCStarAlgebra {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (M : VonNeumannAlgebra H) :
     CStarAlgebra M.toStarSubalgebra :=
   StarSubalgebra.cstarAlgebra M.toStarSubalgebra (h_closed := vonNeumann_isClosed M)
 
+set_option genSizeOfSpec false in
 /-- **Infinite-Dimensional Haag–Kastler Net (`VonNeumannMicrocausalityNet`):**
 Assigns a concrete `VonNeumannAlgebra H` to each causal spacetime region `R : Reg` with
 isotony (`(alg R₁).toStarSubalgebra ≤ (alg R₂).toStarSubalgebra`) and symmetric irreflexive
@@ -198,6 +200,7 @@ theorem vnNet_unitary_no_signaling {Reg H : Type*} [NormedAddCommGroup H]
     ω (u * b * star u) = ω b := by
   rw [vnNet_unitary_heisenberg_eq net hSpace hu hu_unit hb]
 
+set_option genSizeOfSpec false in
 /-- Finite-rank Kraus channel on `B(H) = (H →L[ℂ] H)` with `∑ k, star (kraus k) * kraus k = 1`. -/
 structure HilbertKrausChannel (ι : Type*) [Fintype ι] (H : Type*)
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
@@ -227,7 +230,7 @@ theorem HilbertKrausChannel.adjoint_nonneg {ι H : Type*} [Fintype ι]
     (fun _ _ hx hy => isCStarNonneg_add hx hy) isCStarNonneg_zero fun k _ => ?_
   have hterm : star (Φ.kraus k) * (star c * c) * Φ.kraus k =
       star (c * Φ.kraus k) * (c * Φ.kraus k) := by
-    rw [star_mul, mul_assoc, mul_assoc]
+    simp only [star_mul, mul_assoc]
   rw [hterm]
   exact isCStarNonneg_star_mul_self (c * Φ.kraus k)
 
@@ -278,10 +281,10 @@ noncomputable def HilbertKrausChannel.schrodingerUnitMap {ι H : Type*} [Fintype
 theorem cstarMatrix_sum_apply {m n A ι : Type*} [AddCommMonoid A]
     (s : Finset ι) (f : ι → CStarMatrix m n A) (i : m) (j : n) :
     (∑ k ∈ s, f k) i j = ∑ k ∈ s, f k i j := by
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rfl
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, CStarMatrix.add_apply, ih]
+  | cons a s ha ih =>
+    rw [Finset.sum_cons, Finset.sum_cons, CStarMatrix.add_apply, ih]
 
 /-- Every `HilbertKrausChannel` induces a Mathlib `CompletelyPositiveMap` on `H →L[ℂ] H`
 under the `CStarAlgebra.spectralOrder`. -/
@@ -292,23 +295,41 @@ noncomputable def HilbertKrausChannel.toCompletelyPositiveMap {ι H : Type*} [Fi
     CompletelyPositiveMap (H →L[ℂ] H) (H →L[ℂ] H) where
   toLinearMap := Φ.adjointCLM.toLinearMap
   map_cstarMatrix_nonneg' k M hM := by
-    obtain ⟨C, hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hM
-    have hEq : M.map Φ.adjointCLM.toLinearMap =
-        ∑ m : ι, star (C.map (fun x => x * Φ.kraus m)) * (C.map (fun x => x * Φ.kraus m)) := by
-      ext i j
-      rw [CStarMatrix.map_apply]
-      change (∑ m : ι, star (Φ.kraus m) * M i j * Φ.kraus m) = _
-      rw [hC, cstarMatrix_sum_apply]
-      refine Finset.sum_congr rfl fun m _ => ?_
-      rw [CStarMatrix.mul_apply, CStarMatrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun r _ => ?_
-      rw [CStarMatrix.star_apply, CStarMatrix.star_apply, CStarMatrix.map_apply,
-        CStarMatrix.map_apply, star_mul, mul_assoc, mul_assoc, mul_assoc]
-    rw [hEq]
-    refine Finset.sum_induction _
-      (fun X => (0 : CStarMatrix (Fin k) (Fin k) (H →L[ℂ] H)) ≤ X)
-      (fun _ _ ha hb => add_nonneg ha hb) le_rfl fun m _ => ?_
-    exact star_mul_self_nonneg _
+    rw [StarOrderedRing.nonneg_iff] at hM
+    induction hM using AddSubmonoid.closure_induction with
+    | mem X hX =>
+      obtain ⟨C, rfl⟩ := hX
+      have hEq : (star C * C).map Φ.adjointCLM.toLinearMap =
+          ∑ m : ι, star (C.map (fun x => x * Φ.kraus m)) * (C.map (fun x => x * Φ.kraus m)) := by
+        apply CStarMatrix.ext
+        intro i j
+        rw [CStarMatrix.map_apply]
+        change (∑ m : ι, star (Φ.kraus m) * (star C * C) i j * Φ.kraus m) = _
+        rw [cstarMatrix_sum_apply]
+        refine Finset.sum_congr rfl fun m _ => ?_
+        rw [CStarMatrix.mul_apply, CStarMatrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun r _ => ?_
+        simp only [CStarMatrix.star_apply, CStarMatrix.map_apply, star_mul, mul_assoc]
+      rw [hEq]
+      refine Finset.sum_induction _
+        (fun Y => (0 : CStarMatrix (Fin k) (Fin k) (H →L[ℂ] H)) ≤ Y)
+        (fun _ _ ha hb => add_nonneg ha hb) le_rfl fun m _ => ?_
+      exact star_mul_self_nonneg _
+    | zero =>
+      have hZero : (0 : CStarMatrix (Fin k) (Fin k) (H →L[ℂ] H)).map Φ.adjointCLM.toLinearMap =
+          0 := by
+        apply CStarMatrix.ext
+        intro i j
+        simp [CStarMatrix.map_apply]
+      rw [hZero]
+    | add X Y _ _ hX hY =>
+      have hAdd : (X + Y).map Φ.adjointCLM.toLinearMap =
+          X.map Φ.adjointCLM.toLinearMap + Y.map Φ.adjointCLM.toLinearMap := by
+        apply CStarMatrix.ext
+        intro i j
+        simp [CStarMatrix.map_apply, CStarMatrix.add_apply]
+      rw [hAdd]
+      exact add_nonneg hX hY
 
 /-- A `HilbertKrausChannel` is localized in `R` when every Kraus operator lies in `net.alg R`. -/
 def IsLocalHilbertKrausChannel {Reg ι H : Type*} [Fintype ι]
@@ -393,7 +414,7 @@ theorem actLeftHom_mem_l2LeftVN (a : BoundedOpL2) :
   intro z hz
   change z ∈ StarSubalgebra.centralizer ℂ (Set.range actLeftHom) at hz
   rw [StarSubalgebra.mem_centralizer_iff] at hz
-  exact (hz (actLeftHom a) ⟨a, rfl⟩).1
+  exact (hz (actLeftHom a) ⟨a, rfl⟩).1.symm
 
 theorem actRightHom_mem_l2RightVN (b : BoundedOpL2) :
     actRightHom b ∈ l2RightVN := by
@@ -444,9 +465,11 @@ noncomputable def l2CompositeMicrocausalityNet :
     · exact le_top
   microcausal := by
     rintro R₁ R₂ (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) a ha b hb
-    · rw [l2LeftVN, VonNeumannAlgebra.mem_commutant_iff] at ha
+    · dsimp only at ha hb
+      rw [l2LeftVN, SetLike.mem_coe, VonNeumannAlgebra.mem_commutant_iff] at ha
       exact ha b hb
-    · rw [l2LeftVN, VonNeumannAlgebra.mem_commutant_iff] at hb
+    · dsimp only at ha hb
+      rw [l2LeftVN, SetLike.mem_coe, VonNeumannAlgebra.mem_commutant_iff] at hb
       exact (hb a ha).symm
 
 /-- Lift a single-factor `HilbertKrausChannel ι L2Nat` onto the `.left` subsystem of `L2Composite`. -/
@@ -488,16 +511,17 @@ theorem l2Composite_left_channel_no_signaling_and_wh1_dpi {ι : Type*} [Fintype 
 noncomputable def matrixToEuclideanCLMStarAlgEquiv (d : ℕ) :
     Matrix (Fin d) (Fin d) ℂ ≃⋆ₐ[ℂ]
       (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)) :=
-  { (Matrix.toLinAlgEquiv (EuclideanSpace.basisFun (Fin d) ℂ).toBasis).trans
-      (Module.End.toContinuousLinearMap (EuclideanSpace ℂ (Fin d))) with
-    map_star' := fun A => by
+  StarAlgEquiv.ofAlgEquiv
+    ((Matrix.toLinAlgEquiv (EuclideanSpace.basisFun (Fin d) ℂ).toBasis).trans
+      (Module.End.toContinuousLinearMap (EuclideanSpace ℂ (Fin d))))
+    (fun A => by
       rw [ContinuousLinearMap.star_eq_adjoint]
       apply ContinuousLinearMap.ext
       intro x
       refine ext_inner_left ℂ fun y => ?_
       rw [ContinuousLinearMap.adjoint_inner_right]
       change inner ℂ y ((Aᴴ.toEuclideanLin) x) = inner ℂ ((A.toEuclideanLin) y) x
-      rw [Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.adjoint_inner_right] }
+      rw [Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.adjoint_inner_right])
 
 /-- **Bridge from `CFP7` Finite `MicrocausalityNet` to `VonNeumannMicrocausalityNet`:**
 Every finite-dimensional `QuantumDeepFoundations.MicrocausalityNet Reg (Fin d)` lifts via
@@ -515,57 +539,60 @@ noncomputable def finiteMicrocausalityNet_to_vonNeumann {Reg : Type*} {d : ℕ}
   spacelike_irrefl := net.spacelike_irrefl
   spacelike_mono := net.spacelike_mono
   alg R := (vonNeumannCentralizer
-    ((net.alg R).map (matrixToEuclideanCLMStarAlgEquiv d).toStarAlgHom :
+    ((net.alg R).map (StarAlgHomClass.toStarAlgHom (matrixToEuclideanCLMStarAlgEquiv d)) :
       Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)))).commutant
   isotone {R₁ R₂} hle := by
-    have hSub : ((net.alg R₁).map (matrixToEuclideanCLMStarAlgEquiv d).toStarAlgHom :
+    let e := StarAlgHomClass.toStarAlgHom (matrixToEuclideanCLMStarAlgEquiv d)
+    have hSub : ((net.alg R₁).map e :
           Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d))) ⊆
-        ((net.alg R₂).map (matrixToEuclideanCLMStarAlgEquiv d).toStarAlgHom :
+        ((net.alg R₂).map e :
           Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d))) := by
       rintro _ ⟨a, ha, rfl⟩
       exact ⟨a, net.isotone hle ha, rfl⟩
     intro x hx
+    change x ∈ (vonNeumannCentralizer
+      ((net.alg R₁).map e : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)))).commutant at hx
+    change x ∈ (vonNeumannCentralizer
+      ((net.alg R₂).map e : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)))).commutant
     rw [VonNeumannAlgebra.mem_commutant_iff] at hx ⊢
     intro z hz
     refine hx z ?_
     change z ∈ StarSubalgebra.centralizer ℂ _ at hz ⊢
     exact StarSubalgebra.centralizer_le ℂ _ _ hSub hz
   microcausal {R₁ R₂} hSpace x hx y hy := by
-    let e := (matrixToEuclideanCLMStarAlgEquiv d).toStarAlgHom
-    let S₁ : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)) :=
-      ((net.alg R₁).map e : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)))
-    let S₂ : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)) :=
-      ((net.alg R₂).map e : Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)))
-    have hS12 : ∀ a ∈ S₁, ∀ b ∈ S₂, a * b = b * a := by
-      rintro _ ⟨A, hA, rfl⟩ _ ⟨B, hB, rfl⟩
-      rw [← map_mul e, ← map_mul e, sub_eq_zero.mp (net.microcausal hSpace hA hB)]
-    have hy' : y ∈ Set.centralizer (Set.centralizer S₂) := by
-      rw [VonNeumannAlgebra.mem_commutant_iff] at hy
-      intro z hz
-      exact (hy z hz).symm
-    have hS1_sub : S₁ ⊆ Set.centralizer S₂ := fun a ha b hb => (hS12 a ha b hb).symm
-    have hS1_dc_sub : Set.centralizer (Set.centralizer S₁) ⊆ Set.centralizer S₂ := by
-      calc Set.centralizer (Set.centralizer S₁)
-          ⊆ Set.centralizer (Set.centralizer (Set.centralizer S₂)) :=
-            Set.centralizer_subset (Set.centralizer_subset hS1_sub)
-        _ = Set.centralizer S₂ := Set.centralizer_centralizer_centralizer S₂
-    have hS2_sub : S₂ ⊆ Set.centralizer (Set.centralizer (Set.centralizer S₁)) :=
-      fun b hb a ha => (hS1_dc_sub ha b hb).symm
-    have hS2_dc_sub : Set.centralizer (Set.centralizer S₂) ⊆
-        Set.centralizer (Set.centralizer S₁) := by
-      calc Set.centralizer (Set.centralizer S₂)
-          ⊆ Set.centralizer (Set.centralizer (Set.centralizer (Set.centralizer (Set.centralizer S₁)))) :=
-            Set.centralizer_subset (Set.centralizer_subset hS2_sub)
-        _ = Set.centralizer (Set.centralizer S₁) := by
-            rw [Set.centralizer_centralizer_centralizer, Set.centralizer_centralizer_centralizer]
-    have hx' : x ∈ Set.centralizer (Set.centralizer S₁) := by
-      rw [VonNeumannAlgebra.mem_commutant_iff] at hx
-      intro z hz
-      exact (hx z hz).symm
-    exact (hS2_dc_sub hy') x hx'
+    let e := StarAlgHomClass.toStarAlgHom (matrixToEuclideanCLMStarAlgEquiv d)
+    have hy_mem : y ∈ vonNeumannCentralizer
+        ((net.alg R₁).map e :
+          Set (EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d))) := by
+      change y ∈ StarSubalgebra.centralizer ℂ _
+      rw [StarSubalgebra.mem_centralizer_iff]
+      rintro _ ⟨A, hA, rfl⟩
+      rw [SetLike.mem_coe, VonNeumannAlgebra.mem_commutant_iff] at hy
+      have hcomm : ∀ A' ∈ net.alg R₁, e A' * y = y * e A' := by
+        intro A' hA'
+        refine hy (e A') ?_
+        change e A' ∈ StarSubalgebra.centralizer ℂ _
+        rw [StarSubalgebra.mem_centralizer_iff]
+        rintro _ ⟨B, hB, rfl⟩
+        refine ⟨?_, ?_⟩
+        · change (matrixToEuclideanCLMStarAlgEquiv d B) * (matrixToEuclideanCLMStarAlgEquiv d A') =
+            (matrixToEuclideanCLMStarAlgEquiv d A') * (matrixToEuclideanCLMStarAlgEquiv d B)
+          rw [← map_mul, ← map_mul, (sub_eq_zero.mp (net.microcausal hSpace hA' hB)).symm]
+        · change star (matrixToEuclideanCLMStarAlgEquiv d B) * (matrixToEuclideanCLMStarAlgEquiv d A') =
+            (matrixToEuclideanCLMStarAlgEquiv d A') * star (matrixToEuclideanCLMStarAlgEquiv d B)
+          rw [← map_star, ← map_mul, ← map_mul,
+            (sub_eq_zero.mp (net.microcausal hSpace hA' (star_mem hB))).symm]
+      refine ⟨hcomm A hA, ?_⟩
+      change star (matrixToEuclideanCLMStarAlgEquiv d A) * y =
+        y * star (matrixToEuclideanCLMStarAlgEquiv d A)
+      rw [← map_star]
+      exact hcomm (star A) (star_mem hA)
+    rw [SetLike.mem_coe, VonNeumannAlgebra.mem_commutant_iff] at hx
+    exact hx y hy_mem
 
 /-! ## Section 2: Type III / Infinite Factor No-Trace Obstruction vs. `WH1` Operational Survival -/
 
+set_option genSizeOfSpec false in
 /-- A normalized faithful finite trace on a concrete `VonNeumannAlgebra H`: a `ℂ`-linear
 functional invariant under `a * b ↔ b * a` on `M`, normalized (`τ 1 = 1`), nonnegative on
 `star a * a` (`a ∈ M`), and faithful (`τ (star a * a) = 0 → a = 0` for `a ∈ M`). -/
@@ -577,6 +604,7 @@ structure FaithfulFiniteTrace {H : Type*} [NormedAddCommGroup H] [InnerProductSp
   nonneg : ∀ {a : H →L[ℂ] H}, a ∈ M → 0 ≤ (toFun (star a * a)).re
   faithful : ∀ {a : H →L[ℂ] H}, a ∈ M → toFun (star a * a) = 0 → a = 0
 
+set_option genSizeOfSpec false in
 /-- Two mutually orthogonal isometries `v₁, v₂ ∈ M` each equivalent to `1`
 (`star v₁ * v₁ = 1`, `star v₂ * v₂ = 1`, `star v₁ * v₂ = 0`), the Murray–von Neumann halving
 signature of properly infinite / Type III von Neumann algebras. -/
@@ -590,6 +618,7 @@ structure HasTwoSelfOrthogonalIsometries {H : Type*} [NormedAddCommGroup H]
   v₂_iso : star v₂ * v₂ = 1
   orth : star v₁ * v₂ = 0
 
+set_option genSizeOfSpec false in
 /-- Countable infinite family of pairwise orthogonal isometries in `M` equivalent to `1`. -/
 structure HasInfiniteIsometrySplit {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] (M : VonNeumannAlgebra H) where
@@ -658,8 +687,7 @@ theorem HasTwoSelfOrthogonalIsometries.complement_eq_star_mul_self {H : Type*}
     rw [star_sub, star_one, star_add, hp₁_star, hp₂_star]
   have hq_idem : q * q = q := by
     dsimp only [q]
-    rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, hsum_idem]
-    abel
+    simp only [sub_mul, mul_sub, one_mul, mul_one, hsum_idem, sub_self, sub_zero]
   have hstar_q_q : star q * q = q := by rw [hq_star, hq_idem]
   have hle : IsCStarLE (p₁ + p₂) 1 := by
     rw [isCStarLE_iff_sub_nonneg]
@@ -704,12 +732,10 @@ noncomputable def evenShiftFun (f : L2Nat) : L2Nat :=
     have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
     apply Summable.even_add_odd
     · refine hf.congr fun k => ?_
-      have hmod : (2 * k) % 2 = 0 := by omega
-      have hdiv : (2 * k) / 2 = k := by omega
-      simp [hmod, hdiv]
+      rw [if_pos (by omega : (2 * k) % 2 = 0), show (2 * k) / 2 = k by omega]
     · refine summable_zero.congr fun k => ?_
-      have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
-      simp [hmod]⟩
+      rw [if_neg (by omega : (2 * k + 1) % 2 ≠ 0)]
+      simp⟩
 
 /-- Sequence map sending `f ∈ ℓ²(ℕ, ℂ)` to the odd sublattice `n ↦ if n % 2 = 1 then f (n / 2) else 0`. -/
 noncomputable def oddShiftFun (f : L2Nat) : L2Nat :=
@@ -717,70 +743,70 @@ noncomputable def oddShiftFun (f : L2Nat) : L2Nat :=
     have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
     apply Summable.even_add_odd
     · refine summable_zero.congr fun k => ?_
-      have hmod : (2 * k) % 2 ≠ 1 := by omega
-      simp [hmod]
+      rw [if_neg (by omega : (2 * k) % 2 ≠ 1)]
+      simp
     · refine hf.congr fun k => ?_
-      have hmod : (2 * k + 1) % 2 = 1 := by omega
-      have hdiv : (2 * k + 1) / 2 = k := by omega
-      simp [hmod, hdiv]⟩
+      rw [if_pos (by omega : (2 * k + 1) % 2 = 1), show (2 * k + 1) / 2 = k by omega]⟩
 
 theorem evenShiftFun_norm (f : L2Nat) : ‖evenShiftFun f‖ = ‖f‖ := by
   have hsq : ‖evenShiftFun f‖ ^ 2 = ‖f‖ ^ 2 := by
     rw [lp_two_norm_sq_eq_tsum, lp_two_norm_sq_eq_tsum]
+    let g : ℕ → ℝ := fun n => if n % 2 = 0 then ‖f (n / 2)‖ ^ 2 else 0
+    have hEq : (fun n : ℕ => ‖evenShiftFun f n‖ ^ 2) = g := by
+      funext n
+      change ‖if n % 2 = 0 then f (n / 2) else 0‖ ^ 2 = g n
+      dsimp only [g]
+      split_ifs <;> simp
+    rw [hEq]
     have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
-    have he : Summable (fun k : ℕ => ‖evenShiftFun f (2 * k)‖ ^ 2) := by
+    have he : Summable (fun k : ℕ => g (2 * k)) := by
       refine hf.congr fun k => ?_
-      change _ = ‖if (2 * k) % 2 = 0 then f ((2 * k) / 2) else 0‖ ^ 2
-      have hmod : (2 * k) % 2 = 0 := by omega
-      have hdiv : (2 * k) / 2 = k := by omega
-      simp [hmod, hdiv]
-    have ho : Summable (fun k : ℕ => ‖evenShiftFun f (2 * k + 1)‖ ^ 2) := by
+      dsimp only [g]
+      rw [if_pos (by omega : (2 * k) % 2 = 0), show (2 * k) / 2 = k by omega]
+    have ho : Summable (fun k : ℕ => g (2 * k + 1)) := by
       refine summable_zero.congr fun k => ?_
-      change _ = ‖if (2 * k + 1) % 2 = 0 then f ((2 * k + 1) / 2) else 0‖ ^ 2
-      have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
-      simp [hmod]
-    rw [← tsum_even_add_odd he ho]
-    have hSumE : (∑' k : ℕ, ‖evenShiftFun f (2 * k)‖ ^ 2) = ∑' k : ℕ, ‖f k‖ ^ 2 := by
+      dsimp only [g]
+      rw [if_neg (by omega : (2 * k + 1) % 2 ≠ 0)]
+    rw [← tsum_even_add_odd (f := g) he ho]
+    have hSumE : (∑' k : ℕ, g (2 * k)) = ∑' k : ℕ, ‖f k‖ ^ 2 := by
       refine tsum_congr fun k => ?_
-      change ‖if (2 * k) % 2 = 0 then f ((2 * k) / 2) else 0‖ ^ 2 = _
-      have hmod : (2 * k) % 2 = 0 := by omega
-      have hdiv : (2 * k) / 2 = k := by omega
-      simp [hmod, hdiv]
-    have hSumO : (∑' k : ℕ, ‖evenShiftFun f (2 * k + 1)‖ ^ 2) = 0 := by
+      dsimp only [g]
+      rw [if_pos (by omega : (2 * k) % 2 = 0), show (2 * k) / 2 = k by omega]
+    have hSumO : (∑' k : ℕ, g (2 * k + 1)) = 0 := by
       refine (tsum_congr fun k => ?_).trans tsum_zero
-      change ‖if (2 * k + 1) % 2 = 0 then f ((2 * k + 1) / 2) else 0‖ ^ 2 = 0
-      have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
-      simp [hmod]
+      dsimp only [g]
+      rw [if_neg (by omega : (2 * k + 1) % 2 ≠ 0)]
     rw [hSumE, hSumO, add_zero]
   nlinarith [norm_nonneg (evenShiftFun f), norm_nonneg f]
 
 theorem oddShiftFun_norm (f : L2Nat) : ‖oddShiftFun f‖ = ‖f‖ := by
   have hsq : ‖oddShiftFun f‖ ^ 2 = ‖f‖ ^ 2 := by
     rw [lp_two_norm_sq_eq_tsum, lp_two_norm_sq_eq_tsum]
+    let g : ℕ → ℝ := fun n => if n % 2 = 1 then ‖f (n / 2)‖ ^ 2 else 0
+    have hEq : (fun n : ℕ => ‖oddShiftFun f n‖ ^ 2) = g := by
+      funext n
+      change ‖if n % 2 = 1 then f (n / 2) else 0‖ ^ 2 = g n
+      dsimp only [g]
+      split_ifs <;> simp
+    rw [hEq]
     have hf : Summable (fun k : ℕ => ‖f k‖ ^ 2) := (memℓp_two_iff (f : ℕ → ℂ)).mp f.2
-    have he : Summable (fun k : ℕ => ‖oddShiftFun f (2 * k)‖ ^ 2) := by
+    have he : Summable (fun k : ℕ => g (2 * k)) := by
       refine summable_zero.congr fun k => ?_
-      change _ = ‖if (2 * k) % 2 = 1 then f ((2 * k) / 2) else 0‖ ^ 2
-      have hmod : (2 * k) % 2 ≠ 1 := by omega
-      simp [hmod]
-    have ho : Summable (fun k : ℕ => ‖oddShiftFun f (2 * k + 1)‖ ^ 2) := by
+      dsimp only [g]
+      rw [if_neg (by omega : (2 * k) % 2 ≠ 1)]
+    have ho : Summable (fun k : ℕ => g (2 * k + 1)) := by
       refine hf.congr fun k => ?_
-      change _ = ‖if (2 * k + 1) % 2 = 1 then f ((2 * k + 1) / 2) else 0‖ ^ 2
-      have hmod : (2 * k + 1) % 2 = 1 := by omega
-      have hdiv : (2 * k + 1) / 2 = k := by omega
-      simp [hmod, hdiv]
-    rw [← tsum_even_add_odd he ho]
-    have hSumE : (∑' k : ℕ, ‖oddShiftFun f (2 * k)‖ ^ 2) = 0 := by
+      dsimp only [g]
+      rw [if_pos (by omega : (2 * k + 1) % 2 = 1), show (2 * k + 1) / 2 = k by omega]
+    rw [← tsum_even_add_odd (f := g) he ho]
+    have hSumE : (∑' k : ℕ, g (2 * k)) = 0 := by
       refine (tsum_congr fun k => ?_).trans tsum_zero
-      change ‖if (2 * k) % 2 = 1 then f ((2 * k) / 2) else 0‖ ^ 2 = 0
-      have hmod : (2 * k) % 2 ≠ 1 := by omega
-      simp [hmod]
-    have hSumO : (∑' k : ℕ, ‖oddShiftFun f (2 * k + 1)‖ ^ 2) = ∑' k : ℕ, ‖f k‖ ^ 2 := by
+      dsimp only [g]
+      rw [if_neg (by omega : (2 * k) % 2 ≠ 1)]
+    have hSumO : (∑' k : ℕ, g (2 * k + 1)) = ∑' k : ℕ, ‖f k‖ ^ 2 := by
       refine tsum_congr fun k => ?_
-      change ‖if (2 * k + 1) % 2 = 1 then f ((2 * k + 1) / 2) else 0‖ ^ 2 = _
-      have hmod : (2 * k + 1) % 2 = 1 := by omega
-      have hdiv : (2 * k + 1) / 2 = k := by omega
-      simp [hmod, hdiv]
+      dsimp only [g]
+      rw [if_pos (by omega : (2 * k + 1) % 2 = 1), show (2 * k + 1) / 2 = k by omega]
     rw [hSumE, hSumO, zero_add]
   nlinarith [norm_nonneg (oddShiftFun f), norm_nonneg f]
 
@@ -829,35 +855,32 @@ theorem star_evenShift_mul_evenShift : star evenShift * evenShift = 1 := by
   refine ext_inner_left ℂ fun f => ?_
   rw [ContinuousLinearMap.mul_apply, ContinuousLinearMap.adjoint_inner_right,
     ContinuousLinearMap.one_apply, lp.inner_eq_tsum, lp.inner_eq_tsum]
+  let h : ℕ → ℂ := fun n => if n % 2 = 0 then inner ℂ (f (n / 2)) (g (n / 2)) else 0
+  have hEq : (fun n : ℕ => inner ℂ (evenShift f n) (evenShift g n)) = h := by
+    funext n
+    change inner ℂ (if n % 2 = 0 then f (n / 2) else 0)
+      (if n % 2 = 0 then g (n / 2) else 0) = h n
+    dsimp only [h]
+    split_ifs <;> simp
+  rw [hEq]
   have hfg : Summable (fun k : ℕ => inner ℂ (f k) (g k)) := lp.summable_inner f g
-  have he : Summable (fun k : ℕ => inner ℂ (evenShift f (2 * k)) (evenShift g (2 * k))) := by
+  have he : Summable (fun k : ℕ => h (2 * k)) := by
     refine hfg.congr fun k => ?_
-    change _ = inner ℂ (if (2 * k) % 2 = 0 then f ((2 * k) / 2) else 0)
-      (if (2 * k) % 2 = 0 then g ((2 * k) / 2) else 0)
-    have hmod : (2 * k) % 2 = 0 := by omega
-    have hdiv : (2 * k) / 2 = k := by omega
-    simp [hmod, hdiv]
-  have ho : Summable (fun k : ℕ => inner ℂ (evenShift f (2 * k + 1)) (evenShift g (2 * k + 1))) := by
+    dsimp only [h]
+    rw [if_pos (by omega : (2 * k) % 2 = 0), show (2 * k) / 2 = k by omega]
+  have ho : Summable (fun k : ℕ => h (2 * k + 1)) := by
     refine summable_zero.congr fun k => ?_
-    change _ = inner ℂ (if (2 * k + 1) % 2 = 0 then f ((2 * k + 1) / 2) else 0)
-      (if (2 * k + 1) % 2 = 0 then g ((2 * k + 1) / 2) else 0)
-    have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
-    simp [hmod]
-  rw [← tsum_even_add_odd he ho]
-  have hSumE : (∑' k : ℕ, inner ℂ (evenShift f (2 * k)) (evenShift g (2 * k))) =
-      ∑' k : ℕ, inner ℂ (f k) (g k) := by
+    dsimp only [h]
+    rw [if_neg (by omega : (2 * k + 1) % 2 ≠ 0)]
+  rw [← tsum_even_add_odd (f := h) he ho]
+  have hSumE : (∑' k : ℕ, h (2 * k)) = ∑' k : ℕ, inner ℂ (f k) (g k) := by
     refine tsum_congr fun k => ?_
-    change inner ℂ (if (2 * k) % 2 = 0 then f ((2 * k) / 2) else 0)
-      (if (2 * k) % 2 = 0 then g ((2 * k) / 2) else 0) = _
-    have hmod : (2 * k) % 2 = 0 := by omega
-    have hdiv : (2 * k) / 2 = k := by omega
-    simp [hmod, hdiv]
-  have hSumO : (∑' k : ℕ, inner ℂ (evenShift f (2 * k + 1)) (evenShift g (2 * k + 1))) = 0 := by
+    dsimp only [h]
+    rw [if_pos (by omega : (2 * k) % 2 = 0), show (2 * k) / 2 = k by omega]
+  have hSumO : (∑' k : ℕ, h (2 * k + 1)) = 0 := by
     refine (tsum_congr fun k => ?_).trans tsum_zero
-    change inner ℂ (if (2 * k + 1) % 2 = 0 then f ((2 * k + 1) / 2) else 0)
-      (if (2 * k + 1) % 2 = 0 then g ((2 * k + 1) / 2) else 0) = 0
-    have hmod : (2 * k + 1) % 2 ≠ 0 := by omega
-    simp [hmod]
+    dsimp only [h]
+    rw [if_neg (by omega : (2 * k + 1) % 2 ≠ 0)]
   rw [hSumE, hSumO, add_zero]
 
 theorem star_oddShift_mul_oddShift : star oddShift * oddShift = 1 := by
@@ -867,35 +890,32 @@ theorem star_oddShift_mul_oddShift : star oddShift * oddShift = 1 := by
   refine ext_inner_left ℂ fun f => ?_
   rw [ContinuousLinearMap.mul_apply, ContinuousLinearMap.adjoint_inner_right,
     ContinuousLinearMap.one_apply, lp.inner_eq_tsum, lp.inner_eq_tsum]
+  let h : ℕ → ℂ := fun n => if n % 2 = 1 then inner ℂ (f (n / 2)) (g (n / 2)) else 0
+  have hEq : (fun n : ℕ => inner ℂ (oddShift f n) (oddShift g n)) = h := by
+    funext n
+    change inner ℂ (if n % 2 = 1 then f (n / 2) else 0)
+      (if n % 2 = 1 then g (n / 2) else 0) = h n
+    dsimp only [h]
+    split_ifs <;> simp
+  rw [hEq]
   have hfg : Summable (fun k : ℕ => inner ℂ (f k) (g k)) := lp.summable_inner f g
-  have he : Summable (fun k : ℕ => inner ℂ (oddShift f (2 * k)) (oddShift g (2 * k))) := by
+  have he : Summable (fun k : ℕ => h (2 * k)) := by
     refine summable_zero.congr fun k => ?_
-    change _ = inner ℂ (if (2 * k) % 2 = 1 then f ((2 * k) / 2) else 0)
-      (if (2 * k) % 2 = 1 then g ((2 * k) / 2) else 0)
-    have hmod : (2 * k) % 2 ≠ 1 := by omega
-    simp [hmod]
-  have ho : Summable (fun k : ℕ => inner ℂ (oddShift f (2 * k + 1)) (oddShift g (2 * k + 1))) := by
+    dsimp only [h]
+    rw [if_neg (by omega : (2 * k) % 2 ≠ 1)]
+  have ho : Summable (fun k : ℕ => h (2 * k + 1)) := by
     refine hfg.congr fun k => ?_
-    change _ = inner ℂ (if (2 * k + 1) % 2 = 1 then f ((2 * k + 1) / 2) else 0)
-      (if (2 * k + 1) % 2 = 1 then g ((2 * k + 1) / 2) else 0)
-    have hmod : (2 * k + 1) % 2 = 1 := by omega
-    have hdiv : (2 * k + 1) / 2 = k := by omega
-    simp [hmod, hdiv]
-  rw [← tsum_even_add_odd he ho]
-  have hSumE : (∑' k : ℕ, inner ℂ (oddShift f (2 * k)) (oddShift g (2 * k))) = 0 := by
+    dsimp only [h]
+    rw [if_pos (by omega : (2 * k + 1) % 2 = 1), show (2 * k + 1) / 2 = k by omega]
+  rw [← tsum_even_add_odd (f := h) he ho]
+  have hSumE : (∑' k : ℕ, h (2 * k)) = 0 := by
     refine (tsum_congr fun k => ?_).trans tsum_zero
-    change inner ℂ (if (2 * k) % 2 = 1 then f ((2 * k) / 2) else 0)
-      (if (2 * k) % 2 = 1 then g ((2 * k) / 2) else 0) = 0
-    have hmod : (2 * k) % 2 ≠ 1 := by omega
-    simp [hmod]
-  have hSumO : (∑' k : ℕ, inner ℂ (oddShift f (2 * k + 1)) (oddShift g (2 * k + 1))) =
-      ∑' k : ℕ, inner ℂ (f k) (g k) := by
+    dsimp only [h]
+    rw [if_neg (by omega : (2 * k) % 2 ≠ 1)]
+  have hSumO : (∑' k : ℕ, h (2 * k + 1)) = ∑' k : ℕ, inner ℂ (f k) (g k) := by
     refine tsum_congr fun k => ?_
-    change inner ℂ (if (2 * k + 1) % 2 = 1 then f ((2 * k + 1) / 2) else 0)
-      (if (2 * k + 1) % 2 = 1 then g ((2 * k + 1) / 2) else 0) = _
-    have hmod : (2 * k + 1) % 2 = 1 := by omega
-    have hdiv : (2 * k + 1) / 2 = k := by omega
-    simp [hmod, hdiv]
+    dsimp only [h]
+    rw [if_pos (by omega : (2 * k + 1) % 2 = 1), show (2 * k + 1) / 2 = k by omega]
   rw [hSumE, hSumO, zero_add]
 
 theorem star_evenShift_mul_oddShift : star evenShift * oddShift = 0 := by
@@ -948,9 +968,7 @@ noncomputable def typeI_density_admits_faithful_trace (d : ℕ) (hd : 0 < d) :
   letI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   let τ : FaithfulFiniteTrace (topVonNeumannAlgebra (EuclideanSpace ℂ (Fin d))) :=
     { toFun := ((1 / (d : ℂ)) • LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d))).comp
-        { toFun := ContinuousLinearMap.toLinearMap
-          map_add' := fun _ _ => rfl
-          map_smul' := fun _ _ => rfl }
+        (ContinuousLinearMap.coeLM ℂ)
       tracial := fun {a b} _ _ => by
         change (1 / (d : ℂ)) * LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d))
             (a.toLinearMap * b.toLinearMap) =
@@ -1093,9 +1111,9 @@ noncomputable def cstarFlowStarAut {A : Type*} [CStarAlgebra A] {K : A} (hK : Is
   toFun := cstarFlow K (t : ℂ)
   invFun := cstarFlow K (-t : ℂ)
   left_inv a := by
-    rw [← cstarFlow_add, add_neg_cancel, cstarFlow_zero]
-  right_inv a := by
     rw [← cstarFlow_add, neg_add_cancel, cstarFlow_zero]
+  right_inv a := by
+    rw [← cstarFlow_add, add_neg_cancel, cstarFlow_zero]
   map_mul' a b := by
     letI : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
     have hinv : NormedSpace.exp (-(Complex.I * (t : ℂ)) • K) *
@@ -1113,14 +1131,7 @@ noncomputable def cstarFlowStarAut {A : Type*} [CStarAlgebra A] {K : A} (hK : Is
             b * NormedSpace.exp (-(Complex.I * (t : ℂ)) • K) := by rw [hinv]
       _ = cstarFlow K (t : ℂ) a * cstarFlow K (t : ℂ) b := by simp only [cstarFlow, mul_assoc]
   map_add' a b := by simp only [cstarFlow, mul_add, add_mul]
-  commutes' c := by
-    letI : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
-    have hinv : NormedSpace.exp ((Complex.I * (t : ℂ)) • K) *
-        NormedSpace.exp (-(Complex.I * (t : ℂ)) • K) = 1 := by
-      rw [← NormedSpace.exp_add_of_commute ((Commute.refl K).smul_left _ |>.smul_right _),
-        ← add_smul, add_neg_cancel, zero_smul, NormedSpace.exp_zero]
-    unfold cstarFlow
-    rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one, hinv]
+  map_smul' c a := by simp only [cstarFlow, mul_smul_comm, smul_mul_assoc]
   map_star' a := by
     unfold cstarFlow
     rw [star_mul, star_mul, cstarFlow_real_unitary hK t, ← cstarFlow_real_unitary hK t,
@@ -1270,7 +1281,7 @@ theorem modularGenerator_exp_neg_eq {n : Type*} [Fintype n] [DecidableEq n]
   have hDiag : NormedSpace.exp (fun i : n => (Real.log (w.eigs i) : ℂ)) =
       fun i : n => (w.eigs i : ℂ) := by
     ext i
-    rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_exp, Real.exp_log (w.pos i)]
+    rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_exp, Real.exp_log (w.pos i)]
   rw [hDiag]
   exact w.decomp.symm
 
@@ -1287,8 +1298,9 @@ theorem modularGenerator_exp_eq_inv {n : Type*} [Fintype n] [DecidableEq n]
     ext i
     rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ]
     push_cast
-    rw [Complex.exp_neg, Complex.ofReal_exp, Real.exp_log (w.pos i)]
+    rw [Complex.exp_neg, ← Complex.ofReal_exp, Real.exp_log (w.pos i)]
   rw [hDiag, w.inv_eq_funcApply]
+  simp only [SpectralWitness.funcApply, Complex.ofReal_inv]
   rfl
 
 /-- **Finite-Dimensional Modular Automorphism KMS Theorem (`modular_automorphism_satisfies_kms`):**
@@ -1444,7 +1456,8 @@ theorem matrix_bisognano_wichmann_unruh_kms {n : Type*} [Fintype n] [DecidableEq
         matrixFlow (modularGenerator (posSpectralWitnessOfPosDef hρ))
           (((unruhTemperature a : ℝ) : ℂ) * z) := by
     intro z
-    ext x
+    apply LinearMap.ext
+    intro x
     change NormedSpace.exp ((Complex.I * z) • H_boost) * x *
         NormedSpace.exp (-(Complex.I * z) • H_boost) =
       NormedSpace.exp ((Complex.I * (((unruhTemperature a : ℝ) : ℂ) * z)) •
@@ -1496,16 +1509,24 @@ noncomputable def rindlerUnruhGibbsState (a : ℝ) : DensityState (Fin 2) :=
   let β : ℝ := rindlerInverseTemp a
   let w0 : ℝ := 1 / (1 + Real.exp (-β))
   let w1 : ℝ := Real.exp (-β) / (1 + Real.exp (-β))
+  let d : Fin 2 → ℝ := fun i => if i = 0 then w0 else w1
   have hden : 0 < 1 + Real.exp (-β) := by positivity [Real.exp_pos (-β)]
-  { mat := Matrix.diagonal (fun i : Fin 2 => if i = 0 then (w0 : ℂ) else (w1 : ℂ))
+  { mat := Matrix.diagonal (fun i : Fin 2 => (d i : ℂ))
     psd := IsPosSemidef.diagonal fun i => by
       fin_cases i
-      · simp [w0]; positivity
-      · simp [w1]; positivity
+      · change 0 ≤ (if (0 : Fin 2) = 0 then w0 else w1)
+        rw [if_pos rfl]
+        dsimp only [w0]
+        positivity
+      · change 0 ≤ (if (1 : Fin 2) = 0 then w0 else w1)
+        rw [if_neg (by decide)]
+        dsimp only [w1]
+        positivity
     trace_one := by
       rw [Matrix.trace_diagonal, Fin.sum_univ_two]
-      simp only [Fin.isValue, ↓reduceIte, Fin.one_eq_zero_iff, OfNat.one_ne_zero]
-      rw [← Complex.ofReal_add]
+      have h0 : d 0 = w0 := if_pos rfl
+      have h1 : d 1 = w1 := if_neg (by decide)
+      rw [h0, h1, ← Complex.ofReal_add]
       have hsum : w0 + w1 = 1 := by
         dsimp only [w0, w1]
         have hne : 1 + Real.exp (-β) ≠ 0 := hden.ne'
@@ -1540,14 +1561,25 @@ theorem qubit_rindler_unruh_kms_witness (a : ℝ) (ha : 0 < a) :
     ext i
     fin_cases i
     · simp [d]
-    · simp only [d, Fin.isValue, Fin.one_eq_zero_iff, OfNat.one_ne_zero, ↓reduceIte,
-        Complex.ofReal_one, mul_one, ← Complex.ofReal_neg, ← Complex.ofReal_exp]
+    · change Complex.exp ((-β : ℂ) * ((if (1 : Fin 2) = 0 then (0 : ℝ) else 1 : ℝ) : ℂ)) =
+        if (1 : Fin 2) = 0 then (1 : ℂ) else (Real.exp (-β) : ℂ)
+      rw [if_neg (by decide), if_neg (by decide), Complex.ofReal_one, mul_one,
+        ← Complex.ofReal_neg, ← Complex.ofReal_exp]
   have hρ_eq : (rindlerUnruhGibbsState a).mat =
       ((1 / Z : ℝ) : ℂ) • NormedSpace.exp ((-β : ℂ) • qubitRindlerBoostGen) := by
     rw [hexp_eval, hExpDiag]
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      (simp [rindlerUnruhGibbsState, β, Z]; try ring)
+    by_cases hij : i = j
+    · subst hij
+      simp only [rindlerUnruhGibbsState, Matrix.diagonal_apply_eq, Matrix.smul_apply, smul_eq_mul]
+      fin_cases i
+      · rw [if_pos (by decide), if_pos (by decide)]
+        simp [β, Z]
+      · rw [if_neg (by decide), if_neg (by decide), ← Complex.ofReal_mul]
+        congr 1
+        dsimp only [β, Z]
+        ring
+    · simp only [rindlerUnruhGibbsState, Matrix.smul_apply, Matrix.diagonal_apply_ne _ hij, smul_zero]
   have hcomm_b : Commute ((-β : ℂ) • qubitRindlerBoostGen)
       ((Complex.I * (t : ℂ)) • qubitRindlerBoostGen) :=
     (Commute.refl _).smul_left _ |>.smul_right _
@@ -1647,8 +1679,10 @@ theorem unruh_shift_countermodel_wall_misaligned_boost (a : ℝ) (ha : 0 < a) :
       congr 1
       ext i
       fin_cases i
-      · simp [Pi.coe_exp, NormedSpace.exp_zero]
-      · simp [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_exp, Complex.ofReal_neg]
+      · rw [Pi.coe_exp, Pi.smul_apply, smul_eq_mul, if_pos (by decide), if_pos (by decide),
+          mul_zero, NormedSpace.exp_zero]
+      · rw [Pi.coe_exp, Pi.smul_apply, smul_eq_mul, if_neg (by decide), if_neg (by decide),
+          mul_one, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_neg, ← Complex.ofReal_exp]
     have hexpR : NormedSpace.exp (-(Complex.I * (Complex.I * (β : ℂ))) • qubitRindlerBoostGen) =
         Matrix.diagonal (fun i : Fin 2 => if i = 0 then (1 : ℂ) else (Real.exp β : ℂ)) := by
       have hsc : -(Complex.I * (Complex.I * (β : ℂ))) = (β : ℂ) := by
@@ -1658,13 +1692,15 @@ theorem unruh_shift_countermodel_wall_misaligned_boost (a : ℝ) (ha : 0 < a) :
       congr 1
       ext i
       fin_cases i
-      · simp [Pi.coe_exp, NormedSpace.exp_zero]
-      · simp [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_exp]
+      · rw [Pi.coe_exp, Pi.smul_apply, smul_eq_mul, if_pos (by decide), if_pos (by decide),
+          mul_zero, NormedSpace.exp_zero]
+      · rw [Pi.coe_exp, Pi.smul_apply, smul_eq_mul, if_neg (by decide), if_neg (by decide),
+          mul_one, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_exp]
     change NormedSpace.exp ((Complex.I * (Complex.I * (β : ℂ))) • qubitRindlerBoostGen) * E10 *
         NormedSpace.exp (-(Complex.I * (Complex.I * (β : ℂ))) • qubitRindlerBoostGen) = _
     rw [hexpL, hexpR]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [E10, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [E10, Matrix.mul_apply, Fin.sum_univ_two, β]
   rw [hFlow0, hFlowI] at hSpec
   have hLHS : ω_split (E01 * (((Real.exp (-(rindlerInverseTemp a)) : ℝ) : ℂ) • E10)) =
       (((1 / 2 : ℝ) * Real.exp (-(rindlerInverseTemp a)) : ℝ) : ℂ) := by
@@ -1693,7 +1729,7 @@ theorem unruh_shift_countermodel_wall_misaligned_boost (a : ℝ) (ha : 0 < a) :
   have hRe : (1 / 2 : ℝ) * Real.exp (-(rindlerInverseTemp a)) = (1 / 2 : ℝ) :=
     Complex.ofReal_inj.mp hSpec
   have hExp1 : Real.exp (-(rindlerInverseTemp a)) = 1 := by linarith
-  have hNeg0 : -(rindlerInverseTemp a) = 0 := Real.exp_eq_one_iff.mp hExp1
+  rw [Real.exp_eq_one_iff] at hExp1
   have hPos : 0 < rindlerInverseTemp a := div_pos (by positivity [Real.pi_pos]) ha
   linarith
 

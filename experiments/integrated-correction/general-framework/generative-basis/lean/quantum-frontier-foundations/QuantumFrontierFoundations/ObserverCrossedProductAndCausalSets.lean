@@ -75,6 +75,7 @@ section CrossedProductRegularization
 
 noncomputable section
 
+set_option genSizeOfSpec false in
 /-- Unregularized modular scaling system without an internal observer clock: a scaling symmetry
 `scale c` shifts modular weights exponentially by `exp (-c)` around a positive observable `a₀`. -/
 structure NoObserverScalingModel where
@@ -200,6 +201,7 @@ def dressedObservable {s : Type*} [Fintype s] [DecidableEq s]
     {H_mod : Matrix s s ℂ} (w : SpectralWitness H_mod) (p : ℝ) (A : Matrix s s ℂ) : Matrix s s ℂ :=
   modularDressingUnitary w p * A * (modularDressingUnitary w p)ᴴ
 
+set_option genSizeOfSpec false in
 /-- Observer-coupled crossed-product algebra `A ⋊_σ ℝ` over a finite-dimensional matter slice `s`:
 couples a matter density state `ρMat` and modular Hamiltonian `H_mod` with a bounded-below
 observer clock `H_obs ≥ qMin`, finite clock wavepacket contribution `clockTerm`, and additive
@@ -255,7 +257,7 @@ theorem renormalizedTrace_unitary_invariant {s : Type*} [Fintype s] [DecidableEq
       _ = (U * (ρ.mat * A) * Uᴴ).trace := by
             rw [hU.1, Matrix.mul_one]
       _ = (Uᴴ * (U * (ρ.mat * A))).trace := by
-            rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
+            rw [Matrix.trace_mul_comm]
       _ = (ρ.mat * A).trace := by
             rw [← Matrix.mul_assoc, hU.1, Matrix.one_mul]
   rw [htr]
@@ -333,7 +335,6 @@ theorem gsl_monotone_under_horizon_dpi {s e : Type*}
       generalizedEntropy area' G (vonNeumannEnt ρ'Out) := by
   dsimp only
   have hProd := (horizon_crossing_positive_entropy_production U hU ρ ω hE).2
-  dsimp only at hProd
   unfold localEntropyProduction at hProd
   unfold generalizedEntropy
   linarith
@@ -358,11 +359,11 @@ theorem gsl_clausius_exact_production {s e : Type*}
       quantumMutualInfo out + umegakiRelEnt bath ω := by
   dsimp only
   have hEq := (horizon_crossing_positive_entropy_production U hU ρ ω hE).1
-  dsimp only at hEq
   unfold localEntropyProduction at hEq
   unfold generalizedEntropy
   linarith
 
+set_option genSizeOfSpec false in
 /-- Transition data for two crossed-product semiclassical horizon states with observed generalized
 entropy jump `ΔS_gen_obs ≥ 0`. -/
 structure CrossedProductStateData where
@@ -404,8 +405,16 @@ theorem crossed_product_law_holds (d : CrossedProductStateData) (c : ℝ) :
 /-- The crossed-product dynamics law is invariant under changing the additive renormalization
 constant `c : ℝ` (`Becoming.Kernel.Modal.ParamIndep`). -/
 theorem crossed_product_law_paramIndep :
-    ParamIndep CrossedProductDynamicsLaw :=
-  fun d _ c' _ => crossed_product_law_holds d c'
+    ParamIndep CrossedProductDynamicsLaw := by
+  intro d c c' h
+  refine ⟨Real.exp_pos c', ?_, h.2.2⟩
+  unfold typeIIRenormGenEntropy
+  have hc : (generalizedEntropy d.area₂ d.G (d.s₂ + d.clock₂) + c') -
+      (generalizedEntropy d.area₁ d.G (d.s₁ + d.clock₁) + c') =
+      (generalizedEntropy d.area₂ d.G (d.s₂ + d.clock₂) + c) -
+      (generalizedEntropy d.area₁ d.G (d.s₁ + d.clock₁) + c) := by ring
+  rw [hc]
+  exact h.2.1
 
 def canonicalCrossedProductData : CrossedProductStateData where
   area₁ := 0
@@ -517,6 +526,7 @@ theorem countFinAux_eq_zero_of_existsFinAux_false {n : ℕ} :
       rw [he, hp] at h
       exact Bool.noConfusion h
 
+set_option genSizeOfSpec false in
 /-- A finite causal set on `n` elements: an irreflexive, transitive Boolean precedence relation
 `rel i j` representing `i ≺ j` (`0`-axiom `Init`-compatible structure). -/
 structure FiniteCausalSet (n : ℕ) where
@@ -643,7 +653,8 @@ theorem natLtBool_irrefl : ∀ a : ℕ, natLtBool a a = false
 
 theorem natLtBool_trans :
     ∀ a b c : ℕ, natLtBool a b = true → natLtBool b c = true → natLtBool a c = true
-  | _, 0, _, hab, _ => Bool.noConfusion hab
+  | 0, 0, _, hab, _ => Bool.noConfusion hab
+  | _ + 1, 0, _, hab, _ => Bool.noConfusion hab
   | _, _ + 1, 0, _, hbc => Bool.noConfusion hbc
   | 0, _ + 1, _ + 1, _, _ => rfl
   | a + 1, b + 1, c + 1, hab, hbc => natLtBool_trans a b c hab hbc
@@ -720,16 +731,12 @@ theorem diamond4RelNat_trans {a b c : ℕ}
     exact Nat.noConfusion (hb.symm.trans hb0)
   | .inl ⟨_, .inr (.inr hb)⟩, .inl ⟨hb0, _⟩ =>
     exact Nat.noConfusion (hb.symm.trans hb0)
-  | .inl ⟨_, .inr (.inr hb)⟩, .inr ⟨.inl hb1, _⟩ =>
-    exact Nat.noConfusion (hb.symm.trans hb1)
-  | .inl ⟨_, .inr (.inr hb)⟩, .inr ⟨.inr hb2, _⟩ =>
-    exact Nat.noConfusion (hb.symm.trans hb2)
   | .inr ⟨_, hb⟩, .inl ⟨hb0, _⟩ =>
     exact Nat.noConfusion (hb.symm.trans hb0)
   | .inr ⟨_, hb⟩, .inr ⟨.inl hb1, _⟩ =>
-    exact Nat.noConfusion (hb.symm.trans hb1)
+    exact Nat.noConfusion (hb.symm.trans hb1) (fun h => Nat.noConfusion h)
   | .inr ⟨_, hb⟩, .inr ⟨.inr hb2, _⟩ =>
-    exact Nat.noConfusion (hb.symm.trans hb2)
+    exact Nat.noConfusion (hb.symm.trans hb2) (fun h1 => Nat.noConfusion h1 (fun h2 => Nat.noConfusion h2))
 
 /-- Exact 4-element `2D` branching causal diamond `{0=bottom, 1=left, 2=right, 3=top}` (`0` axioms). -/
 def diamond4 : FiniteCausalSet 4 where
