@@ -193,6 +193,7 @@ pub struct FiberCell {
     pub min_cost: ExactRat,
     pub top2_backptrs: [Option<Backptr>; 2],
     pub parse_count: u32,
+    pub parse_count_saturated: bool,
     pub seen_hashes: Vec<u64>,
     pub fate: CompositionFate,
     pub projected_present: bool,
@@ -245,6 +246,15 @@ pub fn hash_unary(rule_id: u16, child_hash: u64) -> u64 {
     h
 }
 
+pub fn hash_unary_cell(rule_id: u16, out_cat: u8, child_cid: u32, child_hash: u64) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    h = fnv1a_step(h, &[0xA1, out_cat]);
+    h = fnv1a_step(h, &rule_id.to_le_bytes());
+    h = fnv1a_step(h, &child_cid.to_le_bytes());
+    h = fnv1a_step(h, &child_hash.to_le_bytes());
+    h
+}
+
 pub fn hash_binary(rule_id: u16, left_hash: u64, right_hash: u64) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
     h = fnv1a_step(h, &[0xB2]);
@@ -252,6 +262,38 @@ pub fn hash_binary(rule_id: u16, left_hash: u64, right_hash: u64) -> u64 {
     h = fnv1a_step(h, &left_hash.to_le_bytes());
     h = fnv1a_step(h, &right_hash.to_le_bytes());
     h
+}
+
+pub fn hash_binary_cell(
+    rule_id: u16,
+    out_cat: u8,
+    lid: u32,
+    left_hash: u64,
+    rid: u32,
+    right_hash: u64,
+) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    h = fnv1a_step(h, &[0xB2, out_cat]);
+    h = fnv1a_step(h, &rule_id.to_le_bytes());
+    h = fnv1a_step(h, &lid.to_le_bytes());
+    h = fnv1a_step(h, &left_hash.to_le_bytes());
+    h = fnv1a_step(h, &rid.to_le_bytes());
+    h = fnv1a_step(h, &right_hash.to_le_bytes());
+    h
+}
+
+pub const fn sat_add_u32(a: u32, b: u32) -> (u32, bool) {
+    match a.checked_add(b) {
+        Some(v) => (v, false),
+        None => (u32::MAX, true),
+    }
+}
+
+pub const fn sat_mul_u32(a: u32, b: u32) -> (u32, bool) {
+    match a.checked_mul(b) {
+        Some(v) => (v, false),
+        None => (u32::MAX, true),
+    }
 }
 
 fn stratum_u8(s: Stratum) -> u8 {
@@ -280,6 +322,7 @@ pub struct CellInsertParams {
     pub sig: QuotientSig,
     pub bp: Backptr,
     pub combo_count: u32,
+    pub parse_count_saturated: bool,
     pub fate: CompositionFate,
     pub projected_present: bool,
     pub severed_present: bool,
@@ -317,11 +360,12 @@ impl Chart {
         if let Some(cid) = existing_id {
             let cell = &mut self.cells[cid as usize];
             if cell.seen_hashes.contains(&p.bp.ast_hash) {
-                // AST-hash deduplication: keep lowest cost without bumping parse_count
-                if p.bp.cost < cell.min_cost {
-                    cell.min_cost = p.bp.cost;
-                    cell.top2_backptrs[0] = Some(p.bp);
+                // AST-hash deduplication: keep lowest cost per hash without bumping parse_count
+                update_top2(&mut cell.top2_backptrs, p.bp);
+                if let Some(b0) = cell.top2_backptrs[0] {
+                    cell.min_cost = b0.cost;
                 }
+                cell.parse_count_saturated |= p.parse_count_saturated;
                 return Ok(cid);
             }
 
@@ -338,7 +382,9 @@ impl Chart {
 
             let cell = &mut self.cells[cid as usize];
             cell.seen_hashes.push(p.bp.ast_hash);
-            cell.parse_count = cell.parse_count.saturating_add(p.combo_count.max(1));
+            let (sum, add_sat) = sat_add_u32(cell.parse_count, p.combo_count.max(1));
+            cell.parse_count = sum;
+            cell.parse_count_saturated |= p.parse_count_saturated || add_sat;
             cell.has_open_locus |= p.has_open_locus;
             cell.projected_present |= p.projected_present;
             cell.severed_present |= p.severed_present;
@@ -378,6 +424,7 @@ impl Chart {
             min_cost: p.bp.cost,
             top2_backptrs: [Some(p.bp), None],
             parse_count: p.combo_count.max(1),
+            parse_count_saturated: p.parse_count_saturated,
             seen_hashes: vec![p.bp.ast_hash],
             fate: if p.has_open_locus {
                 CompositionFate::OpenLocus
@@ -407,17 +454,17 @@ impl Chart {
 
 fn update_top2(slots: &mut [Option<Backptr>; 2], cand: Backptr) {
     let mut items: Vec<Backptr> = Vec::with_capacity(3);
-    if let Some(a) = slots[0] {
-        if a.ast_hash != cand.ast_hash {
-            items.push(a);
+    let mut merged_cand = cand;
+    for slot in slots.iter().flatten() {
+        if slot.ast_hash == cand.ast_hash {
+            if slot.cost < merged_cand.cost {
+                merged_cand = *slot;
+            }
+        } else {
+            items.push(*slot);
         }
     }
-    if let Some(b) = slots[1] {
-        if b.ast_hash != cand.ast_hash {
-            items.push(b);
-        }
-    }
-    items.push(cand);
+    items.push(merged_cand);
     items.sort_by(|x, y| x.cost.cmp(&y.cost).then(x.ast_hash.cmp(&y.ast_hash)));
     slots[0] = items.first().copied();
     slots[1] = items.get(1).copied();
@@ -638,6 +685,7 @@ fn insert_lexical_edge(chart: &mut Chart, edge: &LatticeEdge) -> Result<(), Budg
             ast_hash,
         },
         combo_count: 1,
+        parse_count_saturated: false,
         fate,
         projected_present: meta.triggers_projected,
         severed_present: meta.idiom_drift,
@@ -667,7 +715,7 @@ fn try_unary_lift(chart: &mut Chart, cid: u32, total_len: u16) -> Result<(), Bud
         return Ok(());
     };
     let child_hash = c.top2_backptrs[0].map(|b| b.ast_hash).unwrap_or(0);
-    let ast_hash = hash_unary(rule_id, child_hash);
+    let ast_hash = hash_unary_cell(rule_id, CatTag::Clause as u8, cid, child_hash);
     let cost = c
         .min_cost
         .checked_add(ExactRat::new(Sign::Pos, 1, 2).unwrap_or_else(|_| ExactRat::one()))
@@ -691,6 +739,7 @@ fn try_unary_lift(chart: &mut Chart, cid: u32, total_len: u16) -> Result<(), Bud
             ast_hash,
         },
         combo_count: c.parse_count,
+        parse_count_saturated: c.parse_count_saturated,
         fate: c.fate,
         projected_present: c.projected_present,
         severed_present: c.severed_present,
@@ -757,7 +806,7 @@ fn combine_cells(
 
     let l_hash = l.top2_backptrs[0].map(|b| b.ast_hash).unwrap_or(0);
     let r_hash = r.top2_backptrs[0].map(|b| b.ast_hash).unwrap_or(0);
-    let ast_hash = hash_binary(rule_id, l_hash, r_hash);
+    let ast_hash = hash_binary_cell(rule_id, out_cat as u8, lid, l_hash, rid, r_hash);
 
     let cost = l
         .min_cost
@@ -765,7 +814,8 @@ fn combine_cells(
         .and_then(|c| c.checked_add(extra_cost))
         .unwrap_or(l.min_cost);
 
-    let combo_count = l.parse_count.saturating_mul(r.parse_count).max(1);
+    let (combo_count, mul_sat) = sat_mul_u32(l.parse_count.max(1), r.parse_count.max(1));
+    let parse_count_saturated = l.parse_count_saturated || r.parse_count_saturated || mul_sat;
     let sig = make_sig(out_cat, taint.stratum, fate, role_mask, neg_parity);
 
     let is_conj = matches!(rule_id, rule_ids::PRED_CONJ_RHS | rule_ids::CONJ_CLAUSE)
@@ -782,6 +832,7 @@ fn combine_cells(
             ast_hash,
         },
         combo_count,
+        parse_count_saturated,
         fate,
         projected_present,
         severed_present,
@@ -795,18 +846,21 @@ fn combine_cells(
     Ok(())
 }
 
-fn cell_text_hint(chart: &Chart, cid: u32) -> String {
+fn cell_text_hint(chart: &Chart, cid: u32, depth: usize) -> String {
+    if depth > 64 {
+        return String::new();
+    }
     let cell = &chart.cells[cid as usize];
     if let Some(ref m) = cell.leaf_meta {
         return m.glyph.clone();
     }
     if let Some(bp) = cell.top2_backptrs[0] {
         if bp.right_cell == u32::MAX && bp.left_cell != u32::MAX {
-            return cell_text_hint(chart, bp.left_cell);
+            return cell_text_hint(chart, bp.left_cell, depth + 1);
         }
         if bp.left_cell != u32::MAX && bp.right_cell != u32::MAX {
-            let lt = cell_text_hint(chart, bp.left_cell);
-            let rt = cell_text_hint(chart, bp.right_cell);
+            let lt = cell_text_hint(chart, bp.left_cell, depth + 1);
+            let rt = cell_text_hint(chart, bp.right_cell, depth + 1);
             return format!("{lt}{rt}");
         }
     }
@@ -1010,7 +1064,7 @@ fn apply_binary_rules(
         )?;
     }
     if lc == CatTag::Mod && r_is_gaiguan {
-        let tgt = cell_text_hint(chart, lid);
+        let tgt = cell_text_hint(chart, lid, 0);
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::YI_CARRIER_GAIBI, CatTag::Pred,
             8, false, qtr, true, Some(&tgt),
@@ -1046,7 +1100,7 @@ fn apply_binary_rules(
 
     // 4. Guard 1 Relational Quotient (`只看`, `仅指`, `偏取`, `独观`) + Target (`Carrier` / `OpenChunk`)
     if lc == CatTag::Quot && matches!(rc, CatTag::Carrier | CatTag::OpenChunk) {
-        let tgt = cell_text_hint(chart, rid);
+        let tgt = cell_text_hint(chart, rid, 0);
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::QUOT_TARGET, CatTag::Pred,
             10, false, qtr, true, Some(&tgt),

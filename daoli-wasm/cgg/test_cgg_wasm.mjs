@@ -578,4 +578,84 @@ assert.equal(r14S3.kernel_verified, false);
 assert.equal(r14S3.theorems, undefined);
 assert.equal(r14S3.lean4, undefined);
 
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..9 + E2/E4/E5/F5 + Op14 hardened passed)`);
+// Op 14 Thm 3 locus-sensitivity swap + tampered goal_sha256 rejection in WASM
+const r14DistLocus = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  claim_non_disturbance: false,
+  couplings: [{ observer: 'obs', observed: 'unrelated', fiber_map: [['open', true]], disturbance: [['drift', '1/4']] }],
+});
+assert.equal(r14DistLocus.ok, true);
+const r14SwappedLocus = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  claim_non_disturbance: false,
+  couplings: [{ observer: 'obs', observed: 'tgt', fiber_map: [['open', true]], disturbance: [['drift', '1/4']] }],
+  goal_dcert: r14DistLocus.goal_dcert,
+});
+assert.equal(r14SwappedLocus.ok, false);
+assert.equal(r14SwappedLocus.status, 'KERNEL_REJECTED');
+assert.equal(r14SwappedLocus.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14BadSha = callOp(14, { ...op14Base, emit_goal_dcert: false, goal_sha256: '0'.repeat(64) });
+assert.equal(r14BadSha.ok, false);
+assert.equal(r14BadSha.status, 'KERNEL_REJECTED');
+assert.equal(r14BadSha.error.code, 'E-CERT-ROOT-MISMATCH');
+
+// Op 15 Hardening (Consultation #3 P0/P1 triggers inside WASM: <50ms, 0 traps)
+for (const [label, text] of [
+  ['sent_2000', '甲。'.repeat(2000)],
+  ['sent_10900', '甲。'.repeat(10900)],
+  ['clause_2000', '甲'.repeat(2000)],
+  ['neg_130', '不'.repeat(130) + '观'],
+  ['neg_70', '不'.repeat(70) + '观'],
+]) {
+  const t0 = performance.now();
+  const r = callOp(15, { text });
+  const elapsedMs = performance.now() - t0;
+  assert.ok(elapsedMs < 50, `Op 15 ${label} took ${elapsedMs.toFixed(2)}ms (must be < 50ms)`);
+  assert.equal(r.ok, false, `Op 15 ${label} expected ok=false: ${JSON.stringify(r)}`);
+  assert.equal(r.status, 'UNDECIDED_BUDGET_OVERFLOW', `Op 15 ${label}`);
+  assert.equal(r.kernel_verified, false);
+  assert.ok(!JSON.stringify(r).includes('"label":"..."'), `Op 15 ${label} must not emit "..." carrier`);
+}
+
+const r15Sent64 = callOp(15, { text: '甲。'.repeat(64) });
+assert.equal(r15Sent64.ok, true);
+assert.equal(r15Sent64.status, 'KERNEL_ADMISSIBLE');
+assert.equal(r15Sent64.parse_count_saturated, false);
+
+const r15AmbigDef = callOp(15, { text: '甲者，非甲观乙与彼也' });
+assert.equal(r15AmbigDef.ok, true);
+assert.equal(r15AmbigDef.status, 'AMBIGUOUS_MULTI_PARSE');
+assert.equal(r15AmbigDef.ambiguous_multi_parse, true);
+assert.ok(r15AmbigDef.parse_count >= 2);
+
+const r15OrElse = callOp(15, { text: '若甲观乙与彼，则开，否则闭' });
+assert.equal(r15OrElse.status, 'AMBIGUOUS_MULTI_PARSE');
+assert.equal(r15OrElse.ambiguous_multi_parse, true);
+assert.ok(r15OrElse.parse_count >= 2);
+
+for (const src of ['鲲者，甲也', '不以鲲喜，不以己悲']) {
+  const r = callOp(15, { text: src });
+  assert.equal(r.status, 'UNDECIDED_UNMAPPED_YET', src);
+  assert.equal(r.fate, 'OPEN_LOCUS', src);
+  assert.equal(r.has_open_locus, true, src);
+  assert.equal(r.kernel_admissible, false, src);
+  assert.ok(r.unmapped_glyphs.includes('鲲'), `${src}: ${JSON.stringify(r.unmapped_glyphs)}`);
+}
+
+const r15DangOpen = callOp(15, { text: '当鲲不' });
+assert.equal(r15DangOpen.ok, false);
+assert.equal(r15DangOpen.status, 'REJECTED_FW2');
+assert.equal(r15DangOpen.has_open_locus, true);
+assert.equal(r15DangOpen.kernel_admissible, false);
+assert.ok(r15DangOpen.unmapped_glyphs.includes('鲲'));
+
+const r15Proj = callOp(15, { text: '系统只看分数' });
+assert.equal(r15Proj.projected_triggered, true);
+assert.equal(r15Proj.fate, 'PROJECTED');
+assert.equal(r15Proj.parse_count_saturated, false);
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..15 + E2/E4/E5/F5 + Op14/Op15 hardened passed)`);

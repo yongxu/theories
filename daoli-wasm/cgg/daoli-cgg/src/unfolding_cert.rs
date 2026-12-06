@@ -246,6 +246,8 @@ struct ParsedBundle {
     theorem_targets: Vec<String>,
     caller_goal_dcert: Option<Vec<u8>>,
     caller_goal_dcerts: BTreeMap<String, Vec<u8>>,
+    caller_goal_sha256: Option<String>,
+    caller_goal_sha256s: BTreeMap<String, String>,
     loci: Vec<ParsedLocus>,
     couplings: Vec<ParsedCoupling>,
     step: ParsedStep,
@@ -304,9 +306,19 @@ fn decode_dcert_value(v: &Value, path: &str) -> Result<Vec<u8>, Diagnostic> {
 fn parse_caller_goals(
     root: &Value,
     bundle: &Value,
-) -> Result<(Option<Vec<u8>>, BTreeMap<String, Vec<u8>>), Diagnostic> {
+) -> Result<
+    (
+        Option<Vec<u8>>,
+        BTreeMap<String, Vec<u8>>,
+        Option<String>,
+        BTreeMap<String, String>,
+    ),
+    Diagnostic,
+> {
     let mut flat: Option<Vec<u8>> = None;
     let mut by_thm: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    let mut flat_sha: Option<String> = None;
+    let mut sha_by_thm: BTreeMap<String, String> = BTreeMap::new();
 
     for (src_name, container) in [("bundle", bundle), ("root", root)] {
         if let Some(v) = container.get("goal_dcert") {
@@ -347,8 +359,51 @@ fn parse_caller_goals(
                 }
             }
         }
+        if let Some(v) = container.get("goal_sha256") {
+            match v {
+                Value::Null => {}
+                Value::String(s) => {
+                    flat_sha = Some(s.to_ascii_lowercase());
+                }
+                Value::Object(map) => {
+                    for (k, val) in map {
+                        if !matches!(val, Value::Null) {
+                            let s = val.as_str().ok_or_else(|| {
+                                syntax(format!("`{src_name}.goal_sha256.{k}` must be a string"))
+                            })?;
+                            sha_by_thm.insert(k.clone(), s.to_ascii_lowercase());
+                        }
+                    }
+                }
+                _ => {
+                    return Err(syntax(format!(
+                        "`{src_name}.goal_sha256` must be a sha256 hex string or object"
+                    )));
+                }
+            }
+        }
+        if let Some(v) = container.get("goal_sha256s") {
+            match v {
+                Value::Null => {}
+                Value::Object(map) => {
+                    for (k, val) in map {
+                        if !matches!(val, Value::Null) {
+                            let s = val.as_str().ok_or_else(|| {
+                                syntax(format!("`{src_name}.goal_sha256s.{k}` must be a string"))
+                            })?;
+                            sha_by_thm.insert(k.clone(), s.to_ascii_lowercase());
+                        }
+                    }
+                }
+                _ => {
+                    return Err(syntax(format!(
+                        "`{src_name}.goal_sha256s` must be a JSON object mapping theorem names to sha256 hex strings"
+                    )));
+                }
+            }
+        }
     }
-    Ok((flat, by_thm))
+    Ok((flat, by_thm, flat_sha, sha_by_thm))
 }
 
 fn parse_kv_pairs_or_object(
@@ -403,7 +458,8 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         || is_true(bundle.get("emit_goal_dcert"))
         || is_true(root.get("include_goal_dcert"))
         || is_true(bundle.get("include_goal_dcert"));
-    let (caller_goal_dcert, caller_goal_dcerts) = parse_caller_goals(root, bundle)?;
+    let (caller_goal_dcert, caller_goal_dcerts, caller_goal_sha256, caller_goal_sha256s) =
+        parse_caller_goals(root, bundle)?;
     check_schema_version(bundle)?;
 
     let stratum = bundle
@@ -811,6 +867,8 @@ fn parse_bundle(root: &Value) -> Result<ParsedBundle, Diagnostic> {
         theorem_targets,
         caller_goal_dcert,
         caller_goal_dcerts,
+        caller_goal_sha256,
+        caller_goal_sha256s,
         loci,
         couplings,
         step,
@@ -2034,7 +2092,7 @@ fn build_goal_conditional_non_disturbance(
 
     let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
     let ctor_refs: Vec<&str> = ctor_labels.iter().map(|s| s.as_str()).collect();
-    let (ulocus_id, ulocus_ctors, _) = kb.add_enum("ULocus", &ctor_refs);
+    let (ulocus_id, ulocus_ctors, ulocus_rec_id) = kb.add_enum("ULocus", &ctor_refs);
 
     let (state_id, state_ctors, state_rec_id) = kb.add_enum("ObsState", &["s0", "s_obs"]);
     let s0_id = state_ctors[0];
@@ -2067,6 +2125,26 @@ fn build_goal_conditional_non_disturbance(
         lam(KRole::Domain, c(state_id), c(s_obs_id)),
     );
 
+    let dist_branch = apps(
+        c_lvls(h.ubool_rec_id, vec![Level::one()]),
+        &[
+            lam(KRole::Domain, c(h.ubool_id), c(val_id)),
+            c(val_perturbed),
+            c(val_clean),
+            Term::Var(2),
+        ],
+    );
+    let mut obs_locus_args = vec![lam(KRole::Domain, c(ulocus_id), c(val_id))];
+    for i in 0..n {
+        if i == spec.dist_tgt_idx {
+            obs_locus_args.push(dist_branch.clone());
+        } else {
+            obs_locus_args.push(c(val_clean));
+        }
+    }
+    obs_locus_args.push(Term::Var(1));
+    let obs_locus_case = apps(c_lvls(ulocus_rec_id, vec![Level::one()]), &obs_locus_args);
+
     let intrinsic_at_id = kb.add_def(
         "intrinsicAt",
         arrow(c(h.ubool_id), arrow(c(ulocus_id), arrow(c(state_id), c(val_id)))),
@@ -2084,15 +2162,7 @@ fn build_goal_conditional_non_disturbance(
                         &[
                             lam(KRole::Domain, c(state_id), c(val_id)),
                             c(val_clean),
-                            apps(
-                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
-                                &[
-                                    lam(KRole::Domain, c(h.ubool_id), c(val_id)),
-                                    c(val_perturbed),
-                                    c(val_clean),
-                                    Term::Var(2),
-                                ],
-                            ),
+                            obs_locus_case,
                             Term::Var(0),
                         ],
                     ),
@@ -2444,25 +2514,47 @@ pub fn build_independent_goal_bundle(
     }
 }
 
-fn resolve_goal_bytes<'a>(
-    bundle: &'a ParsedBundle,
+struct GoalCheckPlan {
+    independent_bytes: Vec<u8>,
+    caller_bytes: Option<Vec<u8>>,
+    caller_sha256: Option<String>,
+    goal_origin: &'static str,
+}
+
+fn resolve_goal_bytes(
+    bundle: &ParsedBundle,
     raw_val: &Value,
     thm_kind: Op14TheoremKind,
-) -> Result<(Vec<u8>, &'static str), Diagnostic> {
-    if let Some(bytes) = bundle.caller_goal_dcerts.get(thm_kind.as_str()) {
-        return Ok((bytes.clone(), "caller"));
-    }
-    if let Some(bytes) = &bundle.caller_goal_dcert {
-        return Ok((bytes.clone(), "caller"));
-    }
-    Ok((
-        build_independent_goal_bundle(raw_val, thm_kind)?,
-        "independent_situation_json",
-    ))
+) -> Result<GoalCheckPlan, Diagnostic> {
+    let independent_bytes = build_independent_goal_bundle(raw_val, thm_kind)?;
+    let caller_bytes = bundle
+        .caller_goal_dcerts
+        .get(thm_kind.as_str())
+        .cloned()
+        .or_else(|| bundle.caller_goal_dcert.clone());
+    let caller_sha256 = bundle
+        .caller_goal_sha256s
+        .get(thm_kind.as_str())
+        .cloned()
+        .or_else(|| bundle.caller_goal_sha256.clone());
+    let goal_origin = if caller_bytes.is_some() {
+        "caller"
+    } else {
+        "independent_situation_json"
+    };
+    Ok(GoalCheckPlan {
+        independent_bytes,
+        caller_bytes,
+        caller_sha256,
+        goal_origin,
+    })
 }
 
 // ---------------------------------------------------------------------------
 // Theorem 1: `thm_unfolding_step`
+// Rule 1 calibration: proves the boolean `preCheck` gate (`PreHold` and
+// `StepWitness` transport via `CGGEq.rec` when `preconditions_hold = true`,
+// or `PreHold -> Empty` when `false`); internal verb effects stay in JSON/IR.
 // ---------------------------------------------------------------------------
 
 enum StepOutcome {
@@ -2640,16 +2732,14 @@ fn build_unfolding_step_cert(bundle: &ParsedBundle) -> Result<(&'static str, Vec
 
 fn prove_unfolding_step(bundle: &ParsedBundle, raw_val: &Value) -> Result<StepOutcome, VerifyErr> {
     let (branch, cert_bytes) = build_unfolding_step_cert(bundle)?;
-    let (goal_bytes, goal_origin) =
-        resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::UnfoldingStep)?;
+    let goal_plan = resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::UnfoldingStep)?;
     let vt = verify_cert_against_goal_bytes(
         "thm_unfolding_step",
         branch,
         "Becoming.Kernel.Modal",
         bundle.stratum,
         cert_bytes,
-        &goal_bytes,
-        goal_origin,
+        &goal_plan,
         bundle.emit_goal_dcert,
         bundle.export_lean,
     )?;
@@ -2666,19 +2756,52 @@ fn verify_cert_against_goal_bytes(
     becoming_anchor: &str,
     stratum: Stratum,
     cert_bytes: Vec<u8>,
-    goal_bytes: &[u8],
-    goal_origin: &'static str,
+    goal_plan: &GoalCheckPlan,
     emit_goal_dcert: bool,
     export_lean: bool,
 ) -> Result<VerifiedTheorem, VerifyErr> {
-    let mut budget = KernelBudget::default();
-    let (verified, env) =
-        verify_dcert_against_goal_bundle(&cert_bytes, goal_bytes, &mut budget).map_err(|e| {
-            VerifyErr::KernelRejected(Diagnostic::err(
-                e.code(),
-                format!("kernel verification failed for `{name}`: {e:?}"),
-            ))
-        })?;
+    // Always verify against the independently lowered goal (`GOAL_ROOT_ID = 10_000`)
+    // so caller-supplied goals can never weaken vocabulary or statement checks.
+    let mut indep_budget = KernelBudget::default();
+    let (verified, env) = verify_dcert_against_goal_bundle(
+        &cert_bytes,
+        &goal_plan.independent_bytes,
+        &mut indep_budget,
+    )
+    .map_err(|e| {
+        VerifyErr::KernelRejected(Diagnostic::err(
+            e.code(),
+            format!("kernel verification failed for `{name}` (independent goal): {e:?}"),
+        ))
+    })?;
+
+    let indep_sha256 = hex_bytes(&Sha256::digest(&goal_plan.independent_bytes));
+
+    let goal_sha256 = if let Some(ref caller_bytes) = goal_plan.caller_bytes {
+        let mut caller_budget = KernelBudget::default();
+        verify_dcert_against_goal_bundle(&cert_bytes, caller_bytes, &mut caller_budget).map_err(
+            |e| {
+                VerifyErr::KernelRejected(Diagnostic::err(
+                    e.code(),
+                    format!("kernel verification failed for `{name}` (caller goal): {e:?}"),
+                ))
+            },
+        )?;
+        hex_bytes(&Sha256::digest(caller_bytes))
+    } else {
+        indep_sha256.clone()
+    };
+
+    if let Some(ref expected_sha) = goal_plan.caller_sha256 {
+        if expected_sha != &indep_sha256 || expected_sha != &goal_sha256 {
+            return Err(VerifyErr::KernelRejected(Diagnostic::err(
+                "E-CERT-ROOT-MISMATCH",
+                format!(
+                    "caller goal_sha256 `{expected_sha}` mismatches independent goal `{indep_sha256}` for `{name}`"
+                ),
+            )));
+        }
+    }
 
     let effective_export = stratum == Stratum::S1 && export_lean;
     let lean4 = if effective_export {
@@ -2691,7 +2814,6 @@ fn verify_cert_against_goal_bytes(
     } else {
         None
     };
-    let goal_sha256 = hex_bytes(&Sha256::digest(goal_bytes));
 
     Ok(VerifiedTheorem {
         name: String::from(name),
@@ -2701,9 +2823,9 @@ fn verify_cert_against_goal_bytes(
         dcert_len: cert_bytes.len(),
         sha256: hex_bytes(&verified.sha256),
         goal_sha256,
-        goal_origin,
+        goal_origin: goal_plan.goal_origin,
         goal_dcert: if emit_goal_dcert {
-            Some(goal_bytes.to_vec())
+            Some(goal_plan.independent_bytes.clone())
         } else {
             None
         },
@@ -3583,7 +3705,7 @@ fn prove_uncoupled_invariance(
     match build_uncoupled_invariance_cert(bundle)? {
         InvarianceBuild::RejectedCoupled(msg) => Ok(InvarianceOutcome::RejectedCoupled(msg)),
         InvarianceBuild::Cert(cert_bytes) => {
-            let (goal_bytes, goal_origin) =
+            let goal_plan =
                 resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::UncoupledInvariance)?;
             let vt = verify_cert_against_goal_bytes(
                 "thm_uncoupled_invariance",
@@ -3591,8 +3713,7 @@ fn prove_uncoupled_invariance(
                 "OperationalSpace",
                 bundle.stratum,
                 cert_bytes,
-                &goal_bytes,
-                goal_origin,
+                &goal_plan,
                 bundle.emit_goal_dcert,
                 bundle.export_lean,
             )?;
@@ -3633,7 +3754,7 @@ fn build_conditional_non_disturbance_cert(
 
     let ctor_labels: Vec<String> = (0..n).map(|i| format!("L_{i}")).collect();
     let ctor_refs: Vec<&str> = ctor_labels.iter().map(|s| s.as_str()).collect();
-    let (ulocus_id, ulocus_ctors, _) = kb.add_enum("ULocus", &ctor_refs);
+    let (ulocus_id, ulocus_ctors, ulocus_rec_id) = kb.add_enum("ULocus", &ctor_refs);
 
     let (state_id, state_ctors, state_rec_id) = kb.add_enum("ObsState", &["s0", "s_obs"]);
     let s0_id = state_ctors[0];
@@ -3667,6 +3788,26 @@ fn build_conditional_non_disturbance_cert(
         lam(KRole::Domain, c(state_id), c(s_obs_id)),
     );
 
+    let dist_branch = apps(
+        c_lvls(h.ubool_rec_id, vec![Level::one()]),
+        &[
+            lam(KRole::Domain, c(h.ubool_id), c(val_id)),
+            c(val_perturbed),
+            c(val_clean),
+            Term::Var(2),
+        ],
+    );
+    let mut obs_locus_args = vec![lam(KRole::Domain, c(ulocus_id), c(val_id))];
+    for i in 0..n {
+        if i == tgt_idx {
+            obs_locus_args.push(dist_branch.clone());
+        } else {
+            obs_locus_args.push(c(val_clean));
+        }
+    }
+    obs_locus_args.push(Term::Var(1));
+    let obs_locus_case = apps(c_lvls(ulocus_rec_id, vec![Level::one()]), &obs_locus_args);
+
     let intrinsic_at_id = kb.add_def(
         "intrinsicAt",
         arrow(c(h.ubool_id), arrow(c(ulocus_id), arrow(c(state_id), c(val_id)))),
@@ -3684,15 +3825,7 @@ fn build_conditional_non_disturbance_cert(
                         &[
                             lam(KRole::Domain, c(state_id), c(val_id)),
                             c(val_clean),
-                            apps(
-                                c_lvls(h.ubool_rec_id, vec![Level::one()]),
-                                &[
-                                    lam(KRole::Domain, c(h.ubool_id), c(val_id)),
-                                    c(val_perturbed),
-                                    c(val_clean),
-                                    Term::Var(2),
-                                ],
-                            ),
+                            obs_locus_case,
                             Term::Var(0),
                         ],
                     ),
@@ -3840,7 +3973,7 @@ fn prove_conditional_non_disturbance(
 ) -> Result<DisturbanceOutcome, VerifyErr> {
     let has_disturbance = bundle.couplings.iter().any(|c| c.has_disturbance);
     let (branch, cert_bytes) = build_conditional_non_disturbance_cert(bundle)?;
-    let (goal_bytes, goal_origin) =
+    let goal_plan =
         resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::ConditionalNonDisturbance)?;
     let vt = verify_cert_against_goal_bytes(
         "thm_conditional_non_disturbance",
@@ -3848,8 +3981,7 @@ fn prove_conditional_non_disturbance(
         "OperationalSpace",
         bundle.stratum,
         cert_bytes,
-        &goal_bytes,
-        goal_origin,
+        &goal_plan,
         bundle.emit_goal_dcert,
         bundle.export_lean,
     )?;
@@ -3861,7 +3993,10 @@ fn prove_conditional_non_disturbance(
 }
 
 // ---------------------------------------------------------------------------
-// Theorem 4: `thm_open_future_or_capture` (`QNode.rec` finite termination)
+// Theorem 4: `thm_open_future_or_capture` (`QNode.rec` finite graph disjunction)
+// Rule 1 calibration: the kernel goal type is `Or OpenFuture Capture` over
+// the finite `QNode`/`Trans`/`Viable` graph; `open_future_branch` in the JSON
+// response records which disjunct (`Or.inl` vs `Or.inr`) was constructed.
 // ---------------------------------------------------------------------------
 
 enum TrajectoryOutcome {
@@ -4853,7 +4988,7 @@ fn prove_open_future_or_capture(
             becoming_anchor,
             cert_bytes,
         } => {
-            let (goal_bytes, goal_origin) =
+            let goal_plan =
                 resolve_goal_bytes(bundle, raw_val, Op14TheoremKind::OpenFutureOrCapture)?;
             let vt = verify_cert_against_goal_bytes(
                 "thm_open_future_or_capture",
@@ -4861,8 +4996,7 @@ fn prove_open_future_or_capture(
                 becoming_anchor,
                 bundle.stratum,
                 cert_bytes,
-                &goal_bytes,
-                goal_origin,
+                &goal_plan,
                 bundle.emit_goal_dcert,
                 bundle.export_lean,
             )?;

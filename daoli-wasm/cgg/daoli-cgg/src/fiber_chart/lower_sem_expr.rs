@@ -15,8 +15,10 @@ use alloc::vec::Vec;
 use crate::ir::{CombinatorSymbol, Diagnostic, Stratum};
 use crate::json::Value;
 
-use super::chart::{fnv1a_step, rule_ids, Chart};
+use super::chart::{fnv1a_step, rule_ids, BudgetOverflow, Chart};
 use super::lex::{CompositionFate, ExactRat};
+
+pub const MAX_AST_DEPTH: usize = 64;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SemNode {
@@ -257,21 +259,32 @@ fn find_branch_target(chart: &Chart, cid: u32, depth: usize) -> Option<u32> {
     None
 }
 
-/// Materialize up to 2 distinct `SemNode` parses from a root `FiberCell`.
-pub fn materialize_top2(chart: &Chart, root_cid: u32) -> Vec<SemNode> {
-    let first = reconstruct_cell(chart, root_cid, None, 0);
+/// Materialize up to 2 distinct `(SemNode, cost)` parses from a root `FiberCell`.
+pub fn materialize_top2(chart: &Chart, root_cid: u32) -> Result<Vec<(SemNode, ExactRat)>, BudgetOverflow> {
+    let first = reconstruct_cell(chart, root_cid, None, 0)?;
     let cell = &chart.cells[root_cid as usize];
+    let first_cost = cell.min_cost;
     if cell.parse_count < 2 {
-        return vec![first];
+        return Ok(vec![(first, first_cost)]);
     }
     let branch_target = find_branch_target(chart, root_cid, 0);
     if let Some(target_cid) = branch_target {
-        let second = reconstruct_cell(chart, root_cid, Some(target_cid), 0);
+        let second = reconstruct_cell(chart, root_cid, Some(target_cid), 0)?;
         if second.structural_hash() != first.structural_hash() {
-            return vec![first, second];
+            let target_cell = &chart.cells[target_cid as usize];
+            let second_cost = match (target_cell.top2_backptrs[0], target_cell.top2_backptrs[1]) {
+                (Some(b0), Some(b1)) => b1
+                    .cost
+                    .checked_sub(b0.cost)
+                    .ok()
+                    .and_then(|delta| first_cost.checked_add(delta).ok())
+                    .unwrap_or(first_cost),
+                _ => first_cost,
+            };
+            return Ok(vec![(first, first_cost), (second, second_cost)]);
         }
     }
-    vec![first]
+    Ok(vec![(first, first_cost)])
 }
 
 fn reconstruct_cell(
@@ -279,11 +292,15 @@ fn reconstruct_cell(
     cid: u32,
     use_second_at: Option<u32>,
     depth: usize,
-) -> SemNode {
-    if depth > 128 {
-        return make_carrier_node("...", Stratum::S1);
-    }
+) -> Result<SemNode, BudgetOverflow> {
     let cell = &chart.cells[cid as usize];
+    if depth > MAX_AST_DEPTH {
+        return Err(BudgetOverflow {
+            span: cell.span,
+            states_seen: depth,
+            limit: MAX_AST_DEPTH,
+        });
+    }
     if let Some(ref m) = cell.leaf_meta {
         let mut offers = BTreeSet::new();
         if let Some(oid) = m.offer_id {
@@ -358,7 +375,7 @@ fn reconstruct_cell(
                     sub_nodes.push(make_carrier_node(s, Stratum::S1));
                 }
             }
-            return SemNode {
+            return Ok(SemNode {
                 operator_kind: String::from("AND"),
                 cgg_kind: String::from("Meet"),
                 label: m.glyph.clone(),
@@ -379,13 +396,13 @@ fn reconstruct_cell(
                 extra_meta: vec![(String::from("contains_unmapped"), Value::Bool(true))],
                 args: sub_nodes,
                 roles: Vec::new(),
-            };
+            });
         }
         if m.glyph == "不高兴" {
             let mut inner_happy = make_carrier_node("高兴", Stratum::S1);
             inner_happy.idiom_drift = true;
             inner_happy.fate = CompositionFate::Severed;
-            return SemNode {
+            return Ok(SemNode {
                 operator_kind: String::from("NOT"),
                 cgg_kind: String::from("Not"),
                 label: String::from("不高兴"),
@@ -406,9 +423,9 @@ fn reconstruct_cell(
                 extra_meta: Vec::new(),
                 args: vec![inner_happy],
                 roles: Vec::new(),
-            };
+            });
         }
-        return inner;
+        return Ok(inner);
     }
 
     let bp = if use_second_at == Some(cid) {
@@ -417,17 +434,17 @@ fn reconstruct_cell(
         cell.top2_backptrs[0]
     };
     let Some(bp) = bp else {
-        return make_carrier_node("", cell.taint.stratum);
+        return Ok(make_carrier_node("", cell.taint.stratum));
     };
 
     if bp.right_cell == u32::MAX && bp.left_cell != u32::MAX {
         return reconstruct_cell(chart, bp.left_cell, use_second_at, depth + 1);
     }
 
-    let left = reconstruct_cell(chart, bp.left_cell, use_second_at, depth + 1);
-    let right = reconstruct_cell(chart, bp.right_cell, use_second_at, depth + 1);
+    let left = reconstruct_cell(chart, bp.left_cell, use_second_at, depth + 1)?;
+    let right = reconstruct_cell(chart, bp.right_cell, use_second_at, depth + 1)?;
 
-    combine_sem_nodes(bp.rule_id, left, right)
+    Ok(combine_sem_nodes(bp.rule_id, left, right))
 }
 
 fn attach_put_body(mut left: SemNode, right: SemNode) -> SemNode {

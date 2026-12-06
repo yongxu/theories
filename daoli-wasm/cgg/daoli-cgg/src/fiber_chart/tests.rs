@@ -385,6 +385,7 @@ fn sppf_budget_overflow_past_256_states_emits_explicit_undecided_never_prunes() 
                 ast_hash: hash_leaf(&format!("s{i}"), 0, (0, 2)),
             },
             combo_count: 1,
+            parse_count_saturated: false,
             fate: CompositionFate::Intact,
             projected_present: false,
             severed_present: false,
@@ -410,6 +411,7 @@ fn sppf_budget_overflow_past_256_states_emits_explicit_undecided_never_prunes() 
                 ast_hash: hash_leaf("s256", 0, (0, 2)),
             },
             combo_count: 1,
+            parse_count_saturated: false,
             fate: CompositionFate::Intact,
             projected_present: false,
             severed_present: false,
@@ -430,7 +432,7 @@ fn sppf_budget_overflow_past_256_states_emits_explicit_undecided_never_prunes() 
         ("text", Value::from("研究生命的起源")),
         ("max_states_per_span", Value::number(2)),
     ]));
-    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(false));
     assert_eq!(resp.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
     assert_eq!(resp.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
     assert!(resp.get("budget_overflow").is_some());
@@ -476,6 +478,7 @@ fn same_quotient_sig_tie_ambiguity_preserves_top2_and_emits_ambiguous_multi_pars
                     ast_hash: h,
                 },
                 combo_count: 1,
+                parse_count_saturated: false,
                 fate: CompositionFate::Intact,
                 projected_present: false,
                 severed_present: false,
@@ -578,4 +581,230 @@ fn op15_emitted_wire_verifies_via_op12_and_lowers_to_op14() {
     let r14_open = ir_open.verify_via_op14();
     assert_eq!(r14_open.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{r14_open:?}");
     assert_eq!(r14_open.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+}
+
+#[test]
+fn consultation3_budget_caps_balanced_fold_and_ast_depth_never_trap_or_emit_ellipsis() {
+    // 1. Sentence caps: 64 passes balanced fold; 65, 2000, 10900 return clean UNDECIDED_BUDGET_OVERFLOW (< 50ms).
+    let s64 = "甲。".repeat(64);
+    let t64 = Instant::now();
+    let r64 = op15(&Value::object(&[("text", Value::from(s64.as_str()))]));
+    assert!(t64.elapsed().as_millis() < 200);
+    assert_eq!(r64.get("ok").and_then(|v| v.as_bool()), Some(true), "{r64:?}");
+    assert_eq!(r64.str("status"), Some("KERNEL_ADMISSIBLE"));
+    assert_eq!(r64.get("parse_count_saturated").and_then(|v| v.as_bool()), Some(false));
+
+    for count in [65usize, 2000, 10900] {
+        let s = "甲。".repeat(count);
+        let t0 = Instant::now();
+        let r = op15(&Value::object(&[("text", Value::from(s.as_str()))]));
+        assert!(t0.elapsed().as_millis() < 50, "count={count} took {:?}", t0.elapsed());
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(false), "count={count}: {r:?}");
+        assert_eq!(r.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
+        assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(false));
+    }
+
+    // 2. Single-clause token cap (`MAX_CLAUSE_TOKENS = 128`): `"甲" * 2000` and `"不" * 130 + "观"`.
+    let long_clause = "甲".repeat(2000);
+    let t_long = Instant::now();
+    let r_long = op15(&Value::object(&[("text", Value::from(long_clause.as_str()))]));
+    assert!(t_long.elapsed().as_millis() < 50);
+    assert_eq!(r_long.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_long:?}");
+    assert_eq!(r_long.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
+
+    let neg130 = format!("{}观", "不".repeat(130));
+    let r_neg130 = op15(&Value::object(&[("text", Value::from(neg130.as_str()))]));
+    assert_eq!(r_neg130.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_neg130:?}");
+    assert_eq!(r_neg130.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
+    assert!(!json::stringify(&r_neg130).contains("\"label\":\"...\""));
+
+    // 3. `reconstruct_cell` MAX_AST_DEPTH = 64 trigger (70 tokens <= 128, but AST depth > 64 -> BudgetOverflow, no "...").
+    let neg70 = format!("{}观", "不".repeat(70));
+    let r_neg70 = op15(&Value::object(&[("text", Value::from(neg70.as_str()))]));
+    assert_eq!(r_neg70.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_neg70:?}");
+    assert_eq!(r_neg70.str("status"), Some("UNDECIDED_BUDGET_OVERFLOW"));
+    assert!(!json::stringify(&r_neg70).contains("\"label\":\"...\""));
+}
+
+#[test]
+fn consultation3_ambiguity_rule2_def_huwen_and_bare_dang_preserve_fates_and_unknowns() {
+    // 1. `甲者，非甲观乙与彼也` -> AMBIGUOUS_MULTI_PARSE (`parse_count >= 2`).
+    let r_ambig = op15(&Value::object(&[("text", Value::from("甲者，非甲观乙与彼也"))]));
+    assert_eq!(r_ambig.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ambig:?}");
+    assert_eq!(r_ambig.str("status"), Some("AMBIGUOUS_MULTI_PARSE"));
+    assert_eq!(r_ambig.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true));
+    assert!(r_ambig.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0) >= 2);
+
+    // 2. `否则` propagates constituent `parse_count` instead of hardcoding 1.
+    let r_else = op15(&Value::object(&[("text", Value::from("若甲观乙与彼，则开，否则闭"))]));
+    assert_eq!(r_else.str("status"), Some("AMBIGUOUS_MULTI_PARSE"), "{r_else:?}");
+    assert_eq!(r_else.get("ambiguous_multi_parse").and_then(|v| v.as_bool()), Some(true));
+    assert!(r_else.get("parse_count").and_then(|v| v.as_u64()).unwrap_or(0) >= 2);
+
+    // 3. `鲲者，甲也` & `不以鲲喜，不以己悲` -> OPEN_LOCUS, `"鲲"` in unmapped_glyphs, kernel_admissible: false.
+    for src in ["鲲者，甲也", "不以鲲喜，不以己悲"] {
+        let r = op15(&Value::object(&[("text", Value::from(src))]));
+        assert_eq!(r.str("status"), Some("UNDECIDED_UNMAPPED_YET"), "{src}: {r:?}");
+        assert_eq!(r.str("fate"), Some("OPEN_LOCUS"), "{src}: {r:?}");
+        assert_eq!(r.get("has_open_locus").and_then(|v| v.as_bool()), Some(true), "{src}");
+        assert_eq!(r.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false), "{src}");
+        assert!(contains_unmapped(&r, "鲲"), "{src}: {r:?}");
+    }
+
+    // 4. Bare `当` with unknown `"当鲲不"` -> REJECTED_FW2 preserving `has_open_locus: true`, `"鲲"`.
+    let r_dang = op15(&Value::object(&[("text", Value::from("当鲲不"))]));
+    assert_eq!(r_dang.get("ok").and_then(|v| v.as_bool()), Some(false), "{r_dang:?}");
+    assert_eq!(r_dang.str("status"), Some("REJECTED_FW2"));
+    assert_eq!(r_dang.get("has_open_locus").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_dang.get("kernel_admissible").and_then(|v| v.as_bool()), Some(false));
+    assert!(contains_unmapped(&r_dang, "鲲"));
+}
+
+#[test]
+fn consultation3_multi_root_merge_saturation_hash_injectivity_and_update_top2() {
+    // 1. Multi-root merge & `parse_count_saturated` in `compile_plain_clause` / `Chart`:
+    let sig_closed = QuotientSig {
+        cat_tag: CatTag::Clause as u8,
+        stratum: 0,
+        fate_class: 0,
+        head_role_mask: 3,
+        neg_parity: 0,
+    };
+    let sig_open = QuotientSig {
+        cat_tag: CatTag::OpenChunk as u8,
+        stratum: 0,
+        fate_class: 3,
+        head_role_mask: 0,
+        neg_parity: 0,
+    };
+    let mut chart = Chart::new(MAX_STATES_PER_SPAN);
+    let h1 = hash_binary(10, 111, 222);
+    let h2 = hash_binary(11, 333, 444);
+    chart
+        .insert(CellInsertParams {
+            span: (0, 2),
+            sig: sig_closed,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 33,
+                cost: ExactRat::one(),
+                ast_hash: h1,
+            },
+            combo_count: 2,
+            parse_count_saturated: false,
+            fate: CompositionFate::Intact,
+            projected_present: false,
+            severed_present: false,
+            has_open_locus: false,
+            is_conj: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: Vec::new(),
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        })
+        .unwrap();
+    // Insert lower-cost duplicate of h2 after h2 is in slot 1: must NOT duplicate h2 or evict h1!
+    chart
+        .insert(CellInsertParams {
+            span: (0, 2),
+            sig: sig_closed,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 33,
+                cost: ExactRat::from_i64(3),
+                ast_hash: h2,
+            },
+            combo_count: u32::MAX - 1,
+            parse_count_saturated: false,
+            fate: CompositionFate::Intact,
+            projected_present: false,
+            severed_present: false,
+            has_open_locus: false,
+            is_conj: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: Vec::new(),
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        })
+        .unwrap();
+    chart
+        .insert(CellInsertParams {
+            span: (0, 2),
+            sig: sig_closed,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 33,
+                cost: ExactRat::zero(),
+                ast_hash: h2,
+            },
+            combo_count: 1,
+            parse_count_saturated: false,
+            fate: CompositionFate::Intact,
+            projected_present: false,
+            severed_present: false,
+            has_open_locus: false,
+            is_conj: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: Vec::new(),
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        })
+        .unwrap();
+    let cid = chart.cells_in_span((0, 2))[0];
+    let cell = &chart.cells[cid as usize];
+    assert_eq!(cell.parse_count, u32::MAX);
+    assert!(cell.parse_count_saturated, "2 + (u32::MAX - 1) must latch parse_count_saturated");
+    assert_eq!(cell.min_cost, ExactRat::zero());
+    assert_eq!(cell.top2_backptrs[0].unwrap().ast_hash, h2);
+    assert_eq!(cell.top2_backptrs[1].unwrap().ast_hash, h1);
+    assert_ne!(cell.top2_backptrs[0].unwrap().ast_hash, cell.top2_backptrs[1].unwrap().ast_hash);
+
+    // Insert a higher-cost open root cell in the same span: multi-root merge must preserve it.
+    chart
+        .insert(CellInsertParams {
+            span: (0, 2),
+            sig: sig_open,
+            bp: Backptr {
+                split_k: 1,
+                left_cell: u32::MAX,
+                right_cell: u32::MAX,
+                rule_id: 60,
+                cost: ExactRat::from_i64(5),
+                ast_hash: hash_leaf("鲲", 6, (0, 2)),
+            },
+            combo_count: 1,
+            parse_count_saturated: false,
+            fate: CompositionFate::OpenLocus,
+            projected_present: true,
+            severed_present: false,
+            has_open_locus: true,
+            is_conj: false,
+            taint: CellTaint::clean_s1(),
+            unmapped_glyphs: alloc::vec![String::from("鲲")],
+            blindness_obligations: Vec::new(),
+            leaf_meta: None,
+        })
+        .unwrap();
+    assert_eq!(chart.cells_in_span((0, 2)).len(), 2);
+
+    // 2. AstHash injectivity across distinct out_cat / child CellIds with same rule_id.
+    let ha = super::chart::hash_binary_cell(10, CatTag::Pred as u8, 1, 100, 2, 200);
+    let hb = super::chart::hash_binary_cell(10, CatTag::CompareRhs as u8, 1, 100, 2, 200);
+    let hc = super::chart::hash_binary_cell(10, CatTag::Pred as u8, 3, 100, 2, 200);
+    assert_ne!(ha, hb);
+    assert_ne!(ha, hc);
+    assert_ne!(hb, hc);
+
+    // 3. End-to-end multi-root differential fate preservation (`只看` PROJECTED root vs cheaper non-PROJECTED root):
+    // In `甲只看甲` or `如观甲` (`roots` has multiple cells at `(0, n)`), fate flags & parse_count sum across all roots.
+    let r_multi = op15(&Value::object(&[("text", Value::from("系统只看分数"))]));
+    assert_eq!(r_multi.get("projected_triggered").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(r_multi.str("fate"), Some("PROJECTED"));
+    assert_eq!(r_multi.get("parse_count_saturated").and_then(|v| v.as_bool()), Some(false));
 }

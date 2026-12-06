@@ -797,3 +797,249 @@ fn op14_independent_goal_swapped_tamper_and_non_vacuity_rejections() {
     assert!(s3_resp.get("theorems").is_none());
     assert!(s3_resp.get("lean4").is_none());
 }
+
+#[test]
+fn op14_thm3_locus_sensitivity_and_caller_goal_cannot_downgrade_independent_check() {
+    use daoli_kernel::{is_def_eq_with_ctx, whnf_with_ctx, Totality};
+
+    // 1. Thm 3 locus sensitivity: `tgt` (L_0) perturbs under disturbance while `unrelated` (L_1) stays `val_clean`.
+    let dist_bundle = json::parse(
+        r#"{
+            "schema_version": "cgg-wall3-v1",
+            "stratum": "S1",
+            "claim_non_disturbance": false,
+            "theorem_targets": ["thm_conditional_non_disturbance"],
+            "loci": [{"id": "tgt"}, {"id": "unrelated"}],
+            "couplings": [
+                {"observer": "obs", "observed": "tgt", "disturbance": [["delta", "1/2"]]}
+            ]
+        }"#,
+    )
+    .unwrap();
+    let (cert_bytes, goal_bytes) =
+        prove_theorem_dcert(&dist_bundle, Op14TheoremKind::ConditionalNonDisturbance).unwrap();
+    let (_, env) =
+        verify_dcert_against_goal_bundle(&cert_bytes, &goal_bytes, &mut KernelBudget::default())
+            .expect("disturbed bundle must verify");
+
+    let (bundle, _) = decode_dcert(&cert_bytes, &mut KernelBudget::default()).unwrap();
+    let decl_id = |needle: &str| -> u32 {
+        bundle
+            .decls
+            .iter()
+            .find_map(|d| match d {
+                DeclInput::Inductive(ind) if ind.name == needle => Some(ind.id),
+                DeclInput::Inductive(ind) => {
+                    ind.ctors.iter().find(|c| c.name == needle).map(|c| c.id)
+                }
+                DeclInput::Def { id, name, .. } if name == needle => Some(*id),
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("missing decl {needle}"))
+    };
+
+    let l_tgt = Term::Const(decl_id("ULocus.L_0"), Box::new([]), Box::new([]));
+    let l_other = Term::Const(decl_id("ULocus.L_1"), Box::new([]), Box::new([]));
+    let s0 = Term::Const(decl_id("ObsState.s0"), Box::new([]), Box::new([]));
+    let obs_step = Term::Const(decl_id("observeStep"), Box::new([]), Box::new([]));
+    let intrinsic = Term::Const(decl_id("intrinsic"), Box::new([]), Box::new([]));
+    let val_id = decl_id("IntrinsicVal");
+    let val_clean_id = decl_id("IntrinsicVal.val_clean");
+    let val_perturbed_id = decl_id("IntrinsicVal.val_perturbed");
+    let cgg_eq_id = decl_id("CGGEq");
+    let cgg_eq_refl_id = decl_id("CGGEq.refl");
+
+    let s_obs = Term::App(Box::new(obs_step), Box::new(s0.clone()));
+    let intrinsic_tgt_post = Term::App(
+        Box::new(Term::App(Box::new(intrinsic.clone()), Box::new(l_tgt.clone()))),
+        Box::new(s_obs.clone()),
+    );
+    let intrinsic_tgt_pre = Term::App(
+        Box::new(Term::App(Box::new(intrinsic.clone()), Box::new(l_tgt))),
+        Box::new(s0.clone()),
+    );
+    let intrinsic_other_post = Term::App(
+        Box::new(Term::App(Box::new(intrinsic.clone()), Box::new(l_other.clone()))),
+        Box::new(s_obs),
+    );
+    let intrinsic_other_pre = Term::App(
+        Box::new(Term::App(Box::new(intrinsic), Box::new(l_other))),
+        Box::new(s0),
+    );
+
+    let whnf_tgt_post = whnf_with_ctx(&env, &[], &intrinsic_tgt_post, &mut KernelBudget::default()).unwrap();
+    let whnf_other_post = whnf_with_ctx(&env, &[], &intrinsic_other_post, &mut KernelBudget::default()).unwrap();
+    assert_eq!(
+        whnf_tgt_post,
+        Term::Const(val_perturbed_id, Box::new([]), Box::new([])),
+        "disturbed target locus must reduce to val_perturbed"
+    );
+    assert_eq!(
+        whnf_other_post,
+        Term::Const(val_clean_id, Box::new([]), Box::new([])),
+        "non-target locus must remain val_clean even under disturbance"
+    );
+    assert!(
+        is_def_eq_with_ctx(
+            &env,
+            &mut Vec::new(),
+            &intrinsic_other_post,
+            &intrinsic_other_pre,
+            &mut KernelBudget::default(),
+        )
+        .unwrap()
+    );
+    assert!(
+        !is_def_eq_with_ctx(
+            &env,
+            &mut Vec::new(),
+            &intrinsic_tgt_post,
+            &intrinsic_tgt_pre,
+            &mut KernelBudget::default(),
+        )
+        .unwrap()
+    );
+
+    // Proving `intrinsic L_1 (observeStep s0) = intrinsic L_1 s0` by `refl val_clean` typechecks in `daoli-kernel`,
+    // whereas attempting the same on `L_0` (`tgt`) fails with `TypeMismatch`.
+    let make_eq_goal_and_cert = |lhs: Term, rhs: Term| -> (Vec<u8>, Vec<u8>) {
+        let eq_ty = Term::App(
+            Box::new(Term::App(
+                Box::new(Term::App(
+                    Box::new(Term::Const(cgg_eq_id, Box::new([Level::one()]), Box::new([]))),
+                    Box::new(Term::Const(val_id, Box::new([]), Box::new([]))),
+                )),
+                Box::new(lhs),
+            )),
+            Box::new(rhs),
+        );
+        let refl_proof = Term::App(
+            Box::new(Term::App(
+                Box::new(Term::Const(cgg_eq_refl_id, Box::new([Level::one()]), Box::new([]))),
+                Box::new(Term::Const(val_id, Box::new([]), Box::new([]))),
+            )),
+            Box::new(Term::Const(val_clean_id, Box::new([]), Box::new([]))),
+        );
+        let mut cert_b = bundle.clone();
+        let mut goal_b = bundle.clone();
+        goal_b.root_id = 10_000;
+        for d in &mut cert_b.decls {
+            if let DeclInput::Thm { id, ty, proof, .. } = d {
+                if *id == cert_b.root_id {
+                    *ty = eq_ty.clone();
+                    *proof = refl_proof.clone();
+                }
+            }
+        }
+        goal_b.decls.retain(|d| !matches!(d, DeclInput::Thm { id, .. } if *id == bundle.root_id));
+        goal_b.decls.push(DeclInput::Thm {
+            id: 10_000,
+            name: String::from("thm_other_invariant"),
+            level_params: 0,
+            eff_params: 0,
+            declared_eff: TaintEffect::clean_s1(),
+            totality: Totality::Total,
+            ty: eq_ty,
+            proof: Term::prop(),
+            level_constraints: Vec::new(),
+        });
+        (
+            encode_dcert(&cert_b, &mut KernelBudget::default()).unwrap(),
+            encode_dcert(&goal_b, &mut KernelBudget::default()).unwrap(),
+        )
+    };
+
+    let (other_cert, other_goal) = make_eq_goal_and_cert(intrinsic_other_post, intrinsic_other_pre);
+    verify_dcert_against_goal_bundle(&other_cert, &other_goal, &mut KernelBudget::default())
+        .expect("non-target locus invariance must typecheck in kernel");
+    let (tgt_cert, tgt_goal) = make_eq_goal_and_cert(intrinsic_tgt_post, intrinsic_tgt_pre);
+    assert_eq!(
+        verify_dcert_against_goal_bundle(&tgt_cert, &tgt_goal, &mut KernelBudget::default())
+            .unwrap_err(),
+        KernelError::TypeMismatch,
+        "target locus cannot pretend to be invariant under disturbance"
+    );
+
+    // Changing which locus is disturbed changes the goal theorem and fails swap check.
+    let mut dist_other_bundle = dist_bundle.clone();
+    dist_other_bundle.insert(
+        "couplings",
+        json::parse(r#"[{"observer":"obs","observed":"unrelated","disturbance":[["delta","1/2"]]}]"#)
+            .unwrap(),
+    );
+    let other_loc_goal =
+        build_independent_goal_bundle(&dist_other_bundle, Op14TheoremKind::ConditionalNonDisturbance)
+            .unwrap();
+    let mut swapped_loc_req = dist_bundle;
+    swapped_loc_req.insert(
+        "goal_dcert",
+        Value::Array(other_loc_goal.iter().map(|&b| Value::number(b as usize)).collect()),
+    );
+    let swapped_loc_resp = op14(&swapped_loc_req);
+    assert_eq!(swapped_loc_resp.str("status"), Some("KERNEL_REJECTED"), "{swapped_loc_resp:?}");
+    assert_eq!(err_codes(&swapped_loc_resp), vec![String::from("E-CERT-ROOT-MISMATCH")]);
+
+    // 2. Weak caller `goal_dcert` / bad `goal_sha256` can never downgrade independent goal check (`GOAL_ROOT_ID = 10_000`).
+    let base = base_bundle_json();
+    let mut emit_req = base.clone();
+    emit_req.insert("emit_goal_dcert", Value::Bool(true));
+    let emitted = op14(&emit_req);
+    let emitted_sha = emitted.str("goal_sha256").unwrap();
+
+    // Weak caller `goal_dcert` (just UnitProp at GOAL_ROOT_ID = 10_000) -> rejected!
+    let (mut weak_goal_b, _) = decode_dcert(&goal_bytes, &mut KernelBudget::default()).unwrap();
+    let unit_prop_id = weak_goal_b
+        .decls
+        .iter()
+        .find_map(|d| match d {
+            DeclInput::Inductive(ind) if ind.name == "UnitProp" => Some(ind.id),
+            _ => None,
+        })
+        .unwrap();
+    for d in &mut weak_goal_b.decls {
+        if let DeclInput::Thm { id, ty, .. } = d {
+            if *id == weak_goal_b.root_id {
+                *ty = Term::Const(unit_prop_id, Box::new([]), Box::new([]));
+            }
+        }
+    }
+    let weak_goal_bytes = encode_dcert(&weak_goal_b, &mut KernelBudget::default()).unwrap();
+    let mut weak_req = base.clone();
+    weak_req.insert(
+        "theorem_targets",
+        Value::Array(vec![Value::from("thm_conditional_non_disturbance")]),
+    );
+    weak_req.insert(
+        "goal_dcert",
+        Value::Array(weak_goal_bytes.iter().map(|&b| Value::number(b as usize)).collect()),
+    );
+    let weak_resp = op14(&weak_req);
+    assert_eq!(weak_resp.get("ok").and_then(|v| v.as_bool()), Some(false), "{weak_resp:?}");
+    assert_eq!(weak_resp.str("status"), Some("KERNEL_REJECTED"));
+    assert_eq!(err_codes(&weak_resp), vec![String::from("E-CERT-ROOT-MISMATCH")]);
+
+    // Tampered `goal_sha256` -> rejected!
+    let mut bad_sha_req = base.clone();
+    bad_sha_req.insert("goal_sha256", Value::from("0".repeat(64)));
+    let bad_sha_resp = op14(&bad_sha_req);
+    assert_eq!(bad_sha_resp.get("ok").and_then(|v| v.as_bool()), Some(false), "{bad_sha_resp:?}");
+    assert_eq!(bad_sha_resp.str("status"), Some("KERNEL_REJECTED"));
+    assert_eq!(err_codes(&bad_sha_resp), vec![String::from("E-CERT-ROOT-MISMATCH")]);
+
+    // Valid caller `goal_dcerts` + matching `goal_sha256` -> verified cleanly via BOTH independent + caller checks!
+    let thms = emitted.get("theorems").and_then(|v| v.as_array()).unwrap();
+    let mut goal_map = Value::object(&[]);
+    let mut sha_map = Value::object(&[]);
+    for thm in thms {
+        let name = thm.str("name").unwrap();
+        goal_map.insert(name, thm.get("goal_dcert").unwrap().clone());
+        sha_map.insert(name, thm.get("goal_sha256").unwrap().clone());
+    }
+    let mut ok_req = base;
+    ok_req.insert("goal_dcerts", goal_map);
+    ok_req.insert("goal_sha256s", sha_map);
+    let ok_resp = op14(&ok_req);
+    assert_eq!(ok_resp.str("status"), Some("FINITE_MODEL_PROPERTY_PROVED"), "{ok_resp:?}");
+    assert_eq!(ok_resp.str("goal_origin"), Some("caller"));
+    assert_eq!(ok_resp.str("goal_sha256"), Some(emitted_sha));
+}
