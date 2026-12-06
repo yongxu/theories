@@ -7,14 +7,14 @@
   "periphery_manifest_module_count": 128,
   "becoming_dir_total_lean_files": 611,
   "totals": {
-    "censused_lean_modules": 99,
-    "wall3_internal_modules": 83,
+    "censused_lean_modules": 100,
+    "wall3_internal_modules": 84,
     "wall3_external_modules": 14,
     "wall4_boundary_modules": 2,
-    "total_type_constructors": 336,
-    "total_relations_and_operators": 2543,
-    "total_theorems": 4381,
-    "dependency_edges": 965,
+    "total_type_constructors": 341,
+    "total_relations_and_operators": 2552,
+    "total_theorems": 4392,
+    "dependency_edges": 969,
     "duplicate_clusters": 5,
     "daoli_wasm_crates": 14
   },
@@ -104,13 +104,13 @@
       "src_dir": "compiler-target",
       "layer": "L1-L3-constructive",
       "read_only": false,
-      "censused_modules": 6,
-      "wall3_internal_modules": 2,
+      "censused_modules": 7,
+      "wall3_internal_modules": 3,
       "wall3_external_modules": 4,
       "wall4_boundary_modules": 0,
-      "type_constructors": 13,
-      "relations_and_operators": 95,
-      "theorems": 17
+      "type_constructors": 18,
+      "relations_and_operators": 104,
+      "theorems": 28
     },
     {
       "package": "DaoliUCIC",
@@ -444,7 +444,7 @@
     },
     "wall3_internal_decidable_core": {
       "symbol": "可判定墙内 (0-ax Init Decidable Core)",
-      "module_count": 83,
+      "module_count": 84,
       "modules": [
         "Becoming",
         "Becoming.ClosedCapture",
@@ -481,6 +481,7 @@
         "CharacterPolymorphism.Core",
         "CompilerTarget",
         "CompilerTarget.Way",
+        "DaoliDSL.Object",
         "DaoliGrammar",
         "DaoliGrammar.Alignment.AlignmentPathologies",
         "DaoliGrammar.Alignment.Core",
@@ -1605,13 +1606,13 @@
           "daoli-spec"
         ],
         "src_files": 18,
-        "src_bytes": 1027646,
+        "src_bytes": 1087869,
         "file_sha256": {
           "daoli-wasm/cgg/daoli-cgg/src/checker.rs": "e87a8f8e27619ff385d690b5cf90764df6bd1a2bc99b671e2b160a6e045a9525",
           "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/chart.rs": "796c423023ac1f1a37cd1adb02f317c4aa4ab7d281df8967ed52578d92cfddc6",
           "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/lex.rs": "e387b6287454358dd623630c389bc2f9fce22c56b993fae78741dfbb3967423a",
           "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/lower_sem_expr.rs": "dd4e94d4404b41cf4d5e557c47313a863eaf12dfa227601992ffcaae86328f92",
-          "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/lower_unfolding.rs": "85f2ce8e8fc74850622d9b1bbbac1002590dd7d3e1972fd4bf60a93029a9ef67",
+          "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/lower_unfolding.rs": "87f8a9a2b13092c4a3e622aacf7d48a6ca49c26bdbd80c11e598004440fac137",
           "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/mod.rs": "385245d7ab7c19e18e5e1814a3f36dd5edc0929e3faf61ded93c11cecd1707b4",
           "daoli-wasm/cgg/daoli-cgg/src/fiber_chart/tests.rs": "bb847ce7172c7535cbafc8131681584fe3b1bebb434f1f6d22c422866fb818bf",
           "daoli-wasm/cgg/daoli-cgg/src/field_smt.rs": "c4978bc2e34f073f57219601edbbbba9808149c3cf8e39c502ed9f74f1ed602e",
@@ -1622,8 +1623,8 @@
           "daoli-wasm/cgg/daoli-cgg/src/pragmatics.rs": "1618fdf688c8c1f94aed659d4d3dce9b014e8bb483bd3733c0ba1da52f48f07c",
           "daoli-wasm/cgg/daoli-cgg/src/prc2_bridge.rs": "d993671a7fb8d6635676ba38bc256548c738413fe671b3414e3b2417fde8bed5",
           "daoli-wasm/cgg/daoli-cgg/src/surface.rs": "55b375d4beac0d585e27248088bea7c4d42950e1b5133a8422fb6c1bab4753a3",
-          "daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs": "4de81def20d53e7728b7708831e390ebdcde57d566c92b5c0d765138e75f971f",
-          "daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs": "ba30547e2f2d76097d7e240e39a27cdf969aada3cd65bd1030f9bf178ce4109c",
+          "daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs": "69cde51a27bc5991472aaad5b32cccb56ac1d82abcc7bbb93730ea9ffd61c8c7",
+          "daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs": "9ff415b5d215f85030d27e7a4feb9eb436452004c03fe4468a22f0c0cff481f5",
           "daoli-wasm/cgg/daoli-cgg/src/wire_v1.rs": "1e608eb6a3df7c5983036c107f180514605780da9d03255254dfbe89ac5bfbad"
         },
         "pub_enums": {
@@ -19861,15 +19862,186 @@
       }
     },
     {
+      "module": "DaoliDSL.Object",
+      "path": "compiler-target/DaoliDSL/Object.lean",
+      "sha256": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
+      "bytes": 13241,
+      "lines": 271,
+      "imports": [
+        "CompilerTarget",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Glyphs"
+      ],
+      "uses_mathlib_or_periphery": false,
+      "uses_lean_meta": false,
+      "uses_classical_or_noncomputable": false,
+      "sorry_count": 0,
+      "authored_axiom_count": 0,
+      "type_constructors": [
+        {
+          "name": "Daoli.DSL.Object.LossStatus",
+          "short_name": "LossStatus",
+          "kind": "inductive",
+          "private": false,
+          "line": 29,
+          "variants": [
+            "kept",
+            "coarsened",
+            "dropped",
+            "widened"
+          ]
+        },
+        {
+          "name": "Daoli.DSL.Object.BoundaryStratum",
+          "short_name": "BoundaryStratum",
+          "kind": "inductive",
+          "private": false,
+          "line": 37,
+          "variants": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "name": "Daoli.DSL.Object.OpenBoundaryTag",
+          "short_name": "OpenBoundaryTag",
+          "kind": "inductive",
+          "private": false,
+          "line": 42,
+          "variants": [
+            "mapped",
+            "unmappedYet"
+          ]
+        },
+        {
+          "name": "Daoli.DSL.Object.ObservableObject",
+          "short_name": "ObservableObject",
+          "kind": "structure",
+          "private": false,
+          "line": 80,
+          "variants": []
+        },
+        {
+          "name": "Daoli.DSL.Object.StepLedger",
+          "short_name": "StepLedger",
+          "kind": "structure",
+          "private": false,
+          "line": 113,
+          "variants": []
+        }
+      ],
+      "relations_and_operators": [
+        {
+          "name": "Daoli.DSL.Object.LossStatus.isPreserving",
+          "short_name": "LossStatus.isPreserving",
+          "kind": "def",
+          "private": false,
+          "line": 46
+        },
+        {
+          "name": "Daoli.DSL.Object.LossStatus.isBlindnessRisk",
+          "short_name": "LossStatus.isBlindnessRisk",
+          "kind": "def",
+          "private": false,
+          "line": 52
+        },
+        {
+          "name": "Daoli.DSL.Object.BoundaryStratum.toSurfaceStratum",
+          "short_name": "BoundaryStratum.toSurfaceStratum",
+          "kind": "def",
+          "private": false,
+          "line": 58
+        },
+        {
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.hasOpenLocus",
+          "short_name": "OpenBoundaryTag.hasOpenLocus",
+          "kind": "def",
+          "private": false,
+          "line": 71
+        },
+        {
+          "name": "Daoli.DSL.Object.«界体»",
+          "short_name": "«界体»",
+          "kind": "abbrev",
+          "private": false,
+          "line": 91
+        },
+        {
+          "name": "Daoli.DSL.Object.ObservableObject.obsAgree",
+          "short_name": "ObservableObject.obsAgree",
+          "kind": "def",
+          "private": false,
+          "line": 95
+        },
+        {
+          "name": "Daoli.DSL.Object.ObservableObject.reserveSafe",
+          "short_name": "ObservableObject.reserveSafe",
+          "kind": "def",
+          "private": false,
+          "line": 100
+        },
+        {
+          "name": "Daoli.DSL.Object.ObservableObject.uncoupledSubprocess",
+          "short_name": "ObservableObject.uncoupledSubprocess",
+          "kind": "def",
+          "private": false,
+          "line": 105
+        },
+        {
+          "name": "Daoli.DSL.Object.«行迹»",
+          "short_name": "«行迹»",
+          "kind": "abbrev",
+          "private": false,
+          "line": 125
+        }
+      ],
+      "theorem_count": 11,
+      "theorems_sample": [
+        "Daoli.DSL.Object.boundaryStratum_allows_lean_anchors",
+        "Daoli.DSL.Object.object_boundary_stratum_safe",
+        "Daoli.DSL.Object.object_fiber_collision_refutes_exact_cert",
+        "Daoli.DSL.Object.object_uncoupled_step_invariant",
+        "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs",
+        "Daoli.DSL.Object.object_dissipative_step_preserves_sublevel",
+        "Daoli.DSL.Object.object_coupled_dissipative_preserves_sublevel",
+        "Daoli.DSL.Object.object_step_reserve_preserves_floor",
+        "Daoli.DSL.Object.object_open_future_preserved_under_handoff",
+        "Daoli.DSL.Object.object_finite_ledger_never_eternal",
+        "Daoli.DSL.Object.object_dynamics_cannot_entail_normative"
+      ],
+      "instance_count": 0,
+      "composition_patterns": [
+        "modal_box_closed",
+        "coinductive_gfp",
+        "dissipative_ordered_scale",
+        "open_future_handoff",
+        "fw2_param_indep_taint"
+      ],
+      "package": "CompilerTarget",
+      "layer": "L1-L3-constructive",
+      "read_only": false,
+      "axiom_policy": "0-ax Init",
+      "axioms": [],
+      "receipt_verified": true,
+      "env_constants": 130,
+      "boundary": "wall3_internal",
+      "boundary_detail": {
+        "boundary": "wall3_internal",
+        "wall3_status": "WALL3_INTERNAL_DECIDABLE_CORE",
+        "wall_notes": "0-axiom Init-only constructive core inside Wall 3."
+      }
+    },
+    {
       "module": "DaoliDSL",
       "path": "compiler-target/DaoliDSL.lean",
-      "sha256": "0da220268680a9e8829b3d45a6513669fd12f53cc6c7fd4c12d8218479248f4e",
-      "bytes": 34714,
-      "lines": 824,
+      "sha256": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619",
+      "bytes": 34756,
+      "lines": 825,
       "imports": [
         "CompilerTarget",
         "DaoliDSL.Notation",
         "DaoliDSL.Glyphs",
+        "DaoliDSL.Object",
         "Lean"
       ],
       "uses_mathlib_or_periphery": false,
@@ -19883,7 +20055,7 @@
           "short_name": "Reading",
           "kind": "structure",
           "private": false,
-          "line": 22,
+          "line": 23,
           "variants": []
         },
         {
@@ -19891,7 +20063,7 @@
           "short_name": "Offer",
           "kind": "structure",
           "private": false,
-          "line": 29,
+          "line": 30,
           "variants": []
         },
         {
@@ -19899,7 +20071,7 @@
           "short_name": "CheckedMonitor",
           "kind": "structure",
           "private": false,
-          "line": 34,
+          "line": 35,
           "variants": []
         },
         {
@@ -19907,7 +20079,7 @@
           "short_name": "Grade",
           "kind": "inductive",
           "private": true,
-          "line": 44,
+          "line": 45,
           "variants": [
             "reading",
             "offer",
@@ -19920,7 +20092,7 @@
           "short_name": "Origin",
           "kind": "structure",
           "private": true,
-          "line": 54,
+          "line": 55,
           "variants": []
         },
         {
@@ -19928,7 +20100,7 @@
           "short_name": "MetadataEntry",
           "kind": "inductive",
           "private": true,
-          "line": 103,
+          "line": 104,
           "variants": [
             "offer",
             "reading"
@@ -19939,7 +20111,7 @@
           "short_name": "MetadataState",
           "kind": "structure",
           "private": true,
-          "line": 108,
+          "line": 109,
           "variants": []
         },
         {
@@ -19947,7 +20119,7 @@
           "short_name": "Check",
           "kind": "inductive",
           "private": true,
-          "line": 236,
+          "line": 237,
           "variants": [
             "plain",
             "source",
@@ -19964,252 +20136,252 @@
           "short_name": "CausalPolicy",
           "kind": "abbrev",
           "private": false,
-          "line": 20
+          "line": 21
         },
         {
           "name": "Daoli.DSL.CheckedMonitor.atTime",
           "short_name": "CheckedMonitor.atTime",
           "kind": "def",
           "private": false,
-          "line": 39
+          "line": 40
         },
         {
           "name": "Daoli.DSL.Grade.label",
           "short_name": "Grade.label",
           "kind": "def",
           "private": true,
-          "line": 48
+          "line": 49
         },
         {
           "name": "Daoli.DSL.Marks",
           "short_name": "Marks",
           "kind": "abbrev",
           "private": true,
-          "line": 59
+          "line": 60
         },
         {
           "name": "Daoli.DSL.Entry",
           "short_name": "Entry",
           "kind": "abbrev",
           "private": true,
-          "line": 60
+          "line": 61
         },
         {
           "name": "Daoli.DSL.insertMark",
           "short_name": "insertMark",
           "kind": "def",
           "private": true,
-          "line": 62
+          "line": 63
         },
         {
           "name": "Daoli.DSL.closeMarks",
           "short_name": "closeMarks",
           "kind": "def",
           "private": true,
-          "line": 68
+          "line": 69
         },
         {
           "name": "Daoli.DSL.insertMetadataImported",
           "short_name": "insertMetadataImported",
           "kind": "def",
           "private": true,
-          "line": 114
+          "line": 115
         },
         {
           "name": "Daoli.DSL.insertMetadataLocal",
           "short_name": "insertMetadataLocal",
           "kind": "def",
           "private": true,
-          "line": 119
+          "line": 120
         },
         {
           "name": "Daoli.DSL.provenanceOf",
           "short_name": "provenanceOf",
           "kind": "def",
           "private": false,
-          "line": 134
+          "line": 135
         },
         {
           "name": "Daoli.DSL.resolveMetaName",
           "short_name": "resolveMetaName",
           "kind": "def",
           "private": true,
-          "line": 148
+          "line": 149
         },
         {
           "name": "Daoli.DSL.termRefs",
           "short_name": "termRefs",
           "kind": "def",
           "private": true,
-          "line": 156
+          "line": 157
         },
         {
           "name": "Daoli.DSL.extractStrLit",
           "short_name": "extractStrLit",
           "kind": "def",
           "private": true,
-          "line": 166
+          "line": 167
         },
         {
           "name": "Daoli.DSL.extractStrList",
           "short_name": "extractStrList",
           "kind": "def",
           "private": true,
-          "line": 175
+          "line": 176
         },
         {
           "name": "Daoli.DSL.extractNatLit",
           "short_name": "extractNatLit",
           "kind": "def",
           "private": true,
-          "line": 186
+          "line": 187
         },
         {
           "name": "Daoli.DSL.extractNameLit",
           "short_name": "extractNameLit",
           "kind": "def",
           "private": true,
-          "line": 197
+          "line": 198
         },
         {
           "name": "Daoli.DSL.collectAdoptedOffers",
           "short_name": "collectAdoptedOffers",
           "kind": "def",
           "private": true,
-          "line": 210
+          "line": 211
         },
         {
           "name": "Daoli.DSL.collectIdentRefs",
           "short_name": "collectIdentRefs",
           "kind": "def",
           "private": true,
-          "line": 230
+          "line": 231
         },
         {
           "name": "Daoli.DSL.resolveDeclaredOffers",
           "short_name": "resolveDeclaredOffers",
           "kind": "def",
           "private": true,
-          "line": 244
+          "line": 245
         },
         {
           "name": "Daoli.DSL.precheckMetadataRefs",
           "short_name": "precheckMetadataRefs",
           "kind": "def",
           "private": true,
-          "line": 257
+          "line": 258
         },
         {
           "name": "Daoli.DSL.declareChecked",
           "short_name": "declareChecked",
           "kind": "def",
           "private": true,
-          "line": 281
+          "line": 282
         },
         {
           "name": "Daoli.DSL.isHan",
           "short_name": "isHan",
           "kind": "def",
           "private": true,
-          "line": 382
+          "line": 383
         },
         {
           "name": "Daoli.DSL.isWenIdRest",
           "short_name": "isWenIdRest",
           "kind": "def",
           "private": true,
-          "line": 389
+          "line": 390
         },
         {
           "name": "Daoli.DSL.wenIdentFn",
           "short_name": "wenIdentFn",
           "kind": "def",
           "private": false,
-          "line": 392
+          "line": 393
         },
         {
           "name": "Daoli.DSL.wenIdentNoAntiquot",
           "short_name": "wenIdentNoAntiquot",
           "kind": "def",
           "private": false,
-          "line": 414
+          "line": 415
         },
         {
           "name": "Daoli.DSL.wenIdent",
           "short_name": "wenIdent",
           "kind": "def",
           "private": false,
-          "line": 419
+          "line": 420
         },
         {
           "name": "Daoli.DSL.wenIdentNoAntiquot.formatter",
           "short_name": "wenIdentNoAntiquot.formatter",
           "kind": "def",
           "private": false,
-          "line": 423
+          "line": 424
         },
         {
           "name": "Daoli.DSL.wenIdentNoAntiquot.parenthesizer",
           "short_name": "wenIdentNoAntiquot.parenthesizer",
           "kind": "def",
           "private": false,
-          "line": 427
+          "line": 428
         },
         {
           "name": "Daoli.DSL.suffixed",
           "short_name": "suffixed",
           "kind": "def",
           "private": true,
-          "line": 444
+          "line": 445
         },
         {
           "name": "Daoli.DSL.sectionRef",
           "short_name": "sectionRef",
           "kind": "def",
           "private": true,
-          "line": 449
+          "line": 450
         },
         {
           "name": "Daoli.DSL.atomicDecls",
           "short_name": "atomicDecls",
           "kind": "def",
           "private": true,
-          "line": 460
+          "line": 461
         },
         {
           "name": "Daoli.DSL.isStd3Profile",
           "short_name": "isStd3Profile",
           "kind": "def",
           "private": true,
-          "line": 514
+          "line": 515
         },
         {
           "name": "Daoli.DSL.nameToTerm",
           "short_name": "nameToTerm",
           "kind": "def",
           "private": true,
-          "line": 525
+          "line": 526
         },
         {
           "name": "Daoli.DSL.elabStructDecl",
           "short_name": "elabStructDecl",
           "kind": "def",
           "private": true,
-          "line": 571
+          "line": 572
         },
         {
           "name": "Daoli.DSL.elabInductiveDecl",
           "short_name": "elabInductiveDecl",
           "kind": "def",
           "private": true,
-          "line": 579
+          "line": 580
         },
         {
           "name": "Daoli.DSL.checkUnusedMetaName",
           "short_name": "checkUnusedMetaName",
           "kind": "def",
           "private": true,
-          "line": 665
+          "line": 666
         }
       ],
       "theorem_count": 0,
@@ -32713,6 +32885,18 @@
       "to": "DaoliNativeKernel"
     },
     {
+      "from": "DaoliDSL.Object",
+      "to": "CompilerTarget"
+    },
+    {
+      "from": "DaoliDSL.Object",
+      "to": "DaoliDSL.Notation"
+    },
+    {
+      "from": "DaoliDSL.Object",
+      "to": "DaoliDSL.Glyphs"
+    },
+    {
       "from": "DaoliDSL",
       "to": "CompilerTarget"
     },
@@ -32723,6 +32907,10 @@
     {
       "from": "DaoliDSL",
       "to": "DaoliDSL.Glyphs"
+    },
+    {
+      "from": "DaoliDSL",
+      "to": "DaoliDSL.Object"
     },
     {
       "from": "DaoliDSL",

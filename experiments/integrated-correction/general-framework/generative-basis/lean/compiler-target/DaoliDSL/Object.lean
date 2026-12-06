@@ -186,8 +186,8 @@ theorem object_dissipative_step_preserves_sublevel
   have hClosed : Closed (D.allowedStepRel Allowed) (D.sublevel R) :=
     nat_neutral_pair_invariant D R hNeutral
   ⟨hClosed,
-   fun s hs => (neutral_pair_gfp_viability D R natOrderedScale_rightCancellative hNeutral (fun _ h => h) hs).1,
-   fun s s' as hs hTr => (neutral_pair_gfp_viability D R natOrderedScale_rightCancellative hNeutral (fun _ h => h) hs).2 s' ⟨as, hTr⟩⟩
+   fun _ hs => (neutral_pair_gfp_viability D R natOrderedScale_rightCancellative hNeutral (fun _ h => h) hs).1,
+   fun _ s' as hs hTr => (neutral_pair_gfp_viability D R natOrderedScale_rightCancellative hNeutral (fun _ h => h) hs).2 s' ⟨as, hTr⟩⟩
 
 /-- Cyclic two-component dissipative sublevel preservation via `Daoli.Target.«偶环中和守核»`. -/
 theorem object_coupled_dissipative_preserves_sublevel

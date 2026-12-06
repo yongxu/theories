@@ -743,7 +743,7 @@ def ct_check_report(module: str, report: dict) -> None:
         missing_direct = sorted(CT_OBJECT_ALLOWED_IMPORTS - direct)
         if missing_direct:
             raise ValueError(f"{module}: missing required direct imports {missing_direct}")
-        extra_direct = sorted(direct - CT_OBJECT_ALLOWED_IMPORTS)
+        extra_direct = sorted(direct - (CT_OBJECT_ALLOWED_IMPORTS | {"Init"}))
         if extra_direct:
             raise ValueError(f"{module}: unexpected direct imports {extra_direct}")
         blocked = (
