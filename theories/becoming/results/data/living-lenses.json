@@ -1,0 +1,4051 @@
+{
+  "schema_version": 1,
+  "architecture": "warp-and-weft-living-lenses",
+  "open_set_weft": true,
+  "manifest_total_modules": 136,
+  "role_counts": {
+    "archived-capstone": 4,
+    "living-lens": 120,
+    "spine-constructive": 2,
+    "spine-operational": 4,
+    "transverse-bridge": 6
+  },
+  "zero_fan_in_total": 53,
+  "duplicate_primitives": {
+    "baseline": {
+      "FiberSplit": 5,
+      "ParamIndep": 3,
+      "FinitePrefix": 1
+    },
+    "observed": {
+      "FiberSplit": 5,
+      "ParamIndep": 3,
+      "FinitePrefix": 1
+    },
+    "locations": {
+      "FiberSplit": [
+        "compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean (1)",
+        "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean (1)",
+        "order-condensation/OrderCondensation/SeeingVsCounting.lean (1)",
+        "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean (1)",
+        "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
+      ],
+      "ParamIndep": [
+        "daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean (1)",
+        "daoli-grammar/DaoliGrammar/Semantics.lean (1)",
+        "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
+      ],
+      "FinitePrefix": [
+        "world-model-language/WorldModelLanguage/LanguageToLearning.lean (1)"
+      ]
+    }
+  },
+  "root_tension": {
+    "zh": "有限立界（成物·成类·成象·成我） ↔ 无尽因果缘网（流·续·外缘·他者）",
+    "en": "Finite Boundary Formation ↔ Unbounded Relational Web"
+  },
+  "pillars": [
+    {
+      "id": "P1",
+      "code": "Observation-Closure",
+      "zh": "观与盲",
+      "en": "Observation & Closure",
+      "turning_zh": "切象生盲：凡立有限之界，必截界外之因",
+      "turning_en": "Boundary-Cutting Blindness: every finite summary collapses distinct worlds into one fiber",
+      "zero_ax_core": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.Optimum"
+      ],
+      "op_and_constructive": [
+        "OperationalSpace",
+        "CrossScaleUnification",
+        "AlignmentFrontiers",
+        "ConstructiveSynthesis"
+      ],
+      "anchor_prefixes": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.Optimum",
+        "Becoming.Quota",
+        "Becoming.Blanket",
+        "Becoming.Projection",
+        "OperationalSpace",
+        "AlignmentFrontiers",
+        "ProjectionAudit",
+        "CrossScaleUnification"
+      ],
+      "block_zh": "商映射失明 (`FiberSplit`)、聚合吞少数、自指回写污染、`验 ⊭`（时间前缀）与 `独 ⊭`（立场参数）双界",
+      "block_en": "Quotient blindness (`FiberSplit`), aggregation blinding minorities, write-backedge taint, plus dual corollaries `验 ⊭` (time fiber) and `独 ⊭` (stance fiber)",
+      "construct_zh": "信念窗精化 (`PartialObsSynthesis`)、写回空气隙 (`AirGapCut`)、不可预测私有高代价探针",
+      "construct_en": "Belief refinement (`PartialObsSynthesis`), write provenance cut (`AirGapCut`), private unannounced costly probes"
+    },
+    {
+      "id": "P2",
+      "code": "Persistence-Dissipation",
+      "zh": "存与耗",
+      "en": "Persistence & Dissipation",
+      "turning_zh": "立界维续与闭环竞时：生在`同`与`乱`之间，跟崩塌时钟赛跑",
+      "turning_en": "Bounded Persistence & Clock Race: living viability threads between rigid lock (`同`) and overrun (`乱`)",
+      "zero_ax_core": [
+        "Becoming.Viability",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.DeadlineCore",
+        "Becoming.PacedStock",
+        "Becoming.ClosedCapture",
+        "Becoming.SeamLoop"
+      ],
+      "op_and_constructive": [
+        "OperationalSpace",
+        "ProbabilityCore",
+        "ObservationalChannels",
+        "GenerativeViability",
+        "ConstructiveSynthesis",
+        "BipolarOpenTower"
+      ],
+      "anchor_prefixes": [
+        "Becoming.Viability",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.DeadlineCore",
+        "Becoming.PacedStock",
+        "Becoming.ClosedCapture",
+        "Becoming.SeamLoop",
+        "Becoming.Dissipative",
+        "Becoming.Stock",
+        "Becoming.Amounts",
+        "OperationalSpace",
+        "GenerativeViability",
+        "ProbabilityCore",
+        "ObservationalChannels",
+        "ConstructiveSynthesis",
+        "BipolarOpenTower",
+        "RealDynamics"
+      ],
+      "block_zh": "闭门抽干（凡定额耗散不得闭久）、余裕穿底创伤 (`乱`)、零余量僵死 (`同`)、滞后越过 `CutAt` 死线",
+      "block_en": "Unfed closed drain, headroom breach / trauma (`乱`), zero-slack lock (`同`), lag missing `CutAt` deadline",
+      "construct_zh": "最大守卫核 (`Modal.Gfp`)、四墙包络 (`FourWallEnvelope`)、DPI=零供给对耗散、随时审计 (`Ville`)、有界余量摆渡、`AG EF` 可撤回开放未来",
+      "construct_en": "Viability kernel (`Modal.Gfp`), `FourWallEnvelope`, DPI as zero-supply pair dissipation, anytime `Ville`, bounded headroom ferry, `AG EF OpenFuture`"
+    },
+    {
+      "id": "P3",
+      "code": "Gluing-AntiScalarity",
+      "zh": "合与阻",
+      "en": "Gluing & Anti-Scalarity",
+      "turning_zh": "跨界和生（和而不流）：交错语境否证单标量，局域皆安而合体可危",
+      "turning_en": "Polyphonic Gluing (`和而不流`): crossed contexts refute single-scalar utility; locally safe parts can fail together",
+      "zero_ax_core": [
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.LinearGluing",
+        "Becoming.Boundaries",
+        "Becoming.PolyComposition"
+      ],
+      "op_and_constructive": [
+        "QuantumOperatorLayer",
+        "CrossScaleUnification",
+        "OverlappingBoundaries",
+        "OverlapGapGluing",
+        "HarmonyAesthetics",
+        "OpenConcern"
+      ],
+      "anchor_prefixes": [
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.LinearGluing",
+        "Becoming.LinearSystem",
+        "Becoming.Boundaries",
+        "Becoming.PolyComposition",
+        "Becoming.DivisionAcrossConditions",
+        "Becoming.StandpointReports",
+        "Becoming.Contextual",
+        "Becoming.ExteriorCAR",
+        "QuantumOperatorLayer",
+        "OverlappingBoundaries",
+        "OverlapGapGluing",
+        "HarmonyAesthetics",
+        "OpenConcern",
+        "ScopeOrderFormation"
+      ],
+      "block_zh": "交叉语境破单标量 (`total_refutes_crossed_relations`)、多环/奇偶/音差阻挫 (`2^p ≠ 3^q`)、并发抽干、OGP 步稳阻障",
+      "block_en": "Scalar collapse refuted (`total_refutes_crossed_relations`), cycle/parity/comma frustration (`2^p ≠ 3^q`), concurrent drain, OGP local barrier",
+      "construct_zh": "无守门人自生协作 (`APS`)、异质共语 (`CoLanguage`)、双向不介入互镜、复调协同 (`和而不流`)",
+      "construct_en": "Arbiter-free self-generation (`APS`), heterogeneous `CoLanguage`, bilateral non-sovereign mirror, polyphonic coordination"
+    },
+    {
+      "id": "P4",
+      "code": "Diagonal-Unfolding",
+      "zh": "展与开",
+      "en": "Diagonal & Unfolding",
+      "turning_zh": "生生无尽（灵 → 神）：任何完备图谱必留对角未言之缝，残差敞开方得升维",
+      "turning_en": "Unbounded Unfolding (`生生不息`): every static total map leaves a diagonal unsaid; open residual ports drive emergence",
+      "zero_ax_core": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.PredicateIteration",
+        "Becoming.OpenOntology"
+      ],
+      "op_and_constructive": [
+        "OpenOntology",
+        "OpenCarrierEmergence",
+        "WorldModelLanguage",
+        "PnPFrontierBridge",
+        "UnificationFrontiers",
+        "StructuralRecurrence"
+      ],
+      "anchor_prefixes": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.PredicateIteration",
+        "Becoming.CatalyticDiagonal",
+        "Becoming.Diagonal",
+        "OpenOntology",
+        "OpenCarrierEmergence",
+        "WorldModelLanguage",
+        "PnPFrontierBridge",
+        "UnificationFrontiers",
+        "StructuralRecurrence",
+        "OpenCarrierIdentity"
+      ],
+      "block_zh": "Lawvere/Löb 自指不完备 (`gap_unsaid`)、静态二值图谱陷阱、固定词表/维度的涌现失明、封闭自产幻境 (`metaSeal`)",
+      "block_en": "Lawvere/Löb self-referential gap (`gap_unsaid`), static binary map dichotomy, fixed-vocab/dim emergence blindness, sealed hallucination",
+      "construct_zh": "`OPEN_LOCUS` 三值敞开监督、世界残差触发新符号诞生 (`metaGuan`)、载体分裂/合并/升维 (`Unfolds`)",
+      "construct_en": "`OPEN_LOCUS` tri-valued supervision, residual-triggered symbol birth (`metaGuan`), carrier split/merge/dimension lift (`Unfolds`)"
+    }
+  ],
+  "spine_periphery_backbones": [
+    {
+      "module": "OperationalSpace",
+      "role": "spine-operational",
+      "fan_in": 51,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "module": "ConstructiveSynthesis",
+      "role": "spine-constructive",
+      "fan_in": 36,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "module": "ProbabilityCore",
+      "role": "spine-operational",
+      "fan_in": 27,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "module": "QuantumOperatorLayer",
+      "role": "spine-operational",
+      "fan_in": 21,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "module": "ObservationalChannels",
+      "role": "spine-operational",
+      "fan_in": 18,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "module": "GenerativeViability",
+      "role": "spine-constructive",
+      "fan_in": 15,
+      "mathlib": true,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    }
+  ],
+  "living_lenses": [
+    {
+      "id": "L-align",
+      "en": "Alignment, Adversarial Oversight & Runtime Guards",
+      "zh": "对齐、对抗监督与运行期护轨",
+      "module_count": 11,
+      "zero_axiom_count": 5,
+      "mathlib_count": 6,
+      "verified_pillar_coverage": {
+        "P1": 9,
+        "P2": 9,
+        "P3": 9,
+        "P4": 7
+      },
+      "modules": [
+        "AlignmentFrontiers",
+        "AlignmentLimits",
+        "AlignmentReals",
+        "BatchCoordination",
+        "CryptoClosure",
+        "FrontierB",
+        "LightweightRuntimeTheory",
+        "MovingFeatureCone",
+        "PolyTimeOversight",
+        "ProjectionAudit",
+        "ReflexiveEpistemicGame"
+      ],
+      "razor": {
+        "native_predicament_en": "When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?",
+        "native_predicament_zh": "当强智能读懂评估器并多主体并发运行在共享底座上时，监督如何既不做帮凶、也不代人执宰，还不被表面高分欺骗？",
+        "irreducible_carrier_en": "Write-provenance DAGs & `AirGapCut`, eval-aware `δ`-leakage bounds, `QTree` / nonlinear evasion probes, `OPEN_LOCUS` tri-valued governance, and serialized multi-agent substrate gates.",
+        "irreducible_carrier_zh": "写回因果图与 `AirGapCut`、评估感知泄漏上界、非线性规避探针、`OPEN_LOCUS` 三值监督与多主体共享底座序列化闸门。",
+        "divergence_and_walls_en": "Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.",
+        "divergence_and_walls_zh": "开源大模型真实 GPU 试验（`EX3`/`EX5`）以非线性语义欺骗击穿了线性子空间消融；10 步滞后与 96% 探针混叠各自以 `30/30` 击穿 `WE1-PNG` 护轨（`TESTS.md`）。"
+      },
+      "entry_links": [
+        [
+          "ALIGNMENT-FOUNDATION.md",
+          "Alignment Foundation"
+        ],
+        [
+          "../../papers/alignment-limits-and-co-alignment/README.md",
+          "Paper 22 (AL1/AL2)"
+        ],
+        [
+          "../../experiments/live-gpu-resident-guard/README.md",
+          "GPU Resident Guard"
+        ]
+      ]
+    },
+    {
+      "id": "L-life-mind",
+      "en": "Individuation, Living Recurrence & Genesis of Concern",
+      "zh": "个体化、活系统与立心发生",
+      "module_count": 19,
+      "zero_axiom_count": 9,
+      "mathlib_count": 10,
+      "verified_pillar_coverage": {
+        "P1": 19,
+        "P2": 19,
+        "P3": 17,
+        "P4": 17
+      },
+      "modules": [
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous",
+        "EvolutionaryWay",
+        "Item12ScopePhaseBoundary",
+        "LivingCoexistence",
+        "MindGenesisChain",
+        "OpenCarrierEmergence",
+        "OpenCarrierIdentity",
+        "OpenConcern",
+        "OpenFrontier",
+        "OpenOntology",
+        "OrderCondensation",
+        "ProtoValenceGenesis",
+        "ScaleIrreducibility",
+        "ScopeOrderFormation",
+        "StructuralRecurrence",
+        "StructuralRecurrenceDynamics",
+        "TransitionEscape",
+        "UnificationFrontiers"
+      ],
+      "razor": {
+        "native_predicament_en": "How do discrete boundaries (`物`) turn into self-maintaining life (`生`), proto-valence, compressed concern, and genuine shift from merely seeing losses to counting them—without stealing normative authority?",
+        "native_predicament_zh": "无生命之物如何先长出边界屏蔽与自维持，再长出趋避、压缩泛化、以及从“看见损失”到“真正计入排序”的跃迁，同时始终守住律不推义？",
+        "irreducible_carrier_en": "Autopoietic boundary screening (`Bdy`/`Interior`), split/merge carrier lineages (`OpenCarrierIdentity`), replicator thresholds, compression-spillover scaling de-generalization walls, and `FourWallEnvelope`.",
+        "irreducible_carrier_zh": "内生边界屏蔽（`物→生`）、载体分裂合并谱系、复制子分岔阈值、缩放逆泛化墙（`CS1`）与四墙包络（`BipolarOpenTower`）。",
+        "divergence_and_walls_en": "Flour-beetle life-stage refutation (`UE31b`) defeated our coarse 3-number summary (`0.83` vs `0.004`), and `CS1` proved scale capacity can shrink generalized care back into parasitic lookup.",
+        "divergence_and_walls_zh": "面粉甲虫反驳试验（`UE31b`）以 `0.83` 对比 `0.004` 推翻了过粗三指标摘要；`CS1` 揭示容量扩大后反而出现“精准算计抛弃无回馈者”的逆泛化墙。"
+      },
+      "entry_links": [
+        [
+          "chapters/08-METHOD.md",
+          "Chapter 8 Method"
+        ],
+        [
+          "../../papers/mind-genesis-chain-and-persuasive-framing/README.md",
+          "Paper 25 (MG1)"
+        ],
+        [
+          "../../papers/seeing-to-counting-and-awakening/README.md",
+          "Paper 23 (OC1)"
+        ]
+      ]
+    },
+    {
+      "id": "L-language-cognition",
+      "en": "Mind, Neural Dynamics, Language & World Models",
+      "zh": "心智、神经、语言与世界模型",
+      "module_count": 42,
+      "zero_axiom_count": 11,
+      "mathlib_count": 31,
+      "verified_pillar_coverage": {
+        "P1": 37,
+        "P2": 28,
+        "P3": 15,
+        "P4": 20
+      },
+      "modules": [
+        "AffectiveAttractors",
+        "CellsUnderNoise",
+        "CharacterPolymorphism",
+        "CognitiveAttractors",
+        "CompressionSpillover",
+        "ContinuousConceptEmergence",
+        "CorpusCoevolution",
+        "DiscoveryAndPhaseOperators",
+        "EndogenousDiscovery",
+        "ExpectedFreeEnergyReals",
+        "FreeEnergyReals",
+        "HumanAICoLearning",
+        "InterfaceBits",
+        "IntersubjectiveScopeWidening",
+        "LanguageEmergenceGrounding",
+        "LearnedInternalModel",
+        "LinearBlankets",
+        "LinearInternalModel",
+        "LivingLanguageDynamics",
+        "MultiLevelCodes",
+        "NeuralCognitiveDynamics",
+        "NeuroBoundaryBridges",
+        "NeuroExecutiveAllostasis",
+        "OpenOperatorsFullPicture",
+        "PlaneFixedPoint",
+        "ProbabilisticLearning.Agnostic",
+        "ProbabilisticLearning.Hedge",
+        "ProbabilisticLearning.PosteriorConcentration",
+        "ProbabilisticLearning.UpdatesKeepFree",
+        "QuantitativeTransfer",
+        "RegimeReals",
+        "Representation",
+        "Representation.Perron",
+        "Representation.PerronGap",
+        "Representation.PerronIrreducible",
+        "Representation.PerronPrimitive",
+        "RobustInternalModel",
+        "RobustInternalModelStability",
+        "StatisticalLearningBounds",
+        "SurvivalDistinguishability",
+        "SymbolicFlow",
+        "WorldModelLanguage"
+      ],
+      "razor": {
+        "native_predicament_en": "How do neural superpositions condense into symbols, train across corpus generations without semantic echo drift, route drives like shame vs guilt, and widen concern via shared language?",
+        "native_predicament_zh": "神经网络叠加激活如何凝结为符号？多代语料自训何时滑向回音锁死？羞耻闭口与愧疚修补如何分岔？公共语言与互镜为何能扩心却也能沦为宣传与伪善？",
+        "irreducible_carrier_en": "Superposition coherence dictionaries (`M > d` aliasing), dual-timescale plasticity tubes, `X → X元 ↔ 元X` corpus sediment feedback, affective valence gating, and 5-wall hypocritical word–deed probes.",
+        "irreducible_carrier_zh": "叠加态相干字典（`M > d` 混叠墙）、快慢双时间尺度可塑性管、`X → X元 ↔ 元X` 语料沉淀回流、情绪端口门控与五墙言行分裂探针。",
+        "divergence_and_walls_en": "`B4`/`B5` neural stress trials showed 25–50% guarded collapse and 4/11 failed predictions (`TESTS.md`), and `ISW1` Phase-Grid mapped exact hypocrisy invasion below critical probe effort `m*`.",
+        "divergence_and_walls_zh": "`B4`/`B5` 神经压力试验出现 25–50% 护轨失效与 4/11 预测落空；`ISW1` 试界场精确测出探测代价低于阈值 `m*` 时“满口对称却行榨取”的伪善相变墙。"
+      },
+      "entry_links": [
+        [
+          "topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
+          "Endogenous Modeling & Language"
+        ],
+        [
+          "../../papers/intersubjective-scope-widening/README.md",
+          "Paper 24 (ISW1)"
+        ],
+        [
+          "results/records/affective-attractors-and-moral-alignment.md",
+          "Affective Attractors"
+        ]
+      ]
+    },
+    {
+      "id": "L-physics-geometry",
+      "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
+      "zh": "物理、量子基础与跨尺度几何",
+      "module_count": 20,
+      "zero_axiom_count": 1,
+      "mathlib_count": 19,
+      "verified_pillar_coverage": {
+        "P1": 17,
+        "P2": 17,
+        "P3": 15,
+        "P4": 11
+      },
+      "modules": [
+        "AlgebraicCancellation",
+        "CFP9DiscreteGaugeGravity",
+        "CausalFlowPhysics",
+        "CausalSpaceProjection",
+        "CrossScaleUnification",
+        "EntropyProduction",
+        "FoldBifurcation",
+        "InevitableLaws",
+        "InfiniteDimOperational",
+        "MultiObserverNoGo",
+        "QuantumDeepFoundations",
+        "QuantumFrontierFoundations",
+        "QuantumMultiBody",
+        "QuantumOnticFoundations",
+        "QuantumUniqueness",
+        "RealDynamics",
+        "ScaleRenormalization",
+        "SlowingDown",
+        "Tier1UnifiedSpine",
+        "UmegakiDPI"
+      ],
+      "razor": {
+        "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",
+        "native_predicament_zh": "连续物理测度下的重整化粗粒化、连续 PBR 互奇异性、C* 代数不可广播性、以及 `CAT(0)` vs `S²` 正负曲率在等全变差下仍分离的 `W₁` 输运，各自有什么硬边界？",
+        "irreducible_carrier_en": "Continuous `[MeasurableSpace]`, complex Hilbert/C*-algebras, `W₁` & `MeanWidth` convex geometry, discrete gauge holonomy / holographic QEC cuts, and DV-to-minimax `θ`-interpolation.",
+        "irreducible_carrier_zh": "连续可测空间、复希尔伯特/C* 代数、Wasserstein-1 与平均宽度凸几何、离散规范和乐与全息 QEC 截割、Donsker–Varadhan `θ` 连续插值。",
+        "divergence_and_walls_en": "Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.",
+        "divergence_and_walls_zh": "明确需要 Mathlib 连续分析公理体系（超出零公理素核边界），且在 RG 失去马尔可夫闭合或规范场遇 Gribov 视界处给出明确失灵边界。"
+      },
+      "entry_links": [
+        [
+          "results/records/cross-scale-unification-windows-and-conditioning.md",
+          "Cross-Scale Unification"
+        ],
+        [
+          "results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md",
+          "Quantum Deep Foundations"
+        ],
+        [
+          "results/records/infinite-dimensional-operational-base-and-exergy-bridge.md",
+          "Infinite-Dim OperationalSpace"
+        ]
+      ]
+    },
+    {
+      "id": "L-computation-complexity",
+      "en": "Computation, Circuits & Combinatorial Barriers",
+      "zh": "计算、电路与组合复杂度壁垒",
+      "module_count": 17,
+      "zero_axiom_count": 1,
+      "mathlib_count": 16,
+      "verified_pillar_coverage": {
+        "P1": 14,
+        "P2": 14,
+        "P3": 11,
+        "P4": 12
+      },
+      "modules": [
+        "CatClosure",
+        "ComplexityBarriers",
+        "CompositionalDepth",
+        "ComputationalArrow",
+        "DualGluing",
+        "FaultTolerantShallowQuantum",
+        "InfoTheoryClosure",
+        "KRWComposition",
+        "KolmogorovCodes",
+        "KolmogorovHalting",
+        "KolmogorovPairing",
+        "OverlapGapGluing",
+        "PnPFrontierBridge",
+        "ProbabilityClosure",
+        "QuantumAC0Advantage",
+        "QuantumShallowAdvantage",
+        "ResourceSpectrum"
+      ],
+      "razor": {
+        "native_predicament_en": "Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?",
+        "native_predicament_zh": "为什么受限局域求解器在重叠间隙（OGP）前卡死、全局消元却能一步跳越？浅层量子光锥为何胜过经典电路？Williams 与超线性线电路 `FastCAPP` 下界的真范围壁垒究竟划在哪里？",
+        "irreducible_carrier_en": "3D RHG syndrome spacetime distance (`p_circ`), 2D GHZ parity light-cone isolation, Williams `FastCAPP → NEXP ⊄ C` non-black-box diagonalization, OGP local-stability gaps, and Kolmogorov incompressibility.",
+        "irreducible_carrier_zh": "三维 RHG 时空码距与容错阈值、二维 GHZ 奇偶光锥隔离、Williams 非黑盒对角化、XORSAT 重叠间隙及柯尔莫哥洛夫不可压缩计数。",
+        "divergence_and_walls_en": "Explicitly proves `ParamIndep` scope boundaries (`NEXP ⊭ NP`, `QNC⁰ ≠ NC⁰ ⊭ P ≠ BQP`): none of these circuit/query separations resolve ZFC-open `P vs NP`.",
+        "divergence_and_walls_zh": "严格显式标明复杂度作用域界（`NEXP ⊭ NP`、`QNC⁰ ≠ NC⁰ ⊭ P ≠ BQP`）：没有任何条定理越界宣称证明了 `P ≠ NP`。"
+      },
+      "entry_links": [
+        [
+          "results/records/pnp-frontier-bridge-and-complexity-walls.md",
+          "PnP Frontier Bridge"
+        ],
+        [
+          "results/records/quantum-shallow-circuit-advantage-and-light-cone-bound.md",
+          "Quantum Shallow Advantage"
+        ],
+        [
+          "results/records/overlap-gap-gluing-and-step-stability.md",
+          "Overlap-Gap Gluing"
+        ]
+      ]
+    },
+    {
+      "id": "L-harmony-society",
+      "en": "Harmony, Aesthetics & Multi-Agent Co-Existence",
+      "zh": "和乐、审美与多主体社会协同",
+      "module_count": 11,
+      "zero_axiom_count": 2,
+      "mathlib_count": 9,
+      "verified_pillar_coverage": {
+        "P1": 11,
+        "P2": 11,
+        "P3": 10,
+        "P4": 10
+      },
+      "modules": [
+        "AestheticCognitionMirror",
+        "AestheticMirrorDeepening",
+        "AestheticMirrorHA4",
+        "EpistemicConcernUnification",
+        "HarmonyAesthetics",
+        "ImmanentChain",
+        "InstitutionalDynamics",
+        "InterconnectedBecoming",
+        "OverlappingBoundaries",
+        "SeeingTheWay",
+        "SocietalAllostasis"
+      ],
+      "razor": {
+        "native_predicament_en": "Why is uniform sameness (`同`) fragile while distinct-frequency harmony (`和`) sustains? How do negative space (`侘寂`), bounded dissonance, institutional exit/voice, and multi-party ceasefire (`止戈`) hold a common future open?",
+        "native_predicament_zh": "为何“同则不继，和实生物”？音律五度音差、审美留白（`侘寂`）与受控不协和、组织“退出 vs 发声”反馈、以及多主体冲突止戈，如何共同撑起不抹杀差异的协同？",
+        "irreducible_carrier_en": "Pythagorean comma minimax (`12-TET` vs wolf fifth), discrete Kuramoto phase entrainment (`Δ ≠ 0`), `NegativeSpaceFrame` slack, institutional rate-race loops, and rotating custodial seedbeds (`LivingCoexistence`).",
+        "irreducible_carrier_zh": "音律逗号极小极大折衷、离散 Kuramoto 异频同步（`Δ ≠ 0`）、`NegativeSpaceFrame` 共创留白、退出/发声竞争率与多方冲突止戈结构。",
+        "divergence_and_walls_en": "Zero-slack craft becomes brittle under tiny drift; stochastic shock variance pushes bounded excursions across the irreversible trauma wall; and in `HA4` high probe aliasing breaks multi-cycle frustration monitors.",
+        "divergence_and_walls_zh": "零余量完美在微扰下即碎裂；随机冲击方差可把受控探索推过不可逆创伤线；`HA4` 证明高频探针混叠同样会击穿多环阻挫监视器。"
+      },
+      "entry_links": [
+        [
+          "results/records/harmony-aesthetics-and-six-word-boundaries.md",
+          "Harmony & Six-Word Boundaries"
+        ],
+        [
+          "results/records/aesthetic-mirror-frustration-and-cognitive-learning.md",
+          "Aesthetic Mirror"
+        ],
+        [
+          "../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean",
+          "Overlapping Boundaries"
+        ]
+      ]
+    }
+  ],
+  "transverse_bridge": {
+    "id": "T-common-ground",
+    "en": "Common Ground & Open Relational Language (`公 ⇄`)",
+    "zh": "公共桥面与开放关系语言（`公 ⇄`）",
+    "native_predicament_en": "How can mathematicians, engineers, artists, and classical Chinese / world wisdom traditions inspect the exact same structural claims without reducing living traditions to Lean axioms or drowning practice in prose?",
+    "native_predicament_zh": "数学家、工程师、艺术家与跨文明经典如何在同一张可核验底图上真正互相听懂，既不把活传统粗暴还原成形式公理，也不让自然语言在无核验下滑向空谈？",
+    "irreducible_carrier_en": "Erlangen cross-carrier structural basis, `DaoliNativeKernel` (`L1`), controlled Chinese/English semantic compiler (`daoli-wasm/`), 28-group `CROSSWALK`, and `DAOLI-ROSETTA` crest/ID mapping.",
+    "irreducible_carrier_zh": "爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。",
+    "divergence_and_walls_en": "Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).",
+    "divergence_and_walls_zh": "编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。",
+    "module_count": 6,
+    "modules": [
+      "BoundaryCalculus",
+      "CompilerTarget",
+      "DaoliGrammar",
+      "DaoliL2",
+      "DaoliUCIC",
+      "StructuralBasis"
+    ],
+    "verified_pillar_coverage": {
+      "P1": 5,
+      "P2": 4,
+      "P3": 4,
+      "P4": 5
+    }
+  },
+  "archived_capstones": [
+    {
+      "module": "Becoming.FallibleInquiry",
+      "fan_in": 0,
+      "source": "becoming/Becoming/FallibleInquiry.lean"
+    },
+    {
+      "module": "BecomingReals",
+      "fan_in": 0,
+      "source": "becoming-reals/BecomingReals.lean"
+    },
+    {
+      "module": "RenewalBridge",
+      "fan_in": 0,
+      "source": "conditional/renewal/RenewalBridge.lean"
+    },
+    {
+      "module": "UniversalKernel",
+      "fan_in": 0,
+      "source": "universal-kernel/UniversalKernel.lean"
+    }
+  ],
+  "unmapped_yet_modules": [],
+  "taxonomy_consolidation": [
+    {
+      "old_system": "7 Mother Structures (`KERNEL.md` pre-consolidation)",
+      "fate_zh": "并入纵轴 `经`：`#1` 归 `P1`；`#2` 归 `P2`；`#3/#4` 归 `P1/P2`；`#5` 归 `P3`；`#6` 归 `P4`；`#7 ConstructiveSynthesis` 归回正交“构策面 (`构 ⊤`)”",
+      "fate_en": "Folded into the Warp (`经`): `#1`->`P1`; `#2`->`P2`; `#3/#4`->`P1/P2`; `#5`->`P3`; `#6`->`P4`; `#7 ConstructiveSynthesis` re-seated orthogonally as Constructive Dual (`构 ⊤`)"
+    },
+    {
+      "old_system": "`WISDOM-KERNEL` Slots `K1–K12`",
+      "fate_zh": "保留机器 ID 零破坏；呈现上直接按 `P1` (`K1,K9`)、`P2` (`K2,K3,K6,K7,K10,K11`)、`P3` (`K4,K8,K12`)、`P4` (`K5,K12`) 归入四柱投影窗",
+      "fate_en": "Keep stable IDs `K1–K12`; display directly as 12 translation windows under Pillars `P1` (`K1,K9`), `P2` (`K2,K3,K6,K7,K10,K11`), `P3` (`K4,K8,K12`), `P4` (`K5,K12`)"
+    },
+    {
+      "old_system": "3 Thematic Continents (`TERMINOLOGY.md` §1)",
+      "fate_zh": "由开放情境棱镜 (`纬轴`: `L-align` .. `L-harmony-society`) 优雅替代；旧链接 `ENDOGENOUS-MODELING-AND-LANGUAGE` 保留作 `L-language-cognition` 主读物",
+      "fate_en": "Superseded by open Situational Lenses (`纬轴`); link targets such as `ENDOGENOUS-MODELING-AND-LANGUAGE` remain live inside `L-language-cognition`"
+    },
+    {
+      "old_system": "2D Skeleton (`三域 · 二不推 · 公`)",
+      "fate_zh": "保留为唯一**认识论护栏轴**（管核验分界与 `⊭` 禁令），不再与动力学四柱混为一谈",
+      "fate_en": "Preserved intact as the orthogonal **Epistemic Guardrail** (evidence & `⊭` boundaries), cleanly separated from the 4 dynamical pillars"
+    },
+    {
+      "old_system": "`4×2` Eight-Glyph Matrix & `ONE-PAGE` 4 Modes / `T1–T8`",
+      "fate_zh": "四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；八字（物↔子·动↔生·位↔命·灵↔神）作为 `P2/P4` 动力学纵轴的汉语直观展开",
+      "fate_en": "Four modes map onto `P1–P3`; the 4×2 glyph chain (`物↔子·动↔生·位↔命·灵↔神`) serves as the vernacular dynamical unfolding of `P2`→`P4`"
+    },
+    {
+      "old_system": "`ALIGNMENT-FOUNDATION` 9 Questions",
+      "fate_zh": "完整保留在对齐专属棱镜 `L-align` 内作为 AI 安全问诊入口，不作为全仓通用本体分类",
+      "fate_en": "Preserved as the diagnostic entry inside Lens `L-align` (`Alignment`), no longer acting as repo-wide ontology"
+    },
+    {
+      "old_system": "20-Link Landing Table (`README`) & `CANONICAL-MAP` (already archived)",
+      "fate_zh": "人类导航统一收束为“三扇门”（真实困境切入 → 一动四柱主干 → 开放活棱镜）",
+      "fate_en": "Human navigation converges on Three Doors (5-min predicament -> 15-min Warp + `THEWAY` -> Open Situational Lenses)"
+    }
+  ],
+  "modules": [
+    {
+      "module": "AlignmentReals",
+      "source": "alignment-reals/AlignmentReals.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 4,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "FreeEnergyReals",
+      "source": "free-energy/FreeEnergyReals.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 7,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "ExpectedFreeEnergyReals",
+      "source": "free-energy/ExpectedFreeEnergyReals.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 3,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "FreeEnergyReals"
+      ]
+    },
+    {
+      "module": "CellsUnderNoise",
+      "source": "free-energy/CellsUnderNoise.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "LinearBlankets",
+      "source": "free-energy/LinearBlankets.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1"
+      ],
+      "transitive_pillars": [
+        "P1"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "EntropyProduction",
+      "source": "physics/EntropyProduction.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "CausalFlowPhysics",
+      "source": "causal-flow-physics/CausalFlowPhysics.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 6,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "QuantumMultiBody",
+        "QuantumOperatorLayer",
+        "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "CausalSpaceProjection",
+      "source": "causal-space-projection/CausalSpaceProjection.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 5,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "FrontierB",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "InevitableLaws",
+      "source": "inevitable-laws/InevitableLaws.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 4,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "ProjectionAudit",
+        "QuantumMultiBody",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "MultiObserverNoGo",
+      "source": "multi-observer-nogo/MultiObserverNoGo.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "CausalSpaceProjection",
+        "InevitableLaws",
+        "OperationalSpace",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "QuantumUniqueness",
+      "source": "quantum-uniqueness/QuantumUniqueness.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "CausalSpaceProjection",
+        "FrontierB",
+        "InevitableLaws",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "QuantumOnticFoundations",
+      "source": "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "CausalSpaceProjection",
+        "InevitableLaws",
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "AlgebraicCancellation",
+      "source": "algebraic-cancellation/AlgebraicCancellation.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumMultiBody",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "RegimeReals",
+      "source": "regime/RegimeReals.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "Representation",
+      "source": "representation/Representation.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels",
+        "OperationalSpace",
+        "Representation.Perron",
+        "Representation.PerronGap",
+        "Representation.PerronPrimitive"
+      ]
+    },
+    {
+      "module": "Representation.Perron",
+      "source": "representation/Representation/Perron.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "Representation"
+      ]
+    },
+    {
+      "module": "Representation.PerronGap",
+      "source": "representation/Representation/PerronGap.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels",
+        "Representation.Perron"
+      ]
+    },
+    {
+      "module": "Representation.PerronPrimitive",
+      "source": "representation/Representation/PerronPrimitive.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "Representation.PerronGap"
+      ]
+    },
+    {
+      "module": "Representation.PerronIrreducible",
+      "source": "representation/Representation/PerronIrreducible.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "Representation.PerronPrimitive"
+      ]
+    },
+    {
+      "module": "SlowingDown",
+      "source": "warning/SlowingDown.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 3,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "FoldBifurcation",
+      "source": "warning/FoldBifurcation.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": [
+        "SlowingDown"
+      ]
+    },
+    {
+      "module": "DualGluing",
+      "source": "consequence-duality/DualGluing.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels",
+        "ProbabilityCore",
+        "SurvivalDistinguishability"
+      ]
+    },
+    {
+      "module": "KolmogorovCodes",
+      "source": "description-complexity/KolmogorovCodes.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "KolmogorovPairing",
+      "source": "description-complexity/KolmogorovPairing.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": [
+        "KolmogorovCodes"
+      ]
+    },
+    {
+      "module": "KolmogorovHalting",
+      "source": "description-complexity/KolmogorovHalting.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": [
+        "KolmogorovPairing"
+      ]
+    },
+    {
+      "module": "LinearInternalModel",
+      "source": "internal-model/LinearInternalModel.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1"
+      ],
+      "transitive_pillars": [
+        "P1"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "RobustInternalModel",
+      "source": "internal-model/RobustInternalModel.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1"
+      ],
+      "periphery_deps": [
+        "LinearInternalModel"
+      ]
+    },
+    {
+      "module": "LearnedInternalModel",
+      "source": "internal-model/LearnedInternalModel.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1"
+      ],
+      "periphery_deps": [
+        "RobustInternalModel"
+      ]
+    },
+    {
+      "module": "PlaneFixedPoint",
+      "source": "fixed-point/PlaneFixedPoint.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "Becoming.FallibleInquiry",
+      "source": "becoming/Becoming/FallibleInquiry.lean",
+      "package": "BecomingLegacyBridges",
+      "layer": "bridges-legacy",
+      "mathlib": false,
+      "role": "archived-capstone",
+      "lens": "archived",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "BecomingReals",
+      "source": "becoming-reals/BecomingReals.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "archived-capstone",
+      "lens": "archived",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "AlignmentReals",
+        "CellsUnderNoise",
+        "EntropyProduction",
+        "ExpectedFreeEnergyReals",
+        "FreeEnergyReals",
+        "LinearBlankets",
+        "RegimeReals",
+        "Representation",
+        "SlowingDown"
+      ]
+    },
+    {
+      "module": "RenewalBridge",
+      "source": "conditional/renewal/RenewalBridge.lean",
+      "package": "BecomingLegacyBridges",
+      "layer": "bridges-legacy",
+      "mathlib": false,
+      "role": "archived-capstone",
+      "lens": "archived",
+      "fan_in": 0,
+      "file_count": 13,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "SurvivalDistinguishability",
+      "source": "survival-distinguishability/SurvivalDistinguishability.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "QuantitativeTransfer",
+      "source": "quantitative-transfer/QuantitativeTransfer.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels"
+      ]
+    },
+    {
+      "module": "InterfaceBits",
+      "source": "interface-bits/InterfaceBits.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "MovingFeatureCone",
+      "source": "moving-feature-cone/MovingFeatureCone.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P2"
+      ],
+      "periphery_deps": [
+        "AlignmentReals"
+      ]
+    },
+    {
+      "module": "QuantumOperatorLayer",
+      "source": "quantum-operator-layer/QuantumOperatorLayer.lean",
+      "package": "BecomingQuantum",
+      "layer": "L3-operator",
+      "mathlib": true,
+      "role": "spine-operational",
+      "lens": "spine",
+      "fan_in": 21,
+      "file_count": 20,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "OperationalSpace",
+      "source": "operational-space/OperationalSpace.lean",
+      "package": "BecomingUniversal",
+      "layer": "L0-universal",
+      "mathlib": true,
+      "role": "spine-operational",
+      "lens": "spine",
+      "fan_in": 51,
+      "file_count": 16,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "UniversalKernel",
+      "source": "universal-kernel/UniversalKernel.lean",
+      "package": "BecomingQuantum",
+      "layer": "L3-operator",
+      "mathlib": true,
+      "role": "archived-capstone",
+      "lens": "archived",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "GenerativeViability",
+      "source": "generative-viability/GenerativeViability.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "spine-constructive",
+      "lens": "spine",
+      "fan_in": 15,
+      "file_count": 25,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ExpectedFreeEnergyReals",
+        "FreeEnergyReals",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "ScaleIrreducibility",
+      "source": "scale-irreducibility/ScaleIrreducibility.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 2,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GenerativeViability",
+        "ObservationalChannels",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "OpenOntology",
+      "source": "open-ontology/OpenOntology.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 8,
+      "file_count": 16,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GenerativeViability",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "QuantumOperatorLayer",
+        "ScaleIrreducibility"
+      ]
+    },
+    {
+      "module": "ConstructiveSynthesis",
+      "source": "constructive-synthesis/ConstructiveSynthesis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "spine-constructive",
+      "lens": "spine",
+      "fan_in": 36,
+      "file_count": 26,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "FreeEnergyReals",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "OpenConcern",
+      "source": "concern-emergence/OpenConcern.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 8,
+      "file_count": 17,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "ObservationalChannels",
+        "OpenOntology",
+        "OperationalSpace",
+        "QuantumOperatorLayer",
+        "ScaleIrreducibility"
+      ]
+    },
+    {
+      "module": "ProbabilisticLearning.Agnostic",
+      "source": "probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "ProbabilisticLearning.UpdatesKeepFree",
+      "source": "probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "ProbabilisticLearning.Hedge",
+      "source": "probabilistic-learning/ProbabilisticLearning/Hedge.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "ProbabilisticLearning.PosteriorConcentration",
+      "source": "probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ExpectedFreeEnergyReals"
+      ]
+    },
+    {
+      "module": "ResourceSpectrum",
+      "source": "resource-spectrum/ResourceSpectrum.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "OverlappingBoundaries",
+      "source": "overlapping-boundaries/OverlappingBoundaries.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 8,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "MultiLevelCodes",
+      "source": "multi-level-codes/MultiLevelCodes.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OpenOntology"
+      ]
+    },
+    {
+      "module": "UmegakiDPI",
+      "source": "umegaki-dpi/UmegakiDPI.lean",
+      "package": "BecomingQuantum",
+      "layer": "L3-operator",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 4,
+      "file_count": 3,
+      "direct_pillars": [
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "QuantumMultiBody",
+      "source": "quantum-multi-body/QuantumMultiBody.lean",
+      "package": "BecomingQuantum",
+      "layer": "L3-operator",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 4,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "SeeingTheWay",
+      "source": "seeing-the-way/SeeingTheWay.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "HumanAICoLearning",
+      "source": "human-ai-colearning/HumanAICoLearning.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OpenOntology"
+      ]
+    },
+    {
+      "module": "OpenFrontier",
+      "source": "open-frontier/OpenFrontier.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 3,
+      "file_count": 15,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OpenConcern",
+        "OperationalSpace",
+        "OverlappingBoundaries",
+        "ProbabilityCore",
+        "RealDynamics",
+        "ResourceSpectrum"
+      ]
+    },
+    {
+      "module": "SymbolicFlow",
+      "source": "symbolic-flow/SymbolicFlow.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 3,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OperationalSpace",
+        "OverlappingBoundaries"
+      ]
+    },
+    {
+      "module": "AffectiveAttractors",
+      "source": "affective-attractors/AffectiveAttractorsCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OpenConcern",
+        "OperationalSpace",
+        "OverlappingBoundaries",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "CognitiveAttractors",
+      "source": "cognitive-attractors/CognitiveAttractorsCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OperationalSpace",
+        "OverlappingBoundaries",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "InterconnectedBecoming",
+      "source": "interconnected-becoming/InterconnectedBecomingCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "SocietalAllostasis",
+      "source": "societal-allostasis/SocietalAllostasisCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ProjectionAudit"
+      ]
+    },
+    {
+      "module": "EvolutionaryWay",
+      "source": "evolutionary-way/EvolutionaryWayCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "ImmanentChain",
+      "source": "immanent-chain/ImmanentChainCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 0,
+      "file_count": 2,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OperationalSpace",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "DaoliL2",
+      "source": "daoli-l2/DaoliNativeKernel.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "DaoliGrammar",
+        "FreeEnergyReals",
+        "GenerativeViability",
+        "OpenOntology",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "QuantumOperatorLayer",
+        "SlowingDown"
+      ]
+    },
+    {
+      "module": "ProjectionAudit",
+      "source": "projection-audit/ProjectionAudit.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 11,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "FrontierB",
+      "source": "frontier-b/FrontierB.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 6,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ObservationalChannels",
+        "OpenFrontier",
+        "OperationalSpace",
+        "OverlappingBoundaries",
+        "ProbabilityCore",
+        "QuantumOperatorLayer",
+        "RealDynamics",
+        "SymbolicFlow",
+        "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "CompilerTarget",
+      "source": "compiler-target/CompilerTarget.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OpenOntology",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "SeeingTheWay",
+        "SymbolicFlow",
+        "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "ProbabilityCore",
+      "source": "probability-core/ProbabilityCore.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "spine-operational",
+      "lens": "spine",
+      "fan_in": 27,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "ObservationalChannels",
+      "source": "observational-channels/ObservationalChannels.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "spine-operational",
+      "lens": "spine",
+      "fan_in": 18,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "AlignmentReals",
+        "OperationalSpace",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "RealDynamics",
+      "source": "real-dynamics/RealDynamics.lean",
+      "package": "BecomingMath",
+      "layer": "L2-continuous",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 11,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "AlignmentReals",
+        "MovingFeatureCone",
+        "OperationalSpace",
+        "RegimeReals"
+      ]
+    },
+    {
+      "module": "ComplexityBarriers",
+      "source": "complexity-barriers/ComplexityBarriers.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProjectionAudit"
+      ]
+    },
+    {
+      "module": "CompositionalDepth",
+      "source": "compositional-depth/CompositionalDepth.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 2,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProbabilityCore",
+        "ProjectionAudit"
+      ]
+    },
+    {
+      "module": "ComputationalArrow",
+      "source": "computational-arrow/ComputationalArrow.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "BoundaryCalculus",
+      "source": "boundary-calculus/BoundaryCalculusCore.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 1,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OpenConcern",
+        "OpenOntology",
+        "OverlappingBoundaries"
+      ]
+    },
+    {
+      "module": "DaoliGrammar",
+      "source": "daoli-grammar/DaoliGrammar.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 1,
+      "file_count": 28,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "DaoliUCIC",
+      "source": "daoli-ucic-metatheory/DaoliUCIC.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 15,
+      "direct_pillars": [],
+      "transitive_pillars": [],
+      "periphery_deps": []
+    },
+    {
+      "module": "LightweightRuntimeTheory",
+      "source": "lightweight-runtime-theory/LightweightRuntimeTheory.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "InfoTheoryClosure",
+      "source": "info-theory-closure/InfoTheoryClosure.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 2,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "FreeEnergyReals",
+        "GenerativeViability",
+        "InterfaceBits",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "ProbabilityClosure",
+      "source": "probability-closure/ProbabilityClosure.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "FreeEnergyReals",
+        "ObservationalChannels"
+      ]
+    },
+    {
+      "module": "CryptoClosure",
+      "source": "crypto-closure/CryptoClosure.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 2,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ObservationalChannels",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "CatClosure",
+      "source": "cat-closure/CatClosure.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OpenConcern",
+        "OpenOntology"
+      ]
+    },
+    {
+      "module": "EndogenousDiscovery",
+      "source": "endogenous-discovery/EndogenousDiscovery.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "GenerativeViability",
+        "OpenConcern",
+        "OpenOntology",
+        "PolyTimeOversight",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "TransitionEscape",
+      "source": "transition-escape/TransitionEscape.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 1,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "FrontierB",
+        "GenerativeViability",
+        "OpenConcern",
+        "OpenFrontier",
+        "OverlappingBoundaries"
+      ]
+    },
+    {
+      "module": "ScopeOrderFormation",
+      "source": "scope-order-formation/ScopeOrderFormation.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 4,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "FrontierB",
+        "OpenConcern"
+      ]
+    },
+    {
+      "module": "CharacterPolymorphism",
+      "source": "character-polymorphism/CharacterPolymorphism.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GenerativeViability",
+        "InfoTheoryClosure",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "StructuralBasis",
+      "source": "structural-basis/StructuralBasis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "HarmonyAesthetics",
+      "source": "harmony-aesthetics/HarmonyAesthetics.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 4,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OpenConcern",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "NeuralCognitiveDynamics",
+      "source": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "RealDynamics",
+        "WorldModelLanguage"
+      ]
+    },
+    {
+      "module": "ScaleRenormalization",
+      "source": "scale-renormalization/ScaleRenormalization.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 1,
+      "file_count": 9,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProbabilityCore",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "OpenCarrierEmergence",
+      "source": "open-carrier-emergence/OpenCarrierEmergence.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "KRWComposition",
+      "source": "krw-composition/KRWComposition.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 2,
+      "file_count": 4,
+      "direct_pillars": [
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CompositionalDepth",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "QuantumShallowAdvantage",
+      "source": "quantum-shallow-advantage/QuantumShallowAdvantage.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 4,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumMultiBody",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "RobustInternalModelStability",
+      "source": "robust-internal-model-stability/RobustInternalModelStability.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 2,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "RobustInternalModel"
+      ]
+    },
+    {
+      "module": "StatisticalLearningBounds",
+      "source": "statistical-learning-bounds/StatisticalLearningBounds.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ProbabilisticLearning.Agnostic",
+        "ProbabilisticLearning.UpdatesKeepFree",
+        "ProbabilityCore",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "InfiniteDimOperational",
+      "source": "infinite-dim-operational/InfiniteDimOperational.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 3,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": [
+        "EntropyProduction",
+        "OperationalSpace",
+        "ProbabilityCore"
+      ]
+    },
+    {
+      "module": "OverlapGapGluing",
+      "source": "overlap-gap-gluing/OverlapGapGluing.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 2,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ComplexityBarriers",
+        "CompositionalDepth",
+        "OperationalSpace",
+        "ProjectionAudit",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "CrossScaleUnification",
+      "source": "cross-scale-unification/CrossScaleUnification.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 2,
+      "file_count": 9,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "InfiniteDimOperational",
+        "KRWComposition",
+        "OpenCarrierEmergence",
+        "OperationalSpace",
+        "OverlapGapGluing",
+        "PolyTimeOversight",
+        "ProbabilityCore",
+        "QuantumShallowAdvantage",
+        "ScaleRenormalization"
+      ]
+    },
+    {
+      "module": "AestheticCognitionMirror",
+      "source": "aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 2,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "HarmonyAesthetics",
+        "NeuralCognitiveDynamics"
+      ]
+    },
+    {
+      "module": "QuantumAC0Advantage",
+      "source": "quantum-ac0-advantage/QuantumAC0Advantage.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 4,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "KRWComposition",
+        "QuantumShallowAdvantage"
+      ]
+    },
+    {
+      "module": "PnPFrontierBridge",
+      "source": "pnp-frontier-bridge/PnPFrontierBridge.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "PolyTimeOversight",
+      "source": "polytime-oversight/PolyTimeOversight.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 4,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CryptoClosure",
+        "ObservationalChannels",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "AlignmentFrontiers",
+      "source": "alignment-frontiers/AlignmentFrontiers.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 5,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "CryptoClosure",
+        "ObservationalChannels",
+        "OperationalSpace",
+        "PolyTimeOversight",
+        "SurvivalDistinguishability",
+        "SymbolicFlow"
+      ]
+    },
+    {
+      "module": "AestheticMirrorDeepening",
+      "source": "aesthetic-mirror-deepening/AestheticMirrorDeepening.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AestheticCognitionMirror",
+        "CrossScaleUnification",
+        "HarmonyAesthetics",
+        "OverlapGapGluing",
+        "PolyTimeOversight",
+        "RobustInternalModelStability"
+      ]
+    },
+    {
+      "module": "LivingCoexistence",
+      "source": "living-coexistence/LivingCoexistence.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "HumanAICoLearning",
+        "OpenFrontier",
+        "OverlappingBoundaries",
+        "TransitionEscape"
+      ]
+    },
+    {
+      "module": "QuantumDeepFoundations",
+      "source": "quantum-deep-foundations/QuantumDeepFoundations.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 2,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalSpaceProjection",
+        "InfiniteDimOperational",
+        "OperationalSpace",
+        "QuantumOnticFoundations",
+        "QuantumOperatorLayer"
+      ]
+    },
+    {
+      "module": "FaultTolerantShallowQuantum",
+      "source": "fault-tolerant-shallow-quantum/FaultTolerantShallowQuantum.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "OperationalSpace",
+        "QuantumShallowAdvantage"
+      ]
+    },
+    {
+      "module": "StructuralRecurrence",
+      "source": "structural-recurrence/StructuralRecurrence.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 2,
+      "file_count": 7,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "BipolarOpenTower",
+        "GenerativeViability"
+      ]
+    },
+    {
+      "module": "WorldModelLanguage",
+      "source": "world-model-language/WorldModelLanguage.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 4,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "AestheticMirrorHA4",
+      "source": "aesthetic-mirror-ha4/AestheticMirrorHA4.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 1,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AestheticMirrorDeepening",
+        "HarmonyAesthetics",
+        "RobustInternalModelStability"
+      ]
+    },
+    {
+      "module": "Tier1UnifiedSpine",
+      "source": "tier1-unified-spine/Tier1UnifiedSpine.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 1,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "CrossScaleUnification",
+        "FaultTolerantShallowQuantum",
+        "OperationalSpace",
+        "PnPFrontierBridge",
+        "QuantumAC0Advantage",
+        "QuantumDeepFoundations",
+        "QuantumShallowAdvantage",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "InstitutionalDynamics",
+      "source": "institutional-dynamics/InstitutionalDynamics.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 0,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "ContinuousConceptEmergence",
+      "source": "continuous-concept-emergence/ContinuousConceptEmergence.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "RealDynamics"
+      ]
+    },
+    {
+      "module": "AlignmentLimits",
+      "source": "alignment-limits/AlignmentLimits.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 3,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "QuantumFrontierFoundations",
+      "source": "quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalSpaceProjection",
+        "ConstructiveSynthesis",
+        "InevitableLaws",
+        "InfiniteDimOperational",
+        "OperationalSpace",
+        "QuantumDeepFoundations",
+        "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "BipolarOpenTower",
+      "source": "bipolar-open-tower/BipolarOpenTower.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 2,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "EpistemicConcernUnification",
+      "source": "epistemic-concern-unification/EpistemicConcernUnification.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-harmony-society",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AestheticMirrorHA4",
+        "EndogenousDiscovery",
+        "RealDynamics",
+        "ScopeOrderFormation",
+        "Tier1UnifiedSpine"
+      ]
+    },
+    {
+      "module": "BipolarOpenTowerContinuous",
+      "source": "bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "StructuralRecurrenceDynamics",
+      "source": "structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 3,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GenerativeViability",
+        "OperationalSpace",
+        "ProbabilityCore",
+        "StructuralRecurrence"
+      ]
+    },
+    {
+      "module": "CFP9DiscreteGaugeGravity",
+      "source": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "Item12ScopePhaseBoundary",
+      "source": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 3,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "FrontierB",
+        "ProbabilityCore",
+        "ScopeOrderFormation"
+      ]
+    },
+    {
+      "module": "ProtoValenceGenesis",
+      "source": "proto-valence-genesis/ProtoValenceGenesis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "BatchCoordination",
+      "source": "batch-coordination/BatchCoordination.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "OrderCondensation",
+      "source": "order-condensation/OrderCondensation.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 2,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "module": "IntersubjectiveScopeWidening",
+      "source": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AestheticCognitionMirror",
+        "AlignmentFrontiers",
+        "AlignmentLimits",
+        "ConstructiveSynthesis",
+        "HarmonyAesthetics",
+        "Item12ScopePhaseBoundary",
+        "LanguageEmergenceGrounding",
+        "WorldModelLanguage"
+      ]
+    },
+    {
+      "module": "LanguageEmergenceGrounding",
+      "source": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "WorldModelLanguage"
+      ]
+    },
+    {
+      "module": "CompressionSpillover",
+      "source": "compression-spillover/CompressionSpillover.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "InfoTheoryClosure",
+        "ScopeOrderFormation"
+      ]
+    },
+    {
+      "module": "ReflexiveEpistemicGame",
+      "source": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "AlignmentLimits"
+      ]
+    },
+    {
+      "module": "LivingLanguageDynamics",
+      "source": "living-language-dynamics/LivingLanguageDynamics.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "NeuroBoundaryBridges",
+      "source": "neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "CorpusCoevolution",
+      "source": "corpus-coevolution/CorpusCoevolution.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "WorldModelLanguage"
+      ]
+    },
+    {
+      "module": "UnificationFrontiers",
+      "source": "unification-frontiers/UnificationFrontiers.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "BipolarOpenTower",
+        "Item12ScopePhaseBoundary",
+        "OrderCondensation",
+        "StructuralRecurrence"
+      ]
+    },
+    {
+      "module": "NeuroExecutiveAllostasis",
+      "source": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "DiscoveryAndPhaseOperators",
+      "source": "discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "OpenCarrierIdentity",
+      "source": "open-carrier-identity/OpenCarrierIdentity.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "OpenOperatorsFullPicture",
+      "source": "open-operators-full-picture/OpenOperatorsFullPicture.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1"
+      ],
+      "transitive_pillars": [
+        "P1"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "MindGenesisChain",
+      "source": "mind-genesis-chain/MindGenesisChain.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "AlignmentLimits",
+        "CompressionSpillover",
+        "ConstructiveSynthesis",
+        "FrontierB",
+        "IntersubjectiveScopeWidening",
+        "Item12ScopePhaseBoundary",
+        "OrderCondensation",
+        "ProtoValenceGenesis",
+        "ScopeOrderFormation"
+      ]
+    }
+  ]
+}
