@@ -55,6 +55,20 @@ class TestEV19ProtocolFreeze(unittest.TestCase):
         self.assertNotIn("/home/", text)
         bus.sanitize_no_floats(json.loads(text), "ev19_stage2_freeze_dryrun.json")
 
+    def test_stage3_data_audit_honest_record(self) -> None:
+        info = ev19_evaluator.verify_freeze_spec(HERE / "FREEZE-SPEC.json")
+        audit_path = HERE / "receipts" / "ev19_stage3_data_audit.json"
+        self.assertTrue(audit_path.is_file(), f"Missing Stage 3 audit receipt: {audit_path}")
+        raw_text = audit_path.read_text(encoding="utf-8")
+        self.assertNotIn("/Users/", raw_text)
+        self.assertNotIn("/home/", raw_text)
+        data = json.loads(raw_text)
+        bus.sanitize_no_floats(data, audit_path.name)
+        self.assertEqual(data["status"], "stage3_no_raw_numeric_table_in_plos_si")
+        self.assertEqual(data["freeze_spec_sha256"], info["sha256"])
+        self.assertEqual(data["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertTrue(len(data["downloaded_files_audit"]) >= 6)
+
 
 if __name__ == "__main__":
     unittest.main()
