@@ -142,7 +142,7 @@ theorem sumListNat_mul_left {α : Type} (c : Nat) (f : α → Nat) (xs : List α
 theorem sumListNat_const {α : Type} (c : Nat) (xs : List α) :
     sumListNat (fun _ => c) xs = xs.length * c := by
   induction xs with
-  | nil => rfl
+  | nil => exact (Nat.zero_mul c).symm
   | cons _ rest ih =>
     change c + sumListNat (fun _ => c) rest = (rest.length + 1) * c
     rw [ih, Nat.add_mul, Nat.one_mul]
@@ -168,7 +168,7 @@ theorem sumFinNat_le_of_pointwise {m : Nat} (f g : Fin m → Nat) (h : ∀ j, f 
 theorem sumFinNat_const (m c : Nat) :
     sumFinNat (fun _ : Fin m => c) = m * c := by
   induction m with
-  | zero => rfl
+  | zero => exact (Nat.zero_mul c).symm
   | succ m ih =>
     change c + sumFinNat (fun _ : Fin m => c) = (m + 1) * c
     rw [ih, Nat.add_mul, Nat.one_mul]
@@ -202,6 +202,7 @@ theorem one_le_sumFinNat_of_witness : ∀ {m : Nat} (q : Fin m → Bool) (j : Fi
     exact Nat.le_add_right 1 _
   | m + 1, q, ⟨k + 1, hk⟩, hj => by
     have hrec := one_le_sumFinNat_of_witness (fun i => q i.succ) ⟨k, Nat.lt_of_succ_lt_succ hk⟩ hj
+    dsimp only at hrec
     change 1 ≤ cond (q ⟨0, Nat.succ_pos m⟩) 1 0 + sumFinNat (fun i => cond (q i.succ) 1 0)
     omega
 
@@ -508,11 +509,11 @@ theorem lo_bot_le (w : Int) (b : Bool) :
     change (if w < 0 then w else 0) ≤ 0
     by_cases hw : w < 0
     · rw [if_pos hw]; omega
-    · rw [if_neg hw]; omega
+    · rw [if_neg hw]
   | true =>
     change (if w < 0 then w else 0) ≤ w
     by_cases hw : w < 0
-    · rw [if_pos hw]; omega
+    · rw [if_pos hw]
     · rw [if_neg hw]; omega
 
 theorem le_hi_bot (w : Int) (b : Bool) :
@@ -522,11 +523,11 @@ theorem le_hi_bot (w : Int) (b : Bool) :
     change 0 ≤ (if 0 < w then w else 0)
     by_cases hw : 0 < w
     · rw [if_pos hw]; omega
-    · rw [if_neg hw]; omega
+    · rw [if_neg hw]
   | true =>
     change w ≤ (if 0 < w then w else 0)
     by_cases hw : 0 < w
-    · rw [if_pos hw]; omega
+    · rw [if_pos hw]
     · rw [if_neg hw]; omega
 
 theorem evalLayerGate_sandwich {m : Nat} (g : LayerGate m) (k : Fin m → Kleene3) (x : Fin m → Bool)
@@ -788,9 +789,10 @@ def trivialSingleBinPartition (nL : Nat) (g : IntLTFGate) : GateQuantilePartitio
       apply sumListNat_le_of_pointwise
       intro _ _
       cases decide ((⟨0, Nat.succ_pos 0⟩ : Fin 1) = i) <;> decide
-    rw [sumListNat_const, allBitStrings_length, Nat.mul_one] at hLe
+    have hOne : sumListNat (fun _ => 1) (allBitStrings nL) = 2 ^ nL := by
+      rw [sumListNat_const, allBitStrings_length, Nat.mul_one]
     rw [Nat.one_mul]
-    exact hLe
+    exact Nat.le_trans hLe (Nat.le_of_eq hOne)
   binCountBound := by decide
 
 /-- For ANY gate partition and ANY right half `v`, at most one non-singleton bin is ambiguous,
@@ -1274,7 +1276,7 @@ theorem quantile_mitm_linear_saving (n s1 B L : Nat)
 Immediate specialization of `quantile_mitm_subexp_ops_bound` to any cube-root saving `4 ≤ k`, `k ^ 3 ≤ n`
 for `n ≥ 64`. -/
 theorem quantile_mitm_cube_root_saving (n s1 B L k : Nat)
-    (hn : 64 ≤ n) (hk4 : 4 ≤ k) (hCube : k ^ 3 ≤ n)
+    (hk4 : 4 ≤ k) (hCube : k ^ 3 ≤ n)
     (hL2 : 2 ≤ L) (hLle : L ≤ n / 8)
     (hBins : 2 * B ≤ 2 ^ L) (hFanPow : s1 ≤ 2 ^ L) (hFanRegime : L * s1 ≤ n / 4) :
     qmitmOps n s1 B ≤ 2 ^ (n - k) ∧ qmitmOps n s1 B < 2 ^ n ∧ qmitmSpace n s1 B < 2 ^ n := by
@@ -1320,7 +1322,6 @@ def tc0SparseBottomHasFastCAPP (spec : TC0SparseBottomSpec) :
   budgetBelowBruteForce := ⟨spec.n0, fun n hn =>
     (quantile_mitm_cube_root_saving n (spec.s1Of n) (spec.binOf n)
       (spec.logWidthOf n) (spec.savingOf n)
-      (Nat.le_trans spec.n0_ge_64 hn)
       (spec.saving_ge_4 n hn)
       (spec.saving_cube_le n hn)
       (spec.logWidth_ge_2 n hn)
@@ -1438,14 +1439,14 @@ Simultaneously certifies sub-exponential `qmitmOps ≤ 2 ^ (n - k) < 2 ^ n` in t
 sparse-bottom regime and strict `2 ^ n < qmitmOps` blowup at superlinear fan-in `s₁ ≥ n + 1`
 (characterizing the method's own budget boundary, not an unconditional lower bound on general `TC^0`). -/
 theorem wall_1b_sharp_phase_dichotomy (n s1Sparse s1General B L k : Nat)
-    (hn : 64 ≤ n) (hk4 : 4 ≤ k) (hCube : k ^ 3 ≤ n)
+    (hk4 : 4 ≤ k) (hCube : k ^ 3 ≤ n)
     (hB : 1 ≤ B) (hL2 : 2 ≤ L) (hLle : L ≤ n / 8)
     (hBins : 2 * B ≤ 2 ^ L) (hFanPow : s1Sparse ≤ 2 ^ L) (hFanRegime : L * s1Sparse ≤ n / 4)
     (hSuper : n + 1 ≤ s1General) :
     qmitmOps n s1Sparse B ≤ 2 ^ (n - k) ∧
     qmitmOps n s1Sparse B < 2 ^ n ∧
     2 ^ n < qmitmOps n s1General B := by
-  have hSub := quantile_mitm_cube_root_saving n s1Sparse B L k hn hk4 hCube hL2 hLle hBins hFanPow hFanRegime
+  have hSub := quantile_mitm_cube_root_saving n s1Sparse B L k hk4 hCube hL2 hLle hBins hFanPow hFanRegime
   have hWall := wall_1b_superlinear_tc0_exceeds_brute_force n s1General B hB hSuper
   exact ⟨hSub.1, hSub.2.1, hWall.2⟩
 
@@ -1653,8 +1654,8 @@ theorem theorem_a4b_planted_tribe_coupling_tv_bound {k : Nat} (m t : Nat) (δ : 
     div_le_div_of_nonneg_right (Nat.cast_le.mpr hBudget) hmPos.le
   exact ⟨h1, le_trans h1 hDelta⟩
 
-/-- Elementary Bernoulli inequality `1 - t * x ≤ (1 - x) ^ t` for `0 ≤ x ≤ 1`. -/
-theorem bernoulli_one_sub_pow_ge (x : ℝ) (t : Nat) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+/-- Elementary Bernoulli inequality `1 - t * x ≤ (1 - x) ^ t` for `x ≤ 1`. -/
+theorem bernoulli_one_sub_pow_ge (x : ℝ) (t : Nat) (hx1 : x ≤ 1) :
     1 - (t : ℝ) * x ≤ (1 - x) ^ t := by
   induction t with
   | zero =>
@@ -1675,8 +1676,7 @@ theorem theorem_a4b_noisy_repetition_hellinger_tv_bound (t : Nat) (η δ : ℝ)
     (hStep : 4 * η ^ 2 ≤ 1) (hTarget : 4 * (t : ℝ) * η ^ 2 ≤ δ ^ 2) :
     1 - (1 - 4 * η ^ 2) ^ t ≤ 4 * (t : ℝ) * η ^ 2 ∧
     1 - (1 - 4 * η ^ 2) ^ t ≤ δ ^ 2 := by
-  have hx0 : 0 ≤ 4 * η ^ 2 := by positivity
-  have hBern := bernoulli_one_sub_pow_ge (4 * η ^ 2) t hx0 hStep
+  have hBern := bernoulli_one_sub_pow_ge (4 * η ^ 2) t hStep
   have h1 : 1 - (1 - 4 * η ^ 2) ^ t ≤ 4 * (t : ℝ) * η ^ 2 := by linarith
   exact ⟨h1, le_trans h1 hTarget⟩
 
@@ -1865,7 +1865,7 @@ def concreteWhiteBoxTC0State : WhiteBoxTC0State where
   k := 4
   opsBound :=
     (quantile_mitm_cube_root_saving 64 3 16 5 4
-      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide)).1
 
 /-- Mechanistic invariant independent of any normative orientation. -/

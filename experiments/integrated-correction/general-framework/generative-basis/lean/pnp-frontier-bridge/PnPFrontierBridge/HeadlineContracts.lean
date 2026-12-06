@@ -141,7 +141,7 @@ def contract_quantile_mitm_linear_saving :
 
 def contract_quantile_mitm_cube_root_saving :
     ∀ (n s1 B L k : Nat),
-      64 ≤ n → 4 ≤ k → k ^ 3 ≤ n → 2 ≤ L → L ≤ n / 8 →
+      4 ≤ k → k ^ 3 ≤ n → 2 ≤ L → L ≤ n / 8 →
       2 * B ≤ 2 ^ L → s1 ≤ 2 ^ L → L * s1 ≤ n / 4 →
       qmitmOps n s1 B ≤ 2 ^ (n - k) ∧ qmitmOps n s1 B < 2 ^ n ∧ qmitmSpace n s1 B < 2 ^ n :=
   @quantile_mitm_cube_root_saving
@@ -157,7 +157,7 @@ def contract_tc0_sparse_bottom_williams_separation :
 
 def contract_wall_1b_sharp_phase_dichotomy :
     ∀ (n s1Sparse s1General B L k : Nat),
-      64 ≤ n → 4 ≤ k → k ^ 3 ≤ n → 1 ≤ B → 2 ≤ L → L ≤ n / 8 →
+      4 ≤ k → k ^ 3 ≤ n → 1 ≤ B → 2 ≤ L → L ≤ n / 8 →
       2 * B ≤ 2 ^ L → s1Sparse ≤ 2 ^ L → L * s1Sparse ≤ n / 4 → n + 1 ≤ s1General →
       qmitmOps n s1Sparse B ≤ 2 ^ (n - k) ∧
       qmitmOps n s1Sparse B < 2 ^ n ∧
