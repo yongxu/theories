@@ -137,13 +137,13 @@ theorem measure_pi_add_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
       ∑ σ : ι → Bool, Measure.pi (fun i => if σ i then A i else B i) := by
   have hFin : ∀ σ : ι → Bool, ∀ i : ι, IsFiniteMeasure (if σ i then A i else B i) := by
     intro σ i
-    cases hσ : σ i
-    · simp only [hσ, Bool.false_eq_true, ↓reduceIte]; infer_instance
-    · simp only [hσ, ↓reduceIte]; infer_instance
+    cases σ i
+    · simp only [Bool.false_eq_true, ↓reduceIte]; infer_instance
+    · simp only [↓reduceIte]; infer_instance
   have hFinSum : ∀ i : ι, IsFiniteMeasure (A i + B i) := fun i => inferInstance
-  symm
   apply Measure.pi_eq
   intro s _
+  symm
   rw [measure_finset_sum_apply]
   have hTerm : ∀ σ : ι → Bool,
       (Measure.pi (fun i => if σ i then A i else B i)) (Set.univ.pi s) =
@@ -152,9 +152,7 @@ theorem measure_pi_add_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     haveI : ∀ i : ι, IsFiniteMeasure (if σ i then A i else B i) := hFin σ
     rw [Measure.pi_pi]
     refine Finset.prod_congr rfl fun i _ => ?_
-    cases hσ : σ i
-    · simp [hσ]
-    · simp [hσ]
+    cases σ i <;> simp
   simp_rw [hTerm]
   rw [← Fintype.prod_sum (fun (i : ι) (b : Bool) => if b then A i (s i) else B i (s i))]
   refine Finset.prod_congr rfl fun i _ => ?_
@@ -171,7 +169,8 @@ theorem measure_pi_apply_le_pi_add {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hEq : (fun i => if σ₀ i then A i else B i) = A := funext fun _ => rfl
   have hle : (Measure.pi (fun i => if σ₀ i then A i else B i)) s ≤
       ∑ σ : ι → Bool, (Measure.pi (fun i => if σ i then A i else B i)) s :=
-    Finset.single_le_sum (fun _ _ => zero_le _) (Finset.mem_univ σ₀)
+    Finset.single_le_sum (f := fun σ : ι → Bool => (Measure.pi (fun i => if σ i then A i else B i)) s)
+      (fun _ _ => zero_le) (Finset.mem_univ σ₀)
   rwa [hEq] at hle
 
 /-! ## Section 2: Continuous / General-Measure PBR Exclusion (`t ∈ (0, 1]`) -/
@@ -251,7 +250,7 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
     let r₀ : Λ → ℝ≥0∞ := fun l => if l ∈ E₀ then f₀ l - c₀ else f₀ l
     let r₁ : Λ → ℝ≥0∞ := fun l => if l ∈ E₀ then f₁ l - c₀ else f₁ l
     have hg_meas : Measurable g := Measurable.ite hE₀_meas measurable_const measurable_const
-    let λE : Measure Λ := ν.withDensity g
+    let lamE : Measure Λ := ν.withDensity g
     let μ₀Rem : Measure Λ := ν.withDensity r₀
     let μ₁Rem : Measure Λ := ν.withDensity r₁
     have hFun₀ : (fun l => g l + r₀ l) = f₀ := by
@@ -266,23 +265,23 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
       · simp only [g, r₁, hl, ↓reduceIte]
         exact add_tsub_cancel_of_le hl.2
       · simp only [g, r₁, hl, ↓reduceIte, zero_add]
-    have hAdd₀ : λE + μ₀Rem = M.μ₀ := by
+    have hAdd₀ : lamE + μ₀Rem = M.μ₀ := by
       rw [← hwd₀]
       refine Measure.ext fun A hA => ?_
       rw [Measure.add_apply, withDensity_apply _ hA, withDensity_apply _ hA, withDensity_apply _ hA,
         ← lintegral_add_left hg_meas, hFun₀]
-    have hAdd₁ : λE + μ₁Rem = M.μ₁ := by
+    have hAdd₁ : lamE + μ₁Rem = M.μ₁ := by
       rw [← hwd₁]
       refine Measure.ext fun A hA => ?_
       rw [Measure.add_apply, withDensity_apply _ hA, withDensity_apply _ hA, withDensity_apply _ hA,
         ← lintegral_add_left hg_meas, hFun₁]
-    have hλE_fin : IsFiniteMeasure λE := by
+    have hlamE_fin : IsFiniteMeasure lamE := by
       refine ⟨?_⟩
-      have hle : λE Set.univ ≤ M.μ₀ Set.univ := by
+      have hle : lamE Set.univ ≤ M.μ₀ Set.univ := by
         rw [← hAdd₀, Measure.add_apply]
         exact le_self_add
       calc
-        λE Set.univ ≤ M.μ₀ Set.univ := hle
+        lamE Set.univ ≤ M.μ₀ Set.univ := hle
         _ = 1 := measure_univ
         _ < ⊤ := by simp
     have hμ₀Rem_fin : IsFiniteMeasure μ₀Rem := by
@@ -303,30 +302,30 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
         μ₁Rem Set.univ ≤ M.μ₁ Set.univ := hle
         _ = 1 := measure_univ
         _ < ⊤ := by simp
-    have hλE_pos : 0 < λE Set.univ := by
-      have hE_le : λE E₀ ≤ λE Set.univ := measure_mono (Set.subset_univ E₀)
-      have hc_le : c₀ * ν E₀ ≤ λE E₀ := by
+    have hlamE_pos : 0 < lamE Set.univ := by
+      have hE_le : lamE E₀ ≤ lamE Set.univ := measure_mono (Set.subset_univ E₀)
+      have hc_le : c₀ * ν E₀ ≤ lamE E₀ := by
         calc
           c₀ * ν E₀ = ∫⁻ _ in E₀, c₀ ∂ν := by rw [setLIntegral_const]
           _ ≤ ∫⁻ l in E₀, g l ∂ν :=
             setLIntegral_mono_ae' hE₀_meas (Filter.Eventually.of_forall fun l hl => by
               simp only [g, hl, ↓reduceIte, le_rfl])
-          _ = λE E₀ := (withDensity_apply _ hE₀_meas).symm
+          _ = lamE E₀ := (withDensity_apply _ hE₀_meas).symm
       have hmul_pos : 0 < c₀ * ν E₀ := ENNReal.mul_pos hc₀_pos.ne' hm_ne
       exact lt_of_lt_of_le hmul_pos (le_trans hc_le hE_le)
-    let ΠE : Measure (Fin n → Λ) := Measure.pi (fun _ : Fin n => λE)
-    have hΠE_pos : 0 < ΠE Set.univ := by
-      haveI : IsFiniteMeasure λE := hλE_fin
+    let piLamE : Measure (Fin n → Λ) := Measure.pi (fun _ : Fin n => lamE)
+    have hpiLamE_pos : 0 < piLamE Set.univ := by
+      haveI : IsFiniteMeasure lamE := hlamE_fin
       have hU : (Set.univ : Set (Fin n → Λ)) = Set.univ.pi (fun _ => Set.univ) := by
         ext ω
         simp
-      have hProd : ΠE Set.univ = (λE Set.univ) ^ n := by
-        change (Measure.pi fun _ : Fin n => λE) Set.univ = _
+      have hProd : piLamE Set.univ = (lamE Set.univ) ^ n := by
+        change (Measure.pi fun _ : Fin n => lamE) Set.univ = _
         rw [hU, Measure.pi_pi]
         simp
       rw [hProd, pos_iff_ne_zero]
-      exact pow_ne_zero n hλE_pos.ne'
-    have hΠE_null : ∀ k : κ, ΠE {ω : Fin n → Λ | 0 < M.ξ k ω} = 0 := by
+      exact pow_ne_zero n hlamE_pos.ne'
+    have hpiLamE_null : ∀ k : κ, piLamE {ω : Fin n → Λ | 0 < M.ξ k ω} = 0 := by
       intro k
       obtain ⟨x, hx⟩ := hanti k
       have hint_zero : ∫ ω, M.ξ k ω ∂(M.prodMeasure x) = 0 := by
@@ -341,7 +340,7 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
         by_cases hxi : x i = 0
         · simp only [rem, hxi, ↓reduceIte]; exact hμ₀Rem_fin
         · simp only [rem, hxi, ↓reduceIte]; exact hμ₁Rem_fin
-      have hsplit : M.prodMeasure x = Measure.pi (fun i => λE + rem i) := by
+      have hsplit : M.prodMeasure x = Measure.pi (fun i => lamE + rem i) := by
         unfold MeasureOnticModel.prodMeasure
         congr 1
         funext i
@@ -351,11 +350,11 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
       let B : ℕ → Set (Fin n → Λ) := fun j => {ω | ((j + 1 : ℕ) : ℝ)⁻¹ ≤ M.ξ k ω}
       have hB_meas : ∀ j, MeasurableSet (B j) :=
         fun j => measurableSet_le measurable_const (M.ξ_measurable k)
-      have hB_null : ∀ j : ℕ, ΠE (B j) = 0 := by
+      have hB_null : ∀ j : ℕ, piLamE (B j) = 0 := by
         intro j
         have hδ_pos : (0 : ℝ) < ((j + 1 : ℕ) : ℝ)⁻¹ := by positivity
         have hmul_zero : ENNReal.ofReal (((j + 1 : ℕ) : ℝ)⁻¹) * (M.prodMeasure x) (B j) = 0 := by
-          apply le_antisymm _ (zero_le _)
+          apply le_antisymm _ (by simp)
           calc
             ENNReal.ofReal (((j + 1 : ℕ) : ℝ)⁻¹) * (M.prodMeasure x) (B j)
                 = ∫⁻ _ in B j, ENNReal.ofReal (((j + 1 : ℕ) : ℝ)⁻¹) ∂(M.prodMeasure x) := by
@@ -370,13 +369,13 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
           rcases mul_eq_zero.mp hmul_zero with hδ | hB0
           · exact absurd hδ (ENNReal.ofReal_pos.mpr hδ_pos).ne'
           · exact hB0
-        have hle_prod : ΠE (B j) ≤ (M.prodMeasure x) (B j) := by
-          haveI : IsFiniteMeasure λE := hλE_fin
+        have hle_prod : piLamE (B j) ≤ (M.prodMeasure x) (B j) := by
+          haveI : IsFiniteMeasure lamE := hlamE_fin
           haveI : ∀ i : Fin n, IsFiniteMeasure (rem i) := hrem_fin
           rw [hsplit]
-          exact measure_pi_apply_le_pi_add (fun _ => λE) rem (B j)
+          exact measure_pi_apply_le_pi_add (fun _ => lamE) rem (B j)
         rw [hprod_B_zero] at hle_prod
-        exact le_antisymm hle_prod (zero_le _)
+        exact le_antisymm hle_prod (by simp)
       have hA_sub : {ω : Fin n → Λ | 0 < M.ξ k ω} ⊆ ⋃ j : ℕ, B j := by
         intro ω hω
         have hω_pos : 0 < M.ξ k ω := hω
@@ -401,14 +400,14 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
         exact hnone (Set.mem_iUnion.mpr ⟨k, not_le.mp hgt⟩)
       have hsum : ∑ k : κ, M.ξ k ω ≤ 0 := Finset.sum_nonpos fun k _ => hle k
       linarith [M.ξ_sum_one ω]
-    have hΠE_zero : ΠE Set.univ = 0 :=
-      measure_mono_null hUniv_sub (measure_iUnion_null hΠE_null)
-    exact hΠE_pos.ne' hΠE_zero
+    have hpiLamE_zero : piLamE Set.univ = 0 :=
+      measure_mono_null hUniv_sub (measure_iUnion_null hpiLamE_null)
+    exact hpiLamE_pos.ne' hpiLamE_zero
   let T : Set Λ := {l : Λ | f₀ l ≤ 0}
   have hT_meas : MeasurableSet T := measurableSet_le hf₀ measurable_const
   have hμ₀T : M.μ₀ T = 0 := by
     rw [← hwd₀, withDensity_apply _ hT_meas]
-    apply le_antisymm _ (zero_le _)
+    apply le_antisymm _ zero_le
     calc
       ∫⁻ l in T, f₀ l ∂ν ≤ ∫⁻ _ in T, (0 : ℝ≥0∞) ∂ν :=
         setLIntegral_mono_ae' hT_meas (Filter.Eventually.of_forall fun l hl => hl)
@@ -427,21 +426,21 @@ theorem measure_mutuallySingular_of_antidistinguishable {Λ : Type*} [Measurable
         · exact Or.inl ⟨hl, hlS⟩
         · exact Or.inr ⟨hl, hlS⟩
     have hμ₁_inter : M.μ₁ (Tᶜ ∩ S) = 0 :=
-      le_antisymm (le_trans (measure_mono Set.inter_subset_right) (le_of_eq (h₁_ac hνS))) (zero_le _)
+      le_antisymm (le_trans (measure_mono Set.inter_subset_right) (le_of_eq (h₁_ac hνS))) zero_le
     have hμ₁_diff : M.μ₁ (Tᶜ \ S) = 0 := by
       rw [← hwd₁, withDensity_apply _ (hT_meas.compl.diff hS_meas)]
-      apply le_antisymm _ (zero_le _)
+      apply le_antisymm _ zero_le
       calc
         ∫⁻ l in (Tᶜ \ S), f₁ l ∂ν ≤ ∫⁻ _ in (Tᶜ \ S), (0 : ℝ≥0∞) ∂ν := by
           refine setLIntegral_mono_ae' (hT_meas.compl.diff hS_meas)
             (Filter.Eventually.of_forall fun l hl => ?_)
           have hf₀_pos : 0 < f₀ l := not_le.mp hl.1
           have hmin0 : min (f₀ l) (f₁ l) ≤ 0 := not_lt.mp hl.2
-          have hmin_eq : min (f₀ l) (f₁ l) = 0 := le_antisymm hmin0 (zero_le _)
+          have hmin_eq : min (f₀ l) (f₁ l) = 0 := le_antisymm hmin0 zero_le
           rcases min_choice (f₀ l) (f₁ l) with h0 | h1
-          · exfalso; rw [hmin_eq] at h0; exact hf₀_pos.ne' h0
+          · exfalso; rw [hmin_eq] at h0; exact hf₀_pos.ne' h0.symm
           · rw [hmin_eq] at h1
-            exact h1.le
+            exact h1.symm.le
         _ = 0 := by rw [setLIntegral_const, zero_mul]
     rw [← hUnionT, measure_union hDisjT (hT_meas.compl.diff hS_meas), hμ₁_inter, hμ₁_diff, add_zero]
   exact ⟨T, hT_meas, hμ₀T, hμ₁Tc⟩
@@ -460,7 +459,7 @@ theorem measure_rnDeriv_overlap_zero_of_mutuallySingular {Λ : Type*} [Measurabl
   have hwd₀ : ν.withDensity (μ₀.rnDeriv ν) = μ₀ := Measure.withDensity_rnDeriv_eq μ₀ ν h₀
   have hwd₁ : ν.withDensity (μ₁.rnDeriv ν) = μ₁ := Measure.withDensity_rnDeriv_eq μ₁ ν h₁
   have hovT : ov T = 0 := by
-    apply le_antisymm _ (zero_le _)
+    apply le_antisymm _ zero_le
     calc
       ov T = ∫⁻ l in T, min (μ₀.rnDeriv ν l) (μ₁.rnDeriv ν l) ∂ν :=
         withDensity_apply _ hT_meas
@@ -469,7 +468,7 @@ theorem measure_rnDeriv_overlap_zero_of_mutuallySingular {Λ : Type*} [Measurabl
       _ = μ₀ T := by rw [← withDensity_apply _ hT_meas, hwd₀]
       _ = 0 := hμ₀T
   have hovTc : ov Tᶜ = 0 := by
-    apply le_antisymm _ (zero_le _)
+    apply le_antisymm _ zero_le
     calc
       ov Tᶜ = ∫⁻ l in Tᶜ, min (μ₀.rnDeriv ν l) (μ₁.rnDeriv ν l) ∂ν :=
         withDensity_apply _ hT_meas.compl
@@ -581,20 +580,16 @@ theorem epistemicMu0_singleton (x : ℝ) : epistemicMu0 {x} = 0 := by
   rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply (measurableSet_singleton x)]
   have hle : volume ({x} ∩ Set.Icc (0 : ℝ) (2 / 3)) ≤ volume ({x} : Set ℝ) :=
     measure_mono Set.inter_subset_left
-  have h0 : volume ({x} ∩ Set.Icc (0 : ℝ) (2 / 3)) = 0 := by
-    simp at hle
-    exact le_antisymm hle (zero_le _)
-  rw [h0, mul_zero]
+  simp at hle
+  rw [hle, mul_zero]
 
 theorem epistemicMu1_singleton (x : ℝ) : epistemicMu1 {x} = 0 := by
   unfold epistemicMu1
   rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply (measurableSet_singleton x)]
   have hle : volume ({x} ∩ Set.Icc (1 / 3 : ℝ) 1) ≤ volume ({x} : Set ℝ) :=
     measure_mono Set.inter_subset_left
-  have h0 : volume ({x} ∩ Set.Icc (1 / 3 : ℝ) 1) = 0 := by
-    simp at hle
-    exact le_antisymm hle (zero_le _)
-  rw [h0, mul_zero]
+  rw [Real.volume_singleton] at hle
+  rw [le_antisymm hle zero_le, mul_zero]
 
 theorem epistemicMu0_noAtoms : NoAtoms epistemicMu0 :=
   ⟨epistemicMu0_singleton⟩
@@ -623,11 +618,11 @@ theorem epistemicMu1_ac_unitInterval : epistemicMu1 ≪ unitIntervalMeasure := b
   rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply hs, h0, mul_zero]
 
 /-- Single-copy Pauli-`Z` response kernel on `Fin 1 → ℝ`: `true` on `λ ≤ 2/3`, `false` on `2/3 < λ`. -/
-def epistemicRespZ (out : Bool) (ω : Fin 1 → ℝ) : ℝ :=
+noncomputable def epistemicRespZ (out : Bool) (ω : Fin 1 → ℝ) : ℝ :=
   if out then (if ω 0 ≤ 2 / 3 then 1 else 0) else (if 2 / 3 < ω 0 then 1 else 0)
 
 /-- Single-copy Pauli-`X` response kernel on `Fin 1 → ℝ`: `true` on `1/3 ≤ λ`, `false` on `λ < 1/3`. -/
-def epistemicRespX (out : Bool) (ω : Fin 1 → ℝ) : ℝ :=
+noncomputable def epistemicRespX (out : Bool) (ω : Fin 1 → ℝ) : ℝ :=
   if out then (if 1 / 3 ≤ ω 0 then 1 else 0) else (if ω 0 < 1 / 3 then 1 else 0)
 
 theorem epistemicRespZ_measurable (out : Bool) : Measurable (epistemicRespZ out) := by
@@ -680,16 +675,18 @@ noncomputable def epistemicXModel : MeasureOnticModel ℝ 1 Bool where
   ξ_sum_one ω := by
     rw [Fintype.sum_bool]
     dsimp [epistemicRespX]
-    by_cases h : 1 / 3 ≤ ω 0
-    · have hnot : ¬ (ω 0 < 1 / 3) := not_lt.mpr h
-      simp [h, hnot]
-    · have hlt : ω 0 < 1 / 3 := lt_of_not_ge h
-      simp [h, hlt]
+    simp only [one_div]
+    by_cases h : (3 : ℝ)⁻¹ ≤ ω 0
+    · simp [h, not_lt.mpr h]
+    · simp [h, lt_of_not_ge h]
 
-theorem integral_ite_one_zero_restrict (I A : Set ℝ) (hA : MeasurableSet A) :
+theorem integral_ite_one_zero_restrict (I A : Set ℝ) (hA : MeasurableSet A)
+    [DecidablePred (· ∈ A)] :
     ∫ x, (if x ∈ A then (1 : ℝ) else 0) ∂(Measure.restrict volume I) = (volume (A ∩ I)).toReal := by
-  change ∫ x, A.indicator (fun _ => (1 : ℝ)) x ∂(Measure.restrict volume I) = _
-  rw [integral_indicator_const (1 : ℝ) hA, smul_eq_mul, mul_one, measureReal_def,
+  have hfn : (fun x => if x ∈ A then (1 : ℝ) else 0) = A.indicator (fun _ => (1 : ℝ)) := by
+    funext x
+    simp [Set.indicator_apply]
+  rw [hfn, integral_indicator_const (1 : ℝ) hA, smul_eq_mul, mul_one, measureReal_def,
     Measure.restrict_apply hA]
 
 /-- Exact continuous overlap integral `∫⁻ x, min (rnDeriv μ₀ ν x) (rnDeriv μ₁ ν x) ∂ν = 1 / 2`
@@ -698,6 +695,8 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
     (h0 : epistemicMu0 ≪ ν) (h1 : epistemicMu1 ≪ ν) :
     ∫⁻ x, min (epistemicMu0.rnDeriv ν x) (epistemicMu1.rnDeriv ν x) ∂ν =
       ENNReal.ofReal (1 / 2) := by
+  haveI : IsProbabilityMeasure epistemicMu0 := epistemicMu0_isProbability
+  haveI : IsProbabilityMeasure epistemicMu1 := epistemicMu1_isProbability
   let f₀ : ℝ → ℝ≥0∞ := epistemicMu0.rnDeriv ν
   let f₁ : ℝ → ℝ≥0∞ := epistemicMu1.rnDeriv ν
   let ov : Measure ℝ := ν.withDensity (fun x => min (f₀ x) (f₁ x))
@@ -715,7 +714,7 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
   have hA_meas : MeasurableSet A := hI_meas.inter (measurableSet_le hf₀ hf₁)
   have hB_meas : MeasurableSet B := hI_meas.inter (measurableSet_lt hf₁ hf₀)
   have hDisj : Disjoint A B :=
-    Set.disjoint_left.mpr fun x hxA hxB => not_lt.mpr hxA.2 hxB.2
+    Set.disjoint_left.mpr fun x hxA hxB => not_lt.mpr hxA.2 (show f₁ x < f₀ x from hxB.2)
   have hUnion : A ∪ B = I := by
     ext x
     simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq, A, B]
@@ -782,14 +781,14 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
     ext x
     simp only [Set.mem_inter_iff, Set.mem_Iio, Set.mem_Icc, Set.mem_empty_iff_false, iff_false,
       not_and]
-    intro hlt hx
-    linarith [hx.1]
+    rintro hlt hx1 _
+    linarith
   have hIoi_empty : Set.Ioi (2 / 3 : ℝ) ∩ Set.Icc (0 : ℝ) (2 / 3) = ∅ := by
     ext x
     simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_Icc, Set.mem_empty_iff_false, iff_false,
       not_and]
-    intro hgt hx
-    linarith [hx.2]
+    rintro hgt _ hx2
+    linarith
   have hI_inter : I ∩ Set.Icc (0 : ℝ) (2 / 3) = I := by
     ext x
     simp only [Set.mem_inter_iff, Set.mem_Icc, I]
@@ -797,7 +796,7 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
     · intro h; exact h.1
     · intro hx; exact ⟨hx, by linarith [hx.1], hx.2⟩
   have hov_Iio : ov (Set.Iio (1 / 3 : ℝ)) = 0 := by
-    apply le_antisymm _ (zero_le _)
+    apply le_antisymm _ (by simp)
     calc
       ov (Set.Iio (1 / 3 : ℝ))
           = ∫⁻ x in Set.Iio (1 / 3 : ℝ), min (f₀ x) (f₁ x) ∂ν :=
@@ -812,7 +811,7 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
           rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply measurableSet_Iio, hIio_empty,
             measure_empty, mul_zero]
   have hov_Ioi : ov (Set.Ioi (2 / 3 : ℝ)) = 0 := by
-    apply le_antisymm _ (zero_le _)
+    apply le_antisymm _ (by simp)
     calc
       ov (Set.Ioi (2 / 3 : ℝ))
           = ∫⁻ x in Set.Ioi (2 / 3 : ℝ), min (f₀ x) (f₁ x) ∂ν :=
@@ -843,7 +842,9 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
     ext x
     simp only [Set.mem_union, Set.mem_Iio, Set.mem_Icc, Set.mem_Iic, I]
     constructor
-    · rintro (h | h); exact by linarith; exact h.2
+    · rintro (h | h)
+      · linarith
+      · exact h.2
     · intro hx
       rcases lt_or_ge x (1 / 3) with hlt | hge
       · exact Or.inl hlt
@@ -855,7 +856,7 @@ theorem epistemic_rnDeriv_overlap_eq_half (ν : Measure ℝ) [IsFiniteMeasure ν
   have hDisj1 : Disjoint (Set.Iio (1 / 3 : ℝ)) I :=
     Set.disjoint_left.mpr fun x hlt hx => not_le.mpr hlt hx.1
   have hDisj2 : Disjoint (Set.Iic (2 / 3 : ℝ)) (Set.Ioi (2 / 3 : ℝ)) :=
-    Set.disjoint_left.mpr fun x hle hgt => not_le.mpr hgt hle
+    Set.disjoint_left.mpr fun x (hle : x ≤ 2 / 3) (hgt : 2 / 3 < x) => not_le.mpr hgt hle
   have hupper : ov Set.univ ≤ ENNReal.ofReal (1 / 2) := by
     rw [← hPart2, measure_union hDisj2 measurableSet_Ioi, ← hPart1,
       measure_union hDisj1 hI_meas, hov_Iio, hov_Ioi, zero_add, add_zero]
@@ -916,20 +917,18 @@ theorem single_copy_continuous_epistemic_overlap_possible :
     rw [heval]
     generalize hx0 : x 0 = a
     cases b <;> fin_cases a
-    · simp only [MeasureOnticModel.prepMeasure_zero]
-      change ∫ y, (if y ∈ Set.Ioi (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
+    · change ∫ y, (if y ∈ Set.Ioi (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
       unfold epistemicMu0
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Ioi]
       have hInt : Set.Ioi (2 / 3 : ℝ) ∩ Set.Icc (0 : ℝ) (2 / 3) = ∅ := by
         ext y; simp only [Set.mem_inter_iff, Set.mem_Ioi, Set.mem_Icc, Set.mem_empty_iff_false,
-          iff_false, not_and]; intro hy1 hy2; linarith [hy2.2]
+          iff_false]; intro h; linarith [h.1, h.2.2]
       rw [hInt, measure_empty, ENNReal.toReal_zero, mul_zero]
       simp [pauliZProj, pbrTwoCopyInputState, ket0State_mat_eq, projZ1, projZ0, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_one]
-      change ∫ y, (if y ∈ Set.Ioi (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
+    · change ∫ y, (if y ∈ Set.Ioi (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
       unfold epistemicMu1
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Ioi]
@@ -942,8 +941,7 @@ theorem single_copy_continuous_epistemic_overlap_possible :
       simp [pauliZProj, pbrTwoCopyInputState, plusState_mat_eq, projZ1, projXPlus, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_zero]
-      change ∫ y, (if y ∈ Set.Iic (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
+    · change ∫ y, (if y ∈ Set.Iic (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
       unfold epistemicMu0
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Iic]
@@ -956,8 +954,7 @@ theorem single_copy_continuous_epistemic_overlap_possible :
       simp [pauliZProj, pbrTwoCopyInputState, ket0State_mat_eq, projZ0, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_one]
-      change ∫ y, (if y ∈ Set.Iic (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
+    · change ∫ y, (if y ∈ Set.Iic (2 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
       unfold epistemicMu1
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Iic]
@@ -996,8 +993,7 @@ theorem single_copy_continuous_epistemic_overlap_possible :
     rw [heval]
     generalize hx0 : x 0 = a
     cases b <;> fin_cases a
-    · simp only [MeasureOnticModel.prepMeasure_zero]
-      change ∫ y, (if y ∈ Set.Iio (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
+    · change ∫ y, (if y ∈ Set.Iio (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
       unfold epistemicMu0
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Iio]
@@ -1010,20 +1006,18 @@ theorem single_copy_continuous_epistemic_overlap_possible :
       simp [pauliXProj, pbrTwoCopyInputState, ket0State_mat_eq, projXMinus, projZ0, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_one]
-      change ∫ y, (if y ∈ Set.Iio (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
+    · change ∫ y, (if y ∈ Set.Iio (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
       unfold epistemicMu1
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Iio]
       have hInt : Set.Iio (1 / 3 : ℝ) ∩ Set.Icc (1 / 3 : ℝ) 1 = ∅ := by
         ext y; simp only [Set.mem_inter_iff, Set.mem_Iio, Set.mem_Icc, Set.mem_empty_iff_false,
-          iff_false, not_and]; intro hy1 hy2; linarith [hy2.1]
+          iff_false]; intro h; linarith [h.1, h.2.1]
       rw [hInt, measure_empty, ENNReal.toReal_zero, mul_zero]
       simp [pauliXProj, pbrTwoCopyInputState, plusState_mat_eq, projXMinus, projXPlus, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_zero]
-      change ∫ y, (if y ∈ Set.Ici (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
+    · change ∫ y, (if y ∈ Set.Ici (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu0 = _
       unfold epistemicMu0
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Ici]
@@ -1036,8 +1030,7 @@ theorem single_copy_continuous_epistemic_overlap_possible :
       simp [pauliXProj, pbrTwoCopyInputState, ket0State_mat_eq, projXPlus, projZ0, Matrix.trace,
         Fin.sum_univ_two]
       try norm_num
-    · simp only [MeasureOnticModel.prepMeasure_one]
-      change ∫ y, (if y ∈ Set.Ici (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
+    · change ∫ y, (if y ∈ Set.Ici (1 / 3 : ℝ) then (1 : ℝ) else 0) ∂epistemicMu1 = _
       unfold epistemicMu1
       rw [integral_smul_measure, ENNReal.toReal_ofReal (by norm_num), smul_eq_mul,
         integral_ite_one_zero_restrict _ _ measurableSet_Ici]
@@ -1077,7 +1070,6 @@ noncomputable def deterministicMeasurePBRModel (t : ℝ) (n : ℕ)
 
 theorem measure_pi_dirac_bool {n : ℕ} (b : Fin n → Bool) :
     Measure.pi (fun i : Fin n => Measure.dirac (b i)) = Measure.dirac b := by
-  symm
   apply Measure.pi_eq
   intro s _
   rw [Measure.dirac_apply' b MeasurableSet.of_discrete]
@@ -1111,8 +1103,8 @@ theorem deterministicMeasurePBRModel_reproducesBorn (t : ℝ) (n : ℕ)
       funext i
       generalize hx : x i = a
       fin_cases a
-      · simp [MeasureOnticModel.prepMeasure, deterministicMeasurePBRModel, bx]
-      · simp [MeasureOnticModel.prepMeasure, deterministicMeasurePBRModel, bx]
+      · simp [MeasureOnticModel.prepMeasure, deterministicMeasurePBRModel, bx, hx]
+      · simp [MeasureOnticModel.prepMeasure, deterministicMeasurePBRModel, bx, hx]
     rw [hcomp]
     exact measure_pi_dirac_bool bx
   rw [hprod, integral_dirac]

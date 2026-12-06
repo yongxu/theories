@@ -1,5 +1,6 @@
 import InfiniteDimOperational.InfiniteDimNoBroadcasting
 import InfiniteDimOperational.ExergyWillemsBridge
+import OperationalSpace.InfiniteDim
 import QuantumOperatorLayer.QuantumOperatorBase
 import QuantumOperatorLayer.PartialTrace
 import QuantumOperatorLayer.IncompatibleObservables
@@ -232,7 +233,7 @@ theorem cslKineticEnergy_eq_momentumVar_div (p : SpatialCSLParams) (varP0 t : �
   ring
 
 theorem spatialCollapse_visibility_and_heating (p : SpatialCSLParams) (t : ℝ) (ht : 0 ≤ t) :
-    2 * ‖(collapseApply ketPlusState (spatialCollapseRate p) t
+    2 * ‖(collapseApply CausalFlowPhysics.ketPlusState (spatialCollapseRate p) t
         (spatialCollapseRate_nonneg p) ht).mat 0 1‖ =
       Real.exp (-(spatialCollapseRate p * t)) ∧
     cslKineticEnergy p 0 t = spatialHeatingPower p * t := by
@@ -273,7 +274,6 @@ theorem spatialCSL_observable_ratio_eliminates_lam (p : SpatialCSLParams) (t vOb
     rw [hv, Real.log_exp]
     have htne : t ≠ 0 := ht.ne'
     field_simp [htne]
-    ring
   rw [hrate, hP]
   exact spatialCSL_ratio_eliminates_lam p
 
@@ -335,7 +335,8 @@ theorem spatialCSL_joint_falsification_bound (p : SpatialCSLParams) (t vObs PObs
   · right
     have hbar_sq : 0 < p.hbar ^ 2 := sq_pos_of_ne_zero p.hhbar.ne'
     have hden : 0 < 4 * p.m * p.rC ^ 2 := by positivity [p.hm, p.hrC]
-    have hmul : 4 * p.m * p.rC ^ 2 * PObs < p.hbar ^ 2 * p₀.lam := (div_lt_iff₀ hbar_sq).mp hgt_h
+    have hmul : 4 * p.m * p.rC ^ 2 * PObs < p.hbar ^ 2 * p₀.lam := by
+      simpa [mul_comm] using (div_lt_iff₀ hbar_sq).mp hgt_h
     unfold spatialHeatingPower
     rw [hrC, hm, hhbar]
     exact (lt_div_iff₀ hden).mpr (by linarith)
@@ -356,10 +357,8 @@ theorem spatialModeFlip0_star : star spatialModeFlip0 = spatialModeFlip0 := by
 
 theorem spatialModeFlip0_sq : spatialModeFlip0 * spatialModeFlip0 = 1 := by
   unfold spatialModeFlip0
-  rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul,
+  simp only [sub_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm,
     rankOneProj_mul_self (l2BasisVec_norm 0)]
-  have h4 : (2 : ℂ) * (2 : ℂ) = 4 := by norm_num
-  rw [h4]
   ext x i
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.one_apply, lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply,
@@ -392,12 +391,13 @@ theorem l2MinusVec_norm : ‖l2MinusVec‖ = 1 := by
   have hsq : ‖l2MinusVec‖ ^ 2 = 1 := by
     rw [← inner_self_eq_norm_sq (𝕜 := ℂ)]
     dsimp only [l2MinusVec]
-    simp only [inner_add_left, inner_add_right, inner_neg_left, inner_neg_right,
-      l2BasisVec_inner, ↓reduceIte, Nat.one_ne_zero, zero_ne_one, neg_zero, add_zero, zero_add,
-      neg_neg]
+    simp only [inner_smul_left, inner_smul_right, Complex.conj_ofReal,
+      inner_add_left, inner_add_right, inner_neg_left, inner_neg_right,
+      l2BasisVec_inner, ↓reduceIte, Nat.one_ne_zero, zero_ne_one]
     have h2 : (Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹ * 2 = 1 := by
       rw [← mul_inv, Real.mul_self_sqrt zero_le_two, inv_mul_cancel₀ two_ne_zero]
-    have hC : (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * ((((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * (1 + 1)) =
+    have hC : (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) *
+        (-((((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * (-1 + 0)) + (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * (-0 + 1)) =
         (((Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹ * 2 : ℝ) : ℂ) := by push_cast; ring
     rw [hC, h2, Complex.ofReal_one, RCLike.one_re]
   nlinarith [norm_nonneg l2MinusVec]
@@ -445,7 +445,7 @@ noncomputable def spatialDephaseHeis (p : SpatialCSLParams) (t : ℝ) (ht : 0 �
             rw [norm_smul, norm_smul, Complex.norm_real, Complex.norm_real,
               Real.norm_of_nonneg hq0, Real.norm_of_nonneg h1mq0]
           _ ≤ q * ‖a‖ + (1 - q) * (‖spatialModeFlip0‖ * ‖a‖ * ‖spatialModeFlip0‖) := by
-            refine add_le_add_left (mul_le_mul_of_nonneg_left ?_ h1mq0) _
+            refine add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ h1mq0)
             calc
               ‖spatialModeFlip0 * a * spatialModeFlip0‖
                   ≤ ‖spatialModeFlip0 * a‖ * ‖spatialModeFlip0‖ := norm_mul_le _ _
@@ -577,6 +577,7 @@ theorem spatialDephase_l2Nat_coherence_and_baseDist (p : SpatialCSLParams) (t : 
     rw [map_smul, map_smul, smul_eq_mul, smul_eq_mul, vectorFunctional_trace,
       vectorFunctional_trace, l2PlusVec_norm, l2MinusVec_norm] at hle
     unfold BaseNormSpace.baseDist
+    dsimp [δ] at hle
     linarith
   · let E : BoundedOpL2 := rankOneProj l2PlusVec
     have hE_star : star E = E := star_rankOneProj l2PlusVec
@@ -603,7 +604,6 @@ theorem spatialDephase_l2Nat_coherence_and_baseDist (p : SpatialCSLParams) (t : 
     rw [h11, heval] at hBound
     have hDiff : ((1 : ℂ) - (((1 + Real.exp (-(spatialCollapseRate p * t))) / 2 : ℝ) : ℂ)).re = δ := by
       dsimp [δ]
-      simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re]
       ring
     rw [hDiff, abs_of_nonneg hδ0] at hBound
     exact hBound
@@ -625,9 +625,9 @@ noncomputable def spatialDephaseWillemsSystem (p : SpatialCSLParams) (t : ℝ) (
           vectorFunctional (l2BasisVec 0) :=
         spatialDephaseMap_fixes_basis p t ht 0
       change (cstarBaseNormSpace BoundedOpL2).baseDist
-          ((spatialDephaseMap p t ht).map σ) (vectorFunctional (l2BasisVec 0)) -
-        (cstarBaseNormSpace BoundedOpL2).baseDist σ (vectorFunctional (l2BasisVec 0)) ≤ 0
-      rw [← hfix]
+          ((spatialDephaseMap p t ht).map σ) ((spatialDephaseMap p t ht).map (vectorFunctional (l2BasisVec 0))) ≤
+        (cstarBaseNormSpace BoundedOpL2).baseDist σ (vectorFunctional (l2BasisVec 0)) at hdpi
+      rw [hfix] at hdpi
       linarith)
 
 /-- Contraction of operational `baseDist` on `B(ℓ²(ℕ, ℂ))` under `spatialDephaseMap`,
@@ -642,7 +642,7 @@ theorem spatialDephase_contracts_l2Nat_baseDist (p : SpatialCSLParams) (t : ℝ)
 /-- Joint-broadcasting predicate on `L2Composite` for a pair `(ψ, φ)` under a positive
 trace-nonincreasing map (`PositiveContractiveMap`). -/
 def SpatialContractiveBroadcastable (ψ φ : L2Nat) : Prop :=
-  ∃ Φ : PositiveContractiveMap (cstarBaseNormSpace BoundedOpL2)
+  ∃ Φ : OperationalSpace.InfiniteDim.PositiveContractiveMap (cstarBaseNormSpace BoundedOpL2)
       (cstarBaseNormSpace (L2Composite →L[ℂ] L2Composite)),
     (∀ a : BoundedOpL2, (Φ.map (vectorFunctional ψ)).1 (actLeftHom a) =
       (vectorFunctional ψ).1 a) ∧
@@ -776,7 +776,7 @@ def leftDiamondSubalgebra : StarSubalgebra ℂ (Matrix (Fin 2 × Fin 2) (Fin 2 �
     by_cases hi : i = i' <;> by_cases hj : j = j' <;> simp [hi, hj]⟩
   add_mem' := by
     rintro _ _ ⟨A₁, rfl⟩ ⟨A₂, rfl⟩
-    exact ⟨A₁ + A₂, by ext ⟨i, j⟩ ⟨i', j'⟩; simp [Matrix.kronecker_apply, add_mul]⟩
+    exact ⟨A₁ + A₂, by ext ⟨i, j⟩ ⟨i', j'⟩; simp [add_mul]⟩
   mul_mem' := by
     rintro _ _ ⟨A₁, rfl⟩ ⟨A₂, rfl⟩
     exact ⟨A₁ * A₂, by rw [← Matrix.mul_kronecker_mul, Matrix.mul_one]⟩
@@ -801,7 +801,7 @@ def rightDiamondSubalgebra : StarSubalgebra ℂ (Matrix (Fin 2 × Fin 2) (Fin 2 
     by_cases hi : i = i' <;> by_cases hj : j = j' <;> simp [hi, hj]⟩
   add_mem' := by
     rintro _ _ ⟨B₁, rfl⟩ ⟨B₂, rfl⟩
-    exact ⟨B₁ + B₂, by ext ⟨i, j⟩ ⟨i', j'⟩; simp [Matrix.kronecker_apply, mul_add]⟩
+    exact ⟨B₁ + B₂, by ext ⟨i, j⟩ ⟨i', j'⟩; simp [mul_add]⟩
   mul_mem' := by
     rintro _ _ ⟨B₁, rfl⟩ ⟨B₂, rfl⟩
     exact ⟨B₁ * B₂, by rw [← Matrix.mul_kronecker_mul, Matrix.one_mul]⟩
@@ -856,12 +856,10 @@ def bipartiteDiamondNet : MicrocausalityNet BipartiteRegion (Fin 2 × Fin 2) whe
     rintro R₁ R₂ A B (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) hA hB
     · rcases hA with ⟨A₀, rfl⟩
       rcases hB with ⟨B₀, rfl⟩
-      rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul,
-        sub_self]
+      simp only [← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul, sub_self]
     · rcases hA with ⟨B₀, rfl⟩
       rcases hB with ⟨A₀, rfl⟩
-      rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul,
-        sub_self]
+      simp only [← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul, sub_self]
 
 /-- Left local Pauli-`X` bit-flip Kraus channel on `bipartiteDiamondNet`. -/
 noncomputable def leftBitFlipChannel : KrausChannel Unit (Fin 2 × Fin 2) (Fin 2 × Fin 2) where
@@ -930,7 +928,8 @@ theorem spatial_csl_undetectability_window
     linarith
   have hheat_bound : spatialHeatingPower p < ε_P := by
     have hbar_sq : 0 < hbar ^ 2 := sq_pos_of_ne_zero hhbar.ne'
-    have hmul : hbar ^ 2 * lam₀ < 4 * m * ε_P := (lt_div_iff₀ hbar_sq).mp hlam_lt_P
+    have hmul : hbar ^ 2 * lam₀ < 4 * m * ε_P := by
+      simpa [mul_comm] using (lt_div_iff₀ hbar_sq).mp hlam_lt_P
     have hden : 0 < 4 * m * (1 : ℝ) ^ 2 := by positivity
     change hbar ^ 2 * lam₀ / (4 * m * (1 : ℝ) ^ 2) < ε_P
     rw [div_lt_iff₀ hden]

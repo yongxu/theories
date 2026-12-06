@@ -10,7 +10,7 @@ import InfiniteDimOperational.InfiniteDimNoBroadcasting
 /-!
 # QuantumDeepFoundations — Root Synthesis & Epistemic Boundaries (`CFP7`)
 
-Row `CFP7` (6 December 2026; Phase 1 `EXACT_LEAN=0` uncompiled text). Unites the three deep
+Row `CFP7` (6 December 2026; Phase 2 Lean `v4.30.0-rc2` `-DwarningAsError=true` verified). Unites the three deep
 foundational pillars extending `CFP1`–`CFP6`, `WH1` (`InfiniteDimOperational`), and `BGK1`/`GU0`
 inside one interconnected causal unfolding:
 
@@ -34,7 +34,8 @@ inside one interconnected causal unfolding:
    interferometric/calorimetric `(ε_v, ε_P)` undetectability window.
 
 **Explicit Scope, Limitations & Non-Entailments:**
-- **Phase 1 Status (`EXACT_LEAN=0`):** Pure Lean 4 text awaiting Phase 2 Lake/Lean compilation.
+- **Phase 2 Status:** Compiled and axiom-audited under Lean `v4.30.0-rc2` `-DwarningAsError=true`
+  with standalone `HeadlineContracts` (`54/54`) and `0`-axiom `tomoDim_*_two_qubit` checks.
 - **Model–World Boundary (`验`, `Finite ⊭ Eternal` / Firewall 1):** Empirical correspondence
   requires continuous preparation independence (`Measure.pi`), composite local tomography, full
   POVM additivity, calibrated interferometric/calorimetric sensitivity, and causal separation;
@@ -60,6 +61,7 @@ open OperationalSpace
 open OperationalSpace.Models.QuantumL3
 open CausalSpaceProjection
 open QuantumOnticFoundations
+open CausalFlowPhysics
 open Becoming.Kernel.Modal
 
 /-! ## Section 1: Inhabited Deep Quantum Configuration & Joint Law -/
@@ -112,7 +114,8 @@ structure QuantumDeepLaw (cfg : QuantumDeepConfig) : Prop where
         IsEffectMatrix E → IsEffectMatrix F →
         cfg.mProd.eval (E ⊗ₖ F) = (ρ.mat * (E ⊗ₖ F)).trace.re)
   spatialCSLAndMicrocausality :
-    (2 * ‖(collapseApply ketPlusState (spatialCollapseRate cfg.csl) cfg.tObs cfg.htObs.le).mat 0 1‖ =
+    (2 * ‖(collapseApply CausalFlowPhysics.ketPlusState (spatialCollapseRate cfg.csl) cfg.tObs
+      (spatialCollapseRate_nonneg cfg.csl) cfg.htObs.le).mat 0 1‖ =
       Real.exp (-(spatialCollapseRate cfg.csl * cfg.tObs)) ∧
      cslKineticEnergy cfg.csl 0 cfg.tObs = spatialHeatingPower cfg.csl * cfg.tObs) ∧
     (cstarBaseNormSpace BoundedOpL2).baseDist
@@ -201,8 +204,8 @@ theorem quantum_deep_collapse_undetectability_window
       let p : SpatialCSLParams := ⟨lam, hlam, rC, hrC, m, hm, hbar, hhbar, dx⟩
       1 - Real.exp (-(spatialCollapseRate p * t)) < ε_v ∧
       spatialHeatingPower p < ε_P ∧
-      traceDist (collapseApply ketPlusState (spatialCollapseRate p) t
-        (spatialCollapseRate_nonneg p) ht.le) ketPlusState < ε_v := by
+      traceDist (collapseApply CausalFlowPhysics.ketPlusState (spatialCollapseRate p) t
+        (spatialCollapseRate_nonneg p) ht.le) CausalFlowPhysics.ketPlusState < ε_v := by
   obtain ⟨lam, rC, hlam, hrC, hvis, hheat⟩ :=
     spatial_csl_undetectability_window m hm hbar hhbar t ht dx ε_v hεv ε_P hεP
   refine ⟨lam, rC, hlam, hrC, hvis, hheat, ?_⟩

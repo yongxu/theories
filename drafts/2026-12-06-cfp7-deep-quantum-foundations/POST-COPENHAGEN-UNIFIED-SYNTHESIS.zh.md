@@ -3,7 +3,7 @@
 [首页](../../README.md) · [English](POST-COPENHAGEN-UNIFIED-SYNTHESIS.md) · [形式化内核 `KERNEL`](../../theories/becoming/KERNEL.zh.md) · [规范总图 `CANONICAL-MAP`](../../theories/becoming/topics/CANONICAL-MAP.md) · [超越哥本哈根 (`CFP6`)](../../theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md) · [多观察者禁行 (`CFP4`)](../../theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md) · [量子唯一性 (`CFP5`)](../../theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md) · [浅层量子优势 (`BGK1`)](../../theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md) · [道 `THEWAY`](../../THEWAY.md) · [测试账本 `TESTS`](../../TESTS.md) · [术语表 `TERMINOLOGY`](../../TERMINOLOGY.md)
 
 > [!IMPORTANT]
-> **第一阶段状态（`EXACT_LEAN=0`，未编译 Lean 4 文本）：** `CFP7`（`QuantumDeepFoundations`）的全部 Lean 4 文件（`MeasurePBR.lean`、`HighDimQuantumReconstruction.lean`、`SpatialCollapseAndMicrocausality.lean`、`QuantumDeepFoundations.lean` 与 `HeadlineContracts.lean`）在第一阶段均为**未编译的 Lean 4 文本（`EXACT_LEAN=0`：未运行任何 `lake`、`lean` 或 `elan` 进程）**，当前仅通过纯 Python 静态词法、导入、反漂移门（Gate 2–4）及 `-B -O` 试界场实验测试检验。下表所列上游已落地包（`CFP1`–`CFP6`、`WH1`、`BGK1`、`QuantumAC0Advantage`）均引自已核验回执；`CrossScaleUnification`（`GU0` 轨 C）落地时亦为第一阶段未编译状态。`CFP7` 的完整 Lean 内核编译与语义壁垒重放归入第二阶段。
+> **第二阶段状态（Lean `v4.30.0-rc2` `-DwarningAsError=true` 已实编核验）：** `CFP7`（`QuantumDeepFoundations`）的全部 Lean 4 模块（`MeasurePBR.lean`、`HighDimQuantumReconstruction.lean`、`SpatialCollapseAndMicrocausality.lean`、`QuantumDeepFoundations.lean` 与 `HeadlineContracts.lean`）已通过 Lean `v4.30.0-rc2`（`-DwarningAsError=true`）全量编译、`CFP7Audit.lean` 公理审计、`tomoDim_*_two_qubit` 零公理检验、反漂移门（Gate 2–4）、反篡改对照与 `-B -O` 试界场实验检验（`18/18` 通过）。下表所列上游 `CrossScaleUnification`（`GU0` 轨 C）仍按其历史落地记录标为第一阶段未编译状态。
 
 ---
 
@@ -23,7 +23,7 @@ flowchart TD
         CFP5["CFP5：操作唯一性与后量子阻障<br/>QuantumUniqueness<br/>退偏 IC ↔ 2√2 · LO₂ (5/4 > 1) · Boxworld D₄/可分 · D=3 布洛赫球"]
         CFP6["CFP6：有限维量子本体基础<br/>QuantumOnticFoundations<br/>离散 PBR · Peres–Mermin (6 vs ≤ 4, 0 公理 LinearGluing) · Busch POVM · 两 Kraus 坍缩"]
         WH1BGK["WH1 与 BGK1 / GU0：无穷维与浅层量子优势<br/>InfiniteDimOperational (ℓ²(ℕ,ℂ) 无广播、DV/KL-DPI、Willems)<br/>QuantumShallowAdvantage (QNC⁰ 深度 5 vs NC⁰ Ω(log L)) · QuantumAC0Advantage"]
-        CFP7["CFP7：深层量子基础（第一阶段 · EXACT_LEAN=0）<br/>QuantumDeepFoundations<br/>1. MeasurePBR（连续可测空间 [MeasurableSpace Λ]、MutuallySingular、[0,1] 勒贝格单副本壁垒）<br/>2. HighDimQuantumReconstruction（d₁,d₂ ≥ 2 局域层析 r=2 当且仅当、d 维 Busch）<br/>3. SpatialCollapseAndMicrocausality（耦合 (λ,r_C) CSL + WH1 ℓ² + [A,B]=0 无信号）"]
+        CFP7["CFP7：深层量子基础（第二阶段 · Lean 4.30 已验真）<br/>QuantumDeepFoundations<br/>1. MeasurePBR（连续可测空间 [MeasurableSpace Λ]、MutuallySingular、[0,1] 勒贝格单副本壁垒）<br/>2. HighDimQuantumReconstruction（d₁,d₂ ≥ 2 局域层析 r=2 当且仅当、d 维 Busch）<br/>3. SpatialCollapseAndMicrocausality（耦合 (λ,r_C) CSL + WH1 ℓ² + [A,B]=0 无信号）"]
     end
 
     FW1["第一不推 · 模实边界 (验 · 有限 ⊭ 永恒)<br/>规则 2 / FinitePrefixFirewall / 试界场实验<br/>有限前缀一致永不证明永恒孤立或 Γ = 0（不可探测窗口）"]
@@ -70,16 +70,16 @@ flowchart TD
 
 ## 3. 第六步（`CFP7` · `QuantumDeepFoundations`）：补齐剩余三道深层基础缺口
 
-*（第一阶段状态：`EXACT_LEAN=0` —— 纯 Lean 4 文本与 `-B -O` Python 试界场；第二阶段精确签名与实验计数将在 B 阶段三路支柱汇报后回填。）*
+*（第二阶段已通过 Lean `v4.30.0-rc2` `-DwarningAsError=true`、`HeadlineContracts`（`54/54`）、`CFP7Audit.lean`、反篡改对照与 `-B -O` 试界场实验（`18/18`）；精确机器验证哈希记于 `quantum-deep-foundations-verification.json`。）*
 
 `CFP6` 与 `CFP5` 曾显式保留三道诚实开放缺口：
 1. **从离散原子权重推进到一般可测空间（`MeasurePBR.lean`）：** `CFP6` 的 PBR 证明依赖可数离散 `HasSum` 权重。`CFP7` 支柱 1 将 `OnticProductModel` 推广至任意可测空间 `[MeasurableSpace Λ]` 上的 `MeasureOnticModel`，采用概率测度 `μ₀, μ₁`（`IsProbabilityMeasure`）、乘积制备测度 `Measure.pi` 以及可测响应核 `ξ : (k : κ) → (Fin n → Λ) → ℝ`。复用 `pbr_general_angle_antidistinguishable`，证明对任意振幅比 $t \in (0, 1]$，凡复现 $n$ 副本反可区分测量统计的 `MeasureOnticModel` 必强迫 `MutuallySingular μ₀ μ₁` 且其 Radon–Nikodym 密度重迭积分为零（`∫⁻ ω, min (f₀ ω) (f₁ ω) ∂ν = 0`）。边界壁垒显式构造 `[0, 1]` 勒贝格测度上的**无原子连续单副本（`n = 1`）`(Z, X)` $\psi$-认知模型**（正重迭）与 `Measure.dirac` 非空本体见证。
 2. **从 $D=3$ 量子比特拟设推进到任意有限维 $d \ge 3$ 量子重构（`HighDimQuantumReconstruction.lean`）：** `CFP5` 给出 $d=2$ 布洛赫球拟设，而 `CFP6` 在一般 `Fin d` 上证明了 Busch POVM 玻恩规则及 $d=2$ 非玻恩投影反例。`CFP7` 支柱 2 定义约当/GPT 层析维数律 $\mathrm{tomoDim}(r, d) = d + r d(d-1)/2$（实数 $r=1$、复数 $r=2$、四元数 $r=4$），在纯自然数/整数算术中证明：对一切 $d_1, d_2 \ge 2$，$\mathrm{tomoDim}(r, d_1 d_2) = \mathrm{tomoDim}(r, d_1)\,\mathrm{tomoDim}(r, d_2)$ **当且仅当 $r = 2$**（并给出 $d_1 = d_2 = 2$ 的显式反例：实数 `10 ≠ 9`，四元数 `28 ≠ 36`，复数 `16 = 16`）。同时连接任意维 Kronecker 乘积纯度可乘性 $\operatorname{Tr}((\rho_A \otimes \rho_B)^2) = \operatorname{Tr}(\rho_A^2)\operatorname{Tr}(\rho_B^2)$、一般维 Busch 玻恩唯一性，以及实数局域层析 $Y \otimes Y$ 隐关联盲区和 $d=2$ vs $d \ge 3$ 投影壁垒。
 3. **从解耦一维加热与有限比特推进到耦合空间 CSL、`WH1` `ℓ²(ℕ, ℂ)` 与相对论微因果律（`SpatialCollapseAndMicrocausality.lean`）：** `CFP6` 将退相干率与一维加热率拆开定义。`CFP7` 支柱 3 构建耦合 `SpatialCSLParams`（`lam, rC, m, hbar, dx > 0`），同一组参数同时决定空间非对角相干衰减率 $\Gamma_{\rm loc} = \lambda (1 - e^{-\Delta x^2 / (4 r_C^2)})$ 与 Lindblad 动能加热功率 $P_{\rm heat} = \hbar^2 \lambda / (4 m r_C^2)$，并建立消去 $\lambda$ 的联合可证伪比值恒等式。直接导入 `InfiniteDimOperational`（`WH1`）将空间指针退相干与无广播定理抬升至 `ℓ²(ℕ, ℂ)`；进一步形式化保序局域代数网 `MicrocausalityNet`（对称反自反 `Spacelike` 关系满足 `[A, B] = 0`），证明任意局域 CPTP Kraus 干预的**精确类空无信号性**以及任何改变远方期望的非恒等瞬时类空坍缩更新均与微因果律矛盾——同时保留类空对易下的纠缠关联以及 `(\varepsilon_v, \varepsilon_P)` 防火墙 1 不可探测窗口。
 
-### 第一阶段支柱与边界总账（`CFP7` · `QuantumDeepFoundations`，`EXACT_LEAN=0`）
+### 支柱与边界总账（`CFP7` · `QuantumDeepFoundations`，第二阶段 Lean `v4.30.0-rc2` 已验真）
 
-| 模块（`QuantumDeepFoundations`） | 已形式化核心机制（第一阶段 · `EXACT_LEAN=0`） | 显式反模型与边界壁垒 | 经验前提（`验 ⊭`） | 诚实开放前沿 |
+| 模块（`QuantumDeepFoundations`） | 已形式化核心机制（`Lean v4.30.0-rc2 -DwarningAsError=true`） | 显式反模型与边界壁垒 | 经验前提（`验 ⊭`） | 诚实开放前沿 |
 |---|---|---|---|---|
 | [`MeasurePBR.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean)（`30` 定理 / `42` 声明） | 一般 `[MeasurableSpace Λ]` 上的 `MeasureOnticModel` 与 `Measure.pi`、`measure_mutuallySingular_of_antidistinguishable`、`measure_rnDeriv_overlap_zero_of_mutuallySingular`、`measure_rnDeriv_sum_overlap_zero_of_mutuallySingular`、`pbr_general_angle_measure_mutuallySingular` 与 `pbr_general_angle_measure_rnDeriv_overlap_zero`（$t \in (0, 1]$） | **无原子连续单副本壁垒**（`single_copy_continuous_epistemic_overlap_possible`、`epistemic_rnDeriv_overlap_eq_half`）：`[0, 1]` 上均匀勒贝格测度 `[0, 2/3]` 与 `[1/3, 1]`（`NoAtoms`）复现单副本 `(Z, X)` 且连续重迭 `1 / 2 > 0`；**非空见证**（`deterministicMeasurePBRModel_reproducesBorn`） | 连续多副本制备独立性（`Measure.pi`） | FGM 相关制备/逆因果漏洞；III 型代数场论 |
 | [`HighDimQuantumReconstruction.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean)（`30` 定理 / `33` 声明） | `tomoDim r d`、`two_mul_tomoDim`、`local_tomography_selects_complex`（对一切 $d_1, d_2 \ge 2$，局域层析成立 $\iff r=2$）、`0` 公理候选 `tomoDim_{real,complex,quat}_two_qubit`、`densityPurity_le_one` 与 `one_div_dim_le_densityPurity`（`1/d ≤ Tr(ρ²) ≤ 1`）、`densityPurity_kronecker`、`highDim_busch_born_rule_exists_unique` 与 `highDim_composite_local_effect_tomography_unique` | **实数量子层析壁垒**（`real_single_system_psd_trace_preserved`、`real_composite_local_tomography_wall`、`real_two_qubit_y_tensor_y_blind_witness` —— `10 ≠ 9` 与 $Y \otimes Y$ 隐关联）；**四元数亏损**（`28 ≠ 36`）；**$d=2$ 投影壁垒**（`nonBornProjectiveVal_not_effectMeasure`、`dim_two_nonborn_wall_vs_busch_highdim`） | 复合局域层析与完整 POVM 可加性 | 从更底层公设完全导出欧氏/约当结构 |
@@ -116,11 +116,12 @@ flowchart TD
 - **`BGK1`（`QuantumShallowAdvantage`）：** `5` 模块、`253` 定理 / `240` 定义、`32` 契约、`21/21` 篡改通过、`l1_axioms: []`（`quantum-shallow-advantage-verification.json`）。
 - **`GU0`（`QuantumAC0Advantage` 与 `CrossScaleUnification`）：** `QuantumAC0Advantage`（`4` 模块、`88` 定理 / `44` 定义 / `5` 类型、`24/24` 篡改通过）；`CrossScaleUnification`（`5` 模块、`35` 定理 / `6` 定义、`20/20` 篡改通过，落地时为第一阶段未编译）。
 
-### `CFP7`（`QuantumDeepFoundations`）第一阶段静态核验（`EXACT_LEAN=0`）
+### `CFP7`（`QuantumDeepFoundations`）第二阶段 Lean 核验与回执复现
 ```bash
-# 第一阶段（严格 EXACT_LEAN=0 —— 零 Lean/Lake 进程调用）：
-python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/check_quantum_deep_foundations.py --static-only
+# 第二阶段（Solo -j 1 Lean 4.30 全量编译 + 反篡改 + Python 实验）：
+LEAN_NUM_THREADS=1 BECOMING_JOBS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/check_quantum_deep_foundations.py --with-tampers --jobs 1
+LEAN_NUM_THREADS=1 BECOMING_JOBS=1 BECOMING_LEAN_SLOTS=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/check_quantum_deep_foundations.py --check-only --skip-tampers --jobs 1
 python3 -B -O -m py_compile experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/check_quantum_deep_foundations.py experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/test_quantum_deep_foundations_tampers.py
 python3 -B -O -m unittest discover -s experiments/deep-quantum-foundations-lab -p 'test_*_lab.py' -v
 ```
-- **第一阶段联合静态核验（`--static-only` 覆盖全部 4 个 `.lean` 模块与 [`HeadlineContracts.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/HeadlineContracts.lean)）：** `status: "static_passed"`、`exact_lean: 0`、总计 `104` 定理 / `36` 定义 / `7` 类型（`147` 声明，分布为 `MeasurePBR` `30/42`、`HighDimQuantumReconstruction` `30/33`、`SpatialCollapseAndMicrocausality` `38/60`、`QuantumDeepFoundations` `6/12`）、`54` 条 `HeadlineContracts`（`8 + 22 + 18 + 6`）、`3` 项 `ZERO_AXIOM_EXPECTED` 候选（`tomoDim_{real,complex,quat}_two_qubit`，待第二阶段 Lean 内核确认）、反漂移门 Gate 2/3a/3b/3c/4 零违规（正对照 `positive_controls` 全为 `true`）、`8/8` 静态篡改对照通过、`frozen_paths_checked_untouched: true`，以及全部 `18/18` `-B -O` Python 实验测试通过（`5/5` + `6/6` + `7/7`）。支柱合入前独立提交号：`b373d98554`（`MeasurePBR`）、`06d1be4fa1`（`HighDimQuantumReconstruction`）、`db7105485a`（`SpatialCollapseAndMicrocausality`）。
+- **第二阶段机器验证回执（[`quantum-deep-foundations-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/quantum-deep-foundations-verification.json) 覆盖全部 4 个 `.lean` 模块与 [`HeadlineContracts.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/HeadlineContracts.lean)）：** `status: "passed"`、`leanprover/lean4:v4.30.0-rc2`（`-DwarningAsError=true`）、`104` 定理 / `36` 定义 / `7` 类型（`147` 声明）、`54` 条 `HeadlineContracts`（`headline_contracts_verified: true`）、`3` 项 `ZERO_AXIOM_EXPECTED` 候选（`tomoDim_{real,complex,quat}_two_qubit` 验证为 `[]`）、反漂移门 Gate 2/3a/3b/3c/4 零违规（正对照 `positive_controls` 全为 `true`）、`22/22` 反篡改控制全部拒绝、`frozen_paths_checked_untouched: true`，以及全部 `18/18` `-B -O` Python 实验测试通过（`5/5` + `6/6` + `7/7`）。第一阶段支柱提交：`b373d98554`（`MeasurePBR`）、`06d1be4fa1`（`HighDimQuantumReconstruction`）、`db7105485a`（`SpatialCollapseAndMicrocausality`）；第一阶段合一快照：`d20b5667b4`。

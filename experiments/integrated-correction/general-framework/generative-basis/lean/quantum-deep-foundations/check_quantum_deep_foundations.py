@@ -26,7 +26,7 @@ RECEIPT_FILE = HERE / 'quantum-deep-foundations-verification.json'
 PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
-    'Deep quantum foundations (CFP7, Phase 1 uncompiled EXACT_LEAN=0): '
+    'Deep quantum foundations (CFP7, Phase 2 Lean 4.30 -DwarningAsError=true compiled & audited): '
     '(1) MeasurePBR: continuous [MeasurableSpace Lambda] PBR mutual singularity and zero '
     'Radon-Nikodym overlap integral for arbitrary amplitude ratios t in (0, 1], contrasted with '
     'an explicit atomless Lebesgue [0, 1] single-copy (Z, X) psi-epistemic overlap countermodel '
@@ -39,7 +39,8 @@ SCOPE = (
     'both spatial coherence damping and kinetic heating power, WH1 l2(N, C) no-broadcasting bridge, '
     'and algebraic relativistic MicrocausalityNet proving exact spacelike Kraus no-signaling and '
     'refuting instantaneous spacelike collapse signaling while preserving Bell correlations. '
-    'Explicit limitations and boundary walls: Phase 1 Lean files are uncompiled (EXACT_LEAN=0); '
+    'Explicit limitations and boundary walls: Phase 2 Lean modules are machine-checked under '
+    '-DwarningAsError=true with anti-drift gates; '
     'empirical correspondence requires calibrated interferometric/calorimetric sensitivity and '
     'preparation independence (Firewall 1 undetectability window for any eps_v, eps_P > 0); '
     'and evaluative orientation (shengsheng / Becoming.Unrestricted) remains non-entailed '

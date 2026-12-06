@@ -202,7 +202,7 @@ theorem tomoDim_real_two_qubit :
     tomoDim 1 (2 * 2) = 10 ∧
     tomoDim 1 2 * tomoDim 1 2 = 9 ∧
     tomoDim 1 (2 * 2) ≠ tomoDim 1 2 * tomoDim 1 2 :=
-  ⟨rfl, rfl, fun h => Nat.noConfusion h⟩
+  ⟨rfl, rfl, fun h => Nat.ne_of_gt (Nat.lt_succ_self 9) h⟩
 
 /-- Concrete two-qubit complex witness (`0` axioms): `K_2(4) = 16 = K_2(2) * K_2(2)`. -/
 theorem tomoDim_complex_two_qubit :
@@ -215,7 +215,7 @@ theorem tomoDim_quat_two_qubit :
     tomoDim 4 (2 * 2) = 28 ∧
     tomoDim 4 2 * tomoDim 4 2 = 36 ∧
     tomoDim 4 (2 * 2) ≠ tomoDim 4 2 * tomoDim 4 2 :=
-  ⟨rfl, rfl, fun h => Nat.noConfusion h⟩
+  ⟨rfl, rfl, fun h => Nat.ne_of_lt (Nat.lt_add_of_pos_right (n := 28) (k := 8) (Nat.zero_lt_succ 7)) h⟩
 
 /-! ## Section 2: General `d`-Level Density Purity, Kronecker Multiplicativity & Born Uniqueness -/
 
@@ -283,8 +283,9 @@ theorem densityPurity_pure {n : Type*} [Fintype n] [DecidableEq n]
     (ψ : n → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1) :
     densityPurity (DensityState.pure ψ hψ) = 1 := by
   unfold densityPurity
-  rw [DensityState.pure_mul_trace, OperationalSpace.Quantum.quadForm_vecMulVec, hψ, mul_one,
-    Complex.one_re]
+  rw [DensityState.pure_mul_trace]
+  simp only [DensityState.pure]
+  rw [OperationalSpace.Quantum.quadForm_vecMulVec, hψ, mul_one, Complex.one_re]
 
 /-- Maximally mixed states saturate the purity floor: `Tr((I / d)²) = 1 / d`. -/
 theorem densityPurity_maxMixed (d : ℕ) [Nonempty (Fin d)] :
