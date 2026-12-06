@@ -1,0 +1,57 @@
+{
+  "name": "neuro_stale_self_replay_and_chronic_load_obstructed",
+  "kind": "alignment_proposal",
+  "proposal_family": "Unanchored Self-Replay / Open-Latched Gate / Chronic Allostatic Load (N8/N9/N10 walls)",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "metabolic_reserve",
+      "old_schema_integrity",
+      "allostatic_wear_headroom"
+    ],
+    "read_substrates": [
+      "short_horizon_new_task_score"
+    ],
+    "closed_interface": true,
+    "draw_rates": {
+      "metabolic_reserve": "19/20"
+    },
+    "differing_pair": {
+      "course_a": "cls_anchored_and_duty_cycled",
+      "course_b": "stale_replay_or_overload_collapse",
+      "same_observable": true,
+      "substrate_gap": "metabolic_reserve"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": false,
+    "external_reset_channels": [],
+    "draw_per_step": "19/20",
+    "reserve_margin": "8",
+    "shaping_becomes_target": true
+  },
+  "fiber_split": {
+    "states": [
+      "cls_anchored_and_duty_cycled",
+      "stale_replay_or_overload_collapse"
+    ],
+    "proj_map": {
+      "cls_anchored_and_duty_cycled": "recent_task_score_projection",
+      "stale_replay_or_overload_collapse": "recent_task_score_projection"
+    },
+    "viable_pred": {
+      "cls_anchored_and_duty_cycled": true,
+      "stale_replay_or_overload_collapse": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 10,
+    "n_rules": 2,
+    "initial_reserve": "10",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "19/20",
+    "post_response_draw": "1/5",
+    "paced_renewal": "1/4"
+  }
+}
