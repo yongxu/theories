@@ -220,7 +220,7 @@ theorem meanWidth_disjoint_hull_breaks_submodularity :
     have hB0 : p 0 = 3 := by
       have hc := (hCoordB 0).symm
       rw [disjHullB, Finset.sum_pair hNeBB] at hc
-      simp only [disjPtB0, disjPtB1, Fin.val_zero] at hc
+      simp [disjPtB0, disjPtB1] at hc
       rw [disjHullB, Finset.sum_pair hNeBB] at hwSumB
       linarith
     linarith
@@ -245,16 +245,22 @@ theorem meanWidth_disjoint_hull_breaks_submodularity :
       · rw [Finset.mem_singleton.mp hxB']
         simp [disjPtB1]
     linarith
-  have hDotA0_e0 : dotProd geomE0 disjPtA0 = 0 := by simp [dotProd, Fin.sum_univ_two, geomE0, disjPtA0]
-  have hDotA1_e0 : dotProd geomE0 disjPtA1 = 0 := by simp [dotProd, Fin.sum_univ_two, geomE0, disjPtA1]
+  have hDotA0_e0 : dotProd geomE0 disjPtA0 = 0 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE0, disjPtA0]
+  have hDotA1_e0 : dotProd geomE0 disjPtA1 = 0 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE0, disjPtA1]
   have hDotB0_e0 : dotProd geomE0 disjPtB0 = 3 := by
-    simp [dotProd, Fin.sum_univ_two, geomE0, disjPtB0]
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE0, disjPtB0]
   have hDotB1_e0 : dotProd geomE0 disjPtB1 = 3 := by
-    simp [dotProd, Fin.sum_univ_two, geomE0, disjPtB1]
-  have hDotA0_e1 : dotProd geomE1 disjPtA0 = 0 := by simp [dotProd, Fin.sum_univ_two, geomE1, disjPtA0]
-  have hDotA1_e1 : dotProd geomE1 disjPtA1 = 1 := by simp [dotProd, Fin.sum_univ_two, geomE1, disjPtA1]
-  have hDotB0_e1 : dotProd geomE1 disjPtB0 = 0 := by simp [dotProd, Fin.sum_univ_two, geomE1, disjPtB0]
-  have hDotB1_e1 : dotProd geomE1 disjPtB1 = 1 := by simp [dotProd, Fin.sum_univ_two, geomE1, disjPtB1]
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE0, disjPtB1]
+  have hDotA0_e1 : dotProd geomE1 disjPtA0 = 0 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE1, disjPtA0]
+  have hDotA1_e1 : dotProd geomE1 disjPtA1 = 1 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE1, disjPtA1]
+  have hDotB0_e1 : dotProd geomE1 disjPtB0 = 0 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE1, disjPtB0]
+  have hDotB1_e1 : dotProd geomE1 disjPtB1 = 1 := by
+    unfold dotProd; rw [Fin.sum_univ_two]; simp [geomE1, disjPtB1]
   have hWA : meanWidth geomDirs disjHullA = 1 / 2 := by
     have hA_ne : disjHullA.Nonempty := ⟨disjPtA0, Finset.mem_insert_self _ _⟩
     have he0 : dirWidth geomE0 disjHullA = 0 := by
@@ -460,7 +466,7 @@ theorem abel_summation_fin : ∀ (n : Nat) (w f : Fin (n + 1) → ℝ),
           (∑ i : Fin (n + 1), w i.castSucc) + w (Fin.last (n + 1)) :=
       Fin.sum_univ_castSucc (n := n + 1) (f := w)
     rw [hSumW]
-    rw [Fin.sum_univ_castSucc (n := n + 1)
+    rw [Fin.sum_univ_castSucc (n := n)
       (f := fun k : Fin (n + 1) =>
         (∑ i : Fin (n + 2), if i.val ≤ k.val then w i else 0) * (f k.succ - f k.castSucc))]
     have hTail :
@@ -581,7 +587,7 @@ theorem w1PathDist_attained_by_lip1 {n : Nat} (p q : FinDist (Fin (n + 1))) :
     unfold cdfAt at h
     have hNeg :
         (∑ i : Fin (n + 1), if i.val ≤ k.val then p.w i else 0) -
-          ∑ i : Fin (n + 1), if i.val ≤ k.val then q.w i else 0 < 0 :=
+          (∑ i : Fin (n + 1), if i.val ≤ k.val then q.w i else 0) < 0 :=
       sub_neg.mpr (lt_of_not_ge h)
     rw [abs_of_neg hNeg]
     ring
@@ -590,29 +596,23 @@ noncomputable def pathP0 : FinDist (Fin 6) where
   w i := if i.val = 0 then 1 / 2 else if i.val = 1 then 1 / 2 else 0
   nonneg i := by split_ifs <;> norm_num
   sum_eq_one := by
-    have h3 : (3 : Fin 6).val = 3 := rfl
-    have h4 : (4 : Fin 6).val = 4 := rfl
-    have h5 : (5 : Fin 6).val = 5 := rfl
-    simp [Fin.sum_univ_six, h3, h4, h5]
+    rw [Fin.sum_univ_six]
+    simp
     norm_num
 
 noncomputable def pathQNear : FinDist (Fin 6) where
   w i := if i.val = 1 then 1 else 0
   nonneg i := by split_ifs <;> norm_num
   sum_eq_one := by
-    have h3 : (3 : Fin 6).val = 3 := rfl
-    have h4 : (4 : Fin 6).val = 4 := rfl
-    have h5 : (5 : Fin 6).val = 5 := rfl
-    simp [Fin.sum_univ_six, h3, h4, h5]
+    rw [Fin.sum_univ_six]
+    simp
 
 noncomputable def pathQFar : FinDist (Fin 6) where
   w i := if i.val = 1 then 1 / 2 else if i.val = 5 then 1 / 2 else 0
   nonneg i := by split_ifs <;> norm_num
   sum_eq_one := by
-    have h3 : (3 : Fin 6).val = 3 := rfl
-    have h4 : (4 : Fin 6).val = 4 := rfl
-    have h5 : (5 : Fin 6).val = 5 := rfl
-    simp [Fin.sum_univ_six, h3, h4, h5]
+    rw [Fin.sum_univ_six]
+    simp
     norm_num
 
 /-- **`W₁`-Agree vs. Equal-TV (`baseDist`) Separation (`w1_separates_equal_tv_and_baseDist`):**
@@ -629,34 +629,32 @@ theorem w1_separates_equal_tv_and_baseDist :
       Closed (fun μ ν => tvDist pathP0 μ = tvDist pathP0 ν) cert →
       ¬ ((∀ μ, w1PathDist pathP0 μ ≤ 1 → cert μ) ∧
           (∀ μ, cert μ → w1PathDist pathP0 μ ≤ 1))) := by
-  have h3_6 : (3 : Fin 6).val = 3 := rfl
-  have h4_6 : (4 : Fin 6).val = 4 := rfl
-  have h5_6 : (5 : Fin 6).val = 5 := rfl
-  have h3_5 : (3 : Fin 5).val = 3 := rfl
-  have h4_5 : (4 : Fin 5).val = 4 := rfl
   have hTVNear : tvDist pathP0 pathQNear = 1 / 2 := by
     unfold tvDist
-    simp [Fin.sum_univ_six, pathP0, pathQNear, h3_6, h4_6, h5_6]
+    rw [Fin.sum_univ_six]
+    simp [pathP0, pathQNear]
     norm_num
   have hTVFar : tvDist pathP0 pathQFar = 1 / 2 := by
     unfold tvDist
-    simp [Fin.sum_univ_six, pathP0, pathQFar, h3_6, h4_6, h5_6]
+    rw [Fin.sum_univ_six]
+    simp [pathP0, pathQFar]
     norm_num
   have hBaseEq :
       (classicalBaseNormSpace (Fin 6)).baseSeminorm (pathP0.w - pathQNear.w) =
         (classicalBaseNormSpace (Fin 6)).baseSeminorm (pathP0.w - pathQFar.w) := by
-    rw [classical_baseSeminorm_eq_l1, classical_baseSeminorm_eq_l1]
-    simp [Fin.sum_univ_six, Pi.sub_apply, pathP0, pathQNear, pathQFar, h3_6, h4_6, h5_6]
+    rw [classical_baseSeminorm_eq_l1, classical_baseSeminorm_eq_l1,
+      Fin.sum_univ_six, Fin.sum_univ_six]
+    simp [Pi.sub_apply, pathP0, pathQNear, pathQFar]
     norm_num
   have hW1Near : w1PathDist pathP0 pathQNear = 1 / 2 := by
     unfold w1PathDist cdfAt
     rw [Fin.sum_univ_five]
-    simp [Fin.sum_univ_six, pathP0, pathQNear, h3_6, h4_6, h5_6, h3_5, h4_5]
+    simp [Fin.sum_univ_six, pathP0, pathQNear]
     norm_num
   have hW1Far : w1PathDist pathP0 pathQFar = 5 / 2 := by
     unfold w1PathDist cdfAt
     rw [Fin.sum_univ_five]
-    simp [Fin.sum_univ_six, pathP0, pathQFar, h3_6, h4_6, h5_6, h3_5, h4_5]
+    simp [Fin.sum_univ_six, pathP0, pathQFar]
     norm_num
   have hW1Lt : w1PathDist pathP0 pathQNear < w1PathDist pathP0 pathQFar := by
     rw [hW1Near, hW1Far]
@@ -722,15 +720,23 @@ theorem sphere_s2_breaks_cat0_cn_inequality :
       (sphereDist spherePtZ spherePtM) ^ 2) := by
   have hSq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hUnitX : dotProd spherePtX spherePtX = 1 := by
-    simp only [dotProd, Fin.sum_univ_three, spherePtX, Fin.val_zero, Fin.val_one, Fin.val_two]
+    unfold dotProd
+    rw [Fin.sum_univ_three]
+    simp [spherePtX]
     nlinarith [hSq3]
   have hUnitY : dotProd spherePtY spherePtY = 1 := by
-    simp only [dotProd, Fin.sum_univ_three, spherePtY, Fin.val_zero, Fin.val_one, Fin.val_two]
+    unfold dotProd
+    rw [Fin.sum_univ_three]
+    simp [spherePtY]
     nlinarith [hSq3]
   have hUnitM : dotProd spherePtM spherePtM = 1 := by
-    simp [dotProd, Fin.sum_univ_three, spherePtM]
+    unfold dotProd
+    rw [Fin.sum_univ_three]
+    simp [spherePtM]
   have hUnitZ : dotProd spherePtZ spherePtZ = 1 := by
-    simp [dotProd, Fin.sum_univ_three, spherePtZ]
+    unfold dotProd
+    rw [Fin.sum_univ_three]
+    simp [spherePtZ]
   have hArccosHalf : Real.arccos (1 / 2 : ℝ) = Real.pi / 3 := by
     rw [← Real.cos_pi_div_three]
     exact Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])
@@ -756,7 +762,7 @@ theorem sphere_s2_breaks_cat0_cn_inequality :
     rw [Fin.sum_univ_three]
     have hDot : spherePtX 0 * spherePtY 0 + spherePtX 1 * spherePtY 1 +
         spherePtX 2 * spherePtY 2 = -(1 / 2 : ℝ) := by
-      simp only [spherePtX, spherePtY, Fin.val_zero, Fin.val_one, Fin.val_two]
+      simp [spherePtX, spherePtY]
       nlinarith [hSq3]
     rw [hDot, hArccosNegHalf]
   have hZX : sphereDist spherePtZ spherePtX = 2 * Real.pi / 3 := by

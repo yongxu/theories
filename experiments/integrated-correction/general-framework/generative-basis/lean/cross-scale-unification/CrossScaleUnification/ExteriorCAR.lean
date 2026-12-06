@@ -37,22 +37,22 @@ abbrev FockState (n : Nat) : Type := FockBasis n → Int
 
 /-- Occupation bit of mode `i` in basis vector `s`. -/
 def getBit : {n : Nat} → FockBasis n → Fin n → Bool
-  | 0, _, i => nomatch i
-  | _ + 1, .cons b _, ⟨0, _⟩ => b
-  | _ + 1, .cons _ rest, ⟨k + 1, hk⟩ => getBit rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩
+  | _, .nil, i => nomatch i
+  | _, .cons b _, ⟨0, _⟩ => b
+  | _, .cons _ rest, ⟨k + 1, hk⟩ => getBit rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩
 
 /-- Flip or overwrite mode `i` in basis vector `s` with Boolean `v`. -/
 def setBit : {n : Nat} → FockBasis n → Fin n → Bool → FockBasis n
-  | 0, _, i, _ => nomatch i
-  | _ + 1, .cons _ rest, ⟨0, _⟩, v => .cons v rest
-  | _ + 1, .cons b rest, ⟨k + 1, hk⟩, v =>
+  | _, .nil, i, _ => nomatch i
+  | _, .cons _ rest, ⟨0, _⟩, v => .cons v rest
+  | _, .cons b rest, ⟨k + 1, hk⟩, v =>
     .cons b (setBit rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ v)
 
 /-- Jordan–Wigner parity `(# of occupied modes strictly below i) mod 2`. -/
 def parityBelow : {n : Nat} → FockBasis n → Fin n → Bool
-  | 0, _, i => nomatch i
-  | _ + 1, _, ⟨0, _⟩ => false
-  | _ + 1, .cons b rest, ⟨k + 1, hk⟩ =>
+  | _, .nil, i => nomatch i
+  | _, .cons _ _, ⟨0, _⟩ => false
+  | _, .cons b rest, ⟨k + 1, hk⟩ =>
     Bool.xor b (parityBelow rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩)
 
 /-- Apply a Boolean sign (`false ↦ +x`, `true ↦ -x`). -/
@@ -145,6 +145,12 @@ theorem bool_xor_not_left : ∀ b c : Bool, Bool.xor (!b) c = !(Bool.xor b c)
   | true, false => rfl
   | true, true => rfl
 
+theorem bool_xor_not_right : ∀ b c : Bool, Bool.xor b (!c) = !(Bool.xor b c)
+  | false, false => rfl
+  | false, true => rfl
+  | true, false => rfl
+  | true, true => rfl
+
 theorem applySign_zero : ∀ p : Bool, applySign p 0 = 0
   | false => rfl
   | true => rfl
@@ -181,75 +187,76 @@ theorem applySign_add_not_zero : ∀ (p q : Bool) (x : Int),
 
 theorem getBit_setBit_same : ∀ {n : Nat} (s : FockBasis n) (i : Fin n) (v : Bool),
     getBit (setBit s i v) i = v
-  | 0, _, i, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, _ => rfl
-  | _ + 1, .cons _ rest, ⟨k + 1, hk⟩, v =>
+  | _, .nil, i, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, _ => rfl
+  | _, .cons _ rest, ⟨k + 1, hk⟩, v =>
     getBit_setBit_same rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ v
 
 theorem getBit_setBit_ne : ∀ {n : Nat} (s : FockBasis n) (i j : Fin n) (v : Bool),
     i.val ≠ j.val → getBit (setBit s i v) j = getBit s j
-  | 0, _, i, _, _, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, ⟨0, _⟩, _, hne => False.elim (hne rfl)
-  | _ + 1, .cons _ _, ⟨0, _⟩, ⟨_ + 1, _⟩, _, _ => rfl
-  | _ + 1, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _ => rfl
-  | _ + 1, .cons _ rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, v, hne =>
+  | _, .nil, i, _, _, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, ⟨0, _⟩, _, hne => False.elim (hne rfl)
+  | _, .cons _ _, ⟨0, _⟩, ⟨_ + 1, _⟩, _, _ => rfl
+  | _, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _ => rfl
+  | _, .cons _ rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, v, hne =>
     getBit_setBit_ne rest ⟨i', Nat.lt_of_succ_lt_succ hi⟩ ⟨j', Nat.lt_of_succ_lt_succ hj⟩ v
       (fun hEq => hne (congrArg Nat.succ hEq))
 
 theorem setBit_same : ∀ {n : Nat} (s : FockBasis n) (i : Fin n) (u v : Bool),
     setBit (setBit s i u) i v = setBit s i v
-  | 0, _, i, _, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, _, _ => rfl
-  | _ + 1, .cons b rest, ⟨k + 1, hk⟩, u, v =>
-    congrArg (.cons b) (setBit_same rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ u v)
+  | _, .nil, i, _, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, _, _ => rfl
+  | _, .cons b rest, ⟨k + 1, hk⟩, u, v =>
+    congrArg (FockBasis.cons b) (setBit_same rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ u v)
 
 theorem setBit_getBit : ∀ {n : Nat} (s : FockBasis n) (i : Fin n) (v : Bool),
     getBit s i = v → setBit s i v = s
-  | 0, _, i, _, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, _, h =>
+  | _, .nil, i, _, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, _, h =>
     match h with
     | rfl => rfl
-  | _ + 1, .cons b rest, ⟨k + 1, hk⟩, v, h =>
-    congrArg (.cons b) (setBit_getBit rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ v h)
+  | _, .cons b rest, ⟨k + 1, hk⟩, v, h =>
+    congrArg (FockBasis.cons b) (setBit_getBit rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ v h)
 
 theorem setBit_comm : ∀ {n : Nat} (s : FockBasis n) (i j : Fin n) (u v : Bool),
     i.val ≠ j.val → setBit (setBit s i u) j v = setBit (setBit s j v) i u
-  | 0, _, i, _, _, _, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, ⟨0, _⟩, _, _, hne => False.elim (hne rfl)
-  | _ + 1, .cons _ _, ⟨0, _⟩, ⟨_ + 1, _⟩, _, _, _ => rfl
-  | _ + 1, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _, _ => rfl
-  | _ + 1, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, u, v, hne =>
-    congrArg (.cons b)
+  | _, .nil, i, _, _, _, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, ⟨0, _⟩, _, _, hne => False.elim (hne rfl)
+  | _, .cons _ _, ⟨0, _⟩, ⟨_ + 1, _⟩, _, _, _ => rfl
+  | _, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _, _ => rfl
+  | _, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, u, v, hne =>
+    congrArg (FockBasis.cons b)
       (setBit_comm rest ⟨i', Nat.lt_of_succ_lt_succ hi⟩ ⟨j', Nat.lt_of_succ_lt_succ hj⟩ u v
         (fun hEq => hne (congrArg Nat.succ hEq)))
 
 theorem parityBelow_setBit_same : ∀ {n : Nat} (s : FockBasis n) (i : Fin n) (v : Bool),
     parityBelow (setBit s i v) i = parityBelow s i
-  | 0, _, i, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, _ => rfl
-  | _ + 1, .cons b rest, ⟨k + 1, hk⟩, v =>
+  | _, .nil, i, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, _ => rfl
+  | _, .cons b rest, ⟨k + 1, hk⟩, v =>
     congrArg (Bool.xor b) (parityBelow_setBit_same rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩ v)
 
 theorem parityBelow_setBit_of_gt : ∀ {n : Nat} (s : FockBasis n) (i j : Fin n) (v : Bool),
     j.val < i.val → parityBelow (setBit s i v) j = parityBelow s j
-  | 0, _, i, _, _, _ => nomatch i
-  | _ + 1, .cons _ _, ⟨0, _⟩, ⟨_, _⟩, _, hlt => False.elim (Nat.not_lt_zero _ hlt)
-  | _ + 1, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _ => rfl
-  | _ + 1, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, v, hlt =>
+  | _, .nil, i, _, _, _ => nomatch i
+  | _, .cons _ _, ⟨0, _⟩, ⟨_, _⟩, _, hlt => False.elim (Nat.not_lt_zero _ hlt)
+  | _, .cons _ _, ⟨_ + 1, _⟩, ⟨0, _⟩, _, _ => rfl
+  | _, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, v, hlt =>
     congrArg (Bool.xor b)
       (parityBelow_setBit_of_gt rest ⟨i', Nat.lt_of_succ_lt_succ hi⟩
         ⟨j', Nat.lt_of_succ_lt_succ hj⟩ v (Nat.lt_of_succ_lt_succ hlt))
 
 theorem parityBelow_setBit_flip_of_lt : ∀ {n : Nat} (s : FockBasis n) (i j : Fin n),
     i.val < j.val → parityBelow (setBit s i (!getBit s i)) j = !(parityBelow s j)
-  | 0, _, i, _, _ => nomatch i
-  | _ + 1, .cons _ _, _, ⟨0, _⟩, hlt => False.elim (Nat.not_lt_zero _ hlt)
-  | _ + 1, .cons b rest, ⟨0, _⟩, ⟨k + 1, hk⟩, _ =>
+  | _, .nil, i, _, _ => nomatch i
+  | _, .cons _ _, _, ⟨0, _⟩, hlt => False.elim (Nat.not_lt_zero _ hlt)
+  | _, .cons b rest, ⟨0, _⟩, ⟨k + 1, hk⟩, _ =>
     bool_xor_not_left b (parityBelow rest ⟨k, Nat.lt_of_succ_lt_succ hk⟩)
-  | _ + 1, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, hlt =>
-    congrArg (Bool.xor b)
+  | _, .cons b rest, ⟨i' + 1, hi⟩, ⟨j' + 1, hj⟩, hlt =>
+    (congrArg (Bool.xor b)
       (parityBelow_setBit_flip_of_lt rest ⟨i', Nat.lt_of_succ_lt_succ hi⟩
-        ⟨j', Nat.lt_of_succ_lt_succ hj⟩ (Nat.lt_of_succ_lt_succ hlt))
+        ⟨j', Nat.lt_of_succ_lt_succ hj⟩ (Nat.lt_of_succ_lt_succ hlt))).trans
+      (bool_xor_not_right b (parityBelow rest ⟨j', Nat.lt_of_succ_lt_succ hj⟩))
 
 /-! ## 3. Exact Characteristic-Free `ℤ` Canonical Anticommutation Relations -/
 
