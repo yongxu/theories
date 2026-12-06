@@ -2,6 +2,7 @@ import Becoming.LinearGluing
 import Becoming.FieldElimination
 import Becoming.Gluing
 import Becoming.StandpointReports
+import Becoming.Exclusion
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.List.FinRange
@@ -309,12 +310,8 @@ theorem run_work_bound (xs : List (Fin n)) (rs : List (Row n)) :
       have e : rs.length * (n + 3) = rs.length * (n + 2) + rs.length := Nat.mul_succ ..
       omega
 
-theorem distinct_of_nodup {α : Type} (xs : List α) (h : xs.Nodup) : Distinct xs := by
-  induction xs with
-  | nil => trivial
-  | cons x xs ih =>
-    obtain ⟨fresh, tail⟩ := List.nodup_cons.mp h
-    exact ⟨fresh, ih tail⟩
+abbrev distinct_of_nodup {α : Type} (xs : List α) (h : xs.Nodup) : Distinct xs :=
+  Becoming.Flow.distinct_of_nodup (l := xs) h
 
 end Gaussian
 
