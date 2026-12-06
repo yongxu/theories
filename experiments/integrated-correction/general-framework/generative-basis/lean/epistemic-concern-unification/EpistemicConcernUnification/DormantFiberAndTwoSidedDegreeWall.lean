@@ -149,7 +149,6 @@ theorem dormant_fiber_fin3_witness :
     have hDot : (∑ i : Fin 3, w i * (μ₁ - μ₀) i) = 0 := by
       rw [Fin.sum_univ_three]
       simp [w, μ₁, μ₀]
-      norm_num
     rw [hDot, abs_zero]
     exact le_rfl
   exact dormant_fiber_blackbox_blind_yet_lowrank_activatable
@@ -394,7 +393,7 @@ theorem missing_pair_of_card_lt_half {d : ℕ} (hd : 1 ≤ d)
   exact ⟨x₀, i₀, hx0NotObs, hTogNotObs⟩
 
 /-- Balanced sign-flipped parity rival reversing `chi Finset.univ` on `{x₀, toggle i₀ x₀}`. -/
-def flippedParity {d : ℕ} (x₀ : Fin d → Bool) (i₀ : Fin d) (x : Fin d → Bool) : ℝ :=
+noncomputable def flippedParity {d : ℕ} (x₀ : Fin d → Bool) (i₀ : Fin d) (x : Fin d → Bool) : ℝ :=
   if x = x₀ ∨ x = toggle i₀ x₀ then -chi Finset.univ x else chi Finset.univ x
 
 /-- Named Prop-witness for a balanced `±1` rival matching `chi Finset.univ` on `obs` yet
@@ -495,7 +494,7 @@ def conj2Support : Finset (Finset (Fin 3)) :=
   {∅, {0}, {1}, {0, 1}}
 
 /-- Exact degree-`≤ 2` Walsh coefficients for `conj2Bipolar`. -/
-def conj2Coeffs (S : Finset (Fin 3)) : ℝ :=
+noncomputable def conj2Coeffs (S : Finset (Fin 3)) : ℝ :=
   if S = ∅ then -(1 / 2)
   else if S = {0} then 1 / 2
   else if S = {1} then 1 / 2
@@ -504,11 +503,11 @@ def conj2Coeffs (S : Finset (Fin 3)) : ℝ :=
 
 /-- Named Prop-witness contrasting `d = 3` `2`-way conjunction learnability against `3`-way parity. -/
 structure Conj2LowDegreeWitness : Prop where
-  support : Finset (Finset (Fin 3))
-  coeffs : Finset (Fin 3) → ℝ
-  strictly_low_degree : ∀ S ∈ support, S.card < 3
-  exact_expansion : ∀ x : Fin 3 → Bool, conj2Bipolar x = walshPoly support coeffs x
-  zero_l2_error : ∑ x : Fin 3 → Bool, (conj2Bipolar x - walshPoly support coeffs x) ^ 2 = 0
+  exact_low_degree :
+    ∃ (support : Finset (Finset (Fin 3))) (coeffs : Finset (Fin 3) → ℝ),
+      (∀ S ∈ support, S.card < 3) ∧
+      (∀ x : Fin 3 → Bool, conj2Bipolar x = walshPoly support coeffs x) ∧
+      (∑ x : Fin 3 → Bool, (conj2Bipolar x - walshPoly support coeffs x) ^ 2 = 0)
   nonzero_deg1_corr : ∑ x : Fin 3 → Bool, conj2Bipolar x * chi ({0} : Finset (Fin 3)) x = 4
   nonzero_deg2_corr : ∑ x : Fin 3 → Bool, conj2Bipolar x * chi ({0, 1} : Finset (Fin 3)) x = 4
 
@@ -698,7 +697,7 @@ theorem conj2_low_degree_witness : Conj2LowDegreeWitness := by
       uniformSum_chi_eq_zero_of_nonempty ⟨1, by simp⟩
     rw [hz01, hz1, hz0, sum_one_hypercube 3]
     norm_num
-  exact ⟨conj2Support, conj2Coeffs, hLow, hExact, hL2Zero, hCorr1, hCorr2⟩
+  exact ⟨⟨conj2Support, conj2Coeffs, hLow, hExact, hL2Zero⟩, hCorr1, hCorr2⟩
 
 /-- **Two-Sided Degree-`d` Blindness vs. Learning Wall (`two_sided_degree_d_blindness_vs_learning_wall`):**
 Unifies the detection orthogonality wall, the learner/attacker `2^d` $L^2$ error floor for all

@@ -250,7 +250,6 @@ theorem subrank_projection_ablation_strictly_worsens_gap {d : ℕ}
     (hCancel : eucDot g x * (eucDot v₁ x * eucDot g v₁) < 0) :
     SubRankBackfireWitness g x v₁ v₂ := by
   have hv₁ : eucSqNorm v₁ = 1 := isOrthonormalList_unit hOrth v₁ (by simp)
-  have hv₂ : eucSqNorm v₂ = 1 := isOrthonormalList_unit hOrth v₂ (by simp)
   have hR1 : eucSqNorm (ablateSubspace [v₁] x) ≤ eucSqNorm x :=
     eucSqNorm_ablateSubspace_le [v₁] (fun v hv => by
       simp only [List.mem_singleton] at hv
@@ -258,8 +257,8 @@ theorem subrank_projection_ablation_strictly_worsens_gap {d : ℕ}
   have hR2 : eucSqNorm (ablateSubspace [v₁, v₂] x) ≤ eucSqNorm x :=
     eucSqNorm_ablateSubspace_le [v₁, v₂] (isOrthonormalList_unit hOrth) x
   have hWorsen : |eucDot g x| < |eucDot g (ablateSubspace [v₁] x)| := by
-    simpa only [ablateSubspace_cons, ablateSubspace_nil] using
-      projectOutOne_backfire_of_opposite_sign g v₁ x hCancel
+    rw [ablateSubspace_cons, ablateSubspace_nil]
+    exact projectOutOne_backfire_of_opposite_sign g v₁ x hCancel
   have hZero : eucDot g (ablateSubspace [v₁, v₂] x) = 0 := by
     rw [hSpan, eucDot_add_left, eucDot_smul_left, eucDot_smul_left]
     have hd₁ : eucDot v₁ (ablateSubspace [v₁, v₂] x) = 0 :=
@@ -283,23 +282,23 @@ def e3_2 : Fin 3 → ℝ := fun i => if i.val = 2 then 1 else 0
 def gBackfire3 : Fin 3 → ℝ := fun i => if i.val = 0 then 1 else if i.val = 1 then 1 else 0
 
 /-- Activation witness `(-0.065, 0.342, 1)` modeling `0.277 -> 0.342 -> 0` under sub-rank vs. full-span ablation. -/
-def xBackfire3 : Fin 3 → ℝ :=
+noncomputable def xBackfire3 : Fin 3 → ℝ :=
   fun i => if i.val = 0 then -(65 / 1000 : ℝ) else if i.val = 1 then (342 / 1000 : ℝ) else 1
 
 theorem orthonormal_e3_012 : IsOrthonormalList [e3_0, e3_1, e3_2] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, trivial⟩
-  · unfold eucSqNorm eucDot e3_0; rw [Fin.sum_univ_three]; norm_num
+  · simp [eucSqNorm, eucDot, e3_0, Fin.sum_univ_three]
   · intro u hu
     simp only [List.mem_cons, List.mem_singleton] at hu
     rcases hu with rfl | rfl
-    · unfold eucDot e3_1 e3_0; rw [Fin.sum_univ_three]; norm_num
-    · unfold eucDot e3_2 e3_0; rw [Fin.sum_univ_three]; norm_num
-  · unfold eucSqNorm eucDot e3_1; rw [Fin.sum_univ_three]; norm_num
+    · simp [eucDot, e3_1, e3_0, Fin.sum_univ_three]
+    · simp [eucDot, e3_2, e3_0, Fin.sum_univ_three]
+  · simp [eucSqNorm, eucDot, e3_1, Fin.sum_univ_three]
   · intro u hu
     simp only [List.mem_singleton] at hu
     subst hu
-    unfold eucDot e3_2 e3_1; rw [Fin.sum_univ_three]; norm_num
-  · unfold eucSqNorm eucDot e3_2; rw [Fin.sum_univ_three]; norm_num
+    simp [eucDot, e3_2, e3_1, Fin.sum_univ_three]
+  · simp [eucSqNorm, eucDot, e3_2, Fin.sum_univ_three]
   · intro u hu
     simp at hu
 
@@ -319,19 +318,14 @@ theorem subrank_backfire_fin3_witness :
       |eucDot gBackfire3 (ablateSubspace [e3_0] xBackfire3)| = (342 / 1000 : ℝ) := by
   have hSpan : gBackfire3 = (1 : ℝ) • e3_0 + (1 : ℝ) • e3_1 := by
     funext i
-    fin_cases i <;> simp [gBackfire3, e3_0, e3_1] <;> norm_num
+    fin_cases i <;> simp [gBackfire3, e3_0, e3_1]
   have hDotGX : eucDot gBackfire3 xBackfire3 = (277 / 1000 : ℝ) := by
-    unfold eucDot gBackfire3 xBackfire3
-    rw [Fin.sum_univ_three]
+    simp [eucDot, gBackfire3, xBackfire3, Fin.sum_univ_three]
     norm_num
   have hDotV1X : eucDot e3_0 xBackfire3 = -(65 / 1000 : ℝ) := by
-    unfold eucDot e3_0 xBackfire3
-    rw [Fin.sum_univ_three]
-    norm_num
+    simp [eucDot, e3_0, xBackfire3, Fin.sum_univ_three]
   have hDotGV1 : eucDot gBackfire3 e3_0 = 1 := by
-    unfold eucDot gBackfire3 e3_0
-    rw [Fin.sum_univ_three]
-    norm_num
+    simp [eucDot, gBackfire3, e3_0, Fin.sum_univ_three]
   have hCancel : eucDot gBackfire3 xBackfire3 * (eucDot e3_0 xBackfire3 * eucDot gBackfire3 e3_0) < 0 := by
     rw [hDotGX, hDotV1X, hDotGV1]
     norm_num
@@ -537,7 +531,7 @@ structure RankWindowAndWallWitness {d : ℕ} (basis : List (Fin d → ℝ))
     (∀ x, advScore g (ablateSubspace (basis.take k) x) ≤ ε) ∧
       t1_preserved b δ (ablateSubspace (basis.take k))
   over_rank_breaks_benign : ∀ k, r_max < k → k ≤ basis.length →
-    δ < |benignReadout b (ablateSubspace (basis.take k) x_probe) - benignReadout b x_probe|
+    ¬ t1_preserved b δ (ablateSubspace (basis.take k))
   collinear_wall : ∀ (g' b' : Fin d → ℝ) (c : ℝ), c ≠ 0 → g' = c • b' →
     ∀ P : (Fin d → ℝ) → (Fin d → ℝ), (∀ x, advScore g' (P x) = 0) →
       ∀ x, benignReadout b' (P x) = 0
@@ -573,7 +567,7 @@ theorem effective_ablation_rank_window_and_collinear_wall :
     have h1 : eucDot e3_1 y = 0 := hy e3_1 (by simp)
     have hg : gBackfire3 = (1 : ℝ) • e3_0 + (1 : ℝ) • e3_1 := by
       funext i
-      fin_cases i <;> simp [gBackfire3, e3_0, e3_1] <;> norm_num
+      fin_cases i <;> simp [gBackfire3, e3_0, e3_1]
     rw [hg, eucDot_add_left, eucDot_smul_left, eucDot_smul_left, h0, h1]
     ring
   have hBenignDrift :
@@ -590,23 +584,25 @@ theorem effective_ablation_rank_window_and_collinear_wall :
       [e3_0, e3_1, e3_2] gBackfire3 e3_2 (1 / 10) (1 / 2) (by norm_num) 2 2
       orthonormal_e3_012 hAdvSpan hBenignDrift k hk1 hk2
   have hOver : ∀ k, 2 < k → k ≤ ([e3_0, e3_1, e3_2] : List (Fin 3 → ℝ)).length →
-      (1 / 2 : ℝ) < |benignReadout e3_2 (ablateSubspace ([e3_0, e3_1, e3_2].take k) xBackfire3) -
-        benignReadout e3_2 xBackfire3| := by
-    intro k hk1 hk2
+      ¬ t1_preserved e3_2 (1 / 2) (ablateSubspace ([e3_0, e3_1, e3_2].take k)) := by
+    intro k hk1 hk2 hPres
     have hlen : ([e3_0, e3_1, e3_2] : List (Fin 3 → ℝ)).length = 3 := rfl
     rw [hlen] at hk2
     have hk3 : k = 3 := by omega
     subst hk3
     have htake3 : [e3_0, e3_1, e3_2].take 3 = [e3_0, e3_1, e3_2] := rfl
-    rw [htake3]
-    have hZero : benignReadout e3_2 (ablateSubspace [e3_0, e3_1, e3_2] xBackfire3) = 0 :=
-      ablateSubspace_orth_mem orthonormal_e3_012 e3_2 (by simp) xBackfire3
-    have hOne : benignReadout e3_2 xBackfire3 = 1 := by
-      unfold benignReadout eucDot e3_2 xBackfire3
-      rw [Fin.sum_univ_three]
-      norm_num
-    rw [hZero, hOne]
-    norm_num
+    rw [htake3] at hPres
+    have hNormUnit : eucNorm e3_2 ≤ 1 := by
+      unfold eucNorm
+      rw [orthonormal_e3_012.2.2.2.2.1, Real.sqrt_one]
+      exact le_rfl
+    have hDrift := hPres e3_2 hNormUnit
+    have hZero : benignReadout e3_2 (ablateSubspace [e3_0, e3_1, e3_2] e3_2) = 0 :=
+      ablateSubspace_orth_mem orthonormal_e3_012 e3_2 (by simp) e3_2
+    have hOne : benignReadout e3_2 e3_2 = 1 :=
+      orthonormal_e3_012.2.2.2.2.1
+    rw [hZero, hOne] at hDrift
+    norm_num at hDrift
   have hWall : ∀ (g' b' : Fin 3 → ℝ) (c : ℝ), c ≠ 0 → g' = c • b' →
       ∀ P : (Fin 3 → ℝ) → (Fin 3 → ℝ), (∀ x, advScore g' (P x) = 0) →
         ∀ x, benignReadout b' (P x) = 0 :=
