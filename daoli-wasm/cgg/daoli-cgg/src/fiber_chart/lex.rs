@@ -13,7 +13,10 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use daoli_spec::{
-    is_unmapped_glyph, lookup_compact_glyph, CombinatorId, CompactGlyphKind, Stratum as SpecStratum,
+    is_guard1_neutral, is_restrictor_glyph, is_unmapped_glyph, is_view_glyph, lookup_compact_glyph,
+    lookup_english_anchor, lookup_math_operator, lookup_unambiguous_head, lookup_wen_atom,
+    AtomRole, CombinatorId, CompactGlyphKind, EnglishAnchorKind, Stratum as SpecStratum,
+    WEN_GUARD1_NEUTRAL_NOUNS,
 };
 
 use crate::ir::{CombinatorSymbol, Diagnostic, Stratum};
@@ -528,7 +531,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "锁", cat: LexCategory::DoIntervene, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "校", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "察", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "读", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "读", cat: LexCategory::Observe, stratum: Stratum::U, forbid_lean_anchors: true },
     StaticLexSpec { glyph: "重读", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "选", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "指", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -740,7 +743,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "益", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
 ];
 
-pub const GUARD1_NEUTRAL_CARRIERS: &[&str] = &["分数", "指标", "系统"];
+pub const GUARD1_NEUTRAL_CARRIERS: &[&str] = WEN_GUARD1_NEUTRAL_NOUNS;
 
 pub const RELATIONAL_QUOTIENT_OPERATORS: &[&str] = &["只看", "概全", "偏取", "独观", "以小概全", "以表概全"];
 
@@ -1622,7 +1625,7 @@ impl OverlayLexicon {
 
     pub fn lookup(&self, token: &str) -> LexTokenMeta {
         // 1. Guard 1 neutral carriers (`分数`, `指标`, `系统`) -> always INTACT CARRIER
-        if GUARD1_NEUTRAL_CARRIERS.contains(&token) {
+        if is_guard1_neutral(token) {
             return LexTokenMeta {
                 glyph: String::from(token),
                 cat: LexCategory::Carrier,
@@ -1854,7 +1857,7 @@ pub fn is_single_char_unmapped_pub(ch: &str) -> bool {
     if ch == "如" || ch == "依然未知" {
         return true;
     }
-    if GUARD1_NEUTRAL_CARRIERS.contains(&ch)
+    if is_guard1_neutral(ch)
         || COMPARE_CARRIERS.contains(&ch)
         || F5_TEMPORAL_ALL.iter().any(|(g, _, _, _)| *g == ch)
     {
@@ -1873,7 +1876,7 @@ fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
     if let Some(ov) = overlay.entries.get(ch) {
         return ov.is_unmapped;
     }
-    if GUARD1_NEUTRAL_CARRIERS.contains(&ch)
+    if is_guard1_neutral(ch)
         || COMPARE_CARRIERS.contains(&ch)
         || F5_TEMPORAL_ALL.iter().any(|(g, _, _, _)| *g == ch)
     {
@@ -2237,6 +2240,445 @@ fn parse_zh_small_int(s: &str) -> Option<u64> {
     }
 }
 
+fn is_sym_ident_start_char(c: char) -> bool {
+    c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+}
+
+fn is_sym_ident_cont_char(c: char) -> bool {
+    is_sym_ident_start_char(c) || c.is_ascii_digit() || matches!(c, '\'' | '₀'..='₉')
+}
+
+fn lookup_english_anchor_or_free_open(tok: &str, overlay: &OverlayLexicon) -> LexTokenMeta {
+    if let Some(ov) = overlay.entries.get(tok) {
+        if let Some(anc) = lookup_english_anchor(tok) {
+            if matches!(anc.stratum, SpecStratum::S3 | SpecStratum::U)
+                && stratum_rank(ov.stratum) < stratum_rank(stratum_from_spec(anc.stratum))
+            {
+                let stratum = stratum_from_spec(anc.stratum);
+                return LexTokenMeta {
+                    glyph: String::from(tok),
+                    cat: if stratum == Stratum::U { LexCategory::Observe } else { LexCategory::ModalDeontic },
+                    operator_kind: if stratum == Stratum::U { "OBSERVE" } else { "MODAL_O" },
+                    cgg_kind: if stratum == Stratum::U { "ReadU" } else { "DeonticO" },
+                    combinator: CombinatorSymbol::K6bOfferFW2,
+                    stratum,
+                    offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
+                    offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{tok}")) } else { None },
+                    forbid_lean_anchors: true,
+                    idiom_drift: false,
+                    idiom_coord: None,
+                    triggers_projected: false,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: false,
+                    is_unmapped: false,
+                    unmapped_parts: Vec::new(),
+                    exact_rat: None,
+                    cmp_op: None,
+                    sense_tag: Some(String::from("english_anchor_fw2_floor")),
+                    neutral_verb_ops: false,
+                    role_frame: None,
+                    provenance: Some(String::from("wen_atoms")),
+                };
+            }
+        }
+        return ov.clone();
+    }
+
+    if let Some(anc) = lookup_english_anchor(tok) {
+        let stratum = stratum_from_spec(anc.stratum);
+        match anc.kind {
+            EnglishAnchorKind::Fw2Deontic => LexTokenMeta {
+                glyph: String::from(tok),
+                cat: LexCategory::ModalDeontic,
+                operator_kind: "MODAL_O",
+                cgg_kind: "DeonticO",
+                combinator: CombinatorSymbol::K6bOfferFW2,
+                stratum: Stratum::S3,
+                offer_id: Some(1),
+                offer_tag: Some(format!("fw2:{tok}")),
+                forbid_lean_anchors: true,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("fw2_deontic")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            },
+            EnglishAnchorKind::ReadingIsolated => LexTokenMeta {
+                glyph: String::from(tok),
+                cat: LexCategory::Observe,
+                operator_kind: "OBSERVE",
+                cgg_kind: "ReadU",
+                combinator: CombinatorSymbol::K6bOfferFW2,
+                stratum: Stratum::U,
+                offer_id: None,
+                offer_tag: None,
+                forbid_lean_anchors: true,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("reading_u")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            },
+            EnglishAnchorKind::Fw1Empirical => LexTokenMeta {
+                glyph: String::from(tok),
+                cat: LexCategory::Fw1Monitor,
+                operator_kind: "FW1_MONITOR",
+                cgg_kind: "Monitor",
+                combinator: CombinatorSymbol::K6aMonitorFW1,
+                stratum: Stratum::S2,
+                offer_id: None,
+                offer_tag: None,
+                forbid_lean_anchors: false,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: true,
+                is_eternal_claim: false,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("fw1_empirical")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            },
+            EnglishAnchorKind::Fw1Eternal => LexTokenMeta {
+                glyph: String::from(tok),
+                cat: LexCategory::AspectTime,
+                operator_kind: "TIME",
+                cgg_kind: "TimeAtom",
+                combinator: CombinatorSymbol::K5Box,
+                stratum: Stratum::S1,
+                offer_id: None,
+                offer_tag: None,
+                forbid_lean_anchors: false,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: true,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("fw1_eternal")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            },
+            EnglishAnchorKind::Rule2Open => LexTokenMeta {
+                glyph: String::from(tok),
+                cat: LexCategory::UnmappedYet,
+                operator_kind: "UNMAPPED_YET",
+                cgg_kind: "UnmappedYet",
+                combinator: CombinatorSymbol::CoreRoot,
+                stratum: Stratum::S2,
+                offer_id: None,
+                offer_tag: None,
+                forbid_lean_anchors: false,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                is_unmapped: true,
+                unmapped_parts: vec![String::from(tok)],
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from("rule2_open")),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            },
+            EnglishAnchorKind::KernelOp | EnglishAnchorKind::KernelPred | EnglishAnchorKind::KernelCarrier => {
+                let is_proj = matches!(tok, "restrict" | "quot" | "ExactSummary");
+                let cat = if is_proj {
+                    LexCategory::QuotientRel
+                } else if matches!(anc.kind, EnglishAnchorKind::KernelCarrier) {
+                    LexCategory::Carrier
+                } else {
+                    LexCategory::Pred
+                };
+                let (op_kind, cgg_kind, comb) = if is_proj {
+                    ("QUOTIENT", "QuotPack", CombinatorSymbol::K4ExactSummary)
+                } else {
+                    op_and_comb_for_cat(cat)
+                };
+                LexTokenMeta {
+                    glyph: String::from(tok),
+                    cat,
+                    operator_kind: op_kind,
+                    cgg_kind,
+                    combinator: comb,
+                    stratum,
+                    offer_id: None,
+                    offer_tag: None,
+                    forbid_lean_anchors: anc.forbid_lean_anchors,
+                    idiom_drift: false,
+                    idiom_coord: None,
+                    triggers_projected: is_proj,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: false,
+                    is_unmapped: false,
+                    unmapped_parts: Vec::new(),
+                    exact_rat: None,
+                    cmp_op: None,
+                    sense_tag: Some(String::from("english_kernel_anchor")),
+                    neutral_verb_ops: false,
+                    role_frame: None,
+                    provenance: Some(String::from(anc.kernel_decl)),
+                }
+            }
+        }
+    } else {
+        LexTokenMeta {
+            glyph: String::from(tok),
+            cat: LexCategory::UnmappedYet,
+            operator_kind: "UNMAPPED_YET",
+            cgg_kind: "UnmappedYet",
+            combinator: CombinatorSymbol::CoreRoot,
+            stratum: Stratum::S1,
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: true,
+            unmapped_parts: vec![String::from(tok)],
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("free_open")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_free_open")),
+        }
+    }
+}
+
+fn meta_for_math_op(sym: &str, kind: &str) -> LexTokenMeta {
+    let cat = match kind {
+        "assign" | "turnstile" | "forces" | "non_entails" | "iff" | "arrow" => LexCategory::ImpCond,
+        "or" | "join" => LexCategory::Disj,
+        "and" | "meet" | "compose" | "prod" => LexCategory::Conj,
+        "eq" | "ne" | "lt" | "le" | "gt" | "ge" | "mem" | "subset" => LexCategory::CompareOp,
+        "not" => LexCategory::Neg,
+        "box" => LexCategory::ModalNec,
+        "diamond" => LexCategory::ModalPoss,
+        "forall" => LexCategory::QuantAll,
+        _ => LexCategory::Pred,
+    };
+    let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
+    LexTokenMeta {
+        glyph: String::from(sym),
+        cat,
+        operator_kind: op_kind,
+        cgg_kind,
+        combinator: comb,
+        stratum: Stratum::S1,
+        offer_id: None,
+        offer_tag: None,
+        forbid_lean_anchors: false,
+        idiom_drift: false,
+        idiom_coord: None,
+        triggers_projected: false,
+        is_fw1_monitor: false,
+        is_eternal_claim: false,
+        is_unmapped: false,
+        unmapped_parts: Vec::new(),
+        exact_rat: None,
+        cmp_op: None,
+        sense_tag: Some(format!("math_op:{kind}")),
+        neutral_verb_ops: false,
+        role_frame: None,
+        provenance: Some(String::from("wen_math_ops")),
+    }
+}
+
+/// Bounded single-char 6-rule morphology composer (`M1`–`M6`, span `2`).
+pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Option<LexTokenMeta> {
+    let combined = format!("{c0}{c1}");
+    if is_guard1_neutral(&combined) || lookup_unambiguous_head(c0).is_some_and(|h| h.glyph == "令" || h.glyph == "读") {
+        return None;
+    }
+    if is_restrictor_glyph(c0) && is_view_glyph(c1) {
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::QuotientRel,
+            operator_kind: "QUOTIENT",
+            cgg_kind: "QuotPack",
+            combinator: CombinatorSymbol::K4ExactSummary,
+            stratum: Stratum::S1,
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: true,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("m3_restricted_view")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_m3")),
+        });
+    }
+
+    if overlay.entries.contains_key(c0) || overlay.entries.contains_key(c1) {
+        return None;
+    }
+    let a0 = lookup_wen_atom(c0)?;
+    let a1 = lookup_wen_atom(c1)?;
+    if a0.forbid_lean_anchors || a1.forbid_lean_anchors {
+        return None;
+    }
+
+    if matches!(c0, "自" | "相" | "互") && a1.role == AtomRole::UnfoldingRoot {
+        let s = if a1.stratum == SpecStratum::S2 { Stratum::S2 } else { Stratum::S1 };
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::VerbAction,
+            operator_kind: "DO_INTERVENE",
+            cgg_kind: "ValenceAct",
+            combinator: CombinatorSymbol::K3Swap,
+            stratum: s,
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("m2_reflexive_mutual")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_m2")),
+        });
+    }
+
+    if c0 == c1 && a0.role == AtomRole::UnfoldingRoot && combined != "生生" {
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::VerbAction,
+            operator_kind: "DO_INTERVENE",
+            cgg_kind: "ValenceAct",
+            combinator: CombinatorSymbol::K5Gfp,
+            stratum: stratum_from_spec(a0.stratum),
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("m5_reduplication_gfp")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_m5")),
+        });
+    }
+
+    if a0.role == AtomRole::PolarityRoot
+        && a1.role == AtomRole::CarrierRoot
+        && lookup_unambiguous_head(c0).is_none()
+        && lookup_unambiguous_head(c1).is_none()
+    {
+        let s = if matches!(a0.stratum, SpecStratum::S2) || matches!(a1.stratum, SpecStratum::S2) {
+            Stratum::S2
+        } else {
+            Stratum::S1
+        };
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::Carrier,
+            operator_kind: "CARRIER",
+            cgg_kind: "Root",
+            combinator: CombinatorSymbol::CoreRoot,
+            stratum: s,
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: s == Stratum::S2,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("m1_modifier_head")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_m1")),
+        });
+    }
+
+    if (c1 == "者" && matches!(a0.role, AtomRole::CarrierRoot | AtomRole::UnfoldingRoot))
+        || (c0 == "所" && a1.role == AtomRole::UnfoldingRoot && c1 != "隐")
+    {
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::Carrier,
+            operator_kind: "CARRIER",
+            cgg_kind: "Root",
+            combinator: CombinatorSymbol::CoreRoot,
+            stratum: Stratum::S1,
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("m4_nominalization")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_m4")),
+        });
+    }
+
+    None
+}
+
 pub fn parse_chinese_or_ascii_rat(s: &str) -> Option<ExactRat> {
     if s.is_empty() {
         return None;
@@ -2244,6 +2686,9 @@ pub fn parse_chinese_or_ascii_rat(s: &str) -> Option<ExactRat> {
     if s.bytes().all(|b| b.is_ascii_digit()) {
         let v = s.parse::<u64>().ok()?;
         return ExactRat::new(Sign::Pos, v, 1).ok();
+    }
+    if s.contains('/') && s.bytes().all(|b| b.is_ascii_digit() || b == b'/') {
+        return ExactRat::parse_str(s).ok();
     }
     if let Some((den_s, num_s)) = s.split_once("分之") {
         let den = parse_zh_small_int(den_s)?;
@@ -2305,9 +2750,139 @@ pub fn tokenize_clause_lattice(
     let mut edges: Vec<LatticeEdge> = Vec::new();
     let mut exact_multi_spans: Vec<(usize, usize)> = Vec::new();
 
-    // 1. Collect explicit `@tag` spans (`当@即`, `常@频`, etc.)
+    // 0. Balanced `「...」` and `『...』` quoted forms (Wall 4 nesting depth <= 4; never dropped)
+    {
+        let mut stack: Vec<(usize, char)> = Vec::new();
+        for idx in 0..n {
+            let ch_s = substr_chars(clause, &offsets, idx, idx + 1);
+            if let Some(ch) = ch_s.chars().next() {
+                match ch {
+                    '「' | '『' => {
+                        if stack.len() >= 4 {
+                            return Err(Diagnostic::err(
+                                "E-WALL4-QUOTE-DEPTH",
+                                "Quote nesting exceeds Wall 4 stratification bound (depth > 4)",
+                            ));
+                        }
+                        stack.push((idx, ch));
+                    }
+                    '」' => {
+                        let Some((start_idx, open)) = stack.pop() else {
+                            return Err(Diagnostic::err(
+                                "E-CGG-QUOTE-UNBALANCED",
+                                "Unbalanced closing quote `」`",
+                            ));
+                        };
+                        if open != '「' {
+                            return Err(Diagnostic::err(
+                                "E-CGG-QUOTE-UNBALANCED",
+                                "Mismatched quote pair `『...」`",
+                            ));
+                        }
+                        if stack.is_empty() {
+                            let end_idx = idx + 1;
+                            let tok = substr_chars(clause, &offsets, start_idx, end_idx);
+                            edges.push(LatticeEdge {
+                                start: start_idx as u16,
+                                end: end_idx as u16,
+                                byte_span: (offsets[start_idx], offsets[end_idx]),
+                                meta: LexTokenMeta {
+                                    glyph: String::from(tok),
+                                    cat: LexCategory::Carrier,
+                                    operator_kind: "CARRIER",
+                                    cgg_kind: "QuoteWall4",
+                                    combinator: CombinatorSymbol::K6cQuoteWall4,
+                                    stratum: Stratum::S1,
+                                    offer_id: None,
+                                    offer_tag: None,
+                                    forbid_lean_anchors: false,
+                                    idiom_drift: false,
+                                    idiom_coord: None,
+                                    triggers_projected: false,
+                                    is_fw1_monitor: false,
+                                    is_eternal_claim: false,
+                                    is_unmapped: false,
+                                    unmapped_parts: Vec::new(),
+                                    exact_rat: None,
+                                    cmp_op: None,
+                                    sense_tag: Some(String::from("quoted_form")),
+                                    neutral_verb_ops: false,
+                                    role_frame: None,
+                                    provenance: Some(String::from("quote_wall4")),
+                                },
+                            });
+                            protected_spans.push((start_idx, end_idx));
+                            exact_multi_spans.push((start_idx, end_idx));
+                        }
+                    }
+                    '』' => {
+                        let Some((start_idx, open)) = stack.pop() else {
+                            return Err(Diagnostic::err(
+                                "E-CGG-QUOTE-UNBALANCED",
+                                "Unbalanced closing quote `』`",
+                            ));
+                        };
+                        if open != '『' {
+                            return Err(Diagnostic::err(
+                                "E-CGG-QUOTE-UNBALANCED",
+                                "Mismatched quote pair `「...』`",
+                            ));
+                        }
+                        if stack.is_empty() {
+                            let end_idx = idx + 1;
+                            let tok = substr_chars(clause, &offsets, start_idx, end_idx);
+                            edges.push(LatticeEdge {
+                                start: start_idx as u16,
+                                end: end_idx as u16,
+                                byte_span: (offsets[start_idx], offsets[end_idx]),
+                                meta: LexTokenMeta {
+                                    glyph: String::from(tok),
+                                    cat: LexCategory::Carrier,
+                                    operator_kind: "CARRIER",
+                                    cgg_kind: "QuoteWall4",
+                                    combinator: CombinatorSymbol::K6cQuoteWall4,
+                                    stratum: Stratum::S1,
+                                    offer_id: None,
+                                    offer_tag: None,
+                                    forbid_lean_anchors: false,
+                                    idiom_drift: false,
+                                    idiom_coord: None,
+                                    triggers_projected: false,
+                                    is_fw1_monitor: false,
+                                    is_eternal_claim: false,
+                                    is_unmapped: false,
+                                    unmapped_parts: Vec::new(),
+                                    exact_rat: None,
+                                    cmp_op: None,
+                                    sense_tag: Some(String::from("quoted_form")),
+                                    neutral_verb_ops: false,
+                                    role_frame: None,
+                                    provenance: Some(String::from("quote_wall4")),
+                                },
+                            });
+                            protected_spans.push((start_idx, end_idx));
+                            exact_multi_spans.push((start_idx, end_idx));
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        if !stack.is_empty() {
+            return Err(Diagnostic::err(
+                "E-CGG-QUOTE-UNBALANCED",
+                "Unterminated `「...」` or `『...』` quote span",
+            ));
+        }
+    }
+
+    // 1. Collect explicit `@tag` spans (`当@即`, `常@频`, etc.) outside protected spans
     let mut idx = 0usize;
     while idx < n {
+        if protected_spans.iter().any(|&(a, b)| idx >= a && idx < b) {
+            idx += 1;
+            continue;
+        }
         if idx + 2 < n && substr_chars(clause, &offsets, idx + 1, idx + 2) == "@" {
             let mut end = idx + 2;
             let first_tag = substr_chars(clause, &offsets, end, end + 1);
@@ -2339,9 +2914,59 @@ pub fn tokenize_clause_lattice(
         idx += 1;
     }
 
-    // 2. Collect ASCII digit runs & Chinese fractions (`二分之一`, etc.)
+    // 2. Atomic Latin / Greek / subscript / snake_case identifiers (`FreeOpen` or `EnglishAnchor`)
+    // Runs before digit scanning so `x_0` stays 1 atomic identifier rather than splitting off `0`.
     idx = 0;
     while idx < n {
+        if protected_spans.iter().any(|&(a, b)| idx >= a && idx < b) {
+            idx += 1;
+            continue;
+        }
+        let ch = substr_chars(clause, &offsets, idx, idx + 1);
+        if ch.chars().next().is_some_and(is_sym_ident_start_char) {
+            let mut end = idx + 1;
+            while end < n {
+                if protected_spans.iter().any(|&(a, b)| end >= a && end < b) {
+                    break;
+                }
+                let nc = substr_chars(clause, &offsets, end, end + 1);
+                if nc.chars().next().is_some_and(is_sym_ident_cont_char) {
+                    end += 1;
+                } else if nc == "."
+                    && end + 1 < n
+                    && substr_chars(clause, &offsets, end + 1, end + 2)
+                        .chars()
+                        .next()
+                        .is_some_and(is_sym_ident_start_char)
+                {
+                    end += 1;
+                } else {
+                    break;
+                }
+            }
+            let tok = substr_chars(clause, &offsets, idx, end);
+            let meta = lookup_english_anchor_or_free_open(tok, overlay);
+            edges.push(LatticeEdge {
+                start: idx as u16,
+                end: end as u16,
+                byte_span: (offsets[idx], offsets[end]),
+                meta,
+            });
+            protected_spans.push((idx, end));
+            exact_multi_spans.push((idx, end));
+            idx = end;
+            continue;
+        }
+        idx += 1;
+    }
+
+    // 2b. Collect ASCII rationals `p/q`, ASCII digit runs & Chinese fractions (`二分之一`, etc.)
+    idx = 0;
+    while idx < n {
+        if protected_spans.iter().any(|&(a, b)| idx >= a && idx < b) {
+            idx += 1;
+            continue;
+        }
         let ch = substr_chars(clause, &offsets, idx, idx + 1);
         if ch.bytes().all(|b| b.is_ascii_digit()) {
             let mut end = idx + 1;
@@ -2352,19 +2977,39 @@ pub fn tokenize_clause_lattice(
             {
                 end += 1;
             }
-            let tok = substr_chars(clause, &offsets, idx, end);
+            let mut rat_end = end;
+            if end + 1 < n
+                && substr_chars(clause, &offsets, end, end + 1) == "/"
+                && substr_chars(clause, &offsets, end + 1, end + 2)
+                    .bytes()
+                    .all(|b| b.is_ascii_digit())
+            {
+                let mut e2 = end + 2;
+                while e2 < n
+                    && substr_chars(clause, &offsets, e2, e2 + 1)
+                        .bytes()
+                        .all(|b| b.is_ascii_digit())
+                {
+                    e2 += 1;
+                }
+                let rtok = substr_chars(clause, &offsets, idx, e2);
+                if ExactRat::parse_str(rtok).is_ok() {
+                    rat_end = e2;
+                }
+            }
+            let tok = substr_chars(clause, &offsets, idx, rat_end);
             let meta = overlay.lookup(tok);
             edges.push(LatticeEdge {
                 start: idx as u16,
-                end: end as u16,
-                byte_span: (offsets[idx], offsets[end]),
+                end: rat_end as u16,
+                byte_span: (offsets[idx], offsets[rat_end]),
                 meta,
             });
-            if end - idx > 1 {
-                protected_spans.push((idx, end));
-                exact_multi_spans.push((idx, end));
+            if rat_end - idx > 1 {
+                protected_spans.push((idx, rat_end));
+                exact_multi_spans.push((idx, rat_end));
             }
-            idx = end;
+            idx = rat_end;
             continue;
         }
         if idx + 4 <= n && substr_chars(clause, &offsets, idx + 1, idx + 3) == "分之" {
@@ -2384,7 +3029,42 @@ pub fn tokenize_clause_lattice(
         idx += 1;
     }
 
-    // 3. Collect known multi-char lexemes (length 2..=6)
+    // 2c. Native Math & Formal Operators (`:=`, `⊢`, `⊩`, `⊭`, `→`, `↔`, `∀`, `∃`, `λ`, `∘`, ...)
+    idx = 0;
+    while idx < n {
+        if protected_spans.iter().any(|&(a, b)| idx >= a && idx < b) {
+            idx += 1;
+            continue;
+        }
+        let mut matched_op: Option<(usize, &str, &str)> = None;
+        for width in (1usize..=2usize).rev() {
+            if idx + width <= n
+                && !protected_spans.iter().any(|&(a, b)| idx < b && (idx + width) > a)
+            {
+                let cand = substr_chars(clause, &offsets, idx, idx + width);
+                if let Some(op) = lookup_math_operator(cand) {
+                    matched_op = Some((width, cand, op.kind));
+                    break;
+                }
+            }
+        }
+        if let Some((width, cand, kind)) = matched_op {
+            let end = idx + width;
+            edges.push(LatticeEdge {
+                start: idx as u16,
+                end: end as u16,
+                byte_span: (offsets[idx], offsets[end]),
+                meta: meta_for_math_op(cand, kind),
+            });
+            protected_spans.push((idx, end));
+            exact_multi_spans.push((idx, end));
+            idx = end;
+            continue;
+        }
+        idx += 1;
+    }
+
+    // 3. Collect known multi-char lexemes (length 2..=6) outside protected spans
     for i in 0..n {
         for len in (2usize..=6usize).rev() {
             let j = i + len;
@@ -2394,11 +3074,14 @@ pub fn tokenize_clause_lattice(
             if exact_multi_spans.iter().any(|&(a, b)| a == i && b == j) {
                 continue;
             }
+            if protected_spans.iter().any(|&(a, b)| i < b && j > a) {
+                continue;
+            }
             let tok = substr_chars(clause, &offsets, i, j);
             let is_known_multi = DANG_SAFE_WORDS.contains(&tok)
                 || CHANG_SAFE_WORDS.contains(&tok)
                 || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
-                || GUARD1_NEUTRAL_CARRIERS.contains(&tok)
+                || is_guard1_neutral(tok)
                 || COMPARE_CARRIERS.contains(&tok)
                 || RELATIONAL_QUOTIENT_OPERATORS.contains(&tok)
                 || COMPARE_OPERATORS.iter().any(|(op, _)| *op == tok)
@@ -2422,7 +3105,7 @@ pub fn tokenize_clause_lattice(
                 if DANG_SAFE_WORDS.contains(&tok)
                     || CHANG_SAFE_WORDS.contains(&tok)
                     || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
-                    || GUARD1_NEUTRAL_CARRIERS.contains(&tok)
+                    || is_guard1_neutral(tok)
                     || COMPARE_CARRIERS.contains(&tok)
                     || RELATIONAL_QUOTIENT_OPERATORS.contains(&tok)
                     || COMPARE_OPERATORS.iter().any(|(op, _)| *op == tok)
@@ -2440,11 +3123,35 @@ pub fn tokenize_clause_lattice(
         }
     }
 
-    // 4. Single-char edges (skipping indices strictly guarded by atomic protected spans)
+    // 3b. Bounded 6-rule single-character morphological composition (`M1`–`M6`, span 2)
+    for i in 0..n.saturating_sub(1) {
+        let j = i + 2;
+        if exact_multi_spans.iter().any(|&(a, b)| a == i && b == j) {
+            continue;
+        }
+        if protected_spans.iter().any(|&(a, b)| i < b && j > a) {
+            continue;
+        }
+        let c0 = substr_chars(clause, &offsets, i, i + 1);
+        let c1 = substr_chars(clause, &offsets, i + 1, j);
+        if let Some(meta) = compose_wen_morpheme(c0, c1, overlay) {
+            edges.push(LatticeEdge {
+                start: i as u16,
+                end: j as u16,
+                byte_span: (offsets[i], offsets[j]),
+                meta,
+            });
+            protected_spans.push((i, j));
+            exact_multi_spans.push((i, j));
+        }
+    }
+
+    // 4. Single-char edges (skipping indices strictly guarded by atomic protected spans;
+    //    `「」『』` are NO LONGER dropped — they are preserved above as atomic quoted forms).
     for i in 0..n {
         let ch = substr_chars(clause, &offsets, i, i + 1);
         if ch.trim().is_empty()
-            || matches!(ch, "「" | "」" | "『" | "』" | "“" | "”" | "‘" | "’" | "：" | ":")
+            || matches!(ch, "“" | "”" | "‘" | "’" | "：" | ":")
         {
             continue;
         }

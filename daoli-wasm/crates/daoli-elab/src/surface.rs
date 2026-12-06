@@ -123,12 +123,16 @@ fn is_han(c: char) -> bool {
     matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF)
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_ascii_alphabetic() || c == '_' || is_han(c) || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+fn is_sym_ident_start(c: char) -> bool {
+    c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
 }
 
-fn is_ident_cont(c: char) -> bool {
-    c.is_ascii_alphanumeric() || c == '_' || c == '\'' || is_han(c) || matches!(c, '₀'..='₉' | 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+fn is_ident_start(c: char) -> bool {
+    is_sym_ident_start(c) || is_han(c)
+}
+
+fn is_sym_ident_cont(c: char) -> bool {
+    is_sym_ident_start(c) || c.is_ascii_digit() || matches!(c, '\'' | '₀'..='₉')
 }
 
 fn kw_from_spec(k: daoli_spec::ElabKw) -> Kw {
@@ -269,6 +273,57 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             push_tok(&mut out, TokKind::Quoted(String::from(name)), pos)?;
             i = start + rel_end + '»'.len_utf8();
             continue;
+        }
+        // Quoted form «/「...」 or 『...』 (Wall 4 nesting depth <= 4; preserved intact)
+        if ch == '「' || ch == '『' {
+            let mut stack: Vec<char> = vec![ch];
+            i += ch.len_utf8();
+            while i < src.len() && !stack.is_empty() {
+                let c = src[i..].chars().next().unwrap();
+                i += c.len_utf8();
+                match c {
+                    '「' | '『' => {
+                        if stack.len() >= 4 {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("quote nesting exceeds Wall 4 bound (depth > 4)"),
+                            });
+                        }
+                        stack.push(c);
+                    }
+                    '」' => {
+                        if stack.pop() != Some('「') {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("unbalanced closing quote `」`"),
+                            });
+                        }
+                    }
+                    '』' => {
+                        if stack.pop() != Some('『') {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("unbalanced closing quote `』`"),
+                            });
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if !stack.is_empty() {
+                return Err(ElabError::Syntax {
+                    pos,
+                    msg: String::from("unterminated `「...」` or `『...』` quote span"),
+                });
+            }
+            push_tok(&mut out, TokKind::Str(String::from(&src[pos..i])), pos)?;
+            continue;
+        }
+        if ch == '」' || ch == '』' {
+            return Err(ElabError::Syntax {
+                pos,
+                msg: format!("unmatched closing quote '{}'", ch),
+            });
         }
         // String literal "..."
         if ch == '"' {
@@ -418,12 +473,23 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             }
         }
         if is_ident_start(ch) {
+            if rest.starts_with("型0")
+                && !src[i + "型0".len()..]
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_alphanumeric() || is_han(c))
+            {
+                push_tok(&mut out, TokKind::Kw(Kw::Type), pos)?;
+                push_tok(&mut out, TokKind::Num(0), pos + "型".len())?;
+                i += "型0".len();
+                continue;
+            }
             let start = i;
             if is_han(ch) {
-                // Match longest keyword prefix or CJK identifier run.
+                // Consume maximal pure Han run (breaking before Latin, Greek, digits, or CJK operators).
                 while i < src.len() {
                     let c = src[i..].chars().next().unwrap();
-                    if !(is_han(c) || c.is_ascii_alphanumeric() || c == '_') {
+                    if !is_han(c) {
                         break;
                     }
                     // Stop before single-char CJK operators if we already accumulated chars.
@@ -436,10 +502,10 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                 i += ch.len_utf8();
                 while i < src.len() {
                     let c = src[i..].chars().next().unwrap();
-                    if is_ident_cont(c) {
+                    if is_sym_ident_cont(c) {
                         i += c.len_utf8();
                     } else if c == '.'
-                        && src[i + 1..].chars().next().is_some_and(is_ident_start)
+                        && src[i + 1..].chars().next().is_some_and(is_sym_ident_start)
                     {
                         i += 1;
                     } else {

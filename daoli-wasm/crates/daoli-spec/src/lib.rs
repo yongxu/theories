@@ -276,9 +276,71 @@ pub struct KernelPackageDecl {
     pub forbid_lean_anchors: bool,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AtomRole {
+    FunctionConnective,
+    LogicRestrictor,
+    ShiftModal,
+    FirewallAnchor,
+    HeadSkeleton,
+    UnfoldingRoot,
+    CarrierRoot,
+    PolarityRoot,
+    PronounNumeral,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct WenAtomSpec {
+    pub glyph: &'static str,
+    pub role: AtomRole,
+    pub stratum: Stratum,
+    pub forbid_lean_anchors: bool,
+    pub combinator_hint: &'static str,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct UnambiguousHeadSpec {
+    pub glyph: &'static str,
+    pub role: &'static str,
+    pub stratum: SurfaceStratum,
+    pub forbid_lean_anchors: bool,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum EnglishAnchorKind {
+    KernelOp,
+    KernelPred,
+    KernelCarrier,
+    Rule2Open,
+    Fw2Deontic,
+    Fw1Empirical,
+    Fw1Eternal,
+    ReadingIsolated,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct EnglishAnchorSpec {
+    pub token: &'static str,
+    pub stratum: Stratum,
+    pub forbid_lean_anchors: bool,
+    pub kind: EnglishAnchorKind,
+    pub kernel_decl: &'static str,
+    pub fw_tag: &'static str,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct MathOpSpec {
+    pub symbol: &'static str,
+    pub precedence: u8,
+    pub assoc: &'static str,
+    pub kind: &'static str,
+    pub combinator_hint: &'static str,
+}
+
 include!("keywords_gen.rs");
 include!("const_ids_gen.rs");
 include!("lexicon_gen.rs");
+include!("wen_atoms_gen.rs");
 include!("stamps_gen.rs");
 
 impl CombinatorId {
@@ -428,4 +490,39 @@ pub fn surface_extension_of(token: &str) -> Option<&'static SurfaceExtension> {
             || ext.ascii == token
             || ext.aliases.iter().any(|&a| a == token)
     })
+}
+
+pub fn lookup_wen_atom(glyph: &str) -> Option<&'static WenAtomSpec> {
+    WEN_ATOMS.iter().find(|a| a.glyph == glyph)
+}
+
+pub fn lookup_unambiguous_head(glyph: &str) -> Option<&'static UnambiguousHeadSpec> {
+    UNAMBIGUOUS_HEADS.iter().find(|h| h.glyph == glyph)
+}
+
+pub fn lookup_english_anchor(token: &str) -> Option<&'static EnglishAnchorSpec> {
+    ENGLISH_KERNEL_ANCHORS.iter().find(|a| a.token == token)
+}
+
+pub fn lookup_math_operator(symbol: &str) -> Option<&'static MathOpSpec> {
+    MATH_OPERATORS.iter().find(|m| m.symbol == symbol)
+}
+
+pub fn is_restrictor_glyph(glyph: &str) -> bool {
+    matches!(glyph, "仅" | "唯" | "独" | "偏")
+}
+
+pub fn is_view_glyph(glyph: &str) -> bool {
+    matches!(glyph, "观" | "察" | "看" | "视")
+}
+
+pub fn is_guard1_neutral(tok: &str) -> bool {
+    WEN_GUARD1_NEUTRAL_NOUNS.iter().any(|&n| n == tok)
+}
+
+pub fn lookup_severed_idiom(phrase: &str) -> Option<(Stratum, bool)> {
+    SEVERED_IDIOMS
+        .iter()
+        .find(|&&(p, _, _)| p == phrase)
+        .map(|&(_, st, forbid)| (st, forbid))
 }
