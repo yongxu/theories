@@ -734,7 +734,7 @@ def run_module_check(
                             steps["reused"][log] = origin_info
                         return accept(log, driver, output)
                     t0 = time.perf_counter()
-                    with core.lean_slot(beat):
+                    with core.lean_slot(beat, lane="heavy" if mathlib else "light"):
                         p = subprocess.run(
                             core.with_lean_threads(command + args),
                             cwd=work,
@@ -1908,7 +1908,7 @@ def run_package_check(
                             steps["reused"][log] = origin_info
                         return accept(log, driver, output)
                     t0 = time.perf_counter()
-                    with core.lean_slot(beat):
+                    with core.lean_slot(beat, lane="heavy" if mathlib else "light"):
                         p = subprocess.run(
                             core.with_lean_threads(command + args),
                             cwd=work,

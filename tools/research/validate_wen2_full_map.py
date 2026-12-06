@@ -77,6 +77,8 @@ EXPECTED_HIJACKED_9: dict[str, str] = {
     "开": "补开",
     "易": "对易",
 }
+EXPECTED_HIJACKED_8: dict[str, str] = {k: v for k, v in EXPECTED_HIJACKED_9.items() if k != "实"}
+EXPECTED_LIBERATED_8: frozenset[str] = frozenset({"间", "中", "实", "随", "共", "未", "先", "后"})
 
 DEFAULT_IDIOM_DRIFT = frozenset({"东西", "马上", "左右"})
 
@@ -762,7 +764,7 @@ def _check_unrecognized_top_level_statements(text: str, decls: list[dict[str, An
 
 
 def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
-    """Verify alignment against `daoli-glyph-dag.json` (`v3.0.0` `W3F1` or `v2.6.0` baseline)."""
+    """Verify alignment against `daoli-glyph-dag.json` (`v3.1.0`, `v3.0.0` `W3F1`, or `v2.6.0` baseline)."""
     errors: list[str] = []
     if not isinstance(dag_data, dict):
         return ["dag_data must be a JSON object"]
@@ -801,32 +803,40 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
         clean_52 = set(v25_chars) - {"当", "两"}
         if len(clean_52) != 52:
             errors.append(f"expected 52 clean legacy substrate chars, got {len(clean_52)}")
-    elif schema_ver.startswith("3."):
+    elif schema_ver.startswith("3.0") or schema_ver.startswith("3.1"):
+        is_v31 = schema_ver.startswith("3.1")
+        ver_label = "v3.1.0" if is_v31 else "v3.0.0"
+        expected_derived = 239 if is_v31 else 247
+        expected_substrate = 162 if is_v31 else 154
+
         if len(roots) != 30 or len(root_chars) != 30:
-            errors.append(f"expected 30 distinct roots in v3.0.0, got len={len(roots)} distinct={len(root_chars)}")
-        if len(derived) != 247 or len(derived_chars) != 247:
+            errors.append(f"expected 30 distinct roots in {ver_label}, got len={len(roots)} distinct={len(root_chars)}")
+        if len(derived) != expected_derived or len(derived_chars) != expected_derived:
             errors.append(
-                f"expected 247 distinct derived in v3.0.0, got len={len(derived)} distinct={len(derived_chars)}"
+                f"expected {expected_derived} distinct derived in {ver_label}, got len={len(derived)} distinct={len(derived_chars)}"
             )
 
         pure_grammar = str(ls.get("pure_grammar", ""))
         if len(pure_grammar) != 15 or "当" in pure_grammar:
             errors.append(
-                f"expected pure_grammar length 15 without bare `当` in v3.0.0, got len={len(pure_grammar)} value={pure_grammar!r}"
+                f"expected pure_grammar length 15 without bare `当` in {ver_label}, got len={len(pure_grammar)} value={pure_grammar!r}"
             )
         if ls.get("unmapped_yet") != "如":
-            errors.append(f"expected v3.0.0 unmapped_yet == '如', got {ls.get('unmapped_yet')!r}")
+            errors.append(f"expected {ver_label} unmapped_yet == '如', got {ls.get('unmapped_yet')!r}")
 
         v25_chars = "".join(str(ls.get(k, "")) for k in V25_SUBSTRATE_BUCKETS)
         v26_ext_all = "".join(str(ls.get(k, "")) for k in V26_EXT_BUCKETS)
         substrate_all = v25_chars + v26_ext_all
-        if len(substrate_all) != 154 or len(set(substrate_all)) != 154:
+        if len(substrate_all) != expected_substrate or len(set(substrate_all)) != expected_substrate:
             errors.append(
-                f"expected 154 unique substrate chars in v3.0.0, got len={len(substrate_all)} unique={len(set(substrate_all))}"
+                f"expected {expected_substrate} unique substrate chars in {ver_label}, "
+                f"got len={len(substrate_all)} unique={len(set(substrate_all))}"
             )
         closed_vocab = root_chars | derived_chars | set(substrate_all)
         if len(closed_vocab) != 431:
-            errors.append(f"expected 431 closed vocabulary chars in v3.0.0 (30+247+154), got {len(closed_vocab)}")
+            errors.append(
+                f"expected 431 closed vocabulary chars in {ver_label} (30+{expected_derived}+{expected_substrate}), got {len(closed_vocab)}"
+            )
 
         compounds = dag_data.get("compounds") or {}
         role_entries = (
@@ -837,23 +847,23 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
         )
         roles_seen = {item.get("role") for item in role_entries if isinstance(item, dict)}
         if "map" in roles_seen:
-            errors.append("v3.0.0 schema must retire legacy `role: 'map'` in favor of `'invariant'`")
+            errors.append(f"{ver_label} schema must retire legacy `role: 'map'` in favor of `'invariant'`")
         if "invariant" not in roles_seen:
-            errors.append("v3.0.0 schema missing `role: 'invariant'` entries")
+            errors.append(f"{ver_label} schema missing `role: 'invariant'` entries")
 
         cr = dag_data.get("classical_reductions") or {}
         grade_a = cr.get("a_grade_consensus") if isinstance(cr, dict) else []
         fouze = [e for e in (grade_a or []) if isinstance(e, dict) and e.get("source") == "否则"]
         if not fouze:
-            errors.append("v3.0.0 classical_reductions.a_grade_consensus missing `否则`")
+            errors.append(f"{ver_label} classical_reductions.a_grade_consensus missing `否则`")
         else:
             for e in fouze:
                 if "否" in str(e.get("target", "")):
-                    errors.append(f"v3.0.0 `否则` reduction contains out-of-vocab `否`: {e.get('target')!r}")
+                    errors.append(f"{ver_label} `否则` reduction contains out-of-vocab `否`: {e.get('target')!r}")
 
         sm = dag_data.get("slot_matrix_189")
         if not isinstance(sm, dict):
-            errors.append("v3.0.0 missing slot_matrix_189")
+            errors.append(f"{ver_label} missing slot_matrix_189")
         else:
             acct = sm.get("slot_accounting") or {}
             expected_acct = {
@@ -925,9 +935,11 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
         errors.append("missing domain_hijack_registry")
     else:
         h_entries = hijack.get("entries")
-        if not isinstance(h_entries, list) or len(h_entries) != 9:
+        expected_hijack = EXPECTED_HIJACKED_8 if schema_ver.startswith("3.1") else EXPECTED_HIJACKED_9
+        if not isinstance(h_entries, list) or len(h_entries) != len(expected_hijack):
             errors.append(
-                f"expected 9 domain_hijack_registry.entries, got {len(h_entries) if isinstance(h_entries, list) else 'invalid'}"
+                f"expected {len(expected_hijack)} domain_hijack_registry.entries, "
+                f"got {len(h_entries) if isinstance(h_entries, list) else 'invalid'}"
             )
         else:
             found_hijack = {
@@ -935,21 +947,38 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
                 for e in h_entries
                 if isinstance(e, dict)
             }
-            for glyph, alias in EXPECTED_HIJACKED_9.items():
+            for glyph, alias in expected_hijack.items():
                 if found_hijack.get(glyph) != alias:
                     errors.append(
                         f"hijacked glyph {glyph!r} alias mismatch: expected {alias!r}, got {found_hijack.get(glyph)!r}"
+                    )
+        if schema_ver.startswith("3.1"):
+            lib_entries = hijack.get("substrate_liberations")
+            if not isinstance(lib_entries, list):
+                errors.append("v3.1.0 domain_hijack_registry missing substrate_liberations list")
+            else:
+                lib_chars = {str(e.get("glyph", "")) for e in lib_entries if isinstance(e, dict)}
+                if lib_chars != EXPECTED_LIBERATED_8:
+                    errors.append(
+                        f"v3.1.0 substrate_liberations mismatch: missing={sorted(EXPECTED_LIBERATED_8 - lib_chars)} "
+                        f"extra={sorted(lib_chars - EXPECTED_LIBERATED_8)}"
                     )
 
     root_8 = set(EXPECTED_ROOT_POINTERS_8)
     if not root_8.issubset(root_chars):
         errors.append(f"missing ROOT pointers from roots: {sorted(root_8 - root_chars)}")
 
-    der_34 = set(EXPECTED_DER_POINTERS_34)
-    if not der_34.issubset(derived_chars):
-        errors.append(f"missing DER pointers from derived: {sorted(der_34 - derived_chars)}")
-
     v26_ext_chars = set("".join(str(ls.get(k, "")) for k in V26_EXT_BUCKETS))
+    der_34 = set(EXPECTED_DER_POINTERS_34)
+    if schema_ver.startswith("3.1"):
+        liberated_der = {"未", "先", "后"}
+        der_31 = der_34 - liberated_der
+        if not der_31.issubset(derived_chars):
+            errors.append(f"missing DER pointers from v3.1.0 derived: {sorted(der_31 - derived_chars)}")
+        if not liberated_der.issubset(v26_ext_chars):
+            errors.append(f"missing liberated DER pointers from v3.1.0 substrate: {sorted(liberated_der - v26_ext_chars)}")
+    elif not der_34.issubset(derived_chars):
+        errors.append(f"missing DER pointers from derived: {sorted(der_34 - derived_chars)}")
     new_s1_84 = set(EXPECTED_NEW_S1_84)
     if not new_s1_84.issubset(v26_ext_chars):
         errors.append(f"missing [NEW-S1] 84 chars from v2.6 substrate: {sorted(new_s1_84 - v26_ext_chars)}")

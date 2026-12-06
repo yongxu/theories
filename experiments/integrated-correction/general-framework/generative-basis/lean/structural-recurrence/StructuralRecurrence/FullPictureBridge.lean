@@ -1,0 +1,268 @@
+import StructuralRecurrence.Core
+import StructuralRecurrence.VitalitySpectrum
+import Becoming.DeadlineCore
+import Becoming.DownstreamConcernAndMediatedReturn
+import Becoming.ClosedCapture
+import Becoming.FinitePrefixFirewall
+import Becoming.Kernel.Modal
+
+/-!
+# StructuralRecurrence.FullPictureBridge — Unifying the Five Evaluative Axes & Non-Entailments (`L1`, `0` axioms)
+
+AI-written (Row `SR2`, 6 December 2026). Pure `0`-axiom, `Init`-only bridge unifying the five
+evaluative axes (`理—真假`, `验—对错`, `用—好坏`, `生—善恶`, `公—通隔`) across `StructuralRecurrence`
+and the `Becoming` core spine:
+1. **Model–World Boundary (`理: 真 ⊭ 验: 对`):** Joins
+   `Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier` and
+   `StructuralRecurrence.finite_prefix_cannot_certify_classUnceasing`.
+2. **Closing Dynamical Feasibility Boundary (`验: 对 ⊭ 用: 好`, NOT a third permanent firewall):**
+   Joins `Becoming.CutAt.late_turn_fails`, `Becoming.CutAt.turn_in_time_iff`,
+   `Becoming.ClosedCapture.Thinned.inTime_turned` / `late_kept`, and
+   `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h` to show
+   that exact diagnosis (`0` detection delay) still fails when switching arrives past the deadline,
+   whereas in-time turnaround closes the gap and restores viability.
+3. **Is–Ought Boundary & `L4` Bifurcation (`用: 好 ⊭ 生: 善`, `智 ⊭ 仁`):** Uses
+   `Becoming.Kernel.Modal.ParamIndep.cannot_entail` on `MeetsL4` and `MeetsA2` vs.
+   `Orientation.towardLife`, proving `l4_not_entails_towardLife`, `a2_not_entails_towardLife`, and
+   `l4_admits_clearEyed_one_way_drain`.
+4. **Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`):**
+   Finite `Type 0` witnesses over `JointAgentPair` / `MutualAgreement` proving collusive agreement
+   need neither serve life (`collusive_agreement_not_entails_towardLife`) nor renew external
+   conditions (`agreement_not_entails_external_renewal`), while `Orientation.towardLife` entails
+   neither viability (`towardLife_not_entails_viability`) nor unceasing recurrence
+   (`towardLife_not_entails_classUnceasing`).
+
+Not proved and outside this module (Rule 2 limitations): empirical premise recognition on physical,
+biological, or neural substrates; certification of eternal recurrence from finite logs; or
+derivation of normative commitments from dynamical or capability laws (`智 ⊭ 仁`).
+-/
+
+namespace StructuralRecurrence.FullPictureBridge
+
+/-! ## 1. Model–World Boundary (`理—真假 ⊭ 验—对错`) -/
+
+/-- **Model–World Boundary (`truth_not_entails_empirical_certification`):**
+Joining `StructuralRecurrence.finite_prefix_cannot_certify_classUnceasing` and
+`Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier`, any prefix-closed monitor `cert`
+cannot be both sound and complete for `ClassUnceasing` whenever two webs agree on `Agree` and split
+on `ClassUnceasing`. -/
+theorem truth_not_entails_empirical_certification
+    {F C S : Type} {cls : F → S} {s : S}
+    {Agree : Becoming.Web F C → Becoming.Web F C → Prop}
+    {w₁ w₂ : Becoming.Web F C}
+    (hAgree : Agree w₁ w₂)
+    (hYes : ClassUnceasing w₁ cls s)
+    (hNo : ¬ ClassUnceasing w₂ cls s)
+    (cert : Becoming.Web F C → Prop)
+    (hClosed : Becoming.Kernel.Modal.Closed Agree cert) :
+    ((∀ w, cert w → ClassUnceasing w cls s) → ¬ cert w₁) ∧
+    ¬ ((∀ w, ClassUnceasing w cls s → cert w) ∧ (∀ w, cert w → ClassUnceasing w cls s)) :=
+  let h := finite_prefix_cannot_certify_classUnceasing hAgree hYes hNo cert hClosed
+  ⟨h.1, h.2.2⟩
+
+/-- Direct bridge to `Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier` on arbitrary
+indistinguishable pairs `(u₁, u₂)`. -/
+theorem prefix_monitor_cannot_certify_eternal
+    {U : Type} {Agree : U → U → Prop} {TailProp : U → Prop}
+    {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : TailProp u₁) (hNo : ¬ TailProp u₂)
+    (cert : U → Prop) (hClosed : Becoming.Kernel.Modal.Closed Agree cert) :
+    ¬ ((∀ u, TailProp u → cert u) ∧ (∀ u, cert u → TailProp u)) :=
+  (Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier
+    hAgree hYes hNo cert hClosed).2.2
+
+/-! ## 2. Closing Dynamical Feasibility Boundary (`验—对错 ⊭ 用—好坏`) -/
+
+/-- **Closing Dynamical Feasibility Boundary (`feasibility_boundary_diagnosis_vs_turnaround`):**
+Explicitly a closing competing-clocks feasibility boundary (`对 ⊭ 好`), **not** a third permanent
+firewall: for any antitone viability predicate `Rec` with deadline cut `Becoming.CutAt Rec N`,
+turning at `t` with actuation delay `δ` past the cut (`N ≤ t + δ`) fails (`¬ Rec (t + δ)`, via
+`Becoming.CutAt.late_turn_fails`), whereas in-time turnaround (`t' + δ' < N`) closes the gap and
+preserves viability (`Rec (t' + δ')`, via `Becoming.CutAt.turn_in_time_iff`). -/
+theorem feasibility_boundary_diagnosis_vs_turnaround
+    {Rec : Nat → Prop} (hAnti : Becoming.AntitoneNat Rec) {N t δ t' δ' : Nat}
+    (hCut : Becoming.CutAt Rec N) (hLate : N ≤ t + δ) (hInTime : t' + δ' < N) :
+    ¬ Rec (t + δ) ∧ Rec (t' + δ') :=
+  ⟨hCut.late_turn_fails hAnti hLate, (hCut.turn_in_time_iff hAnti t' δ').mpr hInTime⟩
+
+/-- **Exact Diagnosis (`0` Detection Delay) Witness — Late Turn Fails vs. In-Time Turn Succeeds:**
+On reserve `5`, viability floor `2`, and unit drain `fun k => k` (cut at `N = 4`), an `L4`/`A2`
+detector `detect` with `0` detection delay accurately separates `DrainState.healthy` from
+`DrainState.hiddenDrain` at `t = 1`, yet turnaround delay `δ = 3` (`1 + 3 = 4`) fails viability
+while faster turnaround `δ' = 2` (`1 + 2 = 3 < 4`) succeeds. -/
+theorem exact_diagnosis_late_vs_in_time_witness :
+    let detect : DrainState → Bool := fun s => match s with | .healthy => false | .hiddenDrain => true
+    let Rec : Nat → Prop := fun k => 2 ≤ 5 - k
+    (detect DrainState.healthy ≠ detect DrainState.hiddenDrain) ∧
+    ¬ Rec (1 + 3) ∧
+    Rec (1 + 2) := by
+  have hAnti : Becoming.AntitoneNat (fun k => 2 ≤ 5 - k) :=
+    Becoming.monotone_reserve_antitone (Nat.zero_lt_succ 1) (by decide) (fun _ _ h => h)
+  have hCut : Becoming.CutAt (fun k => 2 ≤ 5 - k) 4 :=
+    ⟨by decide, fun n hn => match n with
+      | 0 => by decide
+      | 1 => by decide
+      | 2 => by decide
+      | 3 => by decide
+      | k + 4 => False.elim (Nat.not_lt_of_ge (Nat.le_add_left 4 k) hn)⟩
+  have hBound := feasibility_boundary_diagnosis_vs_turnaround
+    (t := 1) (δ := 3) (t' := 1) (δ' := 2) hAnti hCut (by decide) (by decide)
+  exact ⟨fun h => Bool.noConfusion h, hBound.1, hBound.2⟩
+
+/-- **Closed-Capture Timing Contrast (`Becoming.ClosedCapture.Thinned`):**
+With identical readers and unit-step loss, reading the loss early (`inTime`, `N = 0`) turns the
+captured share down at step `3`, whereas reading the same loss late (`late`, `N = 3`) leaves the
+capture lock in place forever. -/
+theorem closed_capture_inTime_vs_late_boundary (k : Nat) :
+    (¬ Becoming.RuleCapture.CarrierCounts.order.le
+        (Becoming.ClosedCapture.Thinned.inTime 2).1.1
+        (Becoming.ClosedCapture.Thinned.inTime 3).1.1) ∧
+    Becoming.RuleCapture.Locked Becoming.RuleCapture.CarrierCounts.order
+      Becoming.RuleCapture.CarrierCounts.favours
+      (Becoming.ClosedCapture.Drawn.poolRead
+        Becoming.RuleCapture.CarrierCounts.hi Becoming.RuleCapture.CarrierCounts.lo)
+      ((Becoming.ClosedCapture.Thinned.late (3 + (1 + k))).1.1,
+       (Becoming.ClosedCapture.Thinned.late (3 + (1 + k))).2) :=
+  ⟨(Becoming.ClosedCapture.Thinned.inTime_turned k).2.2,
+   (Becoming.ClosedCapture.Thinned.late_kept k).2.1⟩
+
+/-- **Mediated-Return Latency Excess (`Becoming.DownstreamConcernAndMediatedReturn`):**
+When mediated return latency exceeds `2 * reserve`, no adaptive mechanism preserves `1 ≤ d_t` across
+both branch choices `θ ∈ {true, false}`. -/
+theorem mediated_latency_excess_impossibility {S' Dist : Type}
+    (S : Becoming.DownstreamConcernAndMediatedReturn.MediatedChainSpec)
+    (M : Becoming.CausalConeDownstream.AdaptiveMech S' (Option Bool) Bool Dist)
+    (δ : Nat → Dist)
+    (hTooLate : 2 * S.reserve + 1 ≤
+      Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S + 1) :
+    ¬ ((∀ t, 1 ≤ (Becoming.CausalConeDownstream.coneOrbit
+          (Becoming.CausalConeDownstream.delayedSignalExt
+            (Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S) true)
+          M δ 0 (S.reserve + 1) t).d) ∧
+       (∀ t, 1 ≤ (Becoming.CausalConeDownstream.coneOrbit
+          (Becoming.CausalConeDownstream.delayedSignalExt
+            (Becoming.DownstreamConcernAndMediatedReturn.mediatedLatency S) false)
+          M δ 0 (S.reserve + 1) t).d)) :=
+  Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h S M δ hTooLate
+
+/-! ## 3. Is–Ought Boundary & `L4` Bifurcation (`用—好坏 ⊭ 生—善恶`, `智 ⊭ 仁`) -/
+
+/-- **Firewall 2 (`l4_not_entails_towardLife`, `智 ⊭ 仁`):**
+Full `L4` structural capability (`MeetsL4`) is parameter-independent of `Orientation` and never
+entails `Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+theorem l4_not_entails_towardLife :
+    ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsL4 v → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := VitalityProfile) (V := Orientation)
+    (law := fun v (_ : Orientation) => MeetsL4 v)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsL4)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := ⟨True, True, True, True, True⟩) (v := Orientation.towardLife)
+    (v₀ := Orientation.againstLife)
+    ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **Disembodied AI Bifurcation (`a2_not_entails_towardLife`):**
+Reflective software agency (`MeetsA2` without native `MeetsL2`) likewise never entails
+`Orientation.towardLife`. -/
+theorem a2_not_entails_towardLife :
+    ¬ (∀ (v : VitalityProfile) (o : Orientation), MeetsA2 v → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := VitalityProfile) (V := Orientation)
+    (law := fun v (_ : Orientation) => MeetsA2 v)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics MeetsA2)
+    (Target := fun o => o = Orientation.towardLife)
+    (d := ⟨True, True, False, True, True⟩) (v := Orientation.towardLife)
+    (v₀ := Orientation.againstLife)
+    ⟨trivial, trivial⟩
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **Clear-Eyed One-Way Drain Witness (`l4_admits_clearEyed_one_way_drain`):**
+An `L4`-capable agent with an exact detector separating `DrainState.healthy` from
+`DrainState.hiddenDrain` can still hold `Orientation.againstLife` (`智 ⊭ 仁`). -/
+theorem l4_admits_clearEyed_one_way_drain :
+    ∃ (v : VitalityProfile) (detect : DrainState → Bool) (o : Orientation),
+      MeetsL4 v ∧
+      (detect DrainState.healthy ≠ detect DrainState.hiddenDrain) ∧
+      o = Orientation.againstLife :=
+  ⟨⟨True, True, True, True, True⟩,
+   (fun s => match s with | .healthy => false | .hiddenDrain => true),
+   Orientation.againstLife,
+   ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩,
+   fun h => Bool.noConfusion h,
+   rfl⟩
+
+/-! ## 4. Orthogonal Common Ground (`通 ⊭ 善`, `通 ⊭ 对`) & Reverse Breaks (`善 ⊭ 好/对/真`) -/
+
+/-- Finite `Type 0` two-agent coordination profile separating shared legibility/protocol
+agreement (`codeA`, `codeB`, axis `公—通隔`) from external renewal (`extRenewed`). -/
+structure JointAgentPair : Type where
+  agentA : VitalityProfile
+  agentB : VitalityProfile
+  codeA : Bool
+  codeB : Bool
+  extRenewed : Bool
+
+/-- Exact shared legibility / mutual protocol agreement (`通`) between two agents. -/
+def MutualAgreement (p : JointAgentPair) : Prop :=
+  p.codeA = p.codeB
+
+/-- **Collusive Extraction Witness (`通 ⊭ 善`):**
+Two reflective agents (`MeetsA2`) with exact shared agreement (`MutualAgreement p`) never entail
+`Orientation.towardLife` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
+theorem collusive_agreement_not_entails_towardLife :
+    ¬ (∀ (p : JointAgentPair) (o : Orientation),
+        MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → o = Orientation.towardLife) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := JointAgentPair) (V := Orientation)
+    (law := fun p (_ : Orientation) => MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics
+      (fun p => MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p))
+    (Target := fun o => o = Orientation.towardLife)
+    (d := ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩)
+    (v := Orientation.towardLife) (v₀ := Orientation.againstLife)
+    ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+    (fun hEq => Orientation.noConfusion hEq)
+
+/-- **Consensus vs. Reality (`通 ⊭ 对`):**
+Exact mutual agreement (`MutualAgreement p`) between reflective agents never entails empirical
+external renewal (`p.extRenewed = true`). -/
+theorem agreement_not_entails_external_renewal :
+    ¬ (∀ p : JointAgentPair,
+        MeetsA2 p.agentA ∧ MeetsA2 p.agentB ∧ MutualAgreement p → p.extRenewed = true) := by
+  intro h
+  have hEq : false = true :=
+    h ⟨⟨True, True, False, True, True⟩, ⟨True, True, False, True, True⟩, true, true, false⟩
+      ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, rfl⟩
+  exact Bool.noConfusion hEq
+
+/-- **Reverse Break 1 (`善 ⊭ 好`):**
+Holding `Orientation.towardLife` is parameter-independent of `VitalityProfile` and never entails
+persistence or viability (`MeetsL0`). -/
+theorem towardLife_not_entails_viability :
+    ¬ (∀ (o : Orientation) (v : VitalityProfile), o = Orientation.towardLife → MeetsL0 v) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := Orientation) (V := VitalityProfile)
+    (law := fun o (_ : VitalityProfile) => o = Orientation.towardLife)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics (fun o => o = Orientation.towardLife))
+    (Target := MeetsL0)
+    (d := Orientation.towardLife)
+    (v := ⟨True, False, False, False, False⟩)
+    (v₀ := ⟨False, False, False, False, False⟩)
+    rfl (fun h => h)
+
+/-- **Reverse Break 2 (`善 ⊭ 真/对`):**
+Holding `Orientation.towardLife` never entails unceasing recurrence (`ClassUnceasing`) on an
+exhausted web `w₀` (`¬ ClassUnceasing w₀ cls s`). -/
+theorem towardLife_not_entails_classUnceasing {F C S : Type}
+    (cls : F → S) (s : S) (w₀ : Becoming.Web F C) (hDead : ¬ ClassUnceasing w₀ cls s) :
+    ¬ (∀ (o : Orientation) (w : Becoming.Web F C),
+        o = Orientation.towardLife → ClassUnceasing w cls s) :=
+  Becoming.Kernel.Modal.ParamIndep.cannot_entail
+    (D := Orientation) (V := Becoming.Web F C)
+    (law := fun o (_ : Becoming.Web F C) => o = Orientation.towardLife)
+    (Becoming.Kernel.Modal.paramIndep_of_dynamics (fun o => o = Orientation.towardLife))
+    (Target := fun w => ClassUnceasing w cls s)
+    (d := Orientation.towardLife) (v := w₀) (v₀ := w₀)
+    rfl hDead
+
+end StructuralRecurrence.FullPictureBridge

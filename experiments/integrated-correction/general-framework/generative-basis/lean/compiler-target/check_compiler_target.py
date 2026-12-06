@@ -866,7 +866,8 @@ def run_compiler_target_check(write_receipt: bool) -> int:
             ct_check_source(raw.decode("utf-8"), module=module)
             sources[module] = (rel, raw)
 
-        lake_cwd = find_lake_cwd()
+        env_lake_cwd = os.environ.get("DAOLI_LAKE_CWD")
+        lake_cwd = Path(env_lake_cwd).resolve() if env_lake_cwd else find_lake_cwd()
         lean, search_path = resolve_lean_toolchain(lake_cwd)
         deps = [
             str((lake_cwd / p).resolve())

@@ -15,7 +15,7 @@ Live counts every file outside a `history/` folder, frozen run evidence included
 | `2026-10-04-integrated-evolution/` | — | 2 | — | 0 |
 | `2026-10-05-causal-foundations/` | — | 1 | `outputs/ (1)` | 0 |
 | `2026-10-05-concern-theory/` | — | 48 | `reward-association/ (13)` | 0 |
-| `2026-10-05-generative-foundation-review/` | — | 12815 | [foundation-assessment/ (105)](2026-10-05-generative-foundation-review/foundation-assessment/README.md) · [root-foundation/ (12710)](2026-10-05-generative-foundation-review/root-foundation/INDEX.md) | 4404 |
+| `2026-10-05-generative-foundation-review/` | — | 12816 | [foundation-assessment/ (105)](2026-10-05-generative-foundation-review/foundation-assessment/README.md) · [root-foundation/ (12711)](2026-10-05-generative-foundation-review/root-foundation/INDEX.md) | 4404 |
 | `2026-10-05-generative-health/` | — | 1 | `discovery/ (1)` | 0 |
 | `2026-10-05-repository-reconciliation/` | — | 493 | `architecture/ (368)` · `r19/ (3)` · `r20/ (4)` · [whole-repo-review-2026-10-16/ (8)](2026-10-05-repository-reconciliation/whole-repo-review-2026-10-16/README.md) · `whole-repo-survey-2026-11-18/ (107)` | 0 |
 | `2026-10-05-revisable-concern/` | — | 3 | `settlement/ (3)` | 0 |
@@ -122,8 +122,11 @@ Studies retired as a whole are under [`_process/history/`](../history/):
 | `2026-11-27-instructions/` | 1 |
 | `2026-11-28-instructions/` | 3 |
 | `2026-12-03-instructions/` | 1 |
-| `direction/` | 2 |
-| `workboard/` | 2 |
+| `2026-12-06-instructions/` | 1 |
+| `2026-12-06-plans/` | 1 |
+| `direction/` | 3 |
+| `theway/` | 1 |
+| `workboard/` | 3 |
 | `worktree-salvage-2026-10-18/` | 4 |
 
 Rerun `make research-render` after a study is added or a batch moved to history.

@@ -604,3 +604,8 @@ roots = ["StructuralRecurrence"]
 name = "AestheticMirrorHA4"
 srcDir = "aesthetic-mirror-ha4"
 roots = ["AestheticMirrorHA4"]
+
+[[lean_lib]]
+name = "Tier1UnifiedSpine"
+srcDir = "tier1-unified-spine"
+roots = ["Tier1UnifiedSpine"]

@@ -388,14 +388,14 @@ private def isHan (c : Char) : Bool :=
   (0x20000 ≤ n && n ≤ 0x2A6DF)
 
 private def isWenIdRest (c : Char) : Bool :=
-  isHan c || Parser.isIdRest c
+  isHan c || isIdRest c
 
 partial def wenIdentFn : Parser.ParserFn := fun c s =>
   let i := s.pos
   if h : c.atEnd i then s.mkEOIError ["identifier"]
   else
     let curr := c.get' i h
-    if Parser.isIdFirst curr || Parser.isIdBeginEscape curr then
+    if isIdFirst curr || isIdBeginEscape curr then
       Parser.identFn c s
     else if isHan curr then
       let startPos := i
@@ -408,7 +408,7 @@ partial def wenIdentFn : Parser.ParserFn := fun c s =>
       let leading := c.mkEmptySubstringAt startPos
       let trailing := c.substring (startPos := stopPos) (stopPos := trailingStopPos)
       let info := SourceInfo.original leading startPos trailing stopPos
-      s.pushSyntax (mkIdent info rawVal val)
+      s.pushSyntax (Parser.mkIdent info rawVal val)
     else
       s.mkUnexpectedError "expected identifier"
 
@@ -584,13 +584,11 @@ private def elabInductiveDecl (std3 : Bool) (n : Ident)
   for c in cs do
     match c with
     | `(prcCtor| | $cid:ident $cbs:bracketedBinder* $[: $ct]?) =>
-      let sig ← if let some ct := ct then
-        `(Lean.Parser.Command.optDeclSig| $cbs* : $ct)
+      let ctorStx ← if let some ct := ct then
+        `(Lean.Parser.Command.ctor| | $cid:ident $cbs:bracketedBinder* : $ct)
       else
-        `(Lean.Parser.Command.optDeclSig| $cbs*)
-      let rawCtor := mkNode ``Lean.Parser.Command.ctor
-        #[mkNullNode, mkAtom "| ", mkNullNode, cid.raw, sig.raw]
-      ctors := ctors.push ⟨rawCtor⟩
+        `(Lean.Parser.Command.ctor| | $cid:ident $cbs:bracketedBinder*)
+      ctors := ctors.push ctorStx
     | _ => throwUnsupportedSyntax
   let cmd ← if std3 then `(inductive $n $bs* $[: $t]? where $ctors*)
             else `(set_option genInjectivity false in inductive $n $bs* $[: $t]? where $ctors*)
@@ -682,6 +680,7 @@ syntax "[S3]" : prcS3Tag
 scoped elab "读 " (prcUTag)? n:wenIdent (prcUTag)? " {" &"src_span" " := " src:str ","
     &"Δ_premise" " := " "[" delta:str,+ "]" "," "正读" " := " pos:str ","
     "竞读" " := " rival:str "}" : command => do
+  let n : Ident := ⟨n.raw⟩
   for s in #[src, pos, rival] ++ delta.getElems do
     if s.getString.trimAscii.isEmpty then throwErrorAt s "empty reading field"
   let decl := (← getCurrNamespace) ++ n.getId
@@ -708,7 +707,7 @@ elab_rules : command
       fs := fs.push (← `(Lean.Parser.Term.structInstField| $k:ident := $v))
     let decl := (← getCurrNamespace) ++ n.getId
     checkUnusedMetaName n decl
-    let stx ← `({ $fs:structInstField,* } : Daoli.DSL.Offer)
+    let stx ← `(term| { $fs:structInstField,* })
     let val ← liftTermElabM do
       let e ← Term.elabTermEnsuringType stx (mkConst ``Offer)
       Term.synthesizeSyntheticMVarsNoPostponing
@@ -720,7 +719,7 @@ elab_rules : command
       return ({ text := text, mechanism_hooks := hooks } : Offer)
     modifyEnv (metadataExt.addEntry · (.offer decl val))
 
-scoped syntax "#daoli_offer" (ppSpace wenIdent)? : command
+scoped syntax withPosition("#daoli_offer" (ppSpace colGt wenIdent)?) : command
 elab_rules : command
   | `(#daoli_offer $n) => do
     let env ← getEnv
@@ -739,7 +738,7 @@ elab_rules : command
     let msg := if lines.isEmpty then "(no Daoli [S3] offers)" else String.intercalate "\n" lines.toList
     logInfo m!"{msg}"
 
-scoped syntax "#daoli_reading" (ppSpace wenIdent)? : command
+scoped syntax withPosition("#daoli_reading" (ppSpace colGt wenIdent)?) : command
 elab_rules : command
   | `(#daoli_reading $n) => do
     let env ← getEnv

@@ -7,13 +7,15 @@ Init-only module (zero `import Lean`) generated from `spec/surface_keywords.json
 
 namespace Daoli.DSL.Glyphs
 
+set_option genInjectivity false
+
 inductive SurfaceStratum where
   | S1 | S2 | S3 | U | Exec | Meta
-  deriving BEq, DecidableEq, Repr, Inhabited
+  deriving BEq, DecidableEq, Inhabited
 
 inductive Fiber where
   | ClusterHead | Wall4Head | DeclHead | ExprHead | TacticHead | RegisterTag
-  deriving BEq, DecidableEq, Repr, Inhabited
+  deriving BEq, DecidableEq, Inhabited
 
 structure WenKeywordSpec where
   conceptId : String
@@ -24,7 +26,7 @@ structure WenKeywordSpec where
   ascii : String
   compatAliases : List String
   forbidLeanAnchors : Bool
-  deriving BEq, Repr, Inhabited
+  deriving BEq, Inhabited
 
 structure SurfaceExtensionSpec where
   conceptId : String
@@ -34,7 +36,7 @@ structure SurfaceExtensionSpec where
   ascii : String
   aliases : List String
   forbidLeanAnchors : Bool
-  deriving BEq, Repr, Inhabited
+  deriving BEq, Inhabited
 
 def surfaceKeywordsSha256 : String :=
   "b79c07ae466071570e598ff3485f40e7a0d0a2401c0f31ab3478d2b076d6ba1a"
@@ -107,9 +109,12 @@ def fw2ForbiddenTokens : List String :=
   ["愿", "愿景", "offer", "读", "解读", "reading", "向", "生生向", "Register.Way"]
 
 def isForbiddenLeanAnchorStratum : SurfaceStratum → Bool
+  | .S1 => false
+  | .S2 => false
   | .S3 => true
   | .U => true
-  | _ => false
+  | .Exec => false
+  | .Meta => false
 
 def lookupWenKeyword? (tok : String) : Option WenKeywordSpec :=
   unifiedWenKeywords.find? fun k =>

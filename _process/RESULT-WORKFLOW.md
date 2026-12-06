@@ -98,6 +98,18 @@ The optional ordered `readme_research_goals` list selects scoped goals for the R
 
 README's first screen is the file `readme_first_screen` names, placed before the opening, its reading times and counts filled at render (`navigation.first_screen`). It times the files its `{{time:PATH}}` fields name (the one page), so an edit to one of them needs `make research-render`, or the check finds README stale.
 
+### The glyph DAG and its rendered pages
+
+The controlled Classical Chinese glyph definitions and Lean anchors live in one editable source of truth: [`theories/becoming/results/data/daoli-glyph-dag.json`](../theories/becoming/results/data/daoli-glyph-dag.json). Never hand-edit the five rendered pages under `theories/becoming/daoli/` (`DAOLI-GLYPH-ATLAS.zh.md`, `DAOLI-JING-TRILAYER.zh.md`, `DAOLI-SA-CONTEXT.zh.md`, `DAOLI-WISDOM-LEXICON.zh.md`, `DAOLI-NATIVE-KERNEL.zh.md`).
+
+After editing the JSON, regenerate all five pages with:
+
+```sh
+python3 -B tools/research/daoli_glyph_dag.py --render
+```
+
+Verify changes with `test_daoli_glyph_dag` and `test_wen2_full_map` (selected automatically by `make gate` when the glyph JSON or its rendered pages change). To audit glyph definitions against live Lean declarations, run `python3 -B tools/research/daoli_glyph_dag.py --dump-semantic`.
+
 ## Writing a record (schema 2)
 
 Say what holds, of what and in which respect, then its exact conditions. Where the theorem states a relation (alike through, depends only on, closed under, comes back, makes no difference to), write that relation: a sentence in which a selection, a rule or the result does something is a summary of it. Write only the boundaries the theorem or argument actually carries. Round numbers, sections, receipt times, sessions and "nothing new this round" belong in history and evidence, not public fields. Schema 2 (`"schema_version": 2`) applies to every new record and every record migrated from schema 1; schema-1 records validate unchanged until migrated. No field has a limit on length and no list a limit on its number of items: write as many words as the result needs (Ren, 30 November 2026, to every session: "don't set a hard limit on how many words things needs to be. If there needs to be more words that is necessary, then so be it."; board row NW). Cutting repetition stays the writer's judgement, not a number's.

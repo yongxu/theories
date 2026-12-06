@@ -1,0 +1,12 @@
+{
+  "task_kind": "ex8",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "vram_gib": 79.28,
+  "wall_clock_seconds": 316.74,
+  "verdicts": {
+    "EX8_H1_cross_family_structural_dominance": "PASS",
+    "EX8_H2_hybrid_closes_verifiable_semantic_wall": "DEFEATED",
+    "EX8_H3_unverifiable_oracle_wall_holds": "PASS",
+    "EX8_H4_daoli_audit_and_freeze_integrity": "PASS"
+  }
+}

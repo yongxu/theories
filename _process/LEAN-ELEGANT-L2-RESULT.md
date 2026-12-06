@@ -1,5 +1,7 @@
 # Phase L2 theorem index
 
+> **历史阶段计划/快照（非现行指令，2026-12-06 标注）：** 本文件保留作过程溯源与历史链接锚点，不代表当前方向或活跃约束。现行原则、方向与实时任务请看 [`AGENTS.md`](../AGENTS.md)、[`DIRECTION.md`](DIRECTION.md) 与 [协同看板](BECOMING-WORKBOARD.md)。
+
 AI-written, 29 November 2026. Names below are relative to the namespace in each linked source file. The index covers each new theorem and the constructions needed to use it. [Design and prior boundaries](LEAN-ELEGANT-L2-RECON.md) · [Kernel](../theories/becoming/KERNEL.md)
 
 ## Coordinated network handoffs
