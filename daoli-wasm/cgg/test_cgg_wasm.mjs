@@ -603,6 +603,154 @@ assert.equal(r14BadSha.ok, false);
 assert.equal(r14BadSha.status, 'KERNEL_REJECTED');
 assert.equal(r14BadSha.error.code, 'E-CERT-ROOT-MISMATCH');
 
+// Op 14 Substantiation (PRC11): Thm 1 support_flows, Thm 3 fiber_map table, Thm 4 target_branch, P2 goal hashes
+assert.equal(r14Ok.independent_goal_sha256, r14Ok.goal_sha256);
+assert.equal(r14Ok.caller_goal_sha256, undefined);
+assert.equal(r14Caller.independent_goal_sha256, r14Ok.independent_goal_sha256);
+assert.equal(r14Caller.goal_sha256, r14Caller.independent_goal_sha256);
+assert.equal(r14Caller.caller_goal_sha256, r14Ok.independent_goal_sha256);
+assert.equal(r14Caller.caller_goal_verified, true);
+
+// Thm 1 support_flows: pass + depleted + tampered draw/floor rejected + E-CGG-LIMIT
+const op14FlowsPass = {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  emit_goal_dcert: true,
+  theorem_targets: ['thm_unfolding_step'],
+  loci: [{ id: 'soil' }, { id: 'water' }],
+  support_flows: [
+    { locus: 'soil', reserve_before: '3/2', supply: '1/3', draw: '5/6', floor: 1 },
+    { locus: 'water', reserve_before: 2, supply: '1/2', draw: '3/2', floor: '1/2' },
+  ],
+  unfolding_step: { verb: '生', preconditions_hold: true, expected_step_admissible: true },
+};
+const r14FlowOk = callOp(14, op14FlowsPass);
+assert.equal(r14FlowOk.ok, true);
+assert.equal(r14FlowOk.status, 'FINITE_MODEL_PROPERTY_PROVED');
+assert.equal(r14FlowOk.theorems[0].branch, 'admissible');
+
+const r14FlowDepleted = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [{ locus: 'soil', reserve_before: '1/2', supply: '1/3', draw: '2/3', floor: '1/2' }],
+});
+assert.equal(r14FlowDepleted.ok, false);
+assert.equal(r14FlowDepleted.status, 'KERNEL_REJECTED');
+assert.deepEqual(r14FlowDepleted.error_codes, ['E-CGG-SUPPORT-FLOW-DEPLETED']);
+assert.equal(r14FlowDepleted.refutation_witness.branch, 'support_flow_depleted');
+
+const r14FlowTamperGoal = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [
+    { locus: 'soil', reserve_before: '3/2', supply: '1/2', draw: '5/6', floor: 1 },
+    { locus: 'water', reserve_before: 2, supply: '1/2', draw: '3/2', floor: '1/2' },
+  ],
+});
+assert.equal(r14FlowTamperGoal.ok, true);
+const r14FlowSwapped = callOp(14, {
+  ...op14FlowsPass,
+  emit_goal_dcert: false,
+  goal_dcert: r14FlowTamperGoal.goal_dcert,
+});
+assert.equal(r14FlowSwapped.ok, false);
+assert.equal(r14FlowSwapped.status, 'KERNEL_REJECTED');
+assert.equal(r14FlowSwapped.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14FlowLimit = callOp(14, {
+  ...op14FlowsPass,
+  support_flows: [{ locus: 'soil', reserve_before: '1/257', supply: 1, draw: 0, floor: 0 }],
+});
+assert.equal(r14FlowLimit.ok, false);
+assert.equal(r14FlowLimit.error.code, 'E-CGG-LIMIT');
+
+// Thm 3 fiber_map state/observation table: clean + FiberSplit witness + tampered fiber_map rejected
+const op14FiberClean = {
+  schema_version: 'cgg-wall3-v1',
+  stratum: 'S1',
+  emit_goal_dcert: true,
+  claim_non_disturbance: true,
+  theorem_targets: ['thm_conditional_non_disturbance'],
+  loci: [{ id: 'tgt' }],
+  couplings: [{
+    observer: 'obs',
+    observed: 'tgt',
+    fiber_map: [['s0', 'o0'], ['s1', 'o1']],
+    step_relation: [['s0', 's0'], ['s1', 's1']],
+    disturbance: [],
+  }],
+};
+const r14FiberOk = callOp(14, op14FiberClean);
+assert.equal(r14FiberOk.ok, true);
+assert.equal(r14FiberOk.disturbance_branch, 'zero_disturbance');
+
+const op14FiberSplit = {
+  ...op14FiberClean,
+  claim_non_disturbance: false,
+  couplings: [{
+    observer: 'obs',
+    observed: 'tgt',
+    fiber_map: [['s0', 'o_same'], ['s1', 'o_same'], ['s2', 'o_diff']],
+    step_relation: [['s0', 's0'], ['s1', 's2'], ['s2', 's2']],
+    disturbance: [],
+  }],
+};
+const r14SplitOk = callOp(14, op14FiberSplit);
+assert.equal(r14SplitOk.ok, true);
+assert.equal(r14SplitOk.disturbance_branch, 'fiber_split_witness');
+
+const r14FiberTampered = callOp(14, {
+  ...op14FiberClean,
+  emit_goal_dcert: false,
+  goal_dcert: r14SplitOk.goal_dcert,
+});
+assert.equal(r14FiberTampered.ok, false);
+assert.equal(r14FiberTampered.status, 'KERNEL_REJECTED');
+assert.equal(r14FiberTampered.error.code, 'E-CERT-ROOT-MISMATCH');
+
+// Thm 4 target_branch constructive separation & cross-branch rejection
+const r14OpenBranch = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'open_future',
+});
+assert.equal(r14OpenBranch.ok, true);
+assert.equal(r14OpenBranch.open_future_branch, 'open_future');
+
+const r14CapBranch = callOp(14, {
+  ...op14Base,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'capture',
+  trajectory: {
+    nodes: ['q0', 'q1', 'q2'],
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ['q2', 'q2']],
+    viable_nodes: ['q2'],
+    captured_basin: ['q0', 'q1'],
+  },
+});
+assert.equal(r14CapBranch.ok, true);
+assert.equal(r14CapBranch.open_future_branch, 'post_fixed_capture');
+
+const r14CrossBranch = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'open_future',
+  goal_dcert: r14CapBranch.goal_dcert,
+});
+assert.equal(r14CrossBranch.ok, false);
+assert.equal(r14CrossBranch.status, 'KERNEL_REJECTED');
+assert.equal(r14CrossBranch.error.code, 'E-CERT-ROOT-MISMATCH');
+
+const r14WrongTargetBranch = callOp(14, {
+  ...op14Base,
+  emit_goal_dcert: false,
+  theorem_targets: ['thm_open_future_or_capture'],
+  target_branch: 'capture',
+});
+assert.equal(r14WrongTargetBranch.ok, false);
+assert.equal(r14WrongTargetBranch.status, 'KERNEL_REJECTED');
+assert.deepEqual(r14WrongTargetBranch.error_codes, ['E-CGG-TRAJECTORY-REJECTED']);
+
 // Op 15 Hardening (Consultation #3 P0/P1 triggers inside WASM: <50ms, 0 traps)
 for (const [label, text] of [
   ['sent_2000', '甲。'.repeat(2000)],
