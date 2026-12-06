@@ -1666,6 +1666,20 @@
       "receipt": "alignment-frontiers/alignment-frontiers-verification.json",
       "checker": "alignment-frontiers/check_alignment_frontiers.py",
       "tamper_test": "alignment-frontiers/test_alignment_frontiers_tampers.py"
+    },
+    {
+      "module": "AestheticMirrorDeepening",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "pace-derived-gate-lag-abelian-holonomy-nonlinear-iss-learning-bridge-and-cross-frontier-folding",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "aesthetic-mirror-deepening/AestheticMirrorDeepening.lean",
+      "receipt": "aesthetic-mirror-deepening/aesthetic-mirror-deepening-verification.json",
+      "checker": "aesthetic-mirror-deepening/check_aesthetic_mirror_deepening.py",
+      "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py"
     }
   ]
 }

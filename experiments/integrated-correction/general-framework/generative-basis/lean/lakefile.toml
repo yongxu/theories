@@ -573,3 +573,8 @@ roots = ["PolyTimeOversight"]
 name = "AlignmentFrontiers"
 srcDir = "alignment-frontiers"
 roots = ["AlignmentFrontiers"]
+
+[[lean_lib]]
+name = "AestheticMirrorDeepening"
+srcDir = "aesthetic-mirror-deepening"
+roots = ["AestheticMirrorDeepening"]
