@@ -182,7 +182,8 @@
         "StatisticalLearningBounds",
         "InfiniteDimOperational",
         "CrossScaleUnification",
-        "AestheticMirrorDeepening"
+        "AestheticMirrorDeepening",
+        "QuantumDeepFoundations"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -220,7 +221,8 @@
         "StatisticalLearningBounds",
         "InfiniteDimOperational",
         "CrossScaleUnification",
-        "AestheticMirrorDeepening"
+        "AestheticMirrorDeepening",
+        "QuantumDeepFoundations"
       ]
     },
     "bridges-legacy": {
