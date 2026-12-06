@@ -4223,6 +4223,47 @@ Definitions and types:
 
 </details>
 
+<a id="module-32cdeb7712e1"></a>
+
+<details>
+<summary>Dump.lean — 23 explicit declarations</summary>
+
+[Source](../../../../tools/lean_to_dcert/Dump.lean) · No direct documentation link found
+
+`tools/lean_to_dcert/Dump.lean`
+
+Imports: `Lean`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+Definitions and types:
+
+- `def` [LeanToDcert.l0Modules](../../../../tools/lean_to_dcert/Dump.lean#L7) (L7)
+- `structure` [LeanToDcert.SynthDef](../../../../tools/lean_to_dcert/Dump.lean#L19) (L19)
+- `structure` [LeanToDcert.LowerCtx](../../../../tools/lean_to_dcert/Dump.lean#L28) (L28)
+- `structure` [LeanToDcert.LowerState](../../../../tools/lean_to_dcert/Dump.lean#L35) (L35)
+- `abbrev` [LeanToDcert.LowerM](../../../../tools/lean_to_dcert/Dump.lean#L41) (L41)
+- `def` [LeanToDcert.isModuleHelperSeed](../../../../tools/lean_to_dcert/Dump.lean#L43) (L43)
+- `def` [LeanToDcert.unaryNatExpr](../../../../tools/lean_to_dcert/Dump.lean#L56) (L56)
+- `def` [LeanToDcert.encodeNatExpr](../../../../tools/lean_to_dcert/Dump.lean#L62) (L62)
+- `def` [LeanToDcert.ensureProjDef](../../../../tools/lean_to_dcert/Dump.lean#L81) (L81)
+- `def` [LeanToDcert.lowerExpr](../../../../tools/lean_to_dcert/Dump.lean#L153) (L153)
+- `def` [LeanToDcert.buildEqOfHeqKfreeVal](../../../../tools/lean_to_dcert/Dump.lean#L196) (L196)
+- `def` [LeanToDcert.rewriteProdRecLet](../../../../tools/lean_to_dcert/Dump.lean#L233) (L233)
+- `def` [LeanToDcert.levelToJson](../../../../tools/lean_to_dcert/Dump.lean#L296) (L296)
+- `def` [LeanToDcert.exprToJson](../../../../tools/lean_to_dcert/Dump.lean#L307) (L307)
+- `def` [LeanToDcert.classifyRejectBucket](../../../../tools/lean_to_dcert/Dump.lean#L334) (L334)
+- `def` [LeanToDcert.detectProvenance](../../../../tools/lean_to_dcert/Dump.lean#L345) (L345)
+- `def` [LeanToDcert.checkProvenanceExtLoaded](../../../../tools/lean_to_dcert/Dump.lean#L366) (L366)
+- `def` [LeanToDcert.canonConst](../../../../tools/lean_to_dcert/Dump.lean#L375) (L375)
+- `def` [LeanToDcert.emitSynthDeclJson](../../../../tools/lean_to_dcert/Dump.lean#L381) (L381)
+- `def` [LeanToDcert.processDecl](../../../../tools/lean_to_dcert/Dump.lean#L406) (L406)
+- `structure` [LeanToDcert.CliOpts](../../../../tools/lean_to_dcert/Dump.lean#L653) (L653)
+- `def` [LeanToDcert.parseArgs](../../../../tools/lean_to_dcert/Dump.lean#L664) (L664)
+- `def` [main](../../../../tools/lean_to_dcert/Dump.lean#L710) (L710)
+
+</details>
+
 <a id="module-9c753b6e9d67"></a>
 
 <details>

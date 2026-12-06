@@ -165,7 +165,7 @@
         "ComplexityBarriers.three_sat_iff_reduceGraph_three_colorable",
         "ComplexityBarriers.three_sat_iff_standpoint_three_reports"
       ],
-      "sha256": "1675d1db16935708c02eb7c666975bae0f412075f9f0a35a3bdac637d93c2619"
+      "sha256": "721e912909c932469b55a32942024e22921b8518a96b51a09fc7a6859cf5d9da"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers/ProjectionVsComputation.lean",
@@ -213,7 +213,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/complexity-barriers-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e2b300b2c2b57c276913eb539de751339806689fcd31f9a3b042573256fd45b0"
+      "sha256": "cf1008853967d68729034ca106e1151f6e4c2c7055f3faeb36bcbea30d3103ff"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/check_complexity_barriers.py",

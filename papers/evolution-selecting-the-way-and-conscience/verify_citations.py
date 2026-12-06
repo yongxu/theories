@@ -23,7 +23,7 @@ if str(REPO_ROOT) not in sys.path:
 from papers.paperkit import lean as paperkit_lean  # noqa: E402
 LEAN_REL = 'experiments/integrated-correction/general-framework/generative-basis/lean/evolutionary-way'
 RECEIPT_REL = LEAN_REL + '/evolutionary-way-verification.json'
-RECEIPT_SHA256 = 'af918488649f13d53dacca69eb1faafafc2df445c2d1b6ff105d32dd28000be4'
+RECEIPT_SHA256 = 'e231186bd68f00035b626c04cfc272100067bcd97ce8fccc3adcd40061f4878b'
 RECEIPT_PATH = REPO_ROOT / RECEIPT_REL
 CITATIONS_PATH = HERE / 'citations.json'
 PAPER_PATH = HERE / 'paper-zh.md'
@@ -797,7 +797,7 @@ def verify() -> dict:
     require(isinstance(receipt.get('declaration_count_convention'), str) and bool(receipt['declaration_count_convention']),
             'Declaration count convention')
     require(receipt['total_source_associated_env_constants'] == 128, 'Source-associated env constant count')
-    require(receipt['total_env_non_helper_constants'] == 202, 'Environment non-helper constant count')
+    require(receipt['total_env_non_helper_constants'] == 193, 'Environment non-helper constant count')
     sources = {}
     for module, public, authored, axioms in (
         ('EvolutionaryWayCore', 28, 34, []), ('EvolutionaryWayDynamics', 11, 11, STANDARD_AXIOMS)):

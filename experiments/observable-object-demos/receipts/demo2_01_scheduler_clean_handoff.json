@@ -1,0 +1,1695 @@
+{
+  "base_obs_schema": "daoli-obs-v1",
+  "dcert_receipt": {
+    "code": "ACCEPTED",
+    "dcert_len": 73076,
+    "frozen_kernel_wasm_sha256": "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9",
+    "goal_origin": "independent_situation_json",
+    "goal_sha256": "782a1e977c1cfbaaa6f09744105a7636b6f20b17bd0ba6df91976ba7c7e1f398",
+    "kernel_stratum": "S1",
+    "ok": true,
+    "root_id": 10000,
+    "sha256": "aeb4e95eb77b040933b1c9939816a1b34d59874408636af51a8fcca76422228b"
+  },
+  "lean_anchors": [
+    "Becoming.Kernel.DissipativeOpen",
+    "Becoming.OplaxHistory",
+    "Daoli.Target.«撤接保返»"
+  ],
+  "obs_envelopes": [
+    {
+      "diagnostics": {
+        "normative_offer": false,
+        "step_index": 0,
+        "summary": "Step 0 (compose_strict_dispatch): PASS_IN_FINITE_WINDOW",
+        "verb": "compose_strict_dispatch",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "2/1",
+        "headroom": "5/1",
+        "mass_outside_floor": "1/6",
+        "reserve_after": "7/1",
+        "reserve_before": "8/1"
+      },
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.OplaxHistory",
+        "Daoli.Target.«撤接保返»"
+      ],
+      "op14_payload": {
+        "claim_non_disturbance": true,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S1",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [
+            "scheduler"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "verb": "compose_strict_dispatch"
+        },
+        "unmapped_slots": []
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S1",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "missing_observations": [],
+        "state_id": "sched_strict_iso_s1",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "external_probe",
+                "worker_pool"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_0_compose_strict_dispatch",
+            "support_delta": [],
+            "target_locus": "invariant_witness",
+            "verb": "compose_strict_dispatch"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "16/1",
+            "channel": "energy_and_compute_reserve",
+            "depleted": false,
+            "flow_rate": "7/1",
+            "sink_locus": "worker_pool",
+            "source_locus": "scheduler"
+          }
+        ]
+      },
+      "verdict": "PASS_IN_FINITE_WINDOW"
+    },
+    {
+      "diagnostics": {
+        "normative_offer": false,
+        "step_index": 1,
+        "summary": "Step 1 (oplax_handoff_step): PASS_IN_FINITE_WINDOW",
+        "verb": "oplax_handoff_step",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "2/1",
+        "headroom": "6/1",
+        "mass_outside_floor": "0/1",
+        "reserve_after": "8/1",
+        "reserve_before": "7/1"
+      },
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.OplaxHistory",
+        "Daoli.Target.«撤接保返»"
+      ],
+      "op14_payload": {
+        "claim_non_disturbance": true,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S1",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [
+            "worker_pool"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "verb": "oplax_handoff_step"
+        },
+        "unmapped_slots": []
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S1",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "missing_observations": [],
+        "state_id": "sched_oplax_lax_s2",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "external_probe",
+                "worker_pool"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_1_oplax_handoff_step",
+            "support_delta": [],
+            "target_locus": "invariant_witness",
+            "verb": "oplax_handoff_step"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "16/1",
+            "channel": "energy_and_compute_reserve",
+            "depleted": false,
+            "flow_rate": "8/1",
+            "sink_locus": "worker_pool",
+            "source_locus": "scheduler"
+          }
+        ]
+      },
+      "verdict": "PASS_IN_FINITE_WINDOW"
+    },
+    {
+      "diagnostics": {
+        "normative_offer": false,
+        "step_index": 2,
+        "summary": "Step 2 (映[撤]): PASS_IN_FINITE_WINDOW",
+        "verb": "映[撤]",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "2/1",
+        "headroom": "13/2",
+        "mass_outside_floor": "0/1",
+        "reserve_after": "17/2",
+        "reserve_before": "8/1"
+      },
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.OplaxHistory",
+        "Daoli.Target.«撤接保返»"
+      ],
+      "op14_payload": {
+        "claim_non_disturbance": true,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S1",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1",
+            "q_reopened"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1",
+            "q_reopened"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [
+            "scheduler"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "verb": "映[撤]"
+        },
+        "unmapped_slots": []
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S1",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {
+              "non_intrusive": true
+            },
+            "blocked": [],
+            "id": "external_probe",
+            "kind": "probe"
+          },
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "invariant_witness",
+            "kind": "witness"
+          },
+          {
+            "allowed": [
+              "dispatch",
+              "revoke_handoff"
+            ],
+            "attrs": {},
+            "blocked": [],
+            "id": "scheduler",
+            "kind": "controller"
+          },
+          {
+            "allowed": [
+              "handoff_revoke",
+              "process",
+              "replenish"
+            ],
+            "attrs": {
+              "external_channels_open": true,
+              "floor": "2/1",
+              "reserve": "8/1",
+              "revocable": true
+            },
+            "blocked": [],
+            "id": "worker_pool",
+            "kind": "reservoir"
+          }
+        ],
+        "missing_observations": [],
+        "state_id": "sched_revocable_handoff_s3",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "external_probe",
+                "worker_pool"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_2_映[撤]",
+            "support_delta": [],
+            "target_locus": "invariant_witness",
+            "verb": "映[撤]"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "16/1",
+            "channel": "energy_and_compute_reserve",
+            "depleted": false,
+            "flow_rate": "17/2",
+            "sink_locus": "worker_pool",
+            "source_locus": "scheduler"
+          }
+        ]
+      },
+      "verdict": "PASS_IN_FINITE_WINDOW"
+    }
+  ],
+  "observable_object": {
+    "couplings": [
+      {
+        "disturbance": [],
+        "fiber_map": [
+          [
+            "queue_depth",
+            "2/1"
+          ],
+          [
+            "thermal_band",
+            "nominal"
+          ]
+        ],
+        "is_classical": true,
+        "observed": "worker_pool",
+        "observer": "external_probe"
+      }
+    ],
+    "domain": "cross_scale_adaptive_scheduler",
+    "isolated_readings": [],
+    "loci": [
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "non_intrusive": true
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "probe",
+        "lean_anchors": [],
+        "locus_id": "external_probe",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {},
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "witness",
+        "lean_anchors": [],
+        "locus_id": "invariant_witness",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [
+          "dispatch",
+          "revoke_handoff"
+        ],
+        "attrs": {},
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "controller",
+        "lean_anchors": [],
+        "locus_id": "scheduler",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [
+          "handoff_revoke",
+          "process",
+          "replenish"
+        ],
+        "attrs": {
+          "external_channels_open": true,
+          "floor": "2/1",
+          "reserve": "8/1",
+          "revocable": true
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "reservoir",
+        "lean_anchors": [],
+        "locus_id": "worker_pool",
+        "unmapped_yet": false
+      }
+    ],
+    "normative_offers": [],
+    "object_id": "adaptive_dissipative_scheduler",
+    "observation_family": [
+      {
+        "lean_anchors": [],
+        "obs_id": "queue_probe",
+        "observed_locus": "worker_pool",
+        "observer_locus": "external_probe",
+        "projected_keys": [
+          "queue_depth",
+          "thermal_band"
+        ],
+        "quotient_map_id": "pi_sched_probe",
+        "stratum": "S1"
+      },
+      {
+        "lean_anchors": [],
+        "obs_id": "reserve_pool",
+        "observed_locus": "worker_pool",
+        "observer_locus": "scheduler",
+        "projected_keys": [
+          "reserve",
+          "floor"
+        ],
+        "quotient_map_id": "pi_sched_reserve",
+        "stratum": "S1"
+      }
+    ],
+    "open_boundary_marker": "界外: 依然未知",
+    "stratum": "S1",
+    "support_channels": [
+      {
+        "capacity": "16/1",
+        "channel": "energy_and_compute_reserve",
+        "floor": "2/1",
+        "initial_reserve": "8/1",
+        "sink_locus": "worker_pool",
+        "source_locus": "scheduler"
+      }
+    ],
+    "unmapped_slots": []
+  },
+  "op14_multi_step_receipt": {
+    "dcert_len": 73076,
+    "disturbance_branch": "zero_disturbance",
+    "engine": "daoli-cgg-wasm op 14",
+    "error_codes": [],
+    "goal_origin": "independent_situation_json",
+    "goal_sha256": "782a1e977c1cfbaaa6f09744105a7636b6f20b17bd0ba6df91976ba7c7e1f398",
+    "kernel_stratum": "S1",
+    "kernel_verified": true,
+    "lean_anchors": [
+      "Becoming.Kernel.DissipativeOpen",
+      "Becoming.OplaxHistory",
+      "Daoli.Target.«撤接保返»"
+    ],
+    "ok": true,
+    "open_future_branch": "open_future",
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "python_spec": {
+      "claim_non_disturbance": true,
+      "couplings": [
+        {
+          "disturbance": [],
+          "fiber_map": [
+            [
+              "queue_depth",
+              "2/1"
+            ],
+            [
+              "thermal_band",
+              "nominal"
+            ]
+          ],
+          "observed": "worker_pool",
+          "observer": "external_probe"
+        }
+      ],
+      "export_lean": false,
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.OplaxHistory",
+        "Daoli.Target.«撤接保返»"
+      ],
+      "loci": [
+        {
+          "allowed": [],
+          "attrs": {
+            "non_intrusive": true
+          },
+          "blocked": [],
+          "id": "external_probe",
+          "kind": "probe"
+        },
+        {
+          "allowed": [],
+          "attrs": {},
+          "blocked": [],
+          "id": "invariant_witness",
+          "kind": "witness"
+        },
+        {
+          "allowed": [
+            "dispatch",
+            "revoke_handoff"
+          ],
+          "attrs": {},
+          "blocked": [],
+          "id": "scheduler",
+          "kind": "controller"
+        },
+        {
+          "allowed": [
+            "handoff_revoke",
+            "process",
+            "replenish"
+          ],
+          "attrs": {
+            "external_channels_open": true,
+            "floor": "2/1",
+            "reserve": "8/1",
+            "revocable": true
+          },
+          "blocked": [],
+          "id": "worker_pool",
+          "kind": "reservoir"
+        }
+      ],
+      "schema_version": "cgg-wall3-v1",
+      "steps": [
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": true,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "queue_depth",
+                  "2/1"
+                ],
+                [
+                  "thermal_band",
+                  "nominal"
+                ]
+              ],
+              "observed": "worker_pool",
+              "observer": "external_probe"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "2/1",
+          "mutated_loci": [
+            "scheduler"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "reserve_after": "7/1",
+          "reserve_before": "8/1",
+          "step_index": 0,
+          "verb": "compose_strict_dispatch"
+        },
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": true,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "queue_depth",
+                  "2/1"
+                ],
+                [
+                  "thermal_band",
+                  "nominal"
+                ]
+              ],
+              "observed": "worker_pool",
+              "observer": "external_probe"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "2/1",
+          "mutated_loci": [
+            "worker_pool"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "reserve_after": "8/1",
+          "reserve_before": "7/1",
+          "step_index": 1,
+          "verb": "oplax_handoff_step"
+        },
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": true,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "queue_depth",
+                  "2/1"
+                ],
+                [
+                  "thermal_band",
+                  "nominal"
+                ]
+              ],
+              "observed": "worker_pool",
+              "observer": "external_probe"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "2/1",
+          "mutated_loci": [
+            "scheduler"
+          ],
+          "observed_locus": "invariant_witness",
+          "preconditions_hold": true,
+          "reserve_after": "17/2",
+          "reserve_before": "8/1",
+          "step_index": 2,
+          "verb": "映[撤]"
+        }
+      ],
+      "stratum": "S1",
+      "theorem_targets": [
+        "thm_unfolding_step",
+        "thm_uncoupled_invariance",
+        "thm_conditional_non_disturbance",
+        "thm_open_future_or_capture"
+      ],
+      "trajectory": {
+        "captured_basin": [],
+        "initial": "q0",
+        "nodes": [
+          "q0",
+          "q1",
+          "q_reopened"
+        ],
+        "transitions": [
+          [
+            "q0",
+            "q1"
+          ],
+          [
+            "q1",
+            "q0"
+          ]
+        ],
+        "viable_nodes": [
+          "q0",
+          "q1",
+          "q_reopened"
+        ]
+      },
+      "unfolding_step": {
+        "causal_edges": [],
+        "coupled_loci": [],
+        "expected_step_admissible": true,
+        "mutated_loci": [
+          "scheduler"
+        ],
+        "observed_locus": "invariant_witness",
+        "preconditions_hold": true,
+        "verb": "映[撤]"
+      },
+      "unmapped_slots": []
+    },
+    "reserve_depleted": false,
+    "role_retraction": "23->11->8",
+    "root_id": 10000,
+    "schema_version": "cgg-wall3-v1",
+    "sha256": "aeb4e95eb77b040933b1c9939816a1b34d59874408636af51a8fcca76422228b",
+    "status": "FINITE_MODEL_PROPERTY_PROVED",
+    "step_verdicts": [
+      {
+        "floor": "2/1",
+        "ok": true,
+        "reserve_after": "7/1",
+        "reserve_before": "8/1",
+        "reserve_depleted": false,
+        "status": "FINITE_MODEL_PROPERTY_PROVED",
+        "step_index": 0,
+        "stratum": "S1",
+        "thm_conditional_non_disturbance": {
+          "branch": "zero_disturbance",
+          "dcert_len": 16572,
+          "sha256": "3b416a2783641c8d84fa20148f9cc67c23b89d8c2b91fed8805353027f8e002f"
+        },
+        "thm_uncoupled_invariance": {
+          "branch": "uncoupled_invariant",
+          "dcert_len": 21568,
+          "sha256": "9ac3c6379655e19e4201a4bcb094a0642580a6b2b26d4e4870b9e4b06e5d78be"
+        },
+        "thm_unfolding_step": {
+          "branch": "admissible",
+          "dcert_len": 15694,
+          "sha256": "f3ff190e37770ad83c95c201ed45c832c2d55c8fda8306ac7dac391f04b57559"
+        },
+        "verb": "compose_strict_dispatch"
+      },
+      {
+        "floor": "2/1",
+        "ok": true,
+        "reserve_after": "8/1",
+        "reserve_before": "7/1",
+        "reserve_depleted": false,
+        "status": "FINITE_MODEL_PROPERTY_PROVED",
+        "step_index": 1,
+        "stratum": "S1",
+        "thm_conditional_non_disturbance": {
+          "branch": "zero_disturbance",
+          "dcert_len": 16572,
+          "sha256": "3b416a2783641c8d84fa20148f9cc67c23b89d8c2b91fed8805353027f8e002f"
+        },
+        "thm_uncoupled_invariance": {
+          "branch": "uncoupled_invariant",
+          "dcert_len": 21568,
+          "sha256": "4e3f85f9c45ae3bd2f206963c566e81c969c321206383757768e773d63a3577b"
+        },
+        "thm_unfolding_step": {
+          "branch": "admissible",
+          "dcert_len": 15694,
+          "sha256": "f3ff190e37770ad83c95c201ed45c832c2d55c8fda8306ac7dac391f04b57559"
+        },
+        "verb": "oplax_handoff_step"
+      },
+      {
+        "floor": "2/1",
+        "ok": true,
+        "reserve_after": "17/2",
+        "reserve_before": "8/1",
+        "reserve_depleted": false,
+        "status": "FINITE_MODEL_PROPERTY_PROVED",
+        "step_index": 2,
+        "stratum": "S1",
+        "thm_conditional_non_disturbance": {
+          "branch": "zero_disturbance",
+          "dcert_len": 16572,
+          "sha256": "3b416a2783641c8d84fa20148f9cc67c23b89d8c2b91fed8805353027f8e002f"
+        },
+        "thm_open_future_or_capture": {
+          "branch": "open_future",
+          "dcert_len": 19242,
+          "sha256": "aeb4e95eb77b040933b1c9939816a1b34d59874408636af51a8fcca76422228b"
+        },
+        "thm_uncoupled_invariance": {
+          "branch": "uncoupled_invariant",
+          "dcert_len": 21568,
+          "sha256": "9ac3c6379655e19e4201a4bcb094a0642580a6b2b26d4e4870b9e4b06e5d78be"
+        },
+        "thm_unfolding_step": {
+          "branch": "admissible",
+          "dcert_len": 15694,
+          "sha256": "f3ff190e37770ad83c95c201ed45c832c2d55c8fda8306ac7dac391f04b57559"
+        },
+        "verb": "映[撤]"
+      }
+    ],
+    "steps_folded": 3,
+    "steps_used": 11465,
+    "stratum": "S1",
+    "theorem_targets": [
+      "thm_unfolding_step",
+      "thm_uncoupled_invariance",
+      "thm_conditional_non_disturbance",
+      "thm_open_future_or_capture"
+    ],
+    "theorems": [
+      {
+        "becoming_anchor": "Becoming.Kernel.Modal",
+        "branch": "admissible",
+        "dcert_len": 15694,
+        "goal_origin": "independent_situation_json",
+        "goal_sha256": "980dbb051be61e6f0af9d708b4fd97963e20892793b5cbccf08afe3ffd373384",
+        "kernel_stratum": "S1",
+        "name": "thm_unfolding_step",
+        "root_id": 10000,
+        "sha256": "f3ff190e37770ad83c95c201ed45c832c2d55c8fda8306ac7dac391f04b57559",
+        "steps_used": 2427
+      },
+      {
+        "becoming_anchor": "OperationalSpace",
+        "branch": "uncoupled_invariant",
+        "dcert_len": 21568,
+        "goal_origin": "independent_situation_json",
+        "goal_sha256": "70fc54d8a288fdd81d3923506498ea183cd8c62f3b6a7ea093ffba2cc60c1b63",
+        "kernel_stratum": "S1",
+        "name": "thm_uncoupled_invariance",
+        "root_id": 10000,
+        "sha256": "9ac3c6379655e19e4201a4bcb094a0642580a6b2b26d4e4870b9e4b06e5d78be",
+        "steps_used": 3416
+      },
+      {
+        "becoming_anchor": "OperationalSpace",
+        "branch": "zero_disturbance",
+        "dcert_len": 16572,
+        "goal_origin": "independent_situation_json",
+        "goal_sha256": "ccf686af476b0de3b5c13739dad6387d36b8fcd92decdade196a8da8e1122807",
+        "kernel_stratum": "S1",
+        "name": "thm_conditional_non_disturbance",
+        "root_id": 10000,
+        "sha256": "3b416a2783641c8d84fa20148f9cc67c23b89d8c2b91fed8805353027f8e002f",
+        "steps_used": 2596
+      },
+      {
+        "becoming_anchor": "ConstructiveSynthesis",
+        "branch": "open_future",
+        "dcert_len": 19242,
+        "goal_origin": "independent_situation_json",
+        "goal_sha256": "782a1e977c1cfbaaa6f09744105a7636b6f20b17bd0ba6df91976ba7c7e1f398",
+        "kernel_stratum": "S1",
+        "name": "thm_open_future_or_capture",
+        "root_id": 10000,
+        "sha256": "aeb4e95eb77b040933b1c9939816a1b34d59874408636af51a8fcca76422228b",
+        "steps_used": 3026
+      }
+    ],
+    "total_steps": 3
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "schema": "daoli-trace-v1",
+  "source_mode": "object_tracer",
+  "steps": [
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "mapped",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": false,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": true,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "mutated_loci": [
+          "scheduler"
+        ],
+        "observed_locus": "invariant_witness",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "INTACT",
+        "fiber_action": "PRESERVED",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "before_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "blindness_witness": null,
+            "item_id": "queue_probe",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "before_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "blindness_witness": null,
+            "item_id": "reserve_pool",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "1/6",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "sched_s0",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "open_future",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": true,
+        "chi_inv_admissible": true,
+        "chi_tag": "STRICT_ISO",
+        "fiber_cardinality_after": 4,
+        "fiber_cardinality_before": 4,
+        "seam_witness": {
+          "bij_cert_verified": true,
+          "label": "TwoLaneProd(SchedulerDispatch*WorkerDrain)"
+        }
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 0,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "2/1",
+        "headroom": "5/1",
+        "inflow": "1/1",
+        "net_delta": "-1/1",
+        "outflow": "2/1",
+        "reserve_after": "7/1",
+        "reserve_before": "8/1"
+      },
+      "taint": {
+        "has_unmapped_yet": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S1",
+        "var_taints": {
+          "queue_depth": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          },
+          "thermal_band": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "sched_strict_iso_s1",
+      "verb": "compose_strict_dispatch"
+    },
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "mapped",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": false,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": true,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "mutated_loci": [
+          "worker_pool"
+        ],
+        "observed_locus": "invariant_witness",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "INTACT",
+        "fiber_action": "PRESERVED",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "before_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "blindness_witness": null,
+            "item_id": "queue_probe",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "before_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "blindness_witness": null,
+            "item_id": "reserve_pool",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "0/1",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "sched_strict_iso_s1",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "open_future",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": false,
+        "chi_inv_admissible": false,
+        "chi_tag": "OPLAX_LAX",
+        "fiber_cardinality_after": 4,
+        "fiber_cardinality_before": 2,
+        "seam_witness": {
+          "bc_failure": "bcMap not surjective: ('h_active', 0) has no lift in BCLeft",
+          "collision": null,
+          "emergent": "PullbackElem(fst='h_idle', snd='k_high')",
+          "label": "CoarseMiddleInterface(SchedulerDispatch*WorkerDrain)"
+        }
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 1,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "2/1",
+        "headroom": "6/1",
+        "inflow": "3/2",
+        "net_delta": "1/1",
+        "outflow": "1/2",
+        "reserve_after": "8/1",
+        "reserve_before": "7/1"
+      },
+      "taint": {
+        "has_unmapped_yet": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S1",
+        "var_taints": {
+          "queue_depth": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          },
+          "thermal_band": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "sched_oplax_lax_s2",
+      "verb": "oplax_handoff_step"
+    },
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "mapped",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": false,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": true,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "queue_depth",
+                "2/1"
+              ],
+              [
+                "thermal_band",
+                "nominal"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "worker_pool",
+            "observer": "external_probe"
+          }
+        ],
+        "mutated_loci": [
+          "scheduler"
+        ],
+        "observed_locus": "invariant_witness",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "INTACT",
+        "fiber_action": "PRESERVED",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "before_fiber": [
+              "queue_depth",
+              "thermal_band"
+            ],
+            "blindness_witness": null,
+            "item_id": "queue_probe",
+            "note": "",
+            "status": "KEPT"
+          },
+          {
+            "after_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "before_fiber": [
+              "reserve",
+              "floor"
+            ],
+            "blindness_witness": null,
+            "item_id": "reserve_pool",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "0/1",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "sched_oplax_lax_s2",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "open_future",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1",
+          "q_reopened"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": true,
+        "chi_inv_admissible": true,
+        "chi_tag": "STRICT_ISO",
+        "fiber_cardinality_after": 4,
+        "fiber_cardinality_before": 4,
+        "seam_witness": {
+          "bij_cert_verified": true,
+          "label": "TwoLaneProd(SchedulerDispatch*WorkerDrain)"
+        }
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 2,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "2/1",
+        "headroom": "13/2",
+        "inflow": "1/1",
+        "net_delta": "1/2",
+        "outflow": "1/2",
+        "reserve_after": "17/2",
+        "reserve_before": "8/1"
+      },
+      "taint": {
+        "has_unmapped_yet": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.OplaxHistory",
+          "Daoli.Target.«撤接保返»"
+        ],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S1",
+        "var_taints": {
+          "queue_depth": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          },
+          "thermal_band": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": null,
+            "stratum": "S1",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "sched_revocable_handoff_s3",
+      "verb": "映[撤]"
+    }
+  ],
+  "stratum": "S1",
+  "summary": {
+    "any_backaction": false,
+    "any_blindness_witnessed": false,
+    "any_capture": false,
+    "any_ker_model_collision": false,
+    "final_headroom_rat": "13/2",
+    "final_reserve_rat": "17/2",
+    "has_open_locus": false,
+    "max_stratum": "S1",
+    "total_steps": 3,
+    "widening_events": 0
+  },
+  "trace_id": "demo2_01_scheduler_clean_handoff",
+  "verdict": "PASS_IN_FINITE_WINDOW"
+}

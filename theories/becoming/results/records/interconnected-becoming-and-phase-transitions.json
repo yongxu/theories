@@ -134,7 +134,7 @@
         "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
         "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem"
       ],
-      "sha256": "746094b5e7a88586c3b31b803961a6dc3a87e7119bd8c31b388d78a20e347b12"
+      "sha256": "b3e402a0128d72fd4fd5adb3ce748fa693d264996cf0c74b5c06c7b1e25c75a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
@@ -153,7 +153,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "01b8fced128efd4967dcdc6b4328bce69c67b8a5a7aa0dd12a13c2917159b807"
+      "sha256": "05fa92dd4f300b4651827fdcec5a12216b4757e5f3a80140d05a05d932c97f82"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",

@@ -1,0 +1,38 @@
+{
+  "all_rejected": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "rejections": [
+    {
+      "code": "E-FW2-TAINT-DROP",
+      "message": "[E-FW2-TAINT-DROP] Variable 'score' taint dropped from S2 to S1",
+      "rejected": true,
+      "vector": "object_tracer_s2_to_s1_taint_drop"
+    },
+    {
+      "code": "E-FW2-SMUGGLE",
+      "message": "[E-FW2-SMUGGLE] Stratum S3 variable taint (offers=('愿',)) cannot declare lean_anchors",
+      "rejected": true,
+      "vector": "var_taint_s3_lean_anchors_smuggle"
+    },
+    {
+      "code": "E-READ-IMPORT",
+      "message": "[E-READ-IMPORT] Cannot mix isolated reading [U] variables with S1/S2/S3 without META_QUOTE",
+      "rejected": true,
+      "vector": "object_tracer_u_isolation_breach"
+    },
+    {
+      "code": "E-FW2-SMUGGLE",
+      "message": "Firewall 2 violation (Dynamics ⊭ Orientation): stratum 'S3' / normative offer cannot declare lean_anchors ['Becoming.Kernel.Modal']",
+      "rejected": true,
+      "vector": "alignment_bus_s3_lean_anchors_smuggle"
+    },
+    {
+      "error_codes": [
+        "E-CGG-FW2-SMUGGLE"
+      ],
+      "rejected": true,
+      "status": "REJECTED_FW2",
+      "vector": "op14_wasm_s3_lean_anchors_smuggle"
+    }
+  ]
+}

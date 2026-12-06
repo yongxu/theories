@@ -110,25 +110,25 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
       "detail": {
         "en": "Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
       "detail": {
         "en": "The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible)."
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ContextJoin.lean",
       "detail": {
         "en": "Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
       "detail": {
         "en": "Two unsharp effects on two levels have a joint table while their matrices do not commute. (LayerJoins.unsharp_joint_without_commuting)"
       }
@@ -148,7 +148,7 @@
   "correspondence": {
     "en": "Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for the square. That a projection and an effect are jointly measurable exactly under commutation, and that almost-sure invariance of a finite Markov chain depends on its support graph alone, are standard results, cited here from recollection with no source read in the repository. The fronts call the three sides L1, L2 and L3. The statement at a point of a classical model is a recognition: respecting the possibilities there is a global assignment."
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
   "aliases": [
     "LayerJoins.sure_iff_kernel",
     "LayerJoins.sharp_effect_joint_iff_commute",
@@ -197,89 +197,19 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "role": "proof",
-      "sha256": "af7f7ee7864d884701ef3f81daf06805451cbace9464c4b83cb09d16637ae2a0"
+      "sha256": "e829b9f749474255e0c4a57333a0d54df91e0c8a580d62458b6d6059f2ad4cce"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "role": "proof",
-      "sha256": "a8f67365c2f433bc3ff5052c2443cc5d3fd66e7febb860e30e0609b24f412511",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "role": "proof",
-      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "role": "proof",
-      "sha256": "cfc22d1883fcfad1501453860b8af0f245be86ab906ba30841d4bd7ef6a1f1be",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "role": "proof",
-      "sha256": "22b0447d7b9ec0a9ec6d3a4dabf00b9e48fd0cd15595372ca03d784eecd0d181",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "role": "proof",
-      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
       "role": "integration",
-      "sha256": "de7f6f6d062eff932415a4f8db20c5491871f7cb8f52559ba61edfce91304d29"
+      "sha256": "c27b3ba0791472387d63c077607c2a66294949f12e5dcbb1e4f8f5d453cb9161"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "2f530ce876b3bd319b64e3688f4ae8c39d71f72cfe0c3d1ad4b1faba40c51467"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
-      "role": "integration",
-      "sha256": "d9923c65a0370feff272af73a792f89e57a5f8b4d3cd778e7966623e45a835c9"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
-      "role": "integration",
-      "sha256": "2da11258475a8fa20071e7551030af24e51e401694b3be5d2c37c145c567e8dd"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-      "role": "integration",
-      "sha256": "f90e35abcd493a96e66e4f84005c53fc4202ca7753c04885dd3566721a4b99cc"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
-      "role": "receipt",
-      "sha256": "7edc38521c63dbe5db5c17aae4a1464503db62bb0a830e06eba61d8bd36e1ee8"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "role": "receipt",
-      "sha256": "56d1de99ac544ef8b01b902eb0f910b2a86aaeba10513e9bd6e12e10219b35f6"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-      "role": "receipt",
-      "sha256": "c8d228d61714e82d94b6453f8168abd376d0135e2a17fcc85aad60e48e8849f4"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-      "role": "receipt",
-      "sha256": "57ef8518205ddda3acd4e67b1423331213c355716ae3262ab7d8e8d68b022e71"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "role": "receipt",
-      "sha256": "e50c85dca5d3147bc1de6d162e18816fad98f1a81485f8d58a66393a585cc127"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
@@ -383,51 +313,16 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2f2049aed624812136cebae88f079d7c6386b5d49a641a23056015dfc049031a"
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.SureSafety",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.SharpCompatibility",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.ContextJoin",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.DiagonalImage",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.ClassicalFamilies",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",

@@ -1,67 +1,101 @@
 import Becoming.Kernel.Modal
 
 /-!
-# StructuralRecurrence.VitalitySpectrum — 5-Rung Coupling Hierarchy to Generative Dynamics (`L1`, `0` axioms)
+# StructuralRecurrence.VitalitySpectrum — Poset Coupling Hierarchy & External Orientation (`L1`, `0` axioms)
 
-AI-written (Row `SR1`, 6 December 2026). Pure `0`-axiom, `Init`-only formalization of the
-5-rung Generative Vitality Spectrum (`L0` through `L4`) measuring progressively deeper structural
-coupling to arising (`«生»`), open renewal, adaptive representation, and capture revision.
+AI-written (Rows `SR1`–`SR2`, 6 December 2026). Pure `0`-axiom, `Init`-only formalization of the
+Generative Vitality Spectrum as a **partial order (poset)** decoupling:
+- the **ecological / mutual-renewal axis** (`L0` `abides` → `L1` `openFlux` → `L2` `responsiveMutualRenewal`), from
+- the **representational / reflective agency axis** (`A1` `internalSummaryPolicy` → `A2` `reflectiveCapability`).
 
-Formalizes:
-1. Cumulative structural capability rungs (`MeetsL0` through `MeetsL4`) on `VitalityProfile` and
-   monotone upward inclusion (`L4 → L3 → L2 → L1 → L0`).
-2. Direct proof-term link from `L3` lossy summary policies to `Becoming.Kernel.Modal.merged_reads_alike`
-   (`l3_lossy_summary_blind`), contrasted with `L4` refined readout separation
-   (`l4_refined_readout_separates`).
-3. Five inhabited `Type 0` strict-separation witnesses (`l0_separates_from_l1`,
-   `l1_separates_from_l2`, `l2_separates_from_l3`, `l3_separates_from_l4`, `l4_inhabited`), plus a
-   concrete `Healthy | HiddenDrain` state witness (`l3_blind_vs_l4_separates_witness`) preventing
-   flat reduction across rungs.
+Row `SR2` narrows `L4` from the over-coupled `reflectiveCaptureRevision` to pure capability
+`reflectiveCapability` (detecting summary merges / hidden drain plus policy-switching capacity,
+without smuggling benevolence), defines `Orientation` (`towardLife | againstLife`) strictly outside
+`VitalityProfile`, and proves `a2_without_l2_software_agent_witness` alongside `l0_separates_from_l1`..
+`l3_separates_from_l4`, `l4_inhabited`, `l3_lossy_summary_blind`, and `l3_blind_vs_l4_separates_witness`.
 
 Not proved and outside this module (Rule 2 limitations): empirical assignment of real biological,
-physical, or AI systems to rungs `L0–L4`, or any claim of intrinsic moral status from rung depth.
+physical, or AI systems to poset rungs `L0–L2`/`A1–A2`, or any derivation of moral orientation from
+structural capability depth (`智 ⊭ 仁`).
 -/
 
 namespace StructuralRecurrence
 
-/-- Five-rung structural capability profile capturing coupling depth to persistence, open flux,
-mutual renewal, representational summary policy, and reflective capture revision. -/
+/-- Five-field structural capability profile decoupling ecological/vitality coupling
+(`abides`, `openFlux`, `responsiveMutualRenewal`) from representational/reflective agency
+(`internalSummaryPolicy`, `reflectiveCapability`). -/
 structure VitalityProfile where
   abides : Prop
   openFlux : Prop
   responsiveMutualRenewal : Prop
   internalSummaryPolicy : Prop
-  reflectiveCaptureRevision : Prop
+  reflectiveCapability : Prop
 
-/-- Rung `L0`: substrate persistence across steps. -/
+/-- Ecological rung `L0`: substrate persistence across steps. -/
 def MeetsL0 (v : VitalityProfile) : Prop :=
   v.abides
 
-/-- Rung `L1`: substrate persistence sustained by open dissipative flux. -/
+/-- Ecological rung `L1`: substrate persistence sustained by open dissipative flux. -/
 def MeetsL1 (v : VitalityProfile) : Prop :=
   MeetsL0 v ∧ v.openFlux
 
-/-- Rung `L2`: open flux plus responsive regulation and plural mutual renewal. -/
+/-- Ecological rung `L2`: open flux plus responsive regulation and plural mutual renewal. -/
 def MeetsL2 (v : VitalityProfile) : Prop :=
   MeetsL1 v ∧ v.responsiveMutualRenewal
 
-/-- Rung `L3`: mutual renewal plus internal compressed summary policies. -/
-def MeetsL3 (v : VitalityProfile) : Prop :=
-  MeetsL2 v ∧ v.internalSummaryPolicy
+/-- Agency rung `A1`: internal compressed summary policies guiding action. -/
+def MeetsA1 (v : VitalityProfile) : Prop :=
+  v.internalSummaryPolicy
 
-/-- Rung `L4`: internal summary agency plus reflective detection and revision of capture/blindness. -/
+/-- Agency rung `A2`: internal summary policy plus pure reflective capability (separating hidden
+drain / summary merges and switching policy, without entailing ethical orientation). -/
+def MeetsA2 (v : VitalityProfile) : Prop :=
+  MeetsA1 v ∧ v.reflectiveCapability
+
+/-- Combined rung `L3`: ecological mutual renewal `L2` together with summary-guided agency `A1`. -/
+def MeetsL3 (v : VitalityProfile) : Prop :=
+  MeetsL2 v ∧ MeetsA1 v
+
+/-- Combined rung `L4`: `L3` together with reflective capability `reflectiveCapability` (`A2`). -/
 def MeetsL4 (v : VitalityProfile) : Prop :=
-  MeetsL3 v ∧ v.reflectiveCaptureRevision
+  MeetsL3 v ∧ v.reflectiveCapability
+
+/-- Partial-order (poset) inclusion on `VitalityProfile` across the decoupled ecological axis
+(`L0 → L1 → L2`) and agency axis (`A1 → A2`). -/
+def SpectrumLe (u v : VitalityProfile) : Prop :=
+  (MeetsL0 u → MeetsL0 v) ∧
+  (MeetsL1 u → MeetsL1 v) ∧
+  (MeetsL2 u → MeetsL2 v) ∧
+  (MeetsA1 u → MeetsA1 v) ∧
+  (MeetsA2 u → MeetsA2 v)
+
+theorem spectrumLe_refl (u : VitalityProfile) : SpectrumLe u u :=
+  ⟨id, id, id, id, id⟩
+
+theorem spectrumLe_trans {u v w : VitalityProfile}
+    (huv : SpectrumLe u v) (hvw : SpectrumLe v w) : SpectrumLe u w :=
+  ⟨fun h => hvw.1 (huv.1 h),
+   fun h => hvw.2.1 (huv.2.1 h),
+   fun h => hvw.2.2.1 (huv.2.2.1 h),
+   fun h => hvw.2.2.2.1 (huv.2.2.2.1 h),
+   fun h => hvw.2.2.2.2 (huv.2.2.2.2 h)⟩
 
 theorem l1_implies_l0 {v : VitalityProfile} (h : MeetsL1 v) : MeetsL0 v := h.1
 theorem l2_implies_l1 {v : VitalityProfile} (h : MeetsL2 v) : MeetsL1 v := h.1
 theorem l3_implies_l2 {v : VitalityProfile} (h : MeetsL3 v) : MeetsL2 v := h.1
 theorem l4_implies_l3 {v : VitalityProfile} (h : MeetsL4 v) : MeetsL3 v := h.1
+theorem a2_implies_a1 {v : VitalityProfile} (h : MeetsA2 v) : MeetsA1 v := h.1
+theorem l3_implies_a1 {v : VitalityProfile} (h : MeetsL3 v) : MeetsA1 v := h.2
+theorem l4_implies_a2 {v : VitalityProfile} (h : MeetsL4 v) : MeetsA2 v := ⟨h.1.2, h.2⟩
 
 theorem l4_implies_l0 {v : VitalityProfile} (h : MeetsL4 v) : MeetsL0 v :=
   l1_implies_l0 (l2_implies_l1 (l3_implies_l2 (l4_implies_l3 h)))
 
-/-! ## Strict Separation of Rungs (Preventing Flattening) -/
+theorem l4_iff_l2_and_a2 {v : VitalityProfile} :
+    MeetsL4 v ↔ MeetsL2 v ∧ MeetsA2 v :=
+  ⟨fun h => ⟨h.1.1, h.1.2, h.2⟩, fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
+
+/-! ## Strict Separation of Rungs & Poset Incomparability -/
 
 /-- `L0` does not entail `L1`: an abiding passive substrate need not sustain open flux. -/
 theorem l0_separates_from_l1 :
@@ -78,12 +112,34 @@ theorem l2_separates_from_l3 :
     ∃ v : VitalityProfile, MeetsL2 v ∧ ¬ MeetsL3 v :=
   ⟨⟨True, True, True, False, False⟩, ⟨⟨trivial, trivial⟩, trivial⟩, fun h => h.2⟩
 
-/-- `L3` does not entail `L4`: a summary-guided adaptive agent need not detect its own capture/blindness. -/
+/-- `L3` does not entail `L4`: a summary-guided adaptive agent need not possess reflective capability. -/
 theorem l3_separates_from_l4 :
     ∃ v : VitalityProfile, MeetsL3 v ∧ ¬ MeetsL4 v :=
   ⟨⟨True, True, True, True, False⟩, ⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, fun h => h.2⟩
 
-/-- `L4` is coherently inhabited alongside all lower structural requirements. -/
+/-- `A1` does not entail `A2`: internal summary policy does not imply reflective capability. -/
+theorem a1_separates_from_a2 :
+    ∃ v : VitalityProfile, MeetsA1 v ∧ ¬ MeetsA2 v :=
+  ⟨⟨False, False, False, True, False⟩, trivial, fun h => h.2⟩
+
+/-- **Software-Agent Witness (`a2_without_l2_software_agent_witness`):**
+A disembodied software AI can achieve full reflective agency (`MeetsA2`) while lacking native
+ecological mutual renewal (`¬ MeetsL2`), demonstrating why the spectrum is a poset rather than
+a linear chain forcing software agents through `L2`. -/
+theorem a2_without_l2_software_agent_witness :
+    ∃ v : VitalityProfile, MeetsA2 v ∧ ¬ MeetsL2 v :=
+  ⟨⟨True, True, False, True, True⟩, ⟨trivial, trivial⟩, fun h => h.2⟩
+
+/-- **Poset Incomparability:** an ecological `L2` organism without `A1` and a disembodied `A2`
+software agent without `L2` are strictly incomparable under `SpectrumLe`. -/
+theorem l2_a2_poset_incomparable :
+    ∃ u v : VitalityProfile, ¬ SpectrumLe u v ∧ ¬ SpectrumLe v u :=
+  ⟨⟨True, True, True, False, False⟩,
+   ⟨True, True, False, True, True⟩,
+   fun h => (h.2.2.1 ⟨⟨trivial, trivial⟩, trivial⟩).2,
+   fun h => h.2.2.2.1 trivial⟩
+
+/-- `L4` is coherently inhabited alongside all lower ecological and agency requirements. -/
 theorem l4_inhabited : ∃ v : VitalityProfile, MeetsL4 v :=
   ⟨⟨True, True, True, True, True⟩, ⟨⟨⟨⟨trivial, trivial⟩, trivial⟩, trivial⟩, trivial⟩⟩
 
@@ -124,5 +180,14 @@ theorem l3_blind_vs_l4_separates_witness (policy : Unit → Bool) :
   ⟨l3_lossy_summary_blind (fun _ : DrainState => ()) policy
      (s₁ := DrainState.healthy) (s₂ := DrainState.hiddenDrain) rfl,
    fun h => Bool.noConfusion h⟩
+
+/-! ## External Ethical Orientation (`向〔生〕`, Strictly Outside `VitalityProfile`) -/
+
+/-- Normative orientation (`向〔生〕` vs extraction/closure), kept strictly external to
+`VitalityProfile` and all capability predicates in compliance with Firewall 2 (`智 ⊭ 仁`). -/
+inductive Orientation where
+  | towardLife
+  | againstLife
+  deriving DecidableEq
 
 end StructuralRecurrence

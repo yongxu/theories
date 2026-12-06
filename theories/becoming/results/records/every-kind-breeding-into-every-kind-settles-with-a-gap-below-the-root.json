@@ -188,7 +188,7 @@
         "conditions": {
           "en": "Nonnegative entries and rows summing to one."
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean"
       }
     }
   ],
@@ -286,15 +286,9 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "role": "proof",
-      "sha256": "3177e4f5d3036c73db0b2d61c0dd24299d27f3b565ec48eb85fc1af96fc87cd0",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "f220ac907345d08a35691f0a8657f2ba8d73791e7b70439a5ef4d7886bc8649e",
+      "sha256": "c401f7f3c8f1902b4c866f4dbae2114e0857bbf054fe083b588115557d169a94",
       "declarations": []
     },
     {
@@ -310,12 +304,6 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "role": "receipt",
-      "sha256": "0419657bcd22cf3e618d215c5049cd338729fbf52880206d85f975b33c52dfb2",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
       "role": "proof",
       "declarations": [
@@ -323,7 +311,7 @@
         "ObservationalFidelity.tvDist",
         "ObservationalFidelity.tvDist_pushKernel_dobrushin"
       ],
-      "sha256": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc"
+      "sha256": "f3175793e106f2fe54ebd146dcc3f0dd192a1fb5071d15e24c7dfbffc8b0241f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
@@ -338,7 +326,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2f2049aed624812136cebae88f079d7c6386b5d49a641a23056015dfc049031a"
+      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
@@ -366,13 +354,6 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "sha256_pointer": "/source_sha256/Representation",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
-      "sha256_pointer": "/source_sha256/ObservationalFidelity",
       "success_pointer": "/status",
       "success_value": "passed"
     },

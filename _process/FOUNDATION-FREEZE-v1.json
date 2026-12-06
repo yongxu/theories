@@ -156,12 +156,19 @@
         "expected_core_receipt_utc": "20261206T092755.622078Z"
       },
       "tier_b": {
-        "count_mode": "at_least",
+        "count_mode": "dynamic",
         "expected_entries": 120,
         "max_stale_entries": 0,
         "expected_mathlib_entries": 107,
         "expected_non_mathlib_entries": 13,
         "require_unified_toolchain": true,
+        "required_mother_modules": [
+          "OperationalSpace",
+          "ConstructiveSynthesis",
+          "ProbabilityCore",
+          "ObservationalChannels",
+          "DaoliUCIC"
+        ],
         "expected_layers": {
           "L0-universal": 1,
           "L1-L3-constructive": 48,

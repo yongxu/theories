@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 import ProbabilityCore.RelativeEntropyDPI
+import InfoTheoryClosure.FanoSlepianWolf
 import CharacterPolymorphism.Core
 
 /-!
@@ -59,9 +60,10 @@ noncomputable def charContextPush {M S C : Type*} [DecidableEq S]
     (MS : Finset M) (q : M → S) (p : M × C → ℝ) (sc : S × C) : ℝ :=
   ∑ m ∈ MS.filter (fun m => q m = sc.1), p (m, sc.2)
 
-/-- Discrete Shannon entropy `H(X) = - ∑_{x ∈ U_supp} p(x) log p(x)` (natural logarithm). -/
-noncomputable def shannonEntropy {U : Type*} (U_supp : Finset U) (p : U → ℝ) : ℝ :=
-  - ∑ u ∈ U_supp, p u * Real.log (p u)
+/-- Discrete Shannon entropy `H(X) = - ∑_{x ∈ U_supp} p(x) log p(x)` (natural logarithm),
+folded onto `InfoTheoryClosure.FanoSlepianWolf.shannonEntropy`. -/
+noncomputable abbrev shannonEntropy {U : Type*} (U_supp : Finset U) (p : U → ℝ) : ℝ :=
+  InfoTheoryClosure.FanoSlepianWolf.shannonEntropy U_supp p
 
 /-- Conditional entropy `H(M | C) = ∑_{(m,c) ∈ MS ×ˢ CS} p(m, c) (log p_C(c) - log p(m, c))`. -/
 noncomputable def condEntropy {M C : Type*} (MS : Finset M) (CS : Finset C)
@@ -231,7 +233,7 @@ theorem shannonEntropy_sub_condEntropy_eq_mutualInfo {M C : Type*}
     shannonEntropy MS (marginalM CS p) - condEntropy MS CS p = mutualInfo MS CS p := by
   have hMarg : shannonEntropy MS (marginalM CS p) =
       - ∑ mc ∈ MS ×ˢ CS, p mc * Real.log (marginalM CS p mc.1) := by
-    unfold shannonEntropy
+    unfold shannonEntropy InfoTheoryClosure.FanoSlepianWolf.shannonEntropy
     congr 1
     rw [Finset.sum_product]
     refine Finset.sum_congr rfl fun m _ => ?_
@@ -732,7 +734,7 @@ theorem orthogonal_factorization_entropy_additivity {Op Dom : Type*}
     condEntropyGivenChar (OS ×ˢ DS) DS Prod.fst pJoint = 0 := by
   intro pOD pJoint
   have hAdd : shannonEntropy (OS ×ˢ DS) pOD = shannonEntropy OS pO + shannonEntropy DS pD := by
-    unfold shannonEntropy
+    unfold shannonEntropy InfoTheoryClosure.FanoSlepianWolf.shannonEntropy
     have hTerm : ∀ od ∈ OS ×ˢ DS,
         pOD od * Real.log (pOD od) =
           (pO od.1 * Real.log (pO od.1)) * pD od.2 +

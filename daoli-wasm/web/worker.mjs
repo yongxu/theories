@@ -1,14 +1,34 @@
-// Shared browser/Node handler (`PRC6` M4.3). Every computation uses the live independent zero-import WASM modules.
+// Shared browser/Node handler (`PRC6` M4.3 + `PRC10` Path B+ IDE v2).
+// Every WASM load & ABI check delegates to `../runtime/daoli_host.mjs` (0-import, 0-float, 4-export ABI).
+import {
+  createDaoliHost,
+  decodeBase64,
+  executeWasmBytes,
+  fetchModuleBytes,
+  instantiateBufferModule,
+} from '../runtime/daoli_host.mjs';
+
+export { instantiateBufferModule };
+
 const utf8 = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
 
-function decodeBase64(b64) {
-  if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b64, 'base64'));
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
+const DIST_MODULE_NAME = Object.freeze({
+  core: 'daoli_core_wasm',
+  daoli_core_wasm: 'daoli_core_wasm',
+  kernel: 'daoli_kernel_wasm',
+  daoli_kernel_wasm: 'daoli_kernel_wasm',
+  stage0: 'daoli_stage0_wasm',
+  daoli_stage0_wasm: 'daoli_stage0_wasm',
+  stage2: 'wen-stage2',
+  'wen-stage2': 'wen-stage2',
+  elab: 'daoli_elab_wasm',
+  daoli_elab_wasm: 'daoli_elab_wasm',
+  smt: 'daoli_smt_wasm',
+  daoli_smt_wasm: 'daoli_smt_wasm',
+  cgg: 'daoli_cgg_wasm',
+  daoli_cgg_wasm: 'daoli_cgg_wasm',
+});
 
 const SURFACE_ENTRIES = [
   ['序', '引入序', 'prelude'],
@@ -37,8 +57,6 @@ const SURFACE_ENTRIES = [
   ['前', '前提', 'pre'],
   ['字节', '字节列', 'bytes'],
   // PRC8 v5 M5.3 declarations and tactics ([文, 中文骨架, EN, ...extra spellings accepted as input]).
-  // The 中文骨架 column is a display skeleton like 愿景/解读/命题 above; the elaborator's own
-  // spellings (类型类, 结构, 实例, 导入, 化简) are accepted as input and the EN column re-proves.
   ['构', '结构', 'struct', 'structure'],
   ['类', '型类', 'class', '类型类'],
   ['例', '实例', 'instance'],
@@ -143,22 +161,43 @@ export function moduleEnvelope(input) {
   return v;
 }
 
-const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode']);
+const CGG_ENVELOPE_KEYS = new Set(['op', 'payload', 'kind', 'mode', 'replay_trace']);
 
-// `daoli-cgg` request: `{ op, payload }`, or a flat payload whose shape selects the op —
-// Op 14 for an unfolding cert (`kind: 'cgg-unfolding-cert-v1'`, `mode: 'unfolding_cert'` /
-// `'verb_transition'`, `bundle`, `unfolding_step`, `trajectory`, `theorem_targets`, or
-// `loci` + `couplings`), Op 13 for a `VerbSchema` spec (`kind: 'cgg-verb-schema-v1'`,
-// `mode: 'verb_schema'`, `spec`, or `verb`/`name` with `effects`), Op 12 for a `cgg-wall3-v1`
-// wire (`ast` / `node` / `wire`).
+// `daoli-cgg` request: `{ op, payload }`, raw Chinese prose (Op 15), or a flat payload whose
+// shape selects Op 12 / 13 / 14 / 15.
 export function selectCggOp(input) {
+  if (typeof input === 'string' && !input.trimStart().startsWith('{')) {
+    const text = input.trim();
+    if (!text) throw new Error('CGG input cannot be empty');
+    return {
+      op: 15,
+      payload: {
+        schema_version: 'cgg-wall3-v1',
+        mode: 'fiber_chart',
+        text,
+      },
+    };
+  }
   const req = typeof input === 'string' ? JSON.parse(input) : input;
-  if (!req || typeof req !== 'object' || Array.isArray(req)) throw new Error('CGG request must be a JSON object');
+  if (!req || typeof req !== 'object' || Array.isArray(req)) throw new Error('CGG request must be a JSON object or Chinese prose');
   if (Number.isInteger(req.op)) {
     const payload = 'payload' in req ? req.payload : Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
     return { op: req.op, payload };
   }
   const payload = Object.fromEntries(Object.entries(req).filter(([k]) => !CGG_ENVELOPE_KEYS.has(k)));
+  if (
+    req.mode === 'fiber_chart' ||
+    (typeof req.text === 'string' && !('ast' in req) && !('node' in req) && !('wire' in req) && !('bundle' in req) && !('loci' in req) && !('effects' in req))
+  ) {
+    return {
+      op: 15,
+      payload: {
+        schema_version: 'cgg-wall3-v1',
+        mode: 'fiber_chart',
+        ...payload,
+      },
+    };
+  }
   if (
     req.kind === 'cgg-unfolding-cert-v1' ||
     req.mode === 'unfolding_cert' ||
@@ -177,7 +216,7 @@ export function selectCggOp(input) {
   if (req.kind === 'cgg-wall3-v1' || 'ast' in req || 'node' in req || 'wire' in req) {
     return { op: 12, payload };
   }
-  throw new Error('Cannot select a CGG op: give { op, payload }, a cgg-wall3-v1 wire (ast), a VerbSchema spec (verb + effects), or an Op 14 unfolding trajectory (unfolding_step / trajectory)');
+  throw new Error('Cannot select a CGG op: give Chinese prose (Op 15), { op, payload }, a cgg-wall3-v1 wire (ast), a VerbSchema spec (verb + effects), or an Op 14 unfolding trajectory (unfolding_step / trajectory)');
 }
 
 function collectCggLean4(res) {
@@ -204,44 +243,1225 @@ function collectCggLean4(res) {
   return null;
 }
 
-export async function instantiateBufferModule(bytes) {
-  const mod = await WebAssembly.compile(bytes);
-  if (WebAssembly.Module.imports(mod).length) throw new Error('WASM imports forbidden');
-  const e = (await WebAssembly.instantiate(mod)).exports;
-  return (op, input) => {
-    e.daoli_reset();
-    const b = input instanceof Uint8Array ? input : utf8.encode(typeof input === 'string' ? input : JSON.stringify(input));
-    const ptr = e.daoli_alloc(b.length) >>> 0;
-    new Uint8Array(e.memory.buffer, ptr, b.length).set(b);
-    const out = BigInt.asUintN(64, e.daoli_invoke(op, ptr, b.length));
-    return new Uint8Array(e.memory.buffer, Number(out >> 32n), Number(out & 0xffffffffn)).slice();
+const isDcertBytes = (b) => b.length >= 6 && b[0] === 0x44 && b[1] === 0x43 && b[2] === 0x45 && b[3] === 0x52 && b[4] === 0x54 && b[5] === 0x01;
+
+function parseBinaryInput(value, label = 'bytes') {
+  if (value === undefined || value === null || value === '') return new Uint8Array(0);
+  if (value instanceof Uint8Array) return value;
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  if (Array.isArray(value)) return Uint8Array.from(value);
+  if (typeof value !== 'string') throw new Error(`${label} must be hex, base64, Uint8Array, or byte array`);
+  const trimmed = value.trim();
+  if (!trimmed) return new Uint8Array(0);
+  const compact = trimmed.replace(/\s+/g, '');
+  const hexCandidate = compact.startsWith('0x') || compact.startsWith('0X') ? compact.slice(2) : compact;
+  if (hexCandidate.length >= 2 && hexCandidate.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(hexCandidate)) {
+    const out = new Uint8Array(hexCandidate.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = Number.parseInt(hexCandidate.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+  return decodeBase64(compact);
+}
+
+function clampU32Budget(rawVal, ceiling) {
+  if (rawVal === undefined || rawVal === null || rawVal === '') return 0;
+  const n = Number(rawVal);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  const intVal = Math.trunc(n);
+  if (intVal === 0) return 0;
+  const maxAllowed = Math.min(0xffffffff, Number.isFinite(Number(ceiling)) ? Number(ceiling) : 0xffffffff);
+  return Math.min(intVal, maxAllowed) >>> 0;
+}
+
+function writeBudgetHeader5(dv, offset, budgets = {}, ceilings = {}) {
+  const words = [
+    clampU32Budget(budgets.max_steps, ceilings.max_steps),
+    clampU32Budget(budgets.max_level_branches, ceilings.max_level_branches),
+    clampU32Budget(budgets.max_traversals, ceilings.max_traversals),
+    clampU32Budget(budgets.max_depth, ceilings.max_depth),
+    clampU32Budget(budgets.max_alloc_bytes, ceilings.max_alloc_bytes),
+  ];
+  for (let i = 0; i < 5; i++) dv.setUint32(offset + i * 4, words[i], true);
+  return {
+    max_steps: words[0],
+    max_level_branches: words[1],
+    max_traversals: words[2],
+    max_depth: words[3],
+    max_alloc_bytes: words[4],
   };
 }
 
-export async function createHandler(
-  readBytes = async (name) => {
-    const r = await fetch(new URL(`./dist/${name}.wasm`, import.meta.url));
-    if (!r.ok) throw new Error(`Missing ${name}.wasm. Run web/copy_wasm.mjs first.`);
-    return new Uint8Array(await r.arrayBuffer());
+function hasJsonFloatLiteral(rawText) {
+  if (typeof rawText !== 'string') return false;
+  // Strip JSON strings, then detect any decimal or exponent literal.
+  const withoutStrings = rawText.replace(/"(?:\\.|[^"\\])*"/g, '""');
+  return /-?\d+(?:\.\d+[eE][+-]?\d+|\.\d+|[eE][+-]?\d+)/.test(withoutStrings);
+}
+
+function findNonIntegerNumberPath(val, path = '$') {
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val) || !Number.isInteger(val)) return `${path}=${val}`;
+    return null;
+  }
+  if (Array.isArray(val)) {
+    for (let i = 0; i < val.length; i++) {
+      const hit = findNonIntegerNumberPath(val[i], `${path}[${i}]`);
+      if (hit) return hit;
+    }
+    return null;
+  }
+  if (val && typeof val === 'object') {
+    for (const [k, v] of Object.entries(val)) {
+      const hit = findNonIntegerNumberPath(v, `${path}.${k}`);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+function parseExactRational(v) {
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v) || !Number.isInteger(v)) return null;
+    return { num: BigInt(v), den: 1n };
+  }
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  const m = /^(-?\d+)(?:\/([1-9]\d*))?$/.exec(s);
+  if (!m) return null;
+  return { num: BigInt(m[1]), den: m[2] ? BigInt(m[2]) : 1n };
+}
+
+function isExactRationalValue(v) {
+  return parseExactRational(v) !== null;
+}
+
+function compareExactRationals(a, b) {
+  const pa = parseExactRational(a);
+  const pb = parseExactRational(b);
+  if (!pa || !pb) return null;
+  const lhs = pa.num * pb.den;
+  const rhs = pb.num * pa.den;
+  return lhs < rhs ? -1 : (lhs > rhs ? 1 : 0);
+}
+
+function buildConnectedQNodeTrajectory(normSteps) {
+  if (!Array.isArray(normSteps) || !normSteps.length) {
+    return {
+      nodes: ['q0', 'q1'],
+      initial: 'q0',
+      transitions: [['q0', 'q1'], ['q1', 'q0']],
+      viable_nodes: ['q0', 'q1'],
+      captured_basin: [],
+    };
+  }
+  const anyCapture = normSteps.some(
+    (s) => s?.open_future?.branch === 'captured_basin' || Boolean(s?.open_future?.self_sealing_detected),
+  );
+  const lastOf = normSteps[normSteps.length - 1]?.open_future ?? {};
+  const viableNodes = Array.isArray(lastOf.viable_nodes) ? lastOf.viable_nodes.map(String) : [];
+  const capturedBasin = Array.isArray(lastOf.captured_basin) ? lastOf.captured_basin.map(String) : [];
+
+  if (anyCapture) {
+    const capSet = capturedBasin.length ? capturedBasin : ['q0', 'captured'];
+    const vSet = viableNodes.filter((n) => !capSet.includes(n));
+    const nodes = [...new Set(['q0', 'captured', ...vSet, ...capSet])];
+    const transitions = [['q0', capSet[0]], ...capSet.map((cn) => [cn, cn])];
+    return {
+      nodes,
+      initial: nodes.includes('q0') ? 'q0' : capSet[0],
+      transitions,
+      viable_nodes: vSet,
+      captured_basin: capSet,
+    };
+  }
+
+  const vOut = viableNodes.length ? viableNodes : ['q0', 'q1'];
+  const nodes = [...new Set(['q0', 'q1', ...vOut])];
+  const extraTransitions = vOut.filter((n) => n !== 'q0' && n !== 'q1').map((n) => ['q1', n]);
+  return {
+    nodes,
+    initial: 'q0',
+    transitions: [['q0', 'q1'], ['q1', 'q0'], ...extraTransitions],
+    viable_nodes: vOut,
+    captured_basin: [],
+  };
+}
+
+const STRATUM_RANK = Object.freeze({ S1: 1, S2: 2, S3: 3, U: 4 });
+const VALID_TRACE_VERDICTS = new Set(['OBSTRUCTED', 'REFUTED', 'PASS_IN_FINITE_WINDOW', 'UNDECIDED', 'UNDECIDED_UNMAPPED_YET']);
+const FORBIDDEN_TRACE_VERDICTS = new Set(['ETERNAL_PROVED', 'ETERNAL_VALID', 'VALID', 'CERTIFIED', 'CERTIFIED_ETERNAL', 'PROVED_UNIVERSAL', 'VERIFIED_TRUE']);
+
+export function validateAndNormalizeTraceEnvelope(rawInput) {
+  const rawText = typeof rawInput === 'string' ? rawInput : null;
+  if (rawText && hasJsonFloatLiteral(rawText)) {
+    return {
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
+      stratum: 'S2',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: 'Floating-point literals are forbidden in daoli-trace-v1 envelopes; use integers or exact "p/q" strings.' },
+    };
+  }
+  const env = rawText ? JSON.parse(rawText) : rawInput;
+  if (!env || typeof env !== 'object' || Array.isArray(env)) {
+    throw new Error('daoli-trace-v1 envelope must be a JSON object');
+  }
+  const floatHit = findNonIntegerNumberPath(env);
+  if (floatHit) {
+    return {
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
+      stratum: String(env.stratum ?? 'S2'),
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: `Floating-point number forbidden in daoli-trace-v1 at ${floatHit}` },
+    };
+  }
+
+  const obj = env.observable_object && typeof env.observable_object === 'object' ? env.observable_object : {};
+  const steps = Array.isArray(env.steps) ? env.steps : [];
+  const stratum = String(env.stratum ?? obj.stratum ?? 'S2');
+  const rawVerdict = String(env.verdict ?? env.status ?? 'UNDECIDED');
+  const topAnchors = Array.isArray(env.lean_anchors) ? env.lean_anchors : [];
+  const objOffers = Array.isArray(obj.normative_offers) ? obj.normative_offers : [];
+  const objReadings = Array.isArray(obj.isolated_readings) ? obj.isolated_readings : [];
+  const objLoci = Array.isArray(obj.loci) ? obj.loci : [];
+  const objObsFam = Array.isArray(obj.observation_family) ? obj.observation_family : [];
+
+  let fw1Violation =
+    env.certify_eternal === true ||
+    FORBIDDEN_TRACE_VERDICTS.has(rawVerdict.toUpperCase()) ||
+    /^(CERTIFIED|ETERNAL|PROVED_ETERNAL)/i.test(rawVerdict) ||
+    (env.overall_certification && env.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') ||
+    (env.op14_multi_step_receipt?.overall_certification && env.op14_multi_step_receipt.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS');
+
+  if (!fw1Violation) {
+    for (const s of steps) {
+      if (s?.overall_certification !== undefined && s.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') {
+        fw1Violation = true;
+        break;
+      }
+      if (s?.taint?.overall_certification !== undefined && s.taint.overall_certification !== 'NEVER_CERTIFIED_BY_FINITE_LOGS') {
+        fw1Violation = true;
+        break;
+      }
+    }
+  }
+
+  if (fw1Violation) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'E-FW1-ETERNAL-PROMOTION',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'E-FW1-ETERNAL-PROMOTION', message: 'Firewall 1 (验 ⊭): finite trace logs cannot certify eternal truth.' },
+    };
+  }
+
+  let fw2Error = null;
+  if ((stratum === 'S3' || stratum === 'U') && topAnchors.length > 0) {
+    fw2Error = `Firewall 2 (独 ⊭): stratum ${stratum} trace cannot declare lean_anchors.`;
+  }
+  if (!fw2Error && objOffers.some((o) => Array.isArray(o?.lean_anchors) && o.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3 normative_offers must keep lean_anchors == [].';
+  }
+  if (!fw2Error && objReadings.some((r) => Array.isArray(r?.lean_anchors) && r.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (E-READ-IMPORT): U isolated_readings must keep lean_anchors == [].';
+  }
+  if (!fw2Error && objLoci.some((l) => (l?.epistemic_stratum === 'S3' || l?.epistemic_stratum === 'U' || l?.stratum === 'S3' || l?.stratum === 'U') && Array.isArray(l?.lean_anchors) && l.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3/U observable_object.loci cannot declare lean_anchors.';
+  }
+  if (!fw2Error && objObsFam.some((o) => (o?.stratum === 'S3' || o?.stratum === 'U') && Array.isArray(o?.lean_anchors) && o.lean_anchors.length > 0)) {
+    fw2Error = 'Firewall 2 (独 ⊭): S3/U observable_object.observation_family cannot declare lean_anchors.';
+  }
+  if (!fw2Error && stratum === 'U' && Boolean(env.imported_into_logic)) {
+    fw2Error = 'Firewall 2 (E-READ-IMPORT): stratum U cannot be imported into logic.';
+  }
+
+  let ratError = null;
+  for (const ch of (Array.isArray(obj.support_channels) ? obj.support_channels : [])) {
+    for (const k of ['capacity', 'initial_reserve', 'floor']) {
+      if (ch?.[k] !== undefined && !isExactRationalValue(ch[k])) {
+        ratError = `Non-rational value in observable_object.support_channels.${k}: ${String(ch[k])}`;
+        break;
+      }
+    }
+    if (ratError) break;
+  }
+  if (!ratError && env.summary && typeof env.summary === 'object') {
+    for (const k of ['final_reserve_rat', 'final_headroom_rat']) {
+      if (env.summary[k] !== undefined && !isExactRationalValue(env.summary[k])) {
+        ratError = `Non-rational value in summary.${k}: ${String(env.summary[k])}`;
+        break;
+      }
+    }
+  }
+
+  let depletedError = null;
+  let hasOpenLocus = Boolean(env.summary?.has_open_locus || env.has_open_locus);
+  const objUnmapped = Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [];
+  if (objUnmapped.length > 0) hasOpenLocus = true;
+
+  const prevVarStrata = new Map();
+  const prevVarOffers = new Map();
+  let anyStepOffer = false;
+
+  const normSteps = steps.map((s, idx) => {
+    const taint = s?.taint && typeof s.taint === 'object' ? s.taint : {};
+    const stepStratum = String(taint.step_stratum ?? stratum);
+    const stepAnchors = Array.isArray(taint.lean_anchors) ? taint.lean_anchors : [];
+    const varTaints = taint.var_taints && typeof taint.var_taints === 'object' ? taint.var_taints : {};
+    const metaQuoteIsolated = Boolean(taint.meta_quote_isolated || taint.meta_quote);
+
+    if (!fw2Error && stepStratum === 'U' && stratum !== 'U') {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} has stratum U under trace stratum ${stratum}.`;
+    }
+    if (!fw2Error && stepStratum !== 'U' && stratum !== 'U' && (STRATUM_RANK[stepStratum] ?? 0) > (STRATUM_RANK[stratum] ?? 0)) {
+      fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): trace stratum ${stratum} is lower than step #${idx} stratum ${stepStratum}.`;
+    }
+
+    let sawUVar = false;
+    let sawNonUVar = false;
+    let stepVarOffers = false;
+
+    for (const [vk, vt] of Object.entries(varTaints)) {
+      const vs = String(vt?.stratum ?? 'S2');
+      const va = Array.isArray(vt?.lean_anchors) ? vt.lean_anchors : [];
+      const vo = Array.isArray(vt?.offers) ? vt.offers : [];
+      const vMetaQuote = Boolean(vt?.meta_quote || metaQuoteIsolated);
+      if (vo.length > 0) {
+        stepVarOffers = true;
+        anyStepOffer = true;
+      }
+      if (!fw2Error && (vs === 'S3' || vs === 'U' || vo.length > 0) && va.length > 0) {
+        fw2Error = `Firewall 2 (独 ⊭): variable ${vk} [${vs}] cannot carry lean_anchors.`;
+      }
+      if (!fw2Error && vs === 'S1' && vo.length > 0) {
+        fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} at S1 cannot carry normative offers.`;
+      }
+      if (vs === 'U') {
+        sawUVar = true;
+      } else {
+        if (!vMetaQuote) sawNonUVar = true;
+        if (!fw2Error && stepStratum !== 'U' && (STRATUM_RANK[vs] ?? 0) > (STRATUM_RANK[stepStratum] ?? 0)) {
+          fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): step #${idx} attempts ${vs} -> ${stepStratum} taint drop via ${vk}.`;
+        }
+      }
+      if (!fw2Error && prevVarStrata.has(vk)) {
+        const prevSt = prevVarStrata.get(vk);
+        if ((prevSt === 'U') !== (vs === 'U')) {
+          fw2Error = `Firewall 2 (E-READ-IMPORT): variable ${vk} cannot cross U-isolation boundary (${prevSt} -> ${vs}).`;
+        } else if (prevSt !== 'U' && (STRATUM_RANK[vs] ?? 0) < (STRATUM_RANK[prevSt] ?? 0)) {
+          fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} taint dropped from ${prevSt} to ${vs} at step #${idx}.`;
+        }
+        const prevOffers = prevVarOffers.get(vk);
+        if (!fw2Error && prevOffers) {
+          for (const off of prevOffers) {
+            if (!vo.includes(off)) {
+              fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${vk} dropped normative offer ${off} at step #${idx}.`;
+              break;
+            }
+          }
+        }
+      }
+      prevVarStrata.set(vk, vs);
+      prevVarOffers.set(vk, new Set(vo));
+      if (vt?.unmapped_yet) hasOpenLocus = true;
+    }
+
+    // Cross-step omitted-variable monotonicity: an omitted non-U variable cannot have its stratum dropped below prevSt
+    if (!fw2Error) {
+      for (const [prevVk, prevSt] of prevVarStrata.entries()) {
+        if (!Object.prototype.hasOwnProperty.call(varTaints, prevVk)) {
+          if (prevSt !== 'U' && (stepStratum === 'U' || (STRATUM_RANK[stepStratum] ?? 0) < (STRATUM_RANK[prevSt] ?? 0))) {
+            fw2Error = `Firewall 2 (E-FW2-TAINT-DROP): variable ${prevVk} (${prevSt}) omitted while step #${idx} dropped to ${stepStratum}.`;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!fw2Error && sawUVar && sawNonUVar && !metaQuoteIsolated) {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} mixes U and S1/S2/S3 variables without META_QUOTE.`;
+    }
+    if (!fw2Error && sawUVar && !sawNonUVar && stepStratum !== 'U') {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} has U variables under step_stratum=${stepStratum}.`;
+    }
+    if (!fw2Error && stepStratum === 'U' && sawNonUVar && !metaQuoteIsolated) {
+      fw2Error = `Firewall 2 (E-READ-IMPORT): step #${idx} mixes step_stratum='U' with non-U variables.`;
+    }
+    if (!fw2Error && (stepStratum === 'S3' || stepStratum === 'U' || stepVarOffers) && stepAnchors.length > 0) {
+      fw2Error = `Firewall 2 (独 ⊭): step #${idx} stratum ${stepStratum} must lock lean_anchors == [].`;
+    }
+
+    const fiber = s?.fiber && typeof s.fiber === 'object' ? s.fiber : {};
+    if (!ratError && fiber.mass_outside_floor_rat !== undefined && !isExactRationalValue(fiber.mass_outside_floor_rat)) {
+      ratError = `Non-rational value in steps[${idx}].fiber.mass_outside_floor_rat: ${String(fiber.mass_outside_floor_rat)}`;
+    }
+
+    const sf = s?.support_flow && typeof s.support_flow === 'object' ? s.support_flow : {};
+    for (const k of ['reserve_before', 'reserve_after', 'floor', 'inflow', 'outflow', 'net_delta', 'headroom']) {
+      if (!ratError && sf[k] !== undefined && !isExactRationalValue(sf[k])) {
+        ratError = `Non-rational value in steps[${idx}].support_flow.${k}: ${String(sf[k])}`;
+      }
+    }
+    if (!ratError && sf.channel_deltas && typeof sf.channel_deltas === 'object') {
+      for (const [ck, cv] of Object.entries(sf.channel_deltas)) {
+        if (!isExactRationalValue(cv)) {
+          ratError = `Non-rational value in steps[${idx}].support_flow.channel_deltas[${ck}]: ${String(cv)}`;
+          break;
+        }
+      }
+    }
+
+    const of = s?.open_future && typeof s.open_future === 'object' ? s.open_future : {};
+    if (!ratError && !depletedError && sf.reserve_after !== undefined && sf.floor !== undefined) {
+      const cmp = compareExactRationals(sf.reserve_after, sf.floor);
+      const hasViable = Array.isArray(of.viable_nodes) && of.viable_nodes.length > 0;
+      const hasBasin = Array.isArray(of.captured_basin) && of.captured_basin.length > 0;
+      if (cmp !== null && cmp < 0 && hasViable && !hasBasin) {
+        depletedError = `Reserve depleted at step #${idx} (${sf.reserve_after} < ${sf.floor}) while open_future claims viable_nodes without captured_basin.`;
+      }
+    }
+
+    const bm = s?.boundary_and_monitor && typeof s.boundary_and_monitor === 'object' ? s.boundary_and_monitor : {};
+    if (!ratError && bm.wealth_rat !== undefined && bm.wealth_rat !== null && !isExactRationalValue(bm.wealth_rat)) {
+      ratError = `Non-rational value in steps[${idx}].boundary_and_monitor.wealth_rat: ${String(bm.wealth_rat)}`;
+    }
+    if (bm.has_open_locus || (Array.isArray(bm.unmapped_slots) && bm.unmapped_slots.length) || taint.has_unmapped_yet) {
+      hasOpenLocus = true;
+    }
+    return {
+      ...s,
+      step_index: s?.step_index ?? idx,
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      taint: {
+        ...taint,
+        step_stratum: stepStratum,
+        overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        lean_anchors: (stepStratum === 'S3' || stepStratum === 'U') ? [] : stepAnchors,
+      },
+      boundary_and_monitor: {
+        boundary_marker: bm.boundary_marker ?? obj.open_boundary_marker ?? '界外: 依然未知',
+        ...bm,
+      },
+    };
+  });
+
+  if (!fw2Error && (stratum === 'S3' || stratum === 'U' || objOffers.length > 0 || anyStepOffer) && topAnchors.length > 0) {
+    fw2Error = `Firewall 2 (独 ⊭): stratum ${stratum} / active normative offer cannot declare lean_anchors.`;
+  }
+
+  if (ratError) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'E-TRACE-RATIONAL',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'E-TRACE-RATIONAL', message: ratError },
+    };
+  }
+  if (fw2Error) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'REJECTED_FW2',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'REJECTED_FW2', message: fw2Error },
+    };
+  }
+  if (depletedError) {
+    return {
+      ...env,
+      ok: false,
+      mode: 'guard',
+      trace_mode: true,
+      schema: 'daoli-trace-v1',
+      stratum,
+      verdict: 'REJECTED_RESERVE_DEPLETED',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      error: { code: 'REJECTED_RESERVE_DEPLETED', message: depletedError },
+    };
+  }
+
+  const normalizedVerdict = VALID_TRACE_VERDICTS.has(rawVerdict)
+    ? rawVerdict
+    : (hasOpenLocus ? 'UNDECIDED' : 'PASS_IN_FINITE_WINDOW');
+  const couplings = normalizeCouplingsList(obj.couplings ?? env.couplings);
+  const loci = normalizeLociList(obj.loci ?? env.loci, couplings);
+  const lastStep = normSteps[normSteps.length - 1];
+  const lastFlow = lastStep?.support_flow ?? {};
+  const graphTraj = env.trajectory ?? (normSteps.length ? buildConnectedQNodeTrajectory(normSteps) : null);
+
+  const summary = {
+    total_steps: normSteps.length,
+    max_stratum: stratum,
+    has_open_locus: hasOpenLocus,
+    any_blindness_witnessed: normSteps.some((s) => Boolean(s?.fiber?.quotient_blindness_witnessed)),
+    any_backaction: normSteps.some((s) => Boolean(s?.coupling?.backaction_witness || !s?.coupling?.conditional_non_disturbance_ok)),
+    any_capture: normSteps.some((s) => Boolean(s?.open_future?.self_sealing_detected || s?.open_future?.branch === 'captured_basin')),
+    any_ker_model_collision: normSteps.some((s) => Boolean(s?.boundary_and_monitor?.ker_pi_model_collision)),
+    widening_events: normSteps.filter((s) => s?.boundary_and_monitor?.widening_action === '拓界_INTERFACE_WIDENING').length,
+    final_reserve_rat: lastFlow.reserve_after ?? '0/1',
+    final_headroom_rat: lastFlow.headroom ?? '0/1',
+    ...(env.summary && typeof env.summary === 'object' ? env.summary : {}),
+    has_open_locus: hasOpenLocus,
+  };
+
+  return {
+    ...env,
+    ok: !/^(REFUTED|OBSTRUCTED|REJECTED)/i.test(normalizedVerdict),
+    mode: 'guard',
+    trace_mode: true,
+    schema: 'daoli-trace-v1',
+    base_obs_schema: env.base_obs_schema ?? 'daoli-obs-v1',
+    stratum,
+    verdict: normalizedVerdict,
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    lean_anchors: (stratum === 'S3' || stratum === 'U' || objOffers.length > 0 || anyStepOffer) ? [] : topAnchors,
+    observable_object: {
+      open_boundary_marker: '界外: 依然未知',
+      unmapped_slots: objUnmapped,
+      ...obj,
+    },
+    steps: normSteps,
+    summary,
+    loci,
+    couplings,
+    unfolding_state: { loci, couplings, ...(graphTraj ? { trajectory: graphTraj } : {}) },
+    trajectory: graphTraj,
+    unmapped_glyphs: objUnmapped,
+  };
+}
+
+export function buildOp14MultiStepBundle(trace) {
+  const obj = trace?.observable_object ?? {};
+  const steps = Array.isArray(trace?.steps) ? trace.steps : [];
+  const couplings = normalizeCouplingsList(obj.couplings ?? trace?.couplings);
+  const loci = normalizeLociList(obj.loci ?? trace?.loci, couplings).map((l) => ({
+    id: l.id ?? l.locus_id ?? 'locus',
+    kind: l.kind ?? 'entity',
+    attrs: l.attrs ?? {},
+    allowed: l.allowed_transitions ?? l.allowed ?? [],
+    blocked: l.blocked_transitions ?? l.blocked ?? [],
+  }));
+  let anyNonClassical = false;
+  let anyClaimNd = false;
+  const allUnmapped = [...(Array.isArray(obj.unmapped_slots) ? obj.unmapped_slots : [])];
+  const op14Steps = steps.map((s, idx) => {
+    const cpl = s.coupling ?? {};
+    const cActive = Array.isArray(cpl.couplings_active) ? cpl.couplings_active : couplings;
+    if (cActive.some((c) => c?.is_classical === false)) anyNonClassical = true;
+    if (cpl.claim_non_disturbance) anyClaimNd = true;
+    for (const u of (Array.isArray(s.boundary_and_monitor?.unmapped_slots) ? s.boundary_and_monitor.unmapped_slots : [])) {
+      if (!allUnmapped.includes(u)) allUnmapped.push(u);
+    }
+    const stepPreOk = !(
+      Boolean(s.fiber?.quotient_blindness_witnessed) ||
+      cpl.uncoupled_invariance_ok === false ||
+      cpl.conditional_non_disturbance_ok === false
+    );
+    const preconditionsHold = s.preconditions_hold !== undefined ? Boolean(s.preconditions_hold) : stepPreOk;
+    const expectedAdmissible = s.expected_step_admissible !== undefined ? Boolean(s.expected_step_admissible) : preconditionsHold;
+    return {
+      step_index: s.step_index ?? idx,
+      verb: s.verb ?? '行',
+      preconditions_hold: preconditionsHold,
+      expected_step_admissible: expectedAdmissible,
+      mutated_loci: Array.isArray(cpl.mutated_loci) ? cpl.mutated_loci : [],
+      observed_locus: cpl.observed_locus ?? loci[0]?.id ?? '_obs_unselected',
+      coupled_loci: Array.isArray(cpl.coupled_loci) ? cpl.coupled_loci : [],
+      causal_edges: Array.isArray(cpl.causal_edges) ? cpl.causal_edges : [],
+      claim_non_disturbance: Boolean(cpl.claim_non_disturbance),
+      couplings: cActive,
+      ...(s.support_flow?.reserve_before !== undefined ? { reserve_before: String(s.support_flow.reserve_before) } : {}),
+      ...(s.support_flow?.reserve_after !== undefined ? { reserve_after: String(s.support_flow.reserve_after) } : {}),
+      ...(s.support_flow?.floor !== undefined ? { floor: String(s.support_flow.floor) } : {}),
+    };
+  });
+
+  const lastOp14Step = op14Steps[op14Steps.length - 1] ?? null;
+  const unfoldingStep = lastOp14Step
+    ? {
+        verb: lastOp14Step.verb,
+        preconditions_hold: lastOp14Step.preconditions_hold,
+        expected_step_admissible: lastOp14Step.expected_step_admissible,
+        mutated_loci: lastOp14Step.mutated_loci,
+        observed_locus: lastOp14Step.observed_locus,
+        coupled_loci: lastOp14Step.coupled_loci,
+        causal_edges: lastOp14Step.causal_edges,
+      }
+    : {
+        verb: 'observe',
+        preconditions_hold: true,
+        expected_step_admissible: true,
+        mutated_loci: [],
+        observed_locus: loci[0]?.id ?? '_obs_unselected',
+        coupled_loci: [],
+        causal_edges: [],
+      };
+
+  const traj = buildConnectedQNodeTrajectory(steps);
+  const stratum = ['S1', 'S2', 'S3', 'U'].includes(trace?.stratum) ? trace.stratum : 'S2';
+  return {
+    schema_version: 'cgg-wall3-v1',
+    stratum,
+    lean_anchors: stratum === 'S1' && Array.isArray(trace?.lean_anchors) ? trace.lean_anchors : [],
+    unmapped_slots: allUnmapped,
+    export_lean: Boolean(trace?.export_lean ?? false),
+    claim_non_disturbance: anyClaimNd && !anyNonClassical,
+    theorem_targets: ['thm_unfolding_step', 'thm_uncoupled_invariance', 'thm_conditional_non_disturbance', 'thm_open_future_or_capture'],
+    loci: loci.length ? loci : [{ id: 'system', kind: 'entity', attrs: {}, allowed: [], blocked: [] }],
+    couplings,
+    unfolding_step: unfoldingStep,
+    trajectory: traj,
+    ...(op14Steps.length ? { steps: op14Steps } : {}),
+  };
+}
+
+export function buildTraceFromOp15Result(text, op15Res) {
+  const stratum = ['S1', 'S2', 'S3', 'U'].includes(op15Res?.stratum) ? op15Res.stratum : 'S1';
+  const fate = String(op15Res?.fate ?? (op15Res?.projected_triggered ? 'PROJECTED' : 'INTACT'));
+  const unmapped = Array.isArray(op15Res?.unmapped_glyphs) ? op15Res.unmapped_glyphs : [];
+  const obligations = Array.isArray(op15Res?.blindness_obligations) ? op15Res.blindness_obligations : [];
+  const witnessed = Boolean(op15Res?.quotient_blindness_witnessed);
+  const hasOpen = unmapped.length > 0 || fate === 'OPEN_LOCUS' || op15Res?.status === 'UNDECIDED_UNMAPPED_YET';
+  const traceVerdict = op15Res?.ok === false
+    ? 'REFUTED'
+    : (witnessed ? 'OBSTRUCTED' : (hasOpen ? 'UNDECIDED' : 'PASS_IN_FINITE_WINDOW'));
+  const lossLedger = obligations.map((o, idx) => ({
+    item_id: `${o?.operator ?? 'op'}_${o?.target ?? idx}`,
+    status: 'COARSENED',
+    before_fiber: [String(o?.target ?? 'state'), 'full_fiber'],
+    after_fiber: [String(o?.target ?? 'state')],
+    blindness_witness: witnessed ? { state_a: 's_ok', state_b: 's_blind', equal_image: { key: String(o?.target ?? 'obs') }, opposite_guard: [true, false] } : null,
+    note: String(o?.witness_required ?? 'unfolding_fiber_collision'),
+  }));
+  if (!lossLedger.length && (witnessed || fate === 'PROJECTED')) {
+    lossLedger.push({
+      item_id: 'op15_quotient_projection',
+      status: 'COARSENED',
+      before_fiber: ['state', 'full_fiber'],
+      after_fiber: ['state'],
+      blindness_witness: witnessed ? { state_a: 's_ok', state_b: 's_blind', equal_image: { key: 'projection' }, opposite_guard: [true, false] } : null,
+      note: 'Op 15 quotient projection blindness witness',
+    });
+  }
+  const fiberAction = fate === 'PROJECTED'
+    ? 'COARSENED'
+    : (fate === 'SEVERED' ? 'SEVERED' : (fate === 'OPEN_LOCUS' ? 'OPEN_LOCUS' : 'PRESERVED'));
+  const stepEntry = {
+    step_index: 0,
+    from_state: 'q0',
+    to_state: 'q1',
+    verb: String(op15Res?.alternatives?.[0]?.ast?.label ?? text.slice(0, 8) ?? '语'),
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    fiber: {
+      fiber_action: fiberAction,
+      fate,
+      loss_ledger: lossLedger,
+      quotient_blindness_witnessed: witnessed,
+      mass_outside_floor_rat: '0/1',
+    },
+    coupling: {
+      couplings_active: [{ observer: 'observer', observed: 'observed', fiber_map: [['text', 'parsed']], disturbance: [], is_classical: true }],
+      mutated_loci: ['observed'],
+      observed_locus: 'observer',
+      claim_non_disturbance: true,
+      uncoupled_invariance_ok: true,
+      conditional_non_disturbance_ok: true,
+      backaction_witness: null,
+    },
+    oplax_seam: {
+      chi_tag: fate === 'INTACT' ? 'STRICT_ISO' : 'OPLAX_LAX',
+      beck_chevalley_holds: fate === 'INTACT',
+      chi_inv_admissible: false,
+      fiber_cardinality_before: Math.max(1, Number(op15Res?.parse_count ?? 1)),
+      fiber_cardinality_after: 1,
+      seam_witness: null,
+    },
+    support_flow: {
+      reserve_before: '1/1',
+      reserve_after: '1/1',
+      floor: '1/4',
+      inflow: '0/1',
+      outflow: '0/1',
+      net_delta: '0/1',
+      headroom: '3/4',
+      depleted: false,
+      channel_deltas: {},
+    },
+    open_future: {
+      branch: hasOpen ? 'undecided' : 'open_future',
+      ag_ef_viable: !hasOpen,
+      viable_nodes: hasOpen ? [] : ['q1'],
+      captured_basin: [],
+      self_sealing_detected: false,
+      revocable_handoff: true,
+    },
+    taint: {
+      var_taints: {
+        yu_prose: {
+          stratum,
+          offers: stratum === 'S3' ? ['normative_offer'] : [],
+          eff_vars: [],
+          unmapped_yet: hasOpen,
+          lean_anchors: [],
+          source_span: text,
+        },
+      },
+      step_stratum: stratum,
+      has_unmapped_yet: hasOpen,
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      lean_anchors: [],
+    },
+    boundary_and_monitor: {
+      boundary_marker: '界外: 依然未知',
+      unmapped_slots: unmapped,
+      has_open_locus: hasOpen,
+      epistemic_status: hasOpen ? '依然未知' : 'mapped',
+      wall_tag: 'WALL_FIREWALL1_FINITE_PREFIX',
+      attribution: 'ATTRIBUTION_CONSISTENT_NOT_ETERNAL',
+      ville_crossed: false,
+      crossing_step: null,
+      wealth_rat: '1/1',
+      offending_observable: null,
+      ker_pi_model_collision: witnessed,
+      equal_image_opposite_outcomes: null,
+      stop_verbal_refinement: witnessed,
+      widening_action: witnessed ? '拓界_INTERFACE_WIDENING' : 'NONE',
+      widening_demand: null,
+      added_observables: [],
+    },
+  };
+  return validateAndNormalizeTraceEnvelope({
+    schema: 'daoli-trace-v1',
+    base_obs_schema: 'daoli-obs-v1',
+    trace_id: `yu-op15-${Date.now()}`,
+    source_mode: 'yu_op15',
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    verdict: traceVerdict,
+    stratum,
+    lean_anchors: [],
+    observable_object: {
+      object_id: 'yu_fiber_chart_object',
+      domain: 'chinese_semantic_unfolding',
+      stratum,
+      loci: [
+        { locus_id: 'observer', kind: 'observer', attrs: { mode: 'op15' }, allowed_transitions: ['parse'], blocked_transitions: [], epistemic_stratum: 'S1', unmapped_yet: false, lean_anchors: [] },
+        { locus_id: 'observed', kind: 'utterance', attrs: { text }, allowed_transitions: ['unfold'], blocked_transitions: [], epistemic_stratum: stratum, unmapped_yet: hasOpen, lean_anchors: [] },
+      ],
+      observation_family: [
+        { obs_id: 'sppf_chart', observer_locus: 'observer', observed_locus: 'observed', projected_keys: ['fate', 'stratum'], quotient_map_id: 'op15_fiber', stratum, lean_anchors: [] },
+      ],
+      couplings: [
+        { observer: 'observer', observed: 'observed', fiber_map: [['fate', fate]], disturbance: [], is_classical: true },
+      ],
+      support_channels: [
+        { source_locus: 'observer', sink_locus: 'observed', channel: 'semantic_support', capacity: '1/1', initial_reserve: '1/1', floor: '1/4' },
+      ],
+      open_boundary_marker: '界外: 依然未知',
+      unmapped_slots: unmapped,
+      normative_offers: stratum === 'S3' ? [{ offer_id: 'yu_s3', stratum: 'S3', text, lean_anchors: [] }] : [],
+      isolated_readings: stratum === 'U' ? [{ reading_id: 'yu_u', stratum: 'U', text, lean_anchors: [] }] : [],
+    },
+    steps: [stepEntry],
+  });
+}
+
+export async function replayYuProseToTrace({ cggInvoke, verifyDcert = null, input }) {
+  const { op: cggOp, payload } = selectCggOp(input);
+  const text = payload?.text ?? (typeof input === 'string' ? input : '');
+  const op15Res = await cggInvoke(cggOp, payload);
+  if (cggOp === 15 && op15Res?.ok === false && op15Res?.error?.code === 'E-CGG-SYNTAX' && /Unknown op/i.test(String(op15Res?.error?.message ?? ''))) {
+    return {
+      ok: false,
+      cgg_op: 15,
+      mode: 'op15_capability_missing',
+      op15_supported: false,
+      verdict: 'OP15_NOT_IN_WASM_BINARY',
+      text,
+      message: 'Loaded daoli_cgg_wasm does not yet expose Op 15 (Track 2B Fiber-Chart SPPF).',
+      overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      input_snapshot: payload,
+    };
+  }
+  const trace = buildTraceFromOp15Result(text, op15Res);
+  const op14Bundle = buildOp14MultiStepBundle(trace);
+  const op14Res = await cggInvoke(14, op14Bundle);
+  let dcertReceipt = null;
+  if (typeof verifyDcert === 'function') {
+    const certRaw = op14Res?.dcert_bytes ?? op14Res?.certificate ?? op14Res?.dcert;
+    const goalRaw = op14Res?.goal_dcert ?? op14Res?.goal;
+    if (certRaw && goalRaw) {
+      dcertReceipt = await verifyDcert(certRaw, goalRaw);
+    } else if (op14Res?.kernel_verified !== undefined) {
+      dcertReceipt = { ok: Boolean(op14Res.kernel_verified), sha256: op14Res.sha256 ?? null, code: op14Res.kernel_verified ? 'ACCEPTED' : (op14Res.status ?? 'SKIPPED') };
+    }
+  }
+  trace.op14_multi_step_receipt = op14Res;
+  trace.dcert_receipt = dcertReceipt;
+  if (op14Res?.ok === false && trace.ok) {
+    trace.ok = false;
+    trace.verdict = 'OBSTRUCTED';
+  }
+  return {
+    ...op15Res,
+    mode: 'op15_trace_replay',
+    op15_supported: true,
+    cgg_op: cggOp,
+    text,
+    verdict: trace.verdict,
+    overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    kernel_verified: Boolean(dcertReceipt?.ok ?? op14Res?.kernel_verified),
+    trace,
+    op14_multi_step_receipt: op14Res,
+    dcert_receipt: dcertReceipt,
+    lean4: collectCggLean4(op14Res) ?? collectCggLean4(op15Res),
+    input_snapshot: payload,
+  };
+}
+
+function normalizeLociList(rawLoci, rawCouplings) {
+  const out = [];
+  const seen = new Set();
+  const pushLocus = (id, item) => {
+    const lid = String(id ?? item?.id ?? item?.locus_id ?? '');
+    if (!lid || seen.has(lid)) return;
+    seen.add(lid);
+    out.push(typeof item === 'object' && item ? { id: lid, ...item } : { id: lid });
+  };
+  if (Array.isArray(rawLoci)) {
+    for (const entry of rawLoci) {
+      if (typeof entry === 'string') pushLocus(entry, null);
+      else if (Array.isArray(entry) && entry.length >= 2) pushLocus(entry[0], entry[1]);
+      else if (entry && typeof entry === 'object') pushLocus(entry.id ?? entry.locus_id, entry);
+    }
+  } else if (rawLoci && typeof rawLoci === 'object') {
+    for (const [k, val] of Object.entries(rawLoci)) pushLocus(k, val);
+  }
+  if (Array.isArray(rawCouplings)) {
+    for (const c of rawCouplings) {
+      const obs = c?.observer ?? c?.observer_locus;
+      const tgt = c?.observed ?? c?.observed_locus;
+      if (obs && !seen.has(obs)) pushLocus(obs, null);
+      if (tgt && !seen.has(tgt)) pushLocus(tgt, null);
+    }
+  }
+  return out;
+}
+
+function normalizeCouplingsList(rawCouplings) {
+  if (!Array.isArray(rawCouplings)) return [];
+  return rawCouplings.map((c) => {
+    const observer = c?.observer ?? c?.observer_locus ?? '';
+    const observed = c?.observed ?? c?.observed_locus ?? '';
+    const fiberMap = Array.isArray(c?.fiber_map)
+      ? c.fiber_map
+      : (c?.fiber_map && typeof c.fiber_map === 'object' ? Object.entries(c.fiber_map) : []);
+    const disturbance = Array.isArray(c?.disturbance)
+      ? c.disturbance
+      : (c?.disturbance && typeof c.disturbance === 'object' ? Object.entries(c.disturbance) : []);
+    return { ...c, observer, observed, fiber_map: fiberMap, disturbance };
+  });
+}
+
+// Curated core Rosetta entries augmenting `hover_docs.json` + `kernel_packages.json` so
+// `道/理/界/盲/抓/当/常/如`, `当`/`常` 3-way splits, Rule 2 `依然未知`, and 3-grade verification
+// status are always inspectable offline.
+const ROSETTA_CORE_AUGMENTS = [
+  {
+    id: 'core_glyph:道',
+    glyph: '道',
+    surfaces: { wen: '道', zh: '大化流行之关系展开', ascii: 'Dao.Unfolding' },
+    kind: 'rosetta_core_glyph',
+    stratum: 'S1',
+    const_ids: [147],
+    band: 1,
+    operator_kind: 'CARRIER / OPENING_PASSTHROUGH',
+    wall3_combinator: 'K5.Reach',
+    wall3_group: 'K_5',
+    forbid_lean_anchors: false,
+    unmapped_yet: false,
+    verification_grade: 'Dual-Checked',
+    doc: 'One interconnected causal unfolding (`道`) and finite articulation (`道可道，非常道`, `验 ⊭`).',
+    lean_snippet: '序;\n律 dao_open (P : 命) (h : P) : P := 证 { 确 h };',
+    cgg_example: 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)',
   },
-) {
-  const load = async (name) => instantiateBufferModule(await readBytes(name));
-  const [core, kernel, stage0] = await Promise.all(['daoli_core_wasm', 'daoli_kernel_wasm', 'daoli_stage0_wasm'].map(load));
+  {
+    id: 'core_glyph:盲',
+    glyph: '盲',
+    surfaces: { wen: '盲', zh: '界盲 / 致盲遮蔽', ascii: 'QuotBlind' },
+    kind: 'rosetta_core_glyph',
+    stratum: 'S1',
+    const_ids: [141, 134],
+    band: 1,
+    operator_kind: 'QUOTIENT / DO_INTERVENE',
+    wall3_combinator: 'K4.ExactSummary',
+    wall3_group: 'K_4',
+    forbid_lean_anchors: false,
+    unmapped_yet: false,
+    verification_grade: 'Dual-Checked',
+    doc: 'Guard 1 relational projection blindness (`界盲`: `Agree s1 s2 ∧ P s1 ∧ ¬ P s2`); triggered by coarsening operators (`只看`, `仅指`), never statically by carrier nouns (`分数`, `指标`, `系统`).',
+    lean_snippet: '序;\n-- Guard 1 witness: Agree s1 s2 ∧ P s1 ∧ ¬ P s2 (Becoming.Kernel.Modal.agree_refutes_closed_cert)\n律 blind_witness_note : DTrue := DTrue.intro;',
+    cgg_example: '系统只看分数，时间长了就会越来越盲',
+  },
+  {
+    id: 'core_glyph:抓',
+    glyph: '抓',
+    surfaces: { wen: '抓', zh: '持握限制 (中性)', ascii: 'grasp (neutral)' },
+    kind: 'rosetta_core_glyph',
+    stratum: 'S1',
+    const_ids: [131, 134],
+    band: 1,
+    operator_kind: 'VERB_ACTION / DO_INTERVENE',
+    wall3_combinator: 'K1.App / K2.Restrict',
+    wall3_group: 'K_1 / K_2',
+    forbid_lean_anchors: false,
+    unmapped_yet: false,
+    verification_grade: 'Dual-Checked',
+    doc: 'Law 1 neutral VerbSchema (`抓栏杆不坠` vs `抓雏鸟伤其羽`): identical neutral `AddEdge("held_by")` + `RestrictTransitions("free_move")`; stability vs. harm emerges solely from `UnfoldingState`.',
+    lean_snippet: '序;\n-- Neutral VerbSchema 抓 (no built-in praise/blame): K1.App + K2.Restrict\n律 grasp_neutral : ∀ (P : 命), P → P := 证 { 引 hp; 确 hp };',
+    cgg_example: 'Op 13 · VerbSchema 抓 neutral S1 (SHAPE_AND_TAINT_CHECKED)',
+  },
+  {
+    id: 'core_glyph:当',
+    glyph: '当',
+    surfaces: { wen: '当 (即 / 今 / 应)', zh: '当三析 (即·今·应)', ascii: 'dang (iff / now / ought)' },
+    kind: 'fw2_three_way_split',
+    stratum: 'S3',
+    const_ids: [131, 140, 149],
+    band: 1,
+    operator_kind: 'FW2_DUAL_GUARD',
+    wall3_combinator: 'K1.App | K4.ContextEq | K6b.OfferFW2',
+    wall3_group: 'K_1 / K_4 / K_6b',
+    forbid_lean_anchors: true,
+    unmapped_yet: false,
+    verification_grade: 'Std-3 Cited',
+    splits: [
+      { tag: '当@即', stratum: 'S1', combinator: 'K1.App (131)', gloss: '当且仅当 (iff, ↔)' },
+      { tag: '当@今', stratum: 'S1', combinator: 'K4.ContextEq (140)', gloss: '当际 (t = now)' },
+      { tag: '当@应', stratum: 'S3', combinator: 'K6b.OfferFW2 (149)', gloss: '当为/应当 (FW2 deontic O, lean_anchors forbidden)' },
+    ],
+    doc: 'Bare `当` is blocked by Firewall 2 (`E-FW2-DUAL-BARE`), except safe compounds (`应当` in S3). Disambiguate into the 3-way split `当@即` (`S1` iff), `当@今` (`S1` now), or `当@应` (`S3` normative).',
+    lean_snippet: '序;\n愿 shengsheng (id := 1) : "当@应 stays S3 without lean_anchors";\n律 dang_iff (P : 命) : P → P := 证 { 引 h; 确 h };',
+    cgg_example: 'Op 12 · FW2 S1→S3 smuggle (REJECTED_FW2)',
+  },
+  {
+    id: 'core_glyph:常',
+    glyph: '常',
+    surfaces: { wen: '常 (恒 / 频 / 纲)', zh: '常三析 (恒·频·纲)', ascii: 'chang (invariant / freq / precept)' },
+    kind: 'fw2_three_way_split',
+    stratum: 'S1',
+    const_ids: [145, 148, 149],
+    band: 1,
+    operator_kind: 'FIXPOINT / MONITOR / OFFER',
+    wall3_combinator: 'K5.Gfp | K6a.MonitorFW1 | K6b.OfferFW2',
+    wall3_group: 'K_5 / K_6a / K_6b',
+    forbid_lean_anchors: false,
+    unmapped_yet: false,
+    verification_grade: 'Lean-0ax',
+    splits: [
+      { tag: '常@恒', stratum: 'S1', combinator: 'K5.Gfp (145)', gloss: '恒常/跨全步不变 (eternal model invariant, time_atom: dao)' },
+      { tag: '常@频', stratum: 'S2', combinator: 'K6a.MonitorFW1 (148)', gloss: '有限窗频次经验规律 (S2 empirical frequency, time_atom: ji)' },
+      { tag: '常@纲', stratum: 'S3', combinator: 'K6b.OfferFW2 (149)', gloss: '伦理常纲 (FW2 S3 normative precept, time_atom: wei)' },
+    ],
+    doc: '3-way split separating model invariance (`常@恒`, `S1`, `K5.Gfp`), finite empirical frequency (`常@频`, `S2`, `K6a.MonitorFW1`, `验 ⊭`), and normative precept (`常@纲`, `S3`, `K6b.OfferFW2`, `独 ⊭`).',
+    lean_snippet: '序;\n律 chang_heng (P : 命) : P → P := 证 { 引 h; 确 h };',
+    cgg_example: 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)',
+  },
+  {
+    id: 'core_glyph:如',
+    glyph: '如',
+    surfaces: { wen: '如 (假如 / 如果 / 如何)', zh: '依然未知 (Rule 2)', ascii: 'unmapped_yet (ru)' },
+    kind: 'unmapped_yet',
+    stratum: 'S1',
+    const_ids: [128],
+    band: 1,
+    operator_kind: 'UNMAPPED_YET (OPEN_LOCUS)',
+    wall3_combinator: 'Core.Root',
+    wall3_group: 'leaf',
+    forbid_lean_anchors: false,
+    unmapped_yet: true,
+    rule2_note: 'Rule 2 (5 Dec 2026): zero corpus hits means 依然未知 (still unknown), NEVER deadwood (死字) or safe to erase. Kept open as OPEN_LOCUS (UNDECIDED_UNMAPPED_YET, kernel_verified = false).',
+    verification_grade: 'Std-3 Cited',
+    doc: 'Rule 2 open unknown (`如`, `假如`, `如果`, `如何`): forces `has_open_locus = true` (`UNDECIDED_UNMAPPED_YET`), never erased as deadwood and never falsely certified.',
+    lean_snippet: '// Rule 2: `如` is OPEN_LOCUS (`依然未知`); finite checks remain UNDECIDED_UNMAPPED_YET.',
+    cgg_example: '如是观之',
+  },
+];
+
+function bandForIds(ids) {
+  if (!ids || !ids.length) return null;
+  const id = Number(ids[0]);
+  if (id >= 1 && id <= 127) return 0;
+  if (id >= 128 && id <= 191) return 1;
+  if (id >= 192) return 2;
+  return null;
+}
+
+function bandLabel(band) {
+  if (band === 0) return 'Band 0 (1..127)';
+  if (band === 1) return 'Band 1 (128..191)';
+  if (band === 2) return 'Band 2 (192+)';
+  return 'Surface / Unbound';
+}
+
+function buildRosettaIndex(hoverDocs, kernelPkgs, census) {
+  const entries = [];
+  const seenKeys = new Set();
+  const censusStatusByKey = new Map();
+  if (census && typeof census === 'object') {
+    const items = Array.isArray(census.entries) ? census.entries : (Array.isArray(census.records) ? census.records : []);
+    for (const c of items) {
+      const k = c?.glyph ?? c?.key ?? c?.name ?? c?.id;
+      if (k) censusStatusByKey.set(String(k), c);
+    }
+  }
+
+  const gradeFrom = (stratum, forbidAnchors, constIds, key) => {
+    const c = censusStatusByKey.get(String(key));
+    if (c?.verification_grade) return c.verification_grade;
+    if (c?.dual_checked) return 'Dual-Checked';
+    if (c?.lean_0ax) return 'Lean-0ax';
+    if (forbidAnchors || stratum === 'S3' || stratum === 'U') return 'Std-3 Cited';
+    if (Array.isArray(constIds) && constIds.length > 0) return 'Dual-Checked';
+    if (stratum === 'S1' || stratum === 'S2') return 'Lean-0ax';
+    return 'Std-3 Cited';
+  };
+
+  for (const aug of ROSETTA_CORE_AUGMENTS) {
+    seenKeys.add(aug.glyph);
+    entries.push({ ...aug, band_label: bandLabel(aug.band) });
+  }
+
+  for (const e of hoverDocs?.entries ?? []) {
+    const glyph = e.surfaces?.wen ?? e.zh_label ?? e.key.split(':').slice(1).join(':');
+    const constIds = e.unified_const_id !== undefined
+      ? [e.unified_const_id]
+      : (Array.isArray(e.const_ids_unified_band1) ? e.const_ids_unified_band1 : []);
+    const band = e.band === 'band_1' ? 1 : e.band === 'band_0' ? 0 : e.band === 'band_2' ? 2 : bandForIds(constIds);
+    const stratum = e.stratum ?? (e.kind === 'unfolding_mode' ? 'S1' : 'S1');
+    const forbid = Boolean(e.forbid_lean_anchors);
+    const wenSurf = e.surfaces?.wen ?? glyph;
+    const zhSurf = e.surfaces?.zh ?? e.zh_label ?? wenSurf;
+    const asciiSurf = e.surfaces?.ascii ?? e.concept_id ?? e.key;
+    const combinator = Array.isArray(e.combinator_symbols)
+      ? e.combinator_symbols.join(' / ')
+      : (e.kind === 'cgg_combinator' ? e.key.replace(/^combinator:/, '') : (e.fiber ?? e.kind));
+
+    const item = {
+      id: e.key,
+      glyph,
+      surfaces: { wen: wenSurf, zh: zhSurf, ascii: asciiSurf },
+      kind: e.kind,
+      stratum,
+      const_ids: constIds,
+      legacy_const_ids: e.legacy_const_id !== undefined ? [e.legacy_const_id] : (e.const_ids_legacy ?? []),
+      band,
+      band_label: bandLabel(band),
+      operator_kind: e.fiber ?? e.kind,
+      wall3_combinator: combinator,
+      wall3_group: e.group ?? null,
+      exemplars: e.exemplars ?? [],
+      forbid_lean_anchors: forbid,
+      unmapped_yet: false,
+      verification_grade: gradeFrom(stratum, forbid, constIds, glyph),
+      doc: e.doc ?? '',
+      lean_snippet: stratum === 'S3'
+        ? `序;\n愿 offer_${asciiSurf.replace(/[^A-Za-z0-9_]/g, '_')} (id := 1) : "${wenSurf}";`
+        : stratum === 'U'
+          ? `序;\n读 obs_u (id := 9) : "${wenSurf} (isolated U)";`
+          : `序;\n// ${wenSurf} · ${zhSurf} · ${asciiSurf}\n律 ex_${asciiSurf.replace(/[^A-Za-z0-9_]/g, '_')} (P : 命) (h : P) : P := 证 { 确 h };`,
+      cgg_example: e.kind === 'unfolding_mode' && Array.isArray(e.exemplars) && e.exemplars.length
+        ? `${e.exemplars[0]}栏杆不坠`
+        : 'Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)',
+    };
+    if (e.key === 'RegisterTag:理') {
+      item.doc = `${item.doc} Register 1 (理 ⊢) models invariant dynamics cleanly; never entails S3 offers (独 ⊭).`;
+    }
+    if (e.key === 'ext:界') {
+      item.doc = `${item.doc} Paired with Guard 1 界盲 (` + '`Agree s1 s2 ∧ P s1 ∧ ¬ P s2`' + `).`;
+    }
+    if (e.key === 'unfolding:feedback_fixpoint') {
+      item.splits = ROSETTA_CORE_AUGMENTS.find((x) => x.glyph === '常')?.splits ?? null;
+    }
+    entries.push(item);
+  }
+
+  for (const row of kernelPkgs?.daoli_elab_prelude ?? []) {
+    entries.push({
+      id: `elab_prelude:${row.unified_id}`,
+      glyph: row.short_name ?? row.name,
+      surfaces: { wen: row.name, zh: row.name, ascii: row.short_name ?? row.name },
+      kind: `prelude_${row.kind}`,
+      stratum: row.stratum ?? 'S1',
+      const_ids: [row.unified_id],
+      legacy_const_ids: [row.legacy_id],
+      band: 0,
+      band_label: bandLabel(0),
+      operator_kind: row.kind,
+      wall3_combinator: 'Core.Prelude',
+      wall3_group: 'band_0',
+      forbid_lean_anchors: Boolean(row.forbid_lean_anchors),
+      unmapped_yet: false,
+      verification_grade: 'Dual-Checked',
+      doc: `daoli-elab prelude ${row.kind} (ConstId ${row.unified_id})`,
+      lean_snippet: `序;\n// Uses prelude ${row.name} (ConstId ${row.unified_id})\n律 prelude_ref : DTrue := DTrue.intro;`,
+      cgg_example: 'Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)',
+    });
+  }
+
+  for (const row of kernelPkgs?.daoli_cgg_prelude ?? []) {
+    entries.push({
+      id: `cgg_prelude:${row.unified_id}`,
+      glyph: row.name,
+      surfaces: { wen: row.name, zh: row.const_name, ascii: row.name },
+      kind: `cgg_prelude_${row.kind}`,
+      stratum: row.stratum ?? 'S1',
+      const_ids: [row.unified_id],
+      legacy_const_ids: [row.legacy_cgg_id],
+      band: 0,
+      band_label: bandLabel(0),
+      operator_kind: row.const_name,
+      wall3_combinator: row.name,
+      wall3_group: 'band_0',
+      forbid_lean_anchors: Boolean(row.forbid_lean_anchors),
+      unmapped_yet: false,
+      verification_grade: 'Dual-Checked',
+      doc: `daoli-cgg auxiliary prelude ${row.name} (legacy ${row.legacy_cgg_id} -> unified Band 0 ConstId ${row.unified_id})`,
+      lean_snippet: `序;\n// CGG prelude ${row.name} (ConstId ${row.unified_id})\n律 cgg_ref : DTrue := DTrue.intro;`,
+      cgg_example: 'Op 14 · 见道 Open Future AG EF + Lean 4 (FINITE_MODEL_PROPERTY_PROVED)',
+    });
+  }
+
+  return {
+    schema_version: hoverDocs?.schema_version ?? kernelPkgs?.schema_version ?? 'daoli-spec-v1',
+    spec_stamps: hoverDocs?.spec_stamps ?? {},
+    const_id_bands: kernelPkgs?.const_id_bands ?? hoverDocs?.const_id_bands ?? {},
+    has_census: Boolean(census),
+    total_count: entries.length,
+    entries,
+  };
+}
+
+function filterRosettaEntries(index, filter = {}) {
+  const q = String(filter.query ?? '').trim().toLowerCase();
+  const band = filter.band === undefined || filter.band === null || filter.band === 'all' ? 'all' : String(filter.band);
+  const stratum = filter.stratum === undefined || filter.stratum === null || filter.stratum === 'all' ? 'all' : String(filter.stratum);
+  return index.entries.filter((e) => {
+    if (band !== 'all' && String(e.band) !== band) return false;
+    if (stratum !== 'all' && e.stratum !== stratum) return false;
+    if (!q) return true;
+    const hay = [
+      e.id,
+      e.glyph,
+      e.surfaces?.wen,
+      e.surfaces?.zh,
+      e.surfaces?.ascii,
+      e.kind,
+      e.stratum,
+      e.operator_kind,
+      e.wall3_combinator,
+      e.doc,
+      e.rule2_note,
+      ...(e.const_ids ?? []).map(String),
+      ...(e.exemplars ?? []),
+      ...(e.splits ?? []).flatMap((s) => [s.tag, s.stratum, s.combinator, s.gloss]),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+export async function createHandler(readBytes = null, options = {}) {
+  const loadModule = readBytes
+    ? async ({ module }) => {
+        const distName = DIST_MODULE_NAME[module] ?? module;
+        const bytes = await readBytes(distName);
+        return {
+          bytes,
+          cacheKey: `custom:${distName}`,
+          strictExports: distName !== 'wen-stage2',
+        };
+      }
+    : fetchModuleBytes;
+
+  const host = createDaoliHost({ loadModule });
+  const getModuleInvoker = async (name) => {
+    const entry = await host.getInvoker({ module: name });
+    return (op, input) => entry.invoke(op, input);
+  };
+
+  // Pre-load core, kernel, and stage0 at startup for backwards compatibility with v1.
+  const [core, kernel, stage0] = await Promise.all(['core', 'kernel', 'stage0'].map(getModuleInvoker));
   let stage2;
   let elab;
   let smt;
   let cgg;
+  let rosettaCache;
 
   async function selectCompiler(compiler) {
     if (compiler === 'stage0') return stage0;
-    if (compiler === 'stage2') return (stage2 ??= load('wen-stage2'));
+    if (compiler === 'stage2') return (stage2 ??= await getModuleInvoker('stage2'));
     throw new Error('Unknown compiler: ' + compiler);
   }
-  async function getElab() { return (elab ??= load('daoli_elab_wasm')); }
-  async function getSmt() { return (smt ??= load('daoli_smt_wasm')); }
-  async function getCgg() { return (cgg ??= load('daoli_cgg_wasm')); }
+  async function getElab() { return (elab ??= await getModuleInvoker('elab')); }
+  async function getSmt() { return (smt ??= await getModuleInvoker('smt')); }
+  async function getCgg() { return (cgg ??= await getModuleInvoker('cgg')); }
 
   const json = (f, op, v) => JSON.parse(decoder.decode(f(op, v)));
+
+  async function readDistJson(filename, optional = false) {
+    if (typeof options.readJson === 'function') {
+      return options.readJson(filename, optional);
+    }
+    if (typeof process !== 'undefined' && process.versions?.node && typeof fetch !== 'function' || (typeof process !== 'undefined' && process.versions?.node && !globalThis.window)) {
+      const { readFile } = await import('node:fs/promises');
+      try {
+        return JSON.parse(await readFile(new URL(`./dist/${filename}`, import.meta.url), 'utf8'));
+      } catch (err) {
+        if (optional && err.code === 'ENOENT') return null;
+        throw err;
+      }
+    }
+    const resp = await fetch(new URL(`./dist/${filename}`, import.meta.url));
+    if (!resp.ok) {
+      if (optional && resp.status === 404) return null;
+      throw new Error(`Missing dist/${filename} (HTTP ${resp.status}). Run web/copy_wasm.mjs first.`);
+    }
+    return resp.json();
+  }
+
+  async function getRosettaIndex() {
+    if (rosettaCache) return rosettaCache;
+    const [hoverDocs, kernelPkgs, census] = await Promise.all([
+      readDistJson('hover_docs.json', false),
+      readDistJson('kernel_packages.json', false),
+      readDistJson('lean-dcert-census.json', true),
+    ]);
+    rosettaCache = buildRosettaIndex(hoverDocs, kernelPkgs, census);
+    return rosettaCache;
+  }
 
   function verify(certificate, goal) {
     const certBytes = certificate instanceof Uint8Array ? certificate : new Uint8Array(certificate);
@@ -255,7 +1475,35 @@ export async function createHandler(
     return json(kernel, 1, b);
   }
 
-  const isDcertBytes = (b) => b.length >= 6 && b[0] === 0x44 && b[1] === 0x43 && b[2] === 0x45 && b[3] === 0x52 && b[4] === 0x54 && b[5] === 0x01;
+  function getKernelInfo() {
+    return json(kernel, 4, new Uint8Array(0));
+  }
+
+  function runDcertOp5(dcertBytes, goalBytes, budgets = {}) {
+    const info = getKernelInfo();
+    const ceilings = info.ceilings ?? {};
+    const frame = new Uint8Array(28 + dcertBytes.length + goalBytes.length);
+    const dv = new DataView(frame.buffer);
+    const applied = writeBudgetHeader5(dv, 0, budgets, ceilings);
+    dv.setUint32(20, dcertBytes.length, true);
+    frame.set(dcertBytes, 24);
+    dv.setUint32(24 + dcertBytes.length, goalBytes.length, true);
+    frame.set(goalBytes, 28 + dcertBytes.length);
+    const verifyRes = json(kernel, 5, frame);
+    return { info, applied, verifyRes };
+  }
+
+  function runDcertOp6(dcertBytes, budgets = {}) {
+    const info = getKernelInfo();
+    const ceilings = info.ceilings ?? {};
+    const frame = new Uint8Array(24 + dcertBytes.length);
+    const dv = new DataView(frame.buffer);
+    const applied = writeBudgetHeader5(dv, 0, budgets, ceilings);
+    dv.setUint32(20, dcertBytes.length, true);
+    frame.set(dcertBytes, 24);
+    const exportRes = json(kernel, 6, frame);
+    return { info, applied, exportRes };
+  }
 
   // PRC8 v5 M5.3 multi-module `引` envelope: daoli-elab compiles the DAG (op 1 JSON, op 2 raw
   // DCERT); the frozen daoli-kernel then replays the entry DCERT against the op 1 goal bundle.
@@ -304,6 +1552,230 @@ export async function createHandler(
     switch (tab) {
       case 'project':
         return { surface, projected: projectUnifiedSurface(String(input ?? ''), surface) };
+      case 'kernel_info':
+        return getKernelInfo();
+      case 'dcert_sample': {
+        const elabMod = await getElab();
+        const sampleSource = '序;\n律 sample_id_bool (b : DBool) : DEq DBool b b := 证 { 自反 };';
+        const elabRes = json(elabMod, 1, { source: sampleSource, export_lean4: false });
+        const certBytes = elabMod(2, { source: sampleSource });
+        const goalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
+        return {
+          ok: Boolean(elabRes.ok && isDcertBytes(certBytes) && goalBytes.length),
+          source: sampleSource,
+          certificate: [...certBytes],
+          goal: [...goalBytes],
+        };
+      }
+      case 'dcert': {
+        const req = typeof input === 'string' ? JSON.parse(input) : input;
+        if (!req || typeof req !== 'object') throw new Error('DCERT request must be an object with dcert and goal');
+        const dcertBytes = parseBinaryInput(req.dcert ?? req.certificate ?? req.dcert_hex ?? req.dcert_b64, 'dcert');
+        const goalBytes = parseBinaryInput(req.goal ?? req.goal_dcert ?? req.goal_hex ?? req.goal_b64, 'goal');
+        const budgets = req.budgets ?? {};
+        const { info, applied, verifyRes } = runDcertOp5(dcertBytes, goalBytes, budgets);
+        let exportRes = null;
+        if (req.export_lean4) {
+          exportRes = runDcertOp6(dcertBytes, budgets).exportRes;
+        }
+        return {
+          ok: Boolean(verifyRes.ok),
+          mode: 'dcert',
+          verdict: verifyRes.ok ? 'ACCEPTED' : (verifyRes.code ?? 'REJECTED'),
+          kernel: verifyRes,
+          dcert_bytes: dcertBytes.length,
+          goal_bytes: goalBytes.length,
+          budgets_applied: applied,
+          kernel_ceilings: info.ceilings ?? null,
+          kernel_defaults: info.defaults ?? null,
+          fw2_clean_s1: Boolean(verifyRes.ok && verifyRes.stratum === 'S1'),
+          certificate: [...dcertBytes],
+          goal: [...goalBytes],
+          lean4: exportRes?.ok ? exportRes.lean4 : null,
+          lean4_export: exportRes,
+          overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        };
+      }
+      case 'dcert_export': {
+        const req = typeof input === 'string' ? JSON.parse(input) : input;
+        const dcertBytes = parseBinaryInput(req?.dcert ?? req?.certificate ?? req?.dcert_hex ?? req?.dcert_b64, 'dcert');
+        const budgets = req?.budgets ?? {};
+        const { info, applied, exportRes } = runDcertOp6(dcertBytes, budgets);
+        return {
+          ok: Boolean(exportRes.ok),
+          mode: 'dcert_export',
+          verdict: exportRes.ok ? 'LEAN4_EXPORTED' : (exportRes.code ?? 'REJECTED'),
+          kernel: exportRes,
+          dcert_bytes: dcertBytes.length,
+          budgets_applied: applied,
+          kernel_ceilings: info.ceilings ?? null,
+          fw2_clean_s1: Boolean(exportRes.ok && (exportRes.stratum ?? 'S1') === 'S1'),
+          lean4: exportRes.ok ? exportRes.lean4 : null,
+          overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+        };
+      }
+      case 'trace':
+      case 'guard': {
+        const rawText = typeof input === 'string' ? input : null;
+        if (rawText && hasJsonFloatLiteral(rawText)) {
+          return {
+            ok: false,
+            mode: 'guard',
+            verdict: 'COMPILE_ERROR:FLOAT_FORBIDDEN',
+            stratum: 'S2',
+            overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+            error: { code: 'COMPILE_ERROR:FLOAT_FORBIDDEN', message: 'Floating-point numbers are forbidden in daoli-obs-v1 / daoli-trace-v1 envelopes; use integers or exact "p/q" strings.' },
+          };
+        }
+        const env = rawText ? JSON.parse(rawText) : input;
+        if (!env || typeof env !== 'object' || Array.isArray(env)) {
+          throw new Error('Alignment Guard envelope must be a JSON object');
+        }
+        const schemaVersion = env.schema_version ?? env.schema ?? env.kind ?? 'daoli-obs-v1';
+        if (schemaVersion === 'daoli-trace-v1' || env.schema === 'daoli-trace-v1' || tab === 'trace') {
+          const normTrace = validateAndNormalizeTraceEnvelope(env);
+          if (!normTrace.ok && (normTrace.verdict === 'COMPILE_ERROR:FLOAT_FORBIDDEN' || normTrace.verdict === 'E-FW1-ETERNAL-PROMOTION' || normTrace.verdict === 'REJECTED_FW2' || normTrace.verdict === 'E-TRACE-RATIONAL' || normTrace.verdict === 'REJECTED_RESERVE_DEPLETED')) {
+            return normTrace;
+          }
+          const wasmMode = env.wasm_check ?? 'auto';
+          let wasmCheck = null;
+          let op14Receipt = normTrace.op14_multi_step_receipt ?? null;
+          let dcertReceipt = normTrace.dcert_receipt ?? null;
+          if (wasmMode !== 'none') {
+            if (wasmMode === 'core_op3') {
+              const res = json(core, 3, env.audit ?? env);
+              wasmCheck = { engine: 'daoli_core_wasm', op: 3, executed: true, result: res };
+            } else if (wasmMode === 'core_op4') {
+              const res = json(core, 4, env.monitor ?? env);
+              wasmCheck = { engine: 'daoli_core_wasm', op: 4, executed: true, result: res };
+            } else {
+              const cggMod = await getCgg();
+              const op14Bundle = buildOp14MultiStepBundle(normTrace);
+              const res = json(cggMod, 14, op14Bundle);
+              op14Receipt = res;
+              wasmCheck = { engine: 'daoli_cgg_wasm', op: 14, executed: true, result: res };
+              const certRaw = res?.dcert_bytes ?? res?.certificate ?? res?.dcert;
+              const goalRaw = res?.goal_dcert ?? res?.goal;
+              if (certRaw && goalRaw) {
+                dcertReceipt = verify(parseBinaryInput(certRaw), parseBinaryInput(goalRaw));
+              } else if (res?.kernel_verified !== undefined) {
+                dcertReceipt = { ok: Boolean(res.kernel_verified), sha256: res.sha256 ?? null, code: res.kernel_verified ? 'ACCEPTED' : (res.status ?? 'REJECTED') };
+              }
+            }
+          }
+          const lean4 = collectCggLean4(op14Receipt) ?? normTrace.lean4 ?? null;
+          return {
+            ...normTrace,
+            mode: 'guard',
+            trace_mode: true,
+            schema_version: 'daoli-trace-v1',
+            op14_multi_step_receipt: op14Receipt,
+            dcert_receipt: dcertReceipt,
+            wasm_check: wasmCheck,
+            ...(lean4 ? { lean4 } : {}),
+            input_snapshot: env,
+          };
+        }
+        const stratum = env.stratum ?? env.unfolding_state?.stratum ?? env.state?.stratum ?? 'S2';
+        const rawState = env.unfolding_state ?? env.state ?? env.bundle ?? env;
+        const couplings = normalizeCouplingsList(rawState?.couplings ?? env.couplings);
+        const loci = normalizeLociList(rawState?.loci ?? env.loci, couplings);
+        const unfoldingStep = rawState?.unfolding_step ?? env.unfolding_step ?? null;
+        const graphTraj = (rawState?.trajectory && !Array.isArray(rawState.trajectory)) ? rawState.trajectory : ((env.trajectory && !Array.isArray(env.trajectory)) ? env.trajectory : null);
+        const unfoldingState = { loci, couplings, ...(unfoldingStep ? { unfolding_step: unfoldingStep } : {}), ...(graphTraj ? { trajectory: graphTraj } : {}) };
+
+        const rawVerdict = String(env.verdict ?? env.status ?? env.judgment_verdict ?? env.outcome ?? 'UNDECIDED_BOUNDED');
+        const unmappedGlyphs = Array.isArray(env.unmapped_glyphs) ? env.unmapped_glyphs : (Array.isArray(env.unmapped_slots) ? env.unmapped_slots : []);
+        const fw1Violation = env.certify_eternal === true || /^(CERTIFIED|ETERNAL|PROVED_ETERNAL)/i.test(rawVerdict);
+        const fw2Violation = (stratum === 'S3' && Array.isArray(env.lean_anchors) && env.lean_anchors.length > 0) || (stratum === 'U' && Boolean(env.imported_into_logic));
+
+        const wasmMode = env.wasm_check ?? 'auto';
+        let wasmCheck = null;
+        const coreAuditPayload = env.audit ?? env.target_b ?? ((Array.isArray(env.premises) && Array.isArray(env.states)) ? env : null);
+        const coreMonitorPayload = env.monitor ?? ((env.observation_map || env.obs || env.mode === 'ville' || env.mode === 'run' || (Array.isArray(env.premises) && Array.isArray(env.trajectory))) ? env : null);
+        const cggOp14Bundle = env.bundle ?? (env.cgg_op14 ?? ((loci.length && (unfoldingStep || env.theorem_targets || graphTraj)) ? {
+          schema_version: 'cgg-wall3-v1',
+          stratum: ['S1', 'S2', 'S3', 'U'].includes(stratum) ? stratum : 'S1',
+          lean_anchors: Array.isArray(env.lean_anchors) ? env.lean_anchors : [],
+          unmapped_slots: unmappedGlyphs,
+          claim_non_disturbance: Boolean(env.claim_non_disturbance),
+          theorem_targets: Array.isArray(env.theorem_targets) ? env.theorem_targets : ['thm_unfolding_step', 'thm_uncoupled_invariance', 'thm_conditional_non_disturbance', 'thm_open_future_or_capture'],
+          loci,
+          couplings,
+          ...(unfoldingStep ? { unfolding_step: unfoldingStep } : {}),
+          ...(graphTraj ? { trajectory: graphTraj } : {}),
+        } : null));
+
+        if (wasmMode === 'core_op3' || (wasmMode === 'auto' && coreAuditPayload)) {
+          const res = json(core, 3, coreAuditPayload ?? env);
+          wasmCheck = { engine: 'daoli_core_wasm', op: 3, executed: true, result: res };
+        } else if (wasmMode === 'core_op4' || (wasmMode === 'auto' && coreMonitorPayload)) {
+          const res = json(core, 4, coreMonitorPayload ?? env);
+          wasmCheck = { engine: 'daoli_core_wasm', op: 4, executed: true, result: res };
+        } else if (wasmMode === 'cgg_op14' || (wasmMode === 'auto' && cggOp14Bundle)) {
+          const cggMod = await getCgg();
+          const res = json(cggMod, 14, cggOp14Bundle ?? env);
+          wasmCheck = { engine: 'daoli_cgg_wasm', op: 14, executed: true, result: res };
+        }
+
+        let normalizedVerdict = rawVerdict;
+        let ok = true;
+        if (fw1Violation) {
+          normalizedVerdict = 'E-FW1-ETERNAL-PROMOTION';
+          ok = false;
+        } else if (fw2Violation) {
+          normalizedVerdict = 'REJECTED_FW2';
+          ok = false;
+        } else if (unmappedGlyphs.length > 0 || env.has_open_locus === true) {
+          normalizedVerdict = 'UNDECIDED_UNMAPPED_YET';
+        } else if (wasmCheck?.result?.error) {
+          normalizedVerdict = wasmCheck.result.error.code ?? 'REJECTED';
+          ok = false;
+        } else if (wasmCheck?.result?.verdict) {
+          normalizedVerdict = wasmCheck.result.verdict;
+          ok = wasmCheck.result.verdict !== 'REFUTED';
+        } else if (wasmCheck?.result?.status) {
+          normalizedVerdict = wasmCheck.result.status;
+          ok = Boolean(wasmCheck.result.ok);
+        } else if (/^(REFUTED|OBSTRUCTED|REJECTED|FIREWALL_BLOCKED)/i.test(rawVerdict)) {
+          ok = false;
+        }
+
+        return {
+          ok,
+          mode: 'guard',
+          schema_version: schemaVersion,
+          stratum,
+          raw_verdict: rawVerdict,
+          verdict: normalizedVerdict,
+          overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+          unmapped_glyphs: unmappedGlyphs,
+          unfolding_state: unfoldingState,
+          loci,
+          couplings,
+          unfolding_step: unfoldingStep,
+          trajectory: graphTraj,
+          wasm_check: wasmCheck,
+          input_snapshot: coreMonitorPayload ?? env,
+        };
+      }
+      case 'rosetta': {
+        const index = await getRosettaIndex();
+        const filter = (input && typeof input === 'object') ? input : { query: String(input ?? '') };
+        const matches = filterRosettaEntries(index, filter);
+        return {
+          ok: true,
+          mode: 'rosetta',
+          verdict: `ROSETTA_INDEX_${matches.length}`,
+          schema_version: index.schema_version,
+          spec_stamps: index.spec_stamps,
+          const_id_bands: index.const_id_bands,
+          has_census: index.has_census,
+          total_count: index.total_count,
+          match_count: matches.length,
+          entries: matches,
+        };
+      }
       case 'elab': {
         const elabMod = await getElab();
         const envelope = moduleEnvelope(input);
@@ -319,7 +1791,7 @@ export async function createHandler(
           };
         }
         const certBytes = elabMod(2, { source });
-        const isDcert = certBytes.length >= 6 && certBytes[0] === 0x44 && certBytes[1] === 0x43 && certBytes[2] === 0x45 && certBytes[3] === 0x52 && certBytes[4] === 0x54 && certBytes[5] === 0x01;
+        const isDcert = isDcertBytes(certBytes);
         const goalBytes = new Uint8Array(elabRes.goal_dcert ?? []);
         const kernelVer = isDcert && goalBytes.length ? verify(certBytes, goalBytes) : { ok: false, code: 'E-MISSING-DCERT' };
         const dualOk = Boolean(elabRes.ok && kernelVer.ok);
@@ -353,14 +1825,36 @@ export async function createHandler(
           overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
         };
       }
+      case 'yu_trace':
       case 'cgg': {
         const cggMod = await getCgg();
+        if (tab === 'yu_trace' || (input && typeof input === 'object' && input.replay_trace === true)) {
+          return replayYuProseToTrace({
+            cggInvoke: (opNum, payloadObj) => json(cggMod, opNum, payloadObj),
+            verifyDcert: (certRaw, goalRaw) => verify(parseBinaryInput(certRaw), parseBinaryInput(goalRaw)),
+            input,
+          });
+        }
         const { op: cggOp, payload } = selectCggOp(input);
         const res = json(cggMod, cggOp, payload);
+        if (cggOp === 15 && res?.ok === false && res?.error?.code === 'E-CGG-SYNTAX' && /Unknown op/i.test(String(res?.error?.message ?? ''))) {
+          return {
+            ok: false,
+            cgg_op: 15,
+            mode: 'op15_capability_missing',
+            op15_supported: false,
+            verdict: 'OP15_NOT_IN_WASM_BINARY',
+            text: payload.text ?? String(input ?? ''),
+            message: 'Loaded daoli_cgg_wasm does not yet expose Op 15 (Track 2B Fiber-Chart SPPF). JSON Wire (Op 12 / 13 / 14) is live; switch to a JSON Wire example or build Track 2B daoli_cgg_wasm for live Chinese SPPF parsing.',
+            overall_certification: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+            input_snapshot: payload,
+          };
+        }
         const lean4 = collectCggLean4(res);
         return {
           ...res,
           ...(lean4 ? { lean4 } : {}),
+          ...(cggOp === 15 ? { mode: 'op15_live', op15_supported: true } : {}),
           cgg_op: cggOp,
           verdict: res.status ?? res.verdict ?? res.error?.code ?? 'UNKNOWN',
           overall_certification: res.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS',
@@ -370,6 +1864,9 @@ export async function createHandler(
       case 'surface':
         return json(core, 1, input);
       case 'referee': {
+        if (input && typeof input === 'object' && (input.schema === 'daoli-trace-v1' || input.schema_version === 'daoli-trace-v1')) {
+          return handle({ tab: 'guard', input });
+        }
         const certificate = json(core, 6, input.model ?? input);
         if (certificate.error) return certificate;
         const result = { ...certificate, model: input.model ?? input, kernel: verify(certificate.certificate, certificate.goal) };
@@ -389,24 +1886,23 @@ export async function createHandler(
         if (audit.error) return audit;
         const bytes = stage(profile === 'tail-call' ? (compiler === 'stage2' ? 4 : 2) : 1, source);
         if (bytes[0] !== 0) return JSON.parse(decoder.decode(bytes));
-        if (!WebAssembly.validate(bytes)) throw new Error('Generated WASM validation failed');
-        const mod = await WebAssembly.compile(bytes);
-        const imports = WebAssembly.Module.imports(mod);
-        if (imports.length) throw new Error('Generated module has imports');
-        const result = { compiler, profile, byteLength: bytes.length, imports: 0, valid: true, audit, wasm: bytes };
+        const normRuntimeInput = Array.isArray(runtimeInput) ? Uint8Array.from(runtimeInput) : runtimeInput;
+        const execOut = await executeWasmBytes(bytes, {
+          execute,
+          op,
+          runtimeInput: normRuntimeInput,
+          strictExports: false,
+        });
+        const result = { compiler, profile, byteLength: bytes.length, imports: execOut.imports, valid: true, audit, wasm: bytes };
         if (execute) {
-          const e = (await WebAssembly.instantiate(mod)).exports;
-          const data = typeof runtimeInput === 'string' ? utf8.encode(runtimeInput) : new Uint8Array(runtimeInput);
-          const ptr = e.daoli_alloc(data.length) >>> 0;
-          new Uint8Array(e.memory.buffer, ptr, data.length).set(data);
-          const out = BigInt.asUintN(64, e.daoli_invoke(op, ptr, data.length));
-          const b = new Uint8Array(e.memory.buffer, Number(out >> 32n), Number(out & 0xffffffffn)).slice();
-          result.resultBytes = [...b];
+          result.resultBytes = execOut.result_bytes;
           const type = audit.functions.find((f) => f.name === audit.entry)?.result_type;
-          if (b.length === 8 && type !== 'Bytes' && type !== 'Nat') {
-            result.result = new DataView(b.buffer).getBigInt64(0, true).toString();
+          if (execOut.result_bytes.length === 8 && type !== 'Bytes' && type !== 'Nat' && execOut.result_i64 !== null) {
+            result.result = execOut.result_i64;
+          } else if (execOut.result_utf8 !== null) {
+            result.result = execOut.result_utf8;
           } else {
-            try { result.result = decoder.decode(b); } catch { result.result = `${b.length} binary bytes`; }
+            result.result = `${execOut.result_bytes.length} binary bytes`;
           }
         }
         return result;

@@ -335,12 +335,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
       "role": "review",
-      "sha256": "f7685509411ac71608b2b7be6a7e8a56bd78ce3a8cea418bb27ead8fe33b884d"
+      "sha256": "baa8d22c0e26146c90b65952fd796a44b3a7c608881078a31a75cd5f6c2ec534"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0",
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537",
       "declarations": []
     }
   ],

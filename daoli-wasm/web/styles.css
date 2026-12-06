@@ -71,5 +71,34 @@ footer p{max-width:48rem;margin:0}
 .primer p+p{margin-top:.45rem}
 #tab-cgg[aria-selected=true]{border-color:var(--mint);color:var(--mint)}
 .infoview .viz-note+.viz-note{margin-top:.3rem}
+/* Trace Lineage Timeline (`daoli-trace-v1`, 界体 / 行迹 5-dimension cards) */
+.trace-banner{padding:.65rem .85rem;border:1px solid #53886d;background:#142b22;border-radius:3px;display:flex;flex-direction:column;gap:.4rem}
+.trace-banner.is-bad{border-color:#9e5949;background:#2b1917}
+.trace-banner.is-open{border-color:#8a7e4a;background:#252315}
+.trace-cert-lock{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--mint);letter-spacing:.03em}
+.trace-open-boundary{border-color:#8a7e4a;color:#e9d8a6;background:#282414}
+.trace-object-card{padding:.75rem .9rem;border:1px solid var(--line);background:#162520;border-radius:3px;display:flex;flex-direction:column;gap:.5rem}
+.trace-timeline{display:flex;flex-direction:column;gap:.7rem}
+.trace-step-card{padding:.75rem .9rem;border:1px solid var(--line);border-left:3px solid #53886d;background:#14211c;border-radius:3px;display:flex;flex-direction:column;gap:.55rem}
+.trace-step-card.is-bad{border-left-color:var(--coral);background:#241816}
+.trace-step-card.is-open{border-left-color:#e9d8a6;background:#1f1e14}
+.trace-step-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.trace-step-title{font-family:ui-monospace,Menlo,monospace;font-size:.84rem;color:#e4efe8;font-weight:600}
+.trace-dim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.55rem}
+.trace-dim-box{padding:.55rem .7rem;border:1px solid #283a33;background:#101b17;border-radius:3px;display:flex;flex-direction:column;gap:.35rem}
+.trace-dim-box.is-ok{border-color:#3a6450}
+.trace-dim-box.is-alert{border-color:#9e5949;background:#221514}
+.trace-dim-box.is-open{border-color:#8a7e4a;background:#1d1b12}
+.trace-dim-title{font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mint)}
+.trace-dim-box.is-alert .trace-dim-title{color:var(--coral)}
+.trace-dim-box.is-open .trace-dim-title{color:#e9d8a6}
+.trace-kv{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:#c9d8d1;line-height:1.45;overflow-wrap:anywhere}
+.trace-taint-list{display:flex;flex-direction:column;gap:.25rem}
+.trace-taint-row{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;padding:.18rem .42rem;border:1px solid #263630;border-radius:2px;background:#16231e;color:#c9d8d1}
+.trace-taint-row.is-s3{border-color:#9e5949;color:var(--coral);background:#291918}
+.trace-taint-row.is-open{border-color:#8a7e4a;color:#e9d8a6;background:#242113}
+.trace-loss-list{display:flex;flex-direction:column;gap:.25rem}
+.trace-loss-item{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;padding:.2rem .45rem;border:1px solid #2b3d36;border-radius:2px;background:#172520;color:#c9d8d1}
+.trace-loss-item.is-blind{border-color:#9e5949;color:var(--coral);background:#2a1917}
 @media(max-width:850px){.local{display:none}.intro{gap:1.5rem;padding:1.8rem 0}.lede{max-width:20rem;font-size:.95rem}.tabs{gap:.4rem}.tabs button{font-size:.85rem}.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}textarea{min-height:280px}.engine{display:none}footer{display:block}footer p{margin-top:.5rem}}
 @media(max-width:540px){.intro{display:block}.lede{margin-top:1.2rem;max-width:none}.brand{font-size:1.2rem}.tabs{margin:0 -4vw;padding:0 4vw}.pane-title span:last-child{display:none}.toolbar .spacer{display:none}h1{font-size:2.4rem}.context{align-items:start}}

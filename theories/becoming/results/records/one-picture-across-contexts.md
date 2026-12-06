@@ -32,8 +32,8 @@
 
 - The one-point example shows that omitting sharpness invalidates the general guarantee. Sharpness is a sufficient premise together with normalization and the marginal conditions. Witness: `LayerJoins.GlobalTables.sharp_needed`.
 - Even full support leaves the probability constraints to check. The noisy triangle has supported assignments and admits no global distribution. Witness: `LayerJoins.GlobalTables.noisy_triangle`.
-- **Counterexample:** On one point, Specker’s three pair tables can each give opposite Boolean answers with certainty and still give a fair marginal for every box. Every complete assignment agrees on some pair. Thus dropping sharpness from the finite classical theorem makes its conclusion fail. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean)
-- **Counterexample:** For three Boolean boxes, a global table forces the three pairwise agreement probabilities to sum to at least one. Give each equal pair entry weight 1/10 and each unequal entry 2/5. Every entry has positive weight, but the three agreement probabilities sum to 3/5, ruling out a global table. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean)
+- **Counterexample:** On one point, Specker’s three pair tables can each give opposite Boolean answers with certainty and still give a fair marginal for every box. Every complete assignment agrees on some pair. Thus dropping sharpness from the finite classical theorem makes its conclusion fail. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean)
+- **Counterexample:** For three Boolean boxes, a global table forces the three pairwise agreement probabilities to sum to at least one. Give each equal pair entry weight 1/10 and each unequal entry 2/5. Every entry has positive weight, but the three agreement probabilities sum to 3/5, ruling out a global table. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean)
 
 **Standard boundaries:** No ethical premise is used. The core declarations use no Lean axiom; the periphery declarations cited use only Lean's standard axioms (propext, Quot.sound, Classical.choice), as their receipts report. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
 
@@ -42,7 +42,7 @@
 
 The module checker compiles the Lean source and audits declaration axioms. An independent AI reader examined the earlier draft. The final module generalizes the agreement bound to every global table on the three openings.
 
-Canonical source: [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean)
+Canonical source: [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -66,9 +66,7 @@ The rankings result is a separate calculation on six strict orders. Interpreting
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean) | — |
-| integration | [check_global_tables.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_global_tables.py) | — |
-| receipt | [global-tables-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json) | — |
+| integration | [check_quantum_operator_layer.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py) | — |
 | review | [README.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md) | — |
 | provenance | [2026-12-01-no-single-picture-and-contexts.md](../../../../sources/15-codex-theory-conversations/2026-12-01-no-single-picture-and-contexts.md) | — |
 | proof | [GlobalTables.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean) | `LayerJoins.GlobalTables.hasGlobalTable_of_sharp`, `LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal`, `LayerJoins.GlobalTables.sharp_needed`, `LayerJoins.GlobalTables.triangle_agreement_bound`, `LayerJoins.GlobalTables.noisy_triangle`, `LayerJoins.GlobalTables.rankings_mixture_iff`, `LayerJoins.GlobalTables.rankings_weights_reproduce`, `LayerJoins.GlobalTables.rankings_nine_tenths` |

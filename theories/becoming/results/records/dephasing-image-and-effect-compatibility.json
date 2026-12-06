@@ -81,7 +81,7 @@
   "correspondence": {
     "en": "Our reading is that a classical description can depend on which preparations and readings are coupled inside one quantum model. The two distances and the visibility threshold quantify different ways in which this dependence comes in degrees. For an actual recording device, changes in basis populations or a different residual distance for matched diagonals would count against the specified dephasing channel."
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/Dephasing.lean",
   "aliases": [
     "LayerJoins.pinch_range",
     "LayerJoins.pinched_effects_joint",
@@ -117,68 +117,9 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "role": "proof",
-      "sha256": "d0853b1729d79e6b90f15b6b34ec77567cf93b87011cf67840ed58cf06315a20",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dephasing.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "b8c6aa9e0b84770d64bb0f8924e8e82a8b89ad2e328f24f69729189389de234d"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
-      "role": "receipt",
-      "sha256": "ec4064c5899021a2fca67f6ba72b31e209e527602f8f8887f4265c3cdb268b63"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "role": "proof",
-      "sha256": "b1c9fb00a9b2a502b3c275b226148a4f78a83525e08af5b4e1494811dc6646a4",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pauli_compatibility.py",
-      "role": "integration",
-      "sha256": "33d4106280c75e376554d0b6b29a1fd0abbf57f9695d100ba90199c5c4b20aa5"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
-      "role": "receipt",
-      "sha256": "dfa5f906bd3eb454a6ce10b9ca08b3fbc4d3bac9491774c04b161eb75ecff7f7"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "role": "proof",
-      "sha256": "791435902b72c72b161489b2f78f8d0452aa15aff109b562463d1c940601014a",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
-      "role": "integration",
-      "sha256": "2f530ce876b3bd319b64e3688f4ae8c39d71f72cfe0c3d1ad4b1faba40c51467"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "role": "receipt",
-      "sha256": "56d1de99ac544ef8b01b902eb0f910b2a86aaeba10513e9bd6e12e10219b35f6"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "role": "proof",
-      "sha256": "e2aa128825802193f7ad92f970febe23c38eb005cc0fa3d23c332c1800928ca9",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
-      "role": "integration",
-      "sha256": "f90e35abcd493a96e66e4f84005c53fc4202ca7753c04885dd3566721a4b99cc"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "role": "receipt",
-      "sha256": "e50c85dca5d3147bc1de6d162e18816fad98f1a81485f8d58a66393a585cc127"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/classical-from-quantum-2026-12-01/BRIEF-BUILD.md",
@@ -242,38 +183,10 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dephasing-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.Dephasing",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pauli-compatibility-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.PauliCompatibility",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.SharpCompatibility",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.ClassicalFamilies",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/ClassicalFamilies.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",

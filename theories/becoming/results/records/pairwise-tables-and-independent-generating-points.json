@@ -150,49 +150,49 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean",
       "detail": {
         "en": "The cone over four corners of a square in three dimensions, with unit the third coordinate, is a base-norm space with exposed, linearly dependent generating points; its two coordinate effects have no joint table. (LayerJoins.square_coordinates_incompatible)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean",
       "detail": {
         "en": "Two points with their midpoint: every pair of effects has a table and the three points are dependent; the midpoint is a redundant generating point. (LayerJoins.exposed_premise_needed)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/PairwiseTables.lean",
       "detail": {
         "en": "One zero point: it is exposed and every pair of effects has the zero table, no functional is one at it, and it is not linearly independent. (LayerJoins.unit_premise_needed)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean",
       "detail": {
         "en": "The quadrant of the plane with unit the first coordinate: its cone is finitely generated, every pair of its effects has a joint table, and no linear equivalence carries its cone and unit onto a finite classical model. (LayerJoins.strictUnit_needed)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean",
       "detail": {
         "en": "The cone over the square has a finitely generated cone and a unit positive at every nonzero positive element, and is carried onto no finite classical model. (LayerJoins.square_not_classical_equiv)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
       "detail": {
         "en": "The open quadrant of the plane with the origin, unit the sum of coordinates: its states are bounded, every pair of its effects has a joint table, its cone is not its own double dual, and it is carried onto no finite classical model. (LayerJoins.dualClosed_needed)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
       "detail": {
         "en": "The closed quadrant with unit the first coordinate: its cone is its own double dual, its states are not bounded, every pair of its effects has a joint table, and it is carried onto no finite classical model. (LayerJoins.boundedStates_needed)"
       }
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/DiscCone.lean",
       "detail": {
         "en": "On the cone over a disc the effects with forms half the sum of the third and first coordinates, and half the sum of the third and second, have no joint table. (LayerJoins.disc_coordinates_incompatible)"
       }
@@ -212,7 +212,7 @@
   "correspondence": {
     "en": "Plávala (2016) proves, for compact convex state spaces in finite dimension, that all measurements are compatible exactly where the state space is a simplex; cited from recollection, with no source read in the repository. Read geometrically, linearly independent points of unit one span a simplex of states, and the square is the state space of two two-outcome measurements; neither reading is used in a proof. The proof uses no separation theorem: a positive functional with a maximal zero set, the forcing of a table where an effect is zero or one, and induction on the number of points. The Farkas alternative is proved for finite families by its own induction on the number of points, the library having it for closed cones. The form with no finite generation goes by induction on dimension through an extreme positive functional, found by the Krein–Milman theorem on a compact base in coordinates; the spaces carry no topology of their own."
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean",
   "aliases": [
     "OperationalSpace.Cones.all_pairs_joint_iff_linearIndependent",
     "OperationalSpace.Cones.allPairsAt_iff_linearIndependent",
@@ -244,137 +244,19 @@
   "related": [],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "role": "proof",
-      "sha256": "7eb9db5c14fdea3c07450a48a286e91f34c253388229f58f48261fb48d20d5ee",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "role": "proof",
-      "sha256": "0c16f3d8a1e1a204c2e96b5bfc6384a15ef6849ab7b30674ba186804341922a9",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "role": "proof",
-      "sha256": "dc845136d8bc688e30ada516971aadfb8f90a521adf5eaa51a1e3843d2d68cf2",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "role": "proof",
-      "sha256": "0278909393f96b16635aab9896360a447ccbcf63f1762ff137b64b985c9c9d7d",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "role": "proof",
-      "sha256": "15162244179ae704773cb3b1fb420e180842bcb73718c8d10a02b925a50f141c",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "role": "proof",
-      "sha256": "37b4c638c615cf2525bb3627316b5b7a0fc196f5a9e62afc3eaa9b303b815668",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "role": "proof",
-      "sha256": "f786dbcb5bdc7d2ab7852d728850b511b5b29b9ea60b46fe867b6bd21529a2c4",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "role": "proof",
-      "sha256": "f51456a73836e9a5458321993ccb30d0ad59a9fa640d3b2a858c1b1e4b7ad33c",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py",
       "role": "integration",
-      "sha256": "29bc878a498be1bdb584ae6c75a8f1d461edc1d2d486c140651229e03815fb1f"
+      "sha256": "e74344939235b2af17d49eef58c75f6e2e57cda168ede445262cb14441f9a754"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "8ca4cc1faab6f8234d5de877c0c3b13fd2c27f3c5ef418d99dfabfd1bc0dd0a2"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py",
-      "role": "integration",
-      "sha256": "81e79237887f4dd4e6f6b23b45c1dab1a0fed7e6f9ac6cf5a7e6d93c4cdb443b"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finitely_generated_cones.py",
-      "role": "integration",
-      "sha256": "ec5b032849bfa9bff50aa73485abe729dc929a3e2e3da5474bd03cabb08395ca"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py",
-      "role": "integration",
-      "sha256": "b630ef3ac68b9d378ddf0957b58ac4a509254f65f17273f26aed351284e535a9"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py",
-      "role": "integration",
-      "sha256": "d6050bb63930399fef1cd9cef996e59c15516fd5fd6067209d09cc66d2c0090f"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py",
-      "role": "integration",
-      "sha256": "393f816a95b5ad049faff6286176bd05729095bf54a5cc9cfe763eb078298492"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py",
-      "role": "integration",
-      "sha256": "0683e2dfe6fba877dce292fadee39908200bff2eb8b52e6a44bfe29e57e6ccff"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
-      "role": "receipt",
-      "sha256": "f7ae8b2918764cf96cb47ed336c8b8cc2e8a34f587f86dc5ba707e0e73baafce"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
-      "role": "receipt",
-      "sha256": "610345daf5350c5bb9ba57aceb31f0b1257965f0bd8147e5634e949122c32ad3"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
-      "role": "receipt",
-      "sha256": "11b93c596d9a446424c323f42db36d6b0ec2a58d87c8d53b2dd45af1e3f4211c"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
-      "role": "receipt",
-      "sha256": "26559f2b532bf376d2455a5c15c6a2e2d60b8846aae2161942f2c889d97e045d"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
-      "role": "receipt",
-      "sha256": "8f4a869c633e1fa50a5e19fbe872867c31b34e278892e5804628fd7ac8cd4af4"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
-      "role": "receipt",
-      "sha256": "6ebfff286cd1afeb933307c7e6af0a6a01ffacf8fc1a0a7bdd1280345c9ad11e"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
-      "role": "receipt",
-      "sha256": "7fda35577f7a0b3bd5652f648007d96153fabb06546bcf9321dc483a6ca966c6"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
-      "role": "receipt",
-      "sha256": "33d20f6a45f30d759e95878939059d0e308e69c395187d9771be34f1a40108e3"
+      "sha256": "eb9642ed32bcf43f34590cf28500ae13d94fd212acfbb06319d92cc0d2978bd7"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",
       "role": "review",
-      "sha256": "f73d0c861813e4454bf72e3147a2b98c2d7f6576da4d033ef459816150e619aa"
+      "sha256": "e99f822ec917ce9781e0e2841450e1fe140e70c24ef8a5355c94e17d8aa52a89"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-30-prove-the-general-base-norm-statement.md",
@@ -512,66 +394,10 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.PairwiseTables",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.GeneratedCones",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.FiniteSeparation",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.FinitelyGeneratedCones",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.DualClosed",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.ClosedCones",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.DiscCone",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
-      "sha256_pointer": "/source_sha256/LayerJoins.QuantumCone",
-      "success_pointer": "/status",
-      "success_value": "passed"
-    },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/ClosedCones.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",

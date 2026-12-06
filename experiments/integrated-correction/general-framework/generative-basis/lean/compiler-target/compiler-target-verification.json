@@ -4,21 +4,27 @@
   "bridge_module": "CompilerTarget",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T125106.459836Z",
-  "verified_utc": "2026-12-05T12:51:06Z",
+  "utc": "20261206T180549.512162Z",
+  "verified_utc": "2026-12-06T18:05:49Z",
   "status": "passed",
   "scope": "Isolated 3-layer CompilerTarget verification across CompilerTarget (0-axiom Init-only relational kernel facade, polymorphic coupledPairScale, and 20 1:1 Daoli.EN.Target ASCII mirrors), CompilerTarget.Way (0-axiom SeeingTheWay adapter), CompilerTarget.Periphery (Std3 Mathlib bridge), and isolated DaoliDSL provenance/Firewall-2 syntax layer. What is not proved: empirical premise recognition on real-world or finite logs (PremiseRecognition, Rule 2 correspondence is not checked), unbounded non-finite refutation beyond Target B bounds, normative Stratum-3 commitments (ParamIndep / not_entails), and Mathlib periphery theorems outside CompilerTarget.Periphery.",
   "source_paths": {
     "CompilerTarget": "compiler-target/CompilerTarget.lean",
     "CompilerTarget.Way": "compiler-target/CompilerTarget/Way.lean",
     "CompilerTarget.Periphery": "compiler-target/CompilerTarget/Periphery.lean",
+    "DaoliDSL.Notation": "compiler-target/DaoliDSL/Notation.lean",
+    "DaoliDSL.Glyphs": "compiler-target/DaoliDSL/Glyphs.lean",
+    "DaoliDSL.Object": "compiler-target/DaoliDSL/Object.lean",
     "DaoliDSL": "compiler-target/DaoliDSL.lean"
   },
   "source_sha256": {
     "CompilerTarget": "3d2ff1a0f6e6fffbc8153c23dcf0620690e8e7a07f82db59143ec160e85fd4bb",
     "CompilerTarget.Way": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
     "CompilerTarget.Periphery": "4dc20d65c843d50380a00648a5fe8e2ecfae84511e497be0b0987d10e5d7297a",
-    "DaoliDSL": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f"
+    "DaoliDSL.Notation": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
+    "DaoliDSL.Glyphs": "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8",
+    "DaoliDSL.Object": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
+    "DaoliDSL": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619"
   },
   "modules": {
     "CompilerTarget": {
@@ -3277,6 +3283,7 @@
         "Becoming.ContingentPlans",
         "Becoming.Continuation",
         "Becoming.ContinuedClasses",
+        "Becoming.Continuity",
         "Becoming.ControlKernel",
         "Becoming.Copying",
         "Becoming.CoreHelpers",
@@ -3317,6 +3324,7 @@
         "Becoming.Frontier",
         "Becoming.FrontierWorlds",
         "Becoming.Gain",
+        "Becoming.GaleNetwork",
         "Becoming.Gated",
         "Becoming.Grammar",
         "Becoming.GrammarLaws",
@@ -9139,6 +9147,5404 @@
       "source_sha256": "4dc20d65c843d50380a00648a5fe8e2ecfae84511e497be0b0987d10e5d7297a",
       "olean_sha256": "28c26b0fb43a31765f9dd5ab6fe2413e07b594c1d5cfc52e6b1148c51047ede6"
     },
+    "DaoliDSL.Notation": {
+      "closure": [
+        "Init",
+        "Init.BinderNameHint",
+        "Init.BinderPredicates",
+        "Init.ByCases",
+        "Init.CbvSimproc",
+        "Init.Classical",
+        "Init.Coe",
+        "Init.Control",
+        "Init.Control.Basic",
+        "Init.Control.Do",
+        "Init.Control.EState",
+        "Init.Control.Except",
+        "Init.Control.ExceptCps",
+        "Init.Control.Id",
+        "Init.Control.Lawful",
+        "Init.Control.Lawful.Basic",
+        "Init.Control.Lawful.Instances",
+        "Init.Control.Lawful.Lemmas",
+        "Init.Control.Lawful.MonadAttach",
+        "Init.Control.Lawful.MonadAttach.Instances",
+        "Init.Control.Lawful.MonadAttach.Lemmas",
+        "Init.Control.Lawful.MonadLift",
+        "Init.Control.Lawful.MonadLift.Basic",
+        "Init.Control.Lawful.MonadLift.Instances",
+        "Init.Control.Lawful.MonadLift.Lemmas",
+        "Init.Control.MonadAttach",
+        "Init.Control.Option",
+        "Init.Control.Reader",
+        "Init.Control.State",
+        "Init.Control.StateCps",
+        "Init.Control.StateRef",
+        "Init.Conv",
+        "Init.Core",
+        "Init.Data",
+        "Init.Data.AC",
+        "Init.Data.Array",
+        "Init.Data.Array.Attach",
+        "Init.Data.Array.Basic",
+        "Init.Data.Array.BasicAux",
+        "Init.Data.Array.BinSearch",
+        "Init.Data.Array.Bootstrap",
+        "Init.Data.Array.Count",
+        "Init.Data.Array.DecidableEq",
+        "Init.Data.Array.Erase",
+        "Init.Data.Array.Extract",
+        "Init.Data.Array.FinRange",
+        "Init.Data.Array.Find",
+        "Init.Data.Array.GetLit",
+        "Init.Data.Array.InsertIdx",
+        "Init.Data.Array.InsertionSort",
+        "Init.Data.Array.Int",
+        "Init.Data.Array.Lemmas",
+        "Init.Data.Array.Lex",
+        "Init.Data.Array.Lex.Basic",
+        "Init.Data.Array.Lex.Lemmas",
+        "Init.Data.Array.MapIdx",
+        "Init.Data.Array.Mem",
+        "Init.Data.Array.MinMax",
+        "Init.Data.Array.Monadic",
+        "Init.Data.Array.Nat",
+        "Init.Data.Array.OfFn",
+        "Init.Data.Array.Perm",
+        "Init.Data.Array.QSort",
+        "Init.Data.Array.QSort.Basic",
+        "Init.Data.Array.Range",
+        "Init.Data.Array.Set",
+        "Init.Data.Array.Sort",
+        "Init.Data.Array.Sort.Basic",
+        "Init.Data.Array.Sort.Lemmas",
+        "Init.Data.Array.Subarray",
+        "Init.Data.Array.Subarray.Split",
+        "Init.Data.Array.TakeDrop",
+        "Init.Data.Array.Zip",
+        "Init.Data.BEq",
+        "Init.Data.BitVec",
+        "Init.Data.BitVec.Basic",
+        "Init.Data.BitVec.BasicAux",
+        "Init.Data.BitVec.Bitblast",
+        "Init.Data.BitVec.Bootstrap",
+        "Init.Data.BitVec.Decidable",
+        "Init.Data.BitVec.Folds",
+        "Init.Data.BitVec.Lemmas",
+        "Init.Data.Bool",
+        "Init.Data.ByteArray",
+        "Init.Data.ByteArray.Basic",
+        "Init.Data.ByteArray.Bootstrap",
+        "Init.Data.ByteArray.Extra",
+        "Init.Data.ByteArray.Lemmas",
+        "Init.Data.Cast",
+        "Init.Data.Char",
+        "Init.Data.Char.Basic",
+        "Init.Data.Char.Lemmas",
+        "Init.Data.Char.Order",
+        "Init.Data.Char.Ordinal",
+        "Init.Data.Dyadic",
+        "Init.Data.Dyadic.Basic",
+        "Init.Data.Dyadic.Instances",
+        "Init.Data.Dyadic.Inv",
+        "Init.Data.Dyadic.Round",
+        "Init.Data.Fin",
+        "Init.Data.Fin.Basic",
+        "Init.Data.Fin.Bitwise",
+        "Init.Data.Fin.Fold",
+        "Init.Data.Fin.Iterate",
+        "Init.Data.Fin.Lemmas",
+        "Init.Data.Fin.Log2",
+        "Init.Data.Fin.OverflowAware",
+        "Init.Data.Float",
+        "Init.Data.Float32",
+        "Init.Data.FloatArray",
+        "Init.Data.FloatArray.Basic",
+        "Init.Data.Format",
+        "Init.Data.Format.Basic",
+        "Init.Data.Format.Instances",
+        "Init.Data.Format.Macro",
+        "Init.Data.Format.Syntax",
+        "Init.Data.Function",
+        "Init.Data.Hashable",
+        "Init.Data.Int",
+        "Init.Data.Int.Basic",
+        "Init.Data.Int.Bitwise",
+        "Init.Data.Int.Bitwise.Basic",
+        "Init.Data.Int.Bitwise.Lemmas",
+        "Init.Data.Int.Compare",
+        "Init.Data.Int.Cooper",
+        "Init.Data.Int.DivMod",
+        "Init.Data.Int.DivMod.Basic",
+        "Init.Data.Int.DivMod.Bootstrap",
+        "Init.Data.Int.DivMod.Lemmas",
+        "Init.Data.Int.DivMod.Pow",
+        "Init.Data.Int.Gcd",
+        "Init.Data.Int.Lemmas",
+        "Init.Data.Int.LemmasAux",
+        "Init.Data.Int.Linear",
+        "Init.Data.Int.OfNat",
+        "Init.Data.Int.Order",
+        "Init.Data.Int.Pow",
+        "Init.Data.Int.Repr",
+        "Init.Data.Int.ToString",
+        "Init.Data.Iterators",
+        "Init.Data.Iterators.Basic",
+        "Init.Data.Iterators.Combinators",
+        "Init.Data.Iterators.Combinators.Append",
+        "Init.Data.Iterators.Combinators.Attach",
+        "Init.Data.Iterators.Combinators.FilterMap",
+        "Init.Data.Iterators.Combinators.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic",
+        "Init.Data.Iterators.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Combinators.Take",
+        "Init.Data.Iterators.Combinators.ULift",
+        "Init.Data.Iterators.Consumers",
+        "Init.Data.Iterators.Consumers.Access",
+        "Init.Data.Iterators.Consumers.Collect",
+        "Init.Data.Iterators.Consumers.Loop",
+        "Init.Data.Iterators.Consumers.Monadic",
+        "Init.Data.Iterators.Consumers.Monadic.Access",
+        "Init.Data.Iterators.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Consumers.Monadic.Partial",
+        "Init.Data.Iterators.Consumers.Monadic.Total",
+        "Init.Data.Iterators.Consumers.Partial",
+        "Init.Data.Iterators.Consumers.Stream",
+        "Init.Data.Iterators.Consumers.Total",
+        "Init.Data.Iterators.Internal",
+        "Init.Data.Iterators.Internal.LawfulMonadLiftFunction",
+        "Init.Data.Iterators.Lemmas",
+        "Init.Data.Iterators.Lemmas.Basic",
+        "Init.Data.Iterators.Lemmas.Combinators",
+        "Init.Data.Iterators.Lemmas.Combinators.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Lemmas.Combinators.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.ULift",
+        "Init.Data.Iterators.Lemmas.Consumers",
+        "Init.Data.Iterators.Lemmas.Consumers.Access",
+        "Init.Data.Iterators.Lemmas.Consumers.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Loop",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Lemmas.Monadic.Basic",
+        "Init.Data.Iterators.Lemmas.Producers",
+        "Init.Data.Iterators.Lemmas.Producers.List",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic.List",
+        "Init.Data.Iterators.PostconditionMonad",
+        "Init.Data.Iterators.Producers",
+        "Init.Data.Iterators.Producers.List",
+        "Init.Data.Iterators.Producers.Monadic",
+        "Init.Data.Iterators.Producers.Monadic.List",
+        "Init.Data.Iterators.ToIterator",
+        "Init.Data.LawfulHashable",
+        "Init.Data.List",
+        "Init.Data.List.Attach",
+        "Init.Data.List.Basic",
+        "Init.Data.List.BasicAux",
+        "Init.Data.List.Control",
+        "Init.Data.List.ControlImpl",
+        "Init.Data.List.Count",
+        "Init.Data.List.Erase",
+        "Init.Data.List.FinRange",
+        "Init.Data.List.Find",
+        "Init.Data.List.Impl",
+        "Init.Data.List.Int",
+        "Init.Data.List.Int.Sum",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.Lex",
+        "Init.Data.List.MapIdx",
+        "Init.Data.List.MinMax",
+        "Init.Data.List.MinMaxIdx",
+        "Init.Data.List.MinMaxOn",
+        "Init.Data.List.Monadic",
+        "Init.Data.List.Nat",
+        "Init.Data.List.Nat.BEq",
+        "Init.Data.List.Nat.Basic",
+        "Init.Data.List.Nat.Count",
+        "Init.Data.List.Nat.Erase",
+        "Init.Data.List.Nat.Find",
+        "Init.Data.List.Nat.InsertIdx",
+        "Init.Data.List.Nat.Modify",
+        "Init.Data.List.Nat.Pairwise",
+        "Init.Data.List.Nat.Perm",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Nat.Sublist",
+        "Init.Data.List.Nat.Sum",
+        "Init.Data.List.Nat.TakeDrop",
+        "Init.Data.List.Notation",
+        "Init.Data.List.OfFn",
+        "Init.Data.List.Pairwise",
+        "Init.Data.List.Perm",
+        "Init.Data.List.Range",
+        "Init.Data.List.Scan",
+        "Init.Data.List.Scan.Basic",
+        "Init.Data.List.Scan.Lemmas",
+        "Init.Data.List.Sort",
+        "Init.Data.List.Sort.Basic",
+        "Init.Data.List.Sort.Impl",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.List.SplitOn",
+        "Init.Data.List.SplitOn.Basic",
+        "Init.Data.List.SplitOn.Lemmas",
+        "Init.Data.List.Sublist",
+        "Init.Data.List.TakeDrop",
+        "Init.Data.List.ToArray",
+        "Init.Data.List.ToArrayImpl",
+        "Init.Data.List.Zip",
+        "Init.Data.Nat",
+        "Init.Data.Nat.Basic",
+        "Init.Data.Nat.Bitwise",
+        "Init.Data.Nat.Bitwise.Basic",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Compare",
+        "Init.Data.Nat.Control",
+        "Init.Data.Nat.Coprime",
+        "Init.Data.Nat.Div",
+        "Init.Data.Nat.Div.Basic",
+        "Init.Data.Nat.Div.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Fold",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Nat.Lcm",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Linear",
+        "Init.Data.Nat.Log2",
+        "Init.Data.Nat.MinMax",
+        "Init.Data.Nat.Mod",
+        "Init.Data.Nat.Order",
+        "Init.Data.Nat.Power2",
+        "Init.Data.Nat.Power2.Basic",
+        "Init.Data.Nat.Power2.Lemmas",
+        "Init.Data.Nat.SOM",
+        "Init.Data.Nat.Simproc",
+        "Init.Data.Nat.ToString",
+        "Init.Data.NeZero",
+        "Init.Data.OfScientific",
+        "Init.Data.Option",
+        "Init.Data.Option.Array",
+        "Init.Data.Option.Attach",
+        "Init.Data.Option.Basic",
+        "Init.Data.Option.BasicAux",
+        "Init.Data.Option.Coe",
+        "Init.Data.Option.Function",
+        "Init.Data.Option.Instances",
+        "Init.Data.Option.Lemmas",
+        "Init.Data.Option.List",
+        "Init.Data.Option.Monadic",
+        "Init.Data.Ord",
+        "Init.Data.Ord.Array",
+        "Init.Data.Ord.Basic",
+        "Init.Data.Ord.BitVec",
+        "Init.Data.Ord.SInt",
+        "Init.Data.Ord.String",
+        "Init.Data.Ord.UInt",
+        "Init.Data.Ord.Vector",
+        "Init.Data.Order",
+        "Init.Data.Order.Classes",
+        "Init.Data.Order.ClassesExtra",
+        "Init.Data.Order.Factories",
+        "Init.Data.Order.FactoriesExtra",
+        "Init.Data.Order.Lemmas",
+        "Init.Data.Order.LemmasExtra",
+        "Init.Data.Order.MinMaxOn",
+        "Init.Data.Order.Opposite",
+        "Init.Data.Order.Ord",
+        "Init.Data.Order.PackageFactories",
+        "Init.Data.PLift",
+        "Init.Data.Prod",
+        "Init.Data.Queue",
+        "Init.Data.RArray",
+        "Init.Data.Random",
+        "Init.Data.Range",
+        "Init.Data.Range.Basic",
+        "Init.Data.Range.Lemmas",
+        "Init.Data.Range.Polymorphic",
+        "Init.Data.Range.Polymorphic.Basic",
+        "Init.Data.Range.Polymorphic.BitVec",
+        "Init.Data.Range.Polymorphic.Char",
+        "Init.Data.Range.Polymorphic.Fin",
+        "Init.Data.Range.Polymorphic.GetElemTactic",
+        "Init.Data.Range.Polymorphic.Instances",
+        "Init.Data.Range.Polymorphic.Int",
+        "Init.Data.Range.Polymorphic.IntLemmas",
+        "Init.Data.Range.Polymorphic.Internal.SignedBitVec",
+        "Init.Data.Range.Polymorphic.Iterators",
+        "Init.Data.Range.Polymorphic.Lemmas",
+        "Init.Data.Range.Polymorphic.Map",
+        "Init.Data.Range.Polymorphic.Nat",
+        "Init.Data.Range.Polymorphic.NatLemmas",
+        "Init.Data.Range.Polymorphic.PRange",
+        "Init.Data.Range.Polymorphic.RangeIterator",
+        "Init.Data.Range.Polymorphic.SInt",
+        "Init.Data.Range.Polymorphic.Stream",
+        "Init.Data.Range.Polymorphic.UInt",
+        "Init.Data.Range.Polymorphic.UpwardEnumerable",
+        "Init.Data.Rat",
+        "Init.Data.Rat.Basic",
+        "Init.Data.Rat.Lemmas",
+        "Init.Data.Repr",
+        "Init.Data.SInt",
+        "Init.Data.SInt.Basic",
+        "Init.Data.SInt.Bitwise",
+        "Init.Data.SInt.Float",
+        "Init.Data.SInt.Float32",
+        "Init.Data.SInt.Lemmas",
+        "Init.Data.Slice",
+        "Init.Data.Slice.Array",
+        "Init.Data.Slice.Array.Basic",
+        "Init.Data.Slice.Array.Iterator",
+        "Init.Data.Slice.Array.Lemmas",
+        "Init.Data.Slice.Basic",
+        "Init.Data.Slice.InternalLemmas",
+        "Init.Data.Slice.Lemmas",
+        "Init.Data.Slice.List",
+        "Init.Data.Slice.List.Basic",
+        "Init.Data.Slice.List.Iterator",
+        "Init.Data.Slice.List.Lemmas",
+        "Init.Data.Slice.Notation",
+        "Init.Data.Slice.Operations",
+        "Init.Data.Stream",
+        "Init.Data.String",
+        "Init.Data.String.Basic",
+        "Init.Data.String.Bootstrap",
+        "Init.Data.String.Decode",
+        "Init.Data.String.Defs",
+        "Init.Data.String.Extra",
+        "Init.Data.String.FindPos",
+        "Init.Data.String.Hashable",
+        "Init.Data.String.Iter",
+        "Init.Data.String.Iter.Basic",
+        "Init.Data.String.Iter.Intercalate",
+        "Init.Data.String.Iterate",
+        "Init.Data.String.Iterator",
+        "Init.Data.String.Legacy",
+        "Init.Data.String.Lemmas",
+        "Init.Data.String.Lemmas.Basic",
+        "Init.Data.String.Lemmas.FindPos",
+        "Init.Data.String.Lemmas.Hashable",
+        "Init.Data.String.Lemmas.Intercalate",
+        "Init.Data.String.Lemmas.IsEmpty",
+        "Init.Data.String.Lemmas.Iter",
+        "Init.Data.String.Lemmas.Iterate",
+        "Init.Data.String.Lemmas.Modify",
+        "Init.Data.String.Lemmas.Order",
+        "Init.Data.String.Lemmas.Pattern",
+        "Init.Data.String.Lemmas.Pattern.Basic",
+        "Init.Data.String.Lemmas.Pattern.Char",
+        "Init.Data.String.Lemmas.Pattern.Find",
+        "Init.Data.String.Lemmas.Pattern.Find.Basic",
+        "Init.Data.String.Lemmas.Pattern.Find.Char",
+        "Init.Data.String.Lemmas.Pattern.Find.Pred",
+        "Init.Data.String.Lemmas.Pattern.Find.String",
+        "Init.Data.String.Lemmas.Pattern.Memcmp",
+        "Init.Data.String.Lemmas.Pattern.Pred",
+        "Init.Data.String.Lemmas.Pattern.Split",
+        "Init.Data.String.Lemmas.Pattern.Split.Basic",
+        "Init.Data.String.Lemmas.Pattern.Split.Char",
+        "Init.Data.String.Lemmas.Pattern.Split.Pred",
+        "Init.Data.String.Lemmas.Pattern.String",
+        "Init.Data.String.Lemmas.Pattern.String.Basic",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardPattern",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardSearcher",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Basic",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Char",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Pred",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.String",
+        "Init.Data.String.Lemmas.Search",
+        "Init.Data.String.Lemmas.Slice",
+        "Init.Data.String.Lemmas.Splits",
+        "Init.Data.String.Lemmas.StringOrder",
+        "Init.Data.String.Lemmas.TakeDrop",
+        "Init.Data.String.Modify",
+        "Init.Data.String.OrderInstances",
+        "Init.Data.String.Pattern",
+        "Init.Data.String.Pattern.Basic",
+        "Init.Data.String.Pattern.Char",
+        "Init.Data.String.Pattern.Pred",
+        "Init.Data.String.Pattern.String",
+        "Init.Data.String.PosRaw",
+        "Init.Data.String.Search",
+        "Init.Data.String.Slice",
+        "Init.Data.String.Stream",
+        "Init.Data.String.Subslice",
+        "Init.Data.String.Substring",
+        "Init.Data.String.TakeDrop",
+        "Init.Data.String.Termination",
+        "Init.Data.String.ToSlice",
+        "Init.Data.Subtype",
+        "Init.Data.Subtype.Basic",
+        "Init.Data.Subtype.Order",
+        "Init.Data.Subtype.OrderExtra",
+        "Init.Data.Sum",
+        "Init.Data.Sum.Basic",
+        "Init.Data.Sum.Lemmas",
+        "Init.Data.ToString",
+        "Init.Data.ToString.Basic",
+        "Init.Data.ToString.Extra",
+        "Init.Data.ToString.Macro",
+        "Init.Data.ToString.Name",
+        "Init.Data.UInt",
+        "Init.Data.UInt.Basic",
+        "Init.Data.UInt.BasicAux",
+        "Init.Data.UInt.Bitwise",
+        "Init.Data.UInt.Lemmas",
+        "Init.Data.UInt.Log2",
+        "Init.Data.ULift",
+        "Init.Data.Vector",
+        "Init.Data.Vector.Algebra",
+        "Init.Data.Vector.Attach",
+        "Init.Data.Vector.Basic",
+        "Init.Data.Vector.Count",
+        "Init.Data.Vector.DecidableEq",
+        "Init.Data.Vector.Erase",
+        "Init.Data.Vector.Extract",
+        "Init.Data.Vector.FinRange",
+        "Init.Data.Vector.Find",
+        "Init.Data.Vector.InsertIdx",
+        "Init.Data.Vector.Int",
+        "Init.Data.Vector.Lemmas",
+        "Init.Data.Vector.Lex",
+        "Init.Data.Vector.MapIdx",
+        "Init.Data.Vector.Monadic",
+        "Init.Data.Vector.Nat",
+        "Init.Data.Vector.OfFn",
+        "Init.Data.Vector.Perm",
+        "Init.Data.Vector.Range",
+        "Init.Data.Vector.Stream",
+        "Init.Data.Vector.Zip",
+        "Init.Data.Zero",
+        "Init.Dynamic",
+        "Init.Ext",
+        "Init.GetElem",
+        "Init.Grind",
+        "Init.Grind.AC",
+        "Init.Grind.Annotated",
+        "Init.Grind.Attr",
+        "Init.Grind.Cases",
+        "Init.Grind.Config",
+        "Init.Grind.Ext",
+        "Init.Grind.FieldNormNum",
+        "Init.Grind.Injective",
+        "Init.Grind.Interactive",
+        "Init.Grind.Lemmas",
+        "Init.Grind.Lint",
+        "Init.Grind.Module",
+        "Init.Grind.Module.Basic",
+        "Init.Grind.Module.Envelope",
+        "Init.Grind.Module.NatModuleNorm",
+        "Init.Grind.Module.OfNatModule",
+        "Init.Grind.Norm",
+        "Init.Grind.Offset",
+        "Init.Grind.Order",
+        "Init.Grind.Ordered",
+        "Init.Grind.Ordered.Field",
+        "Init.Grind.Ordered.Int",
+        "Init.Grind.Ordered.Linarith",
+        "Init.Grind.Ordered.Module",
+        "Init.Grind.Ordered.Order",
+        "Init.Grind.Ordered.Rat",
+        "Init.Grind.Ordered.Ring",
+        "Init.Grind.PP",
+        "Init.Grind.Propagator",
+        "Init.Grind.Ring",
+        "Init.Grind.Ring.Basic",
+        "Init.Grind.Ring.CommSemiringAdapter",
+        "Init.Grind.Ring.CommSolver",
+        "Init.Grind.Ring.Envelope",
+        "Init.Grind.Ring.Field",
+        "Init.Grind.Ring.OfScientific",
+        "Init.Grind.Ring.ToInt",
+        "Init.Grind.Tactics",
+        "Init.Grind.ToInt",
+        "Init.Grind.ToIntLemmas",
+        "Init.Grind.Util",
+        "Init.GrindInstances",
+        "Init.GrindInstances.Nat",
+        "Init.GrindInstances.Ring",
+        "Init.GrindInstances.Ring.BitVec",
+        "Init.GrindInstances.Ring.Fin",
+        "Init.GrindInstances.Ring.Int",
+        "Init.GrindInstances.Ring.Nat",
+        "Init.GrindInstances.Ring.Rat",
+        "Init.GrindInstances.Ring.SInt",
+        "Init.GrindInstances.Ring.UInt",
+        "Init.GrindInstances.ToInt",
+        "Init.Guard",
+        "Init.Hints",
+        "Init.Internal",
+        "Init.Internal.Order",
+        "Init.Internal.Order.Basic",
+        "Init.Internal.Order.Lemmas",
+        "Init.Internal.Order.Tactic",
+        "Init.LawfulBEqTactics",
+        "Init.MacroTrace",
+        "Init.Meta",
+        "Init.Meta.Defs",
+        "Init.MetaTypes",
+        "Init.MethodSpecsSimp",
+        "Init.Notation",
+        "Init.NotationExtra",
+        "Init.Omega",
+        "Init.Omega.Coeffs",
+        "Init.Omega.Constraint",
+        "Init.Omega.Int",
+        "Init.Omega.IntList",
+        "Init.Omega.LinearCombo",
+        "Init.Omega.Logic",
+        "Init.Prelude",
+        "Init.PropLemmas",
+        "Init.RCases",
+        "Init.ShareCommon",
+        "Init.SimpLemmas",
+        "Init.Simproc",
+        "Init.SizeOf",
+        "Init.SizeOfLemmas",
+        "Init.Sym",
+        "Init.Sym.Lemmas",
+        "Init.Sym.Simp.SimprocDSL",
+        "Init.Syntax",
+        "Init.System",
+        "Init.System.FilePath",
+        "Init.System.IO",
+        "Init.System.IOError",
+        "Init.System.Platform",
+        "Init.System.Promise",
+        "Init.System.ST",
+        "Init.System.Uri",
+        "Init.Tactics",
+        "Init.TacticsExtra",
+        "Init.Task",
+        "Init.Try",
+        "Init.Util",
+        "Init.WF",
+        "Init.WFComputable",
+        "Init.WFExtrinsicFix",
+        "Init.WFTactics",
+        "Init.While"
+      ],
+      "decls": [
+        {
+          "axioms": [],
+          "kind": "Lean.Macro",
+          "name": "Daoli.DSL.«_aux_DaoliDSL_Notation___macroRules_Daoli_DSL_term前[]⊩__1»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "_aux_DaoliDSL_Notation___macroRules_Daoli_DSL_term前[]⊩__1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.Macro",
+          "name": "Daoli.DSL.«_aux_DaoliDSL_Notation___macroRules_Daoli_DSL_term前[_]⊩__1»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "_aux_DaoliDSL_Notation___macroRules_Daoli_DSL_term前[_]⊩__1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.prcPrem.quot",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem",
+            "quot"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«prcPrem(_:_)»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem(_:_)"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«prcPrem(_:_)_1»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem(_:_)_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.prcPremSeq.quot",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPremSeq",
+            "quot"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.prcPremSeq_",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPremSeq_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«prcPremSeq_;_»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPremSeq_;_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.prcPrem_",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«prcPrem_:_»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem_:_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«prcPrem_:__1»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "prcPrem_:__1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«term前[]⊩_»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "term前[]⊩_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "Lean.ParserDescr",
+          "name": "Daoli.DSL.«term前[_]⊩_»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "term前[_]⊩_"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Lean.Parser.Category.prcPrem",
+          "parts": [
+            "Lean",
+            "Parser",
+            "Category",
+            "prcPrem"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Lean.Parser.Category.prcPremSeq",
+          "parts": [
+            "Lean",
+            "Parser",
+            "Category",
+            "prcPremSeq"
+          ]
+        }
+      ],
+      "direct": [
+        "Init",
+        "Init"
+      ],
+      "source_sha256": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
+      "olean_sha256": "b48d6a2bf1dfaed3cf11144e503d67c747d1629ac2bec42c387a652b6a30df92"
+    },
+    "DaoliDSL.Glyphs": {
+      "closure": [
+        "Init",
+        "Init.BinderNameHint",
+        "Init.BinderPredicates",
+        "Init.ByCases",
+        "Init.CbvSimproc",
+        "Init.Classical",
+        "Init.Coe",
+        "Init.Control",
+        "Init.Control.Basic",
+        "Init.Control.Do",
+        "Init.Control.EState",
+        "Init.Control.Except",
+        "Init.Control.ExceptCps",
+        "Init.Control.Id",
+        "Init.Control.Lawful",
+        "Init.Control.Lawful.Basic",
+        "Init.Control.Lawful.Instances",
+        "Init.Control.Lawful.Lemmas",
+        "Init.Control.Lawful.MonadAttach",
+        "Init.Control.Lawful.MonadAttach.Instances",
+        "Init.Control.Lawful.MonadAttach.Lemmas",
+        "Init.Control.Lawful.MonadLift",
+        "Init.Control.Lawful.MonadLift.Basic",
+        "Init.Control.Lawful.MonadLift.Instances",
+        "Init.Control.Lawful.MonadLift.Lemmas",
+        "Init.Control.MonadAttach",
+        "Init.Control.Option",
+        "Init.Control.Reader",
+        "Init.Control.State",
+        "Init.Control.StateCps",
+        "Init.Control.StateRef",
+        "Init.Conv",
+        "Init.Core",
+        "Init.Data",
+        "Init.Data.AC",
+        "Init.Data.Array",
+        "Init.Data.Array.Attach",
+        "Init.Data.Array.Basic",
+        "Init.Data.Array.BasicAux",
+        "Init.Data.Array.BinSearch",
+        "Init.Data.Array.Bootstrap",
+        "Init.Data.Array.Count",
+        "Init.Data.Array.DecidableEq",
+        "Init.Data.Array.Erase",
+        "Init.Data.Array.Extract",
+        "Init.Data.Array.FinRange",
+        "Init.Data.Array.Find",
+        "Init.Data.Array.GetLit",
+        "Init.Data.Array.InsertIdx",
+        "Init.Data.Array.InsertionSort",
+        "Init.Data.Array.Int",
+        "Init.Data.Array.Lemmas",
+        "Init.Data.Array.Lex",
+        "Init.Data.Array.Lex.Basic",
+        "Init.Data.Array.Lex.Lemmas",
+        "Init.Data.Array.MapIdx",
+        "Init.Data.Array.Mem",
+        "Init.Data.Array.MinMax",
+        "Init.Data.Array.Monadic",
+        "Init.Data.Array.Nat",
+        "Init.Data.Array.OfFn",
+        "Init.Data.Array.Perm",
+        "Init.Data.Array.QSort",
+        "Init.Data.Array.QSort.Basic",
+        "Init.Data.Array.Range",
+        "Init.Data.Array.Set",
+        "Init.Data.Array.Sort",
+        "Init.Data.Array.Sort.Basic",
+        "Init.Data.Array.Sort.Lemmas",
+        "Init.Data.Array.Subarray",
+        "Init.Data.Array.Subarray.Split",
+        "Init.Data.Array.TakeDrop",
+        "Init.Data.Array.Zip",
+        "Init.Data.BEq",
+        "Init.Data.BitVec",
+        "Init.Data.BitVec.Basic",
+        "Init.Data.BitVec.BasicAux",
+        "Init.Data.BitVec.Bitblast",
+        "Init.Data.BitVec.Bootstrap",
+        "Init.Data.BitVec.Decidable",
+        "Init.Data.BitVec.Folds",
+        "Init.Data.BitVec.Lemmas",
+        "Init.Data.Bool",
+        "Init.Data.ByteArray",
+        "Init.Data.ByteArray.Basic",
+        "Init.Data.ByteArray.Bootstrap",
+        "Init.Data.ByteArray.Extra",
+        "Init.Data.ByteArray.Lemmas",
+        "Init.Data.Cast",
+        "Init.Data.Char",
+        "Init.Data.Char.Basic",
+        "Init.Data.Char.Lemmas",
+        "Init.Data.Char.Order",
+        "Init.Data.Char.Ordinal",
+        "Init.Data.Dyadic",
+        "Init.Data.Dyadic.Basic",
+        "Init.Data.Dyadic.Instances",
+        "Init.Data.Dyadic.Inv",
+        "Init.Data.Dyadic.Round",
+        "Init.Data.Fin",
+        "Init.Data.Fin.Basic",
+        "Init.Data.Fin.Bitwise",
+        "Init.Data.Fin.Fold",
+        "Init.Data.Fin.Iterate",
+        "Init.Data.Fin.Lemmas",
+        "Init.Data.Fin.Log2",
+        "Init.Data.Fin.OverflowAware",
+        "Init.Data.Float",
+        "Init.Data.Float32",
+        "Init.Data.FloatArray",
+        "Init.Data.FloatArray.Basic",
+        "Init.Data.Format",
+        "Init.Data.Format.Basic",
+        "Init.Data.Format.Instances",
+        "Init.Data.Format.Macro",
+        "Init.Data.Format.Syntax",
+        "Init.Data.Function",
+        "Init.Data.Hashable",
+        "Init.Data.Int",
+        "Init.Data.Int.Basic",
+        "Init.Data.Int.Bitwise",
+        "Init.Data.Int.Bitwise.Basic",
+        "Init.Data.Int.Bitwise.Lemmas",
+        "Init.Data.Int.Compare",
+        "Init.Data.Int.Cooper",
+        "Init.Data.Int.DivMod",
+        "Init.Data.Int.DivMod.Basic",
+        "Init.Data.Int.DivMod.Bootstrap",
+        "Init.Data.Int.DivMod.Lemmas",
+        "Init.Data.Int.DivMod.Pow",
+        "Init.Data.Int.Gcd",
+        "Init.Data.Int.Lemmas",
+        "Init.Data.Int.LemmasAux",
+        "Init.Data.Int.Linear",
+        "Init.Data.Int.OfNat",
+        "Init.Data.Int.Order",
+        "Init.Data.Int.Pow",
+        "Init.Data.Int.Repr",
+        "Init.Data.Int.ToString",
+        "Init.Data.Iterators",
+        "Init.Data.Iterators.Basic",
+        "Init.Data.Iterators.Combinators",
+        "Init.Data.Iterators.Combinators.Append",
+        "Init.Data.Iterators.Combinators.Attach",
+        "Init.Data.Iterators.Combinators.FilterMap",
+        "Init.Data.Iterators.Combinators.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic",
+        "Init.Data.Iterators.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Combinators.Take",
+        "Init.Data.Iterators.Combinators.ULift",
+        "Init.Data.Iterators.Consumers",
+        "Init.Data.Iterators.Consumers.Access",
+        "Init.Data.Iterators.Consumers.Collect",
+        "Init.Data.Iterators.Consumers.Loop",
+        "Init.Data.Iterators.Consumers.Monadic",
+        "Init.Data.Iterators.Consumers.Monadic.Access",
+        "Init.Data.Iterators.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Consumers.Monadic.Partial",
+        "Init.Data.Iterators.Consumers.Monadic.Total",
+        "Init.Data.Iterators.Consumers.Partial",
+        "Init.Data.Iterators.Consumers.Stream",
+        "Init.Data.Iterators.Consumers.Total",
+        "Init.Data.Iterators.Internal",
+        "Init.Data.Iterators.Internal.LawfulMonadLiftFunction",
+        "Init.Data.Iterators.Lemmas",
+        "Init.Data.Iterators.Lemmas.Basic",
+        "Init.Data.Iterators.Lemmas.Combinators",
+        "Init.Data.Iterators.Lemmas.Combinators.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Lemmas.Combinators.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.ULift",
+        "Init.Data.Iterators.Lemmas.Consumers",
+        "Init.Data.Iterators.Lemmas.Consumers.Access",
+        "Init.Data.Iterators.Lemmas.Consumers.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Loop",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Lemmas.Monadic.Basic",
+        "Init.Data.Iterators.Lemmas.Producers",
+        "Init.Data.Iterators.Lemmas.Producers.List",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic.List",
+        "Init.Data.Iterators.PostconditionMonad",
+        "Init.Data.Iterators.Producers",
+        "Init.Data.Iterators.Producers.List",
+        "Init.Data.Iterators.Producers.Monadic",
+        "Init.Data.Iterators.Producers.Monadic.List",
+        "Init.Data.Iterators.ToIterator",
+        "Init.Data.LawfulHashable",
+        "Init.Data.List",
+        "Init.Data.List.Attach",
+        "Init.Data.List.Basic",
+        "Init.Data.List.BasicAux",
+        "Init.Data.List.Control",
+        "Init.Data.List.ControlImpl",
+        "Init.Data.List.Count",
+        "Init.Data.List.Erase",
+        "Init.Data.List.FinRange",
+        "Init.Data.List.Find",
+        "Init.Data.List.Impl",
+        "Init.Data.List.Int",
+        "Init.Data.List.Int.Sum",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.Lex",
+        "Init.Data.List.MapIdx",
+        "Init.Data.List.MinMax",
+        "Init.Data.List.MinMaxIdx",
+        "Init.Data.List.MinMaxOn",
+        "Init.Data.List.Monadic",
+        "Init.Data.List.Nat",
+        "Init.Data.List.Nat.BEq",
+        "Init.Data.List.Nat.Basic",
+        "Init.Data.List.Nat.Count",
+        "Init.Data.List.Nat.Erase",
+        "Init.Data.List.Nat.Find",
+        "Init.Data.List.Nat.InsertIdx",
+        "Init.Data.List.Nat.Modify",
+        "Init.Data.List.Nat.Pairwise",
+        "Init.Data.List.Nat.Perm",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Nat.Sublist",
+        "Init.Data.List.Nat.Sum",
+        "Init.Data.List.Nat.TakeDrop",
+        "Init.Data.List.Notation",
+        "Init.Data.List.OfFn",
+        "Init.Data.List.Pairwise",
+        "Init.Data.List.Perm",
+        "Init.Data.List.Range",
+        "Init.Data.List.Scan",
+        "Init.Data.List.Scan.Basic",
+        "Init.Data.List.Scan.Lemmas",
+        "Init.Data.List.Sort",
+        "Init.Data.List.Sort.Basic",
+        "Init.Data.List.Sort.Impl",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.List.SplitOn",
+        "Init.Data.List.SplitOn.Basic",
+        "Init.Data.List.SplitOn.Lemmas",
+        "Init.Data.List.Sublist",
+        "Init.Data.List.TakeDrop",
+        "Init.Data.List.ToArray",
+        "Init.Data.List.ToArrayImpl",
+        "Init.Data.List.Zip",
+        "Init.Data.Nat",
+        "Init.Data.Nat.Basic",
+        "Init.Data.Nat.Bitwise",
+        "Init.Data.Nat.Bitwise.Basic",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Compare",
+        "Init.Data.Nat.Control",
+        "Init.Data.Nat.Coprime",
+        "Init.Data.Nat.Div",
+        "Init.Data.Nat.Div.Basic",
+        "Init.Data.Nat.Div.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Fold",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Nat.Lcm",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Linear",
+        "Init.Data.Nat.Log2",
+        "Init.Data.Nat.MinMax",
+        "Init.Data.Nat.Mod",
+        "Init.Data.Nat.Order",
+        "Init.Data.Nat.Power2",
+        "Init.Data.Nat.Power2.Basic",
+        "Init.Data.Nat.Power2.Lemmas",
+        "Init.Data.Nat.SOM",
+        "Init.Data.Nat.Simproc",
+        "Init.Data.Nat.ToString",
+        "Init.Data.NeZero",
+        "Init.Data.OfScientific",
+        "Init.Data.Option",
+        "Init.Data.Option.Array",
+        "Init.Data.Option.Attach",
+        "Init.Data.Option.Basic",
+        "Init.Data.Option.BasicAux",
+        "Init.Data.Option.Coe",
+        "Init.Data.Option.Function",
+        "Init.Data.Option.Instances",
+        "Init.Data.Option.Lemmas",
+        "Init.Data.Option.List",
+        "Init.Data.Option.Monadic",
+        "Init.Data.Ord",
+        "Init.Data.Ord.Array",
+        "Init.Data.Ord.Basic",
+        "Init.Data.Ord.BitVec",
+        "Init.Data.Ord.SInt",
+        "Init.Data.Ord.String",
+        "Init.Data.Ord.UInt",
+        "Init.Data.Ord.Vector",
+        "Init.Data.Order",
+        "Init.Data.Order.Classes",
+        "Init.Data.Order.ClassesExtra",
+        "Init.Data.Order.Factories",
+        "Init.Data.Order.FactoriesExtra",
+        "Init.Data.Order.Lemmas",
+        "Init.Data.Order.LemmasExtra",
+        "Init.Data.Order.MinMaxOn",
+        "Init.Data.Order.Opposite",
+        "Init.Data.Order.Ord",
+        "Init.Data.Order.PackageFactories",
+        "Init.Data.PLift",
+        "Init.Data.Prod",
+        "Init.Data.Queue",
+        "Init.Data.RArray",
+        "Init.Data.Random",
+        "Init.Data.Range",
+        "Init.Data.Range.Basic",
+        "Init.Data.Range.Lemmas",
+        "Init.Data.Range.Polymorphic",
+        "Init.Data.Range.Polymorphic.Basic",
+        "Init.Data.Range.Polymorphic.BitVec",
+        "Init.Data.Range.Polymorphic.Char",
+        "Init.Data.Range.Polymorphic.Fin",
+        "Init.Data.Range.Polymorphic.GetElemTactic",
+        "Init.Data.Range.Polymorphic.Instances",
+        "Init.Data.Range.Polymorphic.Int",
+        "Init.Data.Range.Polymorphic.IntLemmas",
+        "Init.Data.Range.Polymorphic.Internal.SignedBitVec",
+        "Init.Data.Range.Polymorphic.Iterators",
+        "Init.Data.Range.Polymorphic.Lemmas",
+        "Init.Data.Range.Polymorphic.Map",
+        "Init.Data.Range.Polymorphic.Nat",
+        "Init.Data.Range.Polymorphic.NatLemmas",
+        "Init.Data.Range.Polymorphic.PRange",
+        "Init.Data.Range.Polymorphic.RangeIterator",
+        "Init.Data.Range.Polymorphic.SInt",
+        "Init.Data.Range.Polymorphic.Stream",
+        "Init.Data.Range.Polymorphic.UInt",
+        "Init.Data.Range.Polymorphic.UpwardEnumerable",
+        "Init.Data.Rat",
+        "Init.Data.Rat.Basic",
+        "Init.Data.Rat.Lemmas",
+        "Init.Data.Repr",
+        "Init.Data.SInt",
+        "Init.Data.SInt.Basic",
+        "Init.Data.SInt.Bitwise",
+        "Init.Data.SInt.Float",
+        "Init.Data.SInt.Float32",
+        "Init.Data.SInt.Lemmas",
+        "Init.Data.Slice",
+        "Init.Data.Slice.Array",
+        "Init.Data.Slice.Array.Basic",
+        "Init.Data.Slice.Array.Iterator",
+        "Init.Data.Slice.Array.Lemmas",
+        "Init.Data.Slice.Basic",
+        "Init.Data.Slice.InternalLemmas",
+        "Init.Data.Slice.Lemmas",
+        "Init.Data.Slice.List",
+        "Init.Data.Slice.List.Basic",
+        "Init.Data.Slice.List.Iterator",
+        "Init.Data.Slice.List.Lemmas",
+        "Init.Data.Slice.Notation",
+        "Init.Data.Slice.Operations",
+        "Init.Data.Stream",
+        "Init.Data.String",
+        "Init.Data.String.Basic",
+        "Init.Data.String.Bootstrap",
+        "Init.Data.String.Decode",
+        "Init.Data.String.Defs",
+        "Init.Data.String.Extra",
+        "Init.Data.String.FindPos",
+        "Init.Data.String.Hashable",
+        "Init.Data.String.Iter",
+        "Init.Data.String.Iter.Basic",
+        "Init.Data.String.Iter.Intercalate",
+        "Init.Data.String.Iterate",
+        "Init.Data.String.Iterator",
+        "Init.Data.String.Legacy",
+        "Init.Data.String.Lemmas",
+        "Init.Data.String.Lemmas.Basic",
+        "Init.Data.String.Lemmas.FindPos",
+        "Init.Data.String.Lemmas.Hashable",
+        "Init.Data.String.Lemmas.Intercalate",
+        "Init.Data.String.Lemmas.IsEmpty",
+        "Init.Data.String.Lemmas.Iter",
+        "Init.Data.String.Lemmas.Iterate",
+        "Init.Data.String.Lemmas.Modify",
+        "Init.Data.String.Lemmas.Order",
+        "Init.Data.String.Lemmas.Pattern",
+        "Init.Data.String.Lemmas.Pattern.Basic",
+        "Init.Data.String.Lemmas.Pattern.Char",
+        "Init.Data.String.Lemmas.Pattern.Find",
+        "Init.Data.String.Lemmas.Pattern.Find.Basic",
+        "Init.Data.String.Lemmas.Pattern.Find.Char",
+        "Init.Data.String.Lemmas.Pattern.Find.Pred",
+        "Init.Data.String.Lemmas.Pattern.Find.String",
+        "Init.Data.String.Lemmas.Pattern.Memcmp",
+        "Init.Data.String.Lemmas.Pattern.Pred",
+        "Init.Data.String.Lemmas.Pattern.Split",
+        "Init.Data.String.Lemmas.Pattern.Split.Basic",
+        "Init.Data.String.Lemmas.Pattern.Split.Char",
+        "Init.Data.String.Lemmas.Pattern.Split.Pred",
+        "Init.Data.String.Lemmas.Pattern.String",
+        "Init.Data.String.Lemmas.Pattern.String.Basic",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardPattern",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardSearcher",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Basic",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Char",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Pred",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.String",
+        "Init.Data.String.Lemmas.Search",
+        "Init.Data.String.Lemmas.Slice",
+        "Init.Data.String.Lemmas.Splits",
+        "Init.Data.String.Lemmas.StringOrder",
+        "Init.Data.String.Lemmas.TakeDrop",
+        "Init.Data.String.Modify",
+        "Init.Data.String.OrderInstances",
+        "Init.Data.String.Pattern",
+        "Init.Data.String.Pattern.Basic",
+        "Init.Data.String.Pattern.Char",
+        "Init.Data.String.Pattern.Pred",
+        "Init.Data.String.Pattern.String",
+        "Init.Data.String.PosRaw",
+        "Init.Data.String.Search",
+        "Init.Data.String.Slice",
+        "Init.Data.String.Stream",
+        "Init.Data.String.Subslice",
+        "Init.Data.String.Substring",
+        "Init.Data.String.TakeDrop",
+        "Init.Data.String.Termination",
+        "Init.Data.String.ToSlice",
+        "Init.Data.Subtype",
+        "Init.Data.Subtype.Basic",
+        "Init.Data.Subtype.Order",
+        "Init.Data.Subtype.OrderExtra",
+        "Init.Data.Sum",
+        "Init.Data.Sum.Basic",
+        "Init.Data.Sum.Lemmas",
+        "Init.Data.ToString",
+        "Init.Data.ToString.Basic",
+        "Init.Data.ToString.Extra",
+        "Init.Data.ToString.Macro",
+        "Init.Data.ToString.Name",
+        "Init.Data.UInt",
+        "Init.Data.UInt.Basic",
+        "Init.Data.UInt.BasicAux",
+        "Init.Data.UInt.Bitwise",
+        "Init.Data.UInt.Lemmas",
+        "Init.Data.UInt.Log2",
+        "Init.Data.ULift",
+        "Init.Data.Vector",
+        "Init.Data.Vector.Algebra",
+        "Init.Data.Vector.Attach",
+        "Init.Data.Vector.Basic",
+        "Init.Data.Vector.Count",
+        "Init.Data.Vector.DecidableEq",
+        "Init.Data.Vector.Erase",
+        "Init.Data.Vector.Extract",
+        "Init.Data.Vector.FinRange",
+        "Init.Data.Vector.Find",
+        "Init.Data.Vector.InsertIdx",
+        "Init.Data.Vector.Int",
+        "Init.Data.Vector.Lemmas",
+        "Init.Data.Vector.Lex",
+        "Init.Data.Vector.MapIdx",
+        "Init.Data.Vector.Monadic",
+        "Init.Data.Vector.Nat",
+        "Init.Data.Vector.OfFn",
+        "Init.Data.Vector.Perm",
+        "Init.Data.Vector.Range",
+        "Init.Data.Vector.Stream",
+        "Init.Data.Vector.Zip",
+        "Init.Data.Zero",
+        "Init.Dynamic",
+        "Init.Ext",
+        "Init.GetElem",
+        "Init.Grind",
+        "Init.Grind.AC",
+        "Init.Grind.Annotated",
+        "Init.Grind.Attr",
+        "Init.Grind.Cases",
+        "Init.Grind.Config",
+        "Init.Grind.Ext",
+        "Init.Grind.FieldNormNum",
+        "Init.Grind.Injective",
+        "Init.Grind.Interactive",
+        "Init.Grind.Lemmas",
+        "Init.Grind.Lint",
+        "Init.Grind.Module",
+        "Init.Grind.Module.Basic",
+        "Init.Grind.Module.Envelope",
+        "Init.Grind.Module.NatModuleNorm",
+        "Init.Grind.Module.OfNatModule",
+        "Init.Grind.Norm",
+        "Init.Grind.Offset",
+        "Init.Grind.Order",
+        "Init.Grind.Ordered",
+        "Init.Grind.Ordered.Field",
+        "Init.Grind.Ordered.Int",
+        "Init.Grind.Ordered.Linarith",
+        "Init.Grind.Ordered.Module",
+        "Init.Grind.Ordered.Order",
+        "Init.Grind.Ordered.Rat",
+        "Init.Grind.Ordered.Ring",
+        "Init.Grind.PP",
+        "Init.Grind.Propagator",
+        "Init.Grind.Ring",
+        "Init.Grind.Ring.Basic",
+        "Init.Grind.Ring.CommSemiringAdapter",
+        "Init.Grind.Ring.CommSolver",
+        "Init.Grind.Ring.Envelope",
+        "Init.Grind.Ring.Field",
+        "Init.Grind.Ring.OfScientific",
+        "Init.Grind.Ring.ToInt",
+        "Init.Grind.Tactics",
+        "Init.Grind.ToInt",
+        "Init.Grind.ToIntLemmas",
+        "Init.Grind.Util",
+        "Init.GrindInstances",
+        "Init.GrindInstances.Nat",
+        "Init.GrindInstances.Ring",
+        "Init.GrindInstances.Ring.BitVec",
+        "Init.GrindInstances.Ring.Fin",
+        "Init.GrindInstances.Ring.Int",
+        "Init.GrindInstances.Ring.Nat",
+        "Init.GrindInstances.Ring.Rat",
+        "Init.GrindInstances.Ring.SInt",
+        "Init.GrindInstances.Ring.UInt",
+        "Init.GrindInstances.ToInt",
+        "Init.Guard",
+        "Init.Hints",
+        "Init.Internal",
+        "Init.Internal.Order",
+        "Init.Internal.Order.Basic",
+        "Init.Internal.Order.Lemmas",
+        "Init.Internal.Order.Tactic",
+        "Init.LawfulBEqTactics",
+        "Init.MacroTrace",
+        "Init.Meta",
+        "Init.Meta.Defs",
+        "Init.MetaTypes",
+        "Init.MethodSpecsSimp",
+        "Init.Notation",
+        "Init.NotationExtra",
+        "Init.Omega",
+        "Init.Omega.Coeffs",
+        "Init.Omega.Constraint",
+        "Init.Omega.Int",
+        "Init.Omega.IntList",
+        "Init.Omega.LinearCombo",
+        "Init.Omega.Logic",
+        "Init.Prelude",
+        "Init.PropLemmas",
+        "Init.RCases",
+        "Init.ShareCommon",
+        "Init.SimpLemmas",
+        "Init.Simproc",
+        "Init.SizeOf",
+        "Init.SizeOfLemmas",
+        "Init.Sym",
+        "Init.Sym.Lemmas",
+        "Init.Sym.Simp.SimprocDSL",
+        "Init.Syntax",
+        "Init.System",
+        "Init.System.FilePath",
+        "Init.System.IO",
+        "Init.System.IOError",
+        "Init.System.Platform",
+        "Init.System.Promise",
+        "Init.System.ST",
+        "Init.System.Uri",
+        "Init.Tactics",
+        "Init.TacticsExtra",
+        "Init.Task",
+        "Init.Try",
+        "Init.Util",
+        "Init.WF",
+        "Init.WFComputable",
+        "Init.WFExtrinsicFix",
+        "Init.WFTactics",
+        "Init.While"
+      ],
+      "decls": [
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Glyphs.Fiber",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.ClusterHead",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ClusterHead"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ClusterHead.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ClusterHead",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.ClusterHead.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ClusterHead",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.DeclHead",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "DeclHead"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.DeclHead.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "DeclHead",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.DeclHead.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "DeclHead",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.ExprHead",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ExprHead"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ExprHead.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ExprHead",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.ExprHead.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ExprHead",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.RegisterTag",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "RegisterTag"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.RegisterTag.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "RegisterTag",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.RegisterTag.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "RegisterTag",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.TacticHead",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "TacticHead"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.TacticHead.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "TacticHead",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.TacticHead.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "TacticHead",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.Fiber.Wall4Head",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "Wall4Head"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.Wall4Head.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "Wall4Head",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.Wall4Head.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "Wall4Head",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ctorElim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ctorElim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ctorElimType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ctorElimType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.ofNat",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ofNat"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.Fiber.ofNat_ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "ofNat_ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Glyphs.Fiber.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.Fiber.toCtorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "Fiber",
+            "toCtorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.aliases",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "aliases"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.ascii",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "ascii"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.conceptId",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "conceptId"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.forbidLeanAnchors",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "forbidLeanAnchors"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.mk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "mk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.mk._flat_ctor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "mk",
+            "_flat_ctor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.mk.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "mk",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.mk.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "mk",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.stratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "stratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.wen",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "wen"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceExtensionSpec.zh",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceExtensionSpec",
+            "zh"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Exec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Exec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Exec.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Exec",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Exec.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Exec",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Meta",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Meta"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Meta.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Meta",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.Meta.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "Meta",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S1.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S1",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S1.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S1",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S2",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S2"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S2.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S2",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S2.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S2",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S3",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S3"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S3.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S3",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.S3.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "S3",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.U",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "U"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.U.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "U",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.U.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "U",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.ctorElim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "ctorElim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.ctorElimType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "ctorElimType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.ofNat",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "ofNat"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.ofNat_ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "ofNat_ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.SurfaceStratum.toCtorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "SurfaceStratum",
+            "toCtorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.ascii",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "ascii"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.compatAliases",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "compatAliases"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.conceptId",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "conceptId"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.fiber",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "fiber"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.forbidLeanAnchors",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "forbidLeanAnchors"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.mk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "mk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.mk._flat_ctor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "mk",
+            "_flat_ctor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.mk.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "mk",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.mk.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "mk",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.stratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "stratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.wen",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "wen"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.WenKeywordSpec.zh",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "WenKeywordSpec",
+            "zh"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.fw2ForbiddenTokens",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "fw2ForbiddenTokens"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqFiber",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqFiber"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqFiber.beq",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqFiber",
+            "beq"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqSurfaceExtensionSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqSurfaceExtensionSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqSurfaceExtensionSpec.beq",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqSurfaceExtensionSpec",
+            "beq"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqSurfaceExtensionSpec.beq.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqSurfaceExtensionSpec",
+            "beq",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqSurfaceStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqSurfaceStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqSurfaceStratum.beq",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqSurfaceStratum",
+            "beq"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqWenKeywordSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqWenKeywordSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqWenKeywordSpec.beq",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqWenKeywordSpec",
+            "beq"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instBEqWenKeywordSpec.beq.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instBEqWenKeywordSpec",
+            "beq",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqFiber",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqFiber"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqFiber._proof_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqFiber",
+            "_proof_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqFiber._proof_2",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqFiber",
+            "_proof_2"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqSurfaceStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqSurfaceStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqSurfaceStratum._proof_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqSurfaceStratum",
+            "_proof_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Glyphs.instDecidableEqSurfaceStratum._proof_2",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instDecidableEqSurfaceStratum",
+            "_proof_2"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedFiber",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedFiber"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedFiber.default",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedFiber",
+            "default"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedSurfaceExtensionSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedSurfaceExtensionSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedSurfaceExtensionSpec.default",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedSurfaceExtensionSpec",
+            "default"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedSurfaceStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedSurfaceStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedSurfaceStratum.default",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedSurfaceStratum",
+            "default"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedWenKeywordSpec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedWenKeywordSpec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.instInhabitedWenKeywordSpec.default",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "instInhabitedWenKeywordSpec",
+            "default"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.isForbiddenLeanAnchorStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "isForbiddenLeanAnchorStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.isForbiddenLeanAnchorStratum.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "isForbiddenLeanAnchorStratum",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.lookupWenKeyword?",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "lookupWenKeyword?"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.surfaceExtensions",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "surfaceExtensions"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.surfaceKeywordsSha256",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "surfaceKeywordsSha256"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.unifiedWen18Heads",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "unifiedWen18Heads"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.unifiedWenKeywords",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "unifiedWenKeywords"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Glyphs.unmappedYetGlyphs",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Glyphs",
+            "unmappedYetGlyphs"
+          ]
+        }
+      ],
+      "direct": [
+        "Init",
+        "Init"
+      ],
+      "source_sha256": "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8",
+      "olean_sha256": "1699ebe4d0811c44a569b1c8e6773e489d689c18f59f77a5e6eeb4c0a11e9b10"
+    },
+    "DaoliDSL.Object": {
+      "closure": [
+        "Becoming.Acceptance",
+        "Becoming.Actuation",
+        "Becoming.Admission",
+        "Becoming.Amounts",
+        "Becoming.Arising",
+        "Becoming.Attraction",
+        "Becoming.BandRest",
+        "Becoming.Blanket",
+        "Becoming.Boundaries",
+        "Becoming.BoundedSignificance",
+        "Becoming.Branching",
+        "Becoming.Bundles",
+        "Becoming.Capture",
+        "Becoming.CatalyticBlockViability",
+        "Becoming.CausalAbstraction",
+        "Becoming.CausalConeDownstream",
+        "Becoming.Change",
+        "Becoming.Clearing",
+        "Becoming.ClosedCapture",
+        "Becoming.CommonResponse",
+        "Becoming.CommonResponseWitnesses",
+        "Becoming.ConditionalWeights",
+        "Becoming.Context",
+        "Becoming.ContingentPlans",
+        "Becoming.Continuation",
+        "Becoming.ContinuedClasses",
+        "Becoming.ControlKernel",
+        "Becoming.CoreHelpers",
+        "Becoming.Correspondence",
+        "Becoming.Counterfactual",
+        "Becoming.Decidedness",
+        "Becoming.Dependence",
+        "Becoming.Descent",
+        "Becoming.Description",
+        "Becoming.Diagonal",
+        "Becoming.Dissipation",
+        "Becoming.Distinguishing",
+        "Becoming.DownstreamFirewall",
+        "Becoming.DrawnBeyond",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.Enough",
+        "Becoming.Entropy",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.EventualWidening",
+        "Becoming.Evolution",
+        "Becoming.Experiment",
+        "Becoming.Extension",
+        "Becoming.FaultEnvelopes",
+        "Becoming.Feedback",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Flow",
+        "Becoming.Frame",
+        "Becoming.Frontier",
+        "Becoming.Grammar",
+        "Becoming.GrammarLaws",
+        "Becoming.GrammarMap",
+        "Becoming.GrammarMapWitnesses",
+        "Becoming.GrammarTransport",
+        "Becoming.Granularity",
+        "Becoming.GroupEnding",
+        "Becoming.GuardHorizon",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.HeldForReading",
+        "Becoming.Histories",
+        "Becoming.Horizon",
+        "Becoming.Ideals",
+        "Becoming.Identification",
+        "Becoming.Identity",
+        "Becoming.InAmounts",
+        "Becoming.Inquiry",
+        "Becoming.IntegerOrder",
+        "Becoming.Integers",
+        "Becoming.Interdependence",
+        "Becoming.Joining",
+        "Becoming.Joint",
+        "Becoming.JointKeeping",
+        "Becoming.Junctures",
+        "Becoming.Keeping",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.PredicateIteration",
+        "Becoming.Labelled",
+        "Becoming.LastChange",
+        "Becoming.Lasting",
+        "Becoming.LawAlongRun",
+        "Becoming.Laws",
+        "Becoming.Learning",
+        "Becoming.LegacyPrelude",
+        "Becoming.LevelsRelated",
+        "Becoming.Lexical",
+        "Becoming.Likeness",
+        "Becoming.LinearGluing",
+        "Becoming.LobFrame",
+        "Becoming.Locality",
+        "Becoming.LumpingCore",
+        "Becoming.Mechanism",
+        "Becoming.Metaethics",
+        "Becoming.MultiScaleViability",
+        "Becoming.Narrowing",
+        "Becoming.Onward",
+        "Becoming.OpenComposition",
+        "Becoming.OpenEndedComposition",
+        "Becoming.OpenedCorrection",
+        "Becoming.Openness",
+        "Becoming.OplaxHistory",
+        "Becoming.Optimum",
+        "Becoming.Pace",
+        "Becoming.PaceCore",
+        "Becoming.PacedStock",
+        "Becoming.Parting",
+        "Becoming.PerformativeRecognition",
+        "Becoming.Persistence",
+        "Becoming.PolyComposition",
+        "Becoming.PolyCompositionCore",
+        "Becoming.PoolFromCourse",
+        "Becoming.Population",
+        "Becoming.Prelude",
+        "Becoming.PremiseRecognition",
+        "Becoming.Premises",
+        "Becoming.ProjectedLaws",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.ReachableRanges",
+        "Becoming.ReadingLoop",
+        "Becoming.Readout",
+        "Becoming.Reconfiguration",
+        "Becoming.Recurrence",
+        "Becoming.Refinement",
+        "Becoming.RegimeMargin",
+        "Becoming.Regions",
+        "Becoming.RelSpan",
+        "Becoming.Renewal",
+        "Becoming.Reproduction",
+        "Becoming.Reserve",
+        "Becoming.Resolution",
+        "Becoming.Response",
+        "Becoming.Restoration",
+        "Becoming.Retaining",
+        "Becoming.Revision",
+        "Becoming.RevisionPlans",
+        "Becoming.RevisionRoutes",
+        "Becoming.Roles",
+        "Becoming.RuleCapture",
+        "Becoming.RuleShaping",
+        "Becoming.Sampling",
+        "Becoming.Seeking",
+        "Becoming.SeekingRuns",
+        "Becoming.Segmentation",
+        "Becoming.Selection",
+        "Becoming.SelectionLevels",
+        "Becoming.SelectionReach",
+        "Becoming.SelectionTerm",
+        "Becoming.Settling",
+        "Becoming.ShownOrder",
+        "Becoming.Significance",
+        "Becoming.Space",
+        "Becoming.Standpoints",
+        "Becoming.Stock",
+        "Becoming.StrainWorldConeBridge",
+        "Becoming.StrainWorldCore",
+        "Becoming.Testing",
+        "Becoming.TimedResponse",
+        "Becoming.Transactions",
+        "Becoming.TreeSearch",
+        "Becoming.Typicality",
+        "Becoming.Undecided",
+        "Becoming.Unfolding",
+        "Becoming.ValuationFrames",
+        "Becoming.Viability",
+        "Becoming.WayStepCore",
+        "Becoming.Weighted",
+        "Becoming.Weightings",
+        "Becoming.Witnesses",
+        "Becoming.World",
+        "CompilerTarget",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Notation",
+        "DaoliNativeKernel",
+        "GenerativeCore",
+        "GenerativeViability.Core",
+        "GenerativeViability.CoreComposition",
+        "GenerativeViability.CoreTheory",
+        "GenerativeViability.CoreWitnesses",
+        "Init",
+        "Init.BinderNameHint",
+        "Init.BinderPredicates",
+        "Init.ByCases",
+        "Init.CbvSimproc",
+        "Init.Classical",
+        "Init.Coe",
+        "Init.Control",
+        "Init.Control.Basic",
+        "Init.Control.Do",
+        "Init.Control.EState",
+        "Init.Control.Except",
+        "Init.Control.ExceptCps",
+        "Init.Control.Id",
+        "Init.Control.Lawful",
+        "Init.Control.Lawful.Basic",
+        "Init.Control.Lawful.Instances",
+        "Init.Control.Lawful.Lemmas",
+        "Init.Control.Lawful.MonadAttach",
+        "Init.Control.Lawful.MonadAttach.Instances",
+        "Init.Control.Lawful.MonadAttach.Lemmas",
+        "Init.Control.Lawful.MonadLift",
+        "Init.Control.Lawful.MonadLift.Basic",
+        "Init.Control.Lawful.MonadLift.Instances",
+        "Init.Control.Lawful.MonadLift.Lemmas",
+        "Init.Control.MonadAttach",
+        "Init.Control.Option",
+        "Init.Control.Reader",
+        "Init.Control.State",
+        "Init.Control.StateCps",
+        "Init.Control.StateRef",
+        "Init.Conv",
+        "Init.Core",
+        "Init.Data",
+        "Init.Data.AC",
+        "Init.Data.Array",
+        "Init.Data.Array.Attach",
+        "Init.Data.Array.Basic",
+        "Init.Data.Array.BasicAux",
+        "Init.Data.Array.BinSearch",
+        "Init.Data.Array.Bootstrap",
+        "Init.Data.Array.Count",
+        "Init.Data.Array.DecidableEq",
+        "Init.Data.Array.Erase",
+        "Init.Data.Array.Extract",
+        "Init.Data.Array.FinRange",
+        "Init.Data.Array.Find",
+        "Init.Data.Array.GetLit",
+        "Init.Data.Array.InsertIdx",
+        "Init.Data.Array.InsertionSort",
+        "Init.Data.Array.Int",
+        "Init.Data.Array.Lemmas",
+        "Init.Data.Array.Lex",
+        "Init.Data.Array.Lex.Basic",
+        "Init.Data.Array.Lex.Lemmas",
+        "Init.Data.Array.MapIdx",
+        "Init.Data.Array.Mem",
+        "Init.Data.Array.MinMax",
+        "Init.Data.Array.Monadic",
+        "Init.Data.Array.Nat",
+        "Init.Data.Array.OfFn",
+        "Init.Data.Array.Perm",
+        "Init.Data.Array.QSort",
+        "Init.Data.Array.QSort.Basic",
+        "Init.Data.Array.Range",
+        "Init.Data.Array.Set",
+        "Init.Data.Array.Sort",
+        "Init.Data.Array.Sort.Basic",
+        "Init.Data.Array.Sort.Lemmas",
+        "Init.Data.Array.Subarray",
+        "Init.Data.Array.Subarray.Split",
+        "Init.Data.Array.TakeDrop",
+        "Init.Data.Array.Zip",
+        "Init.Data.BEq",
+        "Init.Data.BitVec",
+        "Init.Data.BitVec.Basic",
+        "Init.Data.BitVec.BasicAux",
+        "Init.Data.BitVec.Bitblast",
+        "Init.Data.BitVec.Bootstrap",
+        "Init.Data.BitVec.Decidable",
+        "Init.Data.BitVec.Folds",
+        "Init.Data.BitVec.Lemmas",
+        "Init.Data.Bool",
+        "Init.Data.ByteArray",
+        "Init.Data.ByteArray.Basic",
+        "Init.Data.ByteArray.Bootstrap",
+        "Init.Data.ByteArray.Extra",
+        "Init.Data.ByteArray.Lemmas",
+        "Init.Data.Cast",
+        "Init.Data.Char",
+        "Init.Data.Char.Basic",
+        "Init.Data.Char.Lemmas",
+        "Init.Data.Char.Order",
+        "Init.Data.Char.Ordinal",
+        "Init.Data.Dyadic",
+        "Init.Data.Dyadic.Basic",
+        "Init.Data.Dyadic.Instances",
+        "Init.Data.Dyadic.Inv",
+        "Init.Data.Dyadic.Round",
+        "Init.Data.Fin",
+        "Init.Data.Fin.Basic",
+        "Init.Data.Fin.Bitwise",
+        "Init.Data.Fin.Fold",
+        "Init.Data.Fin.Iterate",
+        "Init.Data.Fin.Lemmas",
+        "Init.Data.Fin.Log2",
+        "Init.Data.Fin.OverflowAware",
+        "Init.Data.Float",
+        "Init.Data.Float32",
+        "Init.Data.FloatArray",
+        "Init.Data.FloatArray.Basic",
+        "Init.Data.Format",
+        "Init.Data.Format.Basic",
+        "Init.Data.Format.Instances",
+        "Init.Data.Format.Macro",
+        "Init.Data.Format.Syntax",
+        "Init.Data.Function",
+        "Init.Data.Hashable",
+        "Init.Data.Int",
+        "Init.Data.Int.Basic",
+        "Init.Data.Int.Bitwise",
+        "Init.Data.Int.Bitwise.Basic",
+        "Init.Data.Int.Bitwise.Lemmas",
+        "Init.Data.Int.Compare",
+        "Init.Data.Int.Cooper",
+        "Init.Data.Int.DivMod",
+        "Init.Data.Int.DivMod.Basic",
+        "Init.Data.Int.DivMod.Bootstrap",
+        "Init.Data.Int.DivMod.Lemmas",
+        "Init.Data.Int.DivMod.Pow",
+        "Init.Data.Int.Gcd",
+        "Init.Data.Int.Lemmas",
+        "Init.Data.Int.LemmasAux",
+        "Init.Data.Int.Linear",
+        "Init.Data.Int.OfNat",
+        "Init.Data.Int.Order",
+        "Init.Data.Int.Pow",
+        "Init.Data.Int.Repr",
+        "Init.Data.Int.ToString",
+        "Init.Data.Iterators",
+        "Init.Data.Iterators.Basic",
+        "Init.Data.Iterators.Combinators",
+        "Init.Data.Iterators.Combinators.Append",
+        "Init.Data.Iterators.Combinators.Attach",
+        "Init.Data.Iterators.Combinators.FilterMap",
+        "Init.Data.Iterators.Combinators.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic",
+        "Init.Data.Iterators.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Combinators.Take",
+        "Init.Data.Iterators.Combinators.ULift",
+        "Init.Data.Iterators.Consumers",
+        "Init.Data.Iterators.Consumers.Access",
+        "Init.Data.Iterators.Consumers.Collect",
+        "Init.Data.Iterators.Consumers.Loop",
+        "Init.Data.Iterators.Consumers.Monadic",
+        "Init.Data.Iterators.Consumers.Monadic.Access",
+        "Init.Data.Iterators.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Consumers.Monadic.Partial",
+        "Init.Data.Iterators.Consumers.Monadic.Total",
+        "Init.Data.Iterators.Consumers.Partial",
+        "Init.Data.Iterators.Consumers.Stream",
+        "Init.Data.Iterators.Consumers.Total",
+        "Init.Data.Iterators.Internal",
+        "Init.Data.Iterators.Internal.LawfulMonadLiftFunction",
+        "Init.Data.Iterators.Lemmas",
+        "Init.Data.Iterators.Lemmas.Basic",
+        "Init.Data.Iterators.Lemmas.Combinators",
+        "Init.Data.Iterators.Lemmas.Combinators.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Append",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Attach",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FilterMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.FlatMap",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.Monadic.ULift",
+        "Init.Data.Iterators.Lemmas.Combinators.Take",
+        "Init.Data.Iterators.Lemmas.Combinators.ULift",
+        "Init.Data.Iterators.Lemmas.Consumers",
+        "Init.Data.Iterators.Lemmas.Consumers.Access",
+        "Init.Data.Iterators.Lemmas.Consumers.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Loop",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Collect",
+        "Init.Data.Iterators.Lemmas.Consumers.Monadic.Loop",
+        "Init.Data.Iterators.Lemmas.Monadic.Basic",
+        "Init.Data.Iterators.Lemmas.Producers",
+        "Init.Data.Iterators.Lemmas.Producers.List",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic",
+        "Init.Data.Iterators.Lemmas.Producers.Monadic.List",
+        "Init.Data.Iterators.PostconditionMonad",
+        "Init.Data.Iterators.Producers",
+        "Init.Data.Iterators.Producers.List",
+        "Init.Data.Iterators.Producers.Monadic",
+        "Init.Data.Iterators.Producers.Monadic.List",
+        "Init.Data.Iterators.ToIterator",
+        "Init.Data.LawfulHashable",
+        "Init.Data.List",
+        "Init.Data.List.Attach",
+        "Init.Data.List.Basic",
+        "Init.Data.List.BasicAux",
+        "Init.Data.List.Control",
+        "Init.Data.List.ControlImpl",
+        "Init.Data.List.Count",
+        "Init.Data.List.Erase",
+        "Init.Data.List.FinRange",
+        "Init.Data.List.Find",
+        "Init.Data.List.Impl",
+        "Init.Data.List.Int",
+        "Init.Data.List.Int.Sum",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.Lex",
+        "Init.Data.List.MapIdx",
+        "Init.Data.List.MinMax",
+        "Init.Data.List.MinMaxIdx",
+        "Init.Data.List.MinMaxOn",
+        "Init.Data.List.Monadic",
+        "Init.Data.List.Nat",
+        "Init.Data.List.Nat.BEq",
+        "Init.Data.List.Nat.Basic",
+        "Init.Data.List.Nat.Count",
+        "Init.Data.List.Nat.Erase",
+        "Init.Data.List.Nat.Find",
+        "Init.Data.List.Nat.InsertIdx",
+        "Init.Data.List.Nat.Modify",
+        "Init.Data.List.Nat.Pairwise",
+        "Init.Data.List.Nat.Perm",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Nat.Sublist",
+        "Init.Data.List.Nat.Sum",
+        "Init.Data.List.Nat.TakeDrop",
+        "Init.Data.List.Notation",
+        "Init.Data.List.OfFn",
+        "Init.Data.List.Pairwise",
+        "Init.Data.List.Perm",
+        "Init.Data.List.Range",
+        "Init.Data.List.Scan",
+        "Init.Data.List.Scan.Basic",
+        "Init.Data.List.Scan.Lemmas",
+        "Init.Data.List.Sort",
+        "Init.Data.List.Sort.Basic",
+        "Init.Data.List.Sort.Impl",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.List.SplitOn",
+        "Init.Data.List.SplitOn.Basic",
+        "Init.Data.List.SplitOn.Lemmas",
+        "Init.Data.List.Sublist",
+        "Init.Data.List.TakeDrop",
+        "Init.Data.List.ToArray",
+        "Init.Data.List.ToArrayImpl",
+        "Init.Data.List.Zip",
+        "Init.Data.Nat",
+        "Init.Data.Nat.Basic",
+        "Init.Data.Nat.Bitwise",
+        "Init.Data.Nat.Bitwise.Basic",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Compare",
+        "Init.Data.Nat.Control",
+        "Init.Data.Nat.Coprime",
+        "Init.Data.Nat.Div",
+        "Init.Data.Nat.Div.Basic",
+        "Init.Data.Nat.Div.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Fold",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Nat.Lcm",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Linear",
+        "Init.Data.Nat.Log2",
+        "Init.Data.Nat.MinMax",
+        "Init.Data.Nat.Mod",
+        "Init.Data.Nat.Order",
+        "Init.Data.Nat.Power2",
+        "Init.Data.Nat.Power2.Basic",
+        "Init.Data.Nat.Power2.Lemmas",
+        "Init.Data.Nat.SOM",
+        "Init.Data.Nat.Simproc",
+        "Init.Data.Nat.ToString",
+        "Init.Data.NeZero",
+        "Init.Data.OfScientific",
+        "Init.Data.Option",
+        "Init.Data.Option.Array",
+        "Init.Data.Option.Attach",
+        "Init.Data.Option.Basic",
+        "Init.Data.Option.BasicAux",
+        "Init.Data.Option.Coe",
+        "Init.Data.Option.Function",
+        "Init.Data.Option.Instances",
+        "Init.Data.Option.Lemmas",
+        "Init.Data.Option.List",
+        "Init.Data.Option.Monadic",
+        "Init.Data.Ord",
+        "Init.Data.Ord.Array",
+        "Init.Data.Ord.Basic",
+        "Init.Data.Ord.BitVec",
+        "Init.Data.Ord.SInt",
+        "Init.Data.Ord.String",
+        "Init.Data.Ord.UInt",
+        "Init.Data.Ord.Vector",
+        "Init.Data.Order",
+        "Init.Data.Order.Classes",
+        "Init.Data.Order.ClassesExtra",
+        "Init.Data.Order.Factories",
+        "Init.Data.Order.FactoriesExtra",
+        "Init.Data.Order.Lemmas",
+        "Init.Data.Order.LemmasExtra",
+        "Init.Data.Order.MinMaxOn",
+        "Init.Data.Order.Opposite",
+        "Init.Data.Order.Ord",
+        "Init.Data.Order.PackageFactories",
+        "Init.Data.PLift",
+        "Init.Data.Prod",
+        "Init.Data.Queue",
+        "Init.Data.RArray",
+        "Init.Data.Random",
+        "Init.Data.Range",
+        "Init.Data.Range.Basic",
+        "Init.Data.Range.Lemmas",
+        "Init.Data.Range.Polymorphic",
+        "Init.Data.Range.Polymorphic.Basic",
+        "Init.Data.Range.Polymorphic.BitVec",
+        "Init.Data.Range.Polymorphic.Char",
+        "Init.Data.Range.Polymorphic.Fin",
+        "Init.Data.Range.Polymorphic.GetElemTactic",
+        "Init.Data.Range.Polymorphic.Instances",
+        "Init.Data.Range.Polymorphic.Int",
+        "Init.Data.Range.Polymorphic.IntLemmas",
+        "Init.Data.Range.Polymorphic.Internal.SignedBitVec",
+        "Init.Data.Range.Polymorphic.Iterators",
+        "Init.Data.Range.Polymorphic.Lemmas",
+        "Init.Data.Range.Polymorphic.Map",
+        "Init.Data.Range.Polymorphic.Nat",
+        "Init.Data.Range.Polymorphic.NatLemmas",
+        "Init.Data.Range.Polymorphic.PRange",
+        "Init.Data.Range.Polymorphic.RangeIterator",
+        "Init.Data.Range.Polymorphic.SInt",
+        "Init.Data.Range.Polymorphic.Stream",
+        "Init.Data.Range.Polymorphic.UInt",
+        "Init.Data.Range.Polymorphic.UpwardEnumerable",
+        "Init.Data.Rat",
+        "Init.Data.Rat.Basic",
+        "Init.Data.Rat.Lemmas",
+        "Init.Data.Repr",
+        "Init.Data.SInt",
+        "Init.Data.SInt.Basic",
+        "Init.Data.SInt.Bitwise",
+        "Init.Data.SInt.Float",
+        "Init.Data.SInt.Float32",
+        "Init.Data.SInt.Lemmas",
+        "Init.Data.Slice",
+        "Init.Data.Slice.Array",
+        "Init.Data.Slice.Array.Basic",
+        "Init.Data.Slice.Array.Iterator",
+        "Init.Data.Slice.Array.Lemmas",
+        "Init.Data.Slice.Basic",
+        "Init.Data.Slice.InternalLemmas",
+        "Init.Data.Slice.Lemmas",
+        "Init.Data.Slice.List",
+        "Init.Data.Slice.List.Basic",
+        "Init.Data.Slice.List.Iterator",
+        "Init.Data.Slice.List.Lemmas",
+        "Init.Data.Slice.Notation",
+        "Init.Data.Slice.Operations",
+        "Init.Data.Stream",
+        "Init.Data.String",
+        "Init.Data.String.Basic",
+        "Init.Data.String.Bootstrap",
+        "Init.Data.String.Decode",
+        "Init.Data.String.Defs",
+        "Init.Data.String.Extra",
+        "Init.Data.String.FindPos",
+        "Init.Data.String.Hashable",
+        "Init.Data.String.Iter",
+        "Init.Data.String.Iter.Basic",
+        "Init.Data.String.Iter.Intercalate",
+        "Init.Data.String.Iterate",
+        "Init.Data.String.Iterator",
+        "Init.Data.String.Legacy",
+        "Init.Data.String.Lemmas",
+        "Init.Data.String.Lemmas.Basic",
+        "Init.Data.String.Lemmas.FindPos",
+        "Init.Data.String.Lemmas.Hashable",
+        "Init.Data.String.Lemmas.Intercalate",
+        "Init.Data.String.Lemmas.IsEmpty",
+        "Init.Data.String.Lemmas.Iter",
+        "Init.Data.String.Lemmas.Iterate",
+        "Init.Data.String.Lemmas.Modify",
+        "Init.Data.String.Lemmas.Order",
+        "Init.Data.String.Lemmas.Pattern",
+        "Init.Data.String.Lemmas.Pattern.Basic",
+        "Init.Data.String.Lemmas.Pattern.Char",
+        "Init.Data.String.Lemmas.Pattern.Find",
+        "Init.Data.String.Lemmas.Pattern.Find.Basic",
+        "Init.Data.String.Lemmas.Pattern.Find.Char",
+        "Init.Data.String.Lemmas.Pattern.Find.Pred",
+        "Init.Data.String.Lemmas.Pattern.Find.String",
+        "Init.Data.String.Lemmas.Pattern.Memcmp",
+        "Init.Data.String.Lemmas.Pattern.Pred",
+        "Init.Data.String.Lemmas.Pattern.Split",
+        "Init.Data.String.Lemmas.Pattern.Split.Basic",
+        "Init.Data.String.Lemmas.Pattern.Split.Char",
+        "Init.Data.String.Lemmas.Pattern.Split.Pred",
+        "Init.Data.String.Lemmas.Pattern.String",
+        "Init.Data.String.Lemmas.Pattern.String.Basic",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardPattern",
+        "Init.Data.String.Lemmas.Pattern.String.ForwardSearcher",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Basic",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Char",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.Pred",
+        "Init.Data.String.Lemmas.Pattern.TakeDrop.String",
+        "Init.Data.String.Lemmas.Search",
+        "Init.Data.String.Lemmas.Slice",
+        "Init.Data.String.Lemmas.Splits",
+        "Init.Data.String.Lemmas.StringOrder",
+        "Init.Data.String.Lemmas.TakeDrop",
+        "Init.Data.String.Modify",
+        "Init.Data.String.OrderInstances",
+        "Init.Data.String.Pattern",
+        "Init.Data.String.Pattern.Basic",
+        "Init.Data.String.Pattern.Char",
+        "Init.Data.String.Pattern.Pred",
+        "Init.Data.String.Pattern.String",
+        "Init.Data.String.PosRaw",
+        "Init.Data.String.Search",
+        "Init.Data.String.Slice",
+        "Init.Data.String.Stream",
+        "Init.Data.String.Subslice",
+        "Init.Data.String.Substring",
+        "Init.Data.String.TakeDrop",
+        "Init.Data.String.Termination",
+        "Init.Data.String.ToSlice",
+        "Init.Data.Subtype",
+        "Init.Data.Subtype.Basic",
+        "Init.Data.Subtype.Order",
+        "Init.Data.Subtype.OrderExtra",
+        "Init.Data.Sum",
+        "Init.Data.Sum.Basic",
+        "Init.Data.Sum.Lemmas",
+        "Init.Data.ToString",
+        "Init.Data.ToString.Basic",
+        "Init.Data.ToString.Extra",
+        "Init.Data.ToString.Macro",
+        "Init.Data.ToString.Name",
+        "Init.Data.UInt",
+        "Init.Data.UInt.Basic",
+        "Init.Data.UInt.BasicAux",
+        "Init.Data.UInt.Bitwise",
+        "Init.Data.UInt.Lemmas",
+        "Init.Data.UInt.Log2",
+        "Init.Data.ULift",
+        "Init.Data.Vector",
+        "Init.Data.Vector.Algebra",
+        "Init.Data.Vector.Attach",
+        "Init.Data.Vector.Basic",
+        "Init.Data.Vector.Count",
+        "Init.Data.Vector.DecidableEq",
+        "Init.Data.Vector.Erase",
+        "Init.Data.Vector.Extract",
+        "Init.Data.Vector.FinRange",
+        "Init.Data.Vector.Find",
+        "Init.Data.Vector.InsertIdx",
+        "Init.Data.Vector.Int",
+        "Init.Data.Vector.Lemmas",
+        "Init.Data.Vector.Lex",
+        "Init.Data.Vector.MapIdx",
+        "Init.Data.Vector.Monadic",
+        "Init.Data.Vector.Nat",
+        "Init.Data.Vector.OfFn",
+        "Init.Data.Vector.Perm",
+        "Init.Data.Vector.Range",
+        "Init.Data.Vector.Stream",
+        "Init.Data.Vector.Zip",
+        "Init.Data.Zero",
+        "Init.Dynamic",
+        "Init.Ext",
+        "Init.GetElem",
+        "Init.Grind",
+        "Init.Grind.AC",
+        "Init.Grind.Annotated",
+        "Init.Grind.Attr",
+        "Init.Grind.Cases",
+        "Init.Grind.Config",
+        "Init.Grind.Ext",
+        "Init.Grind.FieldNormNum",
+        "Init.Grind.Injective",
+        "Init.Grind.Interactive",
+        "Init.Grind.Lemmas",
+        "Init.Grind.Lint",
+        "Init.Grind.Module",
+        "Init.Grind.Module.Basic",
+        "Init.Grind.Module.Envelope",
+        "Init.Grind.Module.NatModuleNorm",
+        "Init.Grind.Module.OfNatModule",
+        "Init.Grind.Norm",
+        "Init.Grind.Offset",
+        "Init.Grind.Order",
+        "Init.Grind.Ordered",
+        "Init.Grind.Ordered.Field",
+        "Init.Grind.Ordered.Int",
+        "Init.Grind.Ordered.Linarith",
+        "Init.Grind.Ordered.Module",
+        "Init.Grind.Ordered.Order",
+        "Init.Grind.Ordered.Rat",
+        "Init.Grind.Ordered.Ring",
+        "Init.Grind.PP",
+        "Init.Grind.Propagator",
+        "Init.Grind.Ring",
+        "Init.Grind.Ring.Basic",
+        "Init.Grind.Ring.CommSemiringAdapter",
+        "Init.Grind.Ring.CommSolver",
+        "Init.Grind.Ring.Envelope",
+        "Init.Grind.Ring.Field",
+        "Init.Grind.Ring.OfScientific",
+        "Init.Grind.Ring.ToInt",
+        "Init.Grind.Tactics",
+        "Init.Grind.ToInt",
+        "Init.Grind.ToIntLemmas",
+        "Init.Grind.Util",
+        "Init.GrindInstances",
+        "Init.GrindInstances.Nat",
+        "Init.GrindInstances.Ring",
+        "Init.GrindInstances.Ring.BitVec",
+        "Init.GrindInstances.Ring.Fin",
+        "Init.GrindInstances.Ring.Int",
+        "Init.GrindInstances.Ring.Nat",
+        "Init.GrindInstances.Ring.Rat",
+        "Init.GrindInstances.Ring.SInt",
+        "Init.GrindInstances.Ring.UInt",
+        "Init.GrindInstances.ToInt",
+        "Init.Guard",
+        "Init.Hints",
+        "Init.Internal",
+        "Init.Internal.Order",
+        "Init.Internal.Order.Basic",
+        "Init.Internal.Order.Lemmas",
+        "Init.Internal.Order.Tactic",
+        "Init.LawfulBEqTactics",
+        "Init.MacroTrace",
+        "Init.Meta",
+        "Init.Meta.Defs",
+        "Init.MetaTypes",
+        "Init.MethodSpecsSimp",
+        "Init.Notation",
+        "Init.NotationExtra",
+        "Init.Omega",
+        "Init.Omega.Coeffs",
+        "Init.Omega.Constraint",
+        "Init.Omega.Int",
+        "Init.Omega.IntList",
+        "Init.Omega.LinearCombo",
+        "Init.Omega.Logic",
+        "Init.Prelude",
+        "Init.PropLemmas",
+        "Init.RCases",
+        "Init.ShareCommon",
+        "Init.SimpLemmas",
+        "Init.Simproc",
+        "Init.SizeOf",
+        "Init.SizeOfLemmas",
+        "Init.Sym",
+        "Init.Sym.Lemmas",
+        "Init.Sym.Simp.SimprocDSL",
+        "Init.Syntax",
+        "Init.System",
+        "Init.System.FilePath",
+        "Init.System.IO",
+        "Init.System.IOError",
+        "Init.System.Platform",
+        "Init.System.Promise",
+        "Init.System.ST",
+        "Init.System.Uri",
+        "Init.Tactics",
+        "Init.TacticsExtra",
+        "Init.Task",
+        "Init.Try",
+        "Init.Util",
+        "Init.WF",
+        "Init.WFComputable",
+        "Init.WFExtrinsicFix",
+        "Init.WFTactics",
+        "Init.While",
+        "InquirySufficiency",
+        "OpenOntology.Core",
+        "OpenOntology.CoreBridges",
+        "OpenOntology.CoreTheory",
+        "OpenOntology.CoreWitnesses",
+        "RelationalRenewal",
+        "ScaleIrreducibility.Core",
+        "ScaleIrreducibility.CoreCatalytic",
+        "ScaleIrreducibility.CoreTheory",
+        "ScaleIrreducibility.CoreWitnesses"
+      ],
+      "decls": [
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Object.BoundaryStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.ctorElim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "ctorElim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.ctorElimType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "ctorElimType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Object.BoundaryStratum.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s1.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s1",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s1.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s1",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s2",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s2"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s2.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s2",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.BoundaryStratum.s2.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "s2",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.toCtorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "toCtorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.toSurfaceStratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "toSurfaceStratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.BoundaryStratum.toSurfaceStratum.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "BoundaryStratum",
+            "toSurfaceStratum",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Object.LossStatus",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.LossStatus.coarsened",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "coarsened"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.coarsened.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "coarsened",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.LossStatus.coarsened.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "coarsened",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.ctorElim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "ctorElim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.ctorElimType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "ctorElimType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.LossStatus.dropped",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "dropped"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.dropped.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "dropped",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.LossStatus.dropped.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "dropped",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.isBlindnessRisk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "isBlindnessRisk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.isPreserving",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "isPreserving"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.isPreserving.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "isPreserving",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.LossStatus.kept",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "kept"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.kept.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "kept",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.LossStatus.kept.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "kept",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Object.LossStatus.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.toCtorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "toCtorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.LossStatus.widened",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "widened"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.LossStatus.widened.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "widened",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.LossStatus.widened.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "LossStatus",
+            "widened",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Object.ObservableObject",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.boundaryTag",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "boundaryTag"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.coupled",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "coupled"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.disturbs",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "disturbs"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.floor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "floor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.guard",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "guard"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.ObservableObject.mk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "mk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.mk._flat_ctor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "mk",
+            "_flat_ctor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.mk.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "mk",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.ObservableObject.mk.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "mk",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.obsAgree",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "obsAgree"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.obsFamily",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "obsFamily"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.obsMap",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "obsMap"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.proc",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "proc"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Object.ObservableObject.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.reserve",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "reserve"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.reserveSafe",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "reserveSafe"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.ObservableObject.uncoupledSubprocess",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "ObservableObject",
+            "uncoupledSubprocess"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.ctorElim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "ctorElim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.ctorElimType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "ctorElimType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.hasOpenLocus",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "hasOpenLocus"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.hasOpenLocus.match_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "hasOpenLocus",
+            "match_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.mapped",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "mapped"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.mapped.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "mapped",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.mapped.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "mapped",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.toCtorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "toCtorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.unmappedYet",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "unmappedYet"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.unmappedYet.elim",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "unmappedYet",
+            "elim"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.OpenBoundaryTag.unmappedYet.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "OpenBoundaryTag",
+            "unmappedYet",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "inductive",
+          "name": "Daoli.DSL.Object.StepLedger",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger._sizeOf_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "_sizeOf_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger._sizeOf_inst",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "_sizeOf_inst"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.action",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "action"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.casesOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "casesOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.ctorIdx",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "ctorIdx"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.fromState",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "fromState"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.lossStatus",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "lossStatus"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "ctor",
+          "name": "Daoli.DSL.Object.StepLedger.mk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "mk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.mk._flat_ctor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "mk",
+            "_flat_ctor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.mk.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "mk",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.StepLedger.mk.sizeOf_spec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "mk",
+            "sizeOf_spec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.noConfusion",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "noConfusion"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.noConfusionType",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "noConfusionType"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.nonDisturbing",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "nonDisturbing"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "rec",
+          "name": "Daoli.DSL.Object.StepLedger.rec",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "rec"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.recOn",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "recOn"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.StepLedger.reserveHeadroomOk",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "reserveHeadroomOk"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.StepLedger.stepValid",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "stepValid"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.stratum",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "stratum"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.toState",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "toState"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.StepLedger.uncoupledInvariant",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "StepLedger",
+            "uncoupledInvariant"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.boundaryStratum_allows_lean_anchors",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "boundaryStratum_allows_lean_anchors"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_boundary_stratum_safe",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_boundary_stratum_safe"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_coupled_dissipative_preserves_sublevel",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_coupled_dissipative_preserves_sublevel"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_dissipative_step_preserves_sublevel",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_dissipative_step_preserves_sublevel"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_dynamics_cannot_entail_normative",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_dynamics_cannot_entail_normative"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_fiber_collision_refutes_exact_cert",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_fiber_collision_refutes_exact_cert"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_finite_ledger_never_eternal",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_finite_ledger_never_eternal"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_non_disturbing_trace_preserves_obs"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs.match_1_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_non_disturbing_trace_preserves_obs",
+            "match_1_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.object_non_disturbing_trace_preserves_obs.match_1_7",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_non_disturbing_trace_preserves_obs",
+            "match_1_7"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_open_future_preserved_under_handoff",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_open_future_preserved_under_handoff"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_step_reserve_preserves_floor",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_step_reserve_preserves_floor"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "theorem",
+          "name": "Daoli.DSL.Object.object_uncoupled_step_invariant",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_uncoupled_step_invariant"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.object_uncoupled_step_invariant.match_1_1",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "object_uncoupled_step_invariant",
+            "match_1_1"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.«界体»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "界体"
+          ]
+        },
+        {
+          "axioms": [],
+          "kind": "def",
+          "name": "Daoli.DSL.Object.«行迹»",
+          "parts": [
+            "Daoli",
+            "DSL",
+            "Object",
+            "行迹"
+          ]
+        }
+      ],
+      "direct": [
+        "CompilerTarget",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Notation",
+        "Init",
+        "Init"
+      ],
+      "source_sha256": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
+      "olean_sha256": "25dfc181f286fdde21797f24f28214d1c3736eaeb9a02d7842a2fe0908a26f9f"
+    },
     "DaoliDSL": {
       "closure": [
         "Becoming.Acceptance",
@@ -9325,6 +14731,9 @@
         "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
         "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
         "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Object",
         "DaoliNativeKernel",
         "GenerativeCore",
         "GenerativeViability.Core",
@@ -11486,12 +16895,15 @@
       "decls": [],
       "direct": [
         "CompilerTarget",
+        "DaoliDSL.Glyphs",
+        "DaoliDSL.Notation",
+        "DaoliDSL.Object",
         "Init",
         "Init",
         "Lean"
       ],
-      "source_sha256": "8301c6e5f1d4e1f88236ef0bc234fef2165449f83aac55fedc370e213545fc2f",
-      "olean_sha256": "52fb7dfbd40fd1a21e63b1b12ddb407e0bbaaafd4644564fef459af0af17eec5"
+      "source_sha256": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619",
+      "olean_sha256": "bccba641a232d12f508042a8bec275cb3d500ed873b29c3da83199385894bb6e"
     }
   },
   "mirrors": {
@@ -11522,6 +16934,10 @@
     "Eta",
     "Morphisms",
     "AllowedFalse",
-    "DSL"
+    "DSL",
+    "DSLMetadata",
+    "NegReadImport",
+    "NegAnchorForbidden",
+    "NegTaintDrop"
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row SR1 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
+"""Row SR2 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
 from __future__ import annotations
 
 import argparse
@@ -25,23 +25,37 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "StructuralRecurrence (Row SR1, 0-axiom Init-only L1 constructive package): formalizes "
+    "StructuralRecurrence (Rows SR1-SR2, 0-axiom Init-only L1 constructive package): formalizes "
     "cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges "
     "(shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), "
-    "external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation "
-    "(fed_from_beyond, below_of_deficit_within, family_stays_below_at, family_ends_below_at), "
-    "Model-World Firewall 1 (finite_prefix_cannot_certify_classUnceasing), Evaluative Independence Firewall 2 "
-    "(dynamics_not_entails_stewardship + conditional_stewardship_bridge), the strictly separated 5-rung "
-    "VitalitySpectrum (MeetsL0-MeetsL4) with L3 summary blindness vs L4 refined readout, and finite Type 0 "
-    "countermodels W1/W2/W4/W5. Not proved and outside this package (Rule 2 limitations): empirical premise "
-    "satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from "
-    "finite logs; or normative ethical obligations derived from dynamics."
+    "external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation, "
+    "the decoupled partial-order VitalitySpectrum (ecological axis MeetsL0-MeetsL2 x agency axis "
+    "MeetsA1-MeetsA2, software agent witness a2_without_l2_software_agent_witness, poset incomparability, "
+    "L3 summary blindness vs L4 refined readout, and external Orientation towardLife|againstLife), "
+    "finite Type 0 countermodels W1/W2/W4/W5, and FullPictureBridge unifying all five evaluative axes "
+    "(Model-World Firewall 1 truth_not_entails_empirical_certification, closing Dynamical Feasibility "
+    "Boundary feasibility_boundary_diagnosis_vs_turnaround and exact_diagnosis_late_vs_in_time_witness "
+    "via Becoming.DeadlineCore / ClosedCapture / DownstreamConcernAndMediatedReturn, Is-Ought Firewall 2 "
+    "l4_not_entails_towardLife / a2_not_entails_towardLife / l4_admits_clearEyed_one_way_drain via "
+    "ParamIndep, orthogonal collusive_agreement_not_entails_towardLife / agreement_not_entails_external_renewal, "
+    "reverse breaks towardLife_not_entails_viability / towardLife_not_entails_classUnceasing, and "
+    "bounded local agency vs. unenclosed cross-scale unfolding via Becoming.Kernel.Diagonal "
+    "(local_family_never_exhausts_unfolding, no_complete_internal_readout_of_nontrivial_domain, "
+    "open_unfolding_constructive_witness, and OpenDynamicalNexus non-entailment "
+    "dynamical_nexus_with_unfolding_not_entails_towardLife), plus the Four Structural Laws of the "
+    "4x2 dynamical matrix (left_pole_only_depletes_or_blinds, bipolar_renewal_necessary_not_sufficient, "
+    "stratified_poset_non_total_and_no_terminal_stage, cross_diagonal_no_exhaustive_certification_or_readout, and "
+    "external_orientation_asymmetry_and_writeback_law). "
+    "Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real "
+    "ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs "
+    "(NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative obligations from dynamics or capability."
 )
 
 MODULES = [
     ("StructuralRecurrence.Core", "structural-recurrence/StructuralRecurrence/Core.lean"),
     ("StructuralRecurrence.VitalitySpectrum", "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean"),
     ("StructuralRecurrence.Witnesses", "structural-recurrence/StructuralRecurrence/Witnesses.lean"),
+    ("StructuralRecurrence.FullPictureBridge", "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean"),
     ("StructuralRecurrence", "structural-recurrence/StructuralRecurrence.lean"),
 ]
 
@@ -127,6 +141,152 @@ def find_lean_stdlib_dir(lean_bin: str) -> Path | None:
     return None
 
 
+def _strip_comments_lexical(text: str) -> str:
+    text = re.sub(r"/-.*?-/", " ", text, flags=re.S)
+    return re.sub(r"--[^\n]*", " ", text)
+
+
+def _discover_core_sources() -> dict[str, Path]:
+    src_map: dict[str, Path] = {}
+    src_roots = [
+        LEAN_ROOT / "becoming",
+        LEAN_ROOT / "deeper",
+        LEAN_ROOT / "inquiry-root",
+        LEAN_ROOT / "inquiry-root" / "sufficiency",
+        LEAN_ROOT / "conditional",
+        LEAN_ROOT,
+    ]
+    for root_dir in src_roots:
+        if not root_dir.is_dir():
+            continue
+        for p in sorted(root_dir.rglob("*.lean")):
+            if ".lake" in p.parts:
+                continue
+            if root_dir == LEAN_ROOT and p.parent != LEAN_ROOT:
+                continue
+            rel = p.relative_to(root_dir)
+            mod = ".".join(rel.with_suffix("").parts)
+            src_map.setdefault(mod, p)
+    return src_map
+
+
+def prepare_becoming_deps(
+    pkg_dir: Path,
+    out_dir: Path,
+    lean_bin: str,
+    becoming_oleans: Path,
+    stdlib_dir: Path | None,
+) -> list[str]:
+    """Ensure all imported Becoming/core .olean deps in out_dir are fresh and consistent (-j1)."""
+    repo_main_lean = becoming_oleans.parents[3]
+    src_map = _discover_core_sources()
+    own_mods = {m for m, _ in MODULES}
+    deps: dict[str, list[str]] = {}
+
+    def parse_deps(mod: str, src_override: Path | None = None) -> None:
+        if mod in deps or mod.startswith(("Init", "Std", "Lean", "Mathlib")):
+            return
+        src = src_override or src_map.get(mod)
+        if src is None or not src.is_file():
+            deps[mod] = []
+            return
+        txt = _strip_comments_lexical(src.read_text(encoding="utf-8"))
+        imps = [
+            i.replace("«", "").replace("»", "")
+            for i in re.findall(r"\bimport\s+(?:all\s+)?([\w.«»]+)", txt)
+        ]
+        deps[mod] = [i for i in imps if not i.startswith(("Init", "Std", "Lean", "Mathlib"))]
+        for i in deps[mod]:
+            parse_deps(i)
+
+    for mod_name, rel_from_lean_root in MODULES:
+        rel_in_pkg = rel_from_lean_root.split("/", 1)[1]
+        parse_deps(mod_name, pkg_dir / rel_in_pkg)
+
+    modal_ol = becoming_oleans / "Becoming" / "Kernel" / "Modal.olean"
+    cutoff = (modal_ol.stat().st_mtime - 600.0) if modal_ol.is_file() else 0.0
+    need: dict[str, bool] = {}
+    build_order: list[tuple[str, Path]] = []
+
+    def compute_need(mod: str) -> bool:
+        if mod in need:
+            return need[mod]
+        child_flags = [compute_need(d) for d in deps.get(mod, [])]
+        if mod in own_mods:
+            need[mod] = False
+            return False
+        ol = becoming_oleans / (mod.replace(".", "/") + ".olean")
+        stale = not ol.is_file()
+        if not stale and cutoff:
+            if ol.stat().st_mtime < cutoff:
+                stale = True
+            elif mod in src_map:
+                rel_path = src_map[mod].relative_to(LEAN_ROOT)
+                main_src = repo_main_lean / rel_path
+                if main_src.is_file() and ol.stat().st_mtime < main_src.stat().st_mtime:
+                    stale = True
+        res = stale or any(child_flags)
+        need[mod] = res
+        if res and mod in src_map:
+            build_order.append((mod, src_map[mod]))
+        return res
+
+    for mod_name, _ in MODULES:
+        compute_need(mod_name)
+
+    skip = {m for m, _ in build_order} | {"Becoming.PredicateIteration"}
+    for ol in becoming_oleans.rglob("*.olean"):
+        rel = ol.relative_to(becoming_oleans)
+        mod = ".".join(rel.with_suffix("").parts)
+        if mod in skip:
+            continue
+        target = out_dir / rel
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.symlink_to(ol)
+
+    if not build_order:
+        return []
+
+    deps_cache = Path(tempfile.gettempdir()) / "sr2-becoming-deps-v2"
+    deps_cache.mkdir(parents=True, exist_ok=True)
+    path_parts = [str(out_dir)]
+    if stdlib_dir is not None:
+        path_parts.append(str(stdlib_dir))
+    env = dict(os.environ)
+    env["LEAN_PATH"] = os.pathsep.join(path_parts)
+    env["LEAN_NUM_THREADS"] = "1"
+
+    errors: list[str] = []
+    for mod, src in build_order:
+        rel_ol = Path(mod.replace(".", "/") + ".olean")
+        out_ol = out_dir / rel_ol
+        out_ol.parent.mkdir(parents=True, exist_ok=True)
+        cached_ol = deps_cache / rel_ol
+        if cached_ol.is_file() and cached_ol.stat().st_mtime >= src.stat().st_mtime:
+            if not out_ol.exists():
+                out_ol.symlink_to(cached_ol)
+            continue
+        rel_src = Path(mod.replace(".", "/") + ".lean")
+        dst_src = out_dir / rel_src
+        dst_src.parent.mkdir(parents=True, exist_ok=True)
+        dst_src.write_bytes(src.read_bytes())
+        proc = subprocess.run(
+            [lean_bin, "-o", str(rel_ol), str(rel_src)],
+            cwd=str(out_dir),
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            errors.append(f"Prebuild dependency {mod} failed: {proc.stderr.strip() or proc.stdout.strip()}")
+            break
+        cached_ol.parent.mkdir(parents=True, exist_ok=True)
+        cached_ol.write_bytes(out_ol.read_bytes())
+    return errors
+
+
 def scan_module(rel_path: str, text: str) -> dict:
     errors: list[str] = []
     if "AI-written" not in text[:1500]:
@@ -198,9 +358,12 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path, lean_
     total_types = 0
 
     stdlib_dir = find_lean_stdlib_dir(lean_bin)
-    with tempfile.TemporaryDirectory(prefix="sr1_lean_build_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="sr2_lean_build_") as tmp:
         out_dir = Path(tmp)
-        path_parts = [str(out_dir), str(becoming_oleans)]
+        dep_errors = prepare_becoming_deps(pkg_dir, out_dir, lean_bin, becoming_oleans, stdlib_dir)
+        errors.extend(dep_errors)
+
+        path_parts = [str(out_dir)]
         if lean_path_extra:
             path_parts.extend(str(p) for p in lean_path_extra)
         if stdlib_dir is not None:
@@ -223,20 +386,21 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path, lean_
             source_paths[mod_name] = rel_from_lean_root
             source_sha256[mod_name] = digest
 
-            olean_out = out_dir / (mod_name.replace(".", "/") + ".olean")
-            olean_out.parent.mkdir(parents=True, exist_ok=True)
-            proc = subprocess.run(
-                [lean_bin, "-DwarningAsError=true", "-o", str(olean_out), str(src_path)],
-                cwd=str(pkg_dir),
-                env=env,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if proc.returncode != 0:
-                errors.append(
-                    f"Lean compile failed for {mod_name}: {proc.stderr.strip() or proc.stdout.strip()}"
+            if not dep_errors:
+                olean_out = out_dir / (mod_name.replace(".", "/") + ".olean")
+                olean_out.parent.mkdir(parents=True, exist_ok=True)
+                proc = subprocess.run(
+                    [lean_bin, "-DwarningAsError=true", "-o", str(olean_out), str(src_path)],
+                    cwd=str(pkg_dir),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
                 )
+                if proc.returncode != 0:
+                    errors.append(
+                        f"Lean compile failed for {mod_name}: {proc.stderr.strip() or proc.stdout.strip()}"
+                    )
             for decl_name, kind in scan["authored"].items():
                 all_authored.append((mod_name, decl_name, kind))
 
@@ -310,7 +474,7 @@ def run_tamper_suite(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> dic
     tamper_mod_path = pkg_dir / "test_structural_recurrence_tampers.py"
     if not tamper_mod_path.is_file():
         return {"tamper_suite_present": "failed: missing test_structural_recurrence_tampers.py"}
-    spec = importlib.util.spec_from_file_location("sr1_tampers", tamper_mod_path)
+    spec = importlib.util.spec_from_file_location("sr2_tampers", tamper_mod_path)
     if spec is None or spec.loader is None:
         return {"tamper_suite_load": "failed"}
     mod = importlib.util.module_from_spec(spec)
@@ -365,7 +529,7 @@ def main() -> int:
     receipt = {
         "schema_version": 3,
         "package": PACKAGE,
-        "row": "SR1",
+        "row": "SR2",
         "status": "passed",
         "toolchain": TOOLCHAIN,
         "allowed_axioms": [],

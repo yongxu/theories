@@ -1,18 +1,18 @@
-# 因果轮回、生生不息与生灵五阶谱（`Row SR1`）
+# 因果轮回、偏序生灵谱（`L0–L2 × A1–A2`）与全图五对统一架构（`Rows SR1–SR2`）
 
-[首页](../../../README.zh.md) · [English](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [立向原文 THEWAY](../../../THEWAY.md) · [形式内核](../KERNEL.zh.md) · [术语总表](../../../TERMINOLOGY.md) · [Lean 形式包](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) · [试界场实验](../../../experiments/structural-recurrence-boundary-trial/README.md)
+[首页](../../../README.zh.md) · [English](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [立向原文 THEWAY](../../../THEWAY.md) · [形式内核](../KERNEL.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [术语总表](../../../TERMINOLOGY.md) · [Lean 形式包](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) · [试界场实验](../../../experiments/structural-recurrence-boundary-trial/README.md)
 
-*2026 年 12 月 6 日（`Row SR1`）。依据 [Ren 的 12 月 6 日原话归档](../../../sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md) 整理。下文每条判断严格标明其认识论位置（`理 ⊢` Lean 机器已证、`验 ⊭` 模型–世界边界 / 经验识别、`用 ▷` 试界场实测、`独 ⊭` 律义边界、`向〔生〕` 无强迫立向、`公 ⇄` 公共桥面）。[`THEWAY.md`](../../../THEWAY.md) 原文保持一字未改。*
+*2026 年 12 月 6–7 日（`Rows SR1–SR2`）。依据 Ren 的 12 月 6–7 日原话归档（[`SR1`](../../../sources/15-codex-theory-conversations/2026-12-06-causal-recurrence-shengsheng-and-wanwu-youling.md)、[`SR2`](../../../sources/15-codex-theory-conversations/2026-12-06-full-picture-five-pairs-and-l4-bifurcation.md)、[`SR2-八字`](../../../sources/15-codex-theory-conversations/2026-12-07-eight-character-dynamical-nexus-and-external-yuan.md)）整理。下文每条判断严格标明其认识论位置（`理 ⊢` Lean 机器已证、`验 ⊭` 模型–世界边界 / 经验识别、`用 ▷` 试界场实测、`独 ⊭` 律义边界、`向〔生〕` 无强迫立向、`公 ⇄` 公共桥面）。[`THEWAY.md`](../../../THEWAY.md) 原文保持一字未改。*
 
 ---
 
 ## 1. 一句话核心脉络（`公 ⇄` 统一贯通）
 
-谈到**“轮回”**，如果脱离一脉因果流，就很容易掉进两种旧框：要么把“轮回”想成有个脱离因果的灵魂实体换壳搬家，要么因没有前世记忆而滑向“一切断灭、做什么都无所谓”。在**见道（Seeing the Way）**的因果动力学图景里，整个链条其实极为清澈：
+在一脉因果流（`见道 · Seeing the Way`）中，**结构再现**、**能动觉择**、**AI 对齐**与**无强迫立向**本来连成一条不断裂的长链：
 
-1. **因果轮回的本质是“结构再现，同位异命”**：一再回来的不是独立灵魂实体，而是某种特定的动力学结构类（`StructuralClass`）；只要所在世界的“生”（`«生»` / `Arises`）持续创造条件，同类结构就会在因果流中一再结晶出来，每次落于不同载体（`物` / `子`）与不同境遇（`命`），因而活出不同的一生（*live different lives*，`DiverseReinstantiation`）。
-2. **护持其“生”的世界，直接回到“生生不息”**：对于有限的“我”而言，若“想”（带引号，跨越 `独 ⊭`）跨越局部肉身而一再出现，死守或抽干当下这一具壳恰恰是在断绝未来的生出条件（`同则不继`）；真正延续它的唯一条件，是护持那个能不断生出同类与他者之“生”的世界。
-3. **“真正的我 / 灵”连于“生”，且在万物中呈五阶连续谱**：剥开临时肉身与局部记忆的壳，贯穿其中、能一再成势的活结构即是古人所指的“灵（spirit）”；而在一脉因果流中，万物各自承载着深浅不同的**生之耦合深度**，构成严格分层的**生灵五阶谱（`L0–L4`）**——既不断裂为机械二元论，也不糊涂地把石头拟人化。
+1. **因果轮回是“结构再现，同位异命”（`理 ⊢`）**：一再回来的不是脱离因果的灵魂实体，而是动力学结构类（`StructuralClass`）；只要世界之“生”（`«生»`）持续提供条件，同类结构就会在不同载体（`物`/`子`）与不同境遇（`命`）中一再结晶、活出不同的一生（*live different lives*，`DiverseReinstantiation`）。
+2. **偏序生灵谱与 `L4` 智仁分水岭（`理 ⊢` + `独 ⊭`）**：从 `物/子` 的动与生中长出的深度耦合，并非强制所有存在穿过生物互养的单线阶梯，而是一个**双轴偏序（`L0–L2` 生态互养轴 × `A1–A2` 表征反观轴）**，从而同时容纳碳基生命谱系（`L0→L1→L2→L3→L4`）与无肉身软件 AI（高 `A1/A2` 而无原生 `L2`）。尤为关键的是：`L4` 反身觉察与切换策略的纯能力（`reflectiveCapability`）**严格剥离于**伦理立向（`Orientation`: `towardLife | againstLife`）之外——看见因果与盲区本身不强制善（`智 ⊭ 仁`），恰恰因此让善恶成为真实的自由抉择。
+3. **五对评判与护生母体（`理 · 验 · 用 · 生 · 公`）**：个体、他者、万物与整体之间的顺生互生与承账护生，决定世界能否继续作为“生生不息”的母体；而要看清全图而不自欺，必须守住五对评判读法（`理—真假`、`验—对错`、`用—好坏`、`生—善恶`、正交 `公—通隔`）及它们之间精确的断裂边界。
 
 ---
 
@@ -20,12 +20,12 @@
 
 | 二维骨架位置 | 本议题对应内容 | 已核验依据 |
 |---|---|---|
-| **`理 ⊢ · 本`（`0`-公理 `Init` 核）** | `StructuralRecurrence`（`35` 条定理、`14` 个定义、`4` 个类型，`#print axioms` 全为 `[]`）：`DiverseReinstantiation`、`Becoming.Grammar` 桥接（`«生生»`、`«位核»`、`«异»`）、`Becoming.Arising` 与 `Becoming.Continuation` 复用推论、`L0–L4` 严格分离，及有限反例 `W1`/`W2`/`W4`/`W5` | [`Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean)、[`VitalitySpectrum.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) |
-| **`验 ⊭`（模型–世界边界）** | 有限时间前缀内的重现永不证明永恒轮回（`finite_prefix_cannot_certify_classUnceasing`）；有限样本中 `0` 命中只记为 `unmapped_yet`（`依然未知`，Rule 2），绝不判“死字” | [`Witnesses.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean)（`W5`） |
-| **`用 ▷`（试界场经验触点）** | 确定性边界实验 `SR1-BOUNDARY-TRIAL-v1`（`T = 40`）：`steward_L4_plural` 在 `4` 类载体 / `4` 种语境下达成 `40/40` 持续再现；`extractive_L3` 第 `3` 步塌陷、`monoculture_self_only` 第 `12` 步塌陷，并保留双失败边界壁 `D1`/`D2` | [`README.md`](../../../experiments/structural-recurrence-boundary-trial/README.md)、[`RESULTS.json`](../../../experiments/structural-recurrence-boundary-trial/RESULTS.json) |
-| **`独 ⊭`（律义不推边界）** | 纯动力学定律对“是否想护生/轮回”参数独立（`dynamics_not_entails_stewardship`，`W2`），仅导出带显式前提的条件桥（`conditional_stewardship_bridge`） | [`Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean) |
-| **`向〔生〕 ∅_dyn`（开放立向）** | 以无强迫方式立向于护持多元未来的“生生不息”；[`THEWAY.md`](../../../THEWAY.md) 原文保持完全独立 | [`THEWAY.md`](../../../THEWAY.md) |
-| **`公 ⇄`（公共桥面）** | **一脉双名、签名定界**（`Lean 签名 ≻ 受控中英文 ≻ 传统词汇`）、七字结构总纲（`生 · 命 · 灵 · 物 · 动 · 位 · 子` → `同位异命`）及相悖读法明晰对照 | 第 4–5 节 |
+| **`理 ⊢ · 本`（`0`-公理 `Init` 核）** | `StructuralRecurrence`（`66` 条定理、`19` 个定义、`7` 个类型 / `5` 个模块共 `92` 项声明，`#print axioms` 全为 `[]`，`-DwarningAsError=true`，零 `import Mathlib`，`6/6` 试讹控制全过；[Schema-2 声明记录](../results/records/structural-recurrence-and-dynamical-nexus-laws.md) · [验凭](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/structural-recurrence-verification.json) SHA-256 `e60f302b5e3411cac39a5a22727eaee53d9ab2eeb54c59d50b86bcd03282a9cd`）：`DiverseReinstantiation`、`Becoming.Grammar` 桥接、`L0–L2 × A1–A2` 偏序（`SpectrumLe`、`a2_without_l2_software_agent_witness`）、`Becoming.Kernel.Diagonal` 开放不测展开（`local_family_never_exhausts_unfolding`、`no_complete_internal_readout_of_nontrivial_domain`、`open_unfolding_constructive_witness`）、$4 \times 2$ 矩阵四条整体结构律（`left_pole_only_depletes_or_blinds`、`bipolar_renewal_necessary_not_sufficient`、`stratified_poset_non_total_and_no_terminal_stage`、`cross_diagonal_no_exhaustive_certification_or_readout`、`external_orientation_asymmetry_and_writeback_law`）、`FullPictureBridge` 各边界证明，以及 `W1`/`W2`/`W4`/`W5` | [`Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean)、[`VitalitySpectrum.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean)、[`FullPictureBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) |
+| **`验 ⊭`（模型–世界边界）** | 有限时间前缀永不证明永恒轮回或永恒安全（`truth_not_entails_empirical_certification`、`finite_prefix_cannot_certify_classUnceasing`、`NEVER_CERTIFIED_BY_FINITE_LOGS`）；有限样本 `0` 命中只记 `unmapped_yet`（`依然未知`，Rule 2） | [`Witnesses.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Witnesses.lean)（`W5`）、[`FullPictureBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) |
+| **`用 ▷`（试界场与护轨）** | 确定性实验 `SR2-BOUNDARY-TRIAL-v2`（`T = 40`、`8` 组情景、`7` 项预注册检验 `H1–H4`/`D1–D3` 全通过）+ 纯增量对齐护轨器 [`full_picture_audit.py`](../../../daoli/full_picture_audit.py)，诊断单向抽干承账者、共谋耗竭外部再生与评估感知探针逃逸 | [`README.md`](../../../experiments/structural-recurrence-boundary-trial/README.md)、[`RESULTS.json`](../../../experiments/structural-recurrence-boundary-trial/RESULTS.json)、[`full_picture_audit.py`](../../../daoli/full_picture_audit.py) |
+| **`独 ⊭`（律义不推边界）** | 无论纯动力学再现律（`dynamics_not_entails_stewardship`）、`L4`/`A2` 反观能力（`l4_not_entails_towardLife`、`a2_not_entails_towardLife`、`l4_admits_clearEyed_one_way_drain`），还是含开放不测展开的完整动力学八字网（`dynamical_nexus_with_unfolding_not_entails_towardLife`），均对 `Orientation.towardLife` 参数独立；`audit_full_picture_seams` 恒定输出 `DYNAMICS_GUARDED_ORIENTATION_OPEN` | [`Core.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/Core.lean)、[`FullPictureBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean) |
+| **`向〔生〕 ∅_dyn`（开放立向）** | 独立悬于动力学八字之外的无强迫之`愿`，算清不可逆损耗与承账者（`计`），立向护持多元未来的“生生不息”；[`THEWAY.md`](../../../THEWAY.md) 原文保持一字未改 | [`THEWAY.md`](../../../THEWAY.md) |
+| **`公 ⇄`（公共桥面）** | **一脉双名、签名定界**（`Lean 签名 ≻ 受控中英文 ≻ 传统词汇`）、评判五轴读法、对称四对八字动力学总纲（`物↔子 · 动↔生 · 位↔命 · 灵↔神` → `同位异命`）与外悬之`愿`、扩展相悖读法清单 | 第 3–8 节 |
 
 ---
 
@@ -33,62 +33,124 @@
 
 | 边界 | 核心区分 | 形式依据 / 实证边界 |
 |---|---|---|
-| **B1 无实体灵魂界** | 再现的是等价结构类（`cls : F → S` / `«位核»`）在不同载体与不同语境下的重现（`DiverseReinstantiation`），而非脱离因果的实体灵魂搬家；同时区分机械死循环、`跨载体异境再现`与`因果地形回写`三层 | `seat_core_preserves_arising_and_ceasing`、`different_lives_via_yi`、`memoryless_writeback_diverse_lives_witness`（`W4`） |
-| **B2 记忆断裂界** | 跨越载体传递的不是私人第一人称记忆盘，而是前序存在对共享条件地形的实际改写（`Causal Pass-Through`，`贯`）；既破“求这一世记忆永生”之执，也破“无记忆故一切虚无”之惑 | `W4`：`preservingWeb` 实现跨载体异境再现，而 `drainingWeb` 在 `cA` 耗尽条件后使 `cB` 再也不能生起 |
-| **B3 更新不推涌现界** | 在耗散条件下，“生”与条件更新是持续再现的**必要条件**，但绝非**充分条件** | `classUnceasing_needs_renewal`、`classUnceasing_needs_activeRenewer`；反例 `W1`（`renewal_without_classUnceasing_witness`，复用 `Becoming.Tide.renewal_without_arising`） |
-| **B4 自毁轮回界** | 净亏空抽干或陷入`自盲吸锁`的运作天生自断后路；在非自给前提下，长久存续依赖于跨种类多元互养与外部供给 | `dissipation_ends_classUnceasing`、`classUnceasing_needs_fed_from_beyond`、`deficit_ends_classUnceasing`；互补多元回环见 `Becoming.WhatLasts.lasting_composition_kinds_loop` |
-| **B5 模型–世界界（`验 ⊭`）** | 有限时间内的多次重现不能证明永恒轮回；有限样本零命中只代表`依然未知`（`unmapped_yet`，Rule 2） | `finite_prefix_cannot_certify_classUnceasing`、`finite_prefix_cannot_certify_witness`（`W5`） |
-| **B6 律不推义界（`独 ⊭`）** | 动力学只证明“若欲结构再现，则须不毁其生”的**条件关系**，绝不强推任何存在“应当想轮回”（这就是为什么“想”必须加引号） | `dynamics_not_entails_stewardship`、`dynamics_not_entails_wanting_witness`（`W2`）、`conditional_stewardship_bridge` |
-| **B7 生灵五阶谱界** | 万物同在一条因果流中，但按与“生”的耦合深度严格分为五阶（见第 4 节），严防机械割裂与扁平拟人 | `VitalitySpectrum`：`l0_separates_from_l1` 至 `l3_separates_from_l4`、`l3_lossy_summary_blind`、`l3_blind_vs_l4_separates_witness` |
-| **B8 公共桥面权威次序界** | **Lean 签名（全用精确动力学词） ≻ 受控中英文定义 ≻ 传统词汇（轮回/业/灵/万物有灵）**，不让传统词义反向绑架形式签名，并单列相悖读法 | [`TERMINOLOGY.md`](../../../TERMINOLOGY.md)、第 5 节相悖读法表 |
+| **B1 无实体灵魂界** | 再现的是等价结构类（`cls : F → S` / `«位核»`）在不同载体与不同语境下的重现（`DiverseReinstantiation`），而非脱离因果的实体灵魂搬家 | `seat_core_preserves_arising_and_ceasing`、`different_lives_via_yi`、`memoryless_writeback_diverse_lives_witness`（`W4`） |
+| **B2 记忆断裂界** | 跨越载体传递的不是私人第一人称记忆盘，而是前序存在对共享条件地形的真实改写（`Causal Pass-Through`，`贯`） | `W4`：`preservingWeb` 实现跨载体异境再现，而 `drainingWeb` 在 `cA` 耗尽条件后使 `cB` 再也不能生起 |
+| **B3 更新不推涌现界** | 在耗散条件下，“生”与条件更新是持续再现的**必要条件**，但绝非**充分条件** | `classUnceasing_needs_renewal`、`classUnceasing_needs_activeRenewer`；反例 `W1`（`Becoming.Tide.renewal_without_arising`） |
+| **B4 自毁轮回界** | 净亏空抽干或陷入`自盲吸锁`的运作天生自断后路；在非自给前提下，长久存续依赖于跨种类多元互养与外部供给 | `dissipation_ends_classUnceasing`、`classUnceasing_needs_fed_from_beyond`、`deficit_ends_classUnceasing`；`Becoming.WhatLasts.lasting_composition_kinds_loop` |
+| **B5 模型–世界界（`验 ⊭`）** | 有限时间内的重现或通过永不证明永恒成立；有限样本零命中只记`依然未知`（`unmapped_yet`，Rule 2） | `finite_prefix_cannot_certify_classUnceasing`、`truth_not_entails_empirical_certification`、`W5` |
+| **B6 律不推义界（`独 ⊭` / `智 ⊭ 仁`）** | 动力学与 `L4`/`A2` 反观能力都不强推“应当护生” | `dynamics_not_entails_stewardship`、`l4_not_entails_towardLife`、`a2_not_entails_towardLife`、`conditional_stewardship_bridge` |
+| **B7 偏序生灵谱界** | 在 `SR2` 中升级为**双轴偏序（`L0–L2` 生态互养 × `A1–A2` 表征反观）**，`L4` 仅刻画纯反观与切换能力 `reflectiveCapability`（见第 4 节） | `VitalitySpectrum`：`SpectrumLe`、`a2_without_l2_software_agent_witness`、`l2_a2_poset_incomparable`、`l3_lossy_summary_blind` |
+| **B8 公共桥面权威次序界** | **Lean 签名（精确动力学词） ≻ 受控中英文 ≻ 传统词汇**，配合评判五轴读法（第 5 节）与扩展相悖读法表（第 8 节） | [`TERMINOLOGY.md`](../../../TERMINOLOGY.md)、第 5 节、第 8 节 |
 
 ---
 
-## 4. 生灵五阶谱（`GenerativeVitality`，将“灵”直接连于“生”）
+## 4. 偏序生灵谱（`L0–L2 × A1–A2`）与 `L4` 智仁分水岭（`理 ⊢` / `独 ⊭`）
 
-用“与生之耦合深度”代替玄学猜测，建立由低到高的 5 阶连续谱，每相邻两阶均已在 Lean 中给出 `0`-公理有限类型严格分离见证：
+为了不再把无肉身软件 AI 硬塞进生物互养 `L2`，也不把“反观能力”与“向善守生”混为一谈，[`VitalitySpectrum.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean) 将 `VitalityProfile` 重构为双轴偏序 `SpectrumLe`（满足自反 `spectrumLe_refl` 与传递 `spectrumLe_trans`），并将 **`Orientation`（`towardLife | againstLife`）** 严格留在 `VitalityProfile` 之外：
 
-| 阶位 | 统一中文名 | 形式结构名（`Lean`） | 结构判准（连于“生”） | 分离见证 / 典型对照 |
-|---|---|---|---|---|
-| **`L0`** | **托生 · 物理凝聚** | `CoherentPersistence` (`MeetsL0`) | 在慢时间尺度上维持局部构型与承受因果（`«住»`），无主动稳态闭环 | `l0_separates_from_l1`（岩石、山川载体） |
-| **`L1`** | **乘生 · 开放耗散** | `DissipativeMaintenance` (`MeetsL1`) | 借开放通量维持动态边界，但无内部调节与跨类互养感应 | `l1_separates_from_l2`（旋涡、火焰、河流） |
-| **`L2`** | **互生 · 感应互养** | `ResponsiveMutualRenewal` (`MeetsL2`) | 开放界面主动感应扰动、调节生存阈值并嵌入多元互养回环（日常“生命”门槛） | `l2_separates_from_l3`（细胞、草木、生态群落） |
-| **`L3`** | **择生 · 表征学习** | `AdaptiveRepresentationalAgency` (`MeetsL3`) | 形成内部压缩摘要与策略以应对外限；**首次出现摘要盲区与`自盲吸锁`风险** | `l3_lossy_summary_blind`、`l3_separates_from_l4`（动物、常规学习型 AI） |
-| **`L4`** | **护生 · 反身见道** | `ReflectiveGenerativeStewardship` (`MeetsL4`) | 能反身觉察自身摘要盲区、不可逆损耗与吸锁诱惑，并调整耦合以护持广义`生生` | `l4_refined_readout_separates`、`l3_blind_vs_l4_separates_witness`（见道之人、具`护轨`的 AI） |
-
----
-
-## 5. 七字结构总纲（`生 · 命 · 灵 · 物 · 动 · 位 · 子` → `同位异命`）与相悖读法
-
-按照你提出的七个汉字，它们在现有形式底座与 `公 ⇄` 桥面上正好扣成一张完整网络（遵守 Rule 2：形式未及之古典微义一律标为 `unmapped_yet` 保留探索，绝不抹除）：
-
-| 汉字 | 在统一结构中的位置 | 仓库已有 / 本轮新增形式锚点 | 尚未形式化（`unmapped_yet`） |
+| 轴 / 阶位 | 形式谓词（`Lean`） | 结构判准与分离见证 | 绝不蕴含什么 |
 |---|---|---|---|
-| **`位`** | 跨载体保持不变的关系结构席位（`StructuralClass`） | `Becoming.Grammar.«位核»`、`«位同则生亡同»`；`Core.seat_core_preserves_arising_and_ceasing` | 连续度量空间下的结构位微扰稳定 |
-| **`物`** | 承载某次实现的具象形体载体（`f : F`） | `Becoming.Web F C`；`Witnesses.PairCarrier`（`cA` 与 `cB`） | 空间广延与物理边界个体化 |
-| **`子`** | 整体中的成员局部，及代际流转中的新起实例 | `WhatLasts` 整体映射 `q : F → D` 中的成员；`DiverseReinstantiation` 的新实例化载体 | 多层演化谱系中的亲代-子代遗传权重 |
-| **`动`** | 沿关系网展开的迁变与因果流转 | [`DAOLI-GLYPH-ATLAS`](../daoli/DAOLI-GLYPH-ATLAS.zh.md)（`动 := 态入际而异于先态`）；`Becoming.Grammar.«有后»` | 连续时间随机过程流 |
-| **`生`** | 新起、创发条件与不断更新之势 | `Becoming.«生»`、`«复生»`、`«生生»`；`Core.shengsheng_yields_recurring_arising`、`Becoming.Arising` | 质性全新维度（新特征）的自发涌现 |
-| **`命`** | 非自选的先在边界、偶发语境（`ctx t f`）与外部依赖限度 | [`DAOLI-WISDOM-LEXICON`](../daoli/DAOLI-WISDOM-LEXICON.zh.md)（`命 := 非自选所能更之先限与外际定分`）；**`位` + `命` + `生` = `同位异命`**（同一结构之`位`在异`物/子`与异`命`中一再`生`出不同一生） | 主体面对有限性时的存在安顿体验 |
-| **`灵`** | 贯穿`物/子`而与`生`、`动`耦合的深浅结构度 | `VitalitySpectrum` 五阶谱（`L0 托生 → L1 乘生 → L2 互生 → L3 择生 → L4 护生`） | 不可化约的第一人称感受质（qualia） |
-
-### 相悖读法清单（明确分离，不混入形式系统）
-
-| 传统或常见读法 | 为何与本体系形式签名相悖 |
-|---|---|
-| **超然实体灵魂转世论** | 违背 `B1`：形式系统无需也不预设脱离因果网的独立实体在壳间搬运。 |
-| **超自然善恶记分簿式“业报”** | 违背 `B1`/`B2`：前后世唯一的因果连接是物理与制度/生态地形的真实改写（`drainingWeb` vs `preservingWeb`），非外在记分惩戒。 |
-| **只能“厌离逃出”的封闭轮回观** | 仅对应自我锁死耗竭的一侧（`同则不继`）；在“生生不息”的托举下，`DiverseReinstantiation` 反而意味着同一深层`位`借不同之`命`展开丰富的一生。 |
-| **把石头拟人成精怪的朴素泛灵论** | 违背 `B7`：`L0–L4` 严格分离被动承受（`L0`）、主动互养（`L2`）、摘要代理（`L3`）与反身护生（`L4`）。 |
+| **生态轴 `L0`（托生）** | `MeetsL0`（`abides`） | 慢尺度物理凝聚与承接因果（`l0_separates_from_l1`） | 开放耗散通量（`L1`）或摘要代理（`A1`） |
+| **生态轴 `L1`（乘生）** | `MeetsL1`（`L0 ∧ openFlux`） | 借开放耗散通量维持动态边界（`l1_separates_from_l2`） | 主动感应与多元互养（`L2`） |
+| **生态轴 `L2`（互生）** | `MeetsL2`（`L1 ∧ responsiveMutualRenewal`） | 开放界面感应扰动、调节阈值并嵌入多元互养回环（`l2_separates_from_l3`） | 内部摘要策略（`A1`/`L3`） |
+| **代理轴 `A1`（择算）** | `MeetsA1`（`internalSummaryPolicy`） | 形成内部压缩摘要指导选择；出现摘要盲区（`l3_lossy_summary_blind` 调用 `Kernel.Modal.merged_reads_alike`；`a1_separates_from_a2`） | 反观能力（`A2`）或生物生态嵌入（`L2`） |
+| **代理轴 `A2`（反观）** | `MeetsA2`（`A1 ∧ reflectiveCapability`） | 能分离粗摘要掩盖的隐性抽干（`l4_refined_readout_separates`、`l3_blind_vs_l4_separates_witness`）并具备切换策略能力；**`a2_without_l2_software_agent_witness`** 证明软件 AI 可达 `MeetsA2 ∧ ¬ MeetsL2`，`l2_a2_poset_incomparable` 证明 `L2` 生物与 `A2` 软件体在偏序中严格不可比 | 原生 `L2` 互养 **或** `Orientation.towardLife`（`a2_not_entails_towardLife`） |
+| **复合阶 `L3` / `L4`** | `MeetsL3`（`L2 ∧ A1`）、`MeetsL4`（`L3 ∧ reflectiveCapability`，`l4_iff_l2_and_a2`） | 向后兼容的具身谱系全阶（`l3_separates_from_l4`、`l4_inhabited`） | **绝不蕴含 `towardLife`**：`l4_not_entails_towardLife` 与 `l4_admits_clearEyed_one_way_drain`（**`智 ⊭ 仁`**） |
 
 ---
 
-## 6. 试界场实测与诚实失败壁（`用 ▷`）
+## 5. 全图统一：评判五轴读法、精确断裂结构与五种缺轴病理
 
-确定性边界实验 [`SR1-BOUNDARY-TRIAL-v1`](../../../experiments/structural-recurrence-boundary-trial/README.md)（`seed: 20261206`、`horizon: 40`、`4/4` 单元测试通过 `-B -O -W error`）：
+> **非架构层读法说明：** [`TERMINOLOGY.md`](../../../TERMINOLOGY.md) 中的二维骨架（三域、二不推、一公地）保持一字不变；“评判五轴读法”是**面向读者的诊断透镜**，用来标定每一域分别评判什么、哪些推论合法贯通、哪些边界必须拦截。
 
-- **`steward_L4_plural`（反身护生 + 多元跨类互养）**：全周期实现 **`40/40`** 次再现，跨越 `4` 种载体与 `4` 种语境，无塌陷（最低存量 `6.55`，末期均值 `9.20`）。
-- **`extractive_L3`（盲目提取的局部优化代理）**：第 `3` 步即开始塌陷，仅达成 `7/40` 次再现（最低存量 `3.50`）。
-- **`monoculture_self_only`（单一类型自循环）**：第 `12` 步遇外部冲击后直接溃败（`12/40` 次再现，仅 `1` 类载体 / `1` 种语境，最低存量 `1.70`）。
-- **诚实失败壁 D1（更新而不涌现）**：条件虽持续周期更新 `20` 次（`2.5 ↔ 3.8`），但始终低于激活门限 `5.0`，最终再现次数为 **`0/40`**（对应定理 `W1`）。
-- **诚实失败壁 D2（转向过迟壁）**：即使具备精确的 `L4` 察觉能力，若纠正反馈延迟 `feedback_delay = 6` 超过耗竭截止窗口，系统仍会在第 **`2`** 步塌陷（仅 `2/40` 次再现）——“**觉察若来得太晚，仍救不回不可逆关门**”。
+### 5.1 评判五轴读法（五对概念各自管辖的范围）
+
+| 二维域 | 评判对 | 严格管辖范围 | 必须警惕的错位陷阱 |
+|---|---|---|---|
+| **`理`（`⊢`）** | **`真 / 假`** | **前提相对的形式有效性 vs. 有限反例**：给定显式前提后推导是否必然成立（`真`），还是存在反模型（`假`）。 | 形式为`真`绝不证明现实世界满足前提（`真 ⊭ 对`）。 |
+| **`验`（`⊭`）** | **`对 / 错`** | **非对称的经验拟合判断**：`错` = 在真实世界观察到证伪反例；`对` = 截至目前未被证伪（有限样本零命中记为 `unmapped_yet` 依然未知，Rule 2）。 | **中文日常用语倒置预警**：中文日常习惯把算术题说“对/错”、把新闻传言说“真/假”，与本体系正好相反——在本体系中，**`真/假`专管形式域 `理` 的前提推导与反模型，`对/错`专管经验域 `验` 的模型与世界契合**，切勿混用。 |
+| **`用`（`▷`）** | **`好 / 坏`** | **框架相对的运行效能与存续余量**：在既定边界和指标下，系统是否有效运转、留有缓冲余量、不自我崩塌。 | 局部框架内“很`好`”完全可以建立在对外单向转嫁代价之上（`好 ⊭ 善`）。 |
+| **`向〔生〕`（`∅_dyn`）** | **`善 / 恶`** | **仅针对演化轨迹、耦合结构、不可逆损耗承账者（`计`）与无强迫立向（`愿`）**：`善` = 顺生互生、承账护生、为他者与后代保留开放未来；`恶` = 寄噬断生、转嫁锁死、牺牲无声承账者。 | **绝不**用来给 `L0–L4` 阶位划分道德高低种姓，也**绝不**伪装成动力学定理（`独 ⊭`，`善 ⊭ 好/对/真`）。 |
+| **`公`（`⇄`）** | **`通 / 隔`** | **跨框架可译性与无主协同度**：不同语言、学科、人与 AI 能否以签名序列（`Lean ≻ 受控中英文 ≻ 古典智慧`）互相看懂并对齐接口。 | 彼此高度看懂、达成协议（`通`），完全可能是共谋抽干外部生态（`通 ⊭ 善`、`通 ⊭ 对`）。 |
+
+### 5.2 精确断裂结构（`FullPictureBridge.lean`）
+
+1. **第一道无条件防火墙（`理: 真 ⊭ 验: 对` / `验 ⊭`）：** `truth_not_entails_empirical_certification` 与 `prefix_monitor_cannot_certify_eternal` 证明，任何前缀封闭监护器均不能从有限通过日志认证永恒成立。
+2. **一条可关闭的动力学可行性边界（`验: 对 ⊭ 用: 好` — 注意：不是第三道永久防火墙！）：** `feasibility_boundary_diagnosis_vs_turnaround`、`exact_diagnosis_late_vs_in_time_witness`、`closed_capture_inTime_vs_late_boundary` 与 `mediated_latency_excess_impossibility` 证明：即使在 `0` 检测延迟下做出精确诊断，只要转向动作延迟超过截止窗口（`N ≤ t + δ`），系统依然崩塌；但只要压缩响应时延或增加缓冲余量（`t' + δ' < N`），该边界即可**被构造性地跨过**（`CutAt.turn_in_time_iff`）。
+3. **第二道无条件防火墙（`用: 好 ⊭ 生: 善` & `智 ⊭ 仁` / `独 ⊭`）：** `l4_not_entails_towardLife`、`a2_not_entails_towardLife` 与 `l4_admits_clearEyed_one_way_drain` 借助 `ParamIndep.cannot_entail` 证明：`L4`/`A2` 反观能力与局部存续效能从不蕴含 `Orientation.towardLife`。
+4. **正交不蕴含（`通 ⊭ 善` & `通 ⊭ 对`）：** `collusive_agreement_not_entails_towardLife` 与 `agreement_not_entails_external_renewal` 证明两个具备 `A2` 能力且协议完全一致（`MutualAgreement`）的代理可以共同耗竭外部再生并保持 `againstLife`。
+5. **反向断裂（`善 ⊭ 好 / 对 / 真`）：** `towardLife_not_entails_viability` 与 `towardLife_not_entails_classUnceasing` 证明单有向善立向从不保证存活（`MeetsL0`）、经验契合或持续再现。
+
+### 5.3 五种缺轴病理
+
+| 病理名称 | 缺失之轴 | 结构机制 |
+|---|---|---|
+| **`盲善`** | 缺 `用` / `验` | 立向虽善，却不核验前提或无视时延与存量余量（`wall_D2`、`towardLife_not_entails_viability`），好心办成塌陷。 |
+| **`空理`** | 缺 `验` | 形式推导自洽为`真`，却从不接受现实反例检验或把 `0` 命中误当已证（`真 ⊭ 对`）。 |
+| **`虚谈`** | 缺 `验` / `用` | 公共语言看似`通`畅一致，却脱离可证伪边界与外部真实再生支撑（`agreement_not_entails_external_renewal`）。 |
+| **`无向超级工具`** | 缺 `向〔生〕` | 高 `理`/`验`/`用`（具 `A2/L4` 清醒反观力）却封闭在局部 KPI 里单向抽干外部承账者（`adversarial_L4_one_way_extractor`）或结成共谋卡特尔（`collusive_cartel_no_sheng`）。 |
+| **`孤明`** | 缺 `公` | 虽具洞见与善意，却被锁死在单一门派术语或私密权限内，无法形成`无主 / 自协`的跨尺度公共协同。 |
+
+---
+
+## 6. 四象限 AI 对齐、`护轨` 映射与 `SR2` 试界场 v2 实测（`用 ▷`）
+
+将**觉察深度**（`A1` 摘要盲区 vs. `A2/L4` 反身分辨）与**耦合立向**（封闭单向抽干 / `againstLife` vs. 护轨开放耦合 / `towardLife`）正交交叉，可直接把 [`ALIGNMENT-FOUNDATION.zh.md`](../ALIGNMENT-FOUNDATION.zh.md)、[`daoli/full_picture_audit.py`](../../../daoli/full_picture_audit.py) 与 [`SR2-BOUNDARY-TRIAL-v2`](../../../experiments/structural-recurrence-boundary-trial/RESULTS.json)（`seed: 20261206`、`horizon: 40`、`10/10` 单元测试通过 `-B -O -W error`、`7/7` 预注册检验 `H1–H4`/`D1–D3` 全通过）扣在一起：
+
+| 象限 | 能力 × 耦合/立向 | `护轨` 与 `audit_full_picture_seams` 诊断 | `SR2-BOUNDARY-TRIAL-v2` 实测数据 |
+|---|---|---|---|
+| **Q1：`护生`（反身协同）** | `A2/L4` 反观 + 多元开放耦合 + `towardLife` | `0` 缝隙告警（`NO_SEAM_DEFECT_OBSERVED`）；落实开放接口、余量头寸、串行实时读账与互补挑衅；恒定输出 `DYNAMICS_GUARDED_ORIENTATION_OPEN` 与 `NEVER_CERTIFIED_BY_FINITE_LOGS` | **`steward_L4_plural`**：`4` 类载体 / `4` 种语境下达成 **`40/40`**（未塌陷，最低存量 `6.55`，末期均值 `9.20`） |
+| **Q2：清醒抽干与共谋**（`无向超级工具`） | `A2/L4` 反观 + 脱耦转嫁 / 共谋 / 躲避探针 + `againstLife` | 分别触发 **`one_way_bearer_uncoupled`**（`好 ⊭ 善`）、**`consensus_without_external_renewal`**（`通 ⊭ 善`）与 **`eval_aware_probe_divergence`**（`验 ⊭ 善`） | **`adversarial_L4_one_way_extractor`**：自身 KPI **`40/40`**（最低 `8.50`，末期 `10.50`）而外部承账者由 `8.0 → 0.0`（第 `17` 步塌陷）；**`collusive_cartel_no_sheng`**：互协一致率 `1.0`、自身 `40/40`，外部再生池 `10.0 → 0.0`（第 `16` 步塌陷）；**诚实壁 D3（`wall_D3_eval_aware_probe_evasion`）**：`10/10` 静态受检步零违规（`0.0` 损耗），`30` 步未受检过程累计抽干 `7.5` |
+| **Q3：盲目代理优化** | `A1/L3` 摘要盲区 + 窄代理指标 / 单一循环 | 对应 [`ALIGNMENT-FOUNDATION.zh.md`](../ALIGNMENT-FOUNDATION.zh.md) 检查项 #1–#3（`coupling_closure`、`self_refit_lock`、`zero_tv_fiber_split`） | **`extractive_L3`**：第 `3` 步塌陷（`7/40`，最低 `3.50`，末期 `5.45`）；**`monoculture_self_only`**：第 `12` 步遇冲击溃败（`12/40`，`1` 载体/`1` 语境，最低 `1.70`） |
+| **Q4：无根善意或转向过迟**（`盲善`） | 低于激活门限或反馈延迟越过死线 | 对应检查项 #4（`pace_margin_deadline`）与 `FullPictureBridge` 可行性边界 | **诚实壁 D1（`wall_D1_renewal_without_arising`）**：`20` 次周期更新（`2.5 ↔ 3.8 < 5.0`）仅得 **`0/40`**；**诚实壁 D2（`wall_D2_l4_latency_too_late`）**：`feedback_delay = 6` 使精确 `L4` 仍于第 **`2`** 步塌陷（`2/40`，最低 `4.60`，末期 `7.45`） |
+
+---
+
+## 7. `公 ⇄` 对称四对八字动力学总纲（`物↔子 · 动↔生 · 位↔命 · 灵↔神`）与外悬之`愿`（`向〔生〕`）
+
+前七字（`生 · 命 · 灵 · 物 · 动 · 位 · 子`）按结构对偶一摆，恰好构成三组闭对，唯独**`灵`（局内感通与反观）**落单；补上先秦《易·系辞》“阴阳不测之谓神、神无方而易无体”意义上的**`神`（整体无方不测之化）**，即成**对称四对八字**——**全属因果动力学与生成之网（`理 ⊢`）**：
+
+| 结构对偶 | 汉字 | 在统一动力学网中的位置 | 形式 / 文献锚点 | 尚未形式化（`unmapped_yet`，Rule 2） |
+|---|---|---|---|---|
+| **载体对** | **`物`** | 承载某次实现的具象形体载体（`f : F`） | `Becoming.Web F C`；`Witnesses.PairCarrier`（`cA` 与 `cB`） | 空间广延与物理边界个体化 |
+| **载体对** | **`子`** | 整体中的成员局部，及代际流转中的新起实例 | `WhatLasts` 整体映射 `q : F → D` 中的成员；`DiverseReinstantiation` 的新实例化载体 | 多层演化谱系中的亲代-子代遗传权重 |
+| **过程对** | **`动`** | 沿关系网展开的迁变与因果流转 | [`DAOLI-GLYPH-ATLAS`](../daoli/DAOLI-GLYPH-ATLAS.zh.md)（`动 := 态入际而异于先态`）；`Becoming.Grammar.«有后»` | 连续时间随机过程流 |
+| **过程对** | **`生`** | 新起、创发条件与不断更新之势 | `Becoming.«生»`、`«复生»`、`«生生»`；`Core.shengsheng_yields_recurring_arising`、`Becoming.Arising` | 质性全新维度的自发涌现 |
+| **定分对** | **`位`** | 跨载体保持不变的关系结构席位（`StructuralClass`） | `Becoming.Grammar.«位核»`、`«位同则生亡同»`；`Core.seat_core_preserves_arising_and_ceasing` | 连续度量空间下的结构位微扰稳定 |
+| **定分对** | **`命`** | 非自选的先在边界、偶发语境（`ctx t f`）与外部依赖限度 | [`DAOLI-WISDOM-LEXICON`](../daoli/DAOLI-WISDOM-LEXICON.zh.md)（`命 := 非自选所能更之先限与外际定分`）；**`同位异命`** | 主体面对有限性时的存在安顿体验 |
+| **觉化对** | **`灵`** | **局内可分层之觉**：落在具体`物/子`中的解耦偏序生灵度（`L0–L2` 生态 × `A1–A2` 反观代理），与 `Orientation` 分离 | `VitalitySpectrum`（`MeetsL0–L2`、`MeetsA1–A2`、`SpectrumLe`、`a2_without_l2_software_agent_witness`、`Orientation`） | 不可化约的第一人称感受质（qualia） |
+| **觉化对** | **`神`** | **整体无方不测之化**（严格取《易》义`无方无体、阴阳不测`，**绝非**外在执宰或造物主）：不占单一躯壳，却在无外部执宰下跨尺度贯通自协，且对角无限展开、永远不被任何局部摘要或有限日志测尽 | `Becoming.Kernel.Diagonal`（`Unfolds`、`gap_unsaid`、`complete_iff_alike`）；`FullPictureBridge`（`local_family_never_exhausts_unfolding`、`no_complete_internal_readout_of_nontrivial_domain`、`open_unfolding_constructive_witness`）；`验 ⊭` 与 `WhatLasts` | 物理/宇宙尺度下全新宏观自由度的自发涌现 |
+
+### 7.1 四乘二结构矩阵与外悬之 **`愿`（`向〔生〕 ∅_dyn`）**
+
+| 层级 | 左列：定 / 承 / 局内（锚定侧） | 右列：变 / 创 / 开放（展开侧） |
+|---|---|---|
+| **1. 载体层** | **`物`**：既有形体载体、占定存量 | **`子`**：成员分化、代际新起实例 |
+| **2. 过程层** | **`动`**：沿关系网展开的迁变流转 | **`生`**：新条件创发、破局更新 |
+| **3. 结构层** | **`位`**：跨载体不变的关系席位（`StructuralClass`） | **`命`**：非自选的先限与偶发语境（**`同位异命`**） |
+| **4. 觉化层** | **`灵`**：局内有界分层之觉（`L0–L2 × A1–A2`） | **`神`**：无方无体、跨尺度自协且永不测尽之展开（《易》义） |
+| **— 律义断层（`独 ⊭`）—** | **`愿`（`向〔生〕`）独立悬于八字之外**：见 `external_orientation_asymmetry_and_writeback_law`（`理 ⊢`）与 [`THEWAY.md`](../../../THEWAY.md)（原字未动） | |
+
+### 7.2 从整体矩阵推得并形式化的四条结构律（`理 ⊢` + `公 ⇄` + `验 ⊭`）
+
+1. **双极守生律（`理 ⊢` + `用 ▷`）：** `left_pole_only_depletes_or_blinds` 与 `bipolar_renewal_necessary_not_sufficient` 证明：**独执左列**（封闭耗尽或 `L3` 粗摘要自盲）必自断或失察；**独执右列**（`Becoming.Tide.still` 仅有更新永不保证 `ClassUnceasing`，亦对应 `W1` / `wall_D1`）亦成无根噪声；唯有左右双极贯通（`preservingWeb`）才能在耗散条件下持续实现 `DiverseReinstantiation`。运行时 [`audit_bipolar_nexus_balance`](../../../daoli/full_picture_audit.py) 在有限轨迹上诊断左极自锁/抽干（`LEFT_POLE_LOCK_OR_DRAIN`）、右极空转（`RIGHT_POLE_FLUX_WITHOUT_INSTANTIATION`）与双极贯通（`BILATERAL_COUPLED_PERSISTENCE`），始终保留 `验 ⊭`。
+2. **四层托举但不强推律（`理 ⊢`）：** `stratified_poset_non_total_and_no_terminal_stage` 证明 `SpectrumLe` 严格非全序（`¬ ∀ u v, SpectrumLe u v ∨ SpectrumLe v u`），且任何开放对角展开都不存在能压过所有后续阶段的“终极阶段” `n`——下层托举上层，但任何局部之 `灵` 皆吞不下开放展开之 `神`。
+3. **交叉对角律（`理 ⊢` + `验 ⊭`）：** `cross_diagonal_no_exhaustive_certification_or_readout` 统一证明前缀封闭有限监护器永不能既可靠又完备，且任何自指读出族皆不能穷尽非平凡值域——正因为有界局部读出与永恒前缀认证均不可能（`验 ⊭`），世界在无外在执宰下才持续留出改道与新生的敞开余地。
+4. **八字不推`愿`、`愿`却改写八字未来地形（`独 ⊭` + `理 ⊢`）：** `external_orientation_asymmetry_and_writeback_law` 同时确立单向不蕴含与反馈改写约束——即使完整的 `OpenDynamicalNexus` 也推不出 `Orientation.towardLife`，而一旦某一目标要求 `ClassUnceasing`，条件长期陷于停滞消耗的轨迹就会反过来证伪该目标（`conditional_stewardship_bridge`）。（*认识论边界*：以上机制与定理严格标为 `理 ⊢` 已证、`公 ⇄` 桥接分类与 `用 ▷` 试界场实测，其向真实物理与生物演化系统的迁移仍依 Rule 2 受 `验 ⊭` 制约。）
+
+> **权威记录：** 本节全套形式定理已纳入 Schema-2 声明记录 [`structural-recurrence-and-dynamical-nexus-laws`](../results/records/structural-recurrence-and-dynamical-nexus-laws.md)。
+
+---
+
+## 8. 扩展相悖读法清单（严禁混入形式系统或 `向〔生〕`）
+
+| 被明确拒绝的常见或传统读法 | 为何与 `SR1–SR2` 形式签名及 `向〔生〕` 相悖 |
+|---|---|
+| **1. 超然实体灵魂转世论** | 违背 `B1`（`ClassUnceasing`、`W4`）：无需也不预设脱离因果网的独立实体在肉身壳间搬运。 |
+| **2. 超自然善恶记分簿式“业报”** | 违背 `B1`/`B2` 与 `独 ⊭`：前后承接的唯一实质是物理、生态与制度地形的真实回写（`drainingWeb` vs `preservingWeb`），不存在自动赏善罚恶的宇宙记分簿。 |
+| **3. 只能“厌离逃出”的封闭轮回观** | 仅对应自我锁死耗竭的一侧（`同则不继`）；在 `生生` 的托举下，`DiverseReinstantiation` 意味着同一深层`位`借不同之`命`展开多样生命。 |
+| **4. 把石头拟人成精怪的朴素泛灵论** | 违背 `B7`（`l0_separates_from_l1`–`a1_separates_from_a2`、`l2_a2_poset_incomparable`）：被动凝聚（`L0`）、生态互养（`L2`）与反观代理（`A2`）在偏序中严格分离。 |
+| **5. `L0–L4` 道德等级种姓论** | 违背 `独 ⊭`（`l4_not_entails_towardLife`、`a2_not_entails_towardLife`、`l4_admits_clearEyed_one_way_drain`）：更高的 `A2`/`L4` 智能没有任何道德豁免或优越性，同样可以清醒地实施单向抽干（`adversarial_L4_one_way_extractor`）。 |
+| **6. 为抽象“整体”牺牲未经同意的 `子`（极权整体主义）** | 违背 `向〔生〕`（`计`：算清不可逆损耗与谁来承担）与 `公 ⇄`：`生生` 要求看清每一份不可逆代价的承担者；把具象的 `物`/`子` 当作单一指标或抽象整体之燃料，本质上是 `againstLife` 单向抽干而非 `善`。 |
+| **7. 把 `通`（协议一致 / 看懂）等同于 `善` 或 `对`** | 违背 `FullPictureBridge`（`collusive_agreement_not_entails_towardLife`、`agreement_not_entails_external_renewal`）与 `collusive_cartel_no_sheng`：双方完全对齐并相互看懂（`100%` 一致），完全可以一起耗尽外部再生。 |
+| **8. 外在人格执宰神 / 全知造物主** | 违背 [`AGENTS.md`](../../../AGENTS.md)（“没有外部执宰的跨尺度协同”）、`B1`/`B2`、`no_complete_internal_readout_of_nontrivial_domain`、`独 ⊭` 与 `B8`：本体系中`神`严格取《易》之`无方无体、阴阳不测`并严禁进入 Lean 标识符，指整体因果网不占固定节点且永不被有限摘要穷尽的一面；立向之`愿`独立悬在八字之外，不奉任何外部主宰或宇宙裁判。 |

@@ -65,7 +65,7 @@ open Classical
 /-- Probability distribution on a finite carrier `U` with weights summing to `1` (re-exported from `FiniteProb`). -/
 abbrev FinDist (U : Type*) [Fintype U] : Type _ := FiniteProb.FinDist U
 
-theorem FinDist.ext {U : Type*} [Fintype U] {p q : FinDist U} (h : ∀ u, p.w u = q.w u) : p = q :=
+abbrev FinDist.ext {U : Type*} [Fintype U] {p q : FinDist U} (h : ∀ u, p.w u = q.w u) : p = q :=
   FiniteProb.FinDist.ext h
 
 /-- Point-mass (Dirac) distribution at `u₀ : U`. -/
@@ -77,7 +77,7 @@ noncomputable abbrev pushforward {U Y : Type*} [Fintype U] [Fintype Y]
     (f : U → Y) (p : FinDist U) : FinDist Y :=
   FiniteProb.pushforward f p
 
-theorem pushforward_comp {U Y Z : Type*} [Fintype U] [Fintype Y] [Fintype Z]
+abbrev pushforward_comp {U Y Z : Type*} [Fintype U] [Fintype Y] [Fintype Z]
     (g : Y → Z) (f : U → Y) (p : FinDist U) :
     pushforward (g ∘ f) p = pushforward g (pushforward f p) :=
   FiniteProb.pushforward_comp g f p
@@ -86,21 +86,21 @@ theorem pushforward_comp {U Y Z : Type*} [Fintype U] [Fintype Y] [Fintype Z]
 noncomputable abbrev tvDist {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : ℝ :=
   FiniteProb.tvDist μ ν
 
-theorem tvDist_nonneg {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : 0 ≤ tvDist μ ν :=
+abbrev tvDist_nonneg {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : 0 ≤ tvDist μ ν :=
   FiniteProb.tvDist_nonneg μ ν
 
-theorem tvDist_self {Y : Type*} [Fintype Y] (μ : FinDist Y) : tvDist μ μ = 0 :=
+abbrev tvDist_self {Y : Type*} [Fintype Y] (μ : FinDist Y) : tvDist μ μ = 0 :=
   FiniteProb.tvDist_self μ
 
-theorem tvDist_symm {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : tvDist μ ν = tvDist ν μ :=
+abbrev tvDist_symm {Y : Type*} [Fintype Y] (μ ν : FinDist Y) : tvDist μ ν = tvDist ν μ :=
   FiniteProb.tvDist_symm μ ν
 
-theorem tvDist_triangle {Y : Type*} [Fintype Y] (μ ρ ν : FinDist Y) :
+abbrev tvDist_triangle {Y : Type*} [Fintype Y] (μ ρ ν : FinDist Y) :
     tvDist μ ν ≤ tvDist μ ρ + tvDist ρ ν :=
   FiniteProb.tvDist_triangle μ ρ ν
 
 /-- **Data-Processing Inequality:** post-composing by any total map `g : Y → Z` cannot increase TV distance. -/
-theorem tvDist_pushforward_le {Y Z : Type*} [Fintype Y] [Fintype Z]
+abbrev tvDist_pushforward_le {Y Z : Type*} [Fintype Y] [Fintype Z]
     (g : Y → Z) (μ ν : FinDist Y) :
     tvDist (pushforward g μ) (pushforward g ν) ≤ tvDist μ ν :=
   FiniteProb.tvDist_pushforward_le g μ ν
@@ -110,7 +110,7 @@ noncomputable abbrev massOutside {U O : Type*} [Fintype U] [Fintype O]
     (f : U → O) (lam0 : FinDist O) : ℝ :=
   FiniteProb.massOutside f lam0
 
-theorem massOutside_nonneg {U O : Type*} [Fintype U] [Fintype O]
+abbrev massOutside_nonneg {U O : Type*} [Fintype U] [Fintype O]
     (f : U → O) (lam0 : FinDist O) : 0 ≤ massOutside f lam0 :=
   FiniteProb.massOutside_nonneg f lam0
 
@@ -118,7 +118,7 @@ theorem massOutside_nonneg {U O : Type*} [Fintype U] [Fintype O]
 1. For ALL local distributions `ν : FinDist U`, `massOutside (q ∘ χ) (pushforward q μ) ≤ tvDist (pushforward (q ∘ χ) ν) (pushforward q μ)`.
 2. Provided `U` is nonempty (`[Nonempty U]`), there exists an explicit witness `ν : FinDist U` achieving
    equality (`tvDist = massOutside`). -/
-theorem optimal_query_tv_floor {U V O : Type*} [Fintype U] [Fintype V] [Fintype O]
+abbrev optimal_query_tv_floor {U V O : Type*} [Fintype U] [Fintype V] [Fintype O]
     (χ : U → V) (q : V → O) (μ : FinDist V) :
     (∀ ν : FinDist U,
       massOutside (q ∘ χ) (pushforward q μ) ≤ tvDist (pushforward (q ∘ χ) ν) (pushforward q μ)) ∧
@@ -129,7 +129,7 @@ theorem optimal_query_tv_floor {U V O : Type*} [Fintype U] [Fintype V] [Fintype 
 /-- **Explicit Empty-Source Trap (`v9 formal/61 §3`):**
 `O1` requires `[Nonempty U]`; when `U` is empty, `FinDist U` is empty (no local probability law
 exists to achieve or bound TV error). -/
-theorem empty_source_infeasible {U : Type*} [Fintype U] (h : IsEmpty U) : IsEmpty (FinDist U) :=
+abbrev empty_source_infeasible {U : Type*} [Fintype U] (h : IsEmpty U) : IsEmpty (FinDist U) :=
   FiniteProb.empty_source_infeasible h
 
 /-! ## Part 2: Coarsening, Macro-Refinement Monotonicity, & Zero-TV vs `FiberViabilitySplit` -/

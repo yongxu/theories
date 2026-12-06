@@ -148,13 +148,13 @@
         "CharacterPolymorphism.InformationBounds.binary_collision_pos_entropy_witness",
         "CharacterPolymorphism.InformationBounds.orthogonal_factorization_entropy_additivity"
       ],
-      "sha256": "ca4db9bfdcc2ba7a8985b99a14a3918494cd3b76ebb2fba020408fe6564cd4a6"
+      "sha256": "c26d08fa5f38b614918fc8e3ab7e97c56dab5b508e1e1ad966ec53040a78ce1d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/character-polymorphism-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6a8603cd12ef24f1b7913fe1de779bd5c93f3a34fa30bcd58a344fca0116babb"
+      "sha256": "6a9bd343ed2b169e26721f6b7bbcd0630964f0d2a0d4fa39eecf06808f75b049"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/check_character_polymorphism.py",

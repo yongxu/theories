@@ -140,7 +140,7 @@ class TestProbabilityClosureTampers(unittest.TestCase):
             )
 
         lines_miss = [
-            "AUDIT_IMPORT\tObservationalFidelity",
+            "AUDIT_IMPORT\tObservationalChannels.ObservationalFidelity",
         ]
         with self.assertRaisesRegex(RuntimeError, r"Missing expected theorems"):
             mock_audit(
