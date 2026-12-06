@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1876" width="960" height="1876" role="img" aria-labelledby="spine-title spine-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="spine-title">八章及各章彼此之间有记录的使用</title>
-<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 92；生成、守与退化 145；认知、学习与检验 188；生命与演化 70；联合活动与选择 95；古文 16；意义、伦理与对齐 113；方法 26）。章与章之间共有 825 次记为 formal-reuse 的使用，画出 24 个至少 10 次的配对；825 次中有 332 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 91 个中 26 个；生成、守与退化 140 个中 32 个；认知、学习与检验 147 个中 23 个；生命与演化 52 个中 18 个；联合活动与选择 56 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 81 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
+<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 92；生成、守与退化 149；认知、学习与检验 195；生命与演化 71；联合活动与选择 95；古文 16；意义、伦理与对齐 116；方法 26）。章与章之间共有 841 次记为 formal-reuse 的使用，画出 24 个至少 10 次的配对；841 次中有 344 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 91 个中 26 个；生成、守与退化 140 个中 32 个；认知、学习与检验 147 个中 23 个；生命与演化 52 个中 18 个；联合活动与选择 56 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 81 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -12,7 +12,7 @@
 <text x="24" y="40" font-size="24" font-weight="bold" text-anchor="start" fill="#1c1917">八章及各章彼此之间有记录的使用</text>
 <text x="24" y="66" font-size="15" text-anchor="start" fill="#57534e">由理论图画出：每个圆按其章的结果数定大小；每条实线计一章的结果使用另一章结果、记为</text>
 <text x="24" y="85" font-size="15" text-anchor="start" fill="#57534e">formal-reuse 的次数，章与章之间的虚线与点线是别种依赖。</text>
-<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 825 次使用中，332 次是逆向的，即章序在前的一</text>
+<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 841 次使用中，344 次是逆向的，即章序在前的一</text>
 <text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">章的结果使用章序在后的一章的结果（较深的曲线；formal-reuse 的实线只画出有 10 次或以上的配对）。</text>
 <rect x="20" y="133" width="920" height="96" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
 <text x="32" y="150" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">117 项核心声明相对于根之边的位置（08 §7）：</text>
@@ -55,69 +55,70 @@
 <text x="32" y="371" font-size="13" text-anchor="start" fill="#57534e">于推导而得：被读作文法之律之情形的，只有上面推导而得的 11 项，另有 1 项在一个所述的假设之下被读作一个根</text>
 <text x="32" y="387" font-size="13" text-anchor="start" fill="#57534e">形式的一步。行数很少的条加宽以便看见；数目以文字为准。</text>
 <line x1="480" y1="587.1" x2="480" y2="759.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.7" stroke-linecap="round"/>
-<line x1="634" y1="665.6" x2="522.4" y2="777.1" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
-<line x1="687.7" y1="819.5" x2="540" y2="819.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.9" stroke-linecap="round"/>
-<line x1="649.6" y1="989.1" x2="522.4" y2="862" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.1" stroke-linecap="round"/>
+<line x1="633.3" y1="666.3" x2="522.4" y2="777.1" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="686.2" y1="819.5" x2="540" y2="819.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="649.3" y1="988.9" x2="522.4" y2="862" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.1" stroke-linecap="round"/>
 <line x1="480" y1="1051.1" x2="480" y2="879.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="291.9" y1="1007.6" x2="437.6" y2="862" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-<line x1="253.8" y1="819.5" x2="420" y2="819.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="254.6" y1="819.5" x2="420" y2="819.5" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="296.6" y1="636.1" x2="437.6" y2="777.1" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="480" cy="819.5" r="58" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="817.5" font-size="17" font-weight="bold" text-anchor="middle" fill="#1c1917">文法</text>
 <text x="480" y="835.5" font-size="13" text-anchor="middle" fill="#57534e">41 个概念</text>
-<path d="M531.2,557.9 Q577.1,585.1 613.6,594.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
-<path d="M612.2,614 Q564.9,614.7 522.3,570.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.5" marker-end="url(#fwd)"/>
-<path d="M615.9,636.2 Q546.5,659 507.3,581.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M511.5,578.1 Q592.1,707.5 699.6,774.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.1" marker-end="url(#back)"/>
-<path d="M694.9,785.5 Q569.4,730.1 504.5,582.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.9" marker-end="url(#fwd)"/>
-<path d="M691.2,795.6 Q546.8,752.7 497.2,585.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M504.5,581.8 Q591.1,773.5 667.7,976.3" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
-<path d="M662.4,979.7 Q561.5,785.8 498.2,585.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.6" marker-end="url(#fwd)"/>
+<path d="M531.2,557.9 Q577.1,585.1 612.6,594.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
+<path d="M611.2,614.1 Q564.9,614.7 522.3,570.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.5" marker-end="url(#fwd)"/>
+<path d="M615,636.5 Q546.5,659 507.3,581.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M511.5,578.1 Q592.1,707.5 698.3,773.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.1" marker-end="url(#back)"/>
+<path d="M693.5,784.9 Q569.4,730.1 504.5,582.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.9" marker-end="url(#fwd)"/>
+<path d="M689.8,795.2 Q546.8,752.7 497.2,585.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M504.5,581.8 Q591.1,773.5 667.6,975.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
+<path d="M662.2,979.4 Q561.5,785.8 498.2,585.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.6" marker-end="url(#fwd)"/>
 <path d="M446.4,576.7 Q324.6,755.2 278.5,999.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <path d="M285.5,1003 Q398.5,785.8 461.8,585.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.5" marker-end="url(#fwd)"/>
-<path d="M448.5,578.1 Q367.9,707.5 244.7,784.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.7" marker-end="url(#back)"/>
-<path d="M248.2,793 Q390.6,730.1 455.5,582.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
-<path d="M704.9,685 Q714.5,722.4 728.5,746.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="6.1" marker-end="url(#back)"/>
-<path d="M711.6,760.7 Q684.9,734.7 685.5,688.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.9" marker-end="url(#fwd)"/>
-<path d="M700.5,775 Q655.3,746.9 669.4,686.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M680.7,687.1 Q670.5,819.5 682.4,973" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
-<path d="M674.7,975.2 Q638.5,819.5 669.4,686.4" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5" marker-end="url(#fwd)"/>
-<path d="M668.6,685.1 Q620.7,877.8 511.7,1058.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.7" marker-end="url(#back)"/>
-<path d="M504.9,1056.4 Q591.1,865.6 659.9,683.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.9" marker-end="url(#fwd)"/>
-<path d="M614.4,631 Q421.7,678.9 245.2,785.1" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#back)"/>
-<path d="M247.9,792.5 Q434,708.4 616.1,639.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
-<path d="M250.7,799.7 Q446.2,738 619.7,647.8" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M251.8,803.4 Q452.3,752.8 621.9,651.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M700.5,864.1 Q592.1,931.6 512.5,1059.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.6" marker-end="url(#back)"/>
-<path d="M504.4,1056.2 Q569.4,909 694,854" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.4" marker-end="url(#fwd)"/>
-<path d="M716,882.5 Q480,1147.5 232.4,869.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.4" marker-end="url(#back)"/>
-<path d="M718.9,885 Q480,1179.5 230.1,871.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M234.2,866.4 Q480,1115.5 712.1,880.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.5" marker-end="url(#fwd)"/>
-<path d="M634.7,1019.3 Q409.5,989.8 240.9,860.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.6" marker-end="url(#back)"/>
+<path d="M448.5,578.1 Q367.9,707.5 245.4,783.8" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.7" marker-end="url(#back)"/>
+<path d="M248.9,792.6 Q390.6,730.1 455.5,582.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.9" marker-end="url(#fwd)"/>
+<path d="M705.1,686 Q714.5,722.4 727.8,744.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="6.5" marker-end="url(#back)"/>
+<path d="M710.6,759.7 Q684.9,734.7 685.5,689.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.9" marker-end="url(#fwd)"/>
+<path d="M699.2,774.2 Q655.3,746.9 669.2,687.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M680.7,688.1 Q670.5,819.5 682.3,972.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
+<path d="M674.6,974.8 Q638.5,819.5 669.2,687.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5" marker-end="url(#fwd)"/>
+<path d="M668.3,686.1 Q620.7,877.8 511.7,1058.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.7" marker-end="url(#back)"/>
+<path d="M504.9,1056.4 Q591.1,865.6 659.5,684.4" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.9" marker-end="url(#fwd)"/>
+<path d="M613.5,631.2 Q421.7,678.9 245.9,784.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#back)"/>
+<path d="M611.9,622.8 Q409.5,649.3 241.6,778.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M248.7,792.1 Q434,708.4 615.2,640" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
+<path d="M251.5,799.5 Q446.2,738 618.8,648.2" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M252.6,803.2 Q452.3,752.8 621,652.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M699.2,864.9 Q592.1,931.6 512.5,1059.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.6" marker-end="url(#back)"/>
+<path d="M504.4,1056.2 Q569.4,909 692.6,854.6" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.4" marker-end="url(#fwd)"/>
+<path d="M715,883.6 Q480,1147.5 233,870.1" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.7" marker-end="url(#back)"/>
+<path d="M718,886.2 Q480,1179.5 230.6,872.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M234.8,867 Q480,1115.5 711.1,881.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#fwd)"/>
+<path d="M634.4,1019.2 Q409.5,989.8 241.6,860.8" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.7" marker-end="url(#back)"/>
 <path d="M434.8,1071.3 Q152,819.5 434.8,567.8" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
-<path d="M448,1060.2 Q367.9,931.6 244.7,854.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.2" marker-end="url(#back)"/>
-<path d="M252,834.6 Q424.5,875 466,1051.7" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M448,1060.2 Q367.9,931.6 245.4,855.3" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.2" marker-end="url(#back)"/>
+<path d="M252.9,834.8 Q424.5,875 466,1051.7" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <circle cx="480" cy="527.5" r="57.5" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="535.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
 <text x="480" y="423" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">根</text>
 <text x="480" y="440" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">92 项结果 · 章内使用 145</text>
 <text x="480" y="457" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 个模块中 26 个在文法上</text>
-<circle cx="686.5" cy="613.1" r="72.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<circle cx="686.5" cy="613.1" r="73.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="686.5" y="621" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
-<text x="650.4" y="493.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生成、守与退化</text>
-<text x="650.4" y="510.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">145 项结果 · 章内使用 267</text>
-<text x="650.4" y="527.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">140 个模块中 32 个在文法上</text>
-<circle cx="772" cy="819.5" r="82.3" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="649.9" y="492.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生成、守与退化</text>
+<text x="649.9" y="509.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">149 项结果 · 章内使用 268</text>
+<text x="649.9" y="526.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">140 个模块中 32 个在文法上</text>
+<circle cx="772" cy="819.5" r="83.8" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="772" y="827.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
-<text x="730.9" y="923.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">认知、</text>
-<text x="730.9" y="942.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">学习与检验</text>
-<text x="730.9" y="959.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">188 项结果 · 章内使用 236</text>
-<text x="730.9" y="976.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">147 个模块中 23 个在文法上</text>
-<circle cx="686.5" cy="1026" r="50.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="730.1" y="925.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">认知、</text>
+<text x="730.1" y="944.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">学习与检验</text>
+<text x="730.1" y="961.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">195 项结果 · 章内使用 244</text>
+<text x="730.1" y="978.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">147 个模块中 23 个在文法上</text>
+<circle cx="686.5" cy="1026" r="50.6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="686.5" y="1033.9" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
-<text x="661.4" y="1098.2" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生命与演化</text>
-<text x="661.4" y="1115.2" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">70 项结果 · 章内使用 109</text>
-<text x="661.4" y="1132.2" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">52 个模块中 18 个在文法上</text>
+<text x="661.2" y="1098.6" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生命与演化</text>
+<text x="661.2" y="1115.6" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">71 项结果 · 章内使用 109</text>
+<text x="661.2" y="1132.6" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">52 个模块中 18 个在文法上</text>
 <circle cx="480" cy="1111.5" r="58.5" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="1119.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">05</text>
 <text x="480" y="1192" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">联合活动与选择</text>
@@ -128,49 +129,49 @@
 <text x="285.5" y="1072" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">古文</text>
 <text x="285.5" y="1089" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">16 项结果 · 章内使用 14</text>
 <text x="285.5" y="1106" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">12 个模块中 4 个在文法上</text>
-<circle cx="188" cy="819.5" r="63.8" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<circle cx="188" cy="819.5" r="64.6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="188" y="827.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">07</text>
-<text x="219.9" y="905.3" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">意义、</text>
-<text x="219.9" y="924.3" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">伦理与对齐</text>
-<text x="219.9" y="941.3" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">113 项结果 · 章内使用 177</text>
-<text x="219.9" y="958.3" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">81 个模块中 21 个在文法上</text>
+<text x="220.3" y="906.2" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">意义、</text>
+<text x="220.3" y="925.2" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">伦理与对齐</text>
+<text x="220.3" y="942.2" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">116 项结果 · 章内使用 181</text>
+<text x="220.3" y="959.2" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">81 个模块中 21 个在文法上</text>
 <circle cx="273.5" cy="613.1" r="30.6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="273.5" y="621" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">08</text>
 <text x="288.8" y="535.5" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">方法</text>
 <text x="288.8" y="552.5" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">26 项结果 · 章内使用 12</text>
 <text x="288.8" y="569.5" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29 个模块中 4 个在文法上</text>
-<circle cx="765.4" cy="580.9" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="765.4" y="585.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
-<circle cx="771.7" cy="613.1" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="771.7" y="618.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
-<circle cx="765.4" cy="645.3" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="765.4" y="650.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
+<circle cx="766.5" cy="580.9" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="766.5" y="585.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
+<circle cx="772.7" cy="613.1" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="772.7" y="618.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
+<circle cx="766.5" cy="645.3" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="766.5" y="650.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
 <circle cx="551.5" cy="1111.5" r="15" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
 <text x="551.5" y="1116.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">T3</text>
-<circle cx="116" cy="792.8" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="116" y="797.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T4</text>
-<circle cx="133.7" cy="765.3" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="133.7" y="770.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T5</text>
-<circle cx="161.3" cy="747.6" r="15" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
-<text x="161.3" y="752.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T8</text>
-<circle cx="867.3" cy="819.5" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
-<text x="867.3" y="824.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
-<text x="566.1" y="608.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">71</text>
-<text x="574.8" y="585.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
-<text x="577" y="703.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">58</text>
-<text x="697.4" y="732.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">58</text>
-<text x="724" y="720.3" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">44</text>
-<text x="407.2" y="681.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
-<text x="440.4" y="713.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
-<text x="448" y="688.9" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
-<text x="419" y="990.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">34</text>
-<text x="607.2" y="916.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">33</text>
-<text x="617.9" y="715.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29</text>
-<text x="655.4" y="835.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28</text>
-<text x="586.7" y="872.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">26</text>
-<text x="634.5" y="812.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">24</text>
+<circle cx="115.4" cy="792.2" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="115.4" y="797.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T4</text>
+<circle cx="133.1" cy="764.7" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="133.1" y="769.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T5</text>
+<circle cx="160.6" cy="746.9" r="15" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
+<text x="160.6" y="751.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T8</text>
+<circle cx="868.8" cy="819.5" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
+<text x="868.8" y="824.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
+<text x="565.8" y="608.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">71</text>
+<text x="574.5" y="585.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
+<text x="576.7" y="703.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">58</text>
+<text x="697.1" y="732.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">58</text>
+<text x="721" y="721.3" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">50</text>
+<text x="419.1" y="659.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">40</text>
+<text x="440.3" y="713.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
+<text x="447.8" y="688.9" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">38</text>
+<text x="419.9" y="987.8" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
+<text x="608.7" y="915.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">33</text>
+<text x="617.4" y="715.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29</text>
+<text x="655.3" y="835.6" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28</text>
+<text x="586.7" y="872.5" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">26</text>
+<text x="634.4" y="813.2" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">24</text>
+<text x="496.2" y="1016.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">24</text>
 <text x="287.6" y="813.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">22</text>
-<text x="496.4" y="1015.9" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">20</text>
 <text x="429.1" y="1041.2" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">18</text>
 <text x="36" y="1270" font-size="15" font-weight="bold" text-anchor="start" fill="#57534e">排序结果所取的假设</text>
 <rect x="36" y="1282.0307443486065" width="390" height="92" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
@@ -178,21 +179,21 @@
 <text x="46" y="1323" font-size="14" text-anchor="start" fill="#57534e">谁的损失算数，每一个延续的都算；单凭自身不对任</text>
 <text x="46" y="1342" font-size="14" text-anchor="start" fill="#57534e">何东西排序</text>
 <text x="46" y="1361" font-size="14" text-anchor="start" fill="#57534e">本论之中的一个范围，在定理取用它之处为假设</text>
-<path d="M36,1300 L14,1300 L14,883.4 Q14,853.4 129.3,853.4" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<path d="M36,1300 L14,1300 L14,883.9 Q14,853.9 128.6,853.9" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
 <rect x="36" y="1386.0307443486065" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
 <text x="46" y="1408" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">自我关切，随自身延续而递增的次序</text>
 <text x="46" y="1427" font-size="14" text-anchor="start" fill="#57534e">在延续条件以从己方式成立之处，在一个有限列表上</text>
 <text x="46" y="1446" font-size="14" text-anchor="start" fill="#57534e">把每一个扩大都排在上面</text>
 <text x="46" y="1465" font-size="14" text-anchor="start" fill="#57534e">在定理取用它之处为假设；生命是否会形成这种次序，</text>
 <text x="46" y="1484" font-size="14" text-anchor="start" fill="#57534e">尚未表明</text>
-<path d="M36,1404 L23,1404 L23,865.9 Q23,835.9 122.2,835.9" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<path d="M36,1404 L23,1404 L23,866.2 Q23,836.2 121.4,836.2" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
 <rect x="36" y="1509.0307443486065" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
 <text x="46" y="1531" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">C，对次序的一项要求</text>
 <text x="46" y="1550" font-size="14" text-anchor="start" fill="#57534e">在每一个主张都算作活之时，把一个进程排在它所扩</text>
 <text x="46" y="1569" font-size="14" text-anchor="start" fill="#57534e">大的每一个进程之上</text>
 <text x="46" y="1588" font-size="14" text-anchor="start" fill="#57534e">只在某条定理取用它之处才是假设，不再当作伦理的</text>
 <text x="46" y="1607" font-size="14" text-anchor="start" fill="#57534e">第二个根基</text>
-<path d="M36,1527 L32,1527 L32,847.2 Q32,817.2 120.3,817.2" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<path d="M36,1527 L32,1527 L32,847.2 Q32,817.2 119.4,817.2" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
 <text x="20" y="1650" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">论题</text>
 <circle cx="33" cy="1671.0307443486065" r="10" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
 <text x="56" y="1676" font-size="14" text-anchor="start" fill="#1c1917">冻结检验有通过也有未通过，或桥接不成立</text>
