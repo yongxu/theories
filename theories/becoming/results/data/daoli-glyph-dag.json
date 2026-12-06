@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.1.0",
   "title": "Unified Full-Picture Daoli Formal-Glyph DAG v3.0.0 (30 -> 277 Formal / 154 Stratified Non-Domain Substrate = 431 Closed Vocab; Wall 3 K_1..K_5 + K_6a/b/c Algebra, 16-Slot/17-Glyph FW2 Guard, 3-Tier Boundary Law, 9 Freed Tier-B Glyphs & Domain Aliases, CP1 Fibers, 189-Slot Matrix + 18 Unified-Wen Heads & Classical Reductions)",
   "lexical_substrate": {
     "pure_grammar": "乃之以为于从其亦在故既由然虽至",
@@ -11,9 +11,9 @@
     "normative_modals_fw2": "勿应宜欲敢",
     "deixis_and_analogical": "此彼他己我汝旁向临隔跨沿归离近远",
     "inquiry_and_metalang": "何孰谁乌岂乎也谓名矣焉耳曰",
-    "causal_and_choice_verbs": "因依使许阻被辄行用遇承",
-    "aspect_and_degree_operators": "始今曾将永暂遂待再渐顿愈须固堪盖殆疑",
-    "formal_science_operators": "映属含等是抑苟倘悖设任某俱兼体递迭略除滤反顺左右替换例域层倍级"
+    "causal_and_choice_verbs": "因依使许阻被辄行用遇承随",
+    "aspect_and_degree_operators": "始今曾将永暂遂待再渐顿愈须固堪盖殆疑未先后",
+    "formal_science_operators": "映属含等是抑苟倘悖设任某俱兼体递迭略除滤反顺左右替换例域层倍级间中共实"
   },
   "banned_nicknames": "克凯厄吕康斯泡洛箭莫铃阿马鸽",
   "roots": [
@@ -26,7 +26,9 @@
       ],
       "gloss": "有向耦合关系步（R : α → α → Prop）",
       "premise_note": "最小一步演化与耦合关系原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:49 «际» α := α → α → Prop (exact polymorphic binary relation)."
     },
     {
       "char": "合",
@@ -37,7 +39,9 @@
       ],
       "gloss": "交会、并发积或复合运算",
       "premise_note": "多系统与多关系组合代数原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:68 «合» R S := fun x y => R x y ∧ S x y (pointwise relation meet; sequential comp is «而»)."
     },
     {
       "char": "同",
@@ -49,7 +53,9 @@
       ],
       "gloss": "等价一致、不殊或对易同一",
       "premise_note": "等价与对易之基本对称原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Commuting.lean:68,150 Law.Commutes / Branching.Symmetric (dynamical equivariance under permutation σ)."
     },
     {
       "char": "分",
@@ -60,7 +66,9 @@
       ],
       "gloss": "等价切分、局域可分或纤维拆分",
       "premise_note": "划分与分解之几何原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Classicality.lean:653 IsSeparableState (convex bipartite separability in base-norm spaces)."
     },
     {
       "char": "界",
@@ -71,19 +79,24 @@
         "exactSummary_iff_fibers"
       ],
       "gloss": "观测/接口等价划分境（ContextEq / Partition）",
-      "premise_note": "一切局部抽象与信息瓶颈的基底划分",
-      "role": "invariant"
+      "premise_note": "一切局部抽象与信息瓶颈的基底划分（ContextEq 为 Grammar.«类» 之实例，见 contextEq_is_grammar_class）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:243,258 ContextEq & exactSummary_iff_fibers (observation equivalence partition; an instance of Grammar.«类» via contextEq_is_grammar_class)."
     },
     {
       "char": "入",
       "cluster": "R1·关系与界隔",
       "module": "becoming/Becoming/GrammarLaws.lean",
       "anchors": [
-        "«入»"
+        "«入»",
+        "«入当且仅当有不返»"
       ],
-      "gloss": "落入、属于或步入某区域（∈ / enter）",
-      "premise_note": "集合归属与边界进入原语",
-      "role": "invariant"
+      "gloss": "有不返之入（drawn in）：自身未在某闭域却可达入该域，当且仅当可达某态而不再返（∃ y, 及 R x y ∧ ¬ 及 R y x），非静态集合属于 ∈",
+      "premise_note": "GrammarLaws.lean:1493,1496 «入» R x ↔ ∃ y, «及» R x y ∧ ¬ «及» R y x（单向不可逆进入）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "GrammarLaws.lean:1493,1496 «入» & «入当且仅当有不返»: drawn into closed P (∃ y, «及» R x y ∧ ¬ «及» R y x, not static ∈)."
     },
     {
       "char": "步",
@@ -94,7 +107,9 @@
       ],
       "gloss": "离散演化步或梯次步进",
       "premise_note": "离散时间与迭代步原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Enriched.lean:519 BoundedRankChain.stabilizes (Nat-indexed step rank stabilization within N)."
     },
     {
       "char": "态",
@@ -106,7 +121,9 @@
       ],
       "gloss": "系统所处状态或归一化密度态",
       "premise_note": "相空间点与混合态承载原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Base.lean:376,390 BaseNormSpace.State & mixState (normalized positive cone state & convex mixture)."
     },
     {
       "char": "量",
@@ -118,7 +135,9 @@
       ],
       "gloss": "满足单调可加性的定量数额",
       "premise_note": "离散资源、损失与规模度量原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Amounts.lean:85,158 Amounts & losses_within (nonnegative discrete/real resource ledger & loss bound)."
     },
     {
       "char": "序",
@@ -129,7 +148,9 @@
       ],
       "gloss": "预序、偏序或全序比较结构（≤）",
       "premise_note": "单标排列与价值偏好比较原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Enriched.lean:367 TotalPreorder (reflexive, transitive, total preorder)."
     },
     {
       "char": "储",
@@ -141,7 +162,9 @@
       ],
       "gloss": "存量或耗散势能储函数（storage / reserve）",
       "premise_note": "维持存续的安全垫与结构势能原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "DissipativeOpen.lean:179,244 DiscreteDissipative & sublevel (Willems convention storage x' + outRate ≤ storage x + inRate)."
     },
     {
       "char": "耗",
@@ -152,7 +175,9 @@
       ],
       "gloss": "每步结构性汲取或耗损（draw）",
       "premise_note": "演化代价与物理耗散原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "DissipativeOpen.lean:348 nat_stretch_balance (cumulative outRate draw along finite steps)."
     },
     {
       "char": "补",
@@ -164,7 +189,9 @@
       ],
       "gloss": "跨界外源供给与补给（supply）",
       "premise_note": "开放系统外部能源/支持流入原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Continuation.lean:127,185 FedFromBeyond & fed_from_beyond (inflow/replenishment supplied across boundary)."
     },
     {
       "char": "限",
@@ -176,7 +203,9 @@
       ],
       "gloss": "有界视界、门槛上限或三限截止",
       "premise_note": "有限时间视界与临界上界原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "GuardHorizon.lean:101,194 Viable & viable_iff_every_horizon (safety threshold / horizon guard)."
     },
     {
       "char": "失",
@@ -187,7 +216,9 @@
       ],
       "gloss": "失去、缺失或误差损失（lack / loss）",
       "premise_note": "不可逆缺失或检出误差原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Optimum.lean:676 optima_lack_iff (unavoidable deficiency / loss on non-dominated frontier)."
     },
     {
       "char": "正",
@@ -198,7 +229,9 @@
       ],
       "gloss": "非负正锥、全正性或正交性",
       "premise_note": "正锥公理与非负几何原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Base.lean:264 BaseNormSpace.baseSeminorm_nonneg (positivity / nonnegativity of base norm)."
     },
     {
       "char": "距",
@@ -210,7 +243,9 @@
       ],
       "gloss": "态间基底分辨距（含 QuasiDist、TV 与迹距）",
       "premise_note": "可区分性度量与收缩目标原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Base.lean:404,686 baseDist & baseDist_dpi (base-norm metric & data-processing inequality)."
     },
     {
       "char": "率",
@@ -221,7 +256,9 @@
       ],
       "gloss": "概率测度、权重比例或错误率",
       "premise_note": "测度论概率与比例原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "VilleSupermartingale.lean:166 treeProb (tree probability measure / rate)."
     },
     {
       "char": "熵",
@@ -232,7 +269,9 @@
       ],
       "gloss": "相对熵 / KL 散度（D(P‖Q)）",
       "premise_note": "含对数似然比的非可加信息散度原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "RelativeEntropyDPI.lean:252 divergence_kpush_le (relative entropy / divergence monotonicity under kernel pushforward)."
     },
     {
       "char": "读",
@@ -244,7 +283,9 @@
       ],
       "gloss": "接口实际读取坐标或观测提取",
       "premise_note": "一切可观测量化与重读前提原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Unread.lean:104,159 twin_selected & Cue.read (Note: Cue.read is a concrete Bool×Bool witness; abstract read is π : I → K / R : I → Prop)."
     },
     {
       "char": "选",
@@ -256,7 +297,9 @@
       ],
       "gloss": "通过接口做出选择之行动/机制",
       "premise_note": "优化、判定与策略择取原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Selection.lean:137,191 SelectsThrough & selects_alike_iff (selection rule factoring through observed interface)."
     },
     {
       "char": "律",
@@ -267,7 +310,9 @@
       ],
       "gloss": "支配演化的动力学规则/定律（law）",
       "premise_note": "系统转移规律（形式理域（理）定理不直接决定应然）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:294 ParamIndep (Note: ParamIndep quantifies parameter-independence of a dynamical law, Firewall 2 meta-property)."
     },
     {
       "char": "指",
@@ -279,7 +324,9 @@
       ],
       "gloss": "自指索引或符号指涉（Says）",
       "premise_note": "Lawvere 对角化与元语言指称原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Diagonal.lean:32,72 Says & claims_incomplete (Lawvere diagonalization / self-referential naming limits)."
     },
     {
       "char": "言",
@@ -291,7 +338,9 @@
       ],
       "gloss": "带立场的命题表达与发声申诉",
       "premise_note": "有立场语言声明（受制于独立性防火墙）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Metaethics.lean:191,431 PositionedArticulation & articulation_neutrality_is_needed (positioned utterance entering public measurement)."
     },
     {
       "char": "内",
@@ -302,7 +351,9 @@
       ],
       "gloss": "边界之内隐态或内部结构",
       "premise_note": "马尔可夫毯内向拓扑原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Blanket.lean:163 internal_through_blanket (internal dynamics screened by four-part Markov blanket coupling)."
     },
     {
       "char": "代",
@@ -314,7 +365,9 @@
       ],
       "gloss": "跨代传承世系与更迭世代",
       "premise_note": "演化代际与制度接替原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "LineageInflow.lean:194,230 inflow_within_beyond_on & upkeep_le_drawn (inter-generational lineage upkeep)."
     },
     {
       "char": "害",
@@ -324,9 +377,11 @@
         "NonConstantHarmPredicate",
         "OpenLoopHarmableEntity"
       ],
-      "gloss": "显式可判定伤害谓词（harm）",
+      "gloss": "显式非恒常伤害谓词（harm : State → Act → Entity → Prop）",
       "premise_note": "需要显式指定方能被系统感知的损害谓词",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "OpenConcern/CoreTheory.lean:124,132 NonConstantHarmPredicate & OpenLoopHarmableEntity (Prop-valued harm predicate, not Bool-decidable)."
     },
     {
       "char": "义",
@@ -338,7 +393,9 @@
       ],
       "gloss": "价值立义之参量域（与动力学正交）",
       "premise_note": "Firewall 2 参量独立性所保护的价值维",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Metaethics.lean:137,166 Valuation & Valuation.Grounds (evaluative orientation parameter decoupled via ParamIndep)."
     },
     {
       "char": "验",
@@ -350,7 +407,9 @@
       ],
       "gloss": "Firewall 1：有限前缀可证伪、永不证永立之经验检核",
       "premise_note": "Rule 2 经验对应之基石监视原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "PremiseRecognition.lean:942,1410 PremiseMonitor & passing_finite_monitors_never_entails_eternal_premise (Firewall 1 finite refutation monitor)."
     },
     {
       "char": "生",
@@ -359,7 +418,9 @@
       "anchors": [],
       "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
       "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
-      "role": "orientation"
+      "role": "orientation",
+      "semantic_status": "normative_zero_anchor",
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
     }
   ],
   "derived": [
@@ -373,19 +434,23 @@
         "«静有常»"
       ],
       "premise_note": "关系步移下保持自反不动；应用须知所在关系 R",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "及",
       "tag": "关系与模态",
-      "def_expr": "从一态由一步至二以上步际而至其态",
+      "def_expr": "从一态由一或二以上步际而至其态",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«及»",
         "«及之传递»"
       ],
-      "premise_note": "有限非负步可达闭包（Trace / Reach，去除经「多」向 Tier C「量」的倒灌）",
-      "role": "invariant"
+      "premise_note": "有限正步（≥ 1 步）可达传递闭包（Kernel.FiniteCounting.Reach R，由 .one 与 .more 归纳生成，不含 0 步自反）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:80,100 «及» / «及之传递» & FiniteCounting.lean:241 Reach (strictly ≥ 1 step)."
     },
     {
       "char": "保",
@@ -399,7 +464,9 @@
       "role": "construction",
       "counters": [
         "失"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "闭",
@@ -411,7 +478,9 @@
         "closed_iff_respects"
       ],
       "premise_note": "单步关系封闭不越界（Closed R P）；非无限步自动存活",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:47,62 Closed & closed_iff_respects (exact invariance match)."
     },
     {
       "char": "并",
@@ -423,7 +492,9 @@
         "«同行»"
       ],
       "premise_note": "并行共存或合并归同；受不可并线定理约束",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "通",
@@ -435,41 +506,49 @@
         "«两向有常则通»"
       ],
       "premise_note": "双向可达、互通往返；仅于双向关系成立处适用",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "环",
       "tag": "关系与模态",
-      "def_expr": "从一态由二以上步际而再至自态",
+      "def_expr": "从一态由及而再至自态",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«无环»",
         "«无环则及为序»"
       ],
-      "premise_note": "有向闭合反馈回路；含偏好循环与回归环",
-      "role": "invariant"
+      "premise_note": "有向自可达回路（«及» R x x，含单步自环 .one 与多步 .more）；«无环» 成立则 «及» R 为严格偏序",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:234,237 «无环» & «无环则及为序» + FiniteCounting.lean:241 Reach (.one/.more ≥ 1 step, not ≥ 2)."
     },
     {
       "char": "续",
       "tag": "关系与模态",
-      "def_expr": "从一步之态由际仍有后步",
+      "def_expr": "两态由际而合且同于界",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«续»"
       ],
-      "premise_note": "不灭且尚有后续可行步（serial / live）",
-      "role": "invariant"
+      "premise_note": "沿际 R 相连且同属一类/界 E 之二元续接关系（«续» R E := «合» R E）；有后步乃「有后 / 动」，非「续」本身",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:139 «续» := «合» R E (R x y ∧ E x y); corrected from «有后» seriality."
     },
     {
       "char": "亡",
       "tag": "关系与模态",
-      "def_expr": "态入际后再无后步可至",
+      "def_expr": "于一态无某态由续自其而至",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«亡»"
       ],
-      "premise_note": "后继断绝、彻底枯亡（无出边死态）",
-      "role": "invariant"
+      "premise_note": "类内断续（«亡» R E x := ¬ «有后» R E x）：在给定类 E 下无满足 «续» R E x y 之后继（依赖类 E）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:154 «亡» R E x := ¬ «有后» R E x (relative to E; see GrammarLaws «亡于细者不必亡于粗»)."
     },
     {
       "char": "止",
@@ -480,7 +559,9 @@
         "antitone_chain_stabilizes"
       ],
       "premise_note": "单调链或迭代进程于有限步内稳定停机",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "尽",
@@ -491,7 +572,9 @@
         "«尽»"
       ],
       "premise_note": "有限资源或有界过程终于耗尽止境",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "门",
@@ -506,7 +589,9 @@
       "counters": [
         "入",
         "出"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "守",
@@ -521,23 +606,28 @@
       "counters": [
         "出",
         "亡"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:438 guardBoxOp R guard K x := guard x ∧ Box R K x (one-step guarded box)."
     },
     {
       "char": "核",
       "tag": "关系与模态",
-      "def_expr": "守内保闭而不失之至大态界",
+      "def_expr": "于守内保闭且凡所及皆不出守之至大态界",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
         "Gfp",
+        "guardBoxOp",
         "gfp_step_viability"
       ],
-      "premise_note": "Viability Kernel：受安全守卫约束的最大封闭不动点（允许安全静滞）",
+      "premise_note": "存活核（Gfp (guardBoxOp (procStepRel P) guard)）：0-公理最大后不动点，等价于全可达迹永驻守卫之内（gfp_step_viability）；注：Grammar.lean «核» R E 另指类 E 内最大对称常关系",
       "role": "construction",
       "counters": [
         "亡",
         "耗"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:403,438,511 Gfp / guardBoxOp / gfp_step_viability; noted Grammar.lean:388 «核» homonym."
     },
     {
       "char": "证",
@@ -552,7 +642,9 @@
       "role": "construction",
       "counters": [
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "控",
@@ -568,7 +660,9 @@
       "counters": [
         "亡",
         "锁"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "策",
@@ -584,7 +678,9 @@
       "counters": [
         "亡",
         "偏"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "盾",
@@ -599,7 +695,9 @@
       "role": "construction",
       "counters": [
         "亡"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "返",
@@ -611,7 +709,9 @@
         "openFuture_strictly_stronger_than_safety"
       ],
       "premise_note": "开放未来（AG EF）：严格强于单纯不死安全核的可逆返回性",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "开",
@@ -622,7 +722,9 @@
         "Diamond"
       ],
       "premise_note": "通用 Tier B1 拓扑开放（外有补流之无尽破闭已改绑标准别名「补开」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "引",
@@ -634,7 +736,9 @@
         "attractor_of_attractorb"
       ],
       "premise_note": "核吸引域（Attractor）；含良性稳态与恶意自锁陷阱两类",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "拟",
@@ -646,7 +750,9 @@
         "VSimulation"
       ],
       "premise_note": "有向非对称拟距与跨尺度松弛模拟前提",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "粗",
@@ -658,7 +764,9 @@
         "«粗化»"
       ],
       "premise_note": "粗粒度商映射；可能丢弃底层维生所必需之区分",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "细",
@@ -669,18 +777,9 @@
         "Refines"
       ],
       "premise_note": "加细划分（Refines）；分辩更多底层自由度",
-      "role": "invariant"
-    },
-    {
-      "char": "中",
-      "tag": "边界与对角",
-      "def_expr": "在粗细之间而合于维限",
-      "module": "generative-viability/GenerativeViability/CoreComposition.lean",
-      "anchors": [
-        "boundary_sweet_spot_sandwich"
-      ],
-      "premise_note": "边界甜区三明治（既不过粗盲漏，亦不过细窒耗）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "局",
@@ -692,22 +791,26 @@
         "Contextual"
       ],
       "premise_note": "局部上下文视野；局部成立不蕴含全局一致",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "解",
       "tag": "边界与对角",
-      "def_expr": "由界读而分其所同之态",
+      "def_expr": "依读有某同读之态在界唯同读皆同界乃无失",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
         "fiberDecode",
         "fiberDecode_exact_iff"
       ],
-      "premise_note": "纤维解码器：唯当摘要精确划分纤维时无损成立",
+      "premise_note": "纤维解码（fiberDecode q P z := ∃ s, q s = z ∧ P s）：由摘要 z 内某态解出性质 P；由 fiberDecode_exact_iff，精确无损当且仅当 P 在 q-同读纤维上封闭",
       "role": "construction",
       "counters": [
         "盲"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:217,223 fiberDecode & fiberDecode_exact_iff: canonical existential fiber decoder exact iff P is q-fiber-respecting."
     },
     {
       "char": "盲",
@@ -718,7 +821,9 @@
         "agree_refutes_closed_cert"
       ],
       "premise_note": "商等价盲点（Agree）：仅靠有限边界读数无法防伪闭死",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "宽",
@@ -732,7 +837,9 @@
       "role": "construction",
       "counters": [
         "盲"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:126 widening_refines_separates (finer AgreeWide strictly refines AgreeCoarse and separates witnessed split)."
     },
     {
       "char": "错",
@@ -744,7 +851,9 @@
         "monotone_scalar_collapse"
       ],
       "premise_note": "跨界错排阻滞定理：单全序无法保双境交叉存活",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "秩",
@@ -755,7 +864,9 @@
         "BoundedRankChain.stabilizes_within_slack"
       ],
       "premise_note": "有界整数秩（Rank）：确保下降或回归在有限步内止定",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "移",
@@ -767,7 +878,9 @@
         "moves_not"
       ],
       "premise_note": "无不动点遍移算子（Moves）：对角化反例引擎",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "遗",
@@ -779,7 +892,9 @@
         "gap_unsaid"
       ],
       "premise_note": "Lawvere 对角缺口：任何有限索引枚举必遗漏至少一项真",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "展",
@@ -791,7 +906,9 @@
         "Unfolds.never_returns"
       ],
       "premise_note": "无尽展开（Unfolds）：因对角生成性而永不收束闭死",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "判",
@@ -803,7 +920,9 @@
         "no_universal_halting_decider"
       ],
       "premise_note": "可计算健全判定器；对停机与全域问题不存在通用判器",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "槽",
@@ -815,7 +934,9 @@
         "indexed_stock_unheld"
       ],
       "premise_note": "有限编码容量槽位（pigeonhole 上界前提）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "复",
@@ -827,7 +948,9 @@
         "becoming/Becoming/PinwheelTwoThree.lean:coprime_phase_hits_overlap_from"
       ],
       "premise_note": "有限抽屉重合与互素周期相遇（零公理构造性计数）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "窗",
@@ -838,7 +961,9 @@
         "WithinWindow"
       ],
       "premise_note": "有限观测窗口期（Window）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "算",
@@ -850,7 +975,9 @@
         "Op"
       ],
       "premise_note": "可计算机器程序原语（需结合停机缺口边界）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "记",
@@ -862,7 +989,9 @@
         "fits_iff_same"
       ],
       "premise_note": "历史留存记录：若不同前史留同记，则无法反演区分前因",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "预",
@@ -874,7 +1003,9 @@
         "AgreeUpTo"
       ],
       "premise_note": "因果非预知律（Nonanticipating）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "隐",
@@ -885,7 +1016,9 @@
         "agree_refutes_closed_cert"
       ],
       "premise_note": "通用 Tier B1 过程隐微未分（视角报告遗漏已改绑标准别名「界隐」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:97 agree_refutes_closed_cert (indistinguishable pair refutes exact closed certificate; shares anchor with 盲)."
     },
     {
       "char": "元",
@@ -896,7 +1029,9 @@
         "metacognitive_diagonal_tower_breaches_cone"
       ],
       "premise_note": "元认知对角高塔：高阶自封读界不降反增耗散负担",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "逾",
@@ -908,7 +1043,9 @@
         "«逾则不则»"
       ],
       "premise_note": "严格越过上界或门限；不可与常规 ≤ 混用",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "累",
@@ -920,7 +1057,9 @@
         "losses_within"
       ],
       "premise_note": "阿基米德累加律：任何小额恒耗累计足够步终破有限存量",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "底",
@@ -932,30 +1071,23 @@
         "Decays"
       ],
       "premise_note": "不可击穿的物理/生态承托底线（Floor）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
-      "char": "间",
+      "char": "压",
       "tag": "储耗与余量",
-      "def_expr": "储高逾其底而仍可耗之量",
+      "def_expr": "依界上升序至极凡界外有高于其可立之态皆减至至小底",
       "module": "becoming/Becoming/Optimum.lean",
       "anchors": [
         "Room",
         "least_of_room"
       ],
-      "premise_note": "安全余量（Room / Headroom = 储 - 底）",
-      "role": "invariant"
-    },
-    {
-      "char": "压",
-      "tag": "储耗与余量",
-      "def_expr": "耗增而间减至小底之态",
-      "module": "becoming/Becoming/Optimum.lean",
-      "anchors": [
-        "least_of_room"
-      ],
-      "premise_note": "挤压余量至边界最薄处（压干腾挪空间）",
-      "role": "invariant"
+      "premise_note": "外延压底定理（Optimum.least_of_room）：若序随族 ds 上升（Rising）且可行集满足可让空间（Room ds rest eligible），则任何前沿极优态在界外条件上必压至可行最小值（Least）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Optimum.lean:560,610 Room & least_of_room; fixed wrong '耗增而间减' headroom gloss without citing 裕."
     },
     {
       "char": "枯",
@@ -967,19 +1099,23 @@
         "deficit_bounded_within"
       ],
       "premise_note": "耗逾补则有限期必枯；须以耗<补逆转前提",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "UnifiedDrawdown.lean:91,120 deficit_bounded_within & family_deficit_ends_within (replenishment + d ≤ uptake exhaustion bound)."
     },
     {
       "char": "极",
       "tag": "储耗与余量",
-      "def_expr": "在多限与序上无可再增之态",
+      "def_expr": "在可立之界内无可再逾之态",
       "module": "becoming/Becoming/Frontier.lean",
       "anchors": [
         "Frontier",
         "Frontier.excluded"
       ],
-      "premise_note": "帕累托约束前沿极值；可能排除居中折衷",
-      "role": "invariant"
+      "premise_note": "极大前沿态（Frontier.Frontier eligible better a := eligible a ∧ ∀ b, eligible b → ¬ better b a）：抽象偏序前沿，不限于多维数值增减",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Frontier.lean:72,81 Frontier & frontier_nonempty: general non-dominated eligible state under better."
     },
     {
       "char": "升",
@@ -990,50 +1126,58 @@
         "BoundedRankChain"
       ],
       "premise_note": "通用 Tier B1 序阶上升（去除向 Tier C「选/量」的倒灌；量度升值归「量升」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "借",
       "tag": "储耗与余量",
-      "def_expr": "于间内先多耗而必在限步内补返于核",
+      "def_expr": "于窗内暂多耗不逾其裕而必在限步内补返于核",
       "module": "becoming/Becoming/CatalyticBlockViability.lean",
       "anchors": [
         "catalytic_block_return",
         "catalytic_block_gfp_viability"
       ],
-      "premise_note": "Tier C1 催化块有限步透支后必回归封闭不动点（Catalytic Block，显式归入 Tier C1）",
+      "premise_note": "催化块透支返还：允许在有限历元块（窗）内以不逾裕度 B 暂行透支（Σd ≤ B + Σs），前提为满块总补给覆盖总耗且 sublevel(R+B) 蕴含守卫",
       "role": "construction",
       "counters": [
         "枯"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "CatalyticBlockViability.lean:70,160 catalytic_block_return & catalytic_block_gfp_viability; replaced 间 with 窗/裕."
     },
     {
       "char": "裕",
       "tag": "储耗与余量",
-      "def_expr": "随变界内仍保而未扰耗之间",
+      "def_expr": "在可测界内凡态于补选之至小上耗量且合测扰耗限",
       "module": "generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean",
       "anchors": [
         "subalgebraHeadroom",
         "maxDisturbDraw"
       ],
-      "premise_note": "动态子代数余量：受测量扰动上限支配",
+      "premise_note": "L3 动态子代数最坏代价上界（subalgebraHeadroom : ExtNat）及 Lüders 测扰上限（maxDisturbDraw）；子代数加宽可降低总负担 V_A^{wc} + ifaceDraw_L3",
       "role": "construction",
       "counters": [
         "扰",
         "耗"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "DynamicSubalgebraBoundaryTheory.lean:69-83 subalgebraHeadroom & maxDisturbDraw; cleared 随/未/间."
     },
     {
       "char": "余",
       "tag": "储耗与余量",
-      "def_expr": "于选后仍保而可再转之未尽间量",
+      "def_expr": "凡读上正量之合且分界所失为正距所减之半",
       "module": "observational-channels/ObservationalChannels/ClassicalL2.lean",
       "anchors": [
         "optSurplus",
         "optionValue_loss_eq_half_baseNorm_drop"
       ],
-      "premise_note": "期权剩余价值：恰与 1/2 基底范数跌幅对应",
-      "role": "invariant"
+      "premise_note": "有限观测上正部阈值盈余之和（optSurplus v := ∑ o, max (v o) 0）；由 optionValue_loss_eq_half_baseNorm_drop，粗分所致盈余损失之二倍等于古典基底范数跌幅",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "ClassicalL2.lean:293,315 optSurplus & optionValue_loss_eq_half_baseNorm_drop; pure invariant, cleared 后/未/间."
     },
     {
       "char": "震",
@@ -1044,7 +1188,9 @@
         "shock_in_the_step"
       ],
       "premise_note": "步内突发冲击（Shock）：小增益仅防渐进不防超大突震",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "容",
@@ -1056,7 +1202,9 @@
         "covering_faults_reject"
       ],
       "premise_note": "故障容许包络界；超出包络即拒真认证",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "衡",
@@ -1068,7 +1216,9 @@
         "trace_balance"
       ],
       "premise_note": "出入守恒配对平衡（Stock Balance）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Stock.lean:127,150 Balanced & trace_balance (σ t + draw a = σ s + replenish a)."
     },
     {
       "char": "基",
@@ -1080,7 +1230,9 @@
         "AdmissibleMap"
       ],
       "premise_note": "L0 UniversalKernel 公理底层接口基底",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "渠",
@@ -1091,7 +1243,9 @@
         "OperationalChannel"
       ],
       "premise_note": "合规演化信道（CPTP / Markov 核之矩阵无关公理抽象）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "缩",
@@ -1103,7 +1257,9 @@
         "dpi_scale_comp"
       ],
       "premise_note": "数据处理收缩律（DPI）：宏观压缩绝不凭空生信息",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "效",
@@ -1115,29 +1271,22 @@
         "abs_effect_diff_le_baseDist"
       ],
       "premise_note": "广义效应算子（Effect）：其差值受基底分辨距上界控",
-      "role": "invariant"
-    },
-    {
-      "char": "共",
-      "tag": "空间与量子古典",
-      "def_expr": "多效或两态可同入一正率而无异",
-      "module": "operational-space/OperationalSpace/Classicality.lean",
-      "anchors": [
-        "BinaryEffectCompatible"
-      ],
-      "premise_note": "经典边缘相容性：量子非对易观测缺失共同正联合分布",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "显",
       "tag": "关系与模态",
-      "def_expr": "态与序于界上可分而各名",
+      "def_expr": "两态于闭界一有而一无则必分而不同",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
-        "ContextEq"
+        "widening_pair_breaks_agree"
       ],
-      "premise_note": "通用 Tier B1 过程显明可辨（联合 POVM 相容已改绑标准别名「共显」）",
-      "role": "invariant"
+      "premise_note": "边界可分性（widening_pair_breaks_agree）：若谓词 PropU 对二元关系 AgreeWide 封闭，且一态满足而另一态不满足，则 AgreeWide 必不并合此二态（¬ AgreeWide u₁ u₂）",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Modal.lean:114-117 widening_pair_breaks_agree: Closed AgreeWide PropU ∧ PropU u₁ ∧ ¬ PropU u₂ → ¬ AgreeWide u₁ u₂. Replaces wrong ContextEq."
     },
     {
       "char": "测",
@@ -1149,7 +1298,9 @@
         "InstrumentNonDisturbing"
       ],
       "premise_note": "非平凡测量仪器（Instrument）：在非古典体系必伴态扰",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "扰",
@@ -1160,7 +1311,9 @@
         "incompatible_implies_instrument_disturbs"
       ],
       "premise_note": "测量反作用扰动（非相容蕴含必然扰动）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "破",
@@ -1171,7 +1324,9 @@
         "Closed.not_entails"
       ],
       "premise_note": "通用 Tier B1 过程破界而出（量子测扰破缺已改绑标准别名「扰破」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "传",
@@ -1183,7 +1338,9 @@
         "no_broadcasting_of_dist_expansion"
       ],
       "premise_note": "状态广播复制（受无广播定理禁止全能复制）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "孤",
@@ -1197,9 +1354,11 @@
       "premise_note": "L3 量子纯态对（|0⟩,|+⟩）不可忠实广播（无克隆之基底距证明）",
       "role": "projection",
       "projects_from": [
-        "共",
+        "同",
         "传"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "满",
@@ -1211,7 +1370,9 @@
         "tiltedLaw_pos"
       ],
       "premise_note": "全支撑先验假设（DV 与绝对连续性之前提）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "倾",
@@ -1223,7 +1384,9 @@
         "dv_gap_eq_kl"
       ],
       "premise_note": "Donsker–Varadhan 指数倾斜测度（θ ∈ (0,∞]）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "险",
@@ -1235,7 +1398,9 @@
         "generative-viability/GenerativeViability/ContinuousFEPBridge.lean:dv_atTop_min_act_recovers_totalBurden"
       ],
       "premise_note": "风险敏感值函数（θ→∞ 精确收束于最坏极值负担）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "均",
@@ -1246,7 +1411,9 @@
         "tendsto_riskSensitiveValue_zero_right"
       ],
       "premise_note": "风险中性期望均值（θ→0⁺ 极限行为）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "差",
@@ -1258,29 +1425,22 @@
         "actionKL"
       ],
       "premise_note": "行动耦合 KL 散度：定界自适应检测最短等待时间",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "误",
       "tag": "空间与量子古典",
-      "def_expr": "于有限窗内读选失真之率",
+      "def_expr": "于有限验窗内读选失真之率",
       "module": "constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionWitnesses.lean",
       "anchors": [
         "wald_chernoff_lower_bound"
       ],
       "premise_note": "I/II 类错判总错误率，受 Wald–Chernoff 信息下界严格限制",
-      "role": "invariant"
-    },
-    {
-      "char": "随",
-      "tag": "空间与量子古典",
-      "def_expr": "率流于每有限步皆守律而多异",
-      "module": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
-      "anchors": [
-        "kt_jeffreys_eprocess_anytime_valid"
-      ],
-      "premise_note": "随时有效（Anytime-Valid）随机演进特征，不因早停而失效",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "WaldChernoffDetectionWitnesses.lean wald_chernoff_lower_bound: sequential finite-window hypothesis testing error lower bound; preserves root '验' descendant."
     },
     {
       "char": "鞅",
@@ -1292,7 +1452,9 @@
         "anytime_ville_inequality"
       ],
       "premise_note": "非负超鞅 / KT-Jeffreys e-过程（Ville 不等式之直接支点）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "障",
@@ -1304,7 +1466,9 @@
         "crossing_le_exp"
       ],
       "premise_note": "指数超鞅势障（DV 目标控大偏差越界率）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "穿",
@@ -1315,7 +1479,9 @@
         "crossed_expWealth_iff"
       ],
       "premise_note": "势障穿破事件（probability ≤ exp 负上界）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "跃",
@@ -1327,7 +1493,9 @@
         "ExpectedDissipative"
       ],
       "premise_note": "随机耗散下界越出概率控制定理",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "纵",
@@ -1339,7 +1507,9 @@
         "VSimulation.absorbing_radius_transfer"
       ],
       "premise_note": "垂直跨尺粗细模拟（Lax / V-Simulation）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "横",
@@ -1351,7 +1521,9 @@
         "ofOpenComponent_kernel_iff"
       ],
       "premise_note": "水平并发共享端口组合（PolyComponent）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "耦",
@@ -1362,7 +1534,9 @@
         "ofOpenState"
       ],
       "premise_note": "一般双向端口反馈互耦，绝非单向孤立演化",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "交",
@@ -1374,7 +1548,9 @@
         "quadratic_small_gain_certifies_kernel"
       ],
       "premise_note": "Willems 耗散双向交叉环路（γ₁γ₂ ≤ 1 为安全界）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "敛",
@@ -1386,7 +1562,9 @@
         "chain_eps"
       ],
       "premise_note": "松弛链吸收收缩稳定定理（αΔ+ε ≤ Δ）；严于静态闭核",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "逸",
@@ -1397,7 +1575,9 @@
         "small_gain_gt_one_escapes_parametric"
       ],
       "premise_note": "超过小增益阈值后的构造性失稳逃逸",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "封",
@@ -1409,7 +1589,9 @@
         "sealTree_closed_lax_kernel"
       ],
       "premise_note": "分层树封装隐藏内部状态（SealTree），维持层间独立性",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "凝",
@@ -1421,7 +1603,9 @@
         "MicroConstant"
       ],
       "premise_note": "精确尺度凝缩（Exact Condensation / Lumpability）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "微",
@@ -1433,7 +1617,9 @@
         "approxCondensation_zero_recovers_exact"
       ],
       "premise_note": "近似连续凝缩（误趋零时恰还原精确交换图）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "阶",
@@ -1444,7 +1630,9 @@
         "openOntology_l1_to_l2_condensation_bridge"
       ],
       "premise_note": "L1-to-L2 尺度跃迁桥梁：必须显式陈述跨越假设",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "桥",
@@ -1460,7 +1648,9 @@
       "counters": [
         "异",
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "池",
@@ -1476,7 +1666,9 @@
       "counters": [
         "震",
         "失"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "粘",
@@ -1488,7 +1680,9 @@
         "glues_iff_agree"
       ],
       "premise_note": "层论局部片段粘合为全局解的条件",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "偶",
@@ -1500,7 +1694,9 @@
         "addParity"
       ],
       "premise_note": "模二偶对配条件；常作可粘合之代数前提",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "奇",
@@ -1512,7 +1708,9 @@
         "addParity"
       ],
       "premise_note": "模二奇性障碍：离散组合与选举奇偶不兼容性根源",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "约",
@@ -1528,7 +1726,9 @@
       "counters": [
         "误",
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "影",
@@ -1544,7 +1744,9 @@
         "粗",
         "维",
         "误"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "析",
@@ -1561,7 +1763,9 @@
         "距",
         "分",
         "维"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "契",
@@ -1577,7 +1781,9 @@
       "counters": [
         "误",
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "毯",
@@ -1589,7 +1795,9 @@
         "reads_through_blanket"
       ],
       "premise_note": "马尔可夫毯界面（Markov Blanket）；并非自动隔绝外部穿透",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "机",
@@ -1601,7 +1809,9 @@
         "locked_stays"
       ],
       "premise_note": "反馈控制机（RuleCapture）；内设读取方式可被自身偏化",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "偏",
@@ -1613,7 +1823,9 @@
         "Raises"
       ],
       "premise_note": "自我增强的偏袒斜坡（Raises / Favours）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "锁",
@@ -1625,7 +1837,9 @@
         "turn_locked"
       ],
       "premise_note": "元吸引子（Meta-Attractor）自锁域：一旦落入单靠内选永不自脱",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "拐",
@@ -1642,7 +1856,9 @@
         "稳",
         "静",
         "转"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "稳",
@@ -1658,19 +1874,23 @@
         "静",
         "扰",
         "敛"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "滞",
       "tag": "锁定与探转",
-      "def_expr": "读选晚于真态之变或在两限间",
+      "def_expr": "于两耗限间依先耗定止于高或低",
       "module": "becoming/Becoming/Hysteresis.lean",
       "anchors": [
         "band_iff_thresholds",
         "settles_low"
       ],
-      "premise_note": "迟滞回线与陈旧响应延迟；不可逆分岔后单靠撤参不复归",
-      "role": "invariant"
+      "premise_note": "双稳态滞回带（Hysteresis.band_iff_thresholds / settles_low）：在耗取轴两门限之间形成路径依赖滞回带，未涉及延迟观测",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Hysteresis.lean:385,402 band_iff_thresholds & settles_low: draw-axis two-threshold hysteresis (removed unsupported delayed observation)."
     },
     {
       "char": "缓",
@@ -1686,7 +1906,9 @@
       "projects_from": [
         "拐",
         "滞"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "晦",
@@ -1698,7 +1920,9 @@
         "activeSelfBlindingLoop_factors"
       ],
       "premise_note": "主动自盲回环（Active Self-Blinding）：自遮关键差异读道",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "模",
@@ -1710,7 +1934,9 @@
         "holds_of_model_along"
       ],
       "premise_note": "内模充分条件（Internal Model Principle）：长稳跟踪必蕴含被控信号内模",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "时",
@@ -1722,7 +1948,9 @@
         "CompetingClocks.deadline"
       ],
       "premise_note": "双重竞争时钟（觉醒检测时 vs 耗枯锁死时）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "几",
@@ -1733,39 +1961,45 @@
         "reflective_competing_clocks_iff"
       ],
       "premise_note": "可逆拯救先机：唯一能打破自锁死局的因果窗口",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "探",
       "tag": "锁定与探转",
-      "def_expr": "耗少间以读新态而破界盲之自选",
+      "def_expr": "耗裕而保底限以读新态乃破界盲之自选",
       "module": "constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean",
       "anchors": [
         "ProbeState",
         "probe_resolution_reserve_iff"
       ],
-      "premise_note": "主动探索动作（Probe）：须支付安全余量作为探索成本",
+      "premise_note": "部分可观测主动探查（probe_resolution_reserve_iff）：赢得博弈当且仅当 floor + probeDraw ≤ res（无 Nat 截断，支付探查耗损后仍守底限）",
       "role": "construction",
       "counters": [
         "盲",
         "晦"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "PartialObsSynthesisWitnesses.lean:138,201 ProbeState & probe_resolution_reserve_iff; replaced 间 with 裕."
     },
     {
       "char": "察",
       "tag": "锁定与探转",
-      "def_expr": "由探与读于先同之中乃分其真异",
+      "def_expr": "由读于先皆同之步际始分其异",
       "module": "becoming/Becoming/DeadlineCore.lean",
       "anchors": [
         "FirstApart",
         "FirstApart.separates"
       ],
-      "premise_note": "在不可逆死限到达之前首现区分之时刻（FirstApart）",
+      "premise_note": "首次分判步（DeadlineCore.FirstApart / FirstApart.separates）：先前诸步准入完全相合，至步 T 始分其准入异同（无主动探测代价）",
       "role": "construction",
       "counters": [
         "盲",
         "伪"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "DeadlineCore.lean:32,61 FirstApart & FirstApart.separates: earliest passive admission divergence step T (removed 探)."
     },
     {
       "char": "切",
@@ -1781,7 +2015,9 @@
       "counters": [
         "锁",
         "晦"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "转",
@@ -1798,7 +2034,9 @@
         "锁",
         "晦",
         "枯"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "私",
@@ -1813,7 +2051,9 @@
       "counters": [
         "伪",
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "伪",
@@ -1824,7 +2064,9 @@
         "passive_blindness_vs_active_probe_separation"
       ],
       "premise_note": "伪装的检测模型区分静读无异与主动探测的响应差异。",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "持",
@@ -1840,7 +2082,9 @@
       "counters": [
         "耗",
         "锁"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "惯",
@@ -1852,7 +2096,9 @@
         "reflexGrooveOrbit"
       ],
       "premise_note": "习惯反射深槽（Reflex Groove）：效率带来盲惯性风险",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "绊",
@@ -1868,7 +2114,9 @@
       "counters": [
         "惯",
         "锁"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "漂",
@@ -1885,7 +2133,9 @@
         "外",
         "律",
         "移"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "追",
@@ -1900,23 +2150,27 @@
       "projects_from": [
         "漂",
         "敛"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "接",
       "tag": "锁定与探转",
-      "def_expr": "先律已至限而以其控选交于后",
+      "def_expr": "先律未尽而交其限证于后律且不增所限",
       "module": "becoming/Becoming/Handoff.lean",
       "anchors": [
         "handed_off_progress",
         "boundedFrame"
       ],
-      "premise_note": "跨期架构移交（Handoff）：防止交接瞬间丢核",
+      "premise_note": "跨律接力传递（Handoff.handed_off_progress / boundedFrame）：若规则序列未终结（¬ completed n），交接必传递严格递减之秩证（rank (n+1) (states (n+1)) < rank n (states n)）",
       "role": "construction",
       "counters": [
         "尽",
         "亡"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Handoff.lean:52,61 handed_off_progress & boundedFrame: strictly decreasing rank handoff before completion (fixed from Served)."
     },
     {
       "char": "撤",
@@ -1931,7 +2185,9 @@
       "counters": [
         "锁",
         "亡"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "信",
@@ -1946,23 +2202,27 @@
       "role": "construction",
       "counters": [
         "盲"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "托",
       "tag": "锁定与探转",
-      "def_expr": "有间衡算与底限守接",
+      "def_expr": "含读误裕与补耗衡算之底限守接",
       "module": "concern-emergence/OpenConcern/MeasuredHandoffs.lean",
       "anchors": [
         "MeasuredReserveHandoff",
         "MeasuredReserveHandoff.floor_and_balance"
       ],
-      "premise_note": "带储备衡算托付（Measured Reserve Handoff）",
+      "premise_note": "带测量误差裕度之储备衡算托付（MeasuredReserveHandoff / floor_and_balance）：计入读表误差 E ≤ R 与补给 inflow，F + R ≤ reading 即保真实储备 F ≤ actual 且平衡成立",
       "role": "construction",
       "counters": [
         "溃",
         "误"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "MeasuredHandoffs.lean:41,49 MeasuredReserveHandoff & floor_and_balance; replaced 间 with 裕."
     },
     {
       "char": "群",
@@ -1979,7 +2239,9 @@
         "态",
         "律",
         "界"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "博",
@@ -1994,9 +2256,11 @@
       "role": "projection",
       "projects_from": [
         "选",
-        "共",
+        "合",
         "界"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "折",
@@ -2013,7 +2277,9 @@
         "率",
         "失",
         "补"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "协",
@@ -2030,7 +2296,9 @@
         "选",
         "并",
         "保"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "背",
@@ -2047,7 +2315,9 @@
         "增",
         "亡",
         "协"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "势",
@@ -2064,7 +2334,9 @@
         "序",
         "增",
         "选"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "裁",
@@ -2080,8 +2352,10 @@
       "projects_from": [
         "序",
         "群",
-        "共"
-      ]
+        "合"
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "廉",
@@ -2098,7 +2372,9 @@
         "伪",
         "私",
         "言"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "决",
@@ -2112,7 +2388,9 @@
       "role": "construction",
       "counters": [
         "背"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "权",
@@ -2124,7 +2402,9 @@
         "branchWeight"
       ],
       "premise_note": "图与树网络分支权重（影响临界渗流或阈值）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "涌",
@@ -2141,7 +2421,9 @@
         "失",
         "局",
         "代"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "演",
@@ -2159,7 +2441,9 @@
         "界",
         "选",
         "群"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "养",
@@ -2174,7 +2458,9 @@
       "role": "construction",
       "counters": [
         "枯"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "修",
@@ -2190,7 +2476,9 @@
       "counters": [
         "滞",
         "锁"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "扶",
@@ -2206,7 +2494,9 @@
       "counters": [
         "占",
         "亡"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "占",
@@ -2223,7 +2513,9 @@
         "扶",
         "储",
         "亡"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "助",
@@ -2238,7 +2530,9 @@
       "role": "construction",
       "counters": [
         "锁"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "网",
@@ -2253,7 +2547,9 @@
       "counters": [
         "锁",
         "溃"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "护",
@@ -2267,7 +2563,9 @@
       "role": "construction",
       "counters": [
         "害"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "溃",
@@ -2279,18 +2577,9 @@
         "blind_5_crashes"
       ],
       "premise_note": "静默失血崩溃：缺乏主动探测时即使满足表层静态核亦遭颠覆",
-      "role": "invariant"
-    },
-    {
-      "char": "实",
-      "tag": "关系与模态",
-      "def_expr": "有在界之态立而可例",
-      "module": "structural-basis/StructuralBasis/ThreeTierBoundary.lean",
-      "anchors": [
-        "tierB_li"
-      ],
-      "premise_note": "通用 Tier B1 过程实立有例（有限步实验测试已改绑标准别名「有限实」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "情",
@@ -2302,7 +2591,9 @@
         "w1Neglect_kernel_cert"
       ],
       "premise_note": "经验用域（用）败例（TESTS.md）与显式关切之真实接面",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "独",
@@ -2314,7 +2605,9 @@
         "Independent.not_entails"
       ],
       "premise_note": "Firewall 2 核心定理（ParamIndep / EvaluativeIndependence）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "推",
@@ -2326,7 +2619,9 @@
         "Independent.not_entails"
       ],
       "premise_note": "休谟断崖误推（Is→Ought fallacy）：于参量独立前提下形式证明不可得",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "敌",
@@ -2337,7 +2632,9 @@
         "RivalPredicate"
       ],
       "premise_note": "敌对评价谓词构造证人（反证任何试图隐性锁定单义的纯力学推演）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "计",
@@ -2346,7 +2643,9 @@
       "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "规范立向（向〔生〕）伦理记账：记录单程不可逆之生命损落（刻意零动力学锚点）",
-      "role": "orientation"
+      "role": "orientation",
+      "semantic_status": "normative_zero_anchor",
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
     },
     {
       "char": "愿",
@@ -2355,18 +2654,22 @@
       "module": "Normative / THEWAY.md",
       "anchors": [],
       "premise_note": "规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
-      "role": "orientation"
+      "role": "orientation",
+      "semantic_status": "normative_zero_anchor",
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
     },
     {
       "char": "异",
       "tag": "关系与模态",
-      "def_expr": "非同",
+      "def_expr": "两态于一界相续而于他界非同",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«异»"
       ],
-      "premise_note": "由同（=）否定派生，保持构造性或可判异之等价语义",
-      "role": "invariant"
+      "premise_note": "类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：在类 E 下相续而于另一（更细）类 F 下非同，非裸否定",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:160 «异» R E F x y := «续» R E x y ∧ ¬ F x y; uses 一界/他界 (not 粗/细) to keep DAG acyclic."
     },
     {
       "char": "逆",
@@ -2377,7 +2680,9 @@
         "«逆»"
       ],
       "premise_note": "严格即 R˘ y x := R x y，无需额外原语",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:59 «逆» R := fun x y => R y x (exact converse relation match)."
     },
     {
       "char": "增",
@@ -2388,7 +2693,9 @@
         "BoundedRankChain.strict_ascent_length_le"
       ],
       "premise_note": "由序（≤）与步（step）严格导出递增（Tier B1，去除向 Tier C「量」的倒灌）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "减",
@@ -2399,7 +2706,9 @@
         "antitone_chain_stabilizes"
       ],
       "premise_note": "由序（≤）与步（step）严格导出递减（Tier B1，去除向 Tier C「量」的倒灌）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "出",
@@ -2410,7 +2719,9 @@
         "«不出»"
       ],
       "premise_note": "纯空间/集合意义下的离界而出；同时修正独/推/愿改用胶水字『得』以防义项串混",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "外",
@@ -2421,7 +2732,9 @@
         "external_through_blanket"
       ],
       "premise_note": "在界（划分）与内（毯内）固定后，外部由余集精确确定",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "新",
@@ -2433,7 +2746,9 @@
         "fresh_on_runs"
       ],
       "premise_note": "既往步读未曾见之新样本/新运行",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "维",
@@ -2445,7 +2760,9 @@
         "held_needs_readings"
       ],
       "premise_note": "独立读分自由度（ColumnsApart）；依赖流→并→维无环升阶",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "流",
@@ -2457,7 +2774,9 @@
         "total_add"
       ],
       "premise_note": "跨步由际及达的过程轨迹（依赖及(T1)故居T2）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "受",
@@ -2469,7 +2788,9 @@
         "preventiveGateStep"
       ],
       "premise_note": "承受外部选择所生害与失之主/客体",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "贯",
@@ -2486,7 +2807,9 @@
         "闭",
         "晦",
         "缩"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "潜",
@@ -2503,7 +2826,9 @@
         "熵",
         "满",
         "失"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "惊",
@@ -2519,7 +2844,9 @@
         "熵",
         "率",
         "逆"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "惑",
@@ -2536,7 +2863,9 @@
         "熵",
         "读",
         "分"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "功",
@@ -2553,7 +2882,9 @@
         "储",
         "熵",
         "效"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "逝",
@@ -2570,7 +2901,9 @@
         "熵",
         "耗",
         "返"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "谱",
@@ -2588,7 +2921,9 @@
         "读",
         "储",
         "序"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "隙",
@@ -2605,7 +2940,9 @@
         "距",
         "缩",
         "敛"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "连",
@@ -2623,7 +2960,9 @@
         "细",
         "距",
         "步"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "趋",
@@ -2640,7 +2979,9 @@
         "步",
         "稳",
         "距"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "管",
@@ -2657,7 +2998,9 @@
         "缩",
         "渠",
         "敛"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "混",
@@ -2674,7 +3017,9 @@
         "伪",
         "盲",
         "外"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "词",
@@ -2691,7 +3036,9 @@
         "判",
         "步",
         "选"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "码",
@@ -2708,7 +3055,9 @@
         "槽",
         "界",
         "记"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "简",
@@ -2725,7 +3074,9 @@
         "算",
         "指",
         "言"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "学",
@@ -2742,7 +3093,9 @@
         "读",
         "律",
         "失"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "筹",
@@ -2758,7 +3111,9 @@
       "counters": [
         "失",
         "险"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "聚",
@@ -2769,7 +3124,9 @@
         "Reach.last_step"
       ],
       "premise_note": "通用 Tier B1 过程汇聚归界（后验正鞅收敛已改绑标准别名「鞅聚」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "特",
@@ -2786,7 +3143,9 @@
         "滞",
         "界",
         "溃"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "韧",
@@ -2802,7 +3161,9 @@
       "counters": [
         "漂",
         "扰"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "噪",
@@ -2820,7 +3181,9 @@
         "扰",
         "序",
         "保"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "延",
@@ -2837,7 +3200,9 @@
         "滞",
         "耦",
         "连"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "易",
@@ -2848,7 +3213,9 @@
         "domain_hijack_breaks_polymorphism"
       ],
       "premise_note": "通用 Tier B1 过程易位变体（算子对易子 [A,B]=0 已改绑标准别名「对易」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "纠",
@@ -2863,9 +3230,11 @@
       "role": "projection",
       "projects_from": [
         "分",
-        "共",
+        "合",
         "限"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "挽",
@@ -2882,7 +3251,9 @@
       "counters": [
         "失",
         "逝"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "枢",
@@ -2898,7 +3269,9 @@
       "counters": [
         "扰",
         "混"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "锐",
@@ -2914,24 +3287,28 @@
       "projects_from": [
         "效",
         "极"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "锥",
       "tag": "L3·量子算子与古典桥",
-      "def_expr": "于正基上合多态而闭且唯一可分之界",
+      "def_expr": "正基上凡正皆闭之态界唯限在一以下乃与可分态同",
       "module": "quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean",
       "anchors": [
-        "quantum_classical_equiv_iff_subsingleton",
-        "quantum_dualClosed"
+        "quantum_dualClosed",
+        "quantum_classical_equiv_iff_subsingleton"
       ],
-      "premise_note": "对偶闭正锥与古典单纯形等价判准（仅当维数 ≤1 时量子退化为古典）",
+      "premise_note": "对偶闭正锥（DualClosed）：受全体正泛函非负条件封闭之正定算子锥；与有限维古典单纯形等价当且仅当 Subsingleton n（维数 ≤ 1）",
       "role": "projection",
       "projects_from": [
         "正",
         "基",
         "闭"
-      ]
+      ],
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "QuantumCone.lean:290,327 quantum_dualClosed & quantum_classical_equiv_iff_subsingleton (classical equiv iff dim ≤ 1)."
     },
     {
       "char": "斜",
@@ -2948,7 +3325,9 @@
         "分",
         "同",
         "际"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "退",
@@ -2959,7 +3338,9 @@
         "«逆»"
       ],
       "premise_note": "通用 Tier B1 过程退步/逆返（量子退相干捏缩通道已改绑标准别名「退相」）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "对",
@@ -2976,7 +3357,9 @@
         "正",
         "效",
         "分"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "确",
@@ -2993,7 +3376,9 @@
         "判",
         "核",
         "率"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "叠",
@@ -3011,8 +3396,10 @@
         "界",
         "外",
         "交",
-        "间"
-      ]
+        "合"
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "戈",
@@ -3030,7 +3417,9 @@
         "枯",
         "背",
         "耗"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "和",
@@ -3046,7 +3435,9 @@
       "counters": [
         "戈",
         "叠"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "点",
@@ -3062,7 +3453,9 @@
       "counters": [
         "盲",
         "溃"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "媒",
@@ -3079,7 +3472,9 @@
         "及",
         "补",
         "害"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "谬",
@@ -3097,7 +3492,9 @@
         "判",
         "误",
         "隙"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "轮",
@@ -3116,7 +3513,9 @@
         "流",
         "环",
         "返"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "标",
@@ -3135,7 +3534,9 @@
         "正",
         "异",
         "指"
-      ]
+      ],
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "源",
@@ -3146,29 +3547,9 @@
         "«及之首步»"
       ],
       "premise_note": "通用 Tier B1 过程源始所出（跨代外补源流已改绑标准别名「外源」）",
-      "role": "invariant"
-    },
-    {
-      "char": "先",
-      "tag": "关系与模态",
-      "def_expr": "步际所从之态",
-      "module": "becoming/Becoming/Grammar.lean",
-      "anchors": [
-        "«际»"
-      ],
-      "premise_note": "有向步际之起点先态（prior step/state）",
-      "role": "invariant"
-    },
-    {
-      "char": "后",
-      "tag": "关系与模态",
-      "def_expr": "步际所至之态",
-      "module": "becoming/Becoming/Grammar.lean",
-      "anchors": [
-        "«际»"
-      ],
-      "premise_note": "有向步际之落点后态（posterior step/state）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "仍",
@@ -3179,7 +3560,9 @@
         "Closed"
       ],
       "premise_note": "跨步之后性质或归属仍然保持（persistence across transitions）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "已",
@@ -3191,19 +3574,9 @@
         "fits_iff_same"
       ],
       "premise_note": "既有有限先步前缀中已确立之态（committed past prefix）",
-      "role": "invariant"
-    },
-    {
-      "char": "未",
-      "tag": "锁定与探转",
-      "def_expr": "于有限先步之验内所不及之态",
-      "module": "becoming/Becoming/PremiseRecognition.lean",
-      "anchors": [
-        "PremiseMonitor",
-        "passing_finite_monitors_never_entails_eternal_premise"
-      ],
-      "premise_note": "Firewall 1：有限观测窗内尚未到达或未决之悬置态（undecided within finite window）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "常",
@@ -3215,7 +3588,9 @@
         "becoming/Becoming/Grammar.lean:«静有常»"
       ],
       "premise_note": "跨全部步进皆不变之常驻/不变量（step-invariant / always；严别于有限窗未决）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "终",
@@ -3227,7 +3602,9 @@
         "becoming/Becoming/Amounts.lean:falls_end"
       ],
       "premise_note": "有界单调链或演化过程最终抵达并止定之终态（eventual stabilization）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "早",
@@ -3238,7 +3615,9 @@
         "reflective_competing_clocks_iff"
       ],
       "premise_note": "竞争时钟严格先于临界期限抵达（τ < τ_crit）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "晚",
@@ -3250,7 +3629,9 @@
         "answer_alike_far"
       ],
       "premise_note": "响应或读选滞后于真实变化或临界期限（lagged / delayed）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "更",
@@ -3261,7 +3642,9 @@
         "paced_shift"
       ],
       "premise_note": "跨步发生状态转移或规则更新（state/rule update）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "真",
@@ -3272,7 +3655,9 @@
         "exactSummary_iff_fibers"
       ],
       "premise_note": "不依局读假象的底层真实态与逻辑真值（ground truth / ⊤）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "假",
@@ -3283,7 +3668,9 @@
         "Decides"
       ],
       "premise_note": "逻辑假值或偏离底层真态之伪判（falsity / ⊥）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "高",
@@ -3294,7 +3681,9 @@
         "TotalPreorder"
       ],
       "premise_note": "沿序阶位于上端或高秩位阶（higher rank / upper pole）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "低",
@@ -3305,7 +3694,9 @@
         "TotalPreorder"
       ],
       "premise_note": "沿序阶位于下端或低秩位阶（lower rank / lower pole）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "多",
@@ -3316,7 +3707,9 @@
         "Amounts"
       ],
       "premise_note": "大于一之多重计数或多步叠加量（multiplicity ≥ 2）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "少",
@@ -3327,7 +3720,9 @@
         "losses_within"
       ],
       "premise_note": "沿量序较小或受限之微小额（small magnitude / few）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "众",
@@ -3338,7 +3733,9 @@
         "among_mixed"
       ],
       "premise_note": "多主体/多状态并存于一界之群体集合（finite ensemble）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "单",
@@ -3349,7 +3746,9 @@
         "stock_unheld"
       ],
       "premise_note": "单一通道/单态/一元划分（unary / singleton）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "足",
@@ -3360,7 +3759,9 @@
         "Carries"
       ],
       "premise_note": "储量或余量足以覆盖承托门槛（threshold ≤ reserve）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "方",
@@ -3371,7 +3772,9 @@
         "ofOpenState"
       ],
       "premise_note": "耦合接口或互动边界中相对立之一侧主体/方向（party / side）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "化",
@@ -3382,7 +3785,9 @@
         "tierB_hua"
       ],
       "premise_note": "Tier B0 不可约动基：跨载体/跨型转换 f : α → β",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "成",
@@ -3393,7 +3798,9 @@
         "tierB_cheng"
       ],
       "premise_note": "Tier B0 不可约动基：涌现成型与守恒边界 Closed R K ∧ ∃ x, K x",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "坏",
@@ -3404,40 +3811,48 @@
         "tierB_huai"
       ],
       "premise_note": "Tier B0 不可约动基：界域解体出界",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "立",
       "tag": "关系与模态",
-      "def_expr": "有态在界且为此一态可名",
+      "def_expr": "有某态在界",
       "module": "structural-basis/StructuralBasis/ThreeTierBoundary.lean",
       "anchors": [
         "tierB_li"
       ],
-      "premise_note": "Tier B0 不可约动基：建构确立 / 非空见证 ∃ x, P x",
-      "role": "invariant"
+      "premise_note": "Tier B0 不可约动基：存在性见证（tierB_li P := ∃ x, P x）；不蕴含唯一性或可命名性",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "ThreeTierBoundary.lean:90 tierB_li P := ∃ x, P x; removed unsupported '且为此一态可名'."
     },
     {
       "char": "动",
       "tag": "关系与模态",
-      "def_expr": "态入际而异于先态",
+      "def_expr": "一态有某态自此由续而至",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«有后»"
       ],
-      "premise_note": "Tier B1 通用过程：沿关系迁动",
-      "role": "invariant"
+      "premise_note": "存在满足续接关系（R x y ∧ E x y）之后继态（«有后» R E x := ∃ y, «续» R E x y）；不要求 y ≠ x",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:148 «有后» R E x := ∃ y, «续» R E x y (fixed-point continuation y = x permitted)."
     },
     {
       "char": "存",
       "tag": "关系与模态",
-      "def_expr": "态虽迭步而仍不入亡",
+      "def_expr": "一态既有由续至之者亦由续至某态",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
         "«住»"
       ],
-      "premise_note": "Tier B1 通用过程：迭步存续不入终端「亡」",
-      "role": "invariant"
+      "premise_note": "双侧存续（«住» R E x := «有前» R E x ∧ «有后» R E x）：在类 E 下既有前置续接者又有后继续接者",
+      "role": "invariant",
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Grammar.lean:157 «住» R E x := «有前» R E x ∧ «有后» R E x (constructive two-sided continuation, stronger than ¬«亡»)."
     },
     {
       "char": "降",
@@ -3448,7 +3863,9 @@
         "antitone_chain_stabilizes"
       ],
       "premise_note": "Tier B1 通用过程：与「升」对偶的序阶下降",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "利",
@@ -3459,7 +3876,9 @@
         "nat_stretch_balance"
       ],
       "premise_note": "Tier C1 域用益：合界而增可用余裕",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "损",
@@ -3470,7 +3889,9 @@
         "losses_within"
       ],
       "premise_note": "Tier C1 域耗损：随步损失既有储量",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "寡",
@@ -3481,7 +3902,9 @@
         "no_injective_into_shorter_list"
       ],
       "premise_note": "Tier B1 有限计分：小分寡集",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "作",
@@ -3492,7 +3915,9 @@
         "tierB_yong"
       ],
       "premise_note": "Tier B1 通用过程：施用行作",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "往",
@@ -3503,7 +3928,9 @@
         "«有常则往不穷»"
       ],
       "premise_note": "Tier B1 通用过程：由近及彼之去向",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "来",
@@ -3514,7 +3941,9 @@
         "«昼夜往来不穷»"
       ],
       "premise_note": "Tier B1 通用过程：由彼至此之来向",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "散",
@@ -3525,7 +3954,9 @@
         "«分叉»"
       ],
       "premise_note": "Tier B1 通用过程：与「聚」对偶的分出离散",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "越",
@@ -3536,7 +3967,9 @@
         "Closed"
       ],
       "premise_note": "Tier B1 通用过程：跨出先界进入他界",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "起",
@@ -3547,7 +3980,9 @@
         "«及之首步»"
       ],
       "premise_note": "Tier B1 通用过程：首步起始",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "定",
@@ -3558,7 +3993,9 @@
         "gfp_step_viability"
       ],
       "premise_note": "Tier B1 通用过程：核稳不移（与 CWM P01/K3 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "进",
@@ -3569,7 +4006,9 @@
         "Reach.head_step"
       ],
       "premise_note": "Tier B1 通用过程：沿序推进（与 CWM P05/K7 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "虚",
@@ -3580,7 +4019,9 @@
         "Diamond"
       ],
       "premise_note": "Tier B1 通用过程：留空容入（与 CWM P09/K12 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "取",
@@ -3591,7 +4032,9 @@
         "guardBoxOp"
       ],
       "premise_note": "Tier B1 通用过程：自外取入（与 CWM P01/K2 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "舍",
@@ -3602,7 +4045,9 @@
         "«异»"
       ],
       "premise_note": "Tier B1 通用机制：释放/出归他界（与 CWM S3 伦理「舍」经 HOMOGRAPH_SPLIT 严格二分）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "观",
@@ -3613,7 +4058,9 @@
         "reads_off_iff_fibers"
       ],
       "premise_note": "Tier B1 通用认知：并映态序之观照（与 CWM P07/K1 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "变",
@@ -3624,7 +4071,9 @@
         "«化之二说同形»"
       ],
       "premise_note": "Tier B1 通用过程：步际异态之变（与 CWM P01/K5 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     },
     {
       "char": "断",
@@ -3635,7 +4084,9 @@
         "«亡»"
       ],
       "premise_note": "Tier B1 通用过程：不可达断绝（与 CWM P09/K7 交连）",
-      "role": "invariant"
+      "role": "invariant",
+      "semantic_status": "name_checked_only",
+      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
     }
   ],
   "irreducible_walls": [
@@ -4554,7 +5005,7 @@
         "耗",
         "补",
         "底",
-        "间",
+        "裕",
         "枯"
       ]
     },
@@ -4641,7 +5092,6 @@
         "控",
         "策",
         "返",
-        "中",
         "凝",
         "微",
         "阶",
@@ -4681,7 +5131,7 @@
       "name": "11. 不推一（验）+ 经验用域（用） (`Rule 2` & `ALIGNMENT-FOUNDATION`)",
       "module": "concern-emergence/OpenConcern/Core.lean",
       "glyphs": [
-        "实",
+        "证",
         "情",
         "验",
         "持",
@@ -5823,20 +6273,32 @@
     {
       "legacy_symbol": "«生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "旧版离散图/过程起点关系原语（begins / 始现，纯形式理域（理）动力学）",
-      "stratum_3_mapping": "在当前二维域格（理·用·向〔生〕·公）体系中让渡于 规范立向（向〔生〕）`生[∅_dyn]`（开放生生方向）；切勿将动力学「始现」与规范「生生」混为一谈（Firewall 2）"
+      "legacy_meaning": "文法现行原语（Grammar.lean:151）：相对于类 E 无前置续接者（¬ «有前» R E y），纯形式理域（理）动力学始现",
+      "stratum_3_mapping": "形式动力学之「始现」仍由 Grammar.«生» 锚定（见 GLOSSARY.zh.md:27）；规范立向（向〔生〕）之 `生[∅_dyn]` 专指开放生生伦理愿向，二者以字符记号与 Firewall 2 严格区分"
     },
     {
       "legacy_symbol": "«生生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "旧版续生不息组合不动点算子（如 `«一之下无生生»`）",
-      "stratum_3_mapping": "形式层面的持续开新改以 `续 / 返 / 展`（形式理域·理）锚定；叠词 `生生[∅_dyn]` 专归 规范立向（向〔生〕）规范伦理愿向"
+      "legacy_meaning": "文法现行算子（Grammar.lean:272）：跨类续生不息组合不动点（如 `«一之下无生生»`）",
+      "stratum_3_mapping": "形式动力学之「复生 / 不息」仍由 Grammar.«生生»（及衍生 `续 / 返 / 展`）锚定；伦理立向 `生生[∅_dyn]` 专归 规范立向（向〔生〕），严守 GLOSSARY.zh.md:27 与 Firewall 2 分界"
     },
     {
       "legacy_symbol": "«类»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "旧版按外部联系划分的等价关系（如 `«一为类»`）",
-      "stratum_3_mapping": "当前地图收编入观测划分原语 `界`（ContextEq）与对易同一 `同`"
+      "legacy_meaning": "文法现行核心结构（Grammar.lean:90）：任意等价关系 `structure «类» (E : «际» α) : Prop`（自反、对称、传递）",
+      "stratum_3_mapping": "`«类»` 仍在 Grammar.lean 全篇活跃使用；观测划分 `界`（ContextEq）是 `«类»` 的一个具体实例（见 `GrammarLaws.lean:2924` `contextEq_is_grammar_class`），不可反向收编或取代一般 `«类»`"
+    },
+    {
+      "legacy_symbol": "«一»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "文法全关系（Grammar.lean:71）：`def «一» : «际» α := fun _ _ => True`（且 `«一为类»`）",
+      "stratum_3_mapping": "全关系原语与基底层数词 `一`（`lexical_substrate.finite_numerals`）语义分离；文法名中偶亦兼作数词「一」"
+    },
+    {
+      "legacy_symbol": "«核»",
+      "module": "becoming/Becoming/Grammar.lean",
+      "legacy_meaning": "文法核关系（Grammar.lean:387）：类 E 内关系 R 从不区分的最大对称有常关系 `«核» R E`",
+      "stratum_3_mapping": "区分四义：Grammar.«核»（关系，本条）、字符图 `核`（`Kernel.Modal.Gfp` 存活域）、`素核/算核`（模块分层）、`KERNEL.md` 核心律表"
     },
     {
       "legacy_symbol": "«际»",
@@ -5847,8 +6309,8 @@
     {
       "legacy_symbol": "«及»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "沿 `际` 有限步可达传递闭包 Reach",
-      "stratum_3_mapping": "直接继承为 Tier-1 衍生字 `及 := 从一态由一步至多步际而至其态`"
+      "legacy_meaning": "沿 `际` 有限正步（≥ 1 步）可达传递闭包 `Reach`（`Reach.one` 与 `Reach.more`）",
+      "stratum_3_mapping": "直接继承为 Tier-1 衍生字 `及 := 从一态由一或二以上步际而至其态`"
     },
     {
       "legacy_symbol": "«闭»",
@@ -6002,7 +6464,7 @@
         "伪",
         "惯",
         "晦",
-        "实",
+        "立",
         "情"
       ],
       "projection_glyphs": [
@@ -6249,7 +6711,7 @@
         "验",
         "窗",
         "伪",
-        "实"
+        "证"
       ],
       "l2_display": "∀upStream drainMax T, ∃g b : ℕ → ConePlantState, (∀t≤T, g t=b t) ∧ conePlantPremise drainMax g ∧ (∀k, ¬SafeStep(b,T+1+k)) ∧ (∀健全 m 读取 conePlantUpObs 或 conePlantPortObs, ∀t≤T, m 在 b 的观测前缀上 refutes=false 且 verdict=.u)；SafeStep(b,j) ≡ 0<bⱼ.downReserve ∧ bⱼ.downBreach=false ∧ bⱼ.downReserve−bⱼ₊₁.downReserve≤drainMax；另含独立的 Clearing 见证：Held、各方 SelfSignificance、FedBy 下保持 sig、住者存活却不入清理者之 sig，两种全局评价均失败、传递超出自有范围，时刻 1 起侵蚀且从时刻 2 起住者不再活动。"
     },
@@ -6295,7 +6757,7 @@
         "核",
         "守",
         "返",
-        "实"
+        "立"
       ],
       "l2_display": "P=irreversibleBranchProcess，T=branchTargets：¬safeGuard .collapsed ∧ Kernel P safeGuard .hub ∧ (∀g, T g → ∃u, Reach P .hub u ∧ g u) ∧ ¬返[P,T] .hub"
     },
@@ -6339,7 +6801,7 @@
         "C08"
       ],
       "glyphs": [
-        "共",
+        "传",
         "测",
         "扰",
         "孤"
@@ -6356,7 +6818,7 @@
       "glyphs": [
         "对",
         "易",
-        "共",
+        "同",
         "律"
       ],
       "l2_display": "对易[A, B] ↔ A * B = B * A"
@@ -12019,7 +12481,8 @@
         "态",
         "序",
         "律"
-      ]
+      ],
+      "tier_split_note": "tier_ab_roots_in_legacy_30 groups the 10 Tier-A/B structural/relational roots within the 30-root partition; strict zero-dynamics Tier-A operators reside in lexical_substrate, and Tier B0/B1 process duals reside in derived."
     },
     "tier_b_universal_process": {
       "criterion": "Bare Transition-Composition Test: requires only minimal relational skeleton ⟨体/用, 态, 步/际, 界/分/合/入, 序⟩ with 0 real measures, 0 entropy/probability, 0 storage/draw, 0 value axioms.",
@@ -12061,7 +12524,7 @@
           "seat": "Tier B0"
         }
       ],
-      "b1_process_duals": "动静存亡变定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚实行作取舍观遇承通闭开",
+      "b1_process_duals": "动静存亡变定往来进退升降聚散离隔越跨起止续断顺逆返环流显隐虚行作取舍观遇承通闭开",
       "non_cwm_process_complement": "坏立动存降利损寡",
       "cwm_cross_reference": {
         "description": "Process terms promoted from classical_wisdom_map into derived (化,成,定,进,虚,取,观,变,断 as TIER_B_PROMOTED; 舍 as HOMOGRAPH_SPLIT) plus remaining CWM process terms (盈盛衰治乱), never colliding with lexical_substrate.",
@@ -12146,7 +12609,7 @@
     }
   },
   "domain_hijack_registry": {
-    "description": "All 9 domain-hijacked bare glyphs (退聚破显隐实源开易) liberated in derived[] to universal Tier B1 senses; narrow domain theorems route explicitly to 2/3-char aliases (退相, 鞅聚, 扰破, 共显, 界隐, 有限实, 外源, 补开, 对易).",
+    "description": "8 domain-hijacked glyphs (退聚破显隐源开易) remain in derived[] liberated to universal Tier B1 senses (narrow domain theorems route to 2/3-char aliases); 8 common-word glyphs (间中共实随未先后) were liberated to lexical_substrate in v3.1.0 with compound aliases recorded in substrate_liberations.",
     "entries": [
       {
         "hijacked_glyph": "退",
@@ -12197,7 +12660,7 @@
           "JointPOVMCompatiblePair"
         ],
         "status": "LIBERATED_TO_TIER_B",
-        "freed_tier_b_def": "态与序于界上可分而各名"
+        "freed_tier_b_def": "两态于闭界一有而一无则必分而不同"
       },
       {
         "hijacked_glyph": "隐",
@@ -12210,19 +12673,6 @@
         ],
         "status": "LIBERATED_TO_TIER_B",
         "freed_tier_b_def": "态在界上虽异而于分不可分"
-      },
-      {
-        "hijacked_glyph": "实",
-        "canonical_domain_alias": "有限实",
-        "universal_tier_b_sense": "通用充实 / 实况 (与 虚 对偶)",
-        "narrow_domain_sense": "有限步实验测试 (Takes / fixes_of_takes)",
-        "derived_module": "becoming/Becoming/Experiment.lean",
-        "derived_anchors": [
-          "Takes",
-          "fixes_of_takes"
-        ],
-        "status": "LIBERATED_TO_TIER_B",
-        "freed_tier_b_def": "有在界之态立而可例"
       },
       {
         "hijacked_glyph": "源",
@@ -12345,6 +12795,95 @@
         "char": "舍",
         "issue": "ETH 句中「当撤」显式拆为FW2隔离词「应撤」",
         "fix": "改写为「于生而不私占并能于应撤时自撤自执以开多方」"
+      }
+    ],
+    "substrate_liberations": [
+      {
+        "glyph": "间",
+        "canonical_compound_alias": "裕间 / 余地",
+        "common_substrate_sense": "之间、空隙（between / interval）",
+        "narrow_domain_sense": "安全余量 / 动态子代数余量 (Room / subalgebraHeadroom)",
+        "preserved_anchors": [
+          "generative-viability/GenerativeViability/DynamicSubalgebraBoundaryTheory.lean:subalgebraHeadroom",
+          "becoming/Becoming/Optimum.lean:Room"
+        ],
+        "note": "Freed in v3.1.0 so '间' keeps its ordinary sense 'between'; headroom moves to 裕/余 and Optimum.Room to 余地."
+      },
+      {
+        "glyph": "中",
+        "canonical_compound_alias": "中界",
+        "common_substrate_sense": "之中、于内（in / among）",
+        "narrow_domain_sense": "边界粗细甜区三明治 (boundary_sweet_spot_sandwich)",
+        "preserved_anchors": [
+          "generative-viability/GenerativeViability/CoreComposition.lean:boundary_sweet_spot_sandwich"
+        ],
+        "note": "Freed in v3.1.0; 21 downstream uses meant 'in/among'."
+      },
+      {
+        "glyph": "实",
+        "canonical_compound_alias": "有限实",
+        "common_substrate_sense": "实然、实际（actual / real）",
+        "narrow_domain_sense": "有限步实验测试与非空见证 (Takes / fixes_of_takes / tierB_li)",
+        "preserved_anchors": [
+          "becoming/Becoming/Experiment.lean:Takes",
+          "becoming/Becoming/Experiment.lean:fixes_of_takes"
+        ],
+        "note": "Freed in v3.1.0; existential witness remains anchored on '立' (tierB_li)."
+      },
+      {
+        "glyph": "随",
+        "canonical_compound_alias": "随流",
+        "common_substrate_sense": "随着、随同（along with / following）",
+        "narrow_domain_sense": "随时有效非负超鞅演进 (kt_jeffreys_eprocess_anytime_valid / IsNonnegSupermartingale)",
+        "preserved_anchors": [
+          "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean:IsNonnegSupermartingale",
+          "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean:kt_jeffreys_eprocess_anytime_valid"
+        ],
+        "note": "Freed in v3.1.0; 26 of 29 downstream uses meant 'along with'."
+      },
+      {
+        "glyph": "共",
+        "canonical_compound_alias": "共衡",
+        "common_substrate_sense": "共同、共享（shared / together）",
+        "narrow_domain_sense": "经典边缘联合相容 / 对易零 (BinaryEffectCompatible / comm_eq_zero_iff)",
+        "preserved_anchors": [
+          "operational-space/OperationalSpace/Classicality.lean:BinaryEffectCompatible",
+          "quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean:comm_eq_zero_iff"
+        ],
+        "note": "Freed in v3.1.0; 29 of 31 downstream uses meant 'shared/together'."
+      },
+      {
+        "glyph": "未",
+        "canonical_compound_alias": "未验",
+        "common_substrate_sense": "尚未（not yet）",
+        "narrow_domain_sense": "有限窗内未决悬置态 (PremiseMonitor / passing_finite_monitors_never_entails_eternal_premise)",
+        "preserved_anchors": [
+          "becoming/Becoming/PremiseRecognition.lean:PremiseMonitor",
+          "becoming/Becoming/PremiseRecognition.lean:passing_finite_monitors_never_entails_eternal_premise"
+        ],
+        "note": "Freed in v3.1.0; almost all downstream uses were the adverb 'not yet'."
+      },
+      {
+        "glyph": "先",
+        "canonical_compound_alias": "先记",
+        "common_substrate_sense": "先、先前（prior / first / before）",
+        "narrow_domain_sense": "有向步际起点先态与追溯记录 (Record / «际»)",
+        "preserved_anchors": [
+          "becoming/Becoming/Retrodiction.lean:Record",
+          "becoming/Becoming/Grammar.lean:«际»"
+        ],
+        "note": "Freed in v3.1.0; downstream uses predominantly meant temporal/logical priority."
+      },
+      {
+        "glyph": "后",
+        "canonical_compound_alias": "后步",
+        "common_substrate_sense": "之后、随后（after / subsequent）",
+        "narrow_domain_sense": "有向步际落点后态与逆向关系 («逆» / «际»)",
+        "preserved_anchors": [
+          "becoming/Becoming/Grammar.lean:«逆»",
+          "becoming/Becoming/Grammar.lean:«际»"
+        ],
+        "note": "Freed in v3.1.0; downstream uses predominantly meant 'after / subsequent step'."
       }
     ]
   },
@@ -12977,7 +13516,7 @@
         "行",
         "遇"
       ],
-      "note": "Removing 当 and retaining 如 in unmapped_yet gives 154 clean substrate chars; indexing the 42 cross-layer pointers (8 ROOT + 34 DER) and 18 syntactic_fibers produces zero-collision lookup across all surfaces."
+      "note": "Removing 当 and retaining 如 in unmapped_yet gives 162 (v3.1.0) clean substrate chars; indexing the 42 cross-layer pointers (8 ROOT + 34 DER) and 18 syntactic_fibers produces zero-collision lookup across all surfaces."
     },
     "cross_layer_pointers": {
       "root_pointers_8": [
