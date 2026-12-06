@@ -1792,6 +1792,20 @@
       "receipt": "corpus-coevolution/corpus-coevolution-verification.json",
       "checker": "corpus-coevolution/check_corpus_coevolution.py",
       "tamper_test": "corpus-coevolution/test_corpus_coevolution_tampers.py"
+    },
+    {
+      "module": "UnificationFrontiers",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-grand-unification-nonlinear-deception-scope-order-four-wall-fold-individuation-and-relational-necessity",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "unification-frontiers/UnificationFrontiers.lean",
+      "receipt": "unification-frontiers/unification-frontiers-verification.json",
+      "checker": "unification-frontiers/check_unification_frontiers.py",
+      "tamper_test": "unification-frontiers/test_unification_frontiers_tampers.py"
     }
   ]
 }
