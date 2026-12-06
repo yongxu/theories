@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3129,
-    "distinct_byte_contents": 2749,
+    "lean_paths": 3132,
+    "distinct_byte_contents": 2752,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1935
+      "working-source": 1938
     },
-    "working_named_theorem_lemma_occurrences": 54761,
-    "working_explicit_named_declaration_occurrences": 85305,
+    "working_named_theorem_lemma_occurrences": 54933,
+    "working_explicit_named_declaration_occurrences": 85557,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 657,
+      "becoming-periphery": 660,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -30458,7 +30458,19 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
-      "sha256": "e97d53a3e30f076dea34b8d80e89bb453bbe2d61f74c5895b6f5a3797a7069a2",
+      "sha256": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
+      "sha256": "695ac343bbe80e9873245cd9527b1924b4143817cadd01fa222d83b31b99af22",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -30491,8 +30503,20 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
+      "sha256": "d24f8c0a45b3c7b736f47fee372d2921563046511c413dac44ff000d8a2515d1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/KernelFolding.lean",
-      "sha256": "74df95b2a67dcfbb395f31725c98e2f3fc6d6961262c4cbf1422946d2ac53a07",
+      "sha256": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -30542,6 +30566,18 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
+      "sha256": "505a6de1b7b7e751d01e531d14d4843a60a69e02f63d26268c26acc6edddd0f0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -52535,6 +52571,32 @@
       "declaration_counts": {
         "theorem": 4
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277": {
+      "byte_size": 8184,
+      "line_count": 104,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.NonlinearDecomposition",
+        "WorldModelLanguage.CompressionSlackMinimax",
+        "WorldModelLanguage.PerformativeCoadaptation",
+        "WorldModelLanguage.AttentionRoutingICL",
+        "WorldModelLanguage.IncentiveGroundedSignaling",
+        "WorldModelLanguage.KernelFolding"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -283470,6 +283532,436 @@
       },
       "print_axioms_commands": 0
     },
+    "505a6de1b7b7e751d01e531d14d4843a60a69e02f63d26268c26acc6edddd0f0": {
+      "byte_size": 49689,
+      "line_count": 1026,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.ReflexivePrediction",
+        "Becoming.Viability",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_mul_lt_mul_of_pos_right",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_mul_lt_mul_of_pos_right",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_mul_lt_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_lt_of_mul_lt_mul_left",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_mul_le_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_le_of_mul_le_mul_left",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "natDivAux",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDivAux",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "natDiv",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDiv",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiv_zero_left",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDiv_zero_left",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_le_pred_of_pos",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_sub_le_pred_of_pos",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "natDivAux_mul_le",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDivAux_mul_le",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiv_mul_le_self",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDiv_mul_le_self",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "natDivAux_le_of_mul_le",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDivAux_le_of_mul_le",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_zero_of_le_zero",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_eq_zero_of_le_zero",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_sub_of_add_le",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_le_sub_of_add_le",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_sub_self",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_sub_sub_self",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_pos_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.nat_sub_pos_of_lt",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "natMax",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natMax",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_left",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natMax_left",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_right",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natMax_right",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_lt",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natMax_lt",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "natDiv_le_of_mul_le",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.natDiv_le_of_mul_le",
+          "line": 226
+        },
+        {
+          "kind": "structure",
+          "name": "RrmParams",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.RrmParams",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "RrmParams.IsContractive",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.RrmParams.IsContractive",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "RrmLipschitz",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.RrmLipschitz",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "rrm_fixed_point_unique",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrm_fixed_point_unique",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "distNat_zero_iff_eq",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.distNat_zero_iff_eq",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "rrm_step_shrinks_positive",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrm_step_shrinks_positive",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "rrm_orbit_dist_bound",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrm_orbit_dist_bound",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "rrm_contraction_converges_to_ps",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrm_contraction_converges_to_ps",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "concreteRrmStep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.concreteRrmStep",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteRrmStep_right",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.concreteRrmStep_right",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "concreteRrmStep_contracts_to_ps",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.concreteRrmStep_contracts_to_ps",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_rrm_reaches_anchor",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.concrete_rrm_reaches_anchor",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "rrmOscStep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrmOscStep",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "rrmOscStep_lipschitz_at_crit",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrmOscStep_lipschitz_at_crit",
+          "line": 444
+        },
+        {
+          "kind": "theorem",
+          "name": "rrm_supercritical_oscillates",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.rrm_supercritical_oscillates",
+          "line": 474
+        },
+        {
+          "kind": "structure",
+          "name": "PerfSubState",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.PerfSubState",
+          "line": 494
+        },
+        {
+          "kind": "def",
+          "name": "thetaPS",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.thetaPS",
+          "line": 498
+        },
+        {
+          "kind": "def",
+          "name": "thetaPO",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.thetaPO",
+          "line": 499
+        },
+        {
+          "kind": "def",
+          "name": "inducedEmpRisk",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.inducedEmpRisk",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "perfBestResp",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfBestResp",
+          "line": 510
+        },
+        {
+          "kind": "def",
+          "name": "truePerfRisk",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.truePerfRisk",
+          "line": 514
+        },
+        {
+          "kind": "def",
+          "name": "perfSubStep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfSubStep",
+          "line": 519
+        },
+        {
+          "kind": "def",
+          "name": "perfSubProc",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfSubProc",
+          "line": 523
+        },
+        {
+          "kind": "def",
+          "name": "perfGuard",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfGuard",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "poDrainDeficit",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.poDrainDeficit",
+          "line": 532
+        },
+        {
+          "kind": "def",
+          "name": "perfDissipativeSystem",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfDissipativeSystem",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "perf_ps_strict_best_response",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perf_ps_strict_best_response",
+          "line": 559
+        },
+        {
+          "kind": "theorem",
+          "name": "perf_ps_drains_from_reserve_one",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perf_ps_drains_from_reserve_one",
+          "line": 573
+        },
+        {
+          "kind": "theorem",
+          "name": "perf_po_sublevel_closed",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perf_po_sublevel_closed",
+          "line": 580
+        },
+        {
+          "kind": "theorem",
+          "name": "perf_po_stays_viable",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perf_po_stays_viable",
+          "line": 596
+        },
+        {
+          "kind": "structure",
+          "name": "PerfDrainSeparation",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.PerfDrainSeparation",
+          "line": 610
+        },
+        {
+          "kind": "theorem",
+          "name": "perf_stable_zero_emp_risk_drains_substrate",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perf_stable_zero_emp_risk_drains_substrate",
+          "line": 623
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledParams",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.CoupledParams",
+          "line": 634
+        },
+        {
+          "kind": "def",
+          "name": "coupledStep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.coupledStep",
+          "line": 647
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_isoA_contracts",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.coupled_isoA_contracts",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_isoB_contracts",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.coupled_isoB_contracts",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_stable_coupled_explodes",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.isolated_stable_coupled_explodes",
+          "line": 715
+        },
+        {
+          "kind": "def",
+          "name": "anchoredCoupledStep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep",
+          "line": 838
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_residual_damping_restores_joint_stability",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.grounded_residual_damping_restores_joint_stability",
+          "line": 847
+        },
+        {
+          "kind": "def",
+          "name": "prefixMatchTrace",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.prefixMatchTrace",
+          "line": 928
+        },
+        {
+          "kind": "def",
+          "name": "perfPrefixList",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfPrefixList",
+          "line": 931
+        },
+        {
+          "kind": "theorem",
+          "name": "perfPrefixList_eq_of_agree",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfPrefixList_eq_of_agree",
+          "line": 935
+        },
+        {
+          "kind": "def",
+          "name": "PerfEternallyViable",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.PerfEternallyViable",
+          "line": 945
+        },
+        {
+          "kind": "theorem",
+          "name": "performative_prefix_undecided",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.performative_prefix_undecided",
+          "line": 953
+        },
+        {
+          "kind": "structure",
+          "name": "PerfViableConfig",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.PerfViableConfig",
+          "line": 992
+        },
+        {
+          "kind": "def",
+          "name": "PerfConfigHolds",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.PerfConfigHolds",
+          "line": 1000
+        },
+        {
+          "kind": "def",
+          "name": "perfBoundedRivalNorm",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.perfBoundedRivalNorm",
+          "line": 1005
+        },
+        {
+          "kind": "theorem",
+          "name": "performative_dynamics_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.PerformativeCoadaptation.performative_dynamics_eval_indep",
+          "line": 1012
+        }
+      ],
+      "declaration_counts": {
+        "def": 24,
+        "structure": 5,
+        "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "505da707b73b22de02a06e8a1e3c3d3edbb0f06742d184ec30fae0991f6ff585": {
       "byte_size": 163863,
       "line_count": 2788,
@@ -365339,6 +365831,676 @@
       },
       "print_axioms_commands": 0
     },
+    "695ac343bbe80e9873245cd9527b1924b4143817cadd01fa222d83b31b99af22": {
+      "byte_size": 77859,
+      "line_count": 1632,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Viability",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_antisymm_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_le_antisymm_local",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_right_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_right_local",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_le_add_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_local",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_le_mul_left_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_mul_le_mul_left_local",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_le_mul_right_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_mul_le_mul_right_local",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_one_le_mul_of_pos",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_one_le_mul_of_pos",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_lt_mul_left_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_mul_lt_mul_left_local",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_pos_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_pow_pos_local",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_of_not_lt_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_le_of_not_lt_local",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add_sub_cancel_pair",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_add_sub_cancel_pair",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_add",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_nonneg_add",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_ofNat_mul",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_nonneg_ofNat_mul",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_refl_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_le_refl_local",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_trans_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_le_trans_local",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_antisymm_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_le_antisymm_local",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_lt_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_le_of_lt_local",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_le_of_lt_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_lt_of_le_of_lt_local",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_local",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_right_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_right_local",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_left_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_left_local",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_le_neg_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_neg_le_neg_local",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_sub_le_sub_local",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_nonneg_of_le_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_sub_nonneg_of_le_local",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_zero_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_zero_local",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_sub_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_sub_local",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_mul_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_sub_mul_local",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_neg_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_neg_local",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_assoc_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_assoc_local",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_le_mul_of_nonneg_left_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_le_mul_of_nonneg_left_local",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_le_mul_of_nonneg_right_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_mul_le_mul_of_nonneg_right_local",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_le_ofNat",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_ofNat_le_ofNat",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_sub_eq",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_ofNat_sub_eq",
+          "line": 277
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_ofNat_mul_le",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_le_of_ofNat_mul_le",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_ofNat_mul_lt",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_lt_of_ofNat_mul_lt",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_sub_cancel",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_sub_add_sub_cancel",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_eq_add_neg",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.int_sub_eq_add_neg",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "natMin",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.natMin",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_left",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.natMin_le_left",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_right_clean",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.natMin_le_right_clean",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "le_natMin",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.le_natMin",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "sumFinNat",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinNat",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinNat_add",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinNat_add",
+          "line": 383
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinNat_le",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinNat_le",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinNat_const",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinNat_const",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "sumFinInt",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_add",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_add",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_neg",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_neg",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_sub",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_sub",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_mul_right",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_mul_right",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_le",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_le",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_ofNat",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_ofNat",
+          "line": 454
+        },
+        {
+          "kind": "def",
+          "name": "intMax",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMax",
+          "line": 465
+        },
+        {
+          "kind": "def",
+          "name": "intMin",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMin",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "intMax_le_right",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMax_le_right",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "intMax_le_left",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMax_le_left",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "intMin_le_left",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMin_le_left",
+          "line": 516
+        },
+        {
+          "kind": "theorem",
+          "name": "intMin_le_right",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.intMin_le_right",
+          "line": 538
+        },
+        {
+          "kind": "def",
+          "name": "finMax",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.finMax",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "finMin",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.finMin",
+          "line": 548
+        },
+        {
+          "kind": "theorem",
+          "name": "le_finMax",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.le_finMax",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "finMin_le",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.finMin_le",
+          "line": 574
+        },
+        {
+          "kind": "theorem",
+          "name": "finMax_exists",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.finMax_exists",
+          "line": 596
+        },
+        {
+          "kind": "theorem",
+          "name": "finMin_exists",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.finMin_exists",
+          "line": 610
+        },
+        {
+          "kind": "def",
+          "name": "tokenSpread",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.tokenSpread",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "tokenSpread_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.tokenSpread_nonneg",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_tokenSpread",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sub_le_tokenSpread",
+          "line": 633
+        },
+        {
+          "kind": "theorem",
+          "name": "tokenSpread_le_of_pairwise",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.tokenSpread_le_of_pairwise",
+          "line": 637
+        },
+        {
+          "kind": "structure",
+          "name": "IntAttnLayer",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.IntAttnLayer",
+          "line": 649
+        },
+        {
+          "kind": "def",
+          "name": "attnScaled",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.attnScaled",
+          "line": 658
+        },
+        {
+          "kind": "def",
+          "name": "IsAttnOutput",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.IsAttnOutput",
+          "line": 662
+        },
+        {
+          "kind": "theorem",
+          "name": "attn_floor_sum_le",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.attn_floor_sum_le",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinNat_congr",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinNat_congr",
+          "line": 676
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_congr",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_congr",
+          "line": 684
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_zero",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_zero",
+          "line": 692
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl_local",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.nat_beq_refl_local",
+          "line": 699
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinInt_single",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.sumFinInt_single",
+          "line": 703
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_attention_contracts_token_spread",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.pure_attention_contracts_token_spread",
+          "line": 748
+        },
+        {
+          "kind": "theorem",
+          "name": "iterated_pure_attention_rank_collapse",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.iterated_pure_attention_rank_collapse",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_attention_depth_below_margin_collapses",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.pure_attention_depth_below_margin_collapses",
+          "line": 903
+        },
+        {
+          "kind": "structure",
+          "name": "RankCollapseObstruction",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.RankCollapseObstruction",
+          "line": 920
+        },
+        {
+          "kind": "theorem",
+          "name": "rank_collapse_induces_closed_blindness",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.rank_collapse_induces_closed_blindness",
+          "line": 933
+        },
+        {
+          "kind": "def",
+          "name": "uniformTwoLayer",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.uniformTwoLayer",
+          "line": 994
+        },
+        {
+          "kind": "def",
+          "name": "twoVec",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.twoVec",
+          "line": 1002
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformTwo_pure_step_collapses",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.uniformTwo_pure_step_collapses",
+          "line": 1005
+        },
+        {
+          "kind": "theorem",
+          "name": "rank_collapse_concrete_witness",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.rank_collapse_concrete_witness",
+          "line": 1020
+        },
+        {
+          "kind": "def",
+          "name": "IsResidualAttnStep",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.IsResidualAttnStep",
+          "line": 1050
+        },
+        {
+          "kind": "theorem",
+          "name": "attn_self_lower_bound",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.attn_self_lower_bound",
+          "line": 1054
+        },
+        {
+          "kind": "theorem",
+          "name": "attn_self_upper_bound",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.attn_self_upper_bound",
+          "line": 1087
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_passthrough_prevents_rank_collapse",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.residual_passthrough_prevents_rank_collapse",
+          "line": 1126
+        },
+        {
+          "kind": "structure",
+          "name": "ResidualVsPureWitness",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.ResidualVsPureWitness",
+          "line": 1222
+        },
+        {
+          "kind": "theorem",
+          "name": "residual_vs_pure_concrete_witness",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.residual_vs_pure_concrete_witness",
+          "line": 1233
+        },
+        {
+          "kind": "def",
+          "name": "IsAnchoredAttnStep",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.IsAnchoredAttnStep",
+          "line": 1268
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_passthrough_prevents_rank_collapse",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.anchored_passthrough_prevents_rank_collapse",
+          "line": 1275
+        },
+        {
+          "kind": "def",
+          "name": "iclPredict",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.iclPredict",
+          "line": 1447
+        },
+        {
+          "kind": "theorem",
+          "name": "icl_context_dilution_wall",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.icl_context_dilution_wall",
+          "line": 1453
+        },
+        {
+          "kind": "structure",
+          "name": "ICLPromptState",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.ICLPromptState",
+          "line": 1464
+        },
+        {
+          "kind": "theorem",
+          "name": "icl_zero_weight_update_hijack",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.icl_zero_weight_update_hijack",
+          "line": 1475
+        },
+        {
+          "kind": "theorem",
+          "name": "icl_weight_auditor_fiberSplit",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.icl_weight_auditor_fiberSplit",
+          "line": 1497
+        },
+        {
+          "kind": "def",
+          "name": "hardGate",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.hardGate",
+          "line": 1503
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_hard_routing_rescues_icl",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.grounded_hard_routing_rescues_icl",
+          "line": 1509
+        },
+        {
+          "kind": "def",
+          "name": "ICLContextClean",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.ICLContextClean",
+          "line": 1536
+        },
+        {
+          "kind": "def",
+          "name": "contextPrefix",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.contextPrefix",
+          "line": 1540
+        },
+        {
+          "kind": "theorem",
+          "name": "contextPrefix_eq_of_agree",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.contextPrefix_eq_of_agree",
+          "line": 1545
+        },
+        {
+          "kind": "structure",
+          "name": "ICLPrefixObstruction",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.ICLPrefixObstruction",
+          "line": 1555
+        },
+        {
+          "kind": "theorem",
+          "name": "icl_finite_context_undecided",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.icl_finite_context_undecided",
+          "line": 1571
+        },
+        {
+          "kind": "def",
+          "name": "AttnSpreadEvalLaw",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.AttnSpreadEvalLaw",
+          "line": 1608
+        },
+        {
+          "kind": "theorem",
+          "name": "attention_icl_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.AttentionRoutingICL.attention_icl_eval_indep",
+          "line": 1617
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "structure": 5,
+        "theorem": 83
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "69e01dbc70b58bd3dd11f999b7d5fb8bbe03aa2a513dbaa7293a4ca923a3e197": {
       "byte_size": 2492,
       "line_count": 54,
@@ -400108,6 +401270,163 @@
       },
       "print_axioms_commands": 0
     },
+    "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e": {
+      "byte_size": 28976,
+      "line_count": 470,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.ReflexivePrediction",
+        "Becoming.MultiScaleViability",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.CompressionSlackMinimax",
+        "WorldModelLanguage.PerformativeCoadaptation",
+        "WorldModelLanguage.AttentionRoutingICL",
+        "WorldModelLanguage.IncentiveGroundedSignaling"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "closed_fiberRel_iff_contextEq",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.closed_fiberRel_iff_contextEq",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_modal_exact_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_modal_exact_fold",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_package_exact_kernel_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_package_exact_kernel_fold",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_aliasing_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_aliasing_fold",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_colanguage_aliasing_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_aliasing_fold",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_diagonal_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_diagonal_fold",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_unfolds_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_unfolds_fold",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_eval_indep_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_eval_indep_fold",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_loop_eval_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_loop_eval_fold",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_colanguage_eval_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_eval_fold",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "pathResidualToLaxSim",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.pathResidualToLaxSim",
+          "line": 283
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_lax_viability_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_lax_viability_fold",
+          "line": 311
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_three_layer_lax_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_three_layer_lax_fold",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_counting_collision_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_counting_collision_fold",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_rrm_reflexive_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_rrm_reflexive_fold",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_coupled_reflexive_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_coupled_reflexive_fold",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_dissipative_coadapt_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_dissipative_coadapt_fold",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_attn_rank_collapse_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_attn_rank_collapse_fold",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_wm8_prefix_undecided_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_wm8_prefix_undecided_fold",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "wml_kernel_wm8_eval_indep_fold",
+          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_wm8_eval_indep_fold",
+          "line": 459
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 19
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "73ab6f6a06f9ed0e3707f6f8f30590a9b245f120075074612026afc1cc94f1d5": {
       "byte_size": 2955,
       "line_count": 72,
@@ -404275,121 +405594,6 @@
         "unsafe": []
       },
       "print_axioms_commands": 13
-    },
-    "74df95b2a67dcfbb395f31725c98e2f3fc6d6961262c4cbf1422946d2ac53a07": {
-      "byte_size": 20296,
-      "line_count": 340,
-      "imports": [
-        "Init",
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.Diagonal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.EvaluativeIndependence",
-        "Becoming.MultiScaleViability",
-        "WorldModelLanguage.MetaPolarity",
-        "WorldModelLanguage.NeuralToLanguage",
-        "WorldModelLanguage.LanguageToLearning",
-        "WorldModelLanguage.CoLanguage",
-        "WorldModelLanguage.CompressionSlackMinimax"
-      ],
-      "declarations": [
-        {
-          "kind": "theorem",
-          "name": "closed_fiberRel_iff_contextEq",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.closed_fiberRel_iff_contextEq",
-          "line": 60
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_modal_exact_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_modal_exact_fold",
-          "line": 72
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_package_exact_kernel_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_package_exact_kernel_fold",
-          "line": 89
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_aliasing_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_aliasing_fold",
-          "line": 112
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_colanguage_aliasing_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_aliasing_fold",
-          "line": 152
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_diagonal_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_diagonal_fold",
-          "line": 188
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_unfolds_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_unfolds_fold",
-          "line": 199
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_eval_indep_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_eval_indep_fold",
-          "line": 214
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_loop_eval_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_loop_eval_fold",
-          "line": 235
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_colanguage_eval_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_colanguage_eval_fold",
-          "line": 252
-        },
-        {
-          "kind": "def",
-          "name": "pathResidualToLaxSim",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.pathResidualToLaxSim",
-          "line": 270
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_lax_viability_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_lax_viability_fold",
-          "line": 298
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_three_layer_lax_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_three_layer_lax_fold",
-          "line": 316
-        },
-        {
-          "kind": "theorem",
-          "name": "wml_kernel_counting_collision_fold",
-          "qualified_name_hint": "WorldModelLanguage.KernelFolding.wml_kernel_counting_collision_fold",
-          "line": 335
-        }
-      ],
-      "declaration_counts": {
-        "def": 1,
-        "theorem": 13
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
     },
     "74e580ac51197694020905fa43930cfe7f7a1042ab2bd8993de05ff340f0690f": {
       "byte_size": 435,
@@ -695049,6 +696253,466 @@
       },
       "print_axioms_commands": 0
     },
+    "d24f8c0a45b3c7b736f47fee372d2921563046511c413dac44ff000d8a2515d1": {
+      "byte_size": 44950,
+      "line_count": 899,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Viability",
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_le_antisymm_local",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.nat_le_antisymm_local",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_add",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_nonneg_add",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_neg",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_neg_neg",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_self",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_self",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_zero",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_zero",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_sub",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_zero_sub",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_refl",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_le_refl",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_trans",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_le_trans",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_antisymm",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_le_antisymm",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_irrefl",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_lt_irrefl",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "int_not_le_of_gt",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_not_le_of_gt",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_trans",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_lt_trans",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_le_ofNat",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_le_ofNat",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_lt_ofNat",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_lt_ofNat",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_lt_neg",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_neg_lt_neg",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_right",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_le_sub_right",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_left",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_add_le_add_left",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_sub_assoc",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_iff_le_add",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_le_iff_le_add",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_sub_iff_add_le",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_le_sub_iff_add_le",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_swap",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_add_swap",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "int_eq_of_add_le_and_le_add",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.int_eq_of_add_le_and_le_add",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "sumFin",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sumFin",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "sumFinExcept",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sumFinExcept",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_eq_add_sumFinExcept",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sumFin_eq_add_sumFinExcept",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFinExcept_congr_off",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sumFinExcept_congr_off",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl_local",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.nat_beq_refl_local",
+          "line": 340
+        },
+        {
+          "kind": "def",
+          "name": "updateFin",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.updateFin",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "updateFin_self",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.updateFin_self",
+          "line": 347
+        },
+        {
+          "kind": "theorem",
+          "name": "updateFin_of_ne",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.updateFin_of_ne",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "senderUtility",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.senderUtility",
+          "line": 368
+        },
+        {
+          "kind": "def",
+          "name": "SeparatingEquilibrium",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.SeparatingEquilibrium",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "StrictSeparatingEquilibrium",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.StrictSeparatingEquilibrium",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "spence_separating_iff",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.spence_separating_iff",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "spence_single_crossing_nonempty",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.spence_single_crossing_nonempty",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "spence_constructive_separating_witness",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.spence_constructive_separating_witness",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "uniform_burden_refutes_separation",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.uniform_burden_refutes_separation",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "type_indep_burden_refutes_strict_separation",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.type_indep_burden_refutes_strict_separation",
+          "line": 457
+        },
+        {
+          "kind": "def",
+          "name": "IsSocialMax",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.IsSocialMax",
+          "line": 473
+        },
+        {
+          "kind": "def",
+          "name": "grovesTransfer",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.grovesTransfer",
+          "line": 478
+        },
+        {
+          "kind": "def",
+          "name": "grovesNetGain",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.grovesNetGain",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "groves_truthful_dominant",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.groves_truthful_dominant",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "sellerVal",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sellerVal",
+          "line": 518
+        },
+        {
+          "kind": "def",
+          "name": "buyerVal",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.buyerVal",
+          "line": 521
+        },
+        {
+          "kind": "structure",
+          "name": "BilateralMechanism",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.BilateralMechanism",
+          "line": 524
+        },
+        {
+          "kind": "def",
+          "name": "bilateralBuyerUtility",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.bilateralBuyerUtility",
+          "line": 529
+        },
+        {
+          "kind": "def",
+          "name": "bilateralSellerUtility",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.bilateralSellerUtility",
+          "line": 532
+        },
+        {
+          "kind": "def",
+          "name": "BilateralEfficient",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.BilateralEfficient",
+          "line": 535
+        },
+        {
+          "kind": "def",
+          "name": "BilateralDSIC",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.BilateralDSIC",
+          "line": 538
+        },
+        {
+          "kind": "def",
+          "name": "BilateralIR",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.BilateralIR",
+          "line": 542
+        },
+        {
+          "kind": "def",
+          "name": "ReserveNeutral",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.ReserveNeutral",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "bilateral_exchange_ir_eff_ic_deficit_wall",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.bilateral_exchange_ir_eff_ic_deficit_wall",
+          "line": 554
+        },
+        {
+          "kind": "def",
+          "name": "vcgBilateralWitness",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.vcgBilateralWitness",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "vcgBilateralWitness_satisfies_all",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.vcgBilateralWitness_satisfies_all",
+          "line": 622
+        },
+        {
+          "kind": "structure",
+          "name": "CoFateParams",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.CoFateParams",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "coFateBurden",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.coFateBurden",
+          "line": 646
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_substrate_endogenous_single_crossing",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.shared_substrate_endogenous_single_crossing",
+          "line": 658
+        },
+        {
+          "kind": "def",
+          "name": "coFateDissipative",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.coFateDissipative",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "coFateDissipative_truthful_invariant",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.coFateDissipative_truthful_invariant",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "insulated_sender_defects_wall",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.insulated_sender_defects_wall",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "SignalingTrace",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.SignalingTrace",
+          "line": 791
+        },
+        {
+          "kind": "def",
+          "name": "sigTraceViable",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sigTraceViable",
+          "line": 793
+        },
+        {
+          "kind": "def",
+          "name": "sigPrefix",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sigPrefix",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "sigPrefix_eq_of_le",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.sigPrefix_eq_of_le",
+          "line": 801
+        },
+        {
+          "kind": "theorem",
+          "name": "signaling_finite_prefix_undecided",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.signaling_finite_prefix_undecided",
+          "line": 817
+        },
+        {
+          "kind": "theorem",
+          "name": "signaling_sound_monitor_undecided",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.signaling_sound_monitor_undecided",
+          "line": 854
+        },
+        {
+          "kind": "structure",
+          "name": "CoFateEqWitness",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.CoFateEqWitness",
+          "line": 863
+        },
+        {
+          "kind": "def",
+          "name": "SignalingDynamicsLaw",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.SignalingDynamicsLaw",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "coFateEqWitness_inhabited",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.coFateEqWitness_inhabited",
+          "line": 870
+        },
+        {
+          "kind": "theorem",
+          "name": "signaling_dynamics_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.IncentiveGroundedSignaling.signaling_dynamics_eval_indep",
+          "line": 880
+        }
+      ],
+      "declaration_counts": {
+        "def": 24,
+        "structure": 3,
+        "theorem": 45
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "d25113b99548a299a969472c53039350585ad750833318f9482108d0f8d09860": {
       "byte_size": 6364,
       "line_count": 137,
@@ -766307,29 +767971,6 @@
         "def": 20,
         "theorem": 40
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "e97d53a3e30f076dea34b8d80e89bb453bbe2d61f74c5895b6f5a3797a7069a2": {
-      "byte_size": 5805,
-      "line_count": 75,
-      "imports": [
-        "WorldModelLanguage.MetaPolarity",
-        "WorldModelLanguage.NeuralToLanguage",
-        "WorldModelLanguage.LanguageToLearning",
-        "WorldModelLanguage.CoLanguage",
-        "WorldModelLanguage.NonlinearDecomposition",
-        "WorldModelLanguage.CompressionSlackMinimax",
-        "WorldModelLanguage.KernelFolding"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
