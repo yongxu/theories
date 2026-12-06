@@ -4055,6 +4055,81 @@ Definitions and types:
 
 </details>
 
+<a id="module-f4c7248e2af6"></a>
+
+<details>
+<summary>GaleNetwork.lean — 56 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · No direct module-documentation link found · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean`
+
+Imports: `Becoming.Continuity`, `Becoming.CoreHelpers`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.GaleNetwork.inside_le_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L52) | 52 |
+| [Becoming.GaleNetwork.gale_cut_of_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L64) | 64 |
+| [Becoming.GaleNetwork.sub_eq_sub_of_add_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L234) | 234 |
+| [Becoming.GaleNetwork.total_update_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L255) | 255 |
+| [Becoming.GaleNetwork.nat_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L274) | 274 |
+| [Becoming.GaleNetwork.total_update_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L282) | 282 |
+| [Becoming.GaleNetwork.total_lt_of_le_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L301) | 301 |
+| [Becoming.GaleNetwork.findFirstSome_eq_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L314) | 314 |
+| [Becoming.GaleNetwork.findFirstSome_eq_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L328) | 328 |
+| [Becoming.GaleNetwork.hasKey_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L341) | 341 |
+| [Becoming.GaleNetwork.hasKey_mem_map_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L352) | 352 |
+| [Becoming.GaleNetwork.augmentStep_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L370) | 370 |
+| [Becoming.GaleNetwork.augmentStep_net](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L400) | 400 |
+| [Becoming.GaleNetwork.augmentStep_preserves_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L490) | 490 |
+| [Becoming.GaleNetwork.net_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L504) | 504 |
+| [Becoming.GaleNetwork.net_cancel_mid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L521) | 521 |
+| [Becoming.GaleNetwork.pathLast_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L528) | 528 |
+| [Becoming.GaleNetwork.pathLast_congr_default](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L534) | 534 |
+| [Becoming.GaleNetwork.augmentStep_preserves_pathAdj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L540) | 540 |
+| [Becoming.GaleNetwork.augmentPath_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L555) | 555 |
+| [Becoming.GaleNetwork.total_deficit_drops](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L629) | 629 |
+| [Becoming.GaleNetwork.mem_initTableAux_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L720) | 720 |
+| [Becoming.GaleNetwork.initTable_helper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L746) | 746 |
+| [Becoming.GaleNetwork.initTable_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L801) | 801 |
+| [Becoming.GaleNetwork.distinct_append_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L807) | 807 |
+| [Becoming.GaleNetwork.pathLast_append_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L813) | 813 |
+| [Becoming.GaleNetwork.pathAdj_append_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L820) | 820 |
+| [Becoming.GaleNetwork.stepTable_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L827) | 827 |
+| [Becoming.GaleNetwork.expandTable_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L878) | 878 |
+| [Becoming.GaleNetwork.no_aug_path_contradicts_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L931) | 931 |
+| [Becoming.GaleNetwork.feasible_of_total_deficit_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L1126) | 1126 |
+| [Becoming.GaleNetwork.galeSolve_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L1147) | 1147 |
+| [Becoming.GaleNetwork.galeFlowOfCut_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L1204) | 1204 |
+| [Becoming.GaleNetwork.gale_feasible_flow_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L1221) | 1221 |
+
+Definitions and types:
+
+- `def` [Becoming.GaleNetwork.Bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L30) (L30)
+- `def` [Becoming.GaleNetwork.Feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L35) (L35)
+- `def` [Becoming.GaleNetwork.cutCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L41) (L41)
+- `def` [Becoming.GaleNetwork.CutCondition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L46) (L46)
+- `def` [Becoming.GaleNetwork.deficitAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L156) (L156)
+- `def` [Becoming.GaleNetwork.excessB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L159) (L159)
+- `def` [Becoming.GaleNetwork.deficitB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L162) (L162)
+- `def` [Becoming.GaleNetwork.resEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L165) (L165)
+- `def` [Becoming.GaleNetwork.augmentStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L168) (L168)
+- `def` [Becoming.GaleNetwork.augmentPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L174) (L174)
+- `def` [Becoming.GaleNetwork.findFirstSome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L179) (L179)
+- `def` [Becoming.GaleNetwork.hasKey](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L185) (L185)
+- `def` [Becoming.GaleNetwork.findNew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L188) (L188)
+- `def` [Becoming.GaleNetwork.expandTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L194) (L194)
+- `def` [Becoming.GaleNetwork.initTableAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L202) (L202)
+- `def` [Becoming.GaleNetwork.initTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L209) (L209)
+- `def` [Becoming.GaleNetwork.findAugPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L213) (L213)
+- `def` [Becoming.GaleNetwork.galeSolve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L219) (L219)
+- `def` [Becoming.GaleNetwork.galeFlowOfCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L228) (L228)
+- `def` [Becoming.GaleNetwork.pathLast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L360) (L360)
+- `def` [Becoming.GaleNetwork.PathAdj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L365) (L365)
+- `def` [Becoming.GaleNetwork.TblInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GaleNetwork.lean#L709) (L709)
+
+</details>
+
 <a id="module-6f388ada14e2"></a>
 
 <details>

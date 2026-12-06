@@ -3,7 +3,7 @@
 # Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning (美之镜像、受挫全纯、滞后门控与审美—学习共构机制)
 
 **Node:** `w-aesthetic-mirror-and-learning` · **Computed standing:** `in-part` · **Owner:** HA2  
-**Reach:** 0 independent lines across 0 languages and 0 systems (0 links).
+**Reach:** 9 independent lines across 3 languages and 7 systems (9 links).
 
 Across AestheticCognitionMirror, reserve headroom res - floor bounds satiation escape, funded dissonance crossings, and positive-floor first-shock trauma while wabi-sabi craft adds protective slack before touching reserve; exiting KitschInflation requires bounded effort >= 1 whereas continuous diagonal-lifting policy can maintain plural canon even at zero effort, and consensus surface scores fail against bubble mimics without an open-port costly probe; arbitrary-length cycles share one |h|/L minimax vs L* wolf holonomy law and a strict scalar frustration spike on mixtures of pinned triangle compromises (while (0,1) Pareto-dominates the midpoint across bonds and neighboring cycle ground states interpolate flatly), with dynamics independent of tuning values; coarse observation and Goodhart proxy drift demand dynamic six-word gates whose tightness depends on supplied lag hWindow; and final-loss plateaus, plasticity sandwiches, closed synthetic echoes, and two-pulse escape instantiate structural mechanisms shared with cadence quotients, negative space, sealed illusions, and rhythmic entrainment.
 
@@ -17,4 +17,78 @@ Nothing about a law is copied here; each link goes to the canonical result recor
 
 | Law record | Role | Recognized in | Note |
 |---|---|---|---|
-| [Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) | `case` | `` | formal record_ids |
+| [Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) ([sayings](aesthetic-mirror-frustration-and-cognitive-learning.md)) | `case` | `` | formal record_ids |
+
+## Where sayings agree or meet a case law in scope
+
+### Undetermined (`und`)
+
+#### chinese/daoist/zhuangzi
+
+- *the original text is owed*  
+  《庄子·养生主》, 庖丁解牛 (not stored past heading in DS05.txt); text owed; saying `s-fm1-zhuangzi-paoding-headroom`, independent line s-fm1-zhuangzi-paoding-headroom
+  - **scope**: 游刃有余 (moving within open clearance). — Step 1: speaks to NegativeAestheticsAndRupture headroom and slack theorems (satiation_repulsion_escapes_tong_vs_luan, excursion_exceeding_headroom_causes_irreversible_trauma, wabi_sabi_asymmetry_preserves_slack_and_open_future). Moving within open clearance avoids breakage while striking hard boundaries breaks the edge, matching the structural clearance/headroom pattern within its discrete bounds without adding explicit normative duties in the recalled sense (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+#### science/systems-cybernetics
+
+- *the original text is owed*  
+  W. Ross Ashby, An Introduction to Cybernetics (1956), chapter 11; text owed; saying `s-cx-syscyb-ashby-requisite-variety`, independent line s-cx-syscyb-ashby-requisite-variety
+  - **scope**: regulator discrimination variety floor. — Step 1: speaks directly to coarse observation and bounded-horizon lag walls (coarse_obs_score_admits_counterfeit_capture, coarse_obs_separates_iff_some_score_prefers, stealth_detection_window_lower_bound). Finite observation partitions and bounded probe windows instantiate a restricted discrete slice of Ashby's regulator discrimination bound (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+## Where sayings diverge from the case laws
+
+### Undetermined (`und`)
+
+#### japanese/aesthetic/wabi-sabi
+
+- *the original text is owed*  
+  Japanese wabi-sabi craft/tea tradition, unverified primary locator; text owed; saying `s-fm1-japanese-wabi-sabi-imperfection`, independent line s-fm1-japanese-wabi-sabi-imperfection
+  - **divergence**: asymmetry and unfinished clearance. — Step 1: speaks structurally near wabi_sabi_asymmetry_preserves_slack_and_open_future where open space/slack buffers perturbation before reserve exhaustion. Step 2: the recalled tradition frames imperfect, weathered asymmetry as an aesthetic/contemplative beauty value grounded in transience (mujo), outside formal slack bounds. Step 3: aesthetic valuation lies outside dynamics (独 ⊭): divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+#### science/economics-politics-sociology
+
+- *the original text is owed*  
+  Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified; text owed; saying `s-cx-econ-goodhart-regularity`, independent line s-cx-econ-goodhart-regularity
+  - **divergence**: statistical regularity collapsing under target pressure. — Step 1: speaks to T4 static_partial_proxy_defeated_by_goodhart_hidden_drain where selecting on a partial proxy degrades hidden welfare. Step 2: Goodhart explains the breakdown dynamically via strategic behavioral adaptation by regulated agents in economic systems, beyond deterministic proxy omission. Step 3: adds unproved behavioral adaptation mechanism: divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+#### science/psychology-alignment-logic
+
+- *the original text is owed*  
+  Manheim and Garrabrant (2018), Categorizing variants of Goodhart's law; Goodhart (1975); Campbell (1979), locator unverified; text owed; saying `s-cx-pal-goodhart-taxonomy`, independent line s-cx-pal-goodhart-taxonomy
+  - **divergence**: Goodhart taxonomy (causal, adversarial, extremal, regressional). — Step 1: speaks to T4 Goodhart proxy failure and counterfeit capture (static_partial_proxy_defeated_by_goodhart_hidden_drain, coarse_surface_score_captured_by_every_counterfeit, sixGate_surface_kl_split_witness), matching deterministic causal/adversarial mechanisms. Step 2: adopted Opus blind Round 2 verdict (divergence, unproved-dynamics): the general tendency to fail plus the probabilistic regressional and extremal kinds add empirical/statistical mechanisms not yet proved by T4 laws. Step 3: adds without contradicting: divergence. (read by Antigravity (Row FM1, 6 Dec 2026); adopted Opus blind Round 2 divergence/unproved-dynamics verdict (r-fm1-second-read-2026-12-06))
+  - relation adopted from the second reader by the link's owner (Hidden drain and counterfeit capture touch the causal and adversarial kinds. A general tendency to fail, plus the regressional and extremal mechanisms, are behavioral and statistical claims the laws do not prove.)
+
+#### tradition/greek-roman
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, VI.12-13 (1144a23-1144b32), as recalled; text owed; saying `s-cx-greek-aristotle-cleverness`, independent line s-cx-greek-aristotle-cleverness
+  - **divergence**: capability hitting targets without practical wisdom. — Step 1: speaks to T4 proxy optimization defeating truth and downstream welfare (static_partial_proxy_defeated_by_goodhart_hidden_drain, dynamic_six_gate_boundary_separations). Step 2: Aristotle explicitly classifies capability without noble aim as knavery rather than virtue, asserting normative teleology outside dynamics (独 ⊭). Step 3: adds evaluative aim without contradicting: divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, II.2 (1104a11-27); II.6 (1106a26-1107a27), as recalled; text owed; saying `s-cx-greek-aristotle-mean`, independent line s-cx-greek-aristotle-mean
+  - **divergence**: mean between excess and deficiency. — Step 1: speaks to T1 Tong vs Luan and T5 plasticity_gain_sharp_sandwich (g=0 freeze, 0<g<2 contraction, g>2 escape). Step 2: Aristotle defines virtue as a chosen character disposition fixed by practical wisdom (phronesis) rather than an arithmetic or scalar bound, asserting normative excellence outside dynamics (独 ⊭). Step 3: adds virtue-ethical structure without contradicting scalar bounds: divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/daoist/zhuangzi
+
+- <span lang="lzh-Hans">我与若，不能相知也，则人固受其黮暗，吾谁使正之？使同乎若者正之，既与若同矣，恶能正之？使同乎我者正之，既同乎我矣，恶能正之？使异乎我与若者正之，既异乎我与若矣，恶能正之？使同乎我与若者正之，既同乎我与若矣，恶能正之？</span>  
+  《庄子·齐物论》, 我与若，不能相知也……吾谁使正之, c. 4th–3rd c. BCE; stored, verbatim; saying `s-fm1-zhuangzi-chengxin-and-arbitration`, independent line s-fm1-zhuangzi-chengxin-and-arbitration
+  - rendering (eng, Row FM1 working rendering): <span lang="eng">You and I cannot settle who is right, so we are bound in dimness—whom shall I summon to arbitrate? If one agreeing with you arbitrates, already siding with you, how can they set it right? If one agreeing with me arbitrates, already siding with me, how? If one differing from both, or agreeing with both, how can they set it right?</span>
+  - **divergence**: 吾谁使正之 (same-camp arbiter blindness). — Step 1: speaks to TasteCommunityAndStyleEvolution (consensus_score_alike, popularity_consensus_blind_to_hype_bubble): an arbiter sharing an agreeing standpoint cannot separate genuine renewal from imitation. Step 2: Zhuangzi's Qiwulun dialogue explicitly goes further by claiming that even an arbiter differing from both disputants cannot settle the dispute ('既异乎我与若矣，恶能正之？'), asserting generalized epistemic regress across all arbitrations beyond what grounded_probe_separates_hype_bubble proves. Step 3: adds unproved universal epistemic impossibility claim without refuting formal open-port separation lemmas: divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">Yo cāyaṁ kāmesu kāmasukhallikānuyogo hīno gammo pothujjaniko anariyo anatthasaṁhito, yo cāyaṁ attakilamathānuyogo dukkho anariyo anatthasaṁhito.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §2.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-fm1-buddhist-two-extremes-middle-way`, independent line s-fm1-buddhist-two-extremes-middle-way
+  - rendering (eng, Row FM1 working rendering): <span lang="eng">Both indulgence in sensual pleasure (low, vulgar, ignoble, unbeneficial) and self-mortification (painful, ignoble, unbeneficial) are extremes to be avoided.</span>
+  - **divergence**: avoiding two ruinous extremes. — Step 1: speaks to two-sided headroom and plasticity sandwiches (satiation_repulsion_escapes_tong_vs_luan, AestheticCognitiveLearningBridge.plasticity_gain_sharp_sandwich) where neither rigid freeze nor destructive overshoot sustains coherence. Step 2: characterizes both sensual indulgence and self-mortification normatively as low, painful, ignoble, and unbeneficial extremes to be avoided. Step 3: normative evaluation lies outside dynamics (独 ⊭): divergence (agreed by Opus blind Round 2). (read by Antigravity (Row FM1, 6 Dec 2026); agreed by Opus blind Round 2 (r-fm1-second-read-2026-12-06))
+  - **checked** by a second reader

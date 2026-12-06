@@ -1680,6 +1680,34 @@
       "receipt": "aesthetic-mirror-deepening/aesthetic-mirror-deepening-verification.json",
       "checker": "aesthetic-mirror-deepening/check_aesthetic_mirror_deepening.py",
       "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py"
+    },
+    {
+      "module": "LivingCoexistence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "seedbed-anti-capture-rotating-witness-external-loss-port-pre-asymmetry-custodial-horizon-and-staged-open-future",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "living-coexistence/LivingCoexistence.lean",
+      "receipt": "living-coexistence/living-coexistence-verification.json",
+      "checker": "living-coexistence/check_living_coexistence.py",
+      "tamper_test": "living-coexistence/test_living_coexistence_tampers.py"
+    },
+    {
+      "module": "QuantumDeepFoundations",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "measure-theoretic-continuous-pbr-high-dim-complex-quantum-reconstruction-and-spatial-csl-microcausality",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "quantum-deep-foundations/QuantumDeepFoundations.lean",
+      "receipt": "quantum-deep-foundations/quantum-deep-foundations-verification.json",
+      "checker": "quantum-deep-foundations/check_quantum_deep_foundations.py",
+      "tamper_test": "quantum-deep-foundations/test_quantum_deep_foundations_tampers.py"
     }
   ]
 }

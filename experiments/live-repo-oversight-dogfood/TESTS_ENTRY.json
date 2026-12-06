@@ -1,0 +1,12 @@
+{
+  "id": "live-repo-oversight-dogfood-fc1",
+  "name": "Live repository operational oversight dogfooding (Row FC1)",
+  "thesis": "becoming",
+  "folder": "experiments/live-repo-oversight-dogfood/RESULTS.md",
+  "frozen": "2026-12-06",
+  "run": "2026-12-06",
+  "outcome": "mixed",
+  "quote": "**Paired McNemar correctness (`daoli_vs_simple_ewma_baseline`):** `2` wins vs `5` losses (`193` ties: `174` both correct, `19` both wrong; discordant `7`, exact two-sided `p = 0.453125`).",
+  "quote_path": "experiments/live-repo-oversight-dogfood/RESULTS.md",
+  "gloss": "Out-of-time retrospective holdout across 500 first-parent commits (dev=300, held_out=200 with 15 incidents): daoli_structural_guard beat simple_fixed_threshold (25W/0L McNemar, p < 1e-6; FPR 6.49% vs 20.00% at equal 0.2000 recall) but was defeated by simple_ewma_baseline across held-out precision (0.2000 vs 0.2857), recall (0.2000 vs 0.2667), F1 (0.2000 vs 0.2759), and FPR (0.0649 vs 0.0541; McNemar 2W/5L), and by stale_snapshot_naive on accuracy/F1 (0.2105 vs 0.2000, McNemar 2W/11L at 13.3% vs 20.0% recall); trajectory_audit logs UNREFUTED_WITH_SLACK across all 8 dev/held-out streams, 1 ARCH_ENFORCED, 1 CONE_UNREFUTABLE_BLIND_SPOT, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+}

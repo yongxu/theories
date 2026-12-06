@@ -1,0 +1,24 @@
+{
+  "id": "r-fm1-aesthetic-mirror",
+  "owner": "FM1",
+  "reader": "Antigravity (Row FM1, 6 Dec 2026), ingesting the staged HA3 cross-tradition proposal in drafts/2026-12-06-ha3-routes-ab/WS-AESTHETIC-MIRROR-PASS-PROPOSAL.md against PROCESS.md v7",
+  "date": "2026-12-06",
+  "scope": "Four new sayings (2 verbatim stored: Zhuangzi Qiwulun L28 and Pali SN 56.11 §2.3; 2 explicitly flagged ai-knowledge recalled: Cook Ding headroom and Japanese wabi-sabi craft) and five existing store sayings (Aristotle Nicomachean Ethics mean & cleverness, Ashby requisite variety, Goodhart regularity & taxonomy) linked under w-aesthetic-mirror-and-learning and its companion formal records.",
+  "method": "Verbatim sources checked exact-substring against DS05.txt (line 28, sha256 3c501460...) and SuttaCentral sn56.11_root-pli-ms.json (sha256 c733b9ad...); existing store sayings cited strictly by ID without duplication; every link evaluated under registry.json v7 criteria separating true structural overlap from true divergence (including Firewall 2 独 ⊭). Round 1 blind Sonnet read (4/9 agree) refined Ashby, Cook Ding, and Goodhart taxonomy to scope and tightened wabi-sabi sense; Round 2 blind Opus read (checks/r-fm1-second-read-2026-12-06.jsonl) passed at 8/9 agree (88.9%), and its remaining Goodhart taxonomy divergence/unproved-dynamics verdict was adopted.",
+  "absent": [
+    "Stored Classical Chinese edition of Zhuangzi Yangshengzhu Cook Ding (DS05.txt ends after the section title at line 8; kept strictly as recalled/ai-knowledge)",
+    "Stored Japanese primary tea/craft source for wabi-sabi asymmetry (kept strictly as recalled/ai-knowledge with quote_present: false)"
+  ],
+  "summary": {
+    "en": "4 new sayings (2 stored verbatim, 2 recalled ai-knowledge) and 9 links targeting w-aesthetic-mirror-and-learning (5 citing existing store sayings by ID): 7 divergence (4 normative, 3 unproved-dynamics) and 2 scope; all 9 checked against blind Opus Round 2 (8/9 agree, 1 adopted).",
+    "zh": "新增 4 条说法（2 条存本直引《庄子·齐物论》与巴利文 SN 56.11 §2.3，2 条显式标为 ai-knowledge 复述：庖丁解牛余地与侘寂不完足）及 9 条指向 w-aesthetic-mirror-and-learning 的链接（5 条按既有 ID 引用库存说法）：7 条相异（4 条规范/价值、3 条未证动力学）、2 条范围；9 条均经 Opus 第二轮盲审通过（8/9 一致，1 条采纳盲审意见）。"
+  },
+  "recheck": [],
+  "notes": [
+    "s-fm1-zhuangzi-paoding-headroom and s-fm1-japanese-wabi-sabi-imperfection carry basis: recalled, source_basis: ai-knowledge, quote_present: false pending stored primary texts under Rule 5.",
+    "checked is true on all 9 links (8 agreed by Opus blind Round 2, 1 adopted from Opus blind Round 2 verdict)."
+  ],
+  "register": "translation",
+  "non_canonical": true,
+  "target_ref": "theories/becoming/results/wisdom/wisdoms/w-aesthetic-mirror-and-learning.json"
+}

@@ -18,6 +18,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Reversal at an extreme (物极必反)](w-reversal.md) | `in-part` | 6 | 33 | 7 | 43 |
 | [Measure and knowing when to stop (中节与知止)](w-measure.md) | `in-part` | 6 | 26 | 8 | 26 |
 | [Repair and forgiveness after a breach (修补与恕道)](w-repair.md) | `in-part` | 6 | 25 | 9 | 28 |
+| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning (美之镜像、受挫全纯、滞后门控与审美—学习共构机制)](w-aesthetic-mirror-and-learning.md) | `in-part` | 1 | 9 | 3 | 9 |
 | [Ending and letting go (终局与日损放手)](dt-ending-and-letting-go.md) | `in-part` | 3 | 8 | 4 | 10 |
 | [Practical wisdom: rule and weighing (经权与时中)](dt-practical-wisdom.md) | `in-part` | 3 | 7 | 4 | 7 |
 | [Flourishing beyond mere continuing (生生与超越单纯延续)](dt-flourishing-beyond-continuing.md) | `in-part` | 3 | 4 | 2 | 8 |
@@ -57,7 +58,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Anytime-Valid Ville Audits & Active Private Probes (鞅审计与主动私探)](ir-k9-anytime-ville-and-probes.md) | `in-part` | 1 | 0 | 0 | 0 |
 | [Guardian-Free Open Common Ground (无守门人之开放共地)](ir-s3-open-common-ground.md) | `normative` | 0 | 0 | 0 | 0 |
 | [Ethics of Shengsheng (Counting One-Way Losses) (生生之约（计及单向之损）)](ir-s3-shengsheng-one-way-care.md) | `normative` | 0 | 0 | 0 | 0 |
-| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning (美之镜像、受挫全纯、滞后门控与审美—学习共构机制)](w-aesthetic-mirror-and-learning.md) | `in-part` | 1 | 0 | 0 | 0 |
 | [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt) (防火墙 2 自动双分与古典智慧机制索引（待接 `DaoliL2` 根回执）)](w-firewall-2-bifurcation.md) | `translation` | 0 | 0 | 0 | 0 |
 | [Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies (致中和与六字边界：四道不对称切口与多维交集)](w-harmony-six-word-boundaries.md) | `in-part` | 1 | 0 | 0 | 0 |
 
@@ -81,6 +81,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Where a formation's acts return](where-a-formations-acts-return.md) | 12 | 3 | 9 | 18 |
 | [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 11 | 3 | 7 | 12 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |
+| [Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning](aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 3 | 7 | 9 |
 | [The corpus's conditional laws in the grammar, each with a net where its condition fails](conditional-laws-of-the-corpus.md) | 9 | 2 | 3 | 9 |
 | [Giving that waits on giving](giving-that-waits-on-giving.md) | 8 | 7 | 8 | 10 |
 | [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 8 | 5 | 7 | 8 |

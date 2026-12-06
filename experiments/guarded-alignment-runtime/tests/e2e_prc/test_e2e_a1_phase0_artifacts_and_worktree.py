@@ -45,6 +45,11 @@ HC_TRAIN_TIPS = (
     "31fd627bec",  # HC-TRAIN-4
 )
 PRC1_ROW_REL = Path("_process/board/rows/PRC1.md")
+PRC1_CLOSED_REL = Path("_process/board/closed/PRC1.md")
+
+
+def _live_prc1_row_rel(root: Path) -> Path:
+    return PRC1_ROW_REL if (root / PRC1_ROW_REL).is_file() else PRC1_CLOSED_REL
 SOURCE_CONV_REL = Path(
     "sources/15-codex-theory-conversations/2026-12-03-premise-refutation-compiler-and-high-density-language.md"
 )
@@ -164,7 +169,7 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
     # ------------------------------------------------------------------
 
     def test_t1_f1_01_prc1_board_row_front_matter_and_columns(self) -> None:
-        row_path = self.root / PRC1_ROW_REL
+        row_path = self.root / _live_prc1_row_rel(self.root)
         self.assertTrue(row_path.is_file(), f"Missing {row_path}")
         meta, body = _parse_front_matter(row_path.read_text(encoding="utf-8"))
         self.assertEqual(meta.get("item"), "PRC1")
@@ -208,11 +213,13 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
         self.assertEqual(payload.get("errors"), [])
         self.assertEqual(payload.get("flagged"), 0)
 
-        rows_dir = self.root / "_process/board/rows"
         orders_by_row: dict[str, int] = {}
-        for row_file in sorted(rows_dir.glob("*.md")):
-            meta, _ = _parse_front_matter(row_file.read_text(encoding="utf-8"))
-            orders_by_row[row_file.name] = int(meta["order"])
+        for folder in (self.root / "_process/board/rows", self.root / "_process/board/closed"):
+            if not folder.is_dir():
+                continue
+            for row_file in sorted(folder.glob("*.md")):
+                meta, _ = _parse_front_matter(row_file.read_text(encoding="utf-8"))
+                orders_by_row[row_file.name] = int(meta["order"])
         self.assertEqual(orders_by_row.get("PRC1.md"), 123)
         holders_123 = [name for name, val in orders_by_row.items() if val == 123]
         self.assertEqual(holders_123, ["PRC1.md"], msg=f"Order 123 collision: {holders_123}")
@@ -234,7 +241,7 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
     def test_t1_f1_05_rule7_local_compliance_in_filing_and_row(self) -> None:
         diff_proc = _run_git(self.root, "show", FILING_COMMIT)
         self.assertEqual(diff_proc.returncode, 0)
-        row_text = (self.root / PRC1_ROW_REL).read_text(encoding="utf-8")
+        row_text = (self.root / _live_prc1_row_rel(self.root)).read_text(encoding="utf-8")
         self.assertIn("strictly local per Rule 7", row_text)
         for forbidden in (
             "git push",
@@ -480,7 +487,8 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
         self.assertIn("> Continue refining and then execute the Premise & Refutation Compiler", msg8_block)
 
     def test_t2_f1_02_board_row_item_stem_and_order_123_tamper_rejected(self) -> None:
-        live_meta, _ = _parse_front_matter((self.root / PRC1_ROW_REL).read_text(encoding="utf-8"))
+        live_rel = _live_prc1_row_rel(self.root)
+        live_meta, _ = _parse_front_matter((self.root / live_rel).read_text(encoding="utf-8"))
         self.assertEqual(live_meta["item"], "PRC1")
         self.assertEqual(int(live_meta["order"]), 123)
 
@@ -493,12 +501,12 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
                 "GIT_CONFIG_GLOBAL": str(gitconfig),
                 "GIT_CONFIG_NOSYSTEM": "1",
             }
-            prc_path = repo_dir / PRC1_ROW_REL
+            prc_path = repo_dir / live_rel
             orig_prc = prc_path.read_text(encoding="utf-8")
 
             # Tamper (a): item mismatching filename stem PRC1.md
             prc_path.write_text(orig_prc.replace("item: PRC1", "item: WRONG", 1), encoding="utf-8")
-            subprocess.run(["git", "-C", str(repo_dir), "add", PRC1_ROW_REL.as_posix()], env=env, check=True)
+            subprocess.run(["git", "-C", str(repo_dir), "add", live_rel.as_posix()], env=env, check=True)
             subprocess.run(["git", "-C", str(repo_dir), "commit", "-q", "-m", "tamper item"], env=env, check=True)
             chk_a = subprocess.run(
                 [sys.executable, "-B", "tools/research/board.py", "check", "--base", "main"],
@@ -509,9 +517,14 @@ class TestE2EA1Phase0AndWorktree(unittest.TestCase):
             )
             self.assertNotEqual(chk_a.returncode, 0)
 
-            # Tamper (b): non-whole-number order (order: bad)
-            prc_path.write_text(orig_prc.replace("order: 123", "order: -1", 1), encoding="utf-8")
-            subprocess.run(["git", "-C", str(repo_dir), "add", PRC1_ROW_REL.as_posix()], env=env, check=True)
+            # Tamper (b): non-whole-number order on an active open row (order: -1)
+            open_rows = sorted((repo_dir / "_process/board/rows").glob("*.md"))
+            order_path = prc_path if prc_path.parent.name == "rows" else open_rows[0]
+            orig_order_text = order_path.read_text(encoding="utf-8")
+            tampered_order_text = re.sub(r"^order:\s*\d+", "order: -1", orig_order_text, count=1, flags=re.MULTILINE)
+            order_path.write_text(tampered_order_text, encoding="utf-8")
+            order_rel = order_path.relative_to(repo_dir).as_posix()
+            subprocess.run(["git", "-C", str(repo_dir), "add", order_rel], env=env, check=True)
             subprocess.run(["git", "-C", str(repo_dir), "commit", "-q", "-m", "tamper order"], env=env, check=True)
             chk_b = subprocess.run(
                 [sys.executable, "-B", "tools/research/board.py", "check", "--base", "main"],

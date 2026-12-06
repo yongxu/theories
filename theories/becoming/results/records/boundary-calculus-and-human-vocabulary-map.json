@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "id": "boundary-calculus-and-human-vocabulary-map",
+  "title": {
+    "en": "Zero-axiom boundary calculus, twelve relational operators, and executable admissibility contracts"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "BoundaryCalculus formalizes twelve relational boundary operators (non-possessive care, trust/audit duality, humility/awe vs. hubris/servility, grounded hope/despair/delusion, gratitude/entitlement, courage/cowardice/recklessness, live grief/denial/numbness, harmony/assimilation/alienation) and an executable admissibility checker across 1 zero-axiom Init-only module (48 authored declarations)."
+  },
+  "laws": [
+    {
+      "en": "Twelve boundary operators and three/four-way relational separations (BoundaryCalculusCore, Init 0-ax): inhabits all twelve boundary operators, characterizes non-possessive care via viable cones, plural coexistence, and autonomous exit (nonPossessiveLove_witness_exists, love_four_way_boundary_separation, wholeness_is_non_sealing_openness), separates trust/audit duality, courage/cowardice/recklessness, humility/hubris/servility, hope/despair/delusion, gratitude/entitlement, grief/denial/numbness, and harmony/assimilation/alienation (trust_audit_duality_three_way_separation, courage_cowardice_recklessness_three_way_separation, humility_awe_vs_hubris_vs_servility_three_way_separation, hope_despair_delusion_three_way_separation, gratitude_vs_entitlement_inflow_separation, grief_vs_denial_vs_numbness_three_way_separation, harmony_vs_assimilation_vs_alienation_separation), proves executable contract checking rejects every pathology and aligns across structural tiers while honoring both firewalls (checkBoundaryContract_admissible_iff, checkBoundaryContract_rejects_every_pathology, reserve_only_checker_blind_to_higher_order_collapse, boundary_6x12_tierC_alignment, boundary_calculus_firewall1_finite_calm_never_certifies, boundary_calculus_firewall2_dynamics_never_entail_care, boundary_calculus_master_theorem).",
+      "declarations": [
+        "BoundaryCalculus.all_twelve_boundary_ops_inhabited",
+        "BoundaryCalculus.nonPossessiveLove_witness_exists",
+        "BoundaryCalculus.love_four_way_boundary_separation",
+        "BoundaryCalculus.wholeness_is_non_sealing_openness",
+        "BoundaryCalculus.trust_audit_duality_three_way_separation",
+        "BoundaryCalculus.courage_cowardice_recklessness_three_way_separation",
+        "BoundaryCalculus.humility_awe_vs_hubris_vs_servility_three_way_separation",
+        "BoundaryCalculus.hope_despair_delusion_three_way_separation",
+        "BoundaryCalculus.gratitude_vs_entitlement_inflow_separation",
+        "BoundaryCalculus.grief_vs_denial_vs_numbness_three_way_separation",
+        "BoundaryCalculus.harmony_vs_assimilation_vs_alienation_separation",
+        "BoundaryCalculus.checkBoundaryContract_admissible_iff",
+        "BoundaryCalculus.checkBoundaryContract_rejects_every_pathology",
+        "BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse",
+        "BoundaryCalculus.boundary_6x12_tierC_alignment",
+        "BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies",
+        "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care",
+        "BoundaryCalculus.boundary_calculus_master_theorem"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 BoundaryCalculus package: strictly zero-axiom Init-only formalization in BoundaryCalculusCore.lean (48 verified declarations)."
+    },
+    {
+      "en": "Each operator specifies an explicit finite discrete transition model separating generative openness from collapse, sealing, or draining attractors."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Boundary-operator separation theorems entail neither normative care nor external ethical authority.",
+      "witness": "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care"
+    },
+    {
+      "kind": "scope",
+      "en": "Reserve-only checkers miss higher-order collapse and finite calm traces never certify eternal viability.",
+      "witness": "BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Mapping human relational vocabularies onto these twelve formal structural operators is an interpretive reading subject to Rule 2."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+      "detail": {
+        "en": "reserve_only_checker_blind_to_higher_order_collapse and entitlement_drains_source witness reserve-only checks missing collapse and entitlement draining source headroom."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in boundary-calculus-verification.json (status: passed, python_optimize: true, tampers_checked: true, zero axioms): 1 Init-only module, 48 declarations."
+  },
+  "correspondence": {
+    "en": "Gives a checkable structural-operator map for twelve relational boundary distinctions while keeping human-vocabulary interpretations cleanly separated from dynamics."
+  },
+  "next_delta": {
+    "en": "Wire checkBoundaryContract pathologies into runtime guard diagnostic reporting."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+  "aliases": [
+    "BoundaryCalculus.boundary_calculus_master_theorem",
+    "BoundaryCalculus.checkBoundaryContract_admissible_iff",
+    "BoundaryCalculus.love_four_way_boundary_separation",
+    "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in boundary_calculus_firewall2_dynamics_never_entail_care."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+      "role": "proof",
+      "declarations": [
+        "BoundaryCalculus.all_twelve_boundary_ops_inhabited",
+        "BoundaryCalculus.nonPossessiveLove_witness_exists",
+        "BoundaryCalculus.love_four_way_boundary_separation",
+        "BoundaryCalculus.wholeness_is_non_sealing_openness",
+        "BoundaryCalculus.trust_audit_duality_three_way_separation",
+        "BoundaryCalculus.courage_cowardice_recklessness_three_way_separation",
+        "BoundaryCalculus.humility_awe_vs_hubris_vs_servility_three_way_separation",
+        "BoundaryCalculus.hope_despair_delusion_three_way_separation",
+        "BoundaryCalculus.gratitude_vs_entitlement_inflow_separation",
+        "BoundaryCalculus.grief_vs_denial_vs_numbness_three_way_separation",
+        "BoundaryCalculus.harmony_vs_assimilation_vs_alienation_separation",
+        "BoundaryCalculus.checkBoundaryContract_admissible_iff",
+        "BoundaryCalculus.checkBoundaryContract_rejects_every_pathology",
+        "BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse",
+        "BoundaryCalculus.boundary_6x12_tierC_alignment",
+        "BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies",
+        "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care",
+        "BoundaryCalculus.boundary_calculus_master_theorem"
+      ],
+      "sha256": "ba82419b4ad6a29b289b4793e71599a59ff4e5f572839a00879ae2b06a12add0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "521b726c21c96d81b55a64d5a0091b54aa6ed4024e95271b6fc229f14b01ce15"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/check_boundary_calculus.py",
+      "role": "integration",
+      "sha256": "c80844e15aeab0917f0dd36b5f21e5de3c908e2ef4222759805855f9522d6d10"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/test_boundary_calculus_tampers.py",
+      "role": "provenance",
+      "sha256": "16a2926e718b018f5cc32d6b819481d271a846cef361a7bc6b9536e698a437d0"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-verification.json",
+      "sha256_pointer": "/source_sha256/BoundaryCalculus",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified BoundaryCalculus package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

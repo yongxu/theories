@@ -11,9 +11,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Relation | Links | Share |
 |---|---:|---:|
 | agreement | 46 | 5% |
-| scope | 207 | 20% |
+| scope | 209 | 20% |
 | situational | 17 | 2% |
-| divergence | 604 | 60% |
+| divergence | 611 | 60% |
 | contrary-reading | 9 | 1% |
 | no-counterpart | 128 | 13% |
 
@@ -21,10 +21,10 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 180 | 29.8% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 19 | 3.1% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 6 | 1.0% |
-| `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 399 | 66.1% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 373 | 61.0% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 183 | 30.0% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 54 | 8.8% |
+| `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.2% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -38,6 +38,7 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 | [w-reversal](w-reversal.md) | in-part | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
 | [w-measure](w-measure.md) | in-part | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
 | [w-repair](w-repair.md) | in-part | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
+| [w-aesthetic-mirror-and-learning](w-aesthetic-mirror-and-learning.md) | in-part | 9 | 3 | 9 | 2 | 7 | 0 | 0 |
 | [dt-ending-and-letting-go](dt-ending-and-letting-go.md) | in-part | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
 | [dt-practical-wisdom](dt-practical-wisdom.md) | in-part | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
 | [dt-flourishing-beyond-continuing](dt-flourishing-beyond-continuing.md) | in-part | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
@@ -66,13 +67,13 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 15 | 7 | 8 | 0 |
 | [reviewers-count-by-independent-causes](../../records/reviewers-count-by-independent-causes.md) | 12 | 4 | 8 | 0 |
 | [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
+| [aesthetic-mirror-frustration-and-cognitive-learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 2 | 7 | 0 |
 | [giving-that-waits-on-giving](../../records/giving-that-waits-on-giving.md) | 10 | 3 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
 | [conditional-laws-of-the-corpus](../../records/conditional-laws-of-the-corpus.md) | 9 | 3 | 6 | 0 |
 | [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 17 | 11 | 6 | 0 |
 | [unity-of-readings](../../records/unity-of-readings.md) | 6 | 0 | 6 | 0 |
-| [a-loss-read-before-its-point-of-no-return](../../records/a-loss-read-before-its-point-of-no-return.md) | 10 | 5 | 5 | 0 |
 
 ## The laws' maps not yet whole
 
@@ -356,21 +357,32 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 Sample of divergence links classified as asserting unproved dynamical/structural mechanisms (queue for future Lean, distinct from Firewall 2 normative claims):
 
 - `s-indian-jain-tattvartha-10-2-5` → [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md): From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the…
+- `s-abrahamic-jer-covenant` → [a-code-formed-between-formations](a-code-formed-between-formations.md): &quot;I will put my law within them and write it on their hearts ... and they shall no longer teach one another, saying, Know…
+- `s-buddhist-store-at-arhatship` → [a-pattern-lasts-through-passing](a-pattern-lasts-through-passing.md): Triṃśikā 5a places its cessation or turning away at arhatship, referring back to the consciousness called ālaya.
+- `s-buddhist-store-flows` → [a-pattern-lasts-through-passing](a-pattern-lasts-through-passing.md): Triṃśikā 4d, tac ca vartate srotasaughavat: and it (the store consciousness) goes on like the torrent of a stream. Near …
+- `s-greek-plato-unwilling-error` → [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md): Socrates, with the others&#x27; assent, denies that anyone willingly goes toward bad things and extends the question to what …
+- `s-greek-thucydides-faction` → [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md): In faction, reckless audacity came to count as a loyal ally’s courage.
+- `s-chinese-zuozhuan-argue-from-code` → [a-response-common-over-a-reading](a-response-common-over-a-reading.md): A text groups cases for judgment, while Shuxiang advocates noble discretion.
+- `s-indian-kautilya-constituents` → [a-whole-of-every-part](a-whole-of-every-part.md): Kauṭilya identifies seven constituents of a realm.
+- `s-greek-heraclitus-b90` → [amounts-by-unit-matchings](amounts-by-unit-matchings.md): DK B90, all things exchange for fire and fire for all things, by comparison with gold and goods.
+- `s-greek-heraclitus-b31` → [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md): DK B31 introduces the transformations of fire, beginning with the sea and its specified division.
+- `s-roman-lucretius-seeds` → [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md): Things therefore cannot return to nothing, read of their constituent matter in dissolution.
 - `s-buddhist-six-causes` → [candidate-theorems-of-the-corpus](candidate-theorems-of-the-corpus.md): The Kośa reports a sixfold classification of causes that includes a coexistent cause.
+- `s-indian-gita-descent` → [capture-by-counted-choices](capture-by-counted-choices.md): Sequence from attention to loss of discernment
+- `s-indian-shankara-frustration` → [capture-by-counted-choices](capture-by-counted-choices.md): Frustrated desire and anger
+- `s-science-project-vedic-feedback` → [capture-by-counted-choices](capture-by-counted-choices.md): A later feedback interpretation of the Gītā cascade
+- `s-indian-ts-kevala` → [claims-shown-in-context](claims-shown-in-context.md): Knowing all substances and their modes
+- `s-greek-plutarch-river` → [coming-and-ceasing-keep-pace](coming-and-ceasing-keep-pace.md): B91 as Plutarch&#x27;s Ammonius reports it (On the E at Delphi 392b): mortal substance, by the swiftness of change, scatters …
+- `s-abrahamic-gen-lamech` → [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md): Lamech says that, given sevenfold vengeance for Cain, his will be seventy-sevenfold.
 - `s-buddhist-beginningless-wheel` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): Kośa III.19cd: paralokaṃ punar yāti ity anādibhavacakrakam: the series goes again to another world; thus the wheel of ex…
-- `s-science-mauss-gift-obligations` → [giving-that-waits-on-giving](giving-that-waits-on-giving.md): Mauss describes gifts as voluntary in theory but obligatory in their actual making and return.
-- `s-chinese-hong-mouths-and-fields` → [more-needs-renewers](more-needs-renewers.md): Hong contrasts the limited increase of houses and fields with faster household growth and draws a conclusion of persiste…
-- `s-buddhist-result-without-store` → [reach-past-ones-own-end](reach-past-ones-own-end.md): Madhyamakāvatāra VI.39–41, Jinpa&#x27;s translation (read from the edition): because actions do not cease in their own right,…
-- `s-indian-yayati-fire-parallel` → [seeking-boundary](seeking-boundary.md): Mahābhārata 1.70.44b, starred addition *693.7, Yayāti’s comparison of the growth of desire through enjoyment to a fed fi…
-- `s-greek-heraclitus-b30` → [unceasing-generation-needs-renewal](unceasing-generation-needs-renewal.md): DK B30, this cosmos as ever-living fire that was, is and will be, kindling and dying down in measures.
-- `s-philosophy-kpso-correlated-collapse` → [w-judging-together](w-judging-together.md): What is needed is a variety of systems, so that they do not all collapse or die from the same situational influence: a p…
-- `s-cybernetics-sty-fork-without-amnesia` → [w-passing-on](w-passing-on.md): Leaving with one&#x27;s history: portable worlds and forks that keep lineage
-- `s-cybernetics-sty-rules-governing-themselves` → [w-passing-on](w-passing-on.md): The token system governs its own rules by its own means
-- `s-ai-alignment-zhishan-belief-manufactures-trap` → [w-repair](w-repair.md): That the response read by a published prediction leaves it where it is, so that the prediction is right (Becoming.Reflex…
-- `s-ai-alignment-ctxrt-not-a-fixed-point-bet` → [w-reversal](w-reversal.md): The bet: a model reading its own tree makes a trajectory, not a fixed point
-- `s-economics-wamo-self-reproducing-automation` → [w-reversal](w-reversal.md): That a system of factories building robots that build further factories can reproduce and maintain itself and grow expon…
-- `s-ai-alignment-asc-optimization-spends-slack` → [w-ruin-and-time](w-ruin-and-time.md): That optimization does not spare evaluation, which is carried in the structure it bends: in a declared three-unit tanh n…
-- `s-ai-alignment-ma-vs-instrumental-convergence` → [w-ruin-and-time](w-ruin-and-time.md): That the meta-attractor supplies the mechanism by which convergent drives harden into terminal goals: training read as a…
-- `s-philosophy-drives-dimensional-collapse` → [w-ruin-and-time](w-ruin-and-time.md): Engagement optimization projects behaviours onto a few reward measures. Training through those measures cannot distingui…
-- `s-greek-sextus-sceptical-practice` → [what-seeking-cannot-separate](what-seeking-cannot-separate.md): Outlines I.8 defines a sceptical capacity to oppose appearances and thoughts, then describes equipollence and what follo…
-- `s-indian-bu-form` → [where-a-formations-acts-return](where-a-formations-acts-return.md): Taking a new footing after death
+- `s-buddhist-convention-and-teaching` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): Relying on convention is necessary for teaching the ultimate, and reaching the ultimate is necessary for attaining nirvā…
+- `s-buddhist-gladness-to-concentration` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): SN 12.23 §3.1–3.11 (stored sn12.23_root-pli-ms.json): what is the proximate cause of concentration? Happiness. I say hap…
+- `s-buddhist-no-discernible-first-point` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): SN 15.1 §1.7-1.8: anamataggoyaṁ, bhikkhave, saṁsāro; pubbā koṭi na paññāyati avijjānīvaraṇānaṁ sattānaṁ taṇhāsaṁyojanāna…
+- `s-buddhist-twelve-members-three-spans` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): The Kośa states that dependent arising has twelve members arranged in three sections.
+- `s-greek-aristotle-change-subject` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Aristotle says that in coming to be something must always underlie the change, remaining numerically one even when its d…
+- `s-greek-plato-river` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Cratylus 402a: Heraclitus says somewhere, as Socrates reports him, that all things go and nothing stays, and likening be…
+- `s-indian-nyaya-produced` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Nyāyasūtra 4.1.48, utpādavyayadarśanāt: because arising and perishing are seen, given as the reason for the Nyāya answer…
+- `s-indian-sk-effect` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): The effect is existent [before its production], because the capable makes only what it is capable of making and because …
+- `s-indian-sk-oil` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): As there is no arising of oil from sand, therefore, because only the existent is made, [the effect] exists before produc…
+- `s-indian-vatsyayana-produced` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Vātsyāyana argues that a previously existent effect would have no production.
+- `s-lineage-theway-pair` → [continued-change-needs-openness](continued-change-needs-openness.md): a world that is continuously becoming, without destroying the conditions of its own becoming

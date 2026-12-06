@@ -182,7 +182,8 @@
         "StatisticalLearningBounds",
         "InfiniteDimOperational",
         "CrossScaleUnification",
-        "AestheticMirrorDeepening"
+        "AestheticMirrorDeepening",
+        "QuantumDeepFoundations"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -220,7 +221,8 @@
         "StatisticalLearningBounds",
         "InfiniteDimOperational",
         "CrossScaleUnification",
-        "AestheticMirrorDeepening"
+        "AestheticMirrorDeepening",
+        "QuantumDeepFoundations"
       ]
     },
     "bridges-legacy": {
@@ -294,7 +296,8 @@
         "QuantumAC0Advantage",
         "PnPFrontierBridge",
         "PolyTimeOversight",
-        "AlignmentFrontiers"
+        "AlignmentFrontiers",
+        "LivingCoexistence"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -349,7 +352,8 @@
         "QuantumAC0Advantage",
         "PnPFrontierBridge",
         "PolyTimeOversight",
-        "AlignmentFrontiers"
+        "AlignmentFrontiers",
+        "LivingCoexistence"
       ],
       "compat_alias_modules": [
         "PassThrough"

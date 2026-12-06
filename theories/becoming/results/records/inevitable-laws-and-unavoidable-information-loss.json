@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "id": "inevitable-laws-and-unavoidable-information-loss",
+  "title": {
+    "en": "Dimensionless uncertainty, wave-particle duality, Planck radiation, horizon thermodynamics, and arithmetic incompatibility"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "InevitableLaws derives dimensionless uncertainty and Fourier bounds, Englert wave-particle duality, Planck quantized radiation vs. Rayleigh-Jeans divergence, Jacobson horizon area/Clausius balance, and prime/Euler-product arithmetic incompatibility across 6 Mathlib modules (136 authored theorems, 62 definitions, 6 types)."
+  },
+  "laws": [
+    {
+      "en": "Operator and entropic uncertainty: Schrodinger-Robertson, Heisenberg-Robertson, finite DFT Parseval and Donoho-Stark support bounds, and Maassen-Uffink qubit entropic uncertainty hold dimensionlessly with saturated witnesses and explicit scale-parameter independence (schrodinger_robertson_uncertainty, heisenberg_robertson_uncertainty, donoho_stark_fourier_uncertainty, maassen_uffink_qubit_entropic_uncertainty, dimensionless_uncertainty_paramIndep, hbar_scale_firewall).",
+      "declarations": [
+        "InevitableLaws.schrodinger_robertson_uncertainty",
+        "InevitableLaws.heisenberg_robertson_uncertainty",
+        "InevitableLaws.donoho_stark_fourier_uncertainty",
+        "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+        "InevitableLaws.dimensionless_uncertainty_paramIndep",
+        "InevitableLaws.hbar_scale_firewall"
+      ]
+    },
+    {
+      "en": "Wave-particle complementarity: two-path fringe visibility and detector path distinguishability satisfy Englert's inequality V^2 + D^2 <= 1 with pure-detector equality, mixed-bath strict interior witnesses, and full which-way collapse coinciding with pinching (pure_detector_wave_particle_equality, englert_wave_particle_inequality, full_which_way_kills_interference, strict_mixed_bath_duality_witness, full_which_way_eq_pinch, screen_fringe_bound).",
+      "declarations": [
+        "InevitableLaws.pure_detector_wave_particle_equality",
+        "InevitableLaws.englert_wave_particle_inequality",
+        "InevitableLaws.full_which_way_kills_interference",
+        "InevitableLaws.strict_mixed_bath_duality_witness",
+        "InevitableLaws.full_which_way_eq_pinch",
+        "InevitableLaws.screen_fringe_bound"
+      ]
+    },
+    {
+      "en": "Planck quantization vs. classical UV divergence: quantized harmonic levels give the Bose-Einstein occupancy, Gibbs free-energy optimality, high-frequency exponential suppression, and finite Stefan-Boltzmann scaling, contrasting with Rayleigh-Jeans divergence while leaving action scale independent (planckMeanEnergy_eq, truncated_oscillator_gibbs_unique_optimum, rayleighJeans_uv_catastrophe, planck_uv_finite_and_stefan_boltzmann_scaling, planck_hbar_firewall).",
+      "declarations": [
+        "InevitableLaws.planckMeanEnergy_eq",
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
+        "InevitableLaws.rayleighJeans_uv_catastrophe",
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
+        "InevitableLaws.planck_hbar_firewall"
+      ]
+    },
+    {
+      "en": "Horizon thermodynamics and local Einstein balance: Bell-pair boundary cuts give an exact area-scaling entropy below volume, horizon crossing produces positive entropy, Minkowski null-generator heat-area balance fixes the Einstein tensor up to a metric term and Newton constant via Bianchi identity, while Planck-length localization hits an open boundary (boundary_bell_pair_entropy, horizon_area_law_scales_below_volume, jacobson_clausius_iff_einstein_form, jacobson_bianchi_fixes_newton_constant, planck_length_localization_wall, quantum_gravity_open_boundary_firewall).",
+      "declarations": [
+        "InevitableLaws.boundary_bell_pair_entropy",
+        "InevitableLaws.horizon_area_law_scales_below_volume",
+        "InevitableLaws.jacobson_clausius_iff_einstein_form",
+        "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
+        "InevitableLaws.planck_length_localization_wall",
+        "InevitableLaws.quantum_gravity_open_boundary_firewall"
+      ]
+    },
+    {
+      "en": "Arithmetic incompatibility between addition and multiplication: unique prime factorization and Euclid diagonalization escape any finite catalog, modular residue projections blind primality via CRT fiber independence, and finite Euler products converge in the smooth-number limit (primes_inevitable_fundamental_theorem, prime_catalog_lawvere_incomplete, nat_add_mul_hom_rigid, distinct_primes_crt_fiber_independence, periodic_additive_projection_blind_to_primality, finite_euler_product_exact, euler_product_infinite_limit).",
+      "declarations": [
+        "InevitableLaws.primes_inevitable_fundamental_theorem",
+        "InevitableLaws.prime_catalog_lawvere_incomplete",
+        "InevitableLaws.nat_add_mul_hom_rigid",
+        "InevitableLaws.distinct_primes_crt_fiber_independence",
+        "InevitableLaws.periodic_additive_projection_blind_to_primality",
+        "InevitableLaws.finite_euler_product_exact",
+        "InevitableLaws.euler_product_infinite_limit"
+      ]
+    },
+    {
+      "en": "Root observation factorization and boundaries: exact classifiers characterize non-situational observations, coarse readouts split across purified records, empirical scales/dimension remain independent parameters, and InevitableLawsDomainLaws entails no evaluative target (observation_exact_classifier_iff_not_situational, cz_purified_records_situational_split, empirical_scales_firewall, empirical_dimension_and_preparation_firewall, inevitable_laws_firewall_not_entails, inevitable_laws_cannot_entail_evaluative_target).",
+      "declarations": [
+        "InevitableLaws.observation_exact_classifier_iff_not_situational",
+        "InevitableLaws.cz_purified_records_situational_split",
+        "InevitableLaws.empirical_scales_firewall",
+        "InevitableLaws.empirical_dimension_and_preparation_firewall",
+        "InevitableLaws.inevitable_laws_firewall_not_entails",
+        "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 InevitableLaws package: 136 authored theorems, 62 definitions, and 6 types across 6 standard-Mathlib modules using Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "Dimensionless physical laws hold relative to finite Hilbert spaces, discrete oscillator spectra, Minkowski tangent-frame Clausius premises, and natural-number arithmetic."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "InevitableLawsDomainLaws entails neither Becoming.Unrestricted nor any normative target.",
+      "witness": "InevitableLaws.inevitable_laws_firewall_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Dimensionless structural theorems do not fix numerical dimensionful constants (hbar, G, or spatial dimension) and leave nonperturbative quantum gravity open at Planck localization.",
+      "witness": "InevitableLaws.empirical_scales_firewall"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether empirical physical radiation, horizons, or interferometers instantiate these idealized models is an external empirical check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
+      "detail": {
+        "en": "rayleighJeans_uv_catastrophe witnesses unbounded ultraviolet integral divergence under classical equipartition, contrasting with planck_uv_finite_and_stefan_boltzmann_scaling."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
+      "detail": {
+        "en": "periodic_additive_projection_blind_to_primality exhibits prime and composite integers colliding under any fixed modular projection."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in inevitable-laws-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 6 modules, 136 theorems, 62 definitions, 6 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Consolidates structural no-lossless-readout trade-offs across quantum uncertainty, interferometry, thermal radiation, horizon balance, and arithmetic into one dimensionless formal bridge."
+  },
+  "next_delta": {
+    "en": "Extend semiclassical horizon balance to higher-order curvature corrections and connect finite Euler-product limits to analytic zeta-function asymptotics."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
+  "aliases": [
+    "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+    "InevitableLaws.englert_wave_particle_inequality",
+    "InevitableLaws.jacobson_clausius_iff_einstein_form",
+    "InevitableLaws.inevitable_laws_firewall_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in inevitable_laws_firewall_not_entails."
+      }
+    },
+    {
+      "id": "causal-flow-physics-decoherence-and-entropy-production",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares pointer-decoherence and finite-dimensional entropy accounting primitives."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "4b46c38c919c5e043dbb8941fc1354f82d74afde724ed769420979bcc3fa95fd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.observation_exact_classifier_iff_not_situational",
+        "InevitableLaws.cz_purified_records_situational_split",
+        "InevitableLaws.empirical_scales_firewall",
+        "InevitableLaws.empirical_dimension_and_preparation_firewall",
+        "InevitableLaws.inevitable_laws_firewall_not_entails",
+        "InevitableLaws.inevitable_laws_cannot_entail_evaluative_target"
+      ],
+      "sha256": "4bd97cf24c64ed9a8dc465391b30706d5d10a089445c34029090273d670ffdd5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.boundary_bell_pair_entropy",
+        "InevitableLaws.horizon_area_law_scales_below_volume",
+        "InevitableLaws.jacobson_clausius_iff_einstein_form",
+        "InevitableLaws.jacobson_bianchi_fixes_newton_constant",
+        "InevitableLaws.planck_length_localization_wall",
+        "InevitableLaws.quantum_gravity_open_boundary_firewall"
+      ],
+      "sha256": "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.planckMeanEnergy_eq",
+        "InevitableLaws.truncated_oscillator_gibbs_unique_optimum",
+        "InevitableLaws.rayleighJeans_uv_catastrophe",
+        "InevitableLaws.planck_uv_finite_and_stefan_boltzmann_scaling",
+        "InevitableLaws.planck_hbar_firewall"
+      ],
+      "sha256": "3047d7af39ba60df48a5b68327709cda2cff6c46310f18b7f8dfb5db6f712540"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.primes_inevitable_fundamental_theorem",
+        "InevitableLaws.prime_catalog_lawvere_incomplete",
+        "InevitableLaws.nat_add_mul_hom_rigid",
+        "InevitableLaws.distinct_primes_crt_fiber_independence",
+        "InevitableLaws.periodic_additive_projection_blind_to_primality",
+        "InevitableLaws.finite_euler_product_exact",
+        "InevitableLaws.euler_product_infinite_limit"
+      ],
+      "sha256": "071f30c2575d99b2c4a81460b65c4c7c40d396cfd51309021662153f6d086f12"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.schrodinger_robertson_uncertainty",
+        "InevitableLaws.heisenberg_robertson_uncertainty",
+        "InevitableLaws.donoho_stark_fourier_uncertainty",
+        "InevitableLaws.maassen_uffink_qubit_entropic_uncertainty",
+        "InevitableLaws.dimensionless_uncertainty_paramIndep",
+        "InevitableLaws.hbar_scale_firewall"
+      ],
+      "sha256": "037fef3f27b3094a1c29b3e3c5060ff211e8cbe85227d91457725c9daed47409"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
+      "role": "proof",
+      "declarations": [
+        "InevitableLaws.pure_detector_wave_particle_equality",
+        "InevitableLaws.englert_wave_particle_inequality",
+        "InevitableLaws.full_which_way_kills_interference",
+        "InevitableLaws.strict_mixed_bath_duality_witness",
+        "InevitableLaws.full_which_way_eq_pinch",
+        "InevitableLaws.screen_fringe_bound"
+      ],
+      "sha256": "3950fe241bd6a7b32a39913277b3b8c032683911a0b7d86613125da87111d3b3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "64be7c78289506125d2e9c2974f4a9b54f9a5e13f50a03c4c6c80a25c98ff7b7"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/check_inevitable_laws.py",
+      "role": "integration",
+      "sha256": "926dbd66a54fcbb0004cca1da88290fd1a601ce771da49fd8debc0197265b1a3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/test_inevitable_laws_tampers.py",
+      "role": "provenance",
+      "sha256": "9311f43e508bbff31f905fe1f4a3b8ac184c371b3be60613b25b3f8dd8b706e7"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/HorizonThermodynamicsAndGravity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws.HorizonThermodynamicsAndGravity/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PlanckQuantizationAndRadiation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws.PlanckQuantizationAndRadiation/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/PrimesAndArithmeticIncompatibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws.PrimesAndArithmeticIncompatibility/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws.UncertaintyAndFourier/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/InevitableLaws/WaveParticleComplementarity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
+      "sha256_pointer": "/modules/InevitableLaws.WaveParticleComplementarity/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified InevitableLaws package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

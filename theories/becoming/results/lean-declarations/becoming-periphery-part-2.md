@@ -11,68 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 6
 
-<a id="module-53282b571b3f"></a>
-
-<details>
-<summary>ComputationalArrow.lean — 43 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean) · [Theory](../../topics/COMPUTATIONAL-ARROW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean`
-
-Imports: `ComputationalArrow.DescriptionBridge`, `ComputationalArrow.CompositionalScaffolding`, `ComputationalArrow.CausalLoopAndNonlinearCollapse`, `ComputationalArrow.TwoArrowsOfTime`, `CausalFlowPhysics`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ComputationalArrow.bitsOfNat_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L84) | 84 |
-| [ComputationalArrow.natOfBits_lt_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L88) | 88 |
-| [ComputationalArrow.bitsOfNat_natOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L99) | 99 |
-| [ComputationalArrow.bitsOfFin_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L122) | 122 |
-| [ComputationalArrow.exists_bitsOfFin_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L126) | 126 |
-| [ComputationalArrow.prefixSat_iff_verifier_sat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L140) | 140 |
-| [ComputationalArrow.pow_two_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L156) | 156 |
-| [ComputationalArrow.worst_case_owf_implies_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L162) | 162 |
-| [ComputationalArrow.average_case_owf_implies_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L167) | 167 |
-| [ComputationalArrow.np_hardness_refutes_poly_deutsch_ctc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L186) | 186 |
-| [ComputationalArrow.np_hardness_refutes_poly_postselection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L225) | 225 |
-| [ComputationalArrow.np_hardness_refutes_poly_nonlinear_amp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L270) | 270 |
-| [ComputationalArrow.open_unfolding_independent_of_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L307) | 307 |
-| [ComputationalArrow.expTrace_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L341) | 341 |
-| [ComputationalArrow.switchToPoly_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L344) | 344 |
-| [ComputationalArrow.switchToPoly_not_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L352) | 352 |
-| [ComputationalArrow.switchToExp_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L355) | 355 |
-| [ComputationalArrow.prefixOf_expTrace_eq_switchToPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L371) | 371 |
-| [ComputationalArrow.prefixOf_zero_eq_switchToExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L378) | 378 |
-| [ComputationalArrow.finite_benchmark_prefix_cannot_certify_superpoly_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L389) | 389 |
-| [ComputationalArrow.sound_hardness_monitor_passes_hidden_poly_shortcut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L404) | 404 |
-| [ComputationalArrow.finite_benchmark_prefix_cannot_certify_poly_solver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L413) | 413 |
-| [ComputationalArrow.joint_two_arrows_empirical_prefix_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L436) | 436 |
-| [ComputationalArrow.computational_arrow_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L534) | 534 |
-| [ComputationalArrow.computational_arrow_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L543) | 543 |
-
-Definitions and types:
-
-- `def` [ComputationalArrow.NPHardnessPostulate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L70) (L70)
-- `def` [ComputationalArrow.bitsOfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L74) (L74)
-- `def` [ComputationalArrow.natOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L79) (L79)
-- `def` [ComputationalArrow.bitsOfFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L119) (L119)
-- `def` [ComputationalArrow.prefixVerifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L134) (L134)
-- `def` [ComputationalArrow.PolyDeutschCTCRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L174) (L174)
-- `def` [ComputationalArrow.PolyPostSelectionRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L213) (L213)
-- `def` [ComputationalArrow.PolyNonlinearAmpRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L258) (L258)
-- `abbrev` [ComputationalArrow.BenchmarkTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L323) (L323)
-- `def` [ComputationalArrow.SuperPolyTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L326) (L326)
-- `def` [ComputationalArrow.expTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L330) (L330)
-- `def` [ComputationalArrow.switchToPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L334) (L334)
-- `def` [ComputationalArrow.switchToExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L338) (L338)
-- `abbrev` [ComputationalArrow.JointTwoArrowTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L426) (L426)
-- `def` [ComputationalArrow.JointTwoArrowPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L429) (L429)
-- `structure` [ComputationalArrow.ComputationalArrowSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L464) (L464)
-- `structure` [ComputationalArrow.TwoArrowLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L472) (L472)
-- `def` [ComputationalArrow.computationalArrowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L507) (L507)
-
-</details>
-
 <a id="module-0441bab5774e"></a>
 
 <details>
@@ -2406,11 +2344,11 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean`
 
-Imports: `CrossScaleUnification.CompositionAsRenormalization`, `CrossScaleUnification.ConditioningLedger`, `CrossScaleUnification.WindowOrder`, `CrossScaleUnification.SplitDivergence`, `CrossScaleUnification.MeasureLedger`, `CrossScaleUnification.TwoLayerObstruction`
+Imports: `CrossScaleUnification.CompositionAsRenormalization`, `CrossScaleUnification.ConditioningLedger`, `CrossScaleUnification.WindowOrder`, `CrossScaleUnification.SplitDivergence`, `CrossScaleUnification.MeasureLedger`, `CrossScaleUnification.TwoLayerObstruction`, `CrossScaleUnification.ExteriorCAR`, `CrossScaleUnification.GeometricCapacity`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [CrossScaleUnification.composed_gap_blind_up_the_tower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean#L55) | 55 |
+| [CrossScaleUnification.composed_gap_blind_up_the_tower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean#L63) | 63 |
 
 </details>
 
@@ -2482,6 +2420,140 @@ Imports: `ProbabilityCore.RelativeEntropyDPI`, `ScaleRenormalization.PhaseTransi
 Definitions and types:
 
 - `def` [CrossScaleUnification.condLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean#L143) (L143)
+
+</details>
+
+<a id="module-9bb8dd5c4625"></a>
+
+<details>
+<summary>ExteriorCAR.lean — 49 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CrossScaleUnification.natBeqSelf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L89) | 89 |
+| [CrossScaleUnification.natBeqFalseOfNe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L93) | 93 |
+| [CrossScaleUnification.finExtVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L99) | 99 |
+| [CrossScaleUnification.nat_sub_succ_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L102) | 102 |
+| [CrossScaleUnification.nat_sub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L106) | 106 |
+| [CrossScaleUnification.nat_zero_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L110) | 110 |
+| [CrossScaleUnification.int_subNatNat_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L114) | 114 |
+| [CrossScaleUnification.int_add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L119) | 119 |
+| [CrossScaleUnification.int_zero_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L123) | 123 |
+| [CrossScaleUnification.int_neg_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L127) | 127 |
+| [CrossScaleUnification.int_add_right_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L132) | 132 |
+| [CrossScaleUnification.int_add_left_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L137) | 137 |
+| [CrossScaleUnification.bool_xor_not_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L142) | 142 |
+| [CrossScaleUnification.bool_xor_not_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L148) | 148 |
+| [CrossScaleUnification.applySign_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L154) | 154 |
+| [CrossScaleUnification.applySign_xor_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L158) | 158 |
+| [CrossScaleUnification.applySign_not_add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L162) | 162 |
+| [CrossScaleUnification.applySign_add_not_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L175) | 175 |
+| [CrossScaleUnification.getBit_setBit_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L188) | 188 |
+| [CrossScaleUnification.getBit_setBit_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L195) | 195 |
+| [CrossScaleUnification.setBit_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L205) | 205 |
+| [CrossScaleUnification.setBit_getBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L212) | 212 |
+| [CrossScaleUnification.setBit_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L221) | 221 |
+| [CrossScaleUnification.parityBelow_setBit_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L232) | 232 |
+| [CrossScaleUnification.parityBelow_setBit_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L239) | 239 |
+| [CrossScaleUnification.parityBelow_setBit_flip_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L249) | 249 |
+| [CrossScaleUnification.car_LL_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L263) | 263 |
+| [CrossScaleUnification.car_LL_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L298) | 298 |
+| [CrossScaleUnification.car_LL_anticomm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L335) | 335 |
+| [CrossScaleUnification.car_DD_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L355) | 355 |
+| [CrossScaleUnification.car_DD_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L390) | 390 |
+| [CrossScaleUnification.car_DD_anticomm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L427) | 427 |
+| [CrossScaleUnification.car_DL_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L447) | 447 |
+| [CrossScaleUnification.car_DL_ne_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L462) | 462 |
+| [CrossScaleUnification.car_DL_ne_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L497) | 497 |
+| [CrossScaleUnification.car_DL_anticomm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L534) | 534 |
+| [CrossScaleUnification.unsigned_create_breaks_anticomm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L557) | 557 |
+| [CrossScaleUnification.exterior_car_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L578) | 578 |
+
+Definitions and types:
+
+- `inductive` [CrossScaleUnification.FockBasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L31) (L31)
+- `abbrev` [CrossScaleUnification.FockState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L36) (L36)
+- `def` [CrossScaleUnification.getBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L39) (L39)
+- `def` [CrossScaleUnification.setBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L45) (L45)
+- `def` [CrossScaleUnification.parityBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L52) (L52)
+- `def` [CrossScaleUnification.applySign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L59) (L59)
+- `def` [CrossScaleUnification.createOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L64) (L64)
+- `def` [CrossScaleUnification.annihOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L70) (L70)
+- `def` [CrossScaleUnification.unsignedCreateOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L76) (L76)
+- `def` [CrossScaleUnification.carDelta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L82) (L82)
+- `structure` [CrossScaleUnification.ExteriorCARLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean#L568) (L568)
+
+</details>
+
+<a id="module-00260b163fe7"></a>
+
+<details>
+<summary>GeometricCapacity.lean — 47 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean`
+
+Imports: `CrossScaleUnification.ExteriorCAR`, `CrossScaleUnification.SplitDivergence`, `CrossScaleUnification.MeasureLedger`, `CrossScaleUnification.TwoLayerObstruction`, `ProbabilityCore.FiniteProbKrylov`, `OperationalSpace.SimplexBase`, `Becoming.FinitePrefixFirewall`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CrossScaleUnification.inConvexHull_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L82) | 82 |
+| [CrossScaleUnification.inConvexHull_dot_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L90) | 90 |
+| [CrossScaleUnification.dirWidth_intersecting_hull_submodular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L124) | 124 |
+| [CrossScaleUnification.meanWidth_intersecting_hull_submodular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L174) | 174 |
+| [CrossScaleUnification.meanWidth_disjoint_hull_breaks_submodularity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L204) | 204 |
+| [CrossScaleUnification.w1DualWitness_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L415) | 415 |
+| [CrossScaleUnification.w1DualWitness_lip1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L446) | 446 |
+| [CrossScaleUnification.abel_summation_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L452) | 452 |
+| [CrossScaleUnification.lip1_expectation_diff_le_w1PathDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L519) | 519 |
+| [CrossScaleUnification.w1PathDist_attained_by_lip1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L553) | 553 |
+| [CrossScaleUnification.w1_separates_equal_tv_and_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L622) | 622 |
+| [CrossScaleUnification.euclidean_cat0_cn_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L682) | 682 |
+| [CrossScaleUnification.sphere_s2_breaks_cat0_cn_inequality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L711) | 711 |
+| [CrossScaleUnification.w1NearBool_iff_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L803) | 803 |
+| [CrossScaleUnification.w1_tv_window_split_coarsens_to_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L819) | 819 |
+| [CrossScaleUnification.w1_prefix_monitor_cannot_certify_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L863) | 863 |
+| [CrossScaleUnification.geometric_capacity_not_entails_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L892) | 892 |
+
+Definitions and types:
+
+- `def` [CrossScaleUnification.dotProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L63) (L63)
+- `def` [CrossScaleUnification.dirWidth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L67) (L67)
+- `def` [CrossScaleUnification.meanWidth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L71) (L71)
+- `def` [CrossScaleUnification.InConvexHull](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L76) (L76)
+- `def` [CrossScaleUnification.geomE0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L183) (L183)
+- `def` [CrossScaleUnification.geomE1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L185) (L185)
+- `def` [CrossScaleUnification.geomDirs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L187) (L187)
+- `def` [CrossScaleUnification.disjPtA0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L189) (L189)
+- `def` [CrossScaleUnification.disjPtA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L191) (L191)
+- `def` [CrossScaleUnification.disjPtB0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L193) (L193)
+- `def` [CrossScaleUnification.disjPtB1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L195) (L195)
+- `def` [CrossScaleUnification.disjHullA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L197) (L197)
+- `def` [CrossScaleUnification.disjHullB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L198) (L198)
+- `def` [CrossScaleUnification.cdfAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L402) (L402)
+- `def` [CrossScaleUnification.w1PathDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L408) (L408)
+- `def` [CrossScaleUnification.w1DualWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L412) (L412)
+- `def` [CrossScaleUnification.pathP0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L595) (L595)
+- `def` [CrossScaleUnification.pathQNear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L603) (L603)
+- `def` [CrossScaleUnification.pathQFar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L610) (L610)
+- `def` [CrossScaleUnification.sqDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L677) (L677)
+- `def` [CrossScaleUnification.sphereDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L692) (L692)
+- `def` [CrossScaleUnification.spherePtX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L695) (L695)
+- `def` [CrossScaleUnification.spherePtY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L698) (L698)
+- `def` [CrossScaleUnification.spherePtM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L701) (L701)
+- `def` [CrossScaleUnification.spherePtZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L704) (L704)
+- `def` [CrossScaleUnification.w1Pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L797) (L797)
+- `def` [CrossScaleUnification.w1NearBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L801) (L801)
+- `def` [CrossScaleUnification.w1Prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L849) (L849)
+- `def` [CrossScaleUnification.w1StayNear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L853) (L853)
+- `def` [CrossScaleUnification.w1JumpAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L856) (L856)
 
 </details>
 

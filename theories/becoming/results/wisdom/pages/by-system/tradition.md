@@ -11,7 +11,7 @@
 | tradition/abrahamic-islamic | 32 | 32 | 0 |
 | tradition/buddhist | 10 | 10 | 0 |
 | tradition/chinese-classical | 11 | 11 | 0 |
-| tradition/greek-roman | 48 | 48 | 0 |
+| tradition/greek-roman | 48 | 48 | 2 |
 | tradition/indigenous-african | 12 | 12 | 0 |
 | tradition/modern-philosophy | 62 | 62 | 0 |
 | tradition/other-indian | 30 | 30 | 0 |
@@ -311,6 +311,7 @@ Original text owed
 
 - `s-cx-greek-aristotle-cleverness` · independent line `s-cx-greek-aristotle-cleverness` · [und](../by-language/und.md)
 - Source: Aristotle, Nicomachean Ethics, VI.12-13 (1144a23-1144b32), as recalled
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — capability hitting targets without practical wisdom
 
 Original text owed
 
@@ -331,6 +332,7 @@ Original text owed
 
 - `s-cx-greek-aristotle-mean` · independent line `s-cx-greek-aristotle-mean` · [und](../by-language/und.md)
 - Source: Aristotle, Nicomachean Ethics, II.2 (1104a11-27); II.6 (1106a26-1107a27), as recalled
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — mean between excess and deficiency
 
 Original text owed
 

@@ -66,6 +66,8 @@ Maps the mirror sides of HarmonyAesthetics—negative aesthetics, cultural selec
 - **formal-reuse**: [premise-recognition-envelope-and-refutability](premise-recognition-envelope-and-refutability.md). Instantiates Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad in dynamic_six_gate_boundary_separations and synthetic_prefix_monitor_passes_closed_echo.
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Instantiates Becoming.EvaluativeIndependence in frustration_mechanics_never_entails_value_selection, dynamic_six_gate_boundary_separations, and learning_persistence_leaves_value_open.
 
+**Used by:** [aesthetic-mirror-deepening-generalized-comma-and-lag](aesthetic-mirror-deepening-generalized-comma-and-lag.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

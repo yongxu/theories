@@ -65,6 +65,8 @@ Operationalizes Ren's 2 December immanent causal flow anchor: minds, species, mo
 - **formal-reuse**: [seeing-the-way-cross-species-convergence](seeing-the-way-cross-species-convergence.md). Shares the coinductive viability invariant and multi-species pass-through architecture inside one causal unfolding.
 - **formal-reuse**: [evaluative-independence-universal](evaluative-independence-universal.md). Preserves Firewall 2 evaluative independence for one-way asymmetric concern.
 
+**Used by:** [interconnected-becoming-and-phase-transitions](interconnected-becoming-and-phase-transitions.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -1,4 +1,4 @@
-import Becoming.OrderNormal
+import Becoming.IdleRemoval
 
 /-!
 # One end whatever the order
@@ -12,10 +12,8 @@ On the WT Indian reading (§§B.15, E), Pāṇini's Aṣṭādhyāyī 1.4.2 and 
 ad loc. address competing rules by prescribing precedence. The split into distinct
 irreducibles models the conflict where selecting one outcome requires a choice. In the
 four-form example where the branches rejoin, either first rule yields the same outcome.
-For the six stock `Triple` words, the independent block 201 → 120 rejoins the fork left by descending adjacent swaps.
-In `rearranges_iff_same_normal_form`, endpoint uniqueness gives the → direction from exchanges to equal normal forms.
-For the ← direction, stock `Rearranges.trans` and `Rearranges.symm` compose and reverse the witnessed exchange paths.
-The chip-firing triangle with one sink is an instance of the endpoint law, in
+`Becoming.OrderNormal` reads the endpoint law on arbitrary distinct stretches and the six
+stock `Triple` words, and the chip-firing triangle with one sink is an instance in
 `Becoming.SinkTriangleFirings`.
 -/
 
@@ -148,65 +146,6 @@ theorem schedules_agree_by_rank (choices : X → List X) (covers : ∀ {x y}, R 
           (show rank (course n) + n ≤ 0 + n from (Nat.zero_add n).symm ▸ Nat.le_trans budget deadline)
     exact unique _ path fun _ step => Nat.not_lt_zero _ (Nat.lt_of_lt_of_le (lowers step) zero)
 
-section ExchangeCatalogue
-
-variable {n S m : Nat} {joined : Nat → Nat → Prop} {apart : Nat → Nat → Bool}
-variable {π σ : Fin n → Nat → Nat}
-
-/-- A block of allowed adjacent exchanges reaches an earlier entry in the catalogue. -/
-def EarlierRearrangement (joined : Nat → Nat → Prop) (S m : Nat) (π σ : Fin n → Nat → Nat)
-    (x y : Fin n) : Prop :=
-  y.val < x.val ∧ Rearranges joined S m (π x) (σ x) (π y)
-
-/-- With symmetric joining and decided apartness, a fork of descending exchange blocks
-rejoins at the earlier target in at most one more block per branch. The terminal entry
-has the least catalogue index in its exchange class. The catalogue may omit the
-lexicographic normal form. The proof uses the stock normal-form criterion to decide equivalence. -/
-theorem one_end_of_earlier_rearrangements
-    (symm : ∀ a b, joined a b → joined b a) (decides : DecidesApart joined S m apart)
-    (reindex : ∀ x, Reindexes S m (π x) (σ x))
-    (states : List (Fin n)) (covers : ∀ x, x ∈ states) (start : Fin n) :
-    ∃ z, WithinClosure (EarlierRearrangement joined S m π σ) start z ∧
-      Irreducible (EarlierRearrangement joined S m π σ) z ∧
-      Rearranges joined S m (π start) (σ start) (π z) ∧
-      (∀ j, Rearranges joined S m (π start) (σ start) (π j) → z.val ≤ j.val) ∧
-      ∀ y, WithinClosure (EarlierRearrangement joined S m π σ) start y →
-        Irreducible (EarlierRearrangement joined S m π σ) y → y = z := by
-  let word (x : Fin n) := normalForm apart S m (π x) (σ x)
-  have same (x y : Fin n) : Rearranges joined S m (π x) (σ x) (π y) ↔
-      ∀ i, S ≤ i → i < S + m → word x i = word y i :=
-    normalForm_iff symm decides (reindex x) (reindex y)
-  letI : DecidableRel (EarlierRearrangement joined S m π σ) := fun x y =>
-    letI : Decidable (Rearranges joined S m (π x) (σ x) (π y)) :=
-      decidable_of_iff (agreeFrom (word x) (word y) S m = true)
-        ((agreeFrom_iff S m).trans (same x y).symm)
-    inferInstanceAs (Decidable (y.val < x.val ∧ Rearranges joined S m (π x) (σ x) (π y)))
-  have joins : LocallyJoinable (EarlierRearrangement joined S m π σ) := by
-    intro x y z xy xz
-    have wy := (same x y).mp xy.2
-    have wz := (same x z).mp xz.2
-    rcases Nat.lt_trichotomy y.val z.val with lt | eq | gt
-    · exact ⟨y, .refl y, .of_rel ⟨lt, (same z y).mpr fun i hi hi' =>
-        (wz i hi hi').symm.trans (wy i hi hi')⟩⟩
-    · cases Fin.ext eq
-      exact ⟨y, .refl y, .refl y⟩
-    · exact ⟨z, .of_rel ⟨gt, (same y z).mpr fun i hi hi' =>
-        (wy i hi hi').symm.trans (wz i hi hi')⟩, .refl z⟩
-  obtain ⟨z, path, stop, unique⟩ := one_end_of_joinable_forks (R := EarlierRearrangement joined S m π σ)
-    (fun _ => states) (fun {_ y} _ => covers y) (terminating_of_rank Fin.val (fun {_ _} h => h.1)) joins start
-  have words : ∀ i, S ≤ i → i < S + m → word start i = word z i :=
-    path (fun y => ∀ i, S ≤ i → i < S + m → word start i = word y i)
-      (fun x y prev step i hi hi' => (prev i hi hi').trans ((same x y).mp step.2 i hi hi'))
-      (fun _ _ _ => rfl)
-  refine ⟨z, path, stop, (same start z).mpr words, ?_, unique⟩
-  intro j equivalent
-  apply Nat.le_of_not_lt
-  intro earlier
-  exact stop j ⟨earlier, (same z j).mpr fun i hi hi' =>
-    (words i hi hi').symm.trans ((same start j).mp equivalent i hi hi')⟩
-
-end ExchangeCatalogue
-
 -- Give the four example positions directly, without modular numeral conversion.
 local instance : OfNat (Fin 4) 0 := ⟨⟨0, by decide⟩⟩
 local instance : OfNat (Fin 4) 1 := ⟨⟨1, by decide⟩⟩
@@ -246,162 +185,6 @@ theorem both_rules_end_at_zero :
     (unique y path halt).trans (unique 0 (toZero 3) stop).symm⟩
 
 end CompetingRules
-
-namespace ThreeExchanges
-
-/-- The six chronological words for the stock `Triple`, whose events 0 and 2 are joined. -/
-inductive Word where
-  | w012 | w021 | w102 | w120 | w201 | w210
-  deriving DecidableEq
-open Word
-
-private def fromIdentity : Word → List Nat
-  | w012 => [] | w021 => [1] | w102 => [0]
-  | w120 => [0,1] | w201 => [1,0] | w210 => [1,0,1]
-
-def pos (x : Word) := place (fromIdentity x)
-def inv (x : Word) := origin (fromIdentity x)
-
-private theorem three {i : Nat} (h : i < 3) : i = 0 ∨ i = 1 ∨ i = 2 :=
-  match i, h with
-  | 0, _ => .inl rfl | 1, _ => .inr (.inl rfl) | 2, _ => .inr (.inr rfl)
-  | k+3, hk => (Nat.not_lt_of_le (Nat.le_add_left 3 k) hk).elim
-
-private def adjacentAt (x y : Word) (t : Nat) : Bool :=
-  decide (inv x (t+1) < inv x t) && Triple.apart (inv x t) (inv x (t+1)) &&
-    (swapAt t (pos x 0) == pos y 0) && (swapAt t (pos x 1) == pos y 1) &&
-    (swapAt t (pos x 2) == pos y 2)
-
-abbrev AdjacentDescent (x y : Word) := (adjacentAt x y 0 || adjacentAt x y 1) = true
-
-/-- In the stock `Triple`, orienting single independent swaps by decreasing the word
-leaves two distinct irreducible orders after the two available swaps at 210. -/
-theorem adjacent_descent_has_two_ends :
-    AdjacentDescent w210 w120 ∧ AdjacentDescent w210 w201 ∧
-    Irreducible AdjacentDescent w120 ∧ Irreducible AdjacentDescent w201 ∧ w120 ≠ w201 :=
-  ⟨rfl, rfl, fun y => by cases y <;> decide, fun y => by cases y <;> decide, by decide⟩
-
-private def wordRow (y : Word) (a012 a021 a102 a120 a201 a210 : List Nat) : List Nat :=
-  match y with
-  | w012 => a012
-  | w021 => a021
-  | w102 => a102
-  | w120 => a120
-  | w201 => a201
-  | w210 => a210
-
-/-- The entry in row x, column y lists the independent swaps taking x to y.
-At 201 the rotation moves its 1 across 0 and 2. All five blocks lower the
-word lexicographically, including this block whose first adjacent swap raises it. -/
-def block (x y : Word) : List Nat := wordRow x
-  []                           -- 012
-  (wordRow y [1] [] [] []    []  []) -- 021 → 012
-  (wordRow y [0] [] [] []    []  []) -- 102 → 012
-  []                           -- 120
-  (wordRow y []  [] [] [1,0] []  []) -- 201 → 120
-  (wordRow y []  [] [] [0]   [1] []) -- 210 → 120 or 201
-
-abbrev Step (x y : Word) := (block x y).isEmpty = false
-
-/-- Each oriented move has a witness in the stock relation, namely its listed block
-of independent adjacent swaps inside the three positions. -/
-theorem step_rearranges {x y : Word} (h : Step x y) :
-    Rearranges Triple.joined 0 3 (pos x) (inv x) (pos y) := by
-  refine ⟨block x y, ?_, ?_, ?_⟩
-  · cases x <;> cases y <;> dsimp only [block, wordRow, EachStep] <;> decide
-  · cases x <;> cases y <;> dsimp only [block, wordRow, Commutes, Triple.joined] <;> decide
-  · intro i _ hi
-    rcases three hi with rfl | rfl | rfl <;> cases x <;> cases y <;>
-      first | rfl | exact Bool.noConfusion h
-
-private def rank : Word → Nat
-  | w012 => 0 | w021 => 1 | w102 => 2 | w120 => 3 | w201 => 4 | w210 => 5
-
-private def form (x : Word) := normalForm Triple.apart 0 3 (pos x) (inv x)
-
-private def stockEnd (x : Word) : Word :=
-  match form x 0 with
-  | 0 => if form x 1 = 1 then w012 else w021
-  | 1 => if form x 1 = 0 then w102 else w201
-  | _ + 2 => if form x 1 = 0 then w120 else w210
-
-private theorem form_at (x : Word) {i : Nat} (hi : i < 3) : form x i = pos (stockEnd x) i := by
-  rcases three hi with rfl | rfl | rfl <;> cases x <;> rfl
-
-private theorem reaches_stock_end (x : Word) : WithinClosure Step x (stockEnd x) := by
-  cases x <;> first | exact .refl _ | exact .of_rel rfl
-
-private theorem stock_end_stops (x : Word) : Irreducible Step (stockEnd x) := by
-  intro y
-  cases x <;> cases y <;> decide
-
-private theorem joins : LocallyJoinable Step := by
-  intro x y z xy xz
-  cases x <;> cases y <;> first | exact Bool.noConfusion xy | (
-    cases z <;> first | exact Bool.noConfusion xz | exact ⟨_, .refl _, .refl _⟩ |
-      exact ⟨_, .refl _, .of_rel rfl⟩ | exact ⟨_, .of_rel rfl, .refl _⟩)
-
-private theorem ends_agree_on_path {x y : Word} (path : WithinClosure Step x y) :
-    stockEnd x = stockEnd y := by
-  let choices (_ : Word) : List Word := [w012,w021,w102,w120,w201,w210]
-  have covers {a b : Word} (_ : Step a b) : b ∈ choices a := by
-    letI (v : Word) (vs : List Word) : Decidable (v ∈ vs) := decideMem v vs
-    cases b <;> decide
-  have down {a b : Word} (h : Step a b) : rank b < rank a := by
-    cases a <;> cases b <;> first | exact Bool.noConfusion h | decide
-  obtain ⟨_, _, _, unique⟩ :=
-    one_end_of_joinable_forks choices covers (terminating_of_rank rank down) joins x
-  exact (unique _ (reaches_stock_end x) (stock_end_stops x)).trans
-    (unique _ (path.trans (reaches_stock_end y)) (stock_end_stops y)).symm
-
-private def hub : Word → Word
-  | w012 | w021 | w102 => w012
-  | w120 | w201 | w210 => w210
-
-private theorem ends_agree_at_hub (x : Word) : stockEnd x = stockEnd (hub x) := by
-  have connected : WithinClosure Step x (hub x) ∨ WithinClosure Step (hub x) x := by
-    cases x <;> first | exact .inl (.refl _) | exact .inl (.of_rel rfl) | exact .inr (.of_rel rfl)
-  exact connected.elim ends_agree_on_path (fun h => (ends_agree_on_path h).symm)
-
-/-- An instance of `normalForm_agree` for all six arrangements of the stock `Triple`.
-Preserving the order of its joined pair puts the two inputs in one connected component
-of the oriented moves. Uniqueness of their irreducible end identifies the computed forms. -/
-theorem normal_forms_agree_of_orients (x y : Word) (h : Orients Triple.joined 0 3 (pos x) (pos y))
-    {i : Nat} (hi : i < 3) :
-    normalForm Triple.apart 0 3 (pos x) (inv x) i = normalForm Triple.apart 0 3 (pos y) (inv y) i := by
-  have same : hub x = hub y := by
-    cases x <;> cases y <;> first | rfl |
-      exact absurd (h 0 2 (by decide) (by decide) (by decide) (by decide) rfl (by decide)) (by decide) |
-      exact absurd (h 2 0 (by decide) (by decide) (by decide) (by decide) rfl (by decide)) (by decide)
-  have endEq := (ends_agree_at_hub x).trans ((congrArg stockEnd same).trans (ends_agree_at_hub y).symm)
-  exact (form_at x hi).trans ((congrArg (fun w => pos w i) endEq).trans (form_at y hi).symm)
-
-/-- For the six arrangements of the stock Triple, independent exchanges connect two words
-exactly when their stock normal forms agree on the three positions. -/
-theorem rearranges_iff_same_normal_form (x y : Word) :
-    Rearranges Triple.joined 0 3 (pos x) (inv x) (pos y) ↔
-      ∀ i, 0 ≤ i → i < 3 →
-        normalForm Triple.apart 0 3 (pos x) (inv x) i =
-        normalForm Triple.apart 0 3 (pos y) (inv y) i := by
-  have ri (a : Word) : Reindexes 0 3 (pos a) (inv a) := by
-    apply reindexes_of_within
-    cases a <;> dsimp only [fromIdentity, EachStep] <;> decide
-  have reaches (a : Word) : Rearranges Triple.joined 0 3 (pos a) (inv a) (pos (stockEnd a)) :=
-    reaches_stock_end a (fun w => Rearranges Triple.joined 0 3 (pos a) (inv a) (pos w))
-      (fun b c ab bc => Rearranges.trans Triple.symm (ri a) (ri b) (ri c) ab (step_rearranges bc))
-      ((rearranges_iff Triple.symm (ri a) (ri a)).mpr (Orients.refl _))
-  constructor
-  · exact fun re i _ hi => normal_forms_agree_of_orients x y (re.orients (ri x)) hi
-  · intro same
-    change ∀ i, 0 ≤ i → i < 3 → form x i = form y i at same
-    have ends : stockEnd x = stockEnd y := by
-      unfold stockEnd
-      rw [same 0 (by decide) (by decide), same 1 (by decide) (by decide)]
-    have back := Rearranges.symm Triple.symm (ri y) (ri (stockEnd y)) (reaches y)
-    exact Rearranges.trans Triple.symm (ri x) (ri (stockEnd y)) (ri y)
-      (ends ▸ reaches x) back
-
-end ThreeExchanges
 
 namespace Walls
 

@@ -65,6 +65,8 @@ Implements the lossless Level-2 native glyph-math spine connecting the 30-root D
 - **formal-reuse**: [evaluative-independence-universal](evaluative-independence-universal.md). Mirrors Firewall 2 evaluative independence in Daoli.Native.«独不推义» and «验独并锁».
 - **formal-reuse**: [premise-recognition-envelope-and-refutability](premise-recognition-envelope-and-refutability.md). Mirrors Firewall 1 finite-window non-certification in Daoli.Native.«窗验不证全».
 
+**Used by:** [daoli-grammar-substrate-and-formal-chinese-contracts](daoli-grammar-substrate-and-formal-chinese-contracts.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
