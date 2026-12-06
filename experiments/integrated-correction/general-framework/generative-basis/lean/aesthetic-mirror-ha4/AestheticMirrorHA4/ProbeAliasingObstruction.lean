@@ -7,8 +7,8 @@ import HarmonyAesthetics.SixWordBoundaryFirewall
 /-!
 # Probe Aliasing Obstruction & Cross-Origin Coverage (`ProbeAliasingObstruction`)
 
-HA4 Phase 1 (`EXACT_LEAN=0`, awaiting Phase 2 `lake build` & `#print axioms` verification).
-Zero-axiom target (`[]`, `Init`-only, zero `Mathlib`, zero `funext`) L1 module formalizing `WALL-HA3-2`:
+HA4 Phase 2 (`leanprover/lean4:v4.30.0-rc2` compiled & `collectAxioms`-verified, `-DwarningAsError=true`,
+0 warnings). Zero-axiom (`[]`, `Init`-only, zero `Mathlib`, zero `funext`) L1 module formalizing `WALL-HA3-2`:
 
 1. `aliased_probe_blind_to_uncovered_face`: when `origin : Fin P → Fin k` omits any face `j₀ : Fin k`,
    flipping `j₀` yields two profiles with identical probe list readouts and split safety
@@ -198,7 +198,7 @@ theorem mem_descIndices_of_lt : ∀ {n m : Nat}, m < n → m ∈ descIndices n
     | inr hGe =>
       have hEq : m = n := Nat.le_antisymm (Nat.le_of_lt_succ h) hGe
       subst hEq
-      exact .head (descIndices n)
+      exact .head _
 
 theorem descIndices_pairwise_ne : ∀ n : Nat, List.Pairwise (· ≠ ·) (descIndices n)
   | 0 => .nil
@@ -249,6 +249,13 @@ theorem mem_filterNatList {p : Nat → Bool} :
       | true => exact .tail x (mem_filterNatList hTail hPz)
       | false => exact mem_filterNatList hTail hPz
 
+/-- Structural `Init` boolean equality on `Nat` (`0`-axiom). -/
+def natEqb : Nat → Nat → Bool
+  | 0, 0 => true
+  | 0, _ + 1 => false
+  | _ + 1, 0 => false
+  | a + 1, b + 1 => natEqb a b
+
 theorem natEqb_iff : ∀ a b : Nat, natEqb a b = true ↔ a = b
   | 0, 0 => ⟨fun _ => rfl, fun _ => rfl⟩
   | 0, _ + 1 => ⟨fun h => Bool.noConfusion h, fun h => Nat.noConfusion h⟩
@@ -263,14 +270,14 @@ theorem pairwise_sublist_nat_length_le :
   | [], _, _, _ => Nat.zero_le _
   | y :: rest, xs, hSub, .cons hNotIn hRestPair => by
     have hy : y ∈ xs := hSub y (.head rest)
-    let pred : Nat → Bool := fun z => !(natEqb y z)
+    let pred : Nat → Bool := fun z => Bool.not (natEqb y z)
     let xs' := filterNatList pred xs
     have hRestSub : ∀ z, z ∈ rest → z ∈ xs' := by
       intro z hz
       have hInXs : z ∈ xs := hSub z (.tail y hz)
       have hNe : y ≠ z := hNotIn z hz
       have hBool : pred z = true := by
-        show !(natEqb y z) = true
+        show Bool.not (natEqb y z) = true
         cases hEqB : natEqb y z with
         | false => rfl
         | true => exact absurd ((natEqb_iff y z).mp hEqB) hNe
@@ -288,7 +295,7 @@ theorem pairwise_sublist_nat_length_le :
           | head =>
             have hEqTrue : natEqb y y = true := (natEqb_iff y y).mpr rfl
             have hPredY : pred y = false := by
-              show !(natEqb y y) = false
+              show Bool.not (natEqb y y) = false
               rw [hEqTrue]
               rfl
             rw [hPredY]
@@ -330,17 +337,19 @@ theorem findOriginHit_some {P k : Nat} (origin : Fin P → Fin k) (j : Fin k) :
     ∀ (n : Nat) (i : Fin P), findOriginHit origin j n = some i → origin i = j
   | 0, _, h => by cases h
   | n + 1, i, h => by
-    unfold findOriginHit at h
+    revert h
+    unfold findOriginHit
     cases Nat.decLt n P with
-    | isFalse _ => exact findOriginHit_some origin j n i h
+    | isFalse _ =>
+      intro h
+      exact findOriginHit_some origin j n i h
     | isTrue hN =>
-      dsimp only at h
       cases hEq : natEqb (probeOriginVal origin n) j.val with
       | false =>
-        rw [hEq] at h
+        intro h
         exact findOriginHit_some origin j n i h
       | true =>
-        rw [hEq] at h
+        intro h
         injection h with hi
         have hVal : probeOriginVal origin n = j.val := (natEqb_iff _ _).mp hEq
         have hFinVal : (origin ⟨n, hN⟩).val = j.val := (probeOriginVal_eq origin hN).symm.trans hVal
@@ -351,21 +360,22 @@ theorem findOriginHit_none_lt {P k : Nat} (origin : Fin P → Fin k) (j : Fin k)
     ∀ (n : Nat), findOriginHit origin j n = none → ∀ i : Fin P, i.val < n → origin i ≠ j
   | 0, _, _, hLt => absurd hLt (Nat.not_lt_zero _)
   | n + 1, hNone, i, hLt => by
-    unfold findOriginHit at hNone
+    revert hNone
+    unfold findOriginHit
     cases Nat.decLt n P with
     | isFalse hNotP =>
+      intro hNone
       have hPLe : P ≤ n := match Nat.lt_or_ge n P with
         | .inl hL => absurd hL hNotP
         | .inr hG => hG
       exact findOriginHit_none_lt origin j n hNone i (Nat.lt_of_lt_of_le i.isLt hPLe)
     | isTrue hN =>
-      dsimp only at hNone
       cases hEq : natEqb (probeOriginVal origin n) j.val with
       | true =>
-        rw [hEq] at hNone
+        intro hNone
         cases hNone
       | false =>
-        rw [hEq] at hNone
+        intro hNone
         cases Nat.lt_or_ge i.val n with
         | inl hSub => exact findOriginHit_none_lt origin j n hNone i hSub
         | inr hGe =>
@@ -406,19 +416,25 @@ theorem findUncoveredOrigin_some {P k : Nat} (origin : Fin P → Fin k) :
     ∀ (n : Nat) (j₀ : Fin k), findUncoveredOrigin origin n = some j₀ → UncoveredOrigin origin j₀
   | 0, _, h => by cases h
   | n + 1, j₀, h => by
-    unfold findUncoveredOrigin at h
+    revert h
+    unfold findUncoveredOrigin
     cases Nat.decLt n k with
-    | isFalse _ => exact findUncoveredOrigin_some origin n j₀ h
+    | isFalse _ =>
+      dsimp only
+      intro h
+      exact findUncoveredOrigin_some origin n j₀ h
     | isTrue hN =>
-      dsimp only at h
+      dsimp only
       cases hHit : findOriginHit origin ⟨n, hN⟩ P with
       | none =>
-        rw [hHit] at h
+        dsimp only
+        intro h
         injection h with hj
         rw [← hj]
         exact findOriginHit_none_all origin ⟨n, hN⟩ hHit
       | some _ =>
-        rw [hHit] at h
+        dsimp only
+        intro h
         exact findUncoveredOrigin_some origin n j₀ h
 
 theorem findUncoveredOrigin_none {P k : Nat} (origin : Fin P → Fin k) :
@@ -426,22 +442,27 @@ theorem findUncoveredOrigin_none {P k : Nat} (origin : Fin P → Fin k) :
       ∀ j : Fin k, j.val < n → ∃ i : Fin P, origin i = j
   | 0, _, j, hj => absurd hj (Nat.not_lt_zero _)
   | n + 1, hNone, j, hj => by
-    unfold findUncoveredOrigin at hNone
+    revert hNone
+    unfold findUncoveredOrigin
     cases Nat.decLt n k with
     | isFalse hNotK =>
+      dsimp only
+      intro hNone
       cases Nat.lt_or_ge j.val n with
       | inl hSub => exact findUncoveredOrigin_none origin n hNone j hSub
       | inr hGe =>
         have hVal : j.val = n := Nat.le_antisymm (Nat.le_of_lt_succ hj) hGe
         exact absurd (hVal ▸ j.isLt) hNotK
     | isTrue hN =>
-      dsimp only at hNone
+      dsimp only
       cases hHit : findOriginHit origin ⟨n, hN⟩ P with
       | none =>
-        rw [hHit] at hNone
+        dsimp only
+        intro hNone
         cases hNone
       | some i =>
-        rw [hHit] at hNone
+        dsimp only
+        intro hNone
         cases Nat.lt_or_ge j.val n with
         | inl hSub => exact findUncoveredOrigin_none origin n hNone j hSub
         | inr hGe =>

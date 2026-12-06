@@ -4,8 +4,8 @@ import AestheticMirrorDeepening.AbelianGroupHolonomy
 /-!
 # Multi-Cycle Graph `ℤ/mℤ` Holonomy Conservation & Additive Frustration (`MultiCycleGraphFrustration`)
 
-HA4 Phase 1 (`EXACT_LEAN=0`, awaiting Phase 2 `lake build` & `#print axioms` verification).
-Zero-axiom target (`[]`, `Init`-only, zero `Mathlib`) L1 module generalizing
+HA4 Phase 2 (`leanprover/lean4:v4.30.0-rc2` compiled & `collectAxioms`-verified, `-DwarningAsError=true`,
+0 warnings). Zero-axiom (`[]`, `Init`-only, zero `Mathlib`) L1 module generalizing
 `AestheticMirrorDeepening.AbelianGroupHolonomy` from single cycles to multi-cycle edge partitions:
 
 1. `local_gauge_shift_preserves_cycle_residual_mod`: for any closed cycle `c : ClosedCycleSpec`,
@@ -36,6 +36,7 @@ namespace AestheticMirrorHA4
 
 open Becoming
 open Becoming.CoreHelpers
+open AestheticCognitionMirror
 open AestheticMirrorDeepening
 
 /-! ## §1. Graph Edges, Closed Walks & Local Gauge Shifts -/
@@ -92,7 +93,9 @@ def cycleMismatchSumZ (m : Nat) (p : Nat → Nat) (c : ClosedCycleSpec) : Nat :=
 
 /-- Single-vertex gauge shift replacing potential value at `w` with `newVal`. -/
 def vertexGaugeShift (p : Nat → Nat) (w newVal v : Nat) : Nat :=
-  if natEqb v w then newVal else p v
+  match Nat.beq v w with
+  | true => newVal
+  | false => p v
 
 theorem graphTotalResidualZ_cycleEdgeList_eq (m : Nat) (p : Nat → Nat) (c : ClosedCycleSpec) :
     ∀ n : Nat,
@@ -174,7 +177,7 @@ theorem cycle_frustrated_at_least_one_mismatch {m : Nat} (hm : 2 ≤ m)
               have hEq := hP.1
               rw [hR] at hEq
               exact hEq
-            exact absurd hOne Nat.one_ne_zero
+            exact Nat.noConfusion hOne
         show graphEdgeResidualZ m p e + graphTotalResidualZ m p rest = 0
         rw [hResE, ih hP.2]
     have hRes0 : cycleResidualSumZ m p c = 0 := aux (cycleEdgeList c) hMis
@@ -238,7 +241,8 @@ def decompositionOfExactPack (cs : List ClosedCycleSpec) :
     DisjointCycleDecomposition (packDisjointCycles cs) cs where
   slackEdges := []
   permWitness := fun m p =>
-    ⟨by rw [List.append_nil], by rw [List.append_nil]⟩
+    ⟨(graphTotalMismatchZ_append m p (packDisjointCycles cs) []).trans (Nat.add_zero _),
+     (graphTotalResidualZ_append m p (packDisjointCycles cs) []).trans (Nat.add_zero _)⟩
 
 theorem sumCycle_le_decomposition (m : Nat) (p : Nat → Nat)
     (G : List GraphEdge) (cs : List ClosedCycleSpec)
@@ -400,10 +404,10 @@ theorem shared_edge_frustration_absorption_witness :
     have hFrust : ∀ c, c ∈ [thetaSharedCycle1, thetaSharedCycle2] → cycleHolonomyZ 3 c ≠ 0 := by
       intro c hc
       cases hc with
-      | head => exact Nat.one_ne_zero
+      | head => exact fun h => Nat.noConfusion h
       | tail _ hc2 =>
         cases hc2 with
-        | head => exact Nat.one_ne_zero
+        | head => exact fun h => Nat.noConfusion h
         | tail _ hNil => cases hNil
     exact (disjoint_frustrated_cycles_additive_unmet_lower_bound (m := 3) (Nat.le_succ 2)
       (packDisjointCycles [thetaSharedCycle1, thetaSharedCycle2])

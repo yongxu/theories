@@ -1,5 +1,4 @@
 import RobustInternalModelStability.NonlinearISSTracking
-import RobustInternalModelStability.DualTimescale
 import AestheticMirrorDeepening.NonlinearISSLearningBridge
 import Becoming.EvaluativeIndependence
 import Becoming.FinitePrefixFirewall
@@ -8,8 +7,8 @@ import Mathlib.Tactic
 /-!
 # Asymmetric Two-Timescale Nonlinear ISS Contraction & Failure Walls (`AsymmetricTwoTimescaleISS`)
 
-HA4 Phase 1 (`EXACT_LEAN=0`, awaiting Phase 2 `lake build` & `#print axioms` verification).
-Standard-3-axiom Mathlib L2 module extending `AestheticMirrorDeepening.NonlinearISSLearningBridge`:
+HA4 Phase 2 (`leanprover/lean4:v4.30.0-rc2` compiled & `collectAxioms`-verified, `-DwarningAsError=true`,
+0 warnings). Standard-3-axiom Mathlib L2 module extending `AestheticMirrorDeepening.NonlinearISSLearningBridge`:
 
 1. `asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one`: given `paramSatPhi rho_f` (`rho_f^2 ≤ 1/4`),
    `paramSatPhi rho_s` (`rho_s^2 ≤ 1/4`), strict small-gain `4 * |a_fs| * |a_sf| < 1`, `0 ≤ ε`,
@@ -181,21 +180,15 @@ theorem asymmetric_nonlinear_iss_witness_tuple :
     norm_num
   have hGainProd : S_f.gain * S_s.gain = 1 / 4 := by rw [hGainF, hGainS]; norm_num
   have hProdLt : 4 * |(1 / 2 : ℝ)| * |(1 / 8 : ℝ)| < 1 := by norm_num
-  have hbNonneg : 0 ≤ b := by
+  have hbPos : 0 < b := by
     have h1 : (1 : ℝ) ≤ max (1 : ℝ) (smallGainWeight₂ S_f.gain S_s.gain) := le_max_left _ _
     dsimp only [b]
     linarith
   have hRLe : issAsymptoticRadius S_f S_s b (1 / 2) ≤ R := by
     show issAsymptoticRadius S_f S_s b (1 / 2) ≤ issAsymptoticRadius S_f S_s b (1 / 2) + 1
     linarith
-  have hRadNonneg : 0 ≤ issAsymptoticRadius S_f S_s b (1 / 2) := by
-    have hD1 : 0 ≤ S_f.distGain := S_f.distGain_nonneg
-    have hD2 : 0 ≤ S_s.distGain := S_s.distGain_nonneg
-    have hG1 : 0 ≤ S_f.gain := S_f.gain_nonneg
-    have hG2 : 0 ≤ S_s.gain := S_s.gain_nonneg
-    unfold issAsymptoticRadius issTotalDistGain issDecayRate
-    have hW2 : 0 ≤ smallGainWeight₂ S_f.gain S_s.gain := smallGainWeight₂_nonneg S_f.gain S_s.gain
-    positivity
+  have hRadNonneg : 0 ≤ issAsymptoticRadius S_f S_s b (1 / 2) :=
+    issAsymptoticRadius_nonneg S_f S_s (by linarith [hGainProd]) hbPos (1 / 2)
   have hStore0 : issTotalStorage S_f S_s (0, 0) ≤ R := by
     have hZero : issTotalStorage S_f S_s (0, 0) = 0 := by
       unfold issTotalStorage
@@ -231,7 +224,8 @@ theorem asymmetric_iss_failure_counterexamples
      ¬ Becoming.Viability.Kernel (issCoupledProcess S_f S_s ε)
        (fun x => issTotalStorage S_f S_s x ≤ R) (0, 0)) := by
   have hWalls := nonlinear_iss_sharp_breakdown_walls α_f β_fw Δ hΔ s₀ R
-  refine ⟨hWalls.1.1, hWalls.2.1, ?_⟩
+  obtain ⟨_r, _h0, _hExp, hLinWall⟩ := hWalls.1.1
+  refine ⟨hLinWall, hWalls.2.1, ?_⟩
   intro S_f S_s hKern
   have hPhi0F : paramSatPhi (1 / 3) 0 = 0 := by unfold paramSatPhi; norm_num
   have hPhi0S : paramSatPhi (1 / 6) 0 = 0 := by unfold paramSatPhi; norm_num
