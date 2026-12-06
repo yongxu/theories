@@ -60,7 +60,7 @@ SCOPE = (
     "groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate "
     "truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and "
     "signaling_dynamics_eval_indep); "
-    "(10) WorldModelLanguage.KernelFolding (17 explicit proof-term folds onto Becoming.Kernel.*, "
+    "(10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, "
     "Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, "
     "and Becoming.MultiScaleViability). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure spaces, "

@@ -53,9 +53,9 @@ instances of `Becoming.Kernel.*`, `Becoming.EvaluativeIndependence`, and `Becomi
    Recovers encoder collision on finite macro dictionaries via
    `Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list` /
    `Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded`.
-7. **WM8 Deep-Formal-Frontier Folds (`wml_kernel_rrm_reflexive_fold`, `wml_kernel_dissipative_coadapt_fold`,
-   `wml_kernel_attn_rank_collapse_fold`, `wml_kernel_wm8_prefix_undecided_fold`,
-   `wml_kernel_wm8_eval_indep_fold`):**
+7. **WM8 Deep-Formal-Frontier Folds (`wml_kernel_rrm_reflexive_fold`, `wml_kernel_coupled_reflexive_fold`,
+   `wml_kernel_dissipative_coadapt_fold`, `wml_kernel_attn_rank_collapse_fold`,
+   `wml_kernel_wm8_prefix_undecided_fold`, `wml_kernel_wm8_eval_indep_fold`):**
    Folds `PerformativeCoadaptation`, `AttentionRoutingICL`, and `IncentiveGroundedSignaling`
    onto `Becoming.ReflexivePrediction`, `Becoming.Kernel.DissipativeOpen`,
    `Becoming.Kernel.Modal.agree_refutes_closed_cert`, `Becoming.FinitePrefixFirewall`, and
@@ -353,27 +353,32 @@ theorem wml_kernel_counting_collision_fold (M : Nat) (enc : Nat → Nat)
 /-! ## 7. WM8 Deep-Formal-Frontier Folds (`ReflexivePrediction`, `DissipativeOpen`, `Modal`, `FinitePrefixFirewall`, `ParamIndep`) -/
 
 /-- **Mother-Theorem Fold 7a (`wml_kernel_rrm_reflexive_fold`):**
-Folds both single-agent contractive RRM and multi-agent grounded-damped performative co-adaptation
-directly onto `Becoming.ReflexivePrediction.Right` and finite-step `Becoming.Law.orbit` landing. -/
+Folds single-agent contractive RRM directly onto `Becoming.ReflexivePrediction.Right` and
+finite-step `Becoming.Law.orbit` landing. -/
 theorem wml_kernel_rrm_reflexive_fold
     (p : WorldModelLanguage.PerformativeCoadaptation.RrmParams) (hC : p.IsContractive)
     (r : Nat → Nat) (hLip : WorldModelLanguage.PerformativeCoadaptation.RrmLipschitz p r)
-    {thetaPS : Nat} (hPS : _root_.Becoming.ReflexivePrediction.Right r thetaPS) (theta0 : Nat)
+    {thetaPS : Nat} (hPS : _root_.Becoming.ReflexivePrediction.Right r thetaPS) (theta0 : Nat) :
+    (∀ q, _root_.Becoming.ReflexivePrediction.Right r q → q = thetaPS) ∧
+    (∀ t : Nat, WorldModelLanguage.MetaPolarity.distNat theta0 thetaPS ≤ t →
+      _root_.Becoming.Law.orbit r theta0 t = thetaPS) :=
+  WorldModelLanguage.PerformativeCoadaptation.rrm_contraction_converges_to_ps p hC r hLip hPS theta0
+
+/-- **Mother-Theorem Fold 7b (`wml_kernel_coupled_reflexive_fold`):**
+Folds multi-agent grounded-damped performative co-adaptation directly onto
+`Becoming.ReflexivePrediction.Right` and finite-step `Becoming.Law.orbit` landing. -/
+theorem wml_kernel_coupled_reflexive_fold
     (cp : WorldModelLanguage.PerformativeCoadaptation.CoupledParams) (wA wB : Nat)
     (hDomA : cp.epsAA + cp.epsAB < cp.gammaA + wA)
     (hDomB : cp.epsBB + cp.epsBA < cp.gammaB + wB) :
-    ((∀ q, _root_.Becoming.ReflexivePrediction.Right r q → q = thetaPS) ∧
-      (∀ t : Nat, WorldModelLanguage.MetaPolarity.distNat theta0 thetaPS ≤ t →
-        _root_.Becoming.Law.orbit r theta0 t = thetaPS)) ∧
-    (_root_.Becoming.ReflexivePrediction.Right
+    _root_.Becoming.ReflexivePrediction.Right
         (WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep cp wA wB) (0, 0) ∧
-      (∀ a0 b0 t : Nat, WorldModelLanguage.PerformativeCoadaptation.natMax a0 b0 ≤ t →
-        _root_.Becoming.Law.orbit
-          (WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep cp wA wB) (a0, b0) t =
-          (0, 0))) :=
-  ⟨WorldModelLanguage.PerformativeCoadaptation.rrm_contraction_converges_to_ps p hC r hLip hPS theta0,
-   WorldModelLanguage.PerformativeCoadaptation.grounded_residual_damping_restores_joint_stability
-     cp wA wB hDomA hDomB⟩
+    (∀ a0 b0 t : Nat, WorldModelLanguage.PerformativeCoadaptation.natMax a0 b0 ≤ t →
+      _root_.Becoming.Law.orbit
+        (WorldModelLanguage.PerformativeCoadaptation.anchoredCoupledStep cp wA wB) (a0, b0) t =
+        (0, 0)) :=
+  WorldModelLanguage.PerformativeCoadaptation.grounded_residual_damping_restores_joint_stability
+    cp wA wB hDomA hDomB
 
 /-- **Mother-Theorem Fold 7b (`wml_kernel_dissipative_coadapt_fold`):**
 Joins optimal performative co-adaptation and co-fate truthful warning directly inside

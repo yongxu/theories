@@ -92,8 +92,9 @@ constructive formalization of the `World ↔ Neural ↔ Language` map across ten
   `wml_kernel_eval_indep_fold`, `wml_kernel_loop_eval_fold`, `wml_kernel_colanguage_eval_fold`,
   `wml_kernel_lax_viability_fold`, `wml_kernel_three_layer_lax_fold`,
   `wml_kernel_counting_collision_fold`, `wml_kernel_rrm_reflexive_fold`,
-  `wml_kernel_dissipative_coadapt_fold`, `wml_kernel_attn_rank_collapse_fold`,
-  `wml_kernel_wm8_prefix_undecided_fold`, `wml_kernel_wm8_eval_indep_fold`).
+  `wml_kernel_coupled_reflexive_fold`, `wml_kernel_dissipative_coadapt_fold`,
+  `wml_kernel_attn_rank_collapse_fold`, `wml_kernel_wm8_prefix_undecided_fold`,
+  `wml_kernel_wm8_eval_indep_fold`).
 
 Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-
 dimensional activation embeddings, empirical SGD/RLHF training trajectories or transformer grokking

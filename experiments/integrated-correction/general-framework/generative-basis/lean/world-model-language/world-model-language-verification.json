@@ -1,12 +1,12 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_world_model_language.py": "a6009191bf147980f9879547a67c362e04fe1dbb0b2aaece00e4f64d09c5d7e8",
+    "check_world_model_language.py": "b3509eb57517eb27e7ff528971b0c48e8fe87fe41e3b222127cd2af658ffb264",
     "test_world_model_language_tampers.py": "231c7f8c0d1a7fdd19ad5570256e17b9ded26dc79014e76f8f6f56895d0785fd"
   },
   "counts": {
     "def": 284,
-    "theorem": 562,
+    "theorem": 563,
     "type": 49
   },
   "modules": {
@@ -3515,6 +3515,10 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "WorldModelLanguage.KernelFolding.wml_kernel_coupled_reflexive_fold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "WorldModelLanguage.KernelFolding.wml_kernel_dissipative_coadapt_fold": {
           "axioms": [],
           "kind": "theorem"
@@ -3533,7 +3537,7 @@
         }
       },
       "authored_def_count": 1,
-      "authored_theorem_count": 18,
+      "authored_theorem_count": 19,
       "authored_type_count": 0,
       "file": "world-model-language/WorldModelLanguage/KernelFolding.lean",
       "header_imports": [
@@ -3554,7 +3558,7 @@
         "WorldModelLanguage.AttentionRoutingICL",
         "WorldModelLanguage.IncentiveGroundedSignaling"
       ],
-      "sha256": "9893b9065471e90b3089fc33a6fa182130612b0eb2eee22c23de1b37fdf500c4",
+      "sha256": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
       "union_axioms": []
     },
     "WorldModelLanguage": {
@@ -3575,14 +3579,14 @@
         "WorldModelLanguage.IncentiveGroundedSignaling",
         "WorldModelLanguage.KernelFolding"
       ],
-      "sha256": "0565ef8390caa4c055c0e1edefc506616fddb400e196af0b0bf5be2468ea6b73",
+      "sha256": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277",
       "union_axioms": []
     }
   },
   "package": "WorldModelLanguage",
   "row": "WM1-WM2-WM6-WM8",
   "schema_version": 3,
-  "scope": "WorldModelLanguage (Rows WM1-WM2-WM6-WM8, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): formalizes the World <-> Neural <-> Language map across ten authored modules plus root barrel: (1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, plus finite-prefix and ParamIndep evaluative boundaries); (2) WorldModelLanguage.NeuralToLanguage (superposition-to-symbol condensation over coherent Int dictionaries via coherent_sparse_recovers_masks and symbol_condense_exact_iff_fiberClosed, intersubjective symbol alignment, M > d aliasing FiberSplit witness, dual-timescale concept birth vs reserve over-fragmentation wall, plus boundary preservation); (3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries); (4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries); (5) WorldModelLanguage.NonlinearDecomposition (EX7_H3 degree-<=2 Walsh zero correlation on parity3, parity3_degree2_refutes_closed_cert, O(log k) X-meta ParityTree decomposition, and 3-regime discrete grokking phase transition); (6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with tight_compression_slack_witness); (7) WorldModelLanguage.PerformativeCoadaptation (discrete RRM contraction vs oscillation via rrm_contraction_converges_to_ps / rrm_supercritical_oscillates, performative stability vs optimality substrate drain perf_stable_zero_emp_risk_drains_substrate, coupled multi-agent instability and grounded residual damping rescue, plus performative_prefix_undecided and performative_dynamics_eval_indep); (8) WorldModelLanguage.AttentionRoutingICL (discrete simplex self-attention Dobrushin spread contraction & iterated_pure_attention_rank_collapse -> rank_collapse_induces_closed_blindness, residual pass-through anti-collapse, ICL context dilution & zero-weight hijack vs grounded_hard_routing_rescues_icl, plus icl_finite_context_undecided and attention_icl_eval_indep); (9) WorldModelLanguage.IncentiveGroundedSignaling (Spence single-crossing separation spence_separating_iff vs uniform_burden_refutes_separation, universal finite-list groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and signaling_dynamics_eval_indep); (10) WorldModelLanguage.KernelFolding (17 explicit proof-term folds onto Becoming.Kernel.*, Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability). Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop certification from finite logs, and derivation of normative commitments from dynamical laws.",
+  "scope": "WorldModelLanguage (Rows WM1-WM2-WM6-WM8, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): formalizes the World <-> Neural <-> Language map across ten authored modules plus root barrel: (1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, plus finite-prefix and ParamIndep evaluative boundaries); (2) WorldModelLanguage.NeuralToLanguage (superposition-to-symbol condensation over coherent Int dictionaries via coherent_sparse_recovers_masks and symbol_condense_exact_iff_fiberClosed, intersubjective symbol alignment, M > d aliasing FiberSplit witness, dual-timescale concept birth vs reserve over-fragmentation wall, plus boundary preservation); (3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries); (4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries); (5) WorldModelLanguage.NonlinearDecomposition (EX7_H3 degree-<=2 Walsh zero correlation on parity3, parity3_degree2_refutes_closed_cert, O(log k) X-meta ParityTree decomposition, and 3-regime discrete grokking phase transition); (6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with tight_compression_slack_witness); (7) WorldModelLanguage.PerformativeCoadaptation (discrete RRM contraction vs oscillation via rrm_contraction_converges_to_ps / rrm_supercritical_oscillates, performative stability vs optimality substrate drain perf_stable_zero_emp_risk_drains_substrate, coupled multi-agent instability and grounded residual damping rescue, plus performative_prefix_undecided and performative_dynamics_eval_indep); (8) WorldModelLanguage.AttentionRoutingICL (discrete simplex self-attention Dobrushin spread contraction & iterated_pure_attention_rank_collapse -> rank_collapse_induces_closed_blindness, residual pass-through anti-collapse, ICL context dilution & zero-weight hijack vs grounded_hard_routing_rescues_icl, plus icl_finite_context_undecided and attention_icl_eval_indep); (9) WorldModelLanguage.IncentiveGroundedSignaling (Spence single-crossing separation spence_separating_iff vs uniform_burden_refutes_separation, universal finite-list groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and signaling_dynamics_eval_indep); (10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability). Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop certification from finite logs, and derivation of normative commitments from dynamical laws.",
   "source_paths": {
     "WorldModelLanguage.MetaPolarity": "world-model-language/WorldModelLanguage/MetaPolarity.lean",
     "WorldModelLanguage.NeuralToLanguage": "world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -3606,8 +3610,8 @@
     "WorldModelLanguage.PerformativeCoadaptation": "505a6de1b7b7e751d01e531d14d4843a60a69e02f63d26268c26acc6edddd0f0",
     "WorldModelLanguage.AttentionRoutingICL": "695ac343bbe80e9873245cd9527b1924b4143817cadd01fa222d83b31b99af22",
     "WorldModelLanguage.IncentiveGroundedSignaling": "d24f8c0a45b3c7b736f47fee372d2921563046511c413dac44ff000d8a2515d1",
-    "WorldModelLanguage.KernelFolding": "9893b9065471e90b3089fc33a6fa182130612b0eb2eee22c23de1b37fdf500c4",
-    "WorldModelLanguage": "0565ef8390caa4c055c0e1edefc506616fddb400e196af0b0bf5be2468ea6b73"
+    "WorldModelLanguage.KernelFolding": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
+    "WorldModelLanguage": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -3628,7 +3632,7 @@
     "tamper_signaling_broken_proof_rejected": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T231722.313714Z",
+  "utc": "20261206T232412.851963Z",
   "zero_axiom_modules": [
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",
