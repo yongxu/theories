@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 60–79 分钟读完。*
+*约 61–80 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 83 项，未通过的在前（全部 136 项中：「未通过」12，「有通过，有未通过」42，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」17，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 84 项，未通过的在前（全部 137 项中：「未通过」12，「有通过，有未通过」43，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」17，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 100 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 101 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 24 | · | · | 2 | 1 | 13 | 2 | 7 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 25 | · | · | 2 | 1 | 13 | 2 | 7 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -96,6 +96,7 @@
 | [**SF2 (v1.0.0)**](experiments/symbolic-flow-lab/RESULTS.md) Symbolic flow and live duality stress lab, first frozen protocol (v1.0.0)（英文） | — | 2026-12-03 | 2026-12-03 | Synthetic multi-agent benchmark: 4 architectures × 7 regimes × 40 held-out seeds plus 3 clean counterfactuals, 1,240 episodes. Three of seven frozen criteria were met (R1 and R2 passed; the R7 trust-trap wall held). Four were not: R3 (survival gap 0.50) and R4 (0.425) failed, and walls R5 and R6 were WALL_PREDICTION_FAILED, with clean counterfactuals surviving only 0.375 and 0.475. The arms used separate random streams, not shared ones, and referees later found the symbol signal carried zero context information.（英文） |
 | [**SF2 (v2.0.0)**](experiments/symbolic-flow-lab/RESULTS.md) Symbolic flow and live duality stress lab, second frozen protocol (v2.0.0)（英文） | — | 2026-12-03 | 2026-12-03 | Re-frozen after v1 on the same seeds 7001–7040, 1,240 episodes. Five of seven criteria were met (R1–R4 passed; R7 held). The R5 and R6 walls missed: R5 collapsed only 1/40 and R6 0.30, against a 0.70 bar. Round-1 referees (both REVISE) then found a double-negation bug that gave the symbol signal zero context information, R4 rejection rates hard-coded to 1.0, a direct read of the hidden context, and no shared random numbers. The page notes that v2 also changed a cue branch affecting both R3 and R4.（英文） |
 | [**SF2 (v3.0.0)**](experiments/symbolic-flow-lab/RESULTS.md) Symbolic flow and live duality stress lab, third frozen protocol (v3.0.0, superseded)（英文） | — | 2026-12-03 | 2026-12-03 | Fresh seeds 8001–8040, shared random numbers, the cue bug fixed, 1,240 episodes: all 7 frozen criteria met, including all three walls. The bridge from those verdicts to the claim did not hold: round-2 referees (both REVISE) found that the R4 separation was not caused by the proxy, since with proxy weight set to 0 the hijacked arm still rejected every hint and collapsed 40/40. They also found 6,537 of 10,202 corrective hints uncounted, the shared scoring module missing from the freeze hashes, and the damping parameter making no difference across 280/280 runs. v4 superseded it.（英文） |
+| [**endogenous-order-escape-g1-g2**](experiments/endogenous-order-escape-lab/RESULTS.md) Bare-dynamics emergence of VetoGuardedOrder & WALL_IT12_1 escapes (G1-G2)（英文） | — | 2026-12-07 | 2026-12-07 | Held-out pure-stdlib CPU simulation (N=50 unseen seeds 70001..70050, 10 arms, 500 trajectories) testing bare absorbing-ruin VetoGuardedOrder genesis (G1) and three non-circular escapes from WALL_IT12_1 (G2): H1 and H3 SUPPORTED (all 6 contrasts 50-0, p=2^-50 < 0.0125); H2 (finite-horizon multiplicative ruin blocks delayed ruin past H=4, 50/50 collapses) and H4 (reciprocal shock insurance survives 100%-correlated simultaneous outages, 50/50 collapses) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, and NEVER_CERTIFIED_BY_FINITE_LOGS.（英文） |
 
 ## 评分之前被拒绝
 

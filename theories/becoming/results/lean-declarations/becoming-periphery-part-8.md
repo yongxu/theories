@@ -3510,7 +3510,7 @@ Definitions and types:
 <details>
 <summary>ScopeOrderFourWallFold.lean — 65 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean) · [Theory](../../topics/ITEM12-AND-CRUX-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean`
 

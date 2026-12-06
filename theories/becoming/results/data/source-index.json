@@ -7911,6 +7911,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
@@ -8026,6 +8027,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
@@ -13974,6 +13976,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
@@ -14040,6 +14043,7 @@
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md",
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
@@ -14196,6 +14200,36 @@
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/INTERCONNECTED-BECOMING.md"
+      ]
+    },
+    "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md": {
+      "title": "Item 12 & The Crux (`07 §4.7`): Endogenous Order, Scope Boundaries, & Bare-Dynamics Genesis (`PV1 → IT12 → OC1 → ISW1 → UF1 → EVCG1`)",
+      "local_links": [
+        "OPEN-QUESTIONS.md",
+        "experiments/endogenous-order-escape-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
+      ]
+    },
+    "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md": {
+      "title": "Item 12 与 The Crux（`07 §4.7`）突破总览：自关切次序的纯动力学涌现与边界定性（`PV1 → IT12 → OC1 → ISW1 → UF1 → EVCG1`）",
+      "local_links": [
+        "OPEN-QUESTIONS.md",
+        "experiments/endogenous-order-escape-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
       ]
     },
     "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md": {

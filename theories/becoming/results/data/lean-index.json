@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3121,
-    "distinct_byte_contents": 2741,
+    "lean_paths": 3125,
+    "distinct_byte_contents": 2745,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1927
+      "working-source": 1931
     },
-    "working_named_theorem_lemma_occurrences": 54606,
-    "working_explicit_named_declaration_occurrences": 85013,
+    "working_named_theorem_lemma_occurrences": 54645,
+    "working_explicit_named_declaration_occurrences": 85082,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 649,
+      "becoming-periphery": 653,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -22104,6 +22104,45 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape.lean",
+      "sha256": "59504deaf5a4578a9792a6a26e1460c1ef67a59c3654014fcfb2f0db958a7b85",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/EmergentVetoGenesis.lean",
+      "sha256": "eac119e569dbd7eded515bd8a156854ff096830eafa79fe499ea8578445320fe",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
+      "sha256": "9c2164145fbd68b30bd191faa841c9b446a90728f740e2af4cc89a9a2b8e447d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
+      "sha256": "86a3da2b7180a6fe52ffe9210ca5894def75b3bd2bd02573ab689518bee25116",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification.lean",
       "sha256": "d5e1500622af3321a3be8fef0ef538ce8b9a456801e21e104c5b7b2b2e7db04b",
       "role": "working-source",
@@ -23958,7 +23997,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24016,7 +24058,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25764,7 +25809,9 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md",
       "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -26350,7 +26397,9 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
       "direct_documentation_links_from": [
-        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -28490,7 +28539,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -310728,6 +310780,25 @@
       },
       "print_axioms_commands": 16
     },
+    "59504deaf5a4578a9792a6a26e1460c1ef67a59c3654014fcfb2f0db958a7b85": {
+      "byte_size": 2268,
+      "line_count": 32,
+      "imports": [
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.WallTrapEscapeDynamics",
+        "EndogenousOrderEscape.UnifiedGenesisBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5964034664c857df0f2dcbd467c25da856fabefcb68c2c6eabd1611e1e000fe0": {
       "byte_size": 52487,
       "line_count": 924,
@@ -460153,6 +460224,235 @@
       },
       "print_axioms_commands": 12
     },
+    "86a3da2b7180a6fe52ffe9210ca5894def75b3bd2bd02573ab689518bee25116": {
+      "byte_size": 15037,
+      "line_count": 299,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TrapParams",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_add_cancel_pure",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_lt_sub_of_cross",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_lt_sub_of_cross",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_false_of_not_le",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "keepRes1",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes1",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "severRes1",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes1",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "keepRes2",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes2",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "severRes2",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes2",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "sever_le_sustain",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.sever_le_sustain",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "myopic_wall_trap_holds",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "horizon_extension_escapes_wall_trap",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "insufficient_headroom_forces_wall",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "keepResPipelined1",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepResPipelined1",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "pipelined_reflux_flips_myopic_choice",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "cold_start_myopic_still_blocked",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "postShockSevered",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockSevered",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "postShockCoupled",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockCoupled",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_add_le_add_right_pure",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "pred_le_pure",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_self_pure",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_sub_left_pure",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "local_feeder_shock_eliminates_wall_builder",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "correlated_global_shock_defeats_insurance",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "concreteEscapeModel",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.concreteEscapeModel",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_escape_horizon_witness",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "takePrefix",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_eq_of_agree",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix_eq_of_agree",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "foreverCoupled",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.foreverCoupled",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "goodCoupledTrace",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.goodCoupledTrace",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "lateSeverTrace",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.lateSeverTrace",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_escape_prefix_undecided",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_prefix_undecided",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "EscapeDynamicsLaw",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.EscapeDynamicsLaw",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "escape_law_inhabited",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_escape_eval_indep",
+          "qualified_name_hint": "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_eval_indep",
+          "line": 291
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 1,
+        "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "86b275f08cada1194264e82fb8bd052b82e15a25dcc35edd8f864f0cf46e1b3a": {
       "byte_size": 39842,
       "line_count": 719,
@@ -523218,6 +523518,58 @@
         "def": 48,
         "structure": 4,
         "theorem": 129
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9c2164145fbd68b30bd191faa841c9b446a90728f740e2af4cc89a9a2b8e447d": {
+      "byte_size": 4245,
+      "line_count": 76,
+      "imports": [
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.WallTrapEscapeDynamics"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "postShockState",
+          "qualified_name_hint": "EndogenousOrderEscape.UnifiedGenesisBridge.postShockState",
+          "line": 27
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_shock_and_multiplicative_ruin_selects_wide_veto_order",
+          "qualified_name_hint": "EndogenousOrderEscape.UnifiedGenesisBridge.coupled_shock_and_multiplicative_ruin_selects_wide_veto_order",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "UnifiedGenesisLaw",
+          "qualified_name_hint": "EndogenousOrderEscape.UnifiedGenesisBridge.UnifiedGenesisLaw",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_genesis_inhabited",
+          "qualified_name_hint": "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_inhabited",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "unified_genesis_not_entails_unrestricted",
+          "qualified_name_hint": "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_not_entails_unrestricted",
+          "line": 68
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 3
       },
       "textual_markers": {
         "sorry": [],
@@ -770115,6 +770467,211 @@
         "unsafe": []
       },
       "print_axioms_commands": 35
+    },
+    "eac119e569dbd7eded515bd8a156854ff096830eafa79fe499ea8578445320fe": {
+      "byte_size": 12794,
+      "line_count": 296,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "BareState",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.BareState",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "bareViable",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.bareViable",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_true_of_le",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_ble_true",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_false_of_not_le",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "not_le_of_ble_false",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "survWeight",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "survWeight_pos_iff_viable",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_pos_iff_viable",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "survWeight_zero_iff_not_viable",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_zero_iff_not_viable",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "paretoAbove",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "paretoAbove_strict",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove_strict",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "VetoGuardedOrder",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.VetoGuardedOrder",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "InducedDynOrder",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.InducedDynOrder",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "induced_dyn_order_iff_veto_guarded",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "induced_dyn_order_strict_and_partial",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "multiplicative_ruin_resists_all_proxy_floods",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "additiveScore",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.additiveScore",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "additive_unfiltered_learner_captured_by_proxy_flood",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "safeSample",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.safeSample",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "ruinSample",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.ruinSample",
+          "line": 228
+        },
+        {
+          "kind": "def",
+          "name": "takePrefix",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_eq_of_agree",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix_eq_of_agree",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "foreverViableBare",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.foreverViableBare",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "goodBareTrace",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.goodBareTrace",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "delayedRuinTrace",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedRuinTrace_unsafe",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_ruin_blind_spot",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "BareVetoLaw",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.BareVetoLaw",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "bare_veto_law_inhabited",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "emergent_veto_eval_indep",
+          "qualified_name_hint": "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
+          "line": 288
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "structure": 1,
+        "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "eacfc40defc459224c0ce866d55110c503b7973d64364b784a5749ed7864d1fa": {
       "byte_size": 344,
