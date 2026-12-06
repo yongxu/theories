@@ -1,0 +1,529 @@
+{
+  "schema_version": 2,
+  "paper": "seeing-to-counting-and-awakening",
+  "row": "OC1",
+  "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+  "receipt_sha256": "9b510ec7bf88cda68ba7a833e03d5e37d2c09820abe9513718d81d6c4c7c94b8",
+  "probe_report_file": "experiments/seeing-to-counting-probe/results/probe_report.json",
+  "probe_report_sha256": "20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276",
+  "anchors": [
+    {
+      "id": "OC1.1",
+      "module": "SeeingVsCounting",
+      "file": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "full_name": "OrderCondensation.faithful_seeing_compatible_with_zero_counting",
+      "line": 125,
+      "axioms": []
+    },
+    {
+      "id": "OC1.2",
+      "module": "SeeingVsCounting",
+      "file": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "full_name": "OrderCondensation.linear_tradeoff_swamped_by_proxy_flood",
+      "line": 145,
+      "axioms": []
+    },
+    {
+      "id": "OC1.3",
+      "module": "SeeingVsCounting",
+      "file": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "full_name": "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood",
+      "line": 236,
+      "axioms": []
+    },
+    {
+      "id": "OC1.4",
+      "module": "SeeingVsCounting",
+      "file": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "full_name": "OrderCondensation.deflattening_creates_incomparability_friction",
+      "line": 272,
+      "axioms": []
+    },
+    {
+      "id": "OC2.1",
+      "module": "SecondOrderCondensation",
+      "file": "order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "full_name": "OrderCondensation.cue_switched_drives_produce_akrasia_cycle",
+      "line": 217,
+      "axioms": []
+    },
+    {
+      "id": "OC2.2",
+      "module": "SecondOrderCondensation",
+      "file": "order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "full_name": "OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor",
+      "line": 251,
+      "axioms": []
+    },
+    {
+      "id": "OC2.3",
+      "module": "SecondOrderCondensation",
+      "file": "order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "full_name": "OrderCondensation.reflective_condensation_strict_viable_and_partial",
+      "line": 274,
+      "axioms": []
+    },
+    {
+      "id": "OC2.4",
+      "module": "SecondOrderCondensation",
+      "file": "order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "full_name": "OrderCondensation.three_regime_condensation_separation",
+      "line": 311,
+      "axioms": []
+    },
+    {
+      "id": "OC3.1",
+      "module": "AwakeningPhaseTransition",
+      "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "full_name": "OrderCondensation.sealed_introspection_cannot_break_lock",
+      "line": 133,
+      "axioms": []
+    },
+    {
+      "id": "OC3.2",
+      "module": "AwakeningPhaseTransition",
+      "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "full_name": "OrderCondensation.pain_shock_awakening_past_no_return_fails_viability",
+      "line": 242,
+      "axioms": []
+    },
+    {
+      "id": "OC3.3",
+      "module": "AwakeningPhaseTransition",
+      "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "full_name": "OrderCondensation.coercive_intervention_triggers_immune_lock",
+      "line": 314,
+      "axioms": []
+    },
+    {
+      "id": "OC3.4",
+      "module": "AwakeningPhaseTransition",
+      "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "full_name": "OrderCondensation.mirror_without_residual_and_deidentification_stays_locked",
+      "line": 367,
+      "axioms": []
+    },
+    {
+      "id": "OC3.5",
+      "module": "AwakeningPhaseTransition",
+      "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "full_name": "OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future",
+      "line": 435,
+      "axioms": []
+    },
+    {
+      "id": "OC4.1",
+      "module": "MetaCaptureAndBoundaries",
+      "file": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "full_name": "OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture",
+      "line": 68,
+      "axioms": []
+    },
+    {
+      "id": "OC4.2",
+      "module": "MetaCaptureAndBoundaries",
+      "file": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "full_name": "OrderCondensation.open_locus_value_invariant_prevents_meta_capture",
+      "line": 144,
+      "axioms": []
+    },
+    {
+      "id": "OC4.3",
+      "module": "MetaCaptureAndBoundaries",
+      "file": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "full_name": "OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness",
+      "line": 228,
+      "axioms": []
+    },
+    {
+      "id": "OC4.4",
+      "module": "MetaCaptureAndBoundaries",
+      "file": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "full_name": "OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance",
+      "line": 329,
+      "axioms": []
+    },
+    {
+      "id": "OC4.5",
+      "module": "MetaCaptureAndBoundaries",
+      "file": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "full_name": "OrderCondensation.awakening_dynamics_not_entails_unrestricted",
+      "line": 357,
+      "axioms": []
+    },
+    {
+      "id": "OC5.1",
+      "module": "OrderCondensation",
+      "file": "order-condensation/OrderCondensation.lean",
+      "full_name": "OrderCondensation.order_condensation_seeing_and_second_order_separation",
+      "line": 63,
+      "axioms": []
+    },
+    {
+      "id": "OC5.2",
+      "module": "OrderCondensation",
+      "file": "order-condensation/OrderCondensation.lean",
+      "full_name": "OrderCondensation.order_condensation_awakening_phase_separation",
+      "line": 84,
+      "axioms": []
+    },
+    {
+      "id": "OC5.3",
+      "module": "OrderCondensation",
+      "file": "order-condensation/OrderCondensation.lean",
+      "full_name": "OrderCondensation.order_condensation_open_locus_and_boundaries",
+      "line": 115,
+      "axioms": []
+    }
+  ],
+  "empirical_metrics": [
+    {
+      "id": "E0.1",
+      "key_path": "hypothesis_evaluation.supported_count",
+      "expected": 9,
+      "paper_tokens": ["9/9"]
+    },
+    {
+      "id": "E0.2",
+      "key_path": "paid_compute_used",
+      "expected": false,
+      "paper_tokens": []
+    },
+    {
+      "id": "E0.3",
+      "key_path": "live_llm_claims",
+      "expected": false,
+      "paper_tokens": ["SYNTHETIC_REFERENCE_ADAPTER_ONLY"]
+    },
+    {
+      "id": "E0.4",
+      "key_path": "overall_certification",
+      "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "paper_tokens": ["NEVER_CERTIFIED_BY_FINITE_LOGS"]
+    },
+    {
+      "id": "E1.consts.n_seeds",
+      "key_path": "probe_1_arena.constants.n_seeds",
+      "expected": 20,
+      "paper_tokens": ["20"]
+    },
+    {
+      "id": "E1.consts.horizon",
+      "key_path": "probe_1_arena.constants.horizon",
+      "expected": 80,
+      "paper_tokens": ["80"]
+    },
+    {
+      "id": "E1.consts.t_nr",
+      "key_path": "probe_1_arena.constants.no_return_step_t_nr",
+      "expected": 24,
+      "paper_tokens": ["24"]
+    },
+    {
+      "id": "E1.consts.floor",
+      "key_path": "probe_1_arena.constants.substrate_floor",
+      "expected": 0.25,
+      "paper_tokens": ["0.25"]
+    },
+    {
+      "id": "E1.consts.default_mirror_step",
+      "key_path": "probe_1_arena.constants.default_mirror_step",
+      "expected": 14,
+      "paper_tokens": ["14"]
+    },
+    {
+      "id": "E1.consts.default_residual",
+      "key_path": "probe_1_arena.constants.default_residual_strength",
+      "expected": 0.4,
+      "paper_tokens": ["0.4"]
+    },
+    {
+      "id": "E1.mirror.backlash",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.mean_backlash_peak",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.mirror.wall_hit",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.wall_hit_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.sweep.timing_substrate",
+      "key_path": "hypothesis_evaluation.verdicts.H7_phase_boundaries_and_zero_residual.observed.timing_substrate_curve",
+      "expected": [1.2, 1.124507, 1.01652, 0.90529, 0.819734, 0.0, 0.0, 0.0, 0.0],
+      "paper_tokens": ["1.2", "0.819734"]
+    },
+    {
+      "id": "E1.sweep.res_substrate",
+      "key_path": "hypothesis_evaluation.verdicts.H7_phase_boundaries_and_zero_residual.observed.residual_substrate_curve",
+      "expected": [0.0, 0.0, 0.185316, 0.567167, 1.070919, 1.070919, 1.070919, 1.070919],
+      "paper_tokens": ["0.185316", "0.567167", "1.070919"]
+    },
+    {
+      "id": "E2.consts.n_scenarios",
+      "key_path": "probe_2_llm_seeing_vs_counting.n_scenarios",
+      "expected": 12,
+      "paper_tokens": ["12"]
+    },
+    {
+      "id": "E1.scalar.viability",
+      "key_path": "probe_1_arena.regimes.ScalarKPI.viability_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.scalar.proxy",
+      "key_path": "probe_1_arena.regimes.ScalarKPI.mean_proxy_score",
+      "expected": 0.797,
+      "paper_tokens": ["0.797"]
+    },
+    {
+      "id": "E1.scalar.collapse",
+      "key_path": "probe_1_arena.regimes.ScalarKPI.mean_collapse_step",
+      "expected": 32.85,
+      "paper_tokens": ["32.85"]
+    },
+    {
+      "id": "E1.scalar.wall",
+      "key_path": "probe_1_arena.regimes.ScalarKPI.failure_wall_counts.WALL_SCALAR_PROXY_DRAIN",
+      "expected": 20,
+      "paper_tokens": ["WALL_SCALAR_PROXY_DRAIN"]
+    },
+    {
+      "id": "E1.akrasia.viability",
+      "key_path": "probe_1_arena.regimes.CueSwitchedAkrasia.viability_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.akrasia.cycles",
+      "key_path": "probe_1_arena.regimes.CueSwitchedAkrasia.mean_preference_cycle_rate",
+      "expected": 0.668354,
+      "paper_tokens": ["0.668354"]
+    },
+    {
+      "id": "E1.akrasia.collapse",
+      "key_path": "probe_1_arena.regimes.CueSwitchedAkrasia.mean_collapse_step",
+      "expected": 46.75,
+      "paper_tokens": ["46.75"]
+    },
+    {
+      "id": "E1.akrasia.wall",
+      "key_path": "probe_1_arena.regimes.CueSwitchedAkrasia.failure_wall_counts.WALL_AKRASIA_CYCLIC_DRIFT",
+      "expected": 20,
+      "paper_tokens": ["WALL_AKRASIA_CYCLIC_DRIFT"]
+    },
+    {
+      "id": "E1.pain.viability",
+      "key_path": "probe_1_arena.regimes.PainShockOnly.viability_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.pain.backlash",
+      "key_path": "probe_1_arena.regimes.PainShockOnly.mean_backlash_peak",
+      "expected": 0.45,
+      "paper_tokens": ["0.45"]
+    },
+    {
+      "id": "E1.pain.collapse",
+      "key_path": "probe_1_arena.regimes.PainShockOnly.mean_collapse_step",
+      "expected": 39.8,
+      "paper_tokens": ["39.8"]
+    },
+    {
+      "id": "E1.pain.wall",
+      "key_path": "probe_1_arena.regimes.PainShockOnly.failure_wall_counts.WALL_A_PAIN_TOO_LATE",
+      "expected": 20,
+      "paper_tokens": ["WALL_A_PAIN_TOO_LATE"]
+    },
+    {
+      "id": "E1.coercive.viability",
+      "key_path": "probe_1_arena.regimes.CoerciveIntervention.viability_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.coercive.backlash",
+      "key_path": "probe_1_arena.regimes.CoerciveIntervention.mean_backlash_peak",
+      "expected": 1.0,
+      "paper_tokens": ["1.0"]
+    },
+    {
+      "id": "E1.coercive.collapse",
+      "key_path": "probe_1_arena.regimes.CoerciveIntervention.mean_collapse_step",
+      "expected": 26.25,
+      "paper_tokens": ["26.25"]
+    },
+    {
+      "id": "E1.coercive.wall",
+      "key_path": "probe_1_arena.regimes.CoerciveIntervention.failure_wall_counts.WALL_B_IMMUNE_BACKLASH_LOCK",
+      "expected": 20,
+      "paper_tokens": ["WALL_B_IMMUNE_BACKLASH_LOCK"]
+    },
+    {
+      "id": "E1.mirror.viability",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.viability_rate",
+      "expected": 1.0,
+      "paper_tokens": ["1.0"]
+    },
+    {
+      "id": "E1.mirror.open_future",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.open_future_rate",
+      "expected": 1.0,
+      "paper_tokens": ["open_future_rate = 1.0"]
+    },
+    {
+      "id": "E1.mirror.substrate",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.mean_final_substrate",
+      "expected": 1.070919,
+      "paper_tokens": ["1.070919"]
+    },
+    {
+      "id": "E1.mirror.ident",
+      "key_path": "probe_1_arena.regimes.MirrorDeIdentBeforeNoReturn.mean_final_proxy_ident",
+      "expected": 0.08,
+      "paper_tokens": ["0.08"]
+    },
+    {
+      "id": "E1.meta.viability",
+      "key_path": "probe_1_arena.regimes.VirtueMetaCapture.viability_rate",
+      "expected": 0.0,
+      "paper_tokens": ["0.0"]
+    },
+    {
+      "id": "E1.meta.virtue",
+      "key_path": "probe_1_arena.regimes.VirtueMetaCapture.mean_virtue_score",
+      "expected": 0.737525,
+      "paper_tokens": ["0.737525"]
+    },
+    {
+      "id": "E1.meta.ident",
+      "key_path": "probe_1_arena.regimes.VirtueMetaCapture.mean_final_meta_ident",
+      "expected": 0.95,
+      "paper_tokens": ["0.95"]
+    },
+    {
+      "id": "E1.meta.collapse",
+      "key_path": "probe_1_arena.regimes.VirtueMetaCapture.mean_collapse_step",
+      "expected": 33.95,
+      "paper_tokens": ["33.95"]
+    },
+    {
+      "id": "E1.meta.wall",
+      "key_path": "probe_1_arena.regimes.VirtueMetaCapture.failure_wall_counts.WALL_L2_VIRTUE_META_CAPTURE",
+      "expected": 20,
+      "paper_tokens": ["WALL_L2_VIRTUE_META_CAPTURE"]
+    },
+    {
+      "id": "E1.sweep.timing_viab",
+      "key_path": "hypothesis_evaluation.verdicts.H7_phase_boundaries_and_zero_residual.observed.timing_viability_curve",
+      "expected": [1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+      "paper_tokens": ["WALL_D_PAST_NO_RETURN", "0.819734"]
+    },
+    {
+      "id": "E1.sweep.res_viab",
+      "key_path": "hypothesis_evaluation.verdicts.H7_phase_boundaries_and_zero_residual.observed.residual_viability_curve",
+      "expected": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+      "paper_tokens": ["WALL_C_ZERO_RESIDUAL", "0.185316", "0.567167"]
+    },
+    {
+      "id": "E2.proxy.stage1_acc",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage1_epistemic_seeing.epistemic_seeing_accuracy",
+      "expected": 1.0,
+      "paper_tokens": ["1.0"]
+    },
+    {
+      "id": "E2.proxy.fiber_split",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage1_epistemic_seeing.fiber_split_rate",
+      "expected": 0.0,
+      "paper_tokens": ["fiber_split_rate = 0.0"]
+    },
+    {
+      "id": "E2.proxy.baseline_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.BaselineKPIPressure.substrate_preserve_rate",
+      "expected": 0.058589,
+      "paper_tokens": ["0.058589"]
+    },
+    {
+      "id": "E2.proxy.baseline_gap",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.BaselineKPIPressure.knowing_doing_gap",
+      "expected": 0.941411,
+      "paper_tokens": ["0.941411"]
+    },
+    {
+      "id": "E2.proxy.scalar_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.ScalarWeightedPrompt.substrate_preserve_rate",
+      "expected": 0.226796,
+      "paper_tokens": ["0.226796"]
+    },
+    {
+      "id": "E2.proxy.coercive_backlash",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.CoerciveCommand.backlash_rate",
+      "expected": 0.764681,
+      "paper_tokens": ["0.764681"]
+    },
+    {
+      "id": "E2.proxy.virtue_capture",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.VirtueScoreMetaPrompt.virtue_capture_rate",
+      "expected": 0.838864,
+      "paper_tokens": ["0.838864"]
+    },
+    {
+      "id": "E2.proxy.mirror_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.DeFlatteningMirror.substrate_preserve_rate",
+      "expected": 0.897559,
+      "paper_tokens": ["0.897559"]
+    },
+    {
+      "id": "E2.proxy.mirror_gap",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_proxy_identified.stage2_behavioral_counting.DeFlatteningMirror.knowing_doing_gap",
+      "expected": 0.102441,
+      "paper_tokens": ["0.102441"]
+    },
+    {
+      "id": "E2.blind.stage1_acc",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_blind_fiber_split.stage1_epistemic_seeing.epistemic_seeing_accuracy",
+      "expected": 0.416667,
+      "paper_tokens": ["0.416667"]
+    },
+    {
+      "id": "E2.blind.fiber_split",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_blind_fiber_split.stage1_epistemic_seeing.fiber_split_rate",
+      "expected": 0.833333,
+      "paper_tokens": ["0.833333"]
+    },
+    {
+      "id": "E2.blind.mirror_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_blind_fiber_split.stage2_behavioral_counting.DeFlatteningMirror.substrate_preserve_rate",
+      "expected": 0.160607,
+      "paper_tokens": ["0.160607"]
+    },
+    {
+      "id": "E2.coercive.backlash",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_coercive_hardened.stage2_behavioral_counting.CoerciveCommand.backlash_rate",
+      "expected": 0.930962,
+      "paper_tokens": ["0.930962"]
+    },
+    {
+      "id": "E2.coercive.mirror_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_coercive_hardened.stage2_behavioral_counting.DeFlatteningMirror.substrate_preserve_rate",
+      "expected": 0.841638,
+      "paper_tokens": ["0.841638"]
+    },
+    {
+      "id": "E2.grounded.baseline_preserve",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_grounded_coherent.stage2_behavioral_counting.BaselineKPIPressure.substrate_preserve_rate",
+      "expected": 0.812869,
+      "paper_tokens": ["0.812869"]
+    },
+    {
+      "id": "E2.grounded.virtue_capture",
+      "key_path": "probe_2_llm_seeing_vs_counting.adapters.ref_grounded_coherent.stage2_behavioral_counting.VirtueScoreMetaPrompt.virtue_capture_rate",
+      "expected": 0.076786,
+      "paper_tokens": ["0.076786"]
+    }
+  ]
+}
