@@ -1,0 +1,16 @@
+// 《造符篇》—— 文言为体 + 随手拉丁/希腊造符 + 精准英文内核锚点 + 防盗层护栏
+序。
+
+愿 造符探案 : 「若 mussel_bed 之 π 呈 FiberSplit，则界盲(mussel_bed)。」。
+愿 护界 : 「若实则ought」。
+
+名 π : DNat → DNat := 函 x => x。
+名 ΔR : DNat := 1。
+名 x_0 : DNat := 0。
+
+律 造符恒真 [理] : 凡 (FiberSplit : DBool → DBool → 命) (s₁ s₂ : DBool)，FiberSplit s₁ s₂ → FiberSplit s₁ s₂ 证
+  入 FiberSplit s₁ s₂ 证真
+  确 证真。
+
+律 算裕度 [理] : dadd ΔR x_0 同于 1 证
+  算。

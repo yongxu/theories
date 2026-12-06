@@ -1866,7 +1866,10 @@ pub fn is_single_char_unmapped_pub(ch: &str) -> bool {
     if let Some(compact) = lookup_compact_glyph(ch) {
         return matches!(compact.kind, CompactGlyphKind::UnmappedYet);
     }
-    !CANONICAL_STATIC_LEX.iter().any(|e| e.glyph == ch)
+    if CANONICAL_STATIC_LEX.iter().any(|e| e.glyph == ch) {
+        return false;
+    }
+    lookup_wen_atom(ch).is_none()
 }
 
 fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
@@ -1885,7 +1888,10 @@ fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
     if let Some(compact) = lookup_compact_glyph(ch) {
         return matches!(compact.kind, CompactGlyphKind::UnmappedYet);
     }
-    !CANONICAL_STATIC_LEX.iter().any(|e| e.glyph == ch)
+    if CANONICAL_STATIC_LEX.iter().any(|e| e.glyph == ch) {
+        return false;
+    }
+    lookup_wen_atom(ch).is_none()
 }
 
 fn lookup_safe_compound(token: &str) -> Option<LexTokenMeta> {
@@ -2130,6 +2136,61 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
     }
 
     if compact.is_none() && canon.is_none() && f5.is_none() {
+        if let Some(atom) = lookup_wen_atom(token) {
+            let stratum = stratum_from_spec(atom.stratum);
+            let is_fw1 = atom.role == AtomRole::FirewallAnchor && stratum == Stratum::S2;
+            let is_eternal = atom.role == AtomRole::FirewallAnchor && matches!(token, "永" | "恒");
+            let cat = match atom.role {
+                AtomRole::FunctionConnective | AtomRole::CarrierRoot | AtomRole::HeadSkeleton => LexCategory::Carrier,
+                AtomRole::PolarityRoot => LexCategory::Property,
+                AtomRole::PronounNumeral => LexCategory::Pronoun,
+                AtomRole::UnfoldingRoot => {
+                    if token == "疑" {
+                        LexCategory::Observe
+                    } else {
+                        LexCategory::VerbAction
+                    }
+                }
+                AtomRole::ShiftModal => LexCategory::Pred,
+                AtomRole::LogicRestrictor => LexCategory::Pred,
+                AtomRole::FirewallAnchor => {
+                    if stratum == Stratum::U {
+                        LexCategory::Observe
+                    } else if stratum == Stratum::S3 {
+                        LexCategory::ModalDeontic
+                    } else if is_fw1 {
+                        LexCategory::Fw1Monitor
+                    } else {
+                        LexCategory::AspectTime
+                    }
+                }
+            };
+            let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
+            return Some(LexTokenMeta {
+                glyph: String::from(token),
+                cat,
+                operator_kind: op_kind,
+                cgg_kind,
+                combinator: comb,
+                stratum,
+                offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
+                offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{token}")) } else { None },
+                forbid_lean_anchors: atom.forbid_lean_anchors,
+                idiom_drift: false,
+                idiom_coord: None,
+                triggers_projected: false,
+                is_fw1_monitor: is_fw1,
+                is_eternal_claim: is_eternal,
+                is_unmapped: false,
+                unmapped_parts: Vec::new(),
+                exact_rat: None,
+                cmp_op: None,
+                sense_tag: Some(String::from(atom.combinator_hint)),
+                neutral_verb_ops: false,
+                role_frame: None,
+                provenance: Some(String::from("wen_atoms")),
+            });
+        }
         return None;
     }
 
@@ -2554,6 +2615,62 @@ pub fn compose_wen_morpheme(c0: &str, c1: &str, overlay: &OverlayLexicon) -> Opt
     let a1 = lookup_wen_atom(c1)?;
     if a0.forbid_lean_anchors || a1.forbid_lean_anchors {
         return None;
+    }
+
+    // Dual-polarity `元` (`WM1`-`WM7` / `94a37b3a`):
+    // - Prefix `元X` (`元观`/`元选`/`元贯`): top-down lift/reification (requires pass-through `贯`, Wall 4 stratified).
+    // - Suffix `X元` (`词元`/`单元`/`律元`): bottom-up unit condensation (K4.ExactSummary, obstructed by FiberSplit).
+    if c0 == "元" && c1 != "元" {
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::Pred,
+            operator_kind: "PRED",
+            cgg_kind: "MetaLift",
+            combinator: CombinatorSymbol::K6cQuoteWall4,
+            stratum: stratum_from_spec(a1.stratum),
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: a1.stratum == SpecStratum::S2,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("meta_polarity_lift")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_meta_prefix_yuan_x")),
+        });
+    }
+    if c1 == "元" && c0 != "元" {
+        return Some(LexTokenMeta {
+            glyph: combined,
+            cat: LexCategory::Carrier,
+            operator_kind: "CARRIER",
+            cgg_kind: "MetaUnit",
+            combinator: CombinatorSymbol::K4ExactSummary,
+            stratum: stratum_from_spec(a0.stratum),
+            offer_id: None,
+            offer_tag: None,
+            forbid_lean_anchors: false,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: a0.stratum == SpecStratum::S2,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("meta_polarity_condense")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: Some(String::from("wen_morphology_meta_suffix_x_yuan")),
+        });
     }
 
     if matches!(c0, "自" | "相" | "互") && a1.role == AtomRole::UnfoldingRoot {

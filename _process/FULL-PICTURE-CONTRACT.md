@@ -1,0 +1,46 @@
+# 全图收敛总契约（FULL-PICTURE-CONTRACT）
+
+> 本契约立足 [AGENTS.md](../AGENTS.md)、[DIRECTION.md](DIRECTION.md) 与 [LIVING-LENSES.zh.md](../theories/becoming/LIVING-LENSES.zh.md)，把多线独立收敛出的**唯一公共底座、四母转坐标、不可越边界与单写者分工**钉在一页内，防止各 session 重复造核或错位冲突。
+
+## 一、已收敛的唯一底座（只引用，不重造）
+
+1. **六条核心脊梁包**：`Becoming`（含冻结内核 [`Becoming.Kernel.*`](../theories/becoming/KERNEL.md)）、`OperationalSpace`、`ConstructiveSynthesis`、`ProbabilityCore` / `ObservationalChannels`、`QuantumOperatorLayer`、`GenerativeViability`。
+2. **四母转（经纬活镜 `WL1`）**：[`tools/research/living_lenses.py`](../tools/research/living_lenses.py) 维护四柱静态真源（不另起第 5 套顶层分类）：
+   - `P1 观与盲`（Observation & Closure）：`FiberSplit` / 粗粒化盲区 / `兆 ↔ 疑`；
+   - `P2 存与界`（Persistence & Threshold）：`DiscreteDissipative` / `CutAt` / 四墙包络 / `忍·刚·庸`；
+   - `P3 合与隔`（Gluing & Coordination）：粘合障碍 / `CoLanguage` / 多尺度协调 / `礼·主客`；
+   - `P4 展而无尽`（Unbounded Emergence & Diagonal）：`Diagonal.Unfolds` / `如 × 未` / 宏态涌现。
+3. **二不推与公开立场**：
+   - `验 ⊭`（`FinitePrefixFirewall`）：有限历史永不签发永恒安全证书（`NEVER_CERTIFIED_BY_FINITE_LOGS`）；
+   - `独 ⊭`（`ParamIndep` / `StanceCap`）：纯动力学与事实观测推不出规范“应当”；
+   - `向〔生〕`：生生与未来保持敞开，作为公开立场守在 [`THEWAY.md`](../THEWAY.md)，零 Lean 锚点。
+4. **内生建模与语言双席位（`WM1–WM7` + `LD3`）**：
+   - `元` 双向极性：`X元`（自下凝聚，`FiberSplit` 阻障） vs `元X`（升格回落，`落 × 贯`，严格降层 `ValidStrataRef target < external`）；
+   - 语言两席位严分：Pillar II 内生有限介质（`WorldModelLanguage`） vs `公 ⇄` 公共核验协议（`Lean 签名 ≻ 受控中英 ≻ 古典简铭`，`[U]` 读法隔离）；
+   - 四类不可混淆层级：句法引语层 `Form@n` ≠ 外延高阶函数 `OrderTower` ≠ 闭环控制 `元选` ≠ 物理尺度粗粒化。
+5. **工具理性分工（防手段 Goodhart 异化）**：
+   - **Lean 4**：重型数学与极限边界主战场；
+   - **Rust / Python**：系统实现与运行时；
+   - **冻结 `daoli-kernel` v1.1**（`178,251 B` WASM，SHA-256 `18a4c3069ffa82d0...`，`"DCERT\x01"`）：唯一零扩张极小证明裁判核（`TCB`）；
+   - **极简无 `{}`/`；` 之「文」**：古人可读道律建模（`严文` + `疏文`）与 AI 自由转述防盲探针（Route B 重型 `.wen` 自举退场 `daoli-elab` 设明确需求闸门，暂不抢跑）。
+
+## 二、规范原语唯一权威表（新 Lean 包禁止原地重复定义）
+
+| 规范原语 | 唯一权威归属（直接 `import`） | 反重复棘轮 |
+| :--- | :--- | :--- |
+| `FiberSplit` | `Becoming.Kernel.Modal` | `DUPLICATE_BASELINE["FiberSplit"] <= 5`（新包必须 `0` 新增） |
+| `CutAt` | `Becoming.DeadlineCore` | 新增包须直引 `DeadlineCore.CutAt` |
+| `ParamIndep` | `Becoming.EvaluativeIndependence` | `DUPLICATE_BASELINE["ParamIndep"] <= 3`（新包必须 `0` 新增） |
+| `FinitePrefixFirewall` | `Becoming.FinitePrefixFirewall` | `DUPLICATE_BASELINE["FinitePrefix"] <= 1`（新包必须 `0` 新增） |
+| `FourWallEnvelope` | `Becoming` / `StructuralBasis` | 统一承接，不另造四墙结构 |
+| `OpenLocus` (`依然未知`) | `daoli-glyph-dag.json` (`如`) + `Becoming.OpenLocus` + `daoli-cgg` `Op 15` | 严禁零命中删为死字，跨轨保持 `依然未知` 语义一致 |
+
+## 三、四轨并行与单写者边界（含 `swap > 14 GiB` 纪律）
+
+- **Track A（L0 内核收束）**：`KD1` — 独占重型 Mathlib Lean `Solo 1` 槽位。
+- **Track B（全仓地图与经纬活镜）**：`WL1` — 独占顶层分类文档与 [`living_lenses.py`](../tools/research/living_lenses.py)。
+- **Track C（「文」统一表层 + `DCERT` 闭环）**：
+  - `FC1`（`21879ea5`）：独占 [`tools/lean_to_dcert/`](../tools/lean_to_dcert/)，向 L0 100% `DCERT\x01` 推进；
+  - `WEN1` / `WEN2`：独占 [`spec/`](../spec/)、[`daoli-wasm/`](../daoli-wasm/)、[`daoli/`](../daoli/)、[`tools/daoli_spec_gen.py`](../tools/daoli_spec_gen.py)、[`experiments/wen-cold-reading/`](../experiments/wen-cold-reading/) 与转述防盲护栏；**绝不修改 `daoli-kernel` 与 `tools/lean_to_dcert/`，零重型 Lean 编译**。
+- **Track D（边界尾项与真实接触）**：`CFP9b` / `FSD1` / `EMP1` — 排重型队尾并在冷读/授权实证中验真，尊重冻结实证日志不篡改。
+- **全局热点禁忌**：任何非 `HC1` 列车不得手改 `papers/CATALOG.json`、`sources/README.md`、`_process/DIRECTIVE-INDEX.md`、`_process/BECOMING-WORKBOARD.md` 与生成索引；重型 Lean `swap > 14 GiB` 时严格遵守 `Solo 1`。
