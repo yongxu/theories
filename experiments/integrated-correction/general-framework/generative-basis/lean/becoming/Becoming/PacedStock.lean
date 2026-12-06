@@ -1582,7 +1582,8 @@ theorem pace_margin_cutAt_window {H₁ H₂ y₂ x₀ : Nat}
     exact ⟨fun hBud => hTurn.mp (hMarg.mpr (Naturals.le_sub_of_add_le (Nat.add_comm (H₂ + y₂) _ ▸ hBud))),
       fun hLt =>
         have hSub : H₁ * (t + δ) ≤ x₀ - (H₂ + y₂) := hMarg.mp (hTurn.mpr hLt)
-        Nat.add_comm (H₁ * (t + δ)) (H₂ + y₂) ▸ Naturals.add_le_of_le_sub hInit hSub⟩
+        Nat.le_trans (Nat.add_le_add_left hSub (H₂ + y₂))
+          (Nat.le_of_eq ((Nat.add_comm _ _).trans (Naturals.sub_add_cancel hInit)))⟩
   · have hFail := hCut.late_turn_fails hAnti hLate
     have hOver : x₀ - (H₂ + y₂) < H₁ * (t + δ) :=
       Nat.lt_of_not_ge fun h => hFail ((Kernel.FiniteCounting.reserve_margin_viable_iff hPosFloor hInit).mpr h)

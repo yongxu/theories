@@ -478,10 +478,11 @@ theorem answers_restores_iff (n : Nat) (a : α) :
       (Law.run (answers up) s).state n a ↔ ∀ b, Chain up n b a → s b := fun s =>
     Eq.subst (motive := fun f => f a ↔ ∀ b, Chain up n b a → s b)
       (iter_eq_orbit (answers up) s n)
-      (Iteration.iter_iff_stages ((monotone_iff_keepsInclusion _).mpr (answers_keeps up))
-        (fun z => ⟨fun hz _ ch => match ch with | .here _ => hz, fun h => h z (.here z)⟩)
-        (fun _ _ => ⟨fun h _ ch => match ch with | .step rest link => h _ link _ rest,
-          fun h c link b ch => h b (.step ch link)⟩)
+      (Iteration.iter_iff_stages (stage := fun k z => ∀ b, Chain up k b z → s b)
+        ((monotone_iff_keepsInclusion _).mpr (answers_keeps up))
+        (fun z => ⟨fun hz _ ch => ch.zero_eq ▸ hz, fun h => h z (.here z)⟩)
+        (fun _ _ => ⟨fun h _ ch => match ch.last with | ⟨_, rest, link⟩ => h _ link _ rest,
+          fun h _ link b ch => h b (.step ch link)⟩)
         n a)
   ⟨fun all b ch =>
     (closed allWithheld).mp ((worst_start (answers_keeps up) n a).mp all) b ch,

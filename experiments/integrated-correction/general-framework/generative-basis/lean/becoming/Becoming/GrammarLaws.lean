@@ -3055,7 +3055,10 @@ def pairingDissipative {α : Type u} {R : «际» α} (L G K : Nat → List α)
   storage := fun t => (L t).length
   inRate := fun t _ => (G t).length
   outRate := fun t _ => (K t).length
-  dissipative := fun _ _ _ ⟨rfl, rfl⟩ => «对则守数» (across _)
+  dissipative := fun _ _ _ ⟨hxu, hxx'⟩ => by
+    subst hxu
+    subst hxx'
+    exact «对则守数» (R := R) (across _)
 
 /-- Any step of a `DiscreteDissipative Nat natEqScale` component is equivalent to a unit pairing
 under `«一»` (`«守数当且仅当可对»`). -/
@@ -3094,51 +3097,45 @@ theorem pairingDissipative_stretch_eq {α : Type u} {R : «际» α} (L G K : Na
       (L S).length + («聚» G (steps S n)).length :=
   «对则守数» («对之程» S n fun t _ _ => across t)
 
-/-- Vertices of a finite positive-length reach path. -/
-def pathVerts {α : Type u} {R : «际» α} :
-    ∀ {a b : α}, Kernel.FiniteCounting.Reach R a b → List α
-  | a, b, .one _ => [a, b]
-  | a, _, .more _ rest => a :: pathVerts rest
-
-theorem pathVerts_ne {α : Type u} {R : «际» α} :
-    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b), pathVerts p ≠ []
-  | _, _, .one _ => fun h => List.noConfusion h
-  | _, _, .more _ _ => fun h => List.noConfusion h
-
-theorem pathVerts_pred_or_head {α : Type u} {R : «际» α} :
-    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b) {z : α}, z ∈ pathVerts p →
-      z = a ∨ ∃ y, y ∈ pathVerts p ∧ R y z
-  | a, b, .one r, z, mem => match mem_cons_cases mem with
-    | .inl hz => .inl hz
-    | .inr hmem => match mem_cons_cases hmem with
-      | .inl hz => .inr ⟨a, .head [b], hz.symm ▸ r⟩
-      | .inr hnil => nomatch hnil
-  | a, _, .more (b := m) r rest, z, mem => match mem_cons_cases mem with
-    | .inl hz => .inl hz
-    | .inr hmem => match pathVerts_pred_or_head rest hmem with
-      | .inl hz => .inr ⟨a, .head _, hz.symm ▸ r⟩
-      | .inr ⟨y, hy, hry⟩ => .inr ⟨y, .tail a hy, hry⟩
-
-theorem pathVerts_last_pred {α : Type u} {R : «际» α} :
-    ∀ {a b : α} (p : Kernel.FiniteCounting.Reach R a b), ∃ y, y ∈ pathVerts p ∧ R y b
-  | a, b, .one r => ⟨a, .head [b], r⟩
-  | a, _, .more _ rest => match pathVerts_last_pred rest with
-    | ⟨y, hy, hry⟩ => ⟨y, .tail a hy, hry⟩
-
-theorem pathVerts_cycle_hasPred {α : Type u} {R : «际» α} {x : α}
-    (p : «及» R x x) : Kernel.FiniteCounting.HasPredecessors (pathVerts p) R :=
-  fun z hz => match pathVerts_pred_or_head p hz with
-    | .inl same => same ▸ pathVerts_last_pred p
-    | .inr found => found
+/-- Every positive-length `Reach` path has a nonempty vertex list whose elements after the head
+all have listed predecessors and whose target has a listed predecessor. -/
+theorem reach_exists_pathVerts {α : Type u} {R : «际» α} {a₀ b₀ : α} (p : «及» R a₀ b₀) :
+    ∃ xs : List α, xs ≠ [] ∧ (∀ z, z ∈ xs → z = a₀ ∨ ∃ y, y ∈ xs ∧ R y z) ∧
+      ∃ y, y ∈ xs ∧ R y b₀ := by
+  induction p with
+  | @one a b r =>
+    have hNe : [a, b] ≠ [] := List.cons_ne_nil a [b]
+    have hPred : ∀ z, z ∈ [a, b] → z = a ∨ ∃ y, y ∈ [a, b] ∧ R y z := fun z hz =>
+      match mem_cons_cases hz with
+      | .inl ha => .inl ha
+      | .inr hb => match mem_cons_cases hb with
+        | .inl hb' => .inr ⟨a, .head [b], hb'.symm ▸ r⟩
+        | .inr hnil => nomatch hnil
+    exact ⟨[a, b], hNe, hPred, a, .head [b], r⟩
+  | @more a _ b r _ ih =>
+    rcases ih with ⟨xs, _, hPred, y, hy, hry⟩
+    have hNe : a :: xs ≠ [] := List.cons_ne_nil a xs
+    have hPred' : ∀ z, z ∈ a :: xs → z = a ∨ ∃ w, w ∈ a :: xs ∧ R w z := fun z hz =>
+      match mem_cons_cases hz with
+      | .inl ha => .inl ha
+      | .inr hzs => match hPred z hzs with
+        | .inl hb => .inr ⟨a, .head xs, hb.symm ▸ r⟩
+        | .inr ⟨w, hw, hrw⟩ => .inr ⟨w, .tail a hw, hrw⟩
+    exact ⟨a :: xs, hNe, hPred', y, .tail a hy, hry⟩
 
 /-- `«无环» R` holds iff no nonempty finite list has a listed predecessor for every member
 (`Kernel.FiniteCounting.hasPredecessors_iff_reached_from_cycle`). -/
 theorem acyclic_iff_no_nonempty_hasPredecessors {α : Type u} (R : «际» α) :
     «无环» R ↔ ∀ xs : List α, xs ≠ [] → ¬ Kernel.FiniteCounting.HasPredecessors xs R :=
-  ⟨fun hAcyclic xs hNe hPred =>
+  ⟨fun hAcyclic _ hNe hPred =>
      match (Kernel.FiniteCounting.exists_cycle_iff_nonempty hPred).mpr hNe with
      | ⟨c, loop⟩ => hAcyclic c («保之及» (fun x => x) (fun _ _ e => e.2.2) loop),
-   fun hNo x hx => hNo (pathVerts hx) (pathVerts_ne hx) (pathVerts_cycle_hasPred hx)⟩
+   fun hNo _ hx =>
+     match reach_exists_pathVerts hx with
+     | ⟨xs, hNe, hPred, hLast⟩ =>
+       hNo xs hNe fun z hz => match hPred z hz with
+         | .inl same => same ▸ hLast
+         | .inr found => found⟩
 
 def findPredIn {α : Type u} (R : «际» α) (dec : ∀ y x, Decidable (R y x)) :
     ∀ (ys : List α) (x : α), Sum { y : α // y ∈ ys ∧ R y x } (PLift (∀ y, y ∈ ys → ¬ R y x))
@@ -3219,7 +3216,7 @@ theorem unfoldExt_of_lt {A : Type u} {B : Type v} {same : B → B → Prop} {f :
   | ⟨k, hk⟩ =>
     have shift : n + (k + 1) = (n + 1) + k := (Nat.add_succ n k).trans (Nat.succ_add n k).symm
     Eq.subst (motive := fun z => unfoldExt same φ n z) hk.symm
-      ⟨fun g hg => U.keeps_on n (k + 1) hg,
+      ⟨fun _ hg => U.keeps_on n (k + 1) hg,
        ⟨Kernel.Diagonal.gap f (φ n),
         Eq.subst (motive := fun z => Kernel.Diagonal.Says same (φ z) (Kernel.Diagonal.gap f (φ n)))
           shift.symm (U.keeps_on (n + 1) k (U.chases n)),

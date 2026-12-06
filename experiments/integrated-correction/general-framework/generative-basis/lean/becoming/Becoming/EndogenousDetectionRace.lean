@@ -3834,10 +3834,11 @@ theorem wThinStrain_alwaysExtract_cutAt_four (x₀ : Nat)
     (h3 : wThinStrain.xCrit ≤ (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 3).1)
     (h4 : (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ 4).1 < wThinStrain.xCrit) :
     ThinExtractCutWindow x₀ := by
-  have hBelow : ∀ k, (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)).1 < wThinStrain.xCrit
-    | 0 => h4
-    | k + 1 => by
-      have hk := hBelow k
+  have hBelow : ∀ k, (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)).1 < wThinStrain.xCrit := by
+    intro k
+    induction k with
+    | zero => exact h4
+    | succ k hk =>
       let xPrev := (loopOrbit (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)).1
       let aPrev := loopAct (upstreamOfStrain wThinStrain) alwaysExtract x₀ (4 + k)
       have hzero : wThinStrain.stepStock xPrev aPrev = 0 := by

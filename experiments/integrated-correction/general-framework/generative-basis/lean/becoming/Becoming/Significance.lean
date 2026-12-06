@@ -424,10 +424,10 @@ theorem Web.significance_undetermined (W : Web F C) (own : Pos → F × Nat → 
       ¬ (W.valuation own fun _ _ => False).Significant :=
   ⟨fun _ _ => ⟨fun _ _ no => (nomatch no), fun ⟨_, _, no, _⟩ => no⟩,
    fun _ _ _ => trivial,
-   (_root_.Becoming.Kernel.Modal.paramIndep_of_dynamics (V := Pos → Nat → F → Prop)
+   (_root_.Becoming.Kernel.Modal.paramIndep_of_dynamics (V := Pos → F × Nat → Prop)
      (fun w : Web F C => w.active e.2 e.1 ∧ ¬ w.UnderminingAt e.2 e.1)).admits_rival
        (Target := fun sig => (W.valuation own sig).Significant)
-       (v := fun _ _ _ => True) alive (fun all => all p e alive) |>.2⟩
+       (v := fun _ _ => True) alive (v₀ := fun _ _ => False) (fun all => all p e alive) |>.2⟩
 
 /-! ## Witnesses -/
 

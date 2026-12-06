@@ -545,17 +545,19 @@ theorem number_within_take {ds : List X} {t : Nat} (dissipates : L.DissipatesOn 
           Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale Bool Unit Unit :=
         { step := fun b _ b' => b = false ∧ b' = true
           out := fun _ _ => ()
-          storage := fun b => if b then ks.length + sign ks.length else total ds (L.take t p)
+          storage := fun b => cond b (ks.length + sign ks.length) (total ds (L.take t p))
           inRate := fun _ _ => total ds (L.give t p) + sign (total ds (L.take t p))
           outRate := fun _ _ => total ds (L.take t p)
-          dissipative := fun _ _ _ ⟨rfl, rfl⟩ =>
-            Nat.le_trans
+          dissipative := fun _ _ _ ⟨hb, hb'⟩ => by
+            subst hb
+            subst hb'
+            exact Nat.le_trans
               (Nat.add_le_add_right
                 (Nat.add_le_add given (Nat.le_trans (sign_le_one _)
                   (sign_pos (dissipates.takes_of_gives present gives))))
                 (total ds (L.take t p)))
               (Nat.le_of_eq (Nat.add_comm _ (total ds (L.take t p)))) }
-      D.storage_step_le (Allowed := fun _ _ => True)
+      D.storage_step_le (Allowed := fun _ _ => True) (u := ())
         _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
         (fun _ _ _ => dissipates p present) ⟨trivial, rfl, rfl⟩
 

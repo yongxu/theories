@@ -310,13 +310,15 @@ theorem transmitted_supported (acting : L.Acting W) (dependent : W.Dependent) {c
         Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale Bool Unit Unit :=
       { step := fun b _ b' => b = false ∧ b' = true
         out := fun _ _ => ()
-        storage := fun b => if b then W.need (t + 1) x c else W.level t c + δ
+        storage := fun b => cond b (W.need (t + 1) x c) (W.level t c + δ)
         inRate := fun _ _ => W.need t g c + δ
         outRate := fun _ _ => W.level t c + δ
-        dissipative := fun _ _ _ ⟨rfl, rfl⟩ =>
-          Nat.le_trans (Nat.add_le_add_right within (W.level t c + δ))
+        dissipative := fun _ _ _ ⟨hb, hb'⟩ => by
+          subst hb
+          subst hb'
+          exact Nat.le_trans (Nat.add_le_add_right within (W.level t c + δ))
             (Nat.le_of_eq (Nat.add_comm _ (W.level t c + δ))) }
-    D.storage_step_le (Allowed := fun _ _ => True)
+    D.storage_step_le (Allowed := fun _ _ => True) (u := ())
       _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
       (fun _ _ _ => Nat.add_le_add_right (descends.supported acting dependent c inherited) δ)
       ⟨trivial, rfl, rfl⟩

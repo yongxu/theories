@@ -235,6 +235,7 @@ theorem response_not_fixed_by_coupling
         (reads := fun w b => (ofClass W obs l decided).take t g l c = w ↔ b)
         (same := fun a b => a → b) (fun _ _ _ h1 h2 ha => h2.mp (h1.mpr ha))
         (judge := fun x : Nat => x) same
+        (a := W.AlikeThroughUpTo obs g l l t) (b := W.AlikeThroughUpTo obs g l l' t)
         ⟨fun _ s _ => Web.AlikeThrough.refl s, fun _ => rfl⟩ ofClass_take_iff
         (fun s _ => Web.AlikeThrough.refl s))⟩,
    zero, zero_through, fun _ _ _ _ _ => ⟨rfl, rfl⟩⟩

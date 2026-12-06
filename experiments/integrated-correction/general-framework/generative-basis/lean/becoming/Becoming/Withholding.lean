@@ -219,7 +219,9 @@ theorem withholding_spreads {b a : α} {k n : Nat} (out : ¬ s b) (ch : Chain up
     (R := fun p q : Nat × α => q.1 = 0 ∧ Within up p.1 q.2 p.2)
     (P := fun p : Nat × α => (Law.run (waitsAll up) s).state p.1 p.2)
     (Target := fun p : Nat × α => p.1 = 0 → p.2 = b → s b)
-    (fun p hp q ⟨hq, within⟩ => hq ▸ (waitsAll_closed up s p.1 p.2).mp hp q.2 within)
+    (fun p hp q ⟨hq, within⟩ =>
+      Eq.subst (motive := fun m => (Law.run (waitsAll up) s).state m q.2) hq.symm
+        ((waitsAll_closed up s p.1 p.2).mp hp q.2 within))
     (fun | (0, _), hp, _, hb => hb ▸ hp
          | (_ + 1, _), _, h0, _ => Nat.noConfusion h0)
     (u := (n, a)) (u₀ := (0, b)) ⟨rfl, k, le, ch⟩ (fun h => out (h rfl rfl))

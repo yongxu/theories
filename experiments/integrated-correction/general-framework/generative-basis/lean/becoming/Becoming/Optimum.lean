@@ -739,17 +739,19 @@ theorem optimum_broken_iff (rising : Optimum.Rising ds better)
          Nat _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale Bool Unit Unit :=
        { step := fun b _ b' => b = false ∧ b' = true
          out := fun _ _ => ()
-         storage := fun b => if b then W.level (t + 1) c + 1 else W.need t (dep c) c
+         storage := fun b => cond b (W.level (t + 1) c + 1) (W.need t (dep c) c)
          inRate := fun _ _ => o c + 1
          outRate := fun _ _ => W.need t (dep c) c
-         dissipative := fun _ _ _ ⟨rfl, rfl⟩ =>
-           Nat.le_trans
+         dissipative := fun _ _ _ ⟨hb, hb'⟩ => by
+           subst hb
+           subst hb'
+           exact Nat.le_trans
              (Nat.add_le_add_right
                (Nat.add_le_add_right (Optimum.least_of_room rising room optimum c mem o eligibleO) 1)
                (W.need t (dep c) c))
              (Nat.le_of_eq (Nat.add_comm _ (W.need t (dep c) c))) }
      ⟨(met c mem).1, (met c mem).2,
-       D.storage_step_le (Allowed := fun _ _ => True)
+       D.storage_step_le (Allowed := fun _ _ => True) (u := ())
          _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
          (fun _ _ _ => below) ⟨trivial, rfl, rfl⟩⟩⟩
 
