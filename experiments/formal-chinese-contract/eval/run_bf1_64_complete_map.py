@@ -20,11 +20,11 @@ CONTRACT_ROOT = WORKTREE_ROOT / "experiments/formal-chinese-contract"
 RUNTIME_ROOT = WORKTREE_ROOT / "experiments/guarded-alignment-runtime"
 EVAL_DIR = Path(__file__).resolve().parent
 
-for _p in (str(CONTRACT_ROOT), str(RUNTIME_ROOT)):
+for _p in (str(WORKTREE_ROOT), str(CONTRACT_ROOT), str(RUNTIME_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from guarded_alignment.cgg_reference import parse_surface  # noqa: E402
+from daoli.unified_compiler import parse_surface  # noqa: E402
 from lang import (  # noqa: E402
     OVERALL_CERTIFICATION,
     DocClass,

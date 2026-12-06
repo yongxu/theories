@@ -323,9 +323,15 @@ class CGGDifferentialTests(unittest.TestCase):
             elif kind == "wall3_roundtrip":
                 if c["payload"].get("stratum") == "U":
                     # Isolated U stratum combinators are cleanly fenced at the kernel boundary.
-                    self.assertIn("ok", wres, cid)
+                    self.assertFalse(wres["ok"], cid)
+                    self.assertFalse(wres["kernel_verified"], cid)
+                    self.assertEqual(wres["status"], "REJECTED_READING_U", cid)
+                    self.assertEqual(wres["stratum"], "U", cid)
                 else:
                     self.assertEqual(wres["ok"], c["expected_ok"], f"{cid}: {wres}")
+                    self.assertTrue(wres["kernel_verified"], cid)
+                    self.assertEqual(wres["kernel_stratum"], c["payload"]["stratum"], cid)
+                    self.assertGreater(wres["dcert_len"], 100, cid)
 
             elif kind == "wall3_const_table":
                 self.assertEqual(wres["ok"], c["expected_ok"], cid)
@@ -337,6 +343,20 @@ class CGGDifferentialTests(unittest.TestCase):
                 self.assertEqual(receipt["axiom_profile"], c["expected_axiom_profile"], cid)
                 for thm in _WALL3_EXPECTED_PADOA_THEOREMS:
                     self.assertIn(thm, flagships, thm)
+
+    def test_wall3_u_stratum_isolated_in_op12_wasm(self) -> None:
+        req = _wall3_wire_request(
+            "U_STRATUM_PROBE",
+            {"surface_zh": "读[U]", "ast_ctor": "root", "stratum": "U"},
+        )
+        wres = _run_wasm_batch([req])["results"][0]["res"]
+        self.assertFalse(wres["ok"], wres)
+        self.assertFalse(wres["kernel_verified"], wres)
+        self.assertEqual(wres["status"], "REJECTED_READING_U", wres)
+        self.assertEqual(wres["stratum"], "U", wres)
+        self.assertEqual(wres["strata_seen"], ["U"], wres)
+        self.assertEqual(wres["error"]["code"], "E-CGG-FW2-TAINT", wres)
+        self.assertIn("E-READ-IMPORT", wres["error"]["message"], wres)
 
     def test_wall3_m3a_const_id_ast_padoa_and_receipt(self) -> None:
         m = _run_wasm_batch([{"id": "w3_manifest", "op": 11, "payload": {}}])["results"][0]["res"]

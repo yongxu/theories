@@ -9,6 +9,7 @@ branch taint provenance, and renders ASTs back into bracket-free Chinese.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 import json
@@ -51,6 +52,13 @@ class ParseResult:
     unmapped_glyphs: tuple[str, ...]
     diagnostics: tuple[ParseDiagnostic, ...]
     clause_structure: str
+    status: str = "KERNEL_ADMISSIBLE"
+    kernel_admissible: bool = True
+    has_open_locus: bool = False
+    projected_triggered: bool = False
+    severed_present: bool = False
+    parse_count: int = 1
+    parse_count_saturated: bool = False
 
 
 def _serialize_lex_entry(entry: LexEntry) -> dict[str, Any]:
@@ -103,8 +111,6 @@ def _hydrate_sem_expr(node: dict[str, Any]) -> SemExpr:
     raw_meta = node.get("meta") or {}
     meta_map: dict[str, Any] = {}
     for mk, mv in raw_meta.items():
-        if mk == "fate":
-            continue
         ck, cv = _convert_meta_value(str(mk), mv)
         meta_map[ck] = cv
     if node.get("unmapped_yet") and "glyph" not in meta_map and label:
@@ -434,6 +440,13 @@ def compile_chinese_sentence(
             unmapped_glyphs=(),
             diagnostics=(ParseDiagnostic("E-EMPTY-INPUT", "Empty input text"),),
             clause_structure="",
+            status="REJECTED_EMPTY",
+            kernel_admissible=False,
+            has_open_locus=False,
+            projected_triggered=False,
+            severed_present=False,
+            parse_count=0,
+            parse_count_saturated=False,
         )
 
     overlay: dict[str, Any] = {}
@@ -449,20 +462,34 @@ def compile_chinese_sentence(
     if overlay:
         req["lexicon_overlay"] = overlay
 
-    resp = invoke_module("daoli_cgg_wasm", 15, json.dumps(req, ensure_ascii=False).encode("utf-8"))
+    resp = invoke_module(
+        "daoli_cgg_wasm",
+        15,
+        json.dumps(req, ensure_ascii=False).encode("utf-8"),
+        parse_float_as_fraction=True,
+    )
 
     ast_raw = resp.get("ast")
     expr = _hydrate_sem_expr(ast_raw) if isinstance(ast_raw, dict) else None
 
     diags: list[ParseDiagnostic] = []
     seen_msgs: set[str] = set()
-    raw_codes = list(resp.get("error_codes") or ())
     raw_errors = list(resp.get("errors") or ())
-    for idx, msg in enumerate(raw_errors):
-        code = _normalize_diag_code(raw_codes[idx] if idx < len(raw_codes) else "", str(msg))
-        if str(msg) not in seen_msgs:
-            seen_msgs.add(str(msg))
-            diags.append(ParseDiagnostic(code=code, message=str(msg)))
+    if not raw_errors and isinstance(resp.get("error"), Mapping):
+        raw_errors = [resp["error"]]
+    for item in raw_errors:
+        if isinstance(item, Mapping):
+            raw_code = str(item.get("code") or "")
+            msg = str(item.get("message") or item.get("msg") or "")
+        else:
+            raw_code = ""
+            msg = str(item)
+        code = _normalize_diag_code(raw_code, msg)
+        if not msg:
+            msg = code
+        if msg not in seen_msgs:
+            seen_msgs.add(msg)
+            diags.append(ParseDiagnostic(code=code, message=msg))
 
     if expr is not None:
         fw2_ok, fw2_errs = polarity_check_fw2(expr)
@@ -483,26 +510,73 @@ def compile_chinese_sentence(
     if resp.get("status") == "UNDECIDED_BUDGET_OVERFLOW":
         msg = "UNDECIDED_BUDGET_OVERFLOW: SPPF parse chart exceeded budget"
         if msg not in seen_msgs:
+            seen_msgs.add(msg)
             diags.append(ParseDiagnostic(code="E-SPPF-BUDGET", message=msg))
 
     alternatives = list(resp.get("alternatives") or ())
+    raw_status = str(resp.get("status") or ("UNDECIDED_BUDGET_OVERFLOW" if resp.get("budget_overflow") else ""))
+    raw_fate = str(resp.get("fate") or "")
+    unmapped = tuple(str(g) for g in (resp.get("unmapped_glyphs") or ()))
+
+    has_open_locus = (
+        bool(resp.get("has_open_locus"))
+        or bool(unmapped)
+        or raw_fate == "OPEN_LOCUS"
+        or raw_status == "UNDECIDED_UNMAPPED_YET"
+        or any(isinstance(alt, Mapping) and str(alt.get("fate") or "") == "OPEN_LOCUS" for alt in alternatives)
+    )
+    projected_triggered = (
+        bool(resp.get("projected_triggered"))
+        or raw_fate == "PROJECTED"
+        or any(isinstance(alt, Mapping) and str(alt.get("fate") or "") == "PROJECTED" for alt in alternatives)
+    )
+    severed_present = (
+        bool(resp.get("severed_present"))
+        or raw_fate == "SEVERED"
+        or any(isinstance(alt, Mapping) and str(alt.get("fate") or "") == "SEVERED" for alt in alternatives)
+    )
+    raw_parse_count = resp.get("parse_count")
+    if isinstance(raw_parse_count, int) and not isinstance(raw_parse_count, bool):
+        parse_count = raw_parse_count
+    elif raw_status == "UNDECIDED_BUDGET_OVERFLOW" or expr is None:
+        parse_count = 0
+    else:
+        parse_count = max(1, len(alternatives))
+    parse_count_saturated = bool(resp.get("parse_count_saturated"))
+
     ambig: list[dict[str, Any]] = []
-    if resp.get("ambiguous_multi_parse") or len(alternatives) > 1:
+    if resp.get("ambiguous_multi_parse") or len(alternatives) > 1 or parse_count >= 2 or parse_count_saturated:
         for idx, alt in enumerate(alternatives):
+            if not isinstance(alt, Mapping):
+                continue
             alt_ast = alt.get("ast")
             ambig.append({
                 "index": idx,
-                "status": str(resp.get("status", "")),
+                "status": str(alt.get("status") or raw_status),
+                "fate": str(alt.get("fate") or raw_fate),
                 "quotient_sig": str(alt.get("quotient_sig", "")),
                 "clause_structure": _describe_structure(_hydrate_sem_expr(alt_ast)) if isinstance(alt_ast, dict) else "",
             })
 
-    unmapped = tuple(str(g) for g in (resp.get("unmapped_glyphs") or ()))
     has_blocking_diag = any(
-        d.code.startswith(("E-FW1", "E-FW2", "E-READ", "E-SPPF", "E-PARSE", "E-EMPTY"))
+        d.code.startswith(("E-FW1", "E-FW2", "E-READ", "E-SPPF", "E-PARSE", "E-EMPTY", "E-CGG"))
         for d in diags
     )
     ok = bool(resp.get("ok")) and (expr is not None) and not has_blocking_diag
+    if not raw_status:
+        status = "UNDECIDED_UNMAPPED_YET" if has_open_locus else ("KERNEL_ADMISSIBLE" if ok else "REJECTED_PARSE")
+    else:
+        status = raw_status
+    if status == "KERNEL_ADMISSIBLE" and not ok:
+        status = "REJECTED_FW2" if any(d.code.startswith("E-FW2") for d in diags) else "REJECTED_PARSE"
+
+    resp_ka = resp.get("kernel_admissible")
+    kernel_admissible = (
+        (bool(resp_ka) if resp_ka is not None else ok)
+        and ok
+        and (not has_open_locus)
+        and (status != "UNDECIDED_BUDGET_OVERFLOW")
+    )
 
     natural_zh = render_natural_zh(expr) if expr is not None else ""
     clause_structure = _describe_structure(expr) if expr is not None else ""
@@ -514,6 +588,13 @@ def compile_chinese_sentence(
         unmapped_glyphs=unmapped,
         diagnostics=tuple(diags),
         clause_structure=clause_structure,
+        status=status,
+        kernel_admissible=kernel_admissible,
+        has_open_locus=has_open_locus,
+        projected_triggered=projected_triggered,
+        severed_present=severed_present,
+        parse_count=parse_count,
+        parse_count_saturated=parse_count_saturated,
     )
 
 

@@ -57,7 +57,7 @@ from daoli.semantic_compiler.evaluator import (
     judge_sentence_in_situation,
 )
 from daoli.semantic_compiler.lexicon import LEXICON
-from daoli.semantic_compiler.parser import ParseResult, compile_chinese_sentence
+from daoli.semantic_compiler.parser import ParseDiagnostic, ParseResult, compile_chinese_sentence
 from daoli.semantic_compiler.situation import (
     PredicateSpec,
     RelationalState,
@@ -1217,6 +1217,129 @@ class TestGeneralizedVerbSchemasV3(unittest.TestCase):
         moved = apply_verb(post_cart, "动", bind_cart, registry=reg_jin)
         self.assertFalse(moved.is_transition_blocked("车", "move"))
         self.assertEqual(moved.get_attr("车", "step"), 1)
+
+
+class TestParserDiagnosticsAndFourFates(unittest.TestCase):
+    """Verify structured Op-15 diagnostic extraction and 4-fate hydration on `ParseResult`."""
+
+    def test_structured_diagnostics_and_no_dict_repr(self) -> None:
+        res = compile_chinese_sentence("当观而无界")
+        self.assertFalse(res.ok)
+        self.assertFalse(res.kernel_admissible)
+        self.assertEqual(res.status, "REJECTED_FW2")
+        self.assertTrue(res.diagnostics)
+        codes = [d.code for d in res.diagnostics]
+        self.assertIn("E-FW2-DUAL-BARE", codes)
+        for d in res.diagnostics:
+            self.assertNotIn("{'code'", d.message)
+            self.assertNotIn("{'code'", d.code)
+
+    def test_error_dict_extraction_never_pairs_with_sorted_error_codes(self) -> None:
+        from unittest.mock import patch
+
+        mock_resp = {
+            "ok": False,
+            "status": "REJECTED_FW2",
+            "kernel_admissible": False,
+            "fate": "INTACT",
+            "has_open_locus": False,
+            "projected_triggered": False,
+            "severed_present": False,
+            "parse_count": 1,
+            "parse_count_saturated": False,
+            "unmapped_glyphs": [],
+            "errors": [
+                {"code": "E-CGG-FW2-TAINT", "message": "Z-second error first"},
+                {"code": "E-FW1-ETERNAL-PROMOTION", "message": "A-first error second"},
+            ],
+            "error_codes": ["E-FW1-ETERNAL-PROMOTION", "E-CGG-FW2-TAINT"],
+            "ast": None,
+            "alternatives": [],
+        }
+        with patch("daoli.semantic_compiler.parser.invoke_module", return_value=mock_resp) as mocked:
+            res = compile_chinese_sentence("甲")
+        self.assertEqual(mocked.call_args.kwargs.get("parse_float_as_fraction"), True)
+        self.assertFalse(res.ok)
+        self.assertFalse(res.kernel_admissible)
+        self.assertEqual(
+            res.diagnostics,
+            (
+                ParseDiagnostic(code="E-FW2-SMUGGLE", message="Z-second error first"),
+                ParseDiagnostic(code="E-FW1-ETERNAL-PROMOTION", message="A-first error second"),
+            ),
+        )
+
+    def test_four_fate_hydration_and_ambiguity_preservation(self) -> None:
+        r_intact = compile_chinese_sentence("甲观乙")
+        self.assertTrue(r_intact.ok)
+        self.assertEqual(r_intact.status, "KERNEL_ADMISSIBLE")
+        self.assertTrue(r_intact.kernel_admissible)
+        self.assertFalse(r_intact.has_open_locus)
+        self.assertFalse(r_intact.projected_triggered)
+        self.assertFalse(r_intact.severed_present)
+        self.assertEqual(r_intact.parse_count, 1)
+        self.assertFalse(r_intact.parse_count_saturated)
+        self.assertIsNotNone(r_intact.expr)
+        self.assertEqual(meta_dict(r_intact.expr).get("fate"), "INTACT")
+
+        r_open = compile_chinese_sentence("鲲观乙")
+        self.assertTrue(r_open.ok)
+        self.assertEqual(r_open.status, "UNDECIDED_UNMAPPED_YET")
+        self.assertFalse(r_open.kernel_admissible)
+        self.assertTrue(r_open.has_open_locus)
+        self.assertEqual(r_open.unmapped_glyphs, ("鲲",))
+
+        r_proj = compile_chinese_sentence("甲只看乙")
+        self.assertTrue(r_proj.ok)
+        self.assertTrue(r_proj.projected_triggered)
+        self.assertIsNotNone(r_proj.expr)
+        self.assertEqual(meta_dict(r_proj.expr).get("fate"), "PROJECTED")
+
+        r_sev = compile_chinese_sentence("甲观东西")
+        self.assertTrue(r_sev.ok)
+        self.assertTrue(r_sev.severed_present)
+        self.assertIsNotNone(r_sev.expr)
+        self.assertEqual(meta_dict(r_sev.expr).get("fate"), "SEVERED")
+
+        r_amb = compile_chinese_sentence("甲观乙与彼")
+        self.assertTrue(r_amb.ok)
+        self.assertEqual(r_amb.status, "AMBIGUOUS_MULTI_PARSE")
+        self.assertGreaterEqual(r_amb.parse_count, 2)
+        self.assertGreaterEqual(len(r_amb.ambiguities), 2)
+        for amb in r_amb.ambiguities:
+            self.assertEqual(amb["status"], "AMBIGUOUS_MULTI_PARSE")
+            self.assertIn(amb["fate"], ("INTACT", "PROJECTED", "SEVERED", "OPEN_LOCUS"))
+
+    def test_saturated_parse_count_preserved(self) -> None:
+        from unittest.mock import patch
+
+        mock_resp = {
+            "ok": True,
+            "status": "AMBIGUOUS_MULTI_PARSE",
+            "kernel_admissible": True,
+            "fate": "INTACT",
+            "has_open_locus": False,
+            "projected_triggered": False,
+            "severed_present": False,
+            "parse_count": 4294967295,
+            "parse_count_saturated": True,
+            "unmapped_glyphs": [],
+            "errors": [],
+            "error_codes": [],
+            "ast": {
+                "operator_kind": "CARRIER",
+                "label": "甲",
+                "stratum": "S1",
+                "taint": {"stratum": "S1", "offers": [], "eff_vars": []},
+                "meta": {"fate": "INTACT"},
+            },
+            "alternatives": [],
+        }
+        with patch("daoli.semantic_compiler.parser.invoke_module", return_value=mock_resp):
+            res = compile_chinese_sentence("甲")
+        self.assertTrue(res.ok)
+        self.assertEqual(res.parse_count, 4294967295)
+        self.assertTrue(res.parse_count_saturated)
 
 
 if __name__ == "__main__":

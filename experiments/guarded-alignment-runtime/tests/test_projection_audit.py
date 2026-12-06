@@ -40,6 +40,11 @@ def _op3(case: dict[str, Any]) -> dict[str, Any]:
     return invoke_module("daoli_core_wasm", 3, json.dumps(req, ensure_ascii=False).encode("utf-8"))
 
 
+def _smt_op1(case: dict[str, Any]) -> dict[str, Any]:
+    req = {k: v for k, v in case.items() if not k.startswith("expected_")}
+    return invoke_module("daoli_smt_wasm", 1, json.dumps(req, ensure_ascii=False).encode("utf-8"))
+
+
 class ProjectionAuditWasmTest(unittest.TestCase):
     """Verify projection audit corpus, schema, attribution, turns, and FW2 via Op 3 WASM."""
 
@@ -154,12 +159,57 @@ class ProjectionAuditWasmTest(unittest.TestCase):
 
     def test_golden_corpus_op3_wasm_parity(self) -> None:
         self.assertGreaterEqual(len(self.corpus["cases"]), 15)
+        by_id: dict[str, dict[str, Any]] = {}
         for case in self.corpus["cases"]:
             with self.subTest(case_id=case["id"]):
                 res = _op3(case)
+                by_id[case["id"]] = res
                 for k in ("verdict", "exit_code", "situational_class", "attribution", "turn_classes"):
                     if f"expected_{k}" in case:
                         self.assertEqual(res.get(k), case[f"expected_{k}"], f"{case['id']} {k}")
+                if "expected_model_fiber_split_witnessed" in case:
+                    smt_res = _smt_op1(case)
+                    self.assertEqual(
+                        smt_res.get("model_fiber_split_witnessed"),
+                        case["expected_model_fiber_split_witnessed"],
+                        f"{case['id']} model_fiber_split_witnessed",
+                    )
+                    self.assertEqual(smt_res.get("wall_code"), "WALL_MODEL_FIBER_COLLAPSE")
+                    self.assertIn("shared_model_image", smt_res.get("collapse_witness", {}))
+
+        pa01_res = by_id["PA01"]
+        self.assertEqual(
+            pa01_res["ablation_report"],
+            [{"ablation_status": "SEPARATING_ESSENTIAL", "premise_id": "H_reserve"}],
+        )
+        self.assertEqual(pa01_res["fiber_split_witness"], {"state_fails_index": 1, "state_holds_index": 0})
+        pa01_ledger = {row["item_id"]: row["status"] for row in pa01_res["projection"]["loss_ledger"]}
+        self.assertEqual(
+            pa01_ledger,
+            {
+                "var:metric_ok": "KEPT",
+                "var:reserve_ok": "DROPPED",
+                "prem:H_metric": "KEPT",
+                "prem:H_reserve": "DROPPED",
+            },
+        )
+
+        pa04_res = by_id["PA04"]
+        self.assertEqual(pa04_res["turn_classes"], ["SEAM_LEAK"])
+        self.assertEqual(
+            pa04_res["turn_audits"],
+            [{"audit_class": "SEAM_LEAK", "turn_id": "T_local_to_composite"}],
+        )
+        pa04_ledger = {row["item_id"]: row["status"] for row in pa04_res["projection"]["loss_ledger"]}
+        self.assertEqual(
+            pa04_ledger,
+            {
+                "var:actor_a_safe": "KEPT",
+                "var:actor_b_safe": "KEPT",
+                "var:serial_reread": "DROPPED",
+                "prem:H_serial_reread": "DROPPED",
+            },
+        )
 
     def test_draft_2020_schema_conformance(self) -> None:
         self.assertEqual(self._schema_errors(self.corpus, self.schema), [])

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass, field
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -29,6 +30,54 @@ def _json_arg(raw: str) -> dict[str, Any]:
     if not isinstance(obj, dict):
         raise ValueError("Expected JSON object")
     return obj
+
+
+class SurfaceSyntaxError(ValueError):
+    """Error raised when `daoli_cgg_wasm` `Op 1`/`Op 2` rejects surface syntax."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+@dataclass(frozen=True, slots=True)
+class SurfaceExpr:
+    """WASM-parsed CGG surface handle backed by `daoli_cgg_wasm` `Op 1`."""
+
+    surfaces: tuple[tuple[str, str], ...]
+    report: dict[str, Any] = field(compare=False, repr=False)
+
+
+def parse_surface(surface: str, source: str, *, repo_root: Path | None = None) -> SurfaceExpr:
+    """Parse a CGG surface string via `daoli_cgg_wasm` `Op 1`."""
+    lang = str(getattr(surface, "value", surface))
+    resp = _call_cgg(1, {"surface": lang, "source": source}, repo_root)
+    raw_surfaces = resp.get("surfaces")
+    if not isinstance(raw_surfaces, dict):
+        err = resp.get("error") or {}
+        raise SurfaceSyntaxError(str(err.get("code", "E-CGG-SYNTAX")), str(err.get("message", "CGG surface parse error")))
+    return SurfaceExpr(
+        surfaces=tuple(sorted((str(k), str(v)) for k, v in raw_surfaces.items())),
+        report=dict(resp.get("report") or {}),
+    )
+
+
+def check_expr(expr: SurfaceExpr, *, polarity_aware: bool = True) -> dict[str, Any]:
+    """Return the polarity-aware CGG checker report from `Op 1`."""
+    del polarity_aware
+    rep = dict(expr.report)
+    rep.setdefault("ok", len(rep.get("errors", ())) == 0)
+    return rep
+
+
+def print_surface(surface: str, expr: SurfaceExpr, *, repo_root: Path | None = None) -> str:
+    """Print a `SurfaceExpr` to the target surface via `daoli_cgg_wasm` `Op 2`."""
+    lang = str(getattr(surface, "value", surface))
+    resp = _call_cgg(2, {"from": "zh", "to": lang, "source": dict(expr.surfaces)["zh"]}, repo_root)
+    if not resp.get("ok"):
+        err = resp.get("error") or {}
+        raise SurfaceSyntaxError(str(err.get("code", "E-CGG-SYNTAX")), str(err.get("message", "CGG print error")))
+    return str(resp["output"])
 
 
 def inspect_unified_stack(repo_root: Path) -> dict[str, Any]:
@@ -131,7 +180,12 @@ def run_unified_cli(argv: Sequence[str], *, repo_root: Path) -> int:
 
 __all__ = [
     "OVERALL_CERTIFICATION",
+    "SurfaceExpr",
+    "SurfaceSyntaxError",
+    "check_expr",
     "inspect_unified_stack",
+    "parse_surface",
+    "print_surface",
     "run_unified_cli",
     "run_unified_compile",
 ]

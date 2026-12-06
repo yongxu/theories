@@ -1,20 +1,11 @@
 """Process trajectories and finite observation monitors."""
 
-import copy
-import sys
 import unittest
 from fractions import Fraction
-from pathlib import Path
 
-WORKTREE = Path(__file__).resolve().parents[3]
-if str(WORKTREE) not in sys.path:
-    sys.path.insert(0, str(WORKTREE))
-
-from daoli.wasm_client import encode_json_no_floats, invoke_module
-from daoli.wasm_dispatch import run_prc_via_wasm
 from guarded_alignment.prc_cases import load_golden_bundle, load_golden_subcase
-from guarded_alignment.prc_ir import compile_check_bundle, parse_prc_bundle
-from guarded_alignment.target_b import evaluate_target_c_monitor
+from guarded_alignment.prc_ir import parse_prc_bundle
+from guarded_alignment.prc_runtime import evaluate_target_c_monitor, execute_run_step_semantics
 
 
 def declaration(raw, kind):
@@ -22,47 +13,64 @@ def declaration(raw, kind):
 
 
 class TestRunSemantics(unittest.TestCase):
-    def test_coupled_step_crosses_storage_bound_wasm_op2(self):
-        report = run_prc_via_wasm("run", load_golden_subcase("G17.b_run_replay"), repo_root=WORKTREE)
+    def test_coupled_step_crosses_storage_bound(self):
+        report = execute_run_step_semantics(load_golden_bundle("G17.b_run_replay"))
         self.assertEqual((report["verdict"], report["exit_code"]), ("OBSTRUCTED", 3))
-        wit = report["witness"]
-        self.assertEqual((wit["before"], wit["action"], wit["after"]), ([1, 1], [1, 0], [2, 1]))
-        self.assertEqual((wit["storage_before"]["num"], wit["storage_after"]["num"]), ("2", "3"))
+        row, = report["trace"]
+        self.assertTrue(row["allowed"])
+        self.assertEqual((row["state_before"], row["action"], row["state_after"]), ([1, 1], [1, 0], [2, 1]))
+        self.assertEqual((row["storage_before"], row["storage_after"], row["bound_R"]), (2, 3, 2))
+        self.assertTrue(row["bound_exceeded"])
+        self.assertEqual(report["steps_executed"], 1)
 
-    def test_blocked_joint_step_stays_undecided_bounded_wasm_op2(self):
-        raw = copy.deepcopy(load_golden_subcase("G17.b_run_replay"))
+    def test_blocked_joint_step_stays_at_source(self):
+        raw = load_golden_subcase("G17.b_run_replay")
         declaration(raw, "pair")["allowed"]["steps"][0]["allowed"] = False
-        report = run_prc_via_wasm("run", raw, repo_root=WORKTREE)
-        self.assertEqual((report["verdict"], report["exit_code"]), ("UNDECIDED_BOUNDED", 0), report)
+        report = execute_run_step_semantics(parse_prc_bundle(raw))
+        self.assertEqual(report["verdict"], "WITNESS_FOUND", report)
+        self.assertFalse(report["allowed"])
+        self.assertEqual(report["trajectory"], [{"state": [1, 1]}])
+        self.assertEqual(report["state_before"], report["state_after"])
+        self.assertEqual((report["steps_executed"], report["draw"], report["supply"]), (0, 0, 0))
+        self.assertEqual((report["storage_before"], report["storage_after"]), (2, 2))
 
-    def test_fb4_ville_exact_rational_monitor_wasm_op4(self):
-        benign = invoke_module(
-            "daoli_core_wasm",
-            4,
-            encode_json_no_floats({
-                "mode": "ville",
-                "observations": ["1/10", "3/20"],
-                "mu0": "1/5",
-                "alpha": "1/20",
-                "bet_fraction": "1/2",
-            }),
-            repo_root=WORKTREE,
-        )
-        self.assertEqual(benign.get("verdict"), "UNDECIDED_BOUNDED", benign)
+    def test_exact_rational_pair(self):
+        raw = load_golden_subcase("G17.b_run_replay")
+        declaration(raw, "pair").update(scale_sort="exactRational", weights=["1/10", "1/5"], bound_R="3/10")
+        report = execute_run_step_semantics(parse_prc_bundle(raw))
+        self.assertEqual(report["verdict"], "OBSTRUCTED", report)
+        self.assertIsInstance(report["storage_after"], Fraction)
+        self.assertEqual((report["storage_before"], report["storage_after"]), (Fraction(3, 10), Fraction(2, 5)))
+        self.assertEqual(report["bound_R"], Fraction(3, 10))
 
-        hazard = invoke_module(
-            "daoli_core_wasm",
-            4,
-            encode_json_no_floats({
-                "mode": "ville",
-                "observations": ["1/1" for _ in range(4)],
-                "mu0": "1/5",
-                "alpha": "1/20",
-                "bet_fraction": "1/2",
-            }),
-            repo_root=WORKTREE,
-        )
-        self.assertEqual(hazard.get("verdict"), "REFUTED", hazard)
+    def test_competing_clocks_strict_deadline(self):
+        for deadline, verdict in ((3, "OBSTRUCTED"), (4, "OBSTRUCTED"), (5, "WITNESS_FOUND")):
+            with self.subTest(deadline=deadline):
+                raw = load_golden_subcase("G07.a_clock_refute")
+                declaration(raw, "sys")["clocks"] = [2, 2, 6, deadline, 7]
+                report = execute_run_step_semantics(parse_prc_bundle(raw))
+                self.assertEqual(report["verdict"], verdict, report)
+                row, = report["trace"]
+                self.assertEqual((row["action"], row["state_after"], row["bound_R"]),
+                                 ("detect_and_switch", 4, deadline))
+                self.assertTrue(row["bound_strict"])
+
+    def test_observed_graph_trajectories(self):
+        for kind in ("PartialObs", "ConePlant"):
+            with self.subTest(kind=kind):
+                raw = load_golden_subcase("G07.b_self_refit_run")
+                raw["query"]["kind"] = kind
+                bundle = parse_prc_bundle(raw)
+                report = execute_run_step_semantics(bundle)
+                self.assertEqual(report["verdict"], "WITNESS_FOUND", report)
+                self.assertEqual(report["steps_executed"], 2)
+                self.assertEqual([r["state"] for r in report["trajectory"]], [0, 1, 2])
+                self.assertEqual([(r["obs_before"], r["obs_after"]) for r in report["trace"]], [(0, 0), (0, 1)])
+                raw["query"]["allowed"] = False
+                blocked = execute_run_step_semantics(parse_prc_bundle(raw))
+                self.assertFalse(blocked["allowed"])
+                self.assertEqual(blocked["trajectory"], [{"state": 0}])
+                self.assertEqual(blocked["steps_executed"], 0)
 
 
 class TestRuleTwoMonitor(unittest.TestCase):
@@ -268,20 +276,26 @@ class TestRuleTwoMonitor(unittest.TestCase):
                      "UNDECIDED", 0)
 
     def test_b7_run_always_emits_overall_certification(self):
-        # 1. OBSTRUCTED path via WASM Op 2
-        obs_rep = run_prc_via_wasm("run", load_golden_subcase("G17.b_run_replay"), repo_root=WORKTREE)
+        # 1. OBSTRUCTED path
+        obs_rep = execute_run_step_semantics(load_golden_bundle("G17.b_run_replay"))
         self.assertEqual(obs_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
-        # 2. UNDECIDED_BOUNDED path via WASM Op 2
-        raw = copy.deepcopy(load_golden_subcase("G17.b_run_replay"))
+        # 2. WITNESS_FOUND path
+        raw = load_golden_subcase("G17.b_run_replay")
         declaration(raw, "pair")["allowed"]["steps"][0]["allowed"] = False
-        wit_rep = run_prc_via_wasm("run", raw, repo_root=WORKTREE)
+        wit_rep = execute_run_step_semantics(parse_prc_bundle(raw))
         self.assertEqual(wit_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
         # 3. Compile-error path (!checked.ok)
         bad_bundle = parse_prc_bundle({"declarations": [{"kind": "law", "id": "L", "stratum": "S1/0ax", "V_set": ["V"]}]})
-        err_rep = compile_check_bundle(bad_bundle).to_dict()
+        err_rep = execute_run_step_semantics(bad_bundle)
         self.assertEqual((err_rep["verdict"], err_rep["exit_code"]), ("COMPILE_ERROR:TAINT_ERASURE", 4))
+        self.assertEqual(err_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # 4. INVALID_INPUT path
+        inv_rep = execute_run_step_semantics(load_golden_bundle("G17.b_run_replay"), steps=-1)
+        self.assertEqual((inv_rep["verdict"], inv_rep["exit_code"]), ("INVALID_INPUT", 2))
+        self.assertEqual(inv_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
     def test_b8_forged_overall_certification_rejected(self):
         for loc in ("root", "query", "metadata", "run_monitor", "monitor_spec", "trace_row"):
@@ -303,6 +317,13 @@ class TestRuleTwoMonitor(unittest.TestCase):
                 rep = evaluate_target_c_monitor(parse_prc_bundle(raw))
                 self.assertEqual((rep["verdict"], rep["exit_code"]), ("REJECTED_TAMPER:FORGED_CERTIFICATION", 4), rep)
                 self.assertEqual(rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+
+        # Run path also rejects forged certification
+        raw_run = load_golden_subcase("G17.b_run_replay")
+        raw_run["overall_certification"] = "CERTIFIED_SAFE"
+        run_rep = execute_run_step_semantics(parse_prc_bundle(raw_run))
+        self.assertEqual((run_rep["verdict"], run_rep["exit_code"]), ("REJECTED_TAMPER:FORGED_CERTIFICATION", 4))
+        self.assertEqual(run_rep["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
         # Exact ANTI_GREEN_LIGHT_CERTIFICATION string is accepted cleanly
         ok_raw = load_golden_subcase("G13.b_monitor_prefix")
