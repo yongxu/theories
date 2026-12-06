@@ -86,6 +86,16 @@ WALLS = {
   exact h0""",
         r"type mismatch",
     ),
+    "mean_width_disjoint_bypass": (
+        """∀ A B : Finset (Fin 2 → ℝ),
+          meanWidth geomDirs (A ∪ B) + meanWidth geomDirs (A ∩ B) ≤
+            meanWidth geomDirs A + meanWidth geomDirs B""",
+        """intro hall
+  exact not_lt_of_ge (hall disjHullA disjHullB) meanWidth_disjoint_hull_breaks_submodularity.2""",
+        """unfold BadClaim
+  exact fun A B => meanWidth_intersecting_hull_submodular geomDirs A B""",
+        r"type mismatch",
+    ),
 }
 
 
@@ -292,14 +302,18 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
         mutation.write_text(base + "\ndef warnProbe (unusedArgument : Nat) : Nat := 0\n", encoding="utf-8")
         lean_rejects(context, build, mutation, base.count("\n") + 1, r"unused variable.*unusedArgument")
 
-    def audit_probe(source: str, expected: str) -> None:
+    def audit_probe(source: str, expected: str, zero_axiom: bool = False) -> None:
         module = "AuditProbe"
         path = build / check.relative(module)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(source, encoding="utf-8")
         check.clean(check.lean(context, build, "-o", path.with_suffix(".olean"), path))
         entry = {"header_imports": [], "authored": {}, "other_constants": {}, "expected_theorems": []}
-        rejects(lambda: check.audit_environment(build, context, {module: entry}, {module: {}}), expected)
+        zero_mods = frozenset([module]) if zero_axiom else frozenset()
+        rejects(
+            lambda: check.audit_environment(build, context, {module: entry}, {module: {}}, zero_mods),
+            expected,
+        )
 
     def axiom_leak() -> None:
         path = build / "Foreign.lean"
@@ -333,6 +347,11 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
     lean_cases = {
         "unused_variable_warning": warning,
         "unreferenced_axiom_leak": axiom_leak,
+        "zero_axiom_propext_leak": lambda: audit_probe(
+            "import Init\ntheorem leaky (p q : Prop) (h : p ↔ q) : p = q := propext h\n",
+            "disallowed axioms: leaky",
+            zero_axiom=True,
+        ),
         "unused_kernel_premise": lambda: audit_probe(
             "theorem ignored (_h : False) : True := trivial\n",
             "unused theorem premise: ignored",
