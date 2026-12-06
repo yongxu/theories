@@ -79,7 +79,7 @@ With all `23` convergence queue cards + `4` `PRC8 v5/v6` cards archived (`0` pen
 
 ### `BO6` Infrastructure Addendum — Headroom-Gated Dual-Slot Lean & Centralized Hotspots
 
-Per [`BO6`](board/rows/BO6.md) ([6 December 2026](../sources/15-codex-theory-conversations/2026-12-06-bo6-memory-git-lean-and-green-main.md)):
+Per [`BO6`](BECOMING-WORKBOARD.md) ([6 December 2026](../sources/15-codex-theory-conversations/2026-12-06-bo6-memory-git-lean-and-green-main.md)):
 
 - **Headroom-Gated Dual-Slot Lean Concurrency:** Check `python3 -B -O tools/research/merge_train.py status` (`lean_slots_recommended`). When `lean_slots_recommended == 2` (`swap_used_gb < 14.0` and `free_disk_gb >= 30.0`), up to `2` independent disjoint leaf Lean `-j 1` builds may run concurrently (never shared core/`OperationalSpace` hubs). Under tighter memory/disk (`lean_slots_recommended == 1`), remain on serialized `Solo -j 1`.
 - **Centralized Global Index Generation:** Feature branches leave `sources/README.md`, `_process/DIRECTIVE-INDEX.md`, and `_process/architecture/generated-manifest.json` unedited; `merge_train.py` automatically resolves `HOTSPOT_GENERATED`-only collisions and regenerates indexes once per train.
