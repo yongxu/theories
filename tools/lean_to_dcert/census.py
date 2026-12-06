@@ -154,11 +154,30 @@ def resolve_lean_path(lean_dir: Path = LEAN_DIR) -> str:
 
 
 def _find_local_lean_source(module_name: str, lean_dir: Path = LEAN_DIR) -> Path | None:
-    rel_parts = module_name.split(".")
-    for base in (lean_dir / "becoming", lean_dir / "constructive-synthesis"):
-        cand = base / Path(*rel_parts).with_suffix(".lean")
+    rel_path = Path(*module_name.split(".")).with_suffix(".lean")
+    fast_bases = (
+        lean_dir / "becoming",
+        lean_dir / "constructive-synthesis",
+        lean_dir / "compiler-target",
+        lean_dir / "daoli-l2",
+        lean_dir / "open-ontology",
+        lean_dir / "generative-viability",
+        lean_dir / "scale-irreducibility",
+    )
+    for base in fast_bases:
+        cand = base / rel_path
         if cand.is_file():
             return cand
+    fast_set = set(fast_bases)
+    if lean_dir.is_dir():
+        for child in sorted(lean_dir.iterdir()):
+            if not child.is_dir():
+                continue
+            if child.name.startswith(".") or child.name in (".lake", "archive") or child in fast_set:
+                continue
+            cand = child / rel_path
+            if cand.is_file():
+                return cand
     return None
 
 
@@ -250,6 +269,14 @@ def _prepare_fresh_init_overlay(
     # Lean stops at the first LEAN_PATH entry containing a namespace directory (e.g. `Becoming/`),
     # so symlink sibling prebuilt `.olean`s into `overlay_dir` for any namespace directory we populate.
     to_build_set = set(to_build)
+    build_ancestors: set[Path] = set()
+    for mod in to_build:
+        cur = Path(*mod.split(".")).parent
+        while True:
+            build_ancestors.add(cur)
+            if cur == Path(".") or cur.parent == cur:
+                break
+            cur = cur.parent
     populated_ns_dirs: set[Path] = set()
     for mod in to_build:
         rel_dir = Path(*mod.split(".")).parent
@@ -271,7 +298,7 @@ def _prepare_fresh_init_overlay(
                                 os.symlink(entry, link_path)
                     elif entry.is_dir():
                         sub_rel = rel_dir / entry.name
-                        if sub_rel not in populated_ns_dirs:
+                        if sub_rel not in build_ancestors and sub_rel not in populated_ns_dirs:
                             link_path = target_dir / entry.name
                             if not link_path.exists():
                                 os.symlink(entry, link_path)

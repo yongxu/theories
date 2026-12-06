@@ -30,6 +30,7 @@ structure LowerCtx where
   useTwins : Bool := true
   allowStd3 : Bool := false
   modMap : Std.HashMap Name Name := {}
+  currentDecl : Name := .anonymous
   deriving Inhabited
 
 structure LowerState where
@@ -77,12 +78,57 @@ partial def encodeNatExpr (n : Nat) : LowerM Expr := do
       modify fun st => { st with extraDeps := st.extraDeps.insert ``Nat.add }
       return mkApp2 (mkConst ``Nat.add) mulExpr (unaryNatExpr r)
 
+partial def stripMData : Expr → Expr
+  | .mdata _ b => stripMData b
+  | e => e
+
+partial def peelProjLambdaBody (e : Expr) (count : Nat := 0) : (Nat × Expr) :=
+  match stripMData e with
+  | .lam _ _ b _ => peelProjLambdaBody b (count + 1)
+  | body => (count, body)
+
+def isCanonicalProjLambda (structName : Name) (idx : Nat) (numBinders : Nat) (e : Expr) : Bool :=
+  let (n, body) := peelProjLambdaBody e
+  if n != numBinders then false
+  else
+    match body with
+    | .proj s i arg =>
+      match stripMData arg with
+      | .bvar 0 => s == structName && i == idx
+      | _ => false
+    | _ => false
+
+def findCanonicalProjFn? (env : Environment) (structName : Name) (idx : Nat) : Option Name := Id.run do
+  let some (.inductInfo ind) := env.find? structName | return none
+  if ind.all.length != 1 || ind.isNested || ind.ctors.length != 1 || ind.numIndices != 0 then
+    return none
+  let some sinfo := Lean.getStructureInfo? env structName | return none
+  for fi in sinfo.fieldInfo do
+    if let some (.defnInfo dv) := env.find? fi.projFn then
+      if dv.safety == .safe && dv.levelParams == ind.levelParams &&
+          isCanonicalProjLambda structName idx (ind.numParams + 1) dv.value then
+        return some fi.projFn
+  return none
+
+def findOwnProjTarget? (env : Environment) (canonical : Name) (v : DefinitionVal) : Option (Name × Nat) :=
+  let (k, body) := peelProjLambdaBody v.value
+  match body with
+  | .proj structName idx arg =>
+    match stripMData arg with
+    | .bvar 0 =>
+      match env.find? structName with
+      | some (.inductInfo ind) =>
+        if ind.all.length == 1 && !ind.isNested && ind.ctors.length == 1 && ind.numIndices == 0 &&
+            k == ind.numParams + 1 && v.levelParams == ind.levelParams &&
+            findCanonicalProjFn? env structName idx == some canonical then
+          some (structName, idx)
+        else none
+      | _ => none
+    | _ => none
+  | _ => none
+
 mutual
-partial def ensureProjDef (structName : Name) (idx : Nat) : LowerM Name := do
-  let projName := structName ++ Name.mkSimple s!"_proj_{idx}"
-  let st ← get
-  if st.synthDefs.contains projName then
-    return projName
+partial def buildProjRecTerm (structName : Name) (idx : Nat) (useLevelParams : List Name) : LowerM (Expr × Expr) := do
   let env ← getEnv
   let some (.inductInfo ind) := env.find? structName
     | throwError "proj:non_inductive:{structName}"
@@ -93,11 +139,12 @@ partial def ensureProjDef (structName : Name) (idx : Nat) : LowerM Name := do
   let ctorName := ind.ctors.head!
   let some (.ctorInfo ctor) := env.find? ctorName
     | throwError "proj:missing_ctor:{ctorName}"
-  let lvls := ind.levelParams.map Level.param
+  let lvls := useLevelParams.map Level.param
   let recName := mkRecName structName
   let some (.recInfo recInfo) := env.find? recName
     | throwError "proj:missing_rec:{recName}"
-  let (projTy, projVal) ← Meta.forallBoundedTelescope ind.type (some ind.numParams) fun pVars _ => do
+  let indTy := ind.type.instantiateLevelParams ind.levelParams lvls
+  Meta.forallBoundedTelescope indTy (some ind.numParams) fun pVars _ => do
     let sTy := mkAppN (mkConst structName lvls) pVars
     Meta.withLocalDeclD `s sTy fun sVar => do
       let mut origCt := ctor.type.instantiateLevelParams ctor.levelParams lvls
@@ -132,6 +179,16 @@ partial def ensureProjDef (structName : Name) (idx : Nat) : LowerM Name := do
       let recApp := mkAppN (mkConst recName recLvls) (pVars ++ #[motive, minor, sVar])
       let projVal ← Meta.mkLambdaFVars (pVars.push sVar) recApp
       pure (projTy, projVal)
+
+partial def ensureProjDef (structName : Name) (idx : Nat) : LowerM Name := do
+  let projName := structName ++ Name.mkSimple s!"_proj_{idx}"
+  let st ← get
+  if st.synthDefs.contains projName then
+    return projName
+  let env ← getEnv
+  let some (.inductInfo ind) := env.find? structName
+    | throwError "proj:non_inductive:{structName}"
+  let (projTy, projVal) ← buildProjRecTerm structName idx ind.levelParams
   let prevExtra := (← get).extraDeps
   let mut deps := projVal.foldConsts (projTy.foldConsts ({} : NameSet) (fun n s => s.insert n)) (fun n s => s.insert n)
   deps := deps.foldl (fun acc d => acc.insert d) prevExtra
@@ -186,7 +243,15 @@ partial def lowerExpr (e : Expr) : LowerM Expr := do
     let env ← getEnv
     let some (.inductInfo ind) := env.find? structName
       | throwError "proj:non_inductive:{structName}"
-    let projName ← ensureProjDef structName idx
+    let projName ←
+      if let some canonProj := findCanonicalProjFn? env structName idx then
+        if canonProj != (← read).currentDecl then
+          modify fun st => { st with extraDeps := st.extraDeps.insert canonProj }
+          pure canonProj
+        else
+          ensureProjDef structName idx
+      else
+        ensureProjDef structName idx
     let structExpr' ← lowerExpr structExpr
     let params' ← args[:ind.numParams].toArray.mapM lowerExpr
     return mkAppN (mkConst projName lvls) (params' ++ #[structExpr'])
@@ -904,7 +969,7 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
 
   let runLower {α} (act : LowerM α) : MetaM (Except String (α × LowerState)) := do
     try
-      let (v, st) ← (act.run ctx).run ({} : LowerState)
+      let (v, st) ← (act.run { ctx with currentDecl := canonical }).run ({} : LowerState)
       return .ok (v, st)
     catch e =>
       return .error (← e.toMessageData.toString)
@@ -1029,10 +1094,17 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
           if defEqOk then
             valExpr := rewritten
             twinTag := some "struct_eta_free"
-    valExpr ← cseExpr valExpr
+    let ownProj? := if twinTag.isNone then findOwnProjTarget? env canonical v else none
+    if ownProj?.isNone then
+      valExpr ← cseExpr valExpr
     let res ← runLower do
       let ty' ← lowerExpr v.type
-      let val' ← lowerExpr valExpr
+      let val' ←
+        match ownProj? with
+        | some (structName, idx) =>
+          let (_, recVal) ← buildProjRecTerm structName idx v.levelParams
+          pure recVal
+        | none => lowerExpr valExpr
       pure (ty', val')
     match res with
     | .error err => return (#[emitReject err (classifyRejectBucket err)], some err)
