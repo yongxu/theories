@@ -11,7 +11,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 616 modules are listed on 8 parts of about equal size, the largest 795,328 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 621 modules are listed on 8 parts of about equal size, the largest 795,328 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
@@ -21,8 +21,8 @@ This group's 616 modules are listed on 8 parts of about equal size, the largest 
 | [Part 4 of 8](../lean-declarations/becoming-periphery-part-4.md) | 87, from SpacetimeSyndromeDistance.lean to CompositionalBottleneck.lean | 1,890 |
 | [Part 5 of 8](../lean-declarations/becoming-periphery-part-5.md) | 118, from DeterministicGroundingBridge.lean to SuperlinearWireTC0FastCAPP.lean | 1,686 |
 | [Part 6 of 8](../lean-declarations/becoming-periphery-part-6.md) | 78, from WhiteBoxTC0FastCAPP.lean to MerminPeresL1.lean | 2,224 |
-| [Part 7 of 8](../lean-declarations/becoming-periphery-part-7.md) | 104, from NoisyCSSMerminPeres.lean to LanguageToLearning.lean | 1,945 |
-| [Part 8 of 8](../lean-declarations/becoming-periphery-part-8.md) | 2, from MetaPolarity.lean to NeuralToLanguage.lean | 210 |
+| [Part 7 of 8](../lean-declarations/becoming-periphery-part-7.md) | 102, from NoisyCSSMerminPeres.lean to ClassicalitySeparations.lean | 1,955 |
+| [Part 8 of 8](../lean-declarations/becoming-periphery-part-8.md) | 9, from Instances.lean to NeuralToLanguage.lean | 333 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -630,15 +630,20 @@ This group's 616 modules are listed on 8 parts of about equal size, the largest 
 | <a id="module-8da9a9af2226"></a>[UmegakiDPI.lean](../lean-declarations/becoming-periphery-part-7.md#module-8da9a9af2226) | part 7 | 0 |
 | <a id="module-08a32e773c97"></a>[Core.lean](../lean-declarations/becoming-periphery-part-7.md#module-08a32e773c97) | part 7 | 36 |
 | <a id="module-6f17e5e44857"></a>[Corollaries.lean](../lean-declarations/becoming-periphery-part-7.md#module-6f17e5e44857) | part 7 | 43 |
+| <a id="module-2e7ccbb8762c"></a>[UnificationFrontiers.lean](../lean-declarations/becoming-periphery-part-7.md#module-2e7ccbb8762c) | part 7 | 4 |
+| <a id="module-d523ff24e658"></a>[IndividuationAndEmergence.lean](../lean-declarations/becoming-periphery-part-7.md#module-d523ff24e658) | part 7 | 39 |
+| <a id="module-f1077f2e6fe2"></a>[NonlinearEvalDeception.lean](../lean-declarations/becoming-periphery-part-7.md#module-f1077f2e6fe2) | part 7 | 30 |
+| <a id="module-aaab71db5617"></a>[RelationalNecessity.lean](../lean-declarations/becoming-periphery-part-7.md#module-aaab71db5617) | part 7 | 32 |
+| <a id="module-780b17ab183c"></a>[ScopeOrderFourWallFold.lean](../lean-declarations/becoming-periphery-part-7.md#module-780b17ab183c) | part 7 | 28 |
 | <a id="module-358de28cc28b"></a>[UniversalKernel.lean](../lean-declarations/becoming-periphery-part-7.md#module-358de28cc28b) | part 7 | 0 |
 | <a id="module-a0068e2c5fbc"></a>[Base.lean](../lean-declarations/becoming-periphery-part-7.md#module-a0068e2c5fbc) | part 7 | 1 |
 | <a id="module-41c0de3fbf94"></a>[ClassicalitySeparations.lean](../lean-declarations/becoming-periphery-part-7.md#module-41c0de3fbf94) | part 7 | 14 |
-| <a id="module-a88fb6266990"></a>[Instances.lean](../lean-declarations/becoming-periphery-part-7.md#module-a88fb6266990) | part 7 | 9 |
-| <a id="module-75e7ec686e56"></a>[UniversalLaws.lean](../lean-declarations/becoming-periphery-part-7.md#module-75e7ec686e56) | part 7 | 8 |
-| <a id="module-daa761f686b4"></a>[FoldBifurcation.lean](../lean-declarations/becoming-periphery-part-7.md#module-daa761f686b4) | part 7 | 15 |
-| <a id="module-c24e6fba1313"></a>[SlowingDown.lean](../lean-declarations/becoming-periphery-part-7.md#module-c24e6fba1313) | part 7 | 24 |
-| <a id="module-744d8609f162"></a>[WorldModelLanguage.lean](../lean-declarations/becoming-periphery-part-7.md#module-744d8609f162) | part 7 | 0 |
-| <a id="module-20316f57757b"></a>[CoLanguage.lean](../lean-declarations/becoming-periphery-part-7.md#module-20316f57757b) | part 7 | 40 |
-| <a id="module-75e22988e59b"></a>[LanguageToLearning.lean](../lean-declarations/becoming-periphery-part-7.md#module-75e22988e59b) | part 7 | 27 |
+| <a id="module-a88fb6266990"></a>[Instances.lean](../lean-declarations/becoming-periphery-part-8.md#module-a88fb6266990) | part 8 | 9 |
+| <a id="module-75e7ec686e56"></a>[UniversalLaws.lean](../lean-declarations/becoming-periphery-part-8.md#module-75e7ec686e56) | part 8 | 8 |
+| <a id="module-daa761f686b4"></a>[FoldBifurcation.lean](../lean-declarations/becoming-periphery-part-8.md#module-daa761f686b4) | part 8 | 15 |
+| <a id="module-c24e6fba1313"></a>[SlowingDown.lean](../lean-declarations/becoming-periphery-part-8.md#module-c24e6fba1313) | part 8 | 24 |
+| <a id="module-744d8609f162"></a>[WorldModelLanguage.lean](../lean-declarations/becoming-periphery-part-8.md#module-744d8609f162) | part 8 | 0 |
+| <a id="module-20316f57757b"></a>[CoLanguage.lean](../lean-declarations/becoming-periphery-part-8.md#module-20316f57757b) | part 8 | 40 |
+| <a id="module-75e22988e59b"></a>[LanguageToLearning.lean](../lean-declarations/becoming-periphery-part-8.md#module-75e22988e59b) | part 8 | 27 |
 | <a id="module-4799e784eb67"></a>[MetaPolarity.lean](../lean-declarations/becoming-periphery-part-8.md#module-4799e784eb67) | part 8 | 152 |
 | <a id="module-165b7c0612df"></a>[NeuralToLanguage.lean](../lean-declarations/becoming-periphery-part-8.md#module-165b7c0612df) | part 8 | 58 |
