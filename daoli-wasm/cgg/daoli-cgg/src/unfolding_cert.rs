@@ -36,8 +36,8 @@ use crate::lower_ucic::{
     cgg_prelude_decls, CONST_CLOSED, CONST_EQ, CONST_EQ_REC, CONST_EQ_REFL,
 };
 use crate::wire_v1::{
-    OVERALL_CERTIFICATION, ROLE_RETRACTION, STATUS_KERNEL_REJECTED, STATUS_KERNEL_VERIFIED,
-    STATUS_REJECTED_FW2, STATUS_REJECTED_READING_U, STATUS_UNMAPPED, WIRE_SCHEMA_VERSION,
+    OVERALL_CERTIFICATION, ROLE_RETRACTION, STATUS_KERNEL_REJECTED, STATUS_REJECTED_FW2,
+    STATUS_REJECTED_READING_U, STATUS_UNMAPPED, WIRE_SCHEMA_VERSION,
 };
 
 pub const MAX_CGG_UNFOLDING_NODES: usize = 64;
@@ -45,6 +45,8 @@ pub const MAX_CGG_COUPLINGS: usize = 128;
 pub const MAX_CGG_TRAJECTORY_EDGES: usize = 256;
 const MAX_RATIONAL_DIGITS: usize = 4096;
 
+pub const STATUS_FINITE_MODEL_PROVED: &str = "FINITE_MODEL_PROPERTY_PROVED";
+pub const STATUS_NORMATIVE_OFFER_UNANCHORED: &str = "NORMATIVE_OFFER_UNANCHORED";
 pub const STATUS_WALL_UNDECIDABLE: &str = "WALL_UNDECIDABLE_DELEGATE";
 pub const STATUS_REJECTED_COUPLED_LOCUS: &str = "REJECTED_COUPLED_LOCUS";
 pub const STATUS_REJECTED_BACKACTION: &str = "REJECTED_BACKACTION_PRESENT";
@@ -1096,8 +1098,14 @@ impl KernelBuilder {
                 )
             })?;
 
-        let lean4 = if export_lean {
+        let effective_export = stratum == Stratum::S1 && export_lean;
+        let lean4 = if effective_export {
             Some(export_env_to_lean4(&env, root_id).map_err(|e| format!("{e:?}")))
+        } else {
+            None
+        };
+        let effective_anchor = if stratum == Stratum::S1 {
+            Some(String::from(becoming_anchor))
         } else {
             None
         };
@@ -1110,7 +1118,7 @@ impl KernelBuilder {
             dcert_len: cert_bytes.len(),
             sha256: hex_bytes(&verified.sha256),
             steps_used: verified.steps_used,
-            becoming_anchor: String::from(becoming_anchor),
+            becoming_anchor: effective_anchor,
             lean4,
         })
     }
@@ -1124,7 +1132,7 @@ struct VerifiedTheorem {
     dcert_len: usize,
     sha256: String,
     steps_used: u64,
-    becoming_anchor: String,
+    becoming_anchor: Option<String>,
     lean4: Option<Result<String, String>>,
 }
 
@@ -1138,8 +1146,10 @@ impl VerifiedTheorem {
             ("dcert_len", Value::number(self.dcert_len)),
             ("sha256", Value::from(self.sha256.as_str())),
             ("steps_used", Value::u64_num(self.steps_used)),
-            ("becoming_anchor", Value::from(self.becoming_anchor.as_str())),
         ]);
+        if let Some(anchor) = &self.becoming_anchor {
+            obj.insert("becoming_anchor", Value::from(anchor.as_str()));
+        }
         match &self.lean4 {
             Some(Ok(src)) => obj.insert("lean4", Value::from(src.as_str())),
             Some(Err(e)) => obj.insert("lean4_error", Value::from(e.as_str())),
@@ -2465,7 +2475,8 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     ]);
 
     // 2. Firewall 2 (`REJECTED_FW2`, `E-CGG-FW2-SMUGGLE`)
-    if matches!(bundle.stratum, Stratum::S3 | Stratum::U) && !bundle.lean_anchors.is_empty() {
+    // Any non-S1 bundle (`S2`/`S3`/`U`) is forbidden from declaring `lean_anchors`.
+    if bundle.stratum != Stratum::S1 && !bundle.lean_anchors.is_empty() {
         let msg = format!(
             "E-FW2-SMUGGLE: Stratum {} Op 14 bundle cannot declare lean_anchors",
             bundle.stratum.as_str()
@@ -2556,6 +2567,29 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         return Ok(out);
     }
 
+    // 5b. Normative `[S3]` offers cannot launder into kernel verification, anchors, or Lean export.
+    if bundle.stratum == Stratum::S3 {
+        let msg = "Normative [S3] offer stays unanchored and cannot enter Op 14 kernel certification (独 ⊭)";
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_NORMATIVE_OFFER_UNANCHORED));
+        out.insert("error", diag_json("E-CGG-FW2-TAINT", msg));
+        out.insert("error_codes", str_array(["E-CGG-FW2-TAINT"].into_iter()));
+        return Ok(out);
+    }
+
+    // 5c. Non-S1 (`S2`) bundles cannot export Lean 4 code.
+    if bundle.stratum != Stratum::S1 && bundle.export_lean {
+        let msg = format!(
+            "Stratum {} Op 14 bundle cannot export Lean 4 (only S1 may export)",
+            bundle.stratum.as_str()
+        );
+        out.insert("ok", Value::Bool(false));
+        out.insert("status", Value::from(STATUS_REJECTED_FW2));
+        out.insert("error", diag_json("E-CGG-NON-S1-EXPORT", &msg));
+        out.insert("error_codes", str_array(["E-CGG-NON-S1-EXPORT"].into_iter()));
+        return Ok(out);
+    }
+
     // 6. Verify requested kernel theorems via `"DCERT\x01"` + `daoli_kernel`.
     let mut verified_theorems: Vec<VerifiedTheorem> = Vec::with_capacity(bundle.theorem_targets.len());
     let mut open_future_branch = String::from("none");
@@ -2640,7 +2674,7 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
         .map(|t| t.kernel_stratum)
         .unwrap_or(bundle.stratum.as_str());
 
-    if bundle.export_lean {
+    if bundle.stratum == Stratum::S1 && bundle.export_lean {
         let mut lean_parts = Vec::new();
         for t in &verified_theorems {
             if let Some(Ok(src)) = &t.lean4 {
@@ -2653,7 +2687,7 @@ fn execute_inner(val: &Value) -> Result<Value, Diagnostic> {
     }
 
     out.insert("ok", Value::Bool(true));
-    out.insert("status", Value::from(STATUS_KERNEL_VERIFIED));
+    out.insert("status", Value::from(STATUS_FINITE_MODEL_PROVED));
     out.insert("kernel_verified", Value::Bool(true));
     out.insert("error_codes", Value::Array(Vec::new()));
     out.insert("open_future_branch", Value::from(open_future_branch.as_str()));

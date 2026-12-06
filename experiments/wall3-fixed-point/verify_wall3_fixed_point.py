@@ -1369,16 +1369,14 @@ def _verify_downstream_convergence() -> dict[str, Any]:
     cp1 = uw_mod.verify_fiber_context_disjoint()
     require(isinstance(cp1, dict) and cp1.get("ok") is True and not cp1.get("collisions"), f"unified_wen CP1 disjoint check failed: {cp1}")
 
-    # Byte-identical JSON pairs: daoli/ vs experiments/guarded-alignment-runtime/guarded_alignment/
+    # Canonical JSONs in daoli/ (duplicates under guarded_alignment/ removed)
     json_pairs: dict[str, str] = {}
     for fname in ("zh_grammar_golden_v1.json", "prc_v3_adt_schema.json", "cgg_golden_v1.json"):
         p_main = REPO_ROOT / "daoli" / fname
         p_ga = REPO_ROOT / "experiments/guarded-alignment-runtime/guarded_alignment" / fname
         require(p_main.is_file(), f"Missing {p_main}")
-        require(p_ga.is_file(), f"Missing {p_ga}")
+        require(not p_ga.exists(), f"Duplicate JSON still present: {p_ga}")
         b_main = p_main.read_bytes()
-        b_ga = p_ga.read_bytes()
-        require(b_main == b_ga, f"JSON pair mismatch between {p_main} and {p_ga}")
         json_pairs[fname] = sha256_bytes(b_main)
 
     # daoli-kernel freeze invariance: all 18 files + git diff + built WASM binary

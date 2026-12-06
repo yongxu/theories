@@ -28,10 +28,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from fractions import Fraction
+from pathlib import Path
 from typing import Any, BinaryIO
 
 from .canonical_lexicon import (
@@ -105,6 +107,101 @@ INTERNAL_ERROR = -32603
 SERVER_NOT_INITIALIZED = -32002
 
 SENTENCE_DELIMITERS: frozenset[str] = frozenset("。！？；!?;\n")
+
+_FORMAL_WEN_SUFFIXES: tuple[str, ...] = (".wen", ".daoli", ".dl")
+_FORMAL_WEN_KEYWORDS: tuple[str, ...] = (
+    "引入序",
+    "序",
+    "prelude",
+    "归纳",
+    "inductive",
+    "型类",
+    "类型类",
+    "结构",
+    "struct",
+    "structure",
+    "class",
+    "instance",
+    "实例",
+    "定义",
+    "theorem",
+    "定理",
+    "导入",
+    "import",
+    "引入",
+    "归图",
+    "解读",
+    "reading",
+    "愿景",
+    "offer",
+    "形式锚",
+    "lean_anchor",
+    "monitor",
+    "module",
+    "型",
+    "构",
+    "类",
+    "定",
+    "术",
+    "函",
+    "律",
+    "引",
+    "界",
+    "系",
+    "观",
+    "验",
+    "def",
+    "fn",
+    "law",
+    "sys",
+)
+_FORMAL_WEN_DECL_RE = re.compile(
+    r"^(?:\[[^\]]+\]\s*)*(?:"
+    + "|".join(re.escape(k) for k in _FORMAL_WEN_KEYWORDS)
+    + r")(?:\s*(?:[:;；{([]|:=|->|=>)|(?:\s+[A-Za-z_\u4e00-\u9fff\u3400-\u4dbf]))"
+)
+_FORMAL_ELAB_HEADS: frozenset[str] = frozenset({
+    "序",
+    "引入序",
+    "prelude",
+    "型",
+    "归纳",
+    "inductive",
+    "构",
+    "结构",
+    "struct",
+    "structure",
+    "类",
+    "型类",
+    "类型类",
+    "class",
+    "例",
+    "实例",
+    "instance",
+    "定",
+    "定义",
+    "术",
+    "def",
+    "fn",
+    "定理",
+    "theorem",
+    "律",
+    "引",
+    "引入",
+    "导入",
+    "import",
+    "解读",
+    "reading",
+    "愿",
+    "愿景",
+    "offer",
+})
+_NON_ELAB_DIALECT_RE = re.compile(r"(?:^|\s)(?:归图|函|系|monitor|law|sys)\b")
+_VERIFIED_STATUSES: frozenset[str] = frozenset({
+    "KERNEL_VERIFIED",
+    "SHAPE_AND_TAINT_CHECKED",
+    "FINITE_MODEL_PROPERTY_PROVED",
+})
 
 RULE2_MESSAGE_TEMPLATE = (
     "Rule 2 依然未知 ({glyph}): finite checks remain UNDECIDED until mapped "
@@ -220,12 +317,191 @@ class TextDocument:
 # Sentence splitting & document analysis
 # ---------------------------------------------------------------------------
 
+def _strip_wen_comments(text: str) -> str:
+    """Replace ``--`` / ``//`` line comments and ``/- ... -/`` block comments with spaces."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    in_str = False
+    block_depth = 0
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                out.extend((" ", " "))
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                out.extend((" ", " "))
+                i += 2
+            else:
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+            continue
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+        elif ch == "/" and nxt == "-":
+            block_depth = 1
+            out.extend((" ", " "))
+            i += 2
+        elif (ch == "-" and nxt == "-") or (ch == "/" and nxt == "/"):
+            while i < n and text[i] != "\n":
+                out.append(" ")
+                i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _is_formal_wen_unit(unit: str) -> bool:
+    """Return True when ``unit`` is formal ``文`` code rather than natural Chinese ``语`` prose."""
+    cleaned = _strip_wen_comments(unit).strip()
+    if not cleaned:
+        return False
+    first_line = cleaned.splitlines()[0].strip()
+    if _FORMAL_WEN_DECL_RE.match(first_line) or _FORMAL_WEN_DECL_RE.match(cleaned):
+        return True
+    if ":=" in cleaned or "::=" in cleaned or "->" in cleaned or "=>" in cleaned:
+        return True
+    if "[理×" in cleaned or (cleaned.startswith("序") and cleaned.rstrip().endswith((";", "；"))):
+        return True
+    return False
+
+
+def _looks_like_formal_wen(text: str, uri: str = "") -> bool:
+    """Detect whether ``text`` contains formal ``文`` declarations or comment/brace syntax."""
+    stripped = _strip_wen_comments(text)
+    if stripped != text and ("--" in text or "//" in text or "/-" in text):
+        for raw_line in stripped.splitlines():
+            line = raw_line.strip()
+            if line and _is_formal_wen_unit(line):
+                return True
+    for raw_line in stripped.splitlines():
+        line = raw_line.strip()
+        if line and _is_formal_wen_unit(line):
+            return True
+    if uri.lower().endswith(_FORMAL_WEN_SUFFIXES) and any(
+        tok in stripped for tok in (";", "{", "}", ":=", ":", "->")
+    ):
+        return True
+    return False
+
+
+def _split_formal_wen_spans(text: str) -> list[tuple[int, int]]:
+    """Split formal ``文`` documents on top-level ``;``/``；`` or newline boundaries outside comments/braces."""
+    spans: list[tuple[int, int]] = []
+    n = len(text)
+    in_str = False
+    block_depth = 0
+    brace_depth = 0
+    paren_depth = 0
+    bracket_depth = 0
+
+    def _push(s: int, e: int) -> None:
+        while s < e and text[s].isspace():
+            s += 1
+        while e > s and text[e - 1].isspace():
+            e -= 1
+        if s < e:
+            cleaned = _strip_wen_comments(text[s:e]).strip()
+            if cleaned and any(ch.isalnum() for ch in cleaned):
+                spans.append((s, e))
+
+    start = 0
+    i = 0
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                i += 1
+            continue
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            i += 1
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        if (ch == "-" and nxt == "-") or (ch == "/" and nxt == "/"):
+            nl = text.find("\n", i)
+            if nl < 0:
+                break
+            i = nl + 1
+            continue
+        if ch == "{":
+            brace_depth += 1
+        elif ch == "}" and brace_depth > 0:
+            brace_depth -= 1
+        elif ch == "(":
+            paren_depth += 1
+        elif ch == ")" and paren_depth > 0:
+            paren_depth -= 1
+        elif ch == "[":
+            bracket_depth += 1
+        elif ch == "]" and bracket_depth > 0:
+            bracket_depth -= 1
+        elif brace_depth == 0 and paren_depth == 0 and bracket_depth == 0:
+            if ch in (";", "；", "。", "！", "？"):
+                _push(start, i + 1)
+                start = i + 1
+            elif ch == "\n":
+                cur_clean = _strip_wen_comments(text[start:i]).strip()
+                if cur_clean and not _is_formal_wen_unit(cur_clean):
+                    _push(start, i)
+                    start = i + 1
+                elif cur_clean and not cur_clean.endswith((":=", ":", ",", "->", "=>")):
+                    rest = _strip_wen_comments(text[i + 1:]).lstrip()
+                    if rest:
+                        next_line = rest.splitlines()[0].strip()
+                        if _FORMAL_WEN_DECL_RE.match(next_line):
+                            _push(start, i)
+                            start = i + 1
+        i += 1
+    _push(start, n)
+    return spans
+
+
 def split_sentences(text: str) -> list[tuple[int, int]]:
-    """Split ``text`` into ``(start, end)`` char spans on Chinese sentence boundaries.
+    """Split ``text`` into ``(start, end)`` char spans on Chinese sentence or formal ``文`` boundaries.
 
     The terminating ``。！？；`` is kept inside its sentence; newlines are not.
     Leading/trailing whitespace is trimmed and punctuation-only pieces dropped.
+    Formal ``文`` comments, brace blocks, and declarations are preserved intact.
     """
+    if _looks_like_formal_wen(text):
+        return _split_formal_wen_spans(text)
+
     spans: list[tuple[int, int]] = []
 
     def _push(s: int, e: int) -> None:
@@ -273,6 +549,8 @@ class SentenceAnalysis:
     school: str = "neutral"
     raw_school: str = ""
     op14_summary: dict[str, Any] | None = None
+    is_formal_wen: bool = False
+    elab_result: dict[str, Any] | None = None
 
 
 @dataclass(slots=True)
@@ -328,13 +606,39 @@ def _effective_compiler_school(raw_school: str, normalized_school: str) -> str |
     return raw_clean if raw_clean else normalized_school
 
 
+def _route_formal_wen_to_elab(source: str) -> dict[str, Any] | None:
+    """Route formal ``文`` declarations to ``daoli-elab`` via ``daoli.wasm_dispatch`` when applicable."""
+    cleaned = _strip_wen_comments(source).strip()
+    if not cleaned:
+        return None
+    if _NON_ELAB_DIALECT_RE.search(cleaned):
+        return None
+    has_elab_head = any(
+        re.match(r"^(?:\[[^\]]+\]\s*)*(?:" + re.escape(h) + r")(?:\s*(?:[:;；{([]|:=)|(?:\s+))", line.strip())
+        for line in cleaned.splitlines()
+        if line.strip()
+    )
+    if not has_elab_head:
+        return None
+    try:
+        from . import wasm_dispatch
+
+        repo_root = Path(__file__).resolve().parents[1]
+        wb = wasm_dispatch._load_bridge_module(repo_root, "wasm_backend")
+        res = wb.run_elab(source, op=1, export_lean4=False)
+        return res if isinstance(res, dict) else None
+    except (FileNotFoundError, ImportError, OSError, RuntimeError, TypeError, ValueError):
+        return None
+
+
 def analyze_document(
     text: str,
     registry: VerbRegistry | None = None,
     *,
     context_school: str | None = None,
+    uri: str = "",
 ) -> DocumentAnalysis:
-    """Compile every sentence of ``text`` top-to-bottom with a growing local registry."""
+    """Compile every sentence of ``text`` top-to-bottom; route formal ``文`` code to ``daoli-elab``."""
     reg = registry if registry is not None else default_verb_registry()
     raw_school = (context_school or "").strip()
     norm_school = normalize_school_name(raw_school)
@@ -342,8 +646,15 @@ def analyze_document(
     sentences: list[SentenceAnalysis] = []
     definition_sites: dict[str, int] = {}
 
-    for start, end in split_sentences(text):
+    formal_doc = _looks_like_formal_wen(text, uri=uri)
+    spans = _split_formal_wen_spans(text) if formal_doc else split_sentences(text)
+    formal_chunks: list[tuple[int, int, str]] = []
+
+    for start, end in spans:
         sent_text = text[start:end]
+        is_formal_unit = _is_formal_wen_unit(sent_text) or (
+            uri.lower().endswith(_FORMAL_WEN_SUFFIXES) and formal_doc and ";" in sent_text
+        )
         sent = SentenceAnalysis(
             start=start,
             end=end,
@@ -352,7 +663,12 @@ def analyze_document(
             registry=reg,
             school=norm_school,
             raw_school=raw_school,
+            is_formal_wen=is_formal_unit,
         )
+        if is_formal_unit:
+            formal_chunks.append((start, end, sent_text))
+            sentences.append(sent)
+            continue
         try:
             result = compile_chinese_sentence(
                 sent_text,
@@ -448,6 +764,39 @@ def analyze_document(
                     )
                 )
         sentences.append(sent)
+
+    if formal_chunks:
+        formal_source = "\n".join(chunk for _, _, chunk in formal_chunks)
+        elab_res = _route_formal_wen_to_elab(formal_source)
+        if elab_res is not None:
+            for sent in sentences:
+                if sent.is_formal_wen:
+                    sent.elab_result = elab_res
+            if not elab_res.get("ok"):
+                err_obj = elab_res.get("error") if isinstance(elab_res.get("error"), dict) else {}
+                err_code = str(
+                    elab_res.get("code")
+                    or err_obj.get("code")
+                    or elab_res.get("verdict")
+                    or "E-ELAB-ERROR"
+                )
+                err_msg = str(
+                    elab_res.get("message")
+                    or err_obj.get("message")
+                    or elab_res.get("detail")
+                    or err_code
+                )
+                first_formal = next((s for s in sentences if s.is_formal_wen), None)
+                if first_formal is not None:
+                    first_formal.diagnostics.append(
+                        LocalDiagnostic(
+                            first_formal.start,
+                            first_formal.end,
+                            SEVERITY_ERROR,
+                            err_code,
+                            err_msg,
+                        )
+                    )
 
     return DocumentAnalysis(
         sentences=sentences,
@@ -581,6 +930,16 @@ def render_hover_markdown(
     school_label = _format_school_label(analysis.school, analysis.raw_school)
     lines: list[str] = [f"**见道 · 道理** — `{sent.text}`", ""]
     result = sent.result
+    if sent.is_formal_wen:
+        lines.append(f"- Active school: {school_label}")
+        lines.append("- Kind: formal `文` declaration (routed to `daoli-elab` / `wasm_dispatch`, never `语` prose)")
+        if sent.elab_result is not None:
+            ok = bool(sent.elab_result.get("ok"))
+            verdict = sent.elab_result.get("verdict") or sent.elab_result.get("code") or ("OK" if ok else "ERROR")
+            lines.append(f"- `daoli-elab` verdict: `{verdict}` (`ok={ok}`)")
+        for d in sent.diagnostics:
+            lines.append(f"- `{d.code}`: {d.message}")
+        return "\n".join(lines)
     if result is None or result.expr is None or node is None:
         lines.append(f"- Active school: {school_label}")
         for note in _disambiguation_notes(sent, node):
@@ -903,7 +1262,11 @@ class DaoliLspServer:
         doc = self.documents.get(uri)
         if doc is None:
             return
-        analysis = analyze_document(doc.text, context_school=self._effective_context_school())
+        analysis = analyze_document(
+            doc.text,
+            context_school=self._effective_context_school(),
+            uri=uri,
+        )
         self.analyses[uri] = analysis
         diags = [
             {
@@ -1035,6 +1398,18 @@ class DaoliLspServer:
         symbols: list[dict[str, Any]] = []
         for sent in analysis.sentences:
             full = doc.range_of(sent.start, sent.end).to_lsp()
+            if sent.is_formal_wen:
+                first_line = sent.text.splitlines()[0].strip()
+                symbols.append(
+                    {
+                        "name": first_line[:80],
+                        "detail": "formal 文 declaration (daoli-elab)",
+                        "kind": SYMBOL_KIND_MODULE,
+                        "range": full,
+                        "selectionRange": full,
+                    }
+                )
+                continue
             result = sent.result
             structure = result.clause_structure if result is not None else "COMPILE_ERROR"
             if sent.defined_schema is not None:
@@ -1096,7 +1471,11 @@ class DaoliLspServer:
             doc = self.documents.get(uri)
             analysis = self.analyses.get(uri)
             if doc is not None and analysis is None:
-                analysis = analyze_document(doc.text, context_school=self._effective_context_school())
+                analysis = analyze_document(
+                    doc.text,
+                    context_school=self._effective_context_school(),
+                    uri=uri,
+                )
 
         def _base_verdict(
             *,
@@ -1360,7 +1739,7 @@ class DaoliLspServer:
                 export_lean=export_lean,
             )
             op14_res: dict[str, Any] | None = None
-            if op13_res.get("status") == "KERNEL_VERIFIED" and verify_op14_flag:
+            if op13_res.get("status") in _VERIFIED_STATUSES and verify_op14_flag:
                 op14_res = _run_op14(sent, sent.defined_schema, schema_stratum)
             eff_ok = bool(op13_res.get("ok")) and (op14_res is None or bool(op14_res.get("ok")))
             op14_unverified = op14_res is not None and (
@@ -1446,7 +1825,7 @@ class DaoliLspServer:
                 op12=op12_res,
             )
 
-        if op12_status != "KERNEL_VERIFIED":
+        if op12_status not in _VERIFIED_STATUSES:
             unmapped_g = list(op12_res.get("unmapped_glyphs") or [])
             if op12_status == STATUS_UNMAPPED_YET and not unmapped_g:
                 unmapped_g = list(sent.result.unmapped_glyphs)
@@ -1484,7 +1863,7 @@ class DaoliLspServer:
                 export_lean=export_lean,
             )
             op14_res: dict[str, Any] | None = None
-            if op13_res.get("status") == "KERNEL_VERIFIED" and verify_op14_flag:
+            if op13_res.get("status") in _VERIFIED_STATUSES and verify_op14_flag:
                 op14_res = _run_op14(sent, schema, schema_stratum)
             eff_ok = bool(op13_res.get("ok")) and (op14_res is None or bool(op14_res.get("ok")))
             op14_unverified = op14_res is not None and (

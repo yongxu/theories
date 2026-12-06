@@ -1260,7 +1260,8 @@ fn op12_wire_s1_s2_verify_in_daoli_kernel() {
     // S1 carrier: kernel-verified DCERT with the `23->11->8` retraction tag
     let s1 = op12(&op12_wire(op12_carrier("律", "S1", &[]), &[]));
     assert_eq!(s1.get("ok").and_then(|v| v.as_bool()), Some(true), "{s1:?}");
-    assert_eq!(s1.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(s1.str("status"), Some("SHAPE_AND_TAINT_CHECKED"));
+    assert_eq!(s1.str("proved_type"), Some("∀ P : Prop, P → P"));
     assert_eq!(s1.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(s1.str("stratum"), Some("S1"));
     assert_eq!(s1.str("kernel_stratum"), Some("S1"));
@@ -1292,7 +1293,8 @@ fn op12_wire_s1_s2_verify_in_daoli_kernel() {
             ("verb_schema", json::Value::object(&[("name", json::Value::from("坠"))])),
         ],
     ));
-    assert_eq!(compound.str("status"), Some("KERNEL_VERIFIED"), "{compound:?}");
+    assert_eq!(compound.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{compound:?}");
+    assert_eq!(compound.str("proved_type"), Some("∀ P : Prop, P → P"));
     let ids: Vec<u64> = compound
         .get("const_ids")
         .unwrap()
@@ -1320,7 +1322,7 @@ fn op12_wire_s1_s2_verify_in_daoli_kernel() {
         &[("horizon", json::Value::number(8))],
     );
     let s2 = op12(&op12_wire(fw1, &[]));
-    assert_eq!(s2.str("status"), Some("KERNEL_VERIFIED"), "{s2:?}");
+    assert_eq!(s2.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{s2:?}");
     assert_eq!(s2.str("stratum"), Some("S2"));
     assert_eq!(s2.str("kernel_stratum"), Some("S2"));
 
@@ -1328,7 +1330,7 @@ fn op12_wire_s1_s2_verify_in_daoli_kernel() {
     let inner = json::parse(&op12_wire(op12_carrier("流", "S1", &[]), &[])).unwrap();
     let wrapped = json::Value::object(&[("wire", inner), ("export_lean", json::Value::Bool(false))]);
     let w = op12(&json::stringify(&wrapped));
-    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{w:?}");
 }
 
 #[test]
@@ -1349,7 +1351,7 @@ fn op12_wire_s3_denial_verifies_and_smuggle_rejected() {
     // Negative meta-denial ¬(S1 -> S3): verified, and stays S3 in the kernel
     let denial = op12_node("NOT", "not", 4, "S3", &["ought"], &[], vec![implies()], &[]);
     let den = op12(&op12_wire(denial, &[]));
-    assert_eq!(den.str("status"), Some("KERNEL_VERIFIED"), "{den:?}");
+    assert_eq!(den.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{den:?}");
     assert_eq!(den.get("fw2_meta_denial").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(den.str("kernel_stratum"), Some("S3"));
 
@@ -1365,7 +1367,7 @@ fn op12_wire_s3_denial_verifies_and_smuggle_rejected() {
         &[("offer_id", json::Value::from("o1"))],
     );
     let off = op12(&op12_wire(offer, &[]));
-    assert_eq!(off.str("status"), Some("KERNEL_VERIFIED"), "{off:?}");
+    assert_eq!(off.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{off:?}");
     assert_eq!(off.str("kernel_stratum"), Some("S3"));
 
     // S1 node smuggling an S3 child
@@ -1499,7 +1501,8 @@ fn op12_wire_unary_applications_pass_cgg_checker_and_kernel() {
     let kai = op12_node("DO_INTERVENE", "开", 4, "S1", &[], &[], vec![], &[]);
     let ruo = op12_node("IMPLIES", "若", 4, "S1", &[], &[], vec![kai, op12_carrier("流", "S1", &[])], &[]);
     let r = op12(&op12_wire(ruo, &[]));
-    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"), "{r:?}");
+    assert_eq!(r.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{r:?}");
+    assert_eq!(r.str("proved_type"), Some("∀ P : Prop, P → P"));
     assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(op12_checker(&r), (Some(true), Vec::new()), "{r:?}");
 
@@ -1508,7 +1511,7 @@ fn op12_wire_unary_applications_pass_cgg_checker_and_kernel() {
     let zhui = op12_node("PRED", "坠", 4, "S1", &[], &[], vec![], &[]);
     let ze = op12_node("IMPLIES", "则", 4, "S1", &[], &[], vec![tui, zhui], &[]);
     let z = op12(&op12_wire(ze, &[]));
-    assert_eq!(z.str("status"), Some("KERNEL_VERIFIED"), "{z:?}");
+    assert_eq!(z.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{z:?}");
     assert_eq!(op12_checker(&z), (Some(true), Vec::new()), "{z:?}");
     let lowered: Vec<u64> = z
         .get("lowered_const_ids")
@@ -1524,19 +1527,19 @@ fn op12_wire_unary_applications_pass_cgg_checker_and_kernel() {
     let pred = op12_node("PRED", "稳", 4, "S1", &[], &[], vec![op12_carrier("桥", "S1", &[])], &[]);
     let fw1 = op12_node("FW1_WINDOW", "fw1", 21, "S2", &[], &[], vec![pred], &[("horizon", json::Value::number(4))]);
     let w = op12(&op12_wire(fw1, &[]));
-    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{w:?}");
     assert_eq!(w.str("kernel_stratum"), Some("S2"));
     assert_eq!(op12_checker(&w), (Some(true), Vec::new()), "{w:?}");
     let not = op12_node("NOT", "非", 4, "S1", &[], &[], vec![op12_node("PRED", "常", 4, "S1", &[], &[], vec![], &[])], &[]);
     let n = op12(&op12_wire(not, &[]));
-    assert_eq!(n.str("status"), Some("KERNEL_VERIFIED"), "{n:?}");
+    assert_eq!(n.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{n:?}");
     assert_eq!(op12_checker(&n), (Some(true), Vec::new()), "{n:?}");
 
     // An explicit UNFOLD of an order-0 carrier keeps the checker's order rule (a real
     // type error, not a wrapper mismatch); the kernel still checks the lowered term.
     let unfold = op12_node("UNFOLD", "可道", 4, "S1", &[], &[], vec![op12_carrier("道", "S1", &[])], &[]);
     let u = op12(&op12_wire(unfold, &[]));
-    assert_eq!(u.str("status"), Some("KERNEL_VERIFIED"), "{u:?}");
+    assert_eq!(u.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{u:?}");
     assert_eq!(op12_checker(&u), (Some(false), vec![String::from("E-CGG-ILL-TYPED")]), "{u:?}");
 }
 
@@ -1585,7 +1588,8 @@ fn op13_verb_schema_verifies_neutral_schemas_and_blocks_fw2() {
     zhua.insert("const_id", json::Value::number(4));
     let r = op13(&zhua);
     assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{r:?}");
-    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"));
+    assert_eq!(r.str("status"), Some("SHAPE_AND_TAINT_CHECKED"));
+    assert_eq!(r.str("proved_type"), Some("∀ P : Prop, P → P"));
     assert_eq!(r.get("kernel_verified").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(r.str("schema_version"), Some("cgg-wall3-v1"));
     assert_eq!(r.str("verb"), Some("抓"));
@@ -1604,28 +1608,28 @@ fn op13_verb_schema_verifies_neutral_schemas_and_blocks_fw2() {
 
     // Neutral builtin `推` (integer DeltaAttr with a role-carried delta)
     let tui = op13(&op13_spec("推", "S1", r#"["agent","target","direction"]"#, "[]", TUI_EFFECTS, "[]"));
-    assert_eq!(tui.str("status"), Some("KERNEL_VERIFIED"), "{tui:?}");
+    assert_eq!(tui.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{tui:?}");
     assert_eq!(tui.get("effect_count").and_then(|v| v.as_u64()), Some(2));
 
     // Envelope `{"spec": ..., "export_lean": true}`
     let wrapped = json::Value::object(&[("spec", zhua.clone()), ("export_lean", json::Value::Bool(true))]);
     let w = op13(&wrapped);
-    assert_eq!(w.str("status"), Some("KERNEL_VERIFIED"), "{w:?}");
+    assert_eq!(w.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{w:?}");
     assert!(w.get("lean4").and_then(|v| v.as_str()).is_some() || w.get("lean4_error").is_some());
     assert_eq!(w.str("sha256"), r.str("sha256"), "the envelope does not change the certificate");
 
     // S2 (finite K6a window) and anchor-free S3 (the schema's own offer) both verify
     let s2 = op13(&op13_spec("抓", "S2", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]"));
-    assert_eq!(s2.str("status"), Some("KERNEL_VERIFIED"), "{s2:?}");
+    assert_eq!(s2.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{s2:?}");
     assert_eq!(s2.str("kernel_stratum"), Some("S2"));
     let s3 = op13(&op13_spec("抓", "S3", r#"["agent","target"]"#, "[]", ZHUA_EFFECTS, "[]"));
-    assert_eq!(s3.str("status"), Some("KERNEL_VERIFIED"), "{s3:?}");
+    assert_eq!(s3.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{s3:?}");
     assert_eq!(s3.str("kernel_stratum"), Some("S3"));
 
     // Pure observation `指` (anchored at S1): OBSERVE -> K4.ContextEq (ConstId 13)
     let anchor = r#"["Becoming.Kernel.Modal.fiberDecode_exact_iff"]"#;
     let zhi = op13(&op13_spec("指", "S1", r#"["agent","target"]"#, "[]", ZHI_EFFECTS, anchor));
-    assert_eq!(zhi.str("status"), Some("KERNEL_VERIFIED"), "{zhi:?}");
+    assert_eq!(zhi.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{zhi:?}");
     assert_eq!(zhi.str("operator_kind"), Some("OBSERVE"));
     assert_eq!(zhi.get("const_id").and_then(|v| v.as_u64()), Some(13));
 
@@ -1661,14 +1665,14 @@ fn op13_verb_schema_rule2_exact_rationals_and_syntax() {
     let pre = r#"[{"kind":"attr","subject":"$target","key_or_rel":"pos","target_or_value":"7/3","negate":false}]"#;
     let half = r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"1/2","delta_role":null},{"op":"add_edge","rel":"acted_on","src":"$agent","dst":"$target"}]"#;
     let r = op13(&op13_spec("挪", "S1", roles, pre, half, "[]"));
-    assert_eq!(r.str("status"), Some("KERNEL_VERIFIED"), "{r:?}");
+    assert_eq!(r.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{r:?}");
     assert_eq!(r.get("precondition_count").and_then(|v| v.as_u64()), Some(1));
     assert_eq!(op12_checker(&r), (Some(true), Vec::new()), "{r:?}");
     // A negated precondition and a negative rational also verify
     let neg_pre = r#"[{"kind":"view","subject":"$recipient","key_or_rel":"open","target_or_value":true,"negate":true}]"#;
     let neg = r#"[{"op":"delta_attr","entity":"$target","key":"pos","delta":"-7/3"}]"#;
     let rn = op13(&op13_spec("退", "S1", roles, neg_pre, neg, "[]"));
-    assert_eq!(rn.str("status"), Some("KERNEL_VERIFIED"), "{rn:?}");
+    assert_eq!(rn.str("status"), Some("SHAPE_AND_TAINT_CHECKED"), "{rn:?}");
 
     // Rule 2: an unknown slot keeps the schema open (never certified, never erased)
     let unknown = r#"[{"op":"add_edge","rel":"held_by","src":"依然未知","dst":"$agent"}]"#;
