@@ -1890,6 +1890,20 @@
       "receipt": "endogenous-order-escape/endogenous-order-escape-verification.json",
       "checker": "endogenous-order-escape/check_endogenous_order_escape.py",
       "tamper_test": "endogenous-order-escape/test_endogenous_order_escape_tampers.py"
+    },
+    {
+      "module": "MetamathematicalMinimalBasis",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-seven-pillar-independence-lpo-wlpo-oracle-calibration-and-relational-expressibility-limits",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
+      "receipt": "metamathematical-minimal-basis/metamathematical-minimal-basis-verification.json",
+      "checker": "metamathematical-minimal-basis/check_metamathematical_minimal_basis.py",
+      "tamper_test": "metamathematical-minimal-basis/test_metamathematical_minimal_basis_tampers.py"
     }
   ]
 }

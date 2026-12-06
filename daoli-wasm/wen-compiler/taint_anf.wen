@@ -398,15 +398,27 @@
   令 bad=required(f,0,code);
   返 V(0,Plain(""),NoOffers,out);
 }
+函 isLiteralExpr(e:Expr) -> i64 {
+  返 配 e {
+    Literal(b) => 1; Integer(i) => 0; Variable(n) => 0; Apply(c,a) => 0;
+    Lambda(ps,b) => 0; LetIn(n,t,v,b) => 0; Cond(c,y,n) => 0; Cases(v,a) => 0;
+  };
+}
+函 arg0IsLiteral(xs:Exprs) -> i64 {
+  返 配 xs { NoExprs => 0; Arg(x,rest) => isLiteralExpr(x); };
+}
 函 lowerBuiltin(f:Frame,n:Bytes,args:Exprs,scope:Scope,out:Stream) -> Value {
   令 ix=primIndex(n);
   返 若(eq(ix,999),lowerFailure(f,out,1),lowerKnownBuiltin(f,n,ix,args,scope,out));
 }
 函 lowerKnownBuiltin(f:Frame,n:Bytes,ix:i64,args:Exprs,scope:Scope,out:Stream) -> Value {
   令 ok=required(f,eq(primArity(ix),countArgs(args)),2);
+  令 mutOp=or(bytes.eq(n,"bytes.set"),bytes.eq(n,"bytes.put_u32_le"));
+  令 mutOk=required(f,or(eq(mutOp,0),eq(arg0IsLiteral(args),0)),3);
   返 配 arguments(f,args,scope,out,Builtin(ix,0),NoRegs,NoOffers) { ArgumentsAt(rs,p,e,after) => {
     令 d=freshReg(f);
-    返 V(d,Plain(primResult(ix)),e,inStream(Primitive(d,n,rs,streamCode(after)),after));
+    令 nextStream=若(mutOp,streamAddSit(after,e),after);
+    返 V(d,Plain(primResult(ix)),e,inStream(Primitive(d,n,rs,streamCode(nextStream)),nextStream));
   }; };
 }
 函 lowerNamed(f:Frame,n:Bytes,args:Exprs,scope:Scope,out:Stream,tail:i64) -> Value {

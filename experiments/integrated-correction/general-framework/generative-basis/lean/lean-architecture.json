@@ -291,7 +291,8 @@
         "OpenCarrierIdentity",
         "OpenOperatorsFullPicture",
         "MindGenesisChain",
-        "EndogenousOrderEscape"
+        "EndogenousOrderEscape",
+        "MetamathematicalMinimalBasis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -374,7 +375,8 @@
         "OpenCarrierIdentity",
         "OpenOperatorsFullPicture",
         "MindGenesisChain",
-        "EndogenousOrderEscape"
+        "EndogenousOrderEscape",
+        "MetamathematicalMinimalBasis"
       ],
       "compat_alias_modules": []
     }

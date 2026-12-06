@@ -729,3 +729,8 @@ roots = ["MindGenesisChain"]
 name = "EndogenousOrderEscape"
 srcDir = "endogenous-order-escape"
 roots = ["EndogenousOrderEscape"]
+
+[[lean_lib]]
+name = "MetamathematicalMinimalBasis"
+srcDir = "metamathematical-minimal-basis"
+roots = ["MetamathematicalMinimalBasis"]
