@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2980,
-    "distinct_byte_contents": 2600,
+    "lean_paths": 2983,
+    "distinct_byte_contents": 2603,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1786
+      "working-source": 1789
     },
-    "working_named_theorem_lemma_occurrences": 51465,
-    "working_explicit_named_declaration_occurrences": 78839,
+    "working_named_theorem_lemma_occurrences": 51478,
+    "working_explicit_named_declaration_occurrences": 78856,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 516,
+      "becoming-periphery": 519,
       "becoming-ring": 19,
       "concern": 15,
       "core": 180,
@@ -23923,6 +23923,33 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/TieredRouting.lean",
       "sha256": "3648093e737472f22b70b14d9e0815468f39d70ab5ed201d2a7fff7bb7a4da68",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence.lean",
+      "sha256": "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence/PreAsymmetryLockAndC1.lean",
+      "sha256": "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-coexistence/LivingCoexistence/SeedbedAntiCapture.lean",
+      "sha256": "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -277064,6 +277091,68 @@
       },
       "print_axioms_commands": 0
     },
+    "51507ccdb02957af5c7ef9027251841e9bfa5a78e885bec3acb5a15bbad11cab": {
+      "byte_size": 8342,
+      "line_count": 141,
+      "imports": [
+        "OpenFrontier.AsymmetricZhige",
+        "OverlappingBoundaries.StoppingConflictCore",
+        "OverlappingBoundaries.StoppingConflictDynamics",
+        "Becoming.EvaluativeIndependence",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "preAsymmetryCustodyHorizon",
+          "qualified_name_hint": "LivingCoexistence.preAsymmetryCustodyHorizon",
+          "line": 33
+        },
+        {
+          "kind": "theorem",
+          "name": "pre_asymmetry_custody_strictly_widens_horizon",
+          "qualified_name_hint": "LivingCoexistence.pre_asymmetry_custody_strictly_widens_horizon",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "quorum_two_of_three_survives_single_defection",
+          "qualified_name_hint": "LivingCoexistence.quorum_two_of_three_survives_single_defection",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "fake_relabel_c1_leaves_temptation_unchanged",
+          "qualified_name_hint": "LivingCoexistence.fake_relabel_c1_leaves_temptation_unchanged",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_c1_reopens_zhige_threshold",
+          "qualified_name_hint": "LivingCoexistence.orthogonal_c1_reopens_zhige_threshold",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "above_custodial_horizon_not_entails_weak_survival",
+          "qualified_name_hint": "LivingCoexistence.above_custodial_horizon_not_entails_weak_survival",
+          "line": 113
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "517d21ed20f59fce954e4f007eee54a9342bb1908a487ce9bd1b2d307d390677": {
       "byte_size": 27348,
       "line_count": 528,
@@ -409767,6 +409856,94 @@
         "def": 4,
         "structure": 3,
         "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "7c7506b1eb9931700a1ade9b5af8694d8e5034c94fafaf3a1ad045413ff15618": {
+      "byte_size": 10086,
+      "line_count": 170,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.ClosedCapture",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "TransitionEscape.Core",
+        "HumanAICoLearning.Core",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "SeedbedChannel",
+          "qualified_name_hint": "LivingCoexistence.SeedbedChannel",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "agreePub",
+          "qualified_name_hint": "LivingCoexistence.agreePub",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "agreeWitness",
+          "qualified_name_hint": "LivingCoexistence.agreeWitness",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "static_token_channel_blind_to_mimic",
+          "qualified_name_hint": "LivingCoexistence.static_token_channel_blind_to_mimic",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "rotating_witness_refinement_separates_mimic",
+          "qualified_name_hint": "LivingCoexistence.rotating_witness_refinement_separates_mimic",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "external_loss_port_turns_arbiter_capture",
+          "qualified_name_hint": "LivingCoexistence.external_loss_port_turns_arbiter_capture",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "narrow_viability_not_entails_downstream_openness",
+          "qualified_name_hint": "LivingCoexistence.narrow_viability_not_entails_downstream_openness",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "narrow_internal_survival_not_entails_downstream_survival",
+          "qualified_name_hint": "LivingCoexistence.narrow_internal_survival_not_entails_downstream_survival",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_monitor_passes_undiscovered_mimic",
+          "qualified_name_hint": "LivingCoexistence.finite_prefix_monitor_passes_undiscovered_mimic",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "staged_seedbed_and_revocable_scaffold_open_future",
+          "qualified_name_hint": "LivingCoexistence.staged_seedbed_and_revocable_scaffold_open_future",
+          "line": 148
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 1,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -625225,6 +625402,33 @@
         "def": 15,
         "structure": 3,
         "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c6b08fa5a27e41b14ff35c28a484f880364a2ee4e5c4dece504885761a4765c1": {
+      "byte_size": 2335,
+      "line_count": 40,
+      "imports": [
+        "LivingCoexistence.SeedbedAntiCapture",
+        "LivingCoexistence.PreAsymmetryLockAndC1"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "living_coexistence_open_future_and_custodial_horizon",
+          "qualified_name_hint": "LivingCoexistence.living_coexistence_open_future_and_custodial_horizon",
+          "line": 30
+        }
+      ],
+      "declaration_counts": {
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],
