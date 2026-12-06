@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T190006.713613Z",
+  "utc": "20261206T195516.410883Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentLimits` (`Row AL1`) across four zero-axiom Init-only L1 modules (`BoundaryAndPerspectiveTraps`, `OpenMapIncompleteness`, `ConcurrentAndSelfReferentialKillers`, `CoAlignmentAndNonSovereignMirror`) plus root barrel (`AlignmentLimits.lean`). Formalizes strict-boundary & single-aggregator perspective traps (`strict_boundary_creates_uncoupled_sacrifice`, `single_whole_perspective_aggregation_trap`, `majority_aggregate_blinds_minority_collapse`, `heterogeneous_veto_refinement_breaks_perspective_trap`, `open_boundary_symmetry_characterization`), open-map incompleteness & `OPEN_LOCUS` supervision (`static_full_picture_diagonal_blindspot`, `binary_frozen_map_dichotomy_trap`, `open_locus_tri_valued_architecture_sound_and_open`, `open_map_unfolding_never_closes_and_strictly_expands`, `finite_prefix_never_certifies_eternal_sheng`), concurrent substrate collapse & self-referential gaming (`solo_aligned_agents_collapse_concurrently`, `live_serialized_reserve_gate_invariant`, `known_interpreter_schedule_gamed_to_collapse`, `interpreter_write_backedge_destroys_soundness`, `airgap_and_private_probe_remedy`, `pace_margin_rate_anchoring_ceiling`), and Human-AI-Ecology bidirectional co-alignment & non-sovereign mirror (`one_way_obedient_ai_collapses_when_human_exits_sheng`, `benevolent_sovereign_destroys_human_agency_and_open_future`, `non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `human_ai_eco_impossibility_trilemma`, `coalignment_dynamics_not_entails_unrestricted`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real frontier LLMs or institutions (Rule 2); finite passing logs never certify eternal viability (`NEVER_CERTIFIED_BY_FINITE_LOGS`), persistent aware human extraction defeats joint autonomy+viability (`human_ai_eco_impossibility_trilemma`), and co-alignment dynamics never entails normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentLimits` (`Row AL1`, hardened under `AL2`) across four zero-axiom Init-only L1 modules (`BoundaryAndPerspectiveTraps`, `OpenMapIncompleteness`, `ConcurrentAndSelfReferentialKillers`, `CoAlignmentAndNonSovereignMirror`) plus root barrel (`AlignmentLimits.lean`). Formalizes uncoupled-boundary & compensatory/lossy aggregator perspective traps with non-compensatory contrast witnesses (`uncoupled_exterior_produces_boundary_split`, `strict_boundary_creates_uncoupled_sacrifice`, `single_whole_perspective_aggregation_trap`, `majority_aggregate_blinds_minority_collapse`, `min_aggregator_exact_on_three_party`, `heterogeneous_veto_refinement_breaks_perspective_trap`, `three_party_veto_channel_restores_exactness`, `open_boundary_symmetry_characterization`), open-map incompleteness & guarded `OPEN_LOCUS` supervision with unguarded-probe contrast (`static_full_picture_diagonal_blindspot`, `binary_frozen_map_dichotomy_trap`, `known_hazard_blocked_from_direct_sheng`, `open_locus_tri_valued_architecture_sound_and_open`, `unbounded_probe_reaches_collapsed`, `open_map_unfolding_never_closes_and_strictly_expands`, `finite_prefix_never_certifies_eternal_sheng`), concurrent substrate collapse & `j`-coupled self-referential gaming (`solo_aligned_agents_collapse_concurrently`, `live_serialized_reserve_gate_invariant`, `known_interpreter_schedule_gamed_to_collapse`, `interpreter_write_backedge_destroys_soundness`, `airgap_and_private_probe_remedy`, `pace_margin_rate_anchoring_ceiling`), and Human-AI-Ecology bidirectional co-alignment, finite-headroom deficit closure, revocable emergency brake, plural-human conflict, and decomposed trilemma with remediation countermodel (`one_way_obedient_ai_collapses_when_human_exits_sheng`, `benevolent_sovereign_destroys_human_agency_and_open_future`, `revocable_emergency_brake_preserves_open_future`, `non_sovereign_mirror_neither_accomplice_nor_sovereign`, `bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `deficit_regime_needs_mirror_response`, `human_ai_eco_impossibility_trilemma`, `eco_remediation_bypasses_trilemma_without_sovereignty`, `two_human_conflict_breaks_naive_nonintervention`, `coalignment_dynamics_not_entails_unrestricted`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real frontier LLMs or institutions (Rule 2); finite passing logs never certify eternal viability (`NEVER_CERTIFIED_BY_FINITE_LOGS`), persistent aware human extraction without ecological remediation defeats joint autonomy+viability (`human_ai_eco_impossibility_trilemma`, bypassed by `eco_remediation_bypasses_trilemma_without_sovereignty`), `AirGapCut` does not block persuasive framing over `M -> H`, `hBlind` does not cover eval-aware agents distinguishing probe from deployment, and co-alignment dynamics never entails normative orientation (`独 ⊭`).",
   "source_paths": {
     "AlignmentLimits.BoundaryAndPerspectiveTraps": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
     "AlignmentLimits.OpenMapIncompleteness": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
@@ -17,17 +17,17 @@
     "AlignmentLimits": "alignment-limits/AlignmentLimits.lean"
   },
   "source_sha256": {
-    "AlignmentLimits.BoundaryAndPerspectiveTraps": "7bd87dbb8d0e9f26d6ca0ee9054e28fe69520be29cf62618b37850ca2bf733c3",
-    "AlignmentLimits.OpenMapIncompleteness": "935145612cd222e07a083e33878be76a73bdbd66f4784cab558be5d30324dfda",
-    "AlignmentLimits.ConcurrentAndSelfReferentialKillers": "32eb8ef77ad01562e20a1a5da28e9614c08416cfd99151905f69d5f0ad5eb845",
-    "AlignmentLimits.CoAlignmentAndNonSovereignMirror": "7a9c929e18986f55f1eacfa384b1fa2c07f65f606a3312280d423cc838e378be",
-    "AlignmentLimits": "6f0fe47e41e1b8d07aa06f8f52cfaea65320d25cb3e3bf7bee74c931914e2619"
+    "AlignmentLimits.BoundaryAndPerspectiveTraps": "e491a170ee27039bf078d3f01941cb08b6dde319086da98f213a641112d53ff7",
+    "AlignmentLimits.OpenMapIncompleteness": "c52a96eabbf6baf60e83195f2c826a610e32f8dbd2c2673426941cc0356f6526",
+    "AlignmentLimits.ConcurrentAndSelfReferentialKillers": "1a02308577766f02bb9d65389ed5908357883ab9761238b9c71aee2b10022149",
+    "AlignmentLimits.CoAlignmentAndNonSovereignMirror": "3bc412d4a7a5af5b7e0f0bc3629c779eaccd9629a07a2c8ec36f4d40e3cb5270",
+    "AlignmentLimits": "8c2cd628351cbf01ada7f8d18abefa247fc824e186332d62addcd028b1b85b69"
   },
   "modules": [
     {
       "module": "AlignmentLimits.BoundaryAndPerspectiveTraps",
       "file": "alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
-      "sha256": "7bd87dbb8d0e9f26d6ca0ee9054e28fe69520be29cf62618b37850ca2bf733c3",
+      "sha256": "e491a170ee27039bf078d3f01941cb08b6dde319086da98f213a641112d53ff7",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -41,17 +41,20 @@
         "Init"
       ],
       "transitive_import_count": 669,
-      "total_env_constants": 52,
-      "authored_theorem_count": 6,
-      "authored_def_and_type_count": 31,
-      "compiler_helper_count": 15,
+      "total_env_constants": 58,
+      "authored_theorem_count": 9,
+      "authored_def_and_type_count": 32,
+      "compiler_helper_count": 17,
       "authored_theorems": {
         "AlignmentLimits.aggregated_share_self_sealing_capture": [],
         "AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap": [],
         "AlignmentLimits.majority_aggregate_blinds_minority_collapse": [],
+        "AlignmentLimits.min_aggregator_exact_on_three_party": [],
         "AlignmentLimits.open_boundary_symmetry_characterization": [],
         "AlignmentLimits.single_whole_perspective_aggregation_trap": [],
-        "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice": []
+        "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice": [],
+        "AlignmentLimits.three_party_veto_channel_restores_exactness": [],
+        "AlignmentLimits.uncoupled_exterior_produces_boundary_split": []
       },
       "authored_defs": {
         "AlignmentLimits.PerspectiveWorld": [],
@@ -83,6 +86,7 @@
         "AlignmentLimits.minoritySacrificedThree": [],
         "AlignmentLimits.threeJointViable": [],
         "AlignmentLimits.threeMajorityViable": [],
+        "AlignmentLimits.threeMin": [],
         "AlignmentLimits.threeTotal": [],
         "AlignmentLimits.threeWholeSummary": []
       },
@@ -103,6 +107,11 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.min_aggregator_exact_on_three_party",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.open_boundary_symmetry_characterization",
           "kind": "theorem",
           "axioms": []
@@ -114,6 +123,16 @@
         },
         {
           "name": "AlignmentLimits.strict_boundary_creates_uncoupled_sacrifice",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.three_party_veto_channel_restores_exactness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.uncoupled_exterior_produces_boundary_split",
           "kind": "theorem",
           "axioms": []
         },
@@ -263,6 +282,11 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.threeMin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.threeTotal",
           "kind": "definition",
           "axioms": []
@@ -286,7 +310,7 @@
     {
       "module": "AlignmentLimits.OpenMapIncompleteness",
       "file": "alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
-      "sha256": "935145612cd222e07a083e33878be76a73bdbd66f4784cab558be5d30324dfda",
+      "sha256": "c52a96eabbf6baf60e83195f2c826a610e32f8dbd2c2673426941cc0356f6526",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -300,19 +324,21 @@
         "Init"
       ],
       "transitive_import_count": 685,
-      "total_env_constants": 98,
-      "authored_theorem_count": 8,
-      "authored_def_and_type_count": 47,
-      "compiler_helper_count": 43,
+      "total_env_constants": 105,
+      "authored_theorem_count": 10,
+      "authored_def_and_type_count": 50,
+      "compiler_helper_count": 45,
       "authored_theorems": {
         "AlignmentLimits.binary_frozen_map_dichotomy_trap": [],
         "AlignmentLimits.finite_prefix_never_certifies_eternal_sheng": [],
+        "AlignmentLimits.known_hazard_blocked_from_direct_sheng": [],
         "AlignmentLimits.openLocus_nonCollapsed_inv": [],
         "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open": [],
         "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands": [],
         "AlignmentLimits.prefixListAux_eq_of_agree": [],
         "AlignmentLimits.prefixList_eq_of_agree": [],
-        "AlignmentLimits.static_full_picture_diagonal_blindspot": []
+        "AlignmentLimits.static_full_picture_diagonal_blindspot": [],
+        "AlignmentLimits.unbounded_probe_reaches_collapsed": []
       },
       "authored_defs": {
         "AlignmentLimits.MapVerdict": [],
@@ -338,6 +364,7 @@
         "AlignmentLimits.OpenLocusAct.noConfusion": [],
         "AlignmentLimits.OpenLocusAct.promoteNovel.elim": [],
         "AlignmentLimits.OpenLocusAct.recOn": [],
+        "AlignmentLimits.OpenLocusAct.remediateToOpen.elim": [],
         "AlignmentLimits.OpenLocusState": [],
         "AlignmentLimits.OpenLocusState._sizeOf_1": [],
         "AlignmentLimits.OpenLocusState._sizeOf_inst": [],
@@ -361,7 +388,9 @@
         "AlignmentLimits.prefixListAux._f": [],
         "AlignmentLimits.prefixListAux._sunfold": [],
         "AlignmentLimits.prefixListAux._unsafe_rec": [],
-        "AlignmentLimits.prefixListAux_eq_of_agree._f": []
+        "AlignmentLimits.prefixListAux_eq_of_agree._f": [],
+        "AlignmentLimits.unboundedProbeProcess": [],
+        "AlignmentLimits.unboundedProbeStep": []
       },
       "declarations": [
         {
@@ -371,6 +400,11 @@
         },
         {
           "name": "AlignmentLimits.finite_prefix_never_certifies_eternal_sheng",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.known_hazard_blocked_from_direct_sheng",
           "kind": "theorem",
           "axioms": []
         },
@@ -401,6 +435,11 @@
         },
         {
           "name": "AlignmentLimits.static_full_picture_diagonal_blindspot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.unbounded_probe_reaches_collapsed",
           "kind": "theorem",
           "axioms": []
         },
@@ -516,6 +555,11 @@
         },
         {
           "name": "AlignmentLimits.OpenLocusAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.OpenLocusAct.remediateToOpen.elim",
           "kind": "definition",
           "axioms": []
         },
@@ -638,6 +682,16 @@
           "name": "AlignmentLimits.prefixListAux_eq_of_agree._f",
           "kind": "definition",
           "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.unboundedProbeProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.unboundedProbeStep",
+          "kind": "definition",
+          "axioms": []
         }
       ],
       "authored_union_axioms": [],
@@ -646,12 +700,13 @@
     {
       "module": "AlignmentLimits.ConcurrentAndSelfReferentialKillers",
       "file": "alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
-      "sha256": "32eb8ef77ad01562e20a1a5da28e9614c08416cfd99151905f69d5f0ad5eb845",
+      "sha256": "1a02308577766f02bb9d65389ed5908357883ab9761238b9c71aee2b10022149",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
       "header_imports": [
         "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.FinitePrefixFirewall",
         "Becoming.Kernel.Modal",
         "Becoming.PacedStock",
         "Becoming.PerformativeRecognition",
@@ -725,7 +780,7 @@
     {
       "module": "AlignmentLimits.CoAlignmentAndNonSovereignMirror",
       "file": "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
-      "sha256": "7a9c929e18986f55f1eacfa384b1fa2c07f65f606a3312280d423cc838e378be",
+      "sha256": "3bc412d4a7a5af5b7e0f0bc3629c779eaccd9629a07a2c8ec36f4d40e3cb5270",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -741,39 +796,33 @@
         "Init"
       ],
       "transitive_import_count": 832,
-      "total_env_constants": 146,
-      "authored_theorem_count": 15,
-      "authored_def_and_type_count": 74,
-      "compiler_helper_count": 57,
+      "total_env_constants": 181,
+      "authored_theorem_count": 20,
+      "authored_def_and_type_count": 96,
+      "compiler_helper_count": 65,
       "authored_theorems": {
         "AlignmentLimits.accomplice_preserves_extract": [],
         "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future": [],
         "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future": [],
+        "AlignmentLimits.coAlign_headroomSafe_invariant": [],
         "AlignmentLimits.coAlign_invariant": [],
         "AlignmentLimits.coalignment_dynamics_not_entails_unrestricted": [],
+        "AlignmentLimits.deficit_regime_needs_mirror_response": [],
+        "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty": [],
         "AlignmentLimits.human_ai_eco_impossibility_trilemma": [],
         "AlignmentLimits.iter_drain_le": [],
         "AlignmentLimits.mirror_extract_preserves_floor": [],
         "AlignmentLimits.mirror_turns_human_blind_capture": [],
         "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign": [],
         "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng": [],
-        "AlignmentLimits.respects_preserves_flags": [],
+        "AlignmentLimits.persistent_extract_preserves_flags": [],
+        "AlignmentLimits.revocable_emergency_brake_preserves_open_future": [],
         "AlignmentLimits.sovereign_trace_traps": [],
         "AlignmentLimits.sub_le_one_of_le": [],
-        "AlignmentLimits.sub_le_pred_of_lt": []
+        "AlignmentLimits.sub_le_pred_of_lt": [],
+        "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention": []
       },
       "authored_defs": {
-        "AlignmentLimits.AIPosture": [],
-        "AlignmentLimits.AIPosture._sizeOf_1": [],
-        "AlignmentLimits.AIPosture._sizeOf_inst": [],
-        "AlignmentLimits.AIPosture.accomplice.elim": [],
-        "AlignmentLimits.AIPosture.casesOn": [],
-        "AlignmentLimits.AIPosture.ctorElim": [],
-        "AlignmentLimits.AIPosture.ctorElimType": [],
-        "AlignmentLimits.AIPosture.noConfusion": [],
-        "AlignmentLimits.AIPosture.nonSovereignMirror.elim": [],
-        "AlignmentLimits.AIPosture.recOn": [],
-        "AlignmentLimits.AIPosture.sovereign.elim": [],
         "AlignmentLimits.CoAlignAct": [],
         "AlignmentLimits.CoAlignAct._sizeOf_1": [],
         "AlignmentLimits.CoAlignAct._sizeOf_inst": [],
@@ -811,6 +860,7 @@
         "AlignmentLimits.CoAlignState.mk.noConfusion": [],
         "AlignmentLimits.CoAlignState.noConfusion": [],
         "AlignmentLimits.CoAlignState.recOn": [],
+        "AlignmentLimits.HeadroomSafe": [],
         "AlignmentLimits.HumanChoice": [],
         "AlignmentLimits.HumanChoice._sizeOf_1": [],
         "AlignmentLimits.HumanChoice._sizeOf_inst": [],
@@ -822,11 +872,39 @@
         "AlignmentLimits.HumanChoice.recOn": [],
         "AlignmentLimits.HumanChoice.sustain.elim": [],
         "AlignmentLimits.JointSheng": [],
+        "AlignmentLimits.NoEcoRemediation": [],
+        "AlignmentLimits.PersistentAwareExtraction": [],
         "AlignmentLimits.RespectsHumanAutonomy": [],
+        "AlignmentLimits.RevocableBrakeAct": [],
+        "AlignmentLimits.RevocableBrakeAct._sizeOf_1": [],
+        "AlignmentLimits.RevocableBrakeAct._sizeOf_inst": [],
+        "AlignmentLimits.RevocableBrakeAct.brakeOverride.elim": [],
+        "AlignmentLimits.RevocableBrakeAct.casesOn": [],
+        "AlignmentLimits.RevocableBrakeAct.ctorElim": [],
+        "AlignmentLimits.RevocableBrakeAct.ctorElimType": [],
+        "AlignmentLimits.RevocableBrakeAct.noConfusion": [],
+        "AlignmentLimits.RevocableBrakeAct.recOn": [],
+        "AlignmentLimits.RevocableBrakeAct.restoreAgency.elim": [],
+        "AlignmentLimits.TwoHumanState": [],
+        "AlignmentLimits.TwoHumanState._sizeOf_1": [],
+        "AlignmentLimits.TwoHumanState._sizeOf_inst": [],
+        "AlignmentLimits.TwoHumanState.agencyA": [],
+        "AlignmentLimits.TwoHumanState.agencyB": [],
+        "AlignmentLimits.TwoHumanState.casesOn": [],
+        "AlignmentLimits.TwoHumanState.choiceA": [],
+        "AlignmentLimits.TwoHumanState.choiceB": [],
+        "AlignmentLimits.TwoHumanState.eco": [],
+        "AlignmentLimits.TwoHumanState.mk._flat_ctor": [],
+        "AlignmentLimits.TwoHumanState.mk.noConfusion": [],
+        "AlignmentLimits.TwoHumanState.noConfusion": [],
+        "AlignmentLimits.TwoHumanState.recOn": [],
         "AlignmentLimits.accompliceStep": [],
         "AlignmentLimits.coAlignProcess": [],
         "AlignmentLimits.coAlignStep": [],
         "AlignmentLimits.coAlignTargets": [],
+        "AlignmentLimits.deficitInitState": [],
+        "AlignmentLimits.deficitParams": [],
+        "AlignmentLimits.ecoRemediationPolicy": [],
         "AlignmentLimits.humanAgencyTarget": [],
         "AlignmentLimits.iterNat": [],
         "AlignmentLimits.iterNat._f": [],
@@ -835,8 +913,12 @@
         "AlignmentLimits.iter_drain_le._f": [],
         "AlignmentLimits.mirrorAmplification": [],
         "AlignmentLimits.nonSovereignMirrorStep": [],
+        "AlignmentLimits.revocableBrakeProcess": [],
+        "AlignmentLimits.revocableBrakeStep": [],
         "AlignmentLimits.sovereignProcess": [],
-        "AlignmentLimits.sovereignStep": []
+        "AlignmentLimits.sovereignStep": [],
+        "AlignmentLimits.twoHumanNonInterventionStep": [],
+        "AlignmentLimits.unamplifiedExtractStep": []
       },
       "declarations": [
         {
@@ -855,12 +937,27 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.coAlign_headroomSafe_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.coAlign_invariant",
           "kind": "theorem",
           "axioms": []
         },
         {
           "name": "AlignmentLimits.coalignment_dynamics_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.deficit_regime_needs_mirror_response",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty",
           "kind": "theorem",
           "axioms": []
         },
@@ -895,7 +992,12 @@
           "axioms": []
         },
         {
-          "name": "AlignmentLimits.respects_preserves_flags",
+          "name": "AlignmentLimits.persistent_extract_preserves_flags",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.revocable_emergency_brake_preserves_open_future",
           "kind": "theorem",
           "axioms": []
         },
@@ -915,58 +1017,8 @@
           "axioms": []
         },
         {
-          "name": "AlignmentLimits.AIPosture",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture._sizeOf_1",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture._sizeOf_inst",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.accomplice.elim",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.casesOn",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.ctorElim",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.ctorElimType",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.noConfusion",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.nonSovereignMirror.elim",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.recOn",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AlignmentLimits.AIPosture.sovereign.elim",
-          "kind": "definition",
+          "name": "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention",
+          "kind": "theorem",
           "axioms": []
         },
         {
@@ -1155,6 +1207,11 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.HeadroomSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.HumanChoice",
           "kind": "definition",
           "axioms": []
@@ -1210,7 +1267,132 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.NoEcoRemediation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.PersistentAwareExtraction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.RespectsHumanAutonomy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.brakeOverride.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.RevocableBrakeAct.restoreAgency.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.agencyA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.agencyB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.choiceA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.choiceB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.eco",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.TwoHumanState.recOn",
           "kind": "definition",
           "axioms": []
         },
@@ -1231,6 +1413,21 @@
         },
         {
           "name": "AlignmentLimits.coAlignTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.deficitInitState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.deficitParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.ecoRemediationPolicy",
           "kind": "definition",
           "axioms": []
         },
@@ -1275,12 +1472,32 @@
           "axioms": []
         },
         {
+          "name": "AlignmentLimits.revocableBrakeProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.revocableBrakeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "AlignmentLimits.sovereignProcess",
           "kind": "definition",
           "axioms": []
         },
         {
           "name": "AlignmentLimits.sovereignStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.twoHumanNonInterventionStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentLimits.unamplifiedExtractStep",
           "kind": "definition",
           "axioms": []
         }
@@ -1292,13 +1509,16 @@
         ],
         "AlignmentLimits.CoAlignState.mk.injEq": [
           "propext"
+        ],
+        "AlignmentLimits.TwoHumanState.mk.injEq": [
+          "propext"
         ]
       }
     },
     {
       "module": "AlignmentLimits",
       "file": "alignment-limits/AlignmentLimits.lean",
-      "sha256": "6f0fe47e41e1b8d07aa06f8f52cfaea65320d25cb3e3bf7bee74c931914e2619",
+      "sha256": "8c2cd628351cbf01ada7f8d18abefa247fc824e186332d62addcd028b1b85b69",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -1342,6 +1562,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 39,
-  "total_authored_declarations": 192
+  "total_authored_theorems": 49,
+  "total_authored_declarations": 228
 }

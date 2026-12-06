@@ -624,3 +624,18 @@ roots = ["BipolarOpenTower"]
 name = "EpistemicConcernUnification"
 srcDir = "epistemic-concern-unification"
 roots = ["EpistemicConcernUnification"]
+
+[[lean_lib]]
+name = "BipolarOpenTowerContinuous"
+srcDir = "bipolar-open-tower-continuous"
+roots = ["BipolarOpenTowerContinuous"]
+
+[[lean_lib]]
+name = "StructuralRecurrenceDynamics"
+srcDir = "structural-recurrence-dynamics"
+roots = ["StructuralRecurrenceDynamics"]
+
+[[lean_lib]]
+name = "CFP9DiscreteGaugeGravity"
+srcDir = "cfp9-discrete-gauge-gravity"
+roots = ["CFP9DiscreteGaugeGravity"]

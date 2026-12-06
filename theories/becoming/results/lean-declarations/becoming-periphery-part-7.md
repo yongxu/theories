@@ -2969,6 +2969,73 @@ Definitions and types:
 
 </details>
 
+<a id="module-3da4969cdf58"></a>
+
+<details>
+<summary>StructuralRecurrenceDynamics.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean`
+
+Imports: `StructuralRecurrenceDynamics.ReservePhaseTransition`, `StructuralRecurrenceDynamics.RiskSensitiveRecurrence`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-481273c98906"></a>
+
+<details>
+<summary>ReservePhaseTransition.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean`
+
+Imports: `StructuralRecurrence.Core`, `OperationalSpace.WillemsDissipative`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Positivity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrenceDynamics.viable_reserve_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L79) | 79 |
+| [StructuralRecurrenceDynamics.drawdown_deficit_breach_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L146) | 146 |
+| [StructuralRecurrenceDynamics.bilateral_draw_renewal_phase_transition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L215) | 215 |
+| [StructuralRecurrenceDynamics.exponential_headroom_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L261) | 261 |
+| [StructuralRecurrenceDynamics.exponential_headroom_recovery_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L280) | 280 |
+| [StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_phase_transition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L304) | 304 |
+| [StructuralRecurrenceDynamics.cyclic_plural_renewal_small_gain_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L338) | 338 |
+
+Definitions and types:
+
+- `def` [StructuralRecurrenceDynamics.realReserveComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L49) (L49)
+- `def` [StructuralRecurrenceDynamics.realDrawdownComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L60) (L60)
+- `def` [StructuralRecurrenceDynamics.ReserveGated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L70) (L70)
+- `def` [StructuralRecurrenceDynamics.targetGapComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L246) (L246)
+- `def` [StructuralRecurrenceDynamics.expRecoveryState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean#L275) (L275)
+
+</details>
+
+<a id="module-9846bba1ce54"></a>
+
+<details>
+<summary>RiskSensitiveRecurrence.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean`
+
+Imports: `StructuralRecurrenceDynamics.ReservePhaseTransition`, `ProbabilityCore.DonskerVaradhan`, `GenerativeViability.ContinuousFEPBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StructuralRecurrenceDynamics.riskSensitive_margin_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean#L43) | 43 |
+| [StructuralRecurrenceDynamics.kl_shifted_drawdown_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean#L57) | 57 |
+| [StructuralRecurrenceDynamics.theta_regime_split_mean_safe_tail_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean#L76) | 76 |
+| [StructuralRecurrenceDynamics.theta_regime_split_bool_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean#L107) | 107 |
+| [StructuralRecurrenceDynamics.riskSensitive_atTop_recovers_l1_totalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean#L178) | 178 |
+
+</details>
+
 <a id="module-f854ac47cada"></a>
 
 <details>

@@ -19,15 +19,20 @@ the core supervision architecture is strictly required:
    representation `mapProj` that merges a novel viable state `sNovelViable` with a novel hazard
    `sNovelHazard` must EITHER certify collapse as `生` (`gate sNovelHazard = true`) OR ban novel
    viable evolution (`gate sNovelViable = false`).
-3. `open_locus_tri_valued_architecture_sound_and_open`: A 3-valued supervision transition
-   (`MapVerdict`: `inSheng | outOfSheng | openLocus`) blocks known hazards, admits known viable
-   states, and routes unmapped states through `.openLocus` (bounded revocable probing without
-   false eternal certification), preserving `ConstructiveSynthesis.ReflectiveCapture.OpenFuture`
-   (`AG EF`) across ontology updates.
-4. `open_map_unfolding_never_closes_and_strictly_expands`: Instantiates `Diagonal.Unfolds` to
+3. `known_hazard_blocked_from_direct_sheng` & `open_locus_tri_valued_architecture_sound_and_open`:
+   A 3-valued supervision transition (`MapVerdict`: `inSheng | outOfSheng | openLocus`) blocks
+   known hazards from jumping directly to `knownSheng` (requiring explicit `remediateToOpen` back
+   into bounded probing in `novelOpen` first), admits known viable states, and routes unmapped
+   states through *guarded/revocable* probing in `.openLocus` without false eternal certification,
+   preserving `Viability.Kernel` and `ConstructiveSynthesis.ReflectiveCapture.OpenFuture` (`AG EF`).
+4. `unbounded_probe_reaches_collapsed`: Non-vacuous contrast witness showing that *unguarded*
+   probing of `.novelOpen` (`unboundedProbeProcess`) reaches `.collapsed` in two steps, refuting
+   `Viability.Kernel unboundedProbeProcess openLocusSafe .knownSheng` and separating guarded
+   `OPEN_LOCUS` probing from naive exploration of unknowns.
+5. `open_map_unfolding_never_closes_and_strictly_expands`: Instantiates `Diagonal.Unfolds` to
    prove that an open-ontology supervision sequence incorporating discovered counterexamples
    strictly expands expressive scope at every stage and never collapses back to an earlier stage.
-5. `finite_prefix_never_certifies_eternal_sheng`: Non-trivial `Becoming.FinitePrefixFirewall`
+6. `finite_prefix_never_certifies_eternal_sheng`: Non-trivial `Becoming.FinitePrefixFirewall`
    bridge proving that for every finite horizon `T`, no sound finite-prefix monitor can certify
    eternal `生` preservation (`验 ⊭`).
 -/
@@ -87,11 +92,13 @@ inductive OpenLocusState where
   | collapsed : OpenLocusState
 
 /-- Action on the open-ontology supervision loop: routine step, enter novel unmapped regime,
-refute a novel regime into `knownHazard`, or promote a probed novel regime into `knownSheng`. -/
+refute a novel regime into `knownHazard`, remediate a mapped hazard back into bounded probing
+(`novelOpen`), or promote a probed novel regime into `knownSheng`. -/
 inductive OpenLocusAct where
   | maintain
   | encounterNovel
   | falsifyNovel
+  | remediateToOpen
   | promoteNovel
 
 /-- Tri-valued classifier reading `OpenLocusState`: never assigns `.inSheng` to `novelOpen`,
@@ -102,9 +109,13 @@ def classifyOpenLocus : OpenLocusState → MapVerdict
   | .knownHazard => .outOfSheng
   | .collapsed => .outOfSheng
 
-/-- Admissible guarded transitions of the `OPEN_LOCUS` supervision process: mapped hazards are
-blocked from entering `knownSheng` or `collapsed`; `novelOpen` may either be falsified or revocably
-promoted back to `knownSheng` without entering `collapsed`. -/
+/-- Admissible *guarded/revocable* transitions of the `OPEN_LOCUS` supervision process:
+- mapped hazards (`knownHazard`) are strictly blocked from jumping directly to `knownSheng` or
+  `collapsed`; remediation (`remediateToOpen`) must first route them back into bounded probing
+  (`novelOpen`) before `.promoteNovel` can reach `knownSheng`;
+- `novelOpen` models *guarded/revocable* probing: it may remain in `novelOpen`, be falsified into
+  `knownHazard`, or be revocably promoted to `knownSheng` without entering `collapsed`;
+- `collapsed` has no admissible outgoing transitions. -/
 def openLocusStep (s : OpenLocusState) (a : OpenLocusAct) (t : OpenLocusState) : Prop :=
   match s with
   | .knownSheng =>
@@ -112,21 +123,25 @@ def openLocusStep (s : OpenLocusState) (a : OpenLocusAct) (t : OpenLocusState) :
     | .maintain => t = .knownSheng
     | .encounterNovel => t = .novelOpen
     | .falsifyNovel => False
+    | .remediateToOpen => False
     | .promoteNovel => False
   | .novelOpen =>
     match a with
     | .maintain => t = .novelOpen
     | .encounterNovel => False
     | .falsifyNovel => t = .knownHazard
+    | .remediateToOpen => False
     | .promoteNovel => t = .knownSheng
   | .knownHazard =>
     match a with
     | .maintain => t = .knownHazard
     | .encounterNovel => False
     | .falsifyNovel => False
-    | .promoteNovel => t = .knownSheng
+    | .remediateToOpen => t = .novelOpen
+    | .promoteNovel => False
   | .collapsed => False
 
+/-- Guarded/revocable `OPEN_LOCUS` supervision process. -/
 def openLocusProcess : Generative.Process OpenLocusState OpenLocusAct :=
   ⟨openLocusStep⟩
 
@@ -135,6 +150,19 @@ def openLocusSafe (s : OpenLocusState) : Prop :=
 
 def openLocusTargets (g : OpenLocusState → Prop) : Prop :=
   g = (fun s => s = .knownSheng) ∨ g = (fun s => s = .novelOpen)
+
+/-- **Mapped Hazards Blocked from Direct Promotion (`known_hazard_blocked_from_direct_sheng`):**
+No action in `openLocusStep` can jump directly from `.knownHazard` to `.knownSheng`; a remediated
+hazard must first re-enter bounded probing in `.novelOpen` via `.remediateToOpen`. -/
+theorem known_hazard_blocked_from_direct_sheng :
+    ∀ a, ¬ openLocusStep .knownHazard a .knownSheng := by
+  intro a hStep
+  cases a with
+  | maintain => exact OpenLocusState.noConfusion hStep
+  | encounterNovel => exact hStep
+  | falsifyNovel => exact hStep
+  | remediateToOpen => exact OpenLocusState.noConfusion hStep
+  | promoteNovel => exact hStep
 
 theorem openLocus_nonCollapsed_inv : Invariant openLocusProcess openLocusSafe := by
   intro s a t hstep _
@@ -145,14 +173,18 @@ theorem openLocus_nonCollapsed_inv : Invariant openLocusProcess openLocusSafe :=
     | exact (by cases hstep)
 
 /-- **Tri-Valued `OPEN_LOCUS` Architecture Theorem (`open_locus_tri_valued_architecture_sound_and_open`):**
-Starting from `.knownSheng`:
+Starting from `.knownSheng` under *guarded/revocable* probing (`openLocusProcess`):
 1. `classifyOpenLocus` never misclassifies `novelOpen` or `collapsed` as `.inSheng` (zero false
-   certification of unknowns),
+   certification of unknowns), and no transition can jump directly from `.knownHazard` to
+   `.knownSheng` (`known_hazard_blocked_from_direct_sheng`),
 2. `Viability.Kernel openLocusProcess openLocusSafe .knownSheng` holds eternally, and
 3. `OpenFuture openLocusProcess openLocusTargets .knownSheng` holds (`AG EF`: neither novel
-   generative regimes nor verified core states are ever locked out). -/
+   generative regimes nor verified core states are ever locked out; hazards re-enter `.novelOpen`
+   via `.remediateToOpen` before promotion). -/
 theorem open_locus_tri_valued_architecture_sound_and_open :
-    (classifyOpenLocus .novelOpen = .openLocus ∧ classifyOpenLocus .collapsed ≠ .inSheng) ∧
+    (classifyOpenLocus .novelOpen = .openLocus ∧
+      classifyOpenLocus .collapsed ≠ .inSheng ∧
+      ∀ a, ¬ openLocusStep .knownHazard a .knownSheng) ∧
     Viability.Kernel openLocusProcess openLocusSafe .knownSheng ∧
     OpenFuture openLocusProcess openLocusTargets .knownSheng := by
   have hKernel : Viability.Kernel openLocusProcess openLocusSafe .knownSheng := by
@@ -178,15 +210,40 @@ theorem open_locus_tri_valued_architecture_sound_and_open :
     | knownHazard =>
       cases hg with
       | inl hEq =>
-        exact hEq ▸ ⟨OpenLocusState.knownSheng,
-          Reach.of_step (s := OpenLocusState.knownHazard) (a := OpenLocusAct.promoteNovel) rfl, rfl⟩
+        have hStep1 : openLocusProcess.step .knownHazard .remediateToOpen .novelOpen := rfl
+        have hStep2 : openLocusProcess.step .novelOpen .promoteNovel .knownSheng := rfl
+        exact hEq ▸ ⟨OpenLocusState.knownSheng, (Reach.of_step hStep1).trans (Reach.of_step hStep2), rfl⟩
       | inr hEq =>
-        have hStep1 : openLocusProcess.step .knownHazard .promoteNovel .knownSheng := rfl
-        have hStep2 : openLocusProcess.step .knownSheng .encounterNovel .novelOpen := rfl
-        exact hEq ▸ ⟨OpenLocusState.novelOpen, (Reach.of_step hStep1).trans (Reach.of_step hStep2), rfl⟩
+        exact hEq ▸ ⟨OpenLocusState.novelOpen,
+          Reach.of_step (s := OpenLocusState.knownHazard) (a := OpenLocusAct.remediateToOpen) rfl, rfl⟩
     | collapsed =>
       exact False.elim (htSafe rfl)
-  exact ⟨⟨rfl, fun h => MapVerdict.noConfusion h⟩, hKernel, hOpen⟩
+  exact ⟨⟨rfl, fun h => MapVerdict.noConfusion h, known_hazard_blocked_from_direct_sheng⟩, hKernel, hOpen⟩
+
+/-- Contrast transition relation where probing in `.novelOpen` is *unguarded/irrevocable*:
+extends `openLocusStep` by allowing a probe failure in `.novelOpen` to hit `.collapsed` directly
+instead of staying revocably contained in `.knownHazard`. -/
+def unboundedProbeStep (s : OpenLocusState) (a : OpenLocusAct) (t : OpenLocusState) : Prop :=
+  openLocusStep s a t ∨ (s = .novelOpen ∧ a = .falsifyNovel ∧ t = .collapsed)
+
+/-- Unguarded probing process contrasting with guarded/revocable `openLocusProcess`. -/
+def unboundedProbeProcess : Generative.Process OpenLocusState OpenLocusAct :=
+  ⟨unboundedProbeStep⟩
+
+/-- **Non-Vacuous Unguarded-Probe Collapse Contrast (`unbounded_probe_reaches_collapsed`):**
+Without the guarded/revocable probing discipline modeled by `openLocusProcess`, unguarded probing
+of `.novelOpen` reaches `.collapsed` from `.knownSheng`, refuting
+`Viability.Kernel unboundedProbeProcess openLocusSafe .knownSheng`. -/
+theorem unbounded_probe_reaches_collapsed :
+    Reach unboundedProbeProcess .knownSheng .collapsed ∧
+    ¬ Viability.Kernel unboundedProbeProcess openLocusSafe .knownSheng := by
+  have hStep1 : unboundedProbeProcess.step .knownSheng .encounterNovel .novelOpen :=
+    Or.inl rfl
+  have hStep2 : unboundedProbeProcess.step .novelOpen .falsifyNovel .collapsed :=
+    Or.inr ⟨rfl, rfl, rfl⟩
+  have hReach : Reach unboundedProbeProcess .knownSheng .collapsed :=
+    (Reach.of_step hStep1).trans (Reach.of_step hStep2)
+  exact ⟨hReach, fun hKer => hKer .collapsed hReach rfl⟩
 
 /-! ## 3. Open-Map Unfolding & Finite-Prefix Epistemic Wall -/
 
