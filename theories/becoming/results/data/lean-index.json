@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3007,
-    "distinct_byte_contents": 2627,
+    "lean_paths": 3011,
+    "distinct_byte_contents": 2631,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1813
+      "working-source": 1817
     },
-    "working_named_theorem_lemma_occurrences": 52157,
-    "working_explicit_named_declaration_occurrences": 80072,
+    "working_named_theorem_lemma_occurrences": 52178,
+    "working_explicit_named_declaration_occurrences": 80114,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 540,
+      "becoming-periphery": 543,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 182,
+      "core": 183,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -27319,6 +27319,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/HeadlineContracts.lean",
+      "sha256": "1c30bce1e201a93ec3bf354ba7d962a000fff944ddb8cd18691b8680a63e7e74",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean",
+      "sha256": "1b6403ded49cb1ae57599042f468af2669ba60580f22b977a6cbf52be4b51a68",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/ComputationalAndAlignmentSpine.lean",
+      "sha256": "00eb62ef4fd3c32538b0b8ec46c9928c33224a03eb499ddd717b29bf18a57728",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine/QuantumFoundationsBridge.lean",
+      "sha256": "0de7f40a810b57bef1544a4f2b5f86e77c1d934ce853cd796f3521113dab31c6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape.lean",
       "sha256": "850740fa2e9f14bdb1445e1e2c428309f4f32515f3167a2268a9a1015ff380af",
       "role": "working-source",
@@ -37118,6 +37154,102 @@
       "declaration_counts": {
         "def": 17,
         "theorem": 89
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "00eb62ef4fd3c32538b0b8ec46c9928c33224a03eb499ddd717b29bf18a57728": {
+      "byte_size": 20715,
+      "line_count": 342,
+      "imports": [
+        "CrossScaleUnification",
+        "QuantumShallowAdvantage",
+        "QuantumAC0Advantage",
+        "FaultTolerantShallowQuantum",
+        "PnPFrontierBridge",
+        "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+        "AlignmentFrontiers",
+        "RealDynamics.OperationalDichotomy",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone",
+          "qualified_name_hint": "Tier1UnifiedSpine.bgk3_rhg_beats_bgk2_lhv_and_joins_bgk1_lightCone",
+          "line": 82
+        },
+        {
+          "kind": "structure",
+          "name": "ShallowQuantumPillarWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.ShallowQuantumPillarWitness",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "shallow_quantum_pillar_holds",
+          "qualified_name_hint": "Tier1UnifiedSpine.shallow_quantum_pillar_holds",
+          "line": 138
+        },
+        {
+          "kind": "structure",
+          "name": "WhiteBoxTC0AndWilliamsWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.WhiteBoxTC0AndWilliamsWitness",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "whitebox_tc0_williams_wall1b_holds",
+          "qualified_name_hint": "Tier1UnifiedSpine.whitebox_tc0_williams_wall1b_holds",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "writeClosureWindow",
+          "qualified_name_hint": "Tier1UnifiedSpine.writeClosureWindow",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "writeClosure_window_fiberSplit_coarsen",
+          "qualified_name_hint": "Tier1UnifiedSpine.writeClosure_window_fiberSplit_coarsen",
+          "line": 220
+        },
+        {
+          "kind": "structure",
+          "name": "AlignmentAndPassThroughWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.AlignmentAndPassThroughWitness",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "alignment_and_passthrough_holds",
+          "qualified_name_hint": "Tier1UnifiedSpine.alignment_and_passthrough_holds",
+          "line": 301
+        },
+        {
+          "kind": "structure",
+          "name": "ComputationalAndAlignmentSpineWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.ComputationalAndAlignmentSpineWitness",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "computational_and_alignment_spine_synthesis",
+          "qualified_name_hint": "Tier1UnifiedSpine.computational_and_alignment_spine_synthesis",
+          "line": 334
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "structure": 4,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],
@@ -78788,6 +78920,114 @@
       },
       "print_axioms_commands": 0
     },
+    "0de7f40a810b57bef1544a4f2b5f86e77c1d934ce853cd796f3521113dab31c6": {
+      "byte_size": 23057,
+      "line_count": 356,
+      "imports": [
+        "QuantumDeepFoundations",
+        "CrossScaleUnification",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "mutuallySingular_prob_implies_klDiv_top_both",
+          "qualified_name_hint": "Tier1UnifiedSpine.mutuallySingular_prob_implies_klDiv_top_both",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_measure_kl_top_vs_markovKernel_blindness",
+          "qualified_name_hint": "Tier1UnifiedSpine.pbr_measure_kl_top_vs_markovKernel_blindness",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "pbr_continuous_vs_single_copy_epistemic_wall",
+          "qualified_name_hint": "Tier1UnifiedSpine.pbr_continuous_vs_single_copy_epistemic_wall",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "realLocalTomoWindow",
+          "qualified_name_hint": "Tier1UnifiedSpine.realLocalTomoWindow",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "realHiddenCorrelationTarget",
+          "qualified_name_hint": "Tier1UnifiedSpine.realHiddenCorrelationTarget",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "real_local_tomography_window_fiberSplit",
+          "qualified_name_hint": "Tier1UnifiedSpine.real_local_tomography_window_fiberSplit",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "real_local_tomography_coarsen_and_complex_selection",
+          "qualified_name_hint": "Tier1UnifiedSpine.real_local_tomography_coarsen_and_complex_selection",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "regionExpWindow",
+          "qualified_name_hint": "Tier1UnifiedSpine.regionExpWindow",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "microcausality_spacelike_window_agree",
+          "qualified_name_hint": "Tier1UnifiedSpine.microcausality_spacelike_window_agree",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "microcausality_spacelike_coarsen_blind",
+          "qualified_name_hint": "Tier1UnifiedSpine.microcausality_spacelike_coarsen_blind",
+          "line": 233
+        },
+        {
+          "kind": "structure",
+          "name": "CslVsW1Coupling",
+          "qualified_name_hint": "Tier1UnifiedSpine.CslVsW1Coupling",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "csl_baseDist_dpi_vs_w1_kl_coupling",
+          "qualified_name_hint": "Tier1UnifiedSpine.csl_baseDist_dpi_vs_w1_kl_coupling",
+          "line": 285
+        },
+        {
+          "kind": "structure",
+          "name": "QuantumFoundationsBridgeWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.QuantumFoundationsBridgeWitness",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_foundations_bridge_synthesis",
+          "qualified_name_hint": "Tier1UnifiedSpine.quantum_foundations_bridge_synthesis",
+          "line": 337
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "structure": 2,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "0e3c927a82043f3f2b2d18992e9d1411a945de226d23313d48a01d654d9f0026": {
       "byte_size": 8647,
       "line_count": 194,
@@ -118449,6 +118689,134 @@
       },
       "print_axioms_commands": 0
     },
+    "1b6403ded49cb1ae57599042f468af2669ba60580f22b977a6cbf52be4b51a68": {
+      "byte_size": 13279,
+      "line_count": 228,
+      "imports": [
+        "Tier1UnifiedSpine.QuantumFoundationsBridge",
+        "Tier1UnifiedSpine.ComputationalAndAlignmentSpine",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "OperationalSpace.Base"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Tier1UnifiedMasterWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.Tier1UnifiedMasterWitness",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "tier1_unified_master_synthesis",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1_unified_master_synthesis",
+          "line": 84
+        },
+        {
+          "kind": "structure",
+          "name": "Tier1SpineSystem",
+          "qualified_name_hint": "Tier1UnifiedSpine.Tier1SpineSystem",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "Tier1SpineLaw",
+          "qualified_name_hint": "Tier1UnifiedSpine.Tier1SpineLaw",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "tier1SpineWitnessSystem",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1SpineWitnessSystem",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "tier1SpineLaw_inhabited",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1SpineLaw_inhabited",
+          "line": 108
+        },
+        {
+          "kind": "structure",
+          "name": "Tier1AuditTrace",
+          "qualified_name_hint": "Tier1UnifiedSpine.Tier1AuditTrace",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "EternallyPremiseSound",
+          "qualified_name_hint": "Tier1UnifiedSpine.EternallyPremiseSound",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "tier1AuditPrefix",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1AuditPrefix",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "idealTier1Trace",
+          "qualified_name_hint": "Tier1UnifiedSpine.idealTier1Trace",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "delayedCollapseTier1Trace",
+          "qualified_name_hint": "Tier1UnifiedSpine.delayedCollapseTier1Trace",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "ideal_delayed_tier1Prefix_eq",
+          "qualified_name_hint": "Tier1UnifiedSpine.ideal_delayed_tier1Prefix_eq",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "tier1_model_world_prefix_wall",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1_model_world_prefix_wall",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "tier1EvaluativeWitness",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1EvaluativeWitness",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "tier1_evaluative_non_entails",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1_evaluative_non_entails",
+          "line": 184
+        },
+        {
+          "kind": "structure",
+          "name": "Tier1ScopeNonEntailments",
+          "qualified_name_hint": "Tier1UnifiedSpine.Tier1ScopeNonEntailments",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "tier1_complexity_scope_non_entailments",
+          "qualified_name_hint": "Tier1UnifiedSpine.tier1_complexity_scope_non_entailments",
+          "line": 216
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 4,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1b6d693444c38f3dc8018fbba4fd78486c4da07989ef556c3f99ef78b4565081": {
       "byte_size": 48087,
       "line_count": 825,
@@ -120595,6 +120963,23 @@
         "structure": 1,
         "theorem": 53
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1c30bce1e201a93ec3bf354ba7d962a000fff944ddb8cd18691b8680a63e7e74": {
+      "byte_size": 7242,
+      "line_count": 157,
+      "imports": [
+        "Tier1UnifiedSpine"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],

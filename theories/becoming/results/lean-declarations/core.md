@@ -7059,3 +7059,18 @@ Definitions and types:
 
 </details>
 
+<a id="module-c5275c08c5a1"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/HeadlineContracts.lean`
+
+Imports: `Tier1UnifiedSpine`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
