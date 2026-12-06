@@ -55,7 +55,7 @@ DEFAULT_OBLIGATIONS: list[dict[str, Any]] = [
     {"global_index": 50, "mode": "LIVE_LEAN_COMPILE", "budget": "MATHLIB_STD3", "family": "FiniteProbKrylov", "constant": "FiniteKrylov.krylovSub_stabilizes_from", "bridge_witness": "HostBridge.discharge_finite_prob_krylov"},
     {"global_index": 61, "mode": "SEALED_RECEIPT_SHA256_VERIFIED", "budget": "MATHLIB_STD3", "family": "QuantumOperatorLayer", "module": "QuantumOperatorLayer.IncompatibleObservables", "receipt": "quantum-operator-layer/quantum-operator-layer-verification.json", "constant": "QuantumOperatorLayer.comm_def"},
     {"global_index": 62, "mode": "SEALED_RECEIPT_SHA256_VERIFIED", "budget": "MATHLIB_STD3", "family": "QuantumOperatorLayer", "module": "QuantumOperatorLayer.IncompatibleObservables", "receipt": "quantum-operator-layer/quantum-operator-layer-verification.json", "constant": "QuantumOperatorLayer.plusState_mat_eq"},
-    {"global_index": 88, "mode": "LIVE_LEAN_COMPILE", "budget": "MATHLIB_STD3", "family": "KolmogorovCodes", "constant": "KolmogorovCodes.exists_universal_of", "bridge_witness": "HostBridge.kolmogorov_universal_in_cgg_fiber"},
+    {"global_index": 88, "mode": "SEALED_RECEIPT_SHA256_VERIFIED", "budget": "MATHLIB_STD3", "family": "KolmogorovCodes", "module": "KolmogorovCodes", "receipt": "description-complexity/kolmogorov-codes-verification.json", "constant": "KolmogorovCodes.exists_universal_of"},
     # --- Mode B: OperationalSpace (#037-#039, #067-#068) ---
     {"global_index": 37, "mode": "SEALED_RECEIPT_SHA256_VERIFIED", "budget": "MATHLIB_STD3", "family": "OperationalSpace", "module": "OperationalSpace.Base", "receipt": "operational-space/operational-space-verification.json", "constant": "OperationalSpace.BaseNormSpace.splitSet_nonempty"},
     {"global_index": 38, "mode": "SEALED_RECEIPT_SHA256_VERIFIED", "budget": "MATHLIB_STD3", "family": "OperationalSpace", "module": "OperationalSpace.Base", "receipt": "operational-space/operational-space-verification.json", "constant": "OperationalSpace.BaseNormSpace.baseNorm_sub_le"},
@@ -435,7 +435,7 @@ def verify_mode_b_obligation(
 
 
 def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> tuple[bool, dict[str, Any]]:
-    host_src = BECOMING_WS / "daoli-grammar-host-bridge" / "DaoliGrammarHostBridge.lean"
+    host_src = BECOMING_WS / "daoli-l2" / "DaoliL2HostBridge.lean"
     host_out = BECOMING_WS / ".lake" / "build"
     olean = host_out / "lib" / "lean" / f"{host_src.stem}.olean"
 
@@ -470,10 +470,10 @@ def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> 
     mode_b_obs = [ob for ob in DEFAULT_OBLIGATIONS if ob["mode"] == "SEALED_RECEIPT_SHA256_VERIFIED"]
 
     ok_a, data_a = audit_mode_a_live(
-        import_modules=["DaoliGrammarHostBridge"],
+        import_modules=["DaoliL2HostBridge"],
         obligations=mode_a_obs,
         extra_lean_paths=[host_out / "lib" / "lean"],
-        audit_root_module="DaoliGrammarHostBridge",
+        audit_root_module="DaoliL2HostBridge",
     )
 
     receipt_cache: dict[Path, dict[str, Any]] = {}
@@ -513,7 +513,7 @@ def run_host_bridge(write_receipt: bool = False, skip_compile: bool = False) -> 
         "mathlib_discharged_count": live_mathlib + sealed_mathlib,
         "zero_axiom_verified_count": zero_ax_cnt,
         "sha256": {
-            "daoli-grammar-host-bridge/DaoliGrammarHostBridge.lean": sha256_file(host_src),
+            "daoli-l2/DaoliL2HostBridge.lean": sha256_file(host_src),
         },
         "obligations": all_obs,
         "errors": all_errors,
