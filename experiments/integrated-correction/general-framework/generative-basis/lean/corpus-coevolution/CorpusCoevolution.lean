@@ -1,6 +1,7 @@
 import CorpusCoevolution.Threshold
 import CorpusCoevolution.RenewalAndCollapse
 import CorpusCoevolution.Boundaries
+import CorpusCoevolution.KernelBridge
 
 /-!
 # CorpusCoevolution — Root Barrel (`WM4`, `0` axioms)
@@ -25,6 +26,12 @@ co-evolution across three constructive modules:
   `receipt_verified_promotion_preserves_consistency`), finite-horizon prefix non-certification
   (`finite_gen_prefix_undecided`), and evaluative parameter independence
   (`coevolution_dynamics_eval_indep`).
+- `CorpusCoevolution.KernelBridge`: direct `0`-axiom proof-term bridges to `Becoming.Kernel.Modal`
+  (`coev_tower_split_refutes_kernel_exact`, `coev_untagged_pool_kernel_closure_fold`,
+  `coev_kernel_eval_indep_fold`), `WorldModelLanguage.LanguageToLearning`
+  (`coev_wml_residual_rescue_fold`), `Becoming.Kernel.DissipativeOpen` (`coevDriftComponent`,
+  `coev_drift_sublevel_closed`, `coev_drift_trace_le`), and `Becoming.Kernel.FiniteCounting`
+  (`coev_babel_overcoinage_overflows_stock`).
 
 Not proved and outside this package (Rule 2 limitations): continuous measure-space convergence
 rates, non-convex neural network multi-generation fine-tuning dynamics, oracle-free semantic

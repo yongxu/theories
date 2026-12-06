@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (1 L1 0-axiom module + 4 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (1 L1 0-axiom module + 5 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -70,19 +70,21 @@ FROZEN_PREFIXES = (
 SCOPE = (
     "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives under "
     "Seeing the Way (见道) across one zero-axiom Init+Becoming L1 core module "
-    "(NeuralCognitiveDynamics.Core) and four standard-Mathlib L2 dynamical modules "
-    "(DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, and root "
-    "NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × "
-    "slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, "
-    "non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & "
-    "aliasing blindness fiber splits, precision-weighted hierarchical predictive coding "
-    "(closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, "
-    "zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability "
-    "bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, "
-    "and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations "
-    "and failure walls: empirical fit to real neural networks or biological brains requires "
-    "pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic "
-    "invariants never entail Stratum-3 normative orientation (独 ⊭)."
+    "(NeuralCognitiveDynamics.Core) and five standard-Mathlib L2 dynamical modules "
+    "(DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, "
+    "WorldModelBridge, and root NeuralCognitiveDynamics). Covers dual-timescale "
+    "fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs "
+    "runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & "
+    "EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted "
+    "hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated "
+    "tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan "
+    "θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, "
+    "stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage "
+    "embedding bridge (WM7), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 "
+    "(Dynamics ⊭ Orientation). Limitations and failure walls: empirical fit to real neural "
+    "networks or biological brains requires pre-registered boundary trials (Rule 2 "
+    "correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 "
+    "normative orientation (独 ⊭)."
 )
 
 COMPILER_SUFFIXES = (
@@ -170,6 +172,22 @@ MODULE_SPECS = [
             "NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm",
             "NeuralCognitiveDynamics.PrecisionEoS.cocoercive_grad_norm_le",
             "NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube",
+        }),
+    },
+    {
+        "mod": "NeuralCognitiveDynamics.WorldModelBridge",
+        "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "NeuralCognitiveDynamics.WorldModelBridge.wmlSumIdx_cast",
+            "NeuralCognitiveDynamics.WorldModelBridge.absZ_cast",
+            "NeuralCognitiveDynamics.WorldModelBridge.eucDot_intVecToReal",
+            "NeuralCognitiveDynamics.WorldModelBridge.eucSqNorm_intVecToReal_unit",
+            "NeuralCognitiveDynamics.WorldModelBridge.intCoherentDict_lifts_to_real_coherent",
+            "NeuralCognitiveDynamics.WorldModelBridge.intSuperpose_embeds_to_real_superpose",
+            "NeuralCognitiveDynamics.WorldModelBridge.real_sparse_readout_recovers_int_symbol_condensation",
+            "NeuralCognitiveDynamics.WorldModelBridge.scaled_wml_aliasDict_eq_real",
+            "NeuralCognitiveDynamics.WorldModelBridge.int_aliasing_embeds_to_real_blindness_wall",
         }),
     },
     {
@@ -290,6 +308,27 @@ def is_compiler_helper(name: str, kind: str, has_decl_range: bool, parent_is_ind
     if any(mark in name for mark in INTERNAL_SPLITTER_MARKERS):
         return True
     return False
+
+
+def ensure_wml_bridge_deps(staging_dir: Path) -> None:
+    """Compile Init-only `WorldModelLanguage.{MetaPolarity, NeuralToLanguage}` into `staging_dir`
+    so `WorldModelBridge` audits cleanly even in a fresh worktree without prebuilt `.olean`s."""
+    deps = [
+        ("WorldModelLanguage.MetaPolarity", "world-model-language/WorldModelLanguage/MetaPolarity.lean"),
+        ("WorldModelLanguage.NeuralToLanguage", "world-model-language/WorldModelLanguage/NeuralToLanguage.lean"),
+    ]
+    for mod_name, rel in deps:
+        src = LEAN_ROOT / rel
+        require(src.exists(), f"Missing bridge dependency {src}")
+        olean = staging_dir.joinpath(*mod_name.split(".")).with_suffix(".olean")
+        if olean.exists():
+            continue
+        olean.parent.mkdir(parents=True, exist_ok=True)
+        comp = run_lean_cmd(["-DwarningAsError=true", "-o", str(olean), str(src)], extra_lean_path=staging_dir)
+        require(
+            comp.returncode == 0,
+            f"Bridge dependency compile failed for {src.name}:\nSTDOUT:\n{comp.stdout}\nSTDERR:\n{comp.stderr}",
+        )
 
 
 def compile_and_audit_module(
@@ -528,6 +567,7 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="_ncd_olean_", dir=str(HERE)) as shared_td:
         shared_dir = Path(shared_td)
+        ensure_wml_bridge_deps(shared_dir)
         for spec in MODULE_SPECS:
             mod_name = spec["mod"]
             src_path = LEAN_ROOT / spec["rel"]

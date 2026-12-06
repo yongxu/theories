@@ -61,6 +61,23 @@ class TestCorpusCoevolutionTampers(unittest.TestCase):
     def test_tamper_market_word_rejected(self) -> None:
         self._assert_tamper_rejected("\ndef coev_tamper_cost : Nat := 1\n")
 
+    def test_tamper_kernel_bridge_broken_proof_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "CorpusCoevolution.KernelBridge"
+        mutated[target] = mutated[target] + "\ntheorem coev_kb_tamper_broken : 1 = 2 := rfl\n"
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
+    def test_tamper_kernel_bridge_propext_rejected(self) -> None:
+        mutated = dict(self.base_texts)
+        target = "CorpusCoevolution.KernelBridge"
+        mutated[target] = (
+            mutated[target]
+            + "\ntheorem coev_kb_tamper_propext : True = (1 = 1) := propext ⟨fun _ => rfl, fun _ => trivial⟩\n"
+        )
+        with self.assertRaises(AssertionError):
+            checker.compile_and_audit(self.lean_bin, mutated)
+
     def test_tamper_receipt_hash_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bad_receipt = pathlib.Path(tmp) / "bad-receipt.json"

@@ -212,6 +212,59 @@ class TestLanguageEmergenceGroundingTampers(unittest.TestCase):
                     staging_dir=td_path,
                 )
 
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_13_rejects_broken_proof_in_kernel_bridge(self) -> None:
+        becoming_olean_dir = checker.resolve_becoming_olean_dir()
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            td_path = Path(td)
+            checker.ensure_wml_oleans(td_path, becoming_olean_dir)
+            for mod_name, rel_path in (
+                (
+                    "LanguageEmergenceGrounding.CompositionalBottleneck",
+                    "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+                ),
+                (
+                    "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+                    "language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+                ),
+                (
+                    "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+                    "language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+                ),
+            ):
+                src = checker.LEAN_ROOT / rel_path
+                olean = td_path.joinpath(*mod_name.split(".")).with_suffix(".olean")
+                olean.parent.mkdir(parents=True, exist_ok=True)
+                comp = checker.run_lean_cmd(
+                    ["-DwarningAsError=true", "-o", str(olean), str(src)],
+                    extra_lean_paths=[td_path, becoming_olean_dir],
+                )
+                checker.require(comp.returncode == 0, f"Prereq compile failed for {mod_name}: {comp.stderr}")
+
+            kb_src = (
+                checker.LEAN_ROOT
+                / "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean"
+            ).read_text(encoding="utf-8")
+            tamper_kb = td_path / "KernelBridgeTamper.lean"
+            tamper_kb.write_text(
+                kb_src + "\ntheorem kb_tamper_broken : 1 = 2 := rfl\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Compile failed"):
+                checker.compile_and_audit_module(
+                    tamper_kb,
+                    "LanguageEmergenceGrounding.KernelBridge",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"leg_kernel_modal_exact_fold"}),
+                    extra_lean_paths=[becoming_olean_dir],
+                    staging_dir=td_path,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

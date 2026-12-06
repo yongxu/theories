@@ -1,6 +1,7 @@
 import LanguageEmergenceGrounding.CompositionalBottleneck
 import LanguageEmergenceGrounding.MultiGenCorpusRenewal
 import LanguageEmergenceGrounding.DeterministicGroundingBridge
+import LanguageEmergenceGrounding.KernelBridge
 
 /-!
 # LanguageEmergenceGrounding (`WM3`) — Language Emergence, Multi-Gen Renewal & Deterministic Grounding
@@ -49,6 +50,13 @@ Root barrel module unifying the three `0`-axiom (`[]`), `Init`-only `L1` submodu
      (`typed_verifier_blind_to_unparsed_paraphrase`, `verifyContract_leaks_unparsed_paraphrase_witness`),
      and `OracleIndist` worlds refute every hybrid guard (`unverifiable_oracle_refutes_every_hybrid_guard`,
      `ex8_oracle_wall_concrete_witness`, `EX8_H3`).
+4. `LanguageEmergenceGrounding.KernelBridge` (Proof Connectivity, `WM7`):
+   - Direct proof-term folds onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}`
+     (`leg_kernel_modal_exact_fold`, `leg_kernel_aliasing_fold`, `leg_kernel_pigeonhole_fold`,
+     `leg_kernel_diagonal_self_audit_fold`, `leg_oracle_kernel_modal_fold`,
+     `leg_kernel_eval_indep_fold`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}`
+     (`leg_wml_grounded_renewal_viable_fold`, `leg_wml_corpus_split_fold`,
+     `leg_wml_grounded_tape_fold`, `leg_wml_eval_indep_fold`).
 
 ## Limitations, Failure Walls & Empirical Falsifiers (Gate 4 / Rule 2)
 

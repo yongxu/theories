@@ -2,12 +2,14 @@ import NeuralCognitiveDynamics.Core
 import NeuralCognitiveDynamics.DualTimescalePlasticity
 import NeuralCognitiveDynamics.SuperpositionInterference
 import NeuralCognitiveDynamics.PrecisionAndEoS
+import NeuralCognitiveDynamics.WorldModelBridge
 
 /-!
 # Neural & Cognitive Dynamics (`NeuralCognitiveDynamics`)
 
-Compressed 5-file Lean 4 formalization of the four unified cross-domain primitives for Seeing
-the Way (见道) Deep Learning & Computational Neuroscience mapping:
+Compressed 6-file Lean 4 formalization of the four unified cross-domain primitives for Seeing
+the Way (见道) Deep Learning & Computational Neuroscience mapping, plus the L1→L2 `World ↔ Neural`
+bridge (`Row WM7`):
 - **L1 (`[]` `0`-axiom, `Init` + `Becoming.*` only, zero transitive Mathlib):**
   - `NeuralCognitiveDynamics.Core`: discrete dual-timescale & inhibitory-hold viability vs.
     runaway/freeze separation, non-orthogonal feature-aliasing fiber split
@@ -27,6 +29,10 @@ the Way (见道) Deep Learning & Computational Neuroscience mapping:
     `ProbabilityCore.DonskerVaradhan` `θ`-tilting bridge) + Edge-of-Stability bounded
     oscillation tube and stateful EMA/momentum lag & tracking extending
     `ConstructiveSynthesis.NonStationarySGDTrackingTheory`.
+  - `NeuralCognitiveDynamics.WorldModelBridge`: **L1→L2 `WorldModelLanguage` Bridge (`Row WM7`)** —
+    scales `WorldModelLanguage.NeuralToLanguage` `import Init` integer dictionaries into
+    `Fin d → ℝ`, proving exact coherence lifting, linear superposition embedding, sparse readout
+    recovery, and direct identification of `WML.aliasDict` with `Superposition.aliasDict`.
 
 ## Limitations & Failure Walls (Rule 2)
 Lean theorems hold of models meeting their stated premises (`PremiseRecognition`, Rule 2):
@@ -61,6 +67,16 @@ export NeuralCognitiveDynamics.PrecisionEoS (
   eosGrad eos_local_overshoot_near_origin eos_bounded_oscillation_tube
   emaStep adaptive_ema_lag_delays_alarm
   MomentumState momentumStep momentum_tracking_viability_tube
+)
+
+export NeuralCognitiveDynamics.WorldModelBridge (
+  intVecToReal scaledRealDict
+  wmlSumIdx_cast absZ_cast eucDot_intVecToReal eucSqNorm_intVecToReal_unit
+  intCoherentDict_lifts_to_real_coherent
+  intSuperpose_embeds_to_real_superpose
+  real_sparse_readout_recovers_int_symbol_condensation
+  scaled_wml_aliasDict_eq_real
+  int_aliasing_embeds_to_real_blindness_wall
 )
 
 /-- **Unified Master Theorem (`neural_cognitive_dynamics_master_theorem`):**
