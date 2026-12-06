@@ -4,7 +4,7 @@
 
 Ren, 1 December 2026: "Keep pushing the frontier of wisdom. I think right now we can't see the direction, we can't see the wisdom, so follow that" ([his words](../../../../../sources/15-codex-theory-conversations/2026-12-01-follow-where-we-cannot-see-the-wisdom.md)).
 
-Each saying is read against the laws it bears on. **Proved** counts the links a law proves (agreement or scope); **beside** counts divergence, where a law speaks to the saying's matter and proves neither it nor its negation; **unreached** counts no-counterpart, where no law speaks to it. A divergence is of two kinds the counts do not separate: a value the saying asserts, which no statement of the dynamics entails (Firewall 2) and which belongs to the open offer of 生生, not to the laws; and a claim about the dynamics no law proves yet, which is the frontier. The notes of each link say which.
+Each saying is read against the laws it bears on. **Proved** counts the links a law proves (agreement or scope); **beside** counts divergence, where a law speaks to the saying's matter and proves neither it nor its negation; **unreached** counts no-counterpart, where no law speaks to it. A divergence is of two distinct kinds (separated below where classified, while unclassified links remain honestly `unclassified` / `unmapped_yet` per Rule 2): a normative claim the saying asserts, which no statement of the dynamics entails (Firewall 2 `独 ⊭`) and which belongs to the open offer of 生生 (`向〔生〕`), not to the laws; and a claim about the dynamics no law proves yet (`unproved-dynamics`, the open dynamical frontier `理 ⊢`). The notes of each link say which.
 
 ## The whole store
 
@@ -16,6 +16,15 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | divergence | 604 | 60% |
 | contrary-reading | 9 | 1% |
 | no-counterpart | 128 | 13% |
+
+### Divergence split: Firewall 2 (`独 ⊭`) vs. Open Dynamical Frontier (`理 ⊢`)
+
+| Divergence kind | Meaning | Links | Share of divergence |
+|---|---|---:|---:|
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 180 | 29.8% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 19 | 3.1% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 6 | 1.0% |
+| `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 399 | 66.1% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -341,3 +350,27 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 ### southeast-asian (1)
 
 - `s-southeast-asian-sukarno-gotong-royong` (southeast-asian/indonesian/pancasila)
+
+## Open dynamical frontier (`unproved-dynamics` divergences)
+
+Sample of divergence links classified as asserting unproved dynamical/structural mechanisms (queue for future Lean, distinct from Firewall 2 normative claims):
+
+- `s-indian-jain-tattvartha-10-2-5` → [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md): From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the…
+- `s-buddhist-six-causes` → [candidate-theorems-of-the-corpus](candidate-theorems-of-the-corpus.md): The Kośa reports a sixfold classification of causes that includes a coexistent cause.
+- `s-buddhist-beginningless-wheel` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): Kośa III.19cd: paralokaṃ punar yāti ity anādibhavacakrakam: the series goes again to another world; thus the wheel of ex…
+- `s-science-mauss-gift-obligations` → [giving-that-waits-on-giving](giving-that-waits-on-giving.md): Mauss describes gifts as voluntary in theory but obligatory in their actual making and return.
+- `s-chinese-hong-mouths-and-fields` → [more-needs-renewers](more-needs-renewers.md): Hong contrasts the limited increase of houses and fields with faster household growth and draws a conclusion of persiste…
+- `s-buddhist-result-without-store` → [reach-past-ones-own-end](reach-past-ones-own-end.md): Madhyamakāvatāra VI.39–41, Jinpa&#x27;s translation (read from the edition): because actions do not cease in their own right,…
+- `s-indian-yayati-fire-parallel` → [seeking-boundary](seeking-boundary.md): Mahābhārata 1.70.44b, starred addition *693.7, Yayāti’s comparison of the growth of desire through enjoyment to a fed fi…
+- `s-greek-heraclitus-b30` → [unceasing-generation-needs-renewal](unceasing-generation-needs-renewal.md): DK B30, this cosmos as ever-living fire that was, is and will be, kindling and dying down in measures.
+- `s-philosophy-kpso-correlated-collapse` → [w-judging-together](w-judging-together.md): What is needed is a variety of systems, so that they do not all collapse or die from the same situational influence: a p…
+- `s-cybernetics-sty-fork-without-amnesia` → [w-passing-on](w-passing-on.md): Leaving with one&#x27;s history: portable worlds and forks that keep lineage
+- `s-cybernetics-sty-rules-governing-themselves` → [w-passing-on](w-passing-on.md): The token system governs its own rules by its own means
+- `s-ai-alignment-zhishan-belief-manufactures-trap` → [w-repair](w-repair.md): That the response read by a published prediction leaves it where it is, so that the prediction is right (Becoming.Reflex…
+- `s-ai-alignment-ctxrt-not-a-fixed-point-bet` → [w-reversal](w-reversal.md): The bet: a model reading its own tree makes a trajectory, not a fixed point
+- `s-economics-wamo-self-reproducing-automation` → [w-reversal](w-reversal.md): That a system of factories building robots that build further factories can reproduce and maintain itself and grow expon…
+- `s-ai-alignment-asc-optimization-spends-slack` → [w-ruin-and-time](w-ruin-and-time.md): That optimization does not spare evaluation, which is carried in the structure it bends: in a declared three-unit tanh n…
+- `s-ai-alignment-ma-vs-instrumental-convergence` → [w-ruin-and-time](w-ruin-and-time.md): That the meta-attractor supplies the mechanism by which convergent drives harden into terminal goals: training read as a…
+- `s-philosophy-drives-dimensional-collapse` → [w-ruin-and-time](w-ruin-and-time.md): Engagement optimization projects behaviours onto a few reward measures. Training through those measures cannot distingui…
+- `s-greek-sextus-sceptical-practice` → [what-seeking-cannot-separate](what-seeking-cannot-separate.md): Outlines I.8 defines a sceptical capacity to oppose appearances and thoughts, then describes equipollence and what follo…
+- `s-indian-bu-form` → [where-a-formations-acts-return](where-a-formations-acts-return.md): Taking a new footing after death
