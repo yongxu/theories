@@ -1,8 +1,8 @@
 {
   "name": "daoli-seeing-the-way",
   "displayName": "Seeing the Way · 见道 (文 1.0 / 中文语义编译器)",
-  "description": "Local, offline editor support for Unified 文 1.0 and the full-sentence Chinese semantic compiler: TextMate highlighting plus a zero-dependency JSON-RPC 2.0 client for `tools/daoli.py lsp --stdio` (diagnostics, hover, document symbols, dynamic school switching, and live kernel verification).",
-  "version": "0.2.0",
+  "description": "Local, offline editor support for Unified 文 1.0 and the full-sentence Chinese semantic compiler plus non-conflicting Lean 4 sidekick commands: TextMate highlighting, `daoli lsp --stdio`, persistent `daoli_host.mjs` WASM verification (`op 5` / `Op 15`), and offline 道理 Rosetta lookup.",
+  "version": "0.3.0",
   "publisher": "daoli-local",
   "private": true,
   "engines": {
@@ -13,7 +13,10 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:daoli"
+    "onLanguage:daoli",
+    "onCommand:daoli.parseYuAtCursor",
+    "onCommand:daoli.verifyDcertFile",
+    "onCommand:daoli.lookupRosetta"
   ],
   "contributes": {
     "languages": [
@@ -47,6 +50,18 @@
       {
         "command": "daoli.verifyKernel",
         "title": "Daoli: Verify Kernel at Cursor (见道核验)"
+      },
+      {
+        "command": "daoli.parseYuAtCursor",
+        "title": "Daoli: Parse 中文 语 at Cursor"
+      },
+      {
+        "command": "daoli.verifyDcertFile",
+        "title": "Daoli: Verify .dcert in daoli-kernel v1.1 WASM"
+      },
+      {
+        "command": "daoli.lookupRosetta",
+        "title": "Daoli: Lookup 道理 Rosetta"
       }
     ],
     "configuration": {
@@ -55,7 +70,7 @@
         "daoli.enableLsp": {
           "type": "boolean",
           "default": true,
-          "description": "Start the local `daoli lsp --stdio` language server (diagnostics, hover, document symbols)."
+          "description": "Start the local `daoli lsp --stdio` language server for `.wen`/`.daoli`/`.dl` files (never touches `.lean`)."
         },
         "daoli.pythonPath": {
           "type": "string",
@@ -66,6 +81,21 @@
           "type": "string",
           "default": "tools/daoli.py",
           "description": "Path to `tools/daoli.py`; a relative path is resolved against the first workspace folder."
+        },
+        "daoli.nodePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Node 23+ executable path for `daoli-wasm/runtime/daoli_host.mjs` (auto-detects pinned Node 23 or PATH `node` when empty)."
+        },
+        "daoli.hostScriptPath": {
+          "type": "string",
+          "default": "daoli-wasm/runtime/daoli_host.mjs",
+          "description": "Path to persistent `daoli_host.mjs` WASM worker script; relative paths resolve against the first workspace folder."
+        },
+        "daoli.hoverDocsPath": {
+          "type": "string",
+          "default": "spec/dist/hover_docs.json",
+          "description": "Path to offline Rosetta spec `hover_docs.json`; relative paths resolve against the first workspace folder."
         },
         "daoli.school": {
           "type": "string",
