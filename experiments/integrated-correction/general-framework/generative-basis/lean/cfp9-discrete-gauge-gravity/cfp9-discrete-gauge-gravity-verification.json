@@ -1,0 +1,4596 @@
+{
+  "schema_version": 3,
+  "package": "CFP9DiscreteGaugeGravity",
+  "bridge_module": "CFP9DiscreteGaugeGravity",
+  "row": "CFP9a",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T200346.319597Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CFP9DiscreteGaugeGravity` (`CFP9a`) across three zero-axiom Init-only L1 submodules (`DynamicCausalSets`, `DiscreteGaugeGluing`, `HolographicQEC`) plus root module (`CFP9DiscreteGaugeGravity.lean`). Formalizes Rideout-Sorkin sequential growth, discrete Alexandrov/curvature order invariants, causal horizon invisibility, and bidirectional state-geometry backreaction vs. blind-fixed-background breakdown (`L1`); finite 2D/3D/4D lattice complexes, discrete gauge groupoid holonomy, abelian and non-abelian Wilson loop invariance, discrete Bianchi identity, Gribov global gauge-fixing obstruction isomorphic to `LocalGlobalGluing` / `Becoming.Gluing.ParitySystem`, and bilateral scale-anchor necessity (`L2`); finite-field `GF(2)`/`GF(3)` stabilizer holographic codes (`[[3,1,2]]_3` 3-qutrit code and `GF(2)` HaPPY check), bulk-to-boundary isometry and entanglement-wedge reconstruction vs. single-site blindness, combinatorial min-cut Ryu-Takayanagi `S(A) = minCut + S_bulk`, and discrete Page cut switching (`L3`); plus Firewall 1 (`FinitePrefixFirewall`) and Firewall 2 (`Becoming.Kernel.Modal.ParamIndep`) boundaries. Limitations & failure walls (Rule 2): theorems hold strictly inside explicit discrete `Init`-only models and never establish empirical correspondence to continuum spacetime, QCD lattices, or physical black-hole evaporation; finite sequential-growth or horizon prefixes never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and discrete gauge-gravity dynamics never entails normative choice (`独 ⊭`).",
+  "source_paths": {
+    "CFP9DiscreteGaugeGravity.DynamicCausalSets": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean",
+    "CFP9DiscreteGaugeGravity.DiscreteGaugeGluing": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean",
+    "CFP9DiscreteGaugeGravity.HolographicQEC": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean",
+    "CFP9DiscreteGaugeGravity": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean"
+  },
+  "source_sha256": {
+    "CFP9DiscreteGaugeGravity.DynamicCausalSets": "f9a48fbd22e93f608c82402dce0567bea64df6787159e2dbcf3935beca4c8570",
+    "CFP9DiscreteGaugeGravity.DiscreteGaugeGluing": "db1d2e61984c183f567fe82199766c96f164f825d7612215d6891ddaa876251a",
+    "CFP9DiscreteGaugeGravity.HolographicQEC": "c0cb962bf3266b9800265708ddd868520c9e7c045bd43d8419958fba9573df98",
+    "CFP9DiscreteGaugeGravity": "035c54a8509dbc52a90a820467ffa59d86e79815414bb4d612faf3784159e324"
+  },
+  "modules": [
+    {
+      "module": "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+      "file": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean",
+      "sha256": "f9a48fbd22e93f608c82402dce0567bea64df6787159e2dbcf3935beca4c8570",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 605,
+      "total_env_constants": 263,
+      "authored_theorem_count": 51,
+      "authored_def_and_type_count": 121,
+      "compiler_helper_count": 91,
+      "authored_theorems": {
+        "CFP9DiscreteGaugeGravity.CausalIso.bwd_fwd": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.bwd_lt": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.fwd_bwd": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.fwd_lt": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.preserves_rel": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.reflects_rel": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.bounded": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.irrefl": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.trans": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.valid": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.no_future_to_old": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.old_equiv": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.past_closed": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.size_eq": [],
+        "CFP9DiscreteGaugeGravity.alexandrovIntervalBool_true_iff": [],
+        "CFP9DiscreteGaugeGravity.alexandrovIntervalCard_invariant": [],
+        "CFP9DiscreteGaugeGravity.alexandrov_curvature_order_invariant": [],
+        "CFP9DiscreteGaugeGravity.alexandrov_interval_order_invariant": [],
+        "CFP9DiscreteGaugeGravity.antichainPoset_curvature_nonneg": [],
+        "CFP9DiscreteGaugeGravity.antichainPoset_intervalCount_zero": [],
+        "CFP9DiscreteGaugeGravity.antichainTrajectory_eternal_viable": [],
+        "CFP9DiscreteGaugeGravity.antichain_seqGrowthStep": [],
+        "CFP9DiscreteGaugeGravity.beyond_horizon_invisible_to_local_observer": [],
+        "CFP9DiscreteGaugeGravity.birthPoset_step": [],
+        "CFP9DiscreteGaugeGravity.blind_fixed_background_breaks_under_backreaction": [],
+        "CFP9DiscreteGaugeGravity.blind_fixed_background_general_breach": [],
+        "CFP9DiscreteGaugeGravity.causalIso_size_eq": [],
+        "CFP9DiscreteGaugeGravity.causal_growth_prefix_never_certifies_eternal": [],
+        "CFP9DiscreteGaugeGravity.causal_past_invariant_under_future_growth": [],
+        "CFP9DiscreteGaugeGravity.coupled_backreaction_preserves_viability": [],
+        "CFP9DiscreteGaugeGravity.coupled_backreaction_run_viable": [],
+        "CFP9DiscreteGaugeGravity.coupled_backreaction_step_preserves": [],
+        "CFP9DiscreteGaugeGravity.fanPoset_alexandrovCard_zero": [],
+        "CFP9DiscreteGaugeGravity.fanPoset_intervalCount_succ_zero": [],
+        "CFP9DiscreteGaugeGravity.fanPoset_linkCount": [],
+        "CFP9DiscreteGaugeGravity.fanPoset_linkCount_for_x": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le": [],
+        "CFP9DiscreteGaugeGravity.intervalCountForX_invariant": [],
+        "CFP9DiscreteGaugeGravity.intervalCount_invariant": [],
+        "CFP9DiscreteGaugeGravity.past_cone_invariant_trace": [],
+        "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth": [],
+        "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth_step": [],
+        "CFP9DiscreteGaugeGravity.spacelike_beyond_horizon_witness": [],
+        "CFP9DiscreteGaugeGravity.spikeTrajectory_breaks_at_T_add_3": [],
+        "CFP9DiscreteGaugeGravity.spike_seqGrowthStep": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_bij": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_congr": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_const_zero": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_ones": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_toggle": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false": []
+      },
+      "authored_defs": {
+        "CFP9DiscreteGaugeGravity.BackreactionAct": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.casesOn": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.pulse.elim": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.recOn": [],
+        "CFP9DiscreteGaugeGravity.BackreactionAct.regulate.elim": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.obs": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.recOn": [],
+        "CFP9DiscreteGaugeGravity.CausalHorizon.visible": [],
+        "CFP9DiscreteGaugeGravity.CausalIso": [],
+        "CFP9DiscreteGaugeGravity.CausalIso._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CausalIso._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.bwd": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.fwd": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalIso.recOn": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.prec": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.recOn": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.rel": [],
+        "CFP9DiscreteGaugeGravity.CausalPoset.size": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.floor": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.geomMargin": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.matter": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.poset": [],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.recOn": [],
+        "CFP9DiscreteGaugeGravity.CoupledViable": [],
+        "CFP9DiscreteGaugeGravity.EternalCurvatureViable": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.casesOn": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.recOn": [],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.step": [],
+        "CFP9DiscreteGaugeGravity.HorizonAgree": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.casesOn": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.globallyViable": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.poset": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.recOn": [],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.viableSite": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.casesOn": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.SeqGrowthStep.recOn": [],
+        "CFP9DiscreteGaugeGravity.alexandrovInterval": [],
+        "CFP9DiscreteGaugeGravity.alexandrovIntervalBool": [],
+        "CFP9DiscreteGaugeGravity.alexandrovIntervalCard": [],
+        "CFP9DiscreteGaugeGravity.antichainPoset": [],
+        "CFP9DiscreteGaugeGravity.antichainTrajectory": [],
+        "CFP9DiscreteGaugeGravity.backreactionDrive": [],
+        "CFP9DiscreteGaugeGravity.birthPoset": [],
+        "CFP9DiscreteGaugeGravity.birthRel": [],
+        "CFP9DiscreteGaugeGravity.blindFixedBgController": [],
+        "CFP9DiscreteGaugeGravity.blindWitnessState": [],
+        "CFP9DiscreteGaugeGravity.causalPast": [],
+        "CFP9DiscreteGaugeGravity.coupledAdmissible": [],
+        "CFP9DiscreteGaugeGravity.coupledBackreactionStep": [],
+        "CFP9DiscreteGaugeGravity.coupledProcess": [],
+        "CFP9DiscreteGaugeGravity.discreteCurvature": [],
+        "CFP9DiscreteGaugeGravity.fanPoset": [],
+        "CFP9DiscreteGaugeGravity.fanRel": [],
+        "CFP9DiscreteGaugeGravity.frozenBackgroundStep": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix._f": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix._sunfold": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le._f": [],
+        "CFP9DiscreteGaugeGravity.intervalCount": [],
+        "CFP9DiscreteGaugeGravity.intervalCountForX": [],
+        "CFP9DiscreteGaugeGravity.isolatedBirthPoset": [],
+        "CFP9DiscreteGaugeGravity.matterDriveGain": [],
+        "CFP9DiscreteGaugeGravity.pastCone": [],
+        "CFP9DiscreteGaugeGravity.seqGrowthProcess": [],
+        "CFP9DiscreteGaugeGravity.spikeStep": [],
+        "CFP9DiscreteGaugeGravity.spikeTrajectory": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo._sunfold": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_bij._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_congr._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_const_zero._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_ones._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_toggle._f": [],
+        "CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false._f": []
+      },
+      "declarations": [
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.bwd_fwd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.bwd_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.fwd_bwd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.fwd_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.preserves_rel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.reflects_rel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.bounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.valid",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.no_future_to_old",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.old_equiv",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.past_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.size_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrovIntervalBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrovIntervalCard_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrov_curvature_order_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrov_interval_order_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichainPoset_curvature_nonneg",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichainPoset_intervalCount_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichainTrajectory_eternal_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichain_seqGrowthStep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.beyond_horizon_invisible_to_local_observer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.birthPoset_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.blind_fixed_background_breaks_under_backreaction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.blind_fixed_background_general_breach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.causalIso_size_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.causal_growth_prefix_never_certifies_eternal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.causal_past_invariant_under_future_growth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupled_backreaction_preserves_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupled_backreaction_run_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupled_backreaction_step_preserves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanPoset_alexandrovCard_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanPoset_intervalCount_succ_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanPoset_linkCount",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanPoset_linkCount_for_x",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.intervalCountForX_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.intervalCount_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.past_cone_invariant_trace",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.spacelike_beyond_horizon_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.spikeTrajectory_breaks_at_T_add_3",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.spike_seqGrowthStep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_bij",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_const_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_ones",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_toggle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.pulse.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BackreactionAct.regulate.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.obs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalHorizon.visible",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.bwd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.fwd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalIso.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.prec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.rel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CausalPoset.size",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.geomMargin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.matter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.poset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledMatterGeom.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CoupledViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EternalCurvatureViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GrowthTrajectory.step",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HorizonAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.globallyViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.poset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ObservedSpacetime.viableSite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SeqGrowthStep.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrovInterval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrovIntervalBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.alexandrovIntervalCard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichainPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.antichainTrajectory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.backreactionDrive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.birthPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.birthRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.blindFixedBgController",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.blindWitnessState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.causalPast",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupledAdmissible",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupledBackreactionStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.coupledProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.discreteCurvature",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.fanRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frozenBackgroundStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.intervalCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.intervalCountForX",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.isolatedBirthPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.matterDriveGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pastCone",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.seqGrowthProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.spikeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.spikeTrajectory",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_bij._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_congr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_const_zero._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_ones._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_toggle._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CFP9DiscreteGaugeGravity.CausalHorizon.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.CausalIso.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.CausalPoset.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.CoupledMatterGeom.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.GrowthTrajectory.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.ObservedSpacetime.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CFP9DiscreteGaugeGravity.DiscreteGaugeGluing",
+      "file": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean",
+      "sha256": "db1d2e61984c183f567fe82199766c96f164f825d7612215d6891ddaa876251a",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Gluing",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 621,
+      "total_env_constants": 568,
+      "authored_theorem_count": 73,
+      "authored_def_and_type_count": 256,
+      "compiler_helper_count": 239,
+      "authored_theorems": {
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.coarse_admits_no_exact_cert": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.coarse_closed_stays_wide_closed": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.wide_separates_witness": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.wide_strictly_refines_coarse": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.conj_abelian": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.eq_inv_of_mul_eq_one": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv_inv": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_cancel": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_head": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv_one": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mul_assoc": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_cancel": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_head": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mul_one": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.one_mul": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.patches_cover": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.sites_distinct": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.d1_d2_zero": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.d2_d3_zero": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.brecOn.eq": [],
+        "CFP9DiscreteGaugeGravity.abelian_wilson_loop_gauge_invariant": [],
+        "CFP9DiscreteGaugeGravity.bilateral_closed_obs": [],
+        "CFP9DiscreteGaugeGravity.bilateral_readout_unique_on_fiber": [],
+        "CFP9DiscreteGaugeGravity.bilateral_refines_irOnly": [],
+        "CFP9DiscreteGaugeGravity.bilateral_refines_uvOnly": [],
+        "CFP9DiscreteGaugeGravity.bilateral_scale_anchor_restores_uniqueness": [],
+        "CFP9DiscreteGaugeGravity.bool_and_assoc": [],
+        "CFP9DiscreteGaugeGravity.bool_and_comm": [],
+        "CFP9DiscreteGaugeGravity.bool_false_and": [],
+        "CFP9DiscreteGaugeGravity.boundary_of_boundary_zero": [],
+        "CFP9DiscreteGaugeGravity.conj_face4_eq": [],
+        "CFP9DiscreteGaugeGravity.cube_abelian_bianchi_identity": [],
+        "CFP9DiscreteGaugeGravity.cube_d1_d2_zero": [],
+        "CFP9DiscreteGaugeGravity.cube_d2_d3_zero": [],
+        "CFP9DiscreteGaugeGravity.cube_nonabelian_bianchi_identity": [],
+        "CFP9DiscreteGaugeGravity.discrete_bianchi_identity": [],
+        "CFP9DiscreteGaugeGravity.frustratedPatches_cover": [],
+        "CFP9DiscreteGaugeGravity.frustratedSites_distinct": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_contradicts": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_every_patch_has_local_section": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_gluing_cycle_link": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_no_global_section": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_unforced": [],
+        "CFP9DiscreteGaugeGravity.gribov_glues_iff_no_contradiction": [],
+        "CFP9DiscreteGaugeGravity.gribov_iff_parity_contradiction": [],
+        "CFP9DiscreteGaugeGravity.gribov_obstruction_forbids_global_section": [],
+        "CFP9DiscreteGaugeGravity.holonomy_4_eq": [],
+        "CFP9DiscreteGaugeGravity.holonomy_whisker": [],
+        "CFP9DiscreteGaugeGravity.ir_only_scale_shift_blinds_observables": [],
+        "CFP9DiscreteGaugeGravity.nonabelian_wilson_class_observable_invariant": [],
+        "CFP9DiscreteGaugeGravity.nonabelian_wilson_loop_conjugacy_invariant": [],
+        "CFP9DiscreteGaugeGravity.oddOver_and_left": [],
+        "CFP9DiscreteGaugeGravity.oddOver_bilinear_assoc": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_append": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_rev": [],
+        "CFP9DiscreteGaugeGravity.pull_left_2": [],
+        "CFP9DiscreteGaugeGravity.pull_left_3": [],
+        "CFP9DiscreteGaugeGravity.pull_left_4": [],
+        "CFP9DiscreteGaugeGravity.pull_left_5": [],
+        "CFP9DiscreteGaugeGravity.scaleState_eq_of_bilateral": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessGood_obs": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed_not_obs": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow_not_obs": [],
+        "CFP9DiscreteGaugeGravity.six_face_cube_cancel": [],
+        "CFP9DiscreteGaugeGravity.stepDst_rev": [],
+        "CFP9DiscreteGaugeGravity.stepSrc_rev": [],
+        "CFP9DiscreteGaugeGravity.stepTransport_gaugeTransform": [],
+        "CFP9DiscreteGaugeGravity.stepTransport_rev": [],
+        "CFP9DiscreteGaugeGravity.unanchored_scale_not_entails": [],
+        "CFP9DiscreteGaugeGravity.unanchored_scale_shift_blinds_observables": [],
+        "CFP9DiscreteGaugeGravity.z2GaugeGroup_abelian": []
+      },
+      "authored_defs": {
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.casesOn": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.recOn": [],
+        "CFP9DiscreteGaugeGravity.CubeCell": [],
+        "CFP9DiscreteGaugeGravity.CubeCell._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CubeCell._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CubeCell.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CubeCell.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CubeCell.recOn": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ex00.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ex01.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ex10.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ex11.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ey00.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ey01.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ey10.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ey11.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ez00.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ez01.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ez10.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.ez11.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CubeEdge.recOn": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fx0.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fx1.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fy0.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fy1.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fz0.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.fz1.elim": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CubePlaq.recOn": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.recOn": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v000.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v001.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v010.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v011.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v100.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v101.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v110.elim": [],
+        "CFP9DiscreteGaugeGravity.CubeVertex.v111.elim": [],
+        "CFP9DiscreteGaugeGravity.EdgeConn": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.bwd.elim": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.casesOn": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.flip": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.fwd.elim": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.EdgeDir.recOn": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.casesOn": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e01.elim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e12.elim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e20.elim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.recOn": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.casesOn": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.recOn": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v0.elim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v1.elim": [],
+        "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v2.elim": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.Abelian": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.casesOn": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.conj": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.inv": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mul": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.one": [],
+        "CFP9DiscreteGaugeGravity.GaugeGroup.recOn": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.casesOn": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.inPatch": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.patches": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.recOn": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.sites": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.targetParity": [],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.toParitySystem": [],
+        "CFP9DiscreteGaugeGravity.GribovObstruction": [],
+        "CFP9DiscreteGaugeGravity.HasGlobalGaugeSection": [],
+        "CFP9DiscreteGaugeGravity.HasLocalGaugeSection": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.casesOn": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.cells3": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.d1": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.d2": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.d3": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.dim": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.dst": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.edges": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.plaqs": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.recOn": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.src": [],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.verts": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.casesOn": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.dim2.elim": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.dim3.elim": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.dim4.elim": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.has3Cells": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.recOn": [],
+        "CFP9DiscreteGaugeGravity.LatticeDim.toNat": [],
+        "CFP9DiscreteGaugeGravity.LatticePath": [],
+        "CFP9DiscreteGaugeGravity.LatticePath._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.LatticePath._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.below": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.brecOn": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.brecOn.go": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.casesOn": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.cons.elim": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.cons.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.nil.elim": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.nil.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.LatticePath.recOn": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.casesOn": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.dir": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.edge": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.recOn": [],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.rev": [],
+        "CFP9DiscreteGaugeGravity.ScaleCoupledObs": [],
+        "CFP9DiscreteGaugeGravity.ScaleState": [],
+        "CFP9DiscreteGaugeGravity.ScaleState._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.ScaleState._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.bareRatio": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.casesOn": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.irExtent": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.recOn": [],
+        "CFP9DiscreteGaugeGravity.ScaleState.uvSpacing": [],
+        "CFP9DiscreteGaugeGravity.VertexGauge": [],
+        "CFP9DiscreteGaugeGravity.bianchiCellFlux": [],
+        "CFP9DiscreteGaugeGravity.bilateralAnchorAgree": [],
+        "CFP9DiscreteGaugeGravity.bilateralAnchorSummary": [],
+        "CFP9DiscreteGaugeGravity.boundary1": [],
+        "CFP9DiscreteGaugeGravity.boundary2": [],
+        "CFP9DiscreteGaugeGravity.boundary3": [],
+        "CFP9DiscreteGaugeGravity.cubeCells": [],
+        "CFP9DiscreteGaugeGravity.cubeComplex": [],
+        "CFP9DiscreteGaugeGravity.cubeD1": [],
+        "CFP9DiscreteGaugeGravity.cubeD2": [],
+        "CFP9DiscreteGaugeGravity.cubeD3": [],
+        "CFP9DiscreteGaugeGravity.cubeDst": [],
+        "CFP9DiscreteGaugeGravity.cubeEdges": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFx0": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFx1": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFy0": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFy1": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFz0": [],
+        "CFP9DiscreteGaugeGravity.cubeFaceFz1": [],
+        "CFP9DiscreteGaugeGravity.cubeIn4DComplex": [],
+        "CFP9DiscreteGaugeGravity.cubePlaqs": [],
+        "CFP9DiscreteGaugeGravity.cubeSrc": [],
+        "CFP9DiscreteGaugeGravity.cubeVertEq": [],
+        "CFP9DiscreteGaugeGravity.cubeVertIdx": [],
+        "CFP9DiscreteGaugeGravity.cubeVerts": [],
+        "CFP9DiscreteGaugeGravity.cubeWhiskeredFx1": [],
+        "CFP9DiscreteGaugeGravity.cubeWhiskeredFy1": [],
+        "CFP9DiscreteGaugeGravity.cubeWhiskeredFz1": [],
+        "CFP9DiscreteGaugeGravity.frustratedInPatch": [],
+        "CFP9DiscreteGaugeGravity.frustratedPatches": [],
+        "CFP9DiscreteGaugeGravity.frustratedSites": [],
+        "CFP9DiscreteGaugeGravity.frustratedTarget": [],
+        "CFP9DiscreteGaugeGravity.frustratedZ2CycleNet": [],
+        "CFP9DiscreteGaugeGravity.gaugeTransform": [],
+        "CFP9DiscreteGaugeGravity.irOnlyScaleAgree": [],
+        "CFP9DiscreteGaugeGravity.irOnlySummary": [],
+        "CFP9DiscreteGaugeGravity.pathAppend": [],
+        "CFP9DiscreteGaugeGravity.pathAppend._f": [],
+        "CFP9DiscreteGaugeGravity.pathAppend._sunfold": [],
+        "CFP9DiscreteGaugeGravity.pathAppend._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy._f": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy._sunfold": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_append._f": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform._f": [],
+        "CFP9DiscreteGaugeGravity.pathHolonomy_rev._f": [],
+        "CFP9DiscreteGaugeGravity.pathRev": [],
+        "CFP9DiscreteGaugeGravity.pathRev._f": [],
+        "CFP9DiscreteGaugeGravity.pathRev._sunfold": [],
+        "CFP9DiscreteGaugeGravity.pathRev._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.plaqFlux": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessGood": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed": [],
+        "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow": [],
+        "CFP9DiscreteGaugeGravity.stepDst": [],
+        "CFP9DiscreteGaugeGravity.stepSrc": [],
+        "CFP9DiscreteGaugeGravity.stepTransport": [],
+        "CFP9DiscreteGaugeGravity.uvOnlyScaleAgree": [],
+        "CFP9DiscreteGaugeGravity.uvOnlySummary": [],
+        "CFP9DiscreteGaugeGravity.whiskerLoop": [],
+        "CFP9DiscreteGaugeGravity.wilsonLoop": [],
+        "CFP9DiscreteGaugeGravity.z2GaugeGroup": []
+      },
+      "declarations": [
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.coarse_admits_no_exact_cert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.coarse_closed_stays_wide_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.wide_separates_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.wide_strictly_refines_coarse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.conj_abelian",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.eq_inv_of_mul_eq_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_inv",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_head",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mul_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_head",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mul_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.one_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.patches_cover",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.sites_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.d1_d2_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.d2_d3_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.abelian_wilson_loop_gauge_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateral_closed_obs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateral_readout_unique_on_fiber",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateral_refines_irOnly",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateral_refines_uvOnly",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateral_scale_anchor_restores_uniqueness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bool_and_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bool_and_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bool_false_and",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundary_of_boundary_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.conj_face4_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cube_abelian_bianchi_identity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cube_d1_d2_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cube_d2_d3_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cube_nonabelian_bianchi_identity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.discrete_bianchi_identity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedPatches_cover",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedSites_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_contradicts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_every_patch_has_local_section",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_gluing_cycle_link",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_no_global_section",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2Cycle_unforced",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gribov_glues_iff_no_contradiction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gribov_iff_parity_contradiction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gribov_obstruction_forbids_global_section",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.holonomy_4_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.holonomy_whisker",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ir_only_scale_shift_blinds_observables",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.nonabelian_wilson_class_observable_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.nonabelian_wilson_loop_conjugacy_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.oddOver_and_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.oddOver_bilinear_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pull_left_2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pull_left_3",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pull_left_4",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pull_left_5",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleState_eq_of_bilateral",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessGood_obs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed_not_obs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow_not_obs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.six_face_cube_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepDst_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepSrc_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepTransport_gaugeTransform",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepTransport_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.unanchored_scale_not_entails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.unanchored_scale_shift_blinds_observables",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.z2GaugeGroup_abelian",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.BilateralAnchorSeparation.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeCell.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ex00.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ex01.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ex10.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ex11.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ey00.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ey01.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ey10.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ey11.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ez00.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ez01.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ez10.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.ez11.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeEdge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fx0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fx1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fy0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fy1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fz0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.fz1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubePlaq.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v000.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v001.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v010.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v011.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v100.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v101.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v110.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CubeVertex.v111.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeConn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.bwd.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.flip",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.fwd.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.EdgeDir.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e01.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e12.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.e20.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCyclePatch.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.FrustratedCycleSite.v2.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.Abelian",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.conj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.inv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.mul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.one",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugeGroup.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.inPatch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.patches",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.sites",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.targetParity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GaugePatchNet.toParitySystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GribovObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HasGlobalGaugeSection",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HasLocalGaugeSection",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.cells3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.d1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.d2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.d3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.dim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.dst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.edges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.plaqs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.src",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeComplex.verts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.dim2.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.dim3.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.dim4.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.has3Cells",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticeDim.toNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.cons.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.cons.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.nil.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.nil.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.LatticePath.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.dir",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.edge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.OrientedEdge.rev",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleCoupledObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.bareRatio",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.irExtent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ScaleState.uvSpacing",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.VertexGauge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bianchiCellFlux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateralAnchorAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bilateralAnchorSummary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundary1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundary2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundary3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeCells",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeComplex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeD1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeD2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeD3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeDst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeEdges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFx0",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFx1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFy0",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFy1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFz0",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeFaceFz1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeIn4DComplex",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubePlaqs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeSrc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeVertEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeVertIdx",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeVerts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeWhiskeredFx1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeWhiskeredFy1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cubeWhiskeredFz1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedInPatch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedPatches",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedSites",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.frustratedZ2CycleNet",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gaugeTransform",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.irOnlyScaleAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.irOnlySummary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathAppend",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathAppend._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathAppend._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathAppend._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathHolonomy_rev._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathRev",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathRev._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathRev._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pathRev._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.plaqFlux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessGood",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepDst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepSrc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.stepTransport",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.uvOnlyScaleAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.uvOnlySummary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.whiskerLoop",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.wilsonLoop",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.z2GaugeGroup",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CFP9DiscreteGaugeGravity.GaugeGroup.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.GaugePatchNet.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.LatticeComplex.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.LatticePath.cons.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.OrientedEdge.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.ScaleState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CFP9DiscreteGaugeGravity.HolographicQEC",
+      "file": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean",
+      "sha256": "c0cb962bf3266b9800265708ddd868520c9e7c045bd43d8419958fba9573df98",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 596,
+      "total_env_constants": 330,
+      "authored_theorem_count": 68,
+      "authored_def_and_type_count": 152,
+      "compiler_helper_count": 110,
+      "authored_theorems": {
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.global_flip_invariant": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.glued_bond_flip_invariant": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.glued_network_parity_zero": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.left_gauge_invariant": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.right_gauge_invariant": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.tile_parity_zero": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut_ge_floor": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut_le_cap": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.radRate_pos": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.after_page": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.before_page": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.bounded_always": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.sharp_switch": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.closed_cert_impossible": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.fiber_collision": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.no_single_site_decoder": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.preservesCheck": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.encode_injective": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.gauge_left_inverse": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.wedge_bulk_separation": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.wedge_left_inverse": [],
+        "CFP9DiscreteGaugeGravity.bulk_to_boundary_isometry_and_wedge_reconstruction": [],
+        "CFP9DiscreteGaugeGravity.discrete_page_cut_switching": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_assoc": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_comm": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_self": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_true_iff": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_zero_left": [],
+        "CFP9DiscreteGaugeGravity.gf2Add_zero_right": [],
+        "CFP9DiscreteGaugeGravity.gf2_happy_parity_check": [],
+        "CFP9DiscreteGaugeGravity.gf3Add_assoc": [],
+        "CFP9DiscreteGaugeGravity.gf3Add_comm": [],
+        "CFP9DiscreteGaugeGravity.gf3Add_neg_self": [],
+        "CFP9DiscreteGaugeGravity.gf3Add_zero_left": [],
+        "CFP9DiscreteGaugeGravity.gf3Add_zero_right": [],
+        "CFP9DiscreteGaugeGravity.gf3Eq_true_iff": [],
+        "CFP9DiscreteGaugeGravity.gf3Mul_assoc": [],
+        "CFP9DiscreteGaugeGravity.gf3Mul_comm": [],
+        "CFP9DiscreteGaugeGravity.gf3Mul_distrib_left": [],
+        "CFP9DiscreteGaugeGravity.gf3Sub_add_cancel": [],
+        "CFP9DiscreteGaugeGravity.happyTileParity_flip_first": [],
+        "CFP9DiscreteGaugeGravity.happyTileParity_flip_last": [],
+        "CFP9DiscreteGaugeGravity.happyTileParity_glued": [],
+        "CFP9DiscreteGaugeGravity.isValidCut_true_iff": [],
+        "CFP9DiscreteGaugeGravity.le_foldNatMin_of_all": [],
+        "CFP9DiscreteGaugeGravity.map_ne_nil_of_ne_nil": [],
+        "CFP9DiscreteGaugeGravity.mul_div_le_self": [],
+        "CFP9DiscreteGaugeGravity.pageEntropy_bounded_always": [],
+        "CFP9DiscreteGaugeGravity.page_after_tPage": [],
+        "CFP9DiscreteGaugeGravity.page_before_tPage": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut_prop": [],
+        "CFP9DiscreteGaugeGravity.qutritEncode_in_codespace": [],
+        "CFP9DiscreteGaugeGravity.qutritEncode_injective": [],
+        "CFP9DiscreteGaugeGravity.qutritGaugeShift_preserves_check": [],
+        "CFP9DiscreteGaugeGravity.ryu_takayanagi_general_upper_bound": [],
+        "CFP9DiscreteGaugeGravity.ryu_takayanagi_min_cut_formula": [],
+        "CFP9DiscreteGaugeGravity.sampleHoloGraph_ryu_takayanagi": [],
+        "CFP9DiscreteGaugeGravity.samplePageModel_switch": [],
+        "CFP9DiscreteGaugeGravity.self_lt_mul_of_div_lt": [],
+        "CFP9DiscreteGaugeGravity.singleSiteAgree_witness": [],
+        "CFP9DiscreteGaugeGravity.single_site_cannot_reconstruct_bulk": [],
+        "CFP9DiscreteGaugeGravity.single_site_closed_cert_refuted": [],
+        "CFP9DiscreteGaugeGravity.single_site_decoder_is_closed": [],
+        "CFP9DiscreteGaugeGravity.wedge_bulk_separation": [],
+        "CFP9DiscreteGaugeGravity.wedge_gauge_left_inverse": [],
+        "CFP9DiscreteGaugeGravity.wedge_left_inverse": []
+      },
+      "authored_defs": {
+        "CFP9DiscreteGaugeGravity.GF2": [],
+        "CFP9DiscreteGaugeGravity.GF3": [],
+        "CFP9DiscreteGaugeGravity.GF3._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.GF3._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.GF3.casesOn": [],
+        "CFP9DiscreteGaugeGravity.GF3.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.GF3.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.GF3.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.GF3.recOn": [],
+        "CFP9DiscreteGaugeGravity.GF3.z0.elim": [],
+        "CFP9DiscreteGaugeGravity.GF3.z1.elim": [],
+        "CFP9DiscreteGaugeGravity.GF3.z2.elim": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.casesOn": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.HappyParityWitness.recOn": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.boundaryNodes": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.bulkEntropyAt": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.bulkNodes": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.candidateCuts": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.casesOn": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.edges": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.recOn": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.casesOn": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.dst": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.recOn": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.src": [],
+        "CFP9DiscreteGaugeGravity.HoloEdge.weight": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.casesOn": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.hCap": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandBulk": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandFloor": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.radRate": [],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.recOn": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.casesOn": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.PageSwitchingLaw.recOn": [],
+        "CFP9DiscreteGaugeGravity.QutritPair": [],
+        "CFP9DiscreteGaugeGravity.QutritPair._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.QutritPair._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.casesOn": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.p01.elim": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.p02.elim": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.p12.elim": [],
+        "CFP9DiscreteGaugeGravity.QutritPair.recOn": [],
+        "CFP9DiscreteGaugeGravity.QutritSite": [],
+        "CFP9DiscreteGaugeGravity.QutritSite._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.QutritSite._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.casesOn": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.ctorElim": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.ctorElimType": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.recOn": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.s0.elim": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.s1.elim": [],
+        "CFP9DiscreteGaugeGravity.QutritSite.s2.elim": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.casesOn": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.SingleSiteBlindness.recOn": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode._sizeOf_1": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode._sizeOf_inst": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.casesOn": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.mk.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.noConfusion": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.parityCheck": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.recOn": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.stabilizerAction": [],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.zeroSyndrome": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.casesOn": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.recOn": [],
+        "CFP9DiscreteGaugeGravity.boundaryEntropy": [],
+        "CFP9DiscreteGaugeGravity.boundaryPair": [],
+        "CFP9DiscreteGaugeGravity.boundarySite": [],
+        "CFP9DiscreteGaugeGravity.bulkWedgeEntropy": [],
+        "CFP9DiscreteGaugeGravity.cutCapacity": [],
+        "CFP9DiscreteGaugeGravity.cutTotalEntropy": [],
+        "CFP9DiscreteGaugeGravity.decodeGauge": [],
+        "CFP9DiscreteGaugeGravity.decodeWedge": [],
+        "CFP9DiscreteGaugeGravity.edgeCrosses": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin._f": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin._sunfold": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem._f": [],
+        "CFP9DiscreteGaugeGravity.gaugeShiftForSite": [],
+        "CFP9DiscreteGaugeGravity.gf2Add": [],
+        "CFP9DiscreteGaugeGravity.gf2Mul": [],
+        "CFP9DiscreteGaugeGravity.gf2One": [],
+        "CFP9DiscreteGaugeGravity.gf2Zero": [],
+        "CFP9DiscreteGaugeGravity.gf3Add": [],
+        "CFP9DiscreteGaugeGravity.gf3Eq": [],
+        "CFP9DiscreteGaugeGravity.gf3Mul": [],
+        "CFP9DiscreteGaugeGravity.gf3Neg": [],
+        "CFP9DiscreteGaugeGravity.gf3Sub": [],
+        "CFP9DiscreteGaugeGravity.happyEncode4": [],
+        "CFP9DiscreteGaugeGravity.happyGaugeFlipLeft": [],
+        "CFP9DiscreteGaugeGravity.happyGaugeFlipRight": [],
+        "CFP9DiscreteGaugeGravity.happyGlobalFlip": [],
+        "CFP9DiscreteGaugeGravity.happyGluedBoundaryParity": [],
+        "CFP9DiscreteGaugeGravity.happyTileParity": [],
+        "CFP9DiscreteGaugeGravity.isValidCut": [],
+        "CFP9DiscreteGaugeGravity.le_foldNatMin_of_all._f": [],
+        "CFP9DiscreteGaugeGravity.minCutWeight": [],
+        "CFP9DiscreteGaugeGravity.noIslandCut": [],
+        "CFP9DiscreteGaugeGravity.optWedgeCut": [],
+        "CFP9DiscreteGaugeGravity.pageEntropy": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut._f": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut._sunfold": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut._unsafe_rec": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq._f": [],
+        "CFP9DiscreteGaugeGravity.pickMinCut_prop._f": [],
+        "CFP9DiscreteGaugeGravity.qutritEncode": [],
+        "CFP9DiscreteGaugeGravity.qutritGaugeShift": [],
+        "CFP9DiscreteGaugeGravity.qutritParityCheck": [],
+        "CFP9DiscreteGaugeGravity.qutritStabilizerCode": [],
+        "CFP9DiscreteGaugeGravity.sampleHoloGraph": [],
+        "CFP9DiscreteGaugeGravity.samplePageModel": [],
+        "CFP9DiscreteGaugeGravity.sampleSubregion": [],
+        "CFP9DiscreteGaugeGravity.singleSiteAgree": [],
+        "CFP9DiscreteGaugeGravity.tPage": [],
+        "CFP9DiscreteGaugeGravity.tPageEarly": [],
+        "CFP9DiscreteGaugeGravity.validCuts": [],
+        "CFP9DiscreteGaugeGravity.wedgeBulkEntropy": []
+      },
+      "declarations": [
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.global_flip_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.glued_bond_flip_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.glued_network_parity_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.left_gauge_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.right_gauge_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.tile_parity_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut_ge_floor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut_le_cap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.radRate_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.after_page",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.before_page",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.bounded_always",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.sharp_switch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.closed_cert_impossible",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.fiber_collision",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.no_single_site_decoder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.preservesCheck",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.encode_injective",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.gauge_left_inverse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.wedge_bulk_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.wedge_left_inverse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bulk_to_boundary_isometry_and_wedge_reconstruction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.discrete_page_cut_switching",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_zero_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add_zero_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2_happy_parity_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add_neg_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add_zero_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add_zero_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Eq_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Mul_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Mul_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Mul_distrib_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Sub_add_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyTileParity_flip_first",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyTileParity_flip_last",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyTileParity_glued",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.isValidCut_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.le_foldNatMin_of_all",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.map_ne_nil_of_ne_nil",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.mul_div_le_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pageEntropy_bounded_always",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.page_after_tPage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.page_before_tPage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut_prop",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritEncode_in_codespace",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritEncode_injective",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritGaugeShift_preserves_check",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ryu_takayanagi_general_upper_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.ryu_takayanagi_min_cut_formula",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sampleHoloGraph_ryu_takayanagi",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.samplePageModel_switch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.self_lt_mul_of_div_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.singleSiteAgree_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.single_site_cannot_reconstruct_bulk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.single_site_closed_cert_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.single_site_decoder_is_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.wedge_bulk_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.wedge_gauge_left_inverse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.wedge_left_inverse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.z0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.z1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.GF3.z2.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HappyParityWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.boundaryNodes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.bulkEntropyAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.bulkNodes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.candidateCuts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.edges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloCutGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.dst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.src",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.HoloEdge.weight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.hCap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandBulk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.islandFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.radRate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageEvaporationModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.PageSwitchingLaw.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.p01.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.p02.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.p12.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritPair.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.s0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.s1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.QutritSite.s2.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.SingleSiteBlindness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.parityCheck",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.stabilizerAction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.StabilizerCode.zeroSyndrome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundaryEntropy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundaryPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.boundarySite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.bulkWedgeEntropy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cutCapacity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cutTotalEntropy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.decodeGauge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.decodeWedge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.edgeCrosses",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gaugeShiftForSite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Add",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Mul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2One",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf2Zero",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Add",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Eq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Mul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Neg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.gf3Sub",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyEncode4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyGaugeFlipLeft",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyGaugeFlipRight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyGlobalFlip",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyGluedBoundaryParity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.happyTileParity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.isValidCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.le_foldNatMin_of_all._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.minCutWeight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.noIslandCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.optWedgeCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pageEntropy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.pickMinCut_prop._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritEncode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritGaugeShift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritParityCheck",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.qutritStabilizerCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sampleHoloGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.samplePageModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.sampleSubregion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.singleSiteAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.tPage",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.tPageEarly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.validCuts",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.wedgeBulkEntropy",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CFP9DiscreteGaugeGravity.HoloCutGraph.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.HoloEdge.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.PageEvaporationModel.mk.injEq": [
+          "propext"
+        ],
+        "CFP9DiscreteGaugeGravity.StabilizerCode.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CFP9DiscreteGaugeGravity",
+      "file": "cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean",
+      "sha256": "035c54a8509dbc52a90a820467ffa59d86e79815414bb4d612faf3784159e324",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "CFP9DiscreteGaugeGravity.DiscreteGaugeGluing",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CFP9DiscreteGaugeGravity.HolographicQEC",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 628,
+      "total_env_constants": 15,
+      "authored_theorem_count": 9,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.backreaction_viability": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.bilateral_scale_restored": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.blind_fixed_bg_breach": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.gribov_frustrated_cycle": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.page_switching_sample": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.qutrit_wedge_isometry": [],
+        "CFP9DiscreteGaugeGravity.cfp9a_discrete_gravity_gauge_holography_bridge": [],
+        "CFP9DiscreteGaugeGravity.cfp9a_dynamics_not_entails_normative": [],
+        "CFP9DiscreteGaugeGravity.cfp9a_finite_prefix_never_certifies_eternal": []
+      },
+      "authored_defs": {
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.casesOn": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.mk._flat_ctor": [],
+        "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.backreaction_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.bilateral_scale_restored",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.blind_fixed_bg_breach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.gribov_frustrated_cycle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.page_switching_sample",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.qutrit_wedge_isometry",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cfp9a_discrete_gravity_gauge_holography_bridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cfp9a_dynamics_not_entails_normative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.cfp9a_finite_prefix_never_certifies_eternal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 201,
+  "total_authored_declarations": 734
+}
