@@ -16,7 +16,7 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
 
-## 一、论文总目录（Papers 1–21）
+## 一、论文总目录（Papers 1–22）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -41,8 +41,9 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | EN+ZH | 边界完备的轻量级对齐运行时（`LightweightRuntimeTheory` `56` 条零公理定理、`daoli-lrt` 无浮点 Rust/WASM `75 KB` 引擎、`320` 条 AgentDojo 基准与 `DEFERRED_PREDICTION_ONLY` 延后训练预测边界） | `PP7` · **`on_main`** | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) | `papers/lightweight-runtime-net-gain-prediction/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 20** | *和谐、美与六字边界：跨尺度相容性、粘合障碍及人机对齐的不可压缩结构* | ZH+EN | `HarmonyAesthetics`（`Gap 1`–`Gap 10`：`5` 零公理 L1 模块 + `2` Mathlib L2 模块）、音差粘合障碍、`乱/和/同`、留白`空/止`、对角演化、崇高、节律同步、`真·谐·和·好·美·善` 六字边界矩阵与 `v1.0.0` 压力实验室（`HA1`） | `HA1` · **`on_main`** | [harmony-aesthetics-and-six-word-boundaries/paper-zh.md](harmony-aesthetics-and-six-word-boundaries/paper-zh.md) | `papers/harmony-aesthetics-and-six-word-boundaries/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 21** | *美之镜像、受挫粘合与认知学习的统一边界* | ZH+EN | 美之镜像（`腻/不协和/创伤/侘寂`）、品味共同体与媚俗泡沫（`T2`）、任意长度受挫粘合环与帕累托插值死区（`T3`）、粗观测与古德哈特滞后下的动态六字门控机制（`T4`）、审美—认知—学习同源定理与微型多层感知机验证（`T5`，`HA2`） | `HA2` · **`on_main`** | [aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md](aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md) | `papers/aesthetic-mirror-frustration-and-cognitive-learning/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 22** | *AI 对齐的理论极限、无执宰互镜与人–AI–生态双向共调* | ZH+EN | AI 对齐理论极限、整体人类视角/个人/静态边界陷阱、`OPEN_LOCUS` 开放地图、`PolyComposition` 并发底座抽干、评估感知与 `AirGapCut`、无执宰互镜（既非帮凶亦非执宰）、人–AI–生态双向共调闭环与三难不可能定理（`AL1`） | `AL1` · **`on_main`** | [alignment-limits-and-co-alignment/paper-zh.md](alignment-limits-and-co-alignment/paper-zh.md) | `papers/alignment-limits-and-co-alignment/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–21 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 21 篇论文与绑定收据。)*
+*(注：Papers 1–22 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 22 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 ---
 

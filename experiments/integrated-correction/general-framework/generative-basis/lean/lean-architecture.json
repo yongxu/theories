@@ -144,7 +144,8 @@
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
-        "Tier1UnifiedSpine"
+        "Tier1UnifiedSpine",
+        "QuantumFrontierFoundations"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -185,7 +186,8 @@
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
-        "Tier1UnifiedSpine"
+        "Tier1UnifiedSpine",
+        "QuantumFrontierFoundations"
       ]
     },
     "bridges-legacy": {
@@ -264,7 +266,8 @@
         "StructuralRecurrence",
         "InstitutionalDynamics",
         "ContinuousConceptEmergence",
-        "WorldModelLanguage"
+        "WorldModelLanguage",
+        "AlignmentLimits"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -324,7 +327,8 @@
         "StructuralRecurrence",
         "InstitutionalDynamics",
         "ContinuousConceptEmergence",
-        "WorldModelLanguage"
+        "WorldModelLanguage",
+        "AlignmentLimits"
       ],
       "compat_alias_modules": []
     }

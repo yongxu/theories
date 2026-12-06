@@ -342,6 +342,23 @@
       "manifest": "papers/aesthetic-mirror-frustration-and-cognitive-learning/citations.json",
       "verifier": "papers/aesthetic-mirror-frustration-and-cognitive-learning/verify_citations.py",
       "notes": "Row HA2 AestheticCognitionMirror bilingual paper covering negative aesthetics & headroom/slack boundaries (T1), taste communities & grounded-probe separation (T2), arbitrary-length cycle holonomy & pinned scalar frustration dead zones / Pareto domination by (0,1) (T3), coarse-observation/Goodhart/supplied-lag dynamic six-word gate (T4), and shared structural mechanisms alongside NeuralCognitiveDynamics & tiny-MLP empirical validation (T5). Built cleanly under Lean v4.30.0-rc2 (3699 jobs, 0 errors, 0 warnings): 177 explicit theorem declarations (140 [] L1 + 37 Std-3 L2) / 189 receipt-classified authored theorems and 597 authored declarations; 10/10 tamper tests OK; receipt SHA-256 4f6c406e3817f6af0a8237df01c65a174555bf73d67f7b38b2bab52726af763f; Codex gpt-6.2-astra/high adversarial review findings resolved in ADVERSARIAL-REVIEW-NOTES.md."
+    },
+    {
+      "id": "paper22",
+      "series_number": 22,
+      "title": "AI 对齐的理论极限、无执宰互镜与人–AI–生态双向共调",
+      "language": "zh+en",
+      "row": "AL1",
+      "status": "on_main",
+      "directory": "papers/alignment-limits-and-co-alignment",
+      "manuscripts": [
+        "papers/alignment-limits-and-co-alignment/paper-zh.md",
+        "papers/alignment-limits-and-co-alignment/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/alignment-limits-and-co-alignment/citations.json",
+      "verifier": "papers/alignment-limits-and-co-alignment/verify_citations.py",
+      "notes": "AL1 AlignmentLimits strictly zero-axiom Init-only L1 formal proof of the theoretical limits of AI alignment, boundary and whole-humanity-perspective traps, diagonal open-map incompleteness with first-class OPEN_LOCUS, multi-agent concurrent substrate collapse, eval-aware interpretability gaming and AirGapCut + private challenge defenses, Non-Sovereign Mirror (neither accomplice nor sovereign) posture, Human-AI-Ecology bidirectional co-alignment closure, and the sharp Human-AI-Ecology Impossibility Trilemma + non-entailment boundary."
     }
   ]
 }
