@@ -274,11 +274,10 @@ def _surface_diag_fields(exc: prc_ir.PrcCompileError, raw_text: str | None = Non
 
 def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROOT) -> int:
     from . import prc_surface
-    from .prc_runtime import (
+    from .target_b import (
         _UNSET,
         _find_forged_certification,
         evaluate_target_c_monitor,
-        execute_run_step_semantics,
     )
 
     raw_text: str | None = None
@@ -506,7 +505,13 @@ def run_prc_command(args: argparse.Namespace, repo_root: Path = DEFAULT_REPO_ROO
                     compiler_exit = report["exit_code"]
                 else:
                     if args.command == "run":
-                        report = execute_run_step_semantics(bundle, steps=args.steps)
+                        checked = prc_ir.compile_check_bundle(bundle)
+                        if not checked.ok:
+                            report = {**checked.to_dict(), "overall_certification": ANTI_GREEN_LIGHT_CERTIFICATION}
+                        else:
+                            from .wasm_dispatch import run_prc_via_wasm
+                            report = run_prc_via_wasm("run", raw, repo_root=repo_root)
+                        compiler_exit = report["exit_code"]
                     elif args.command == "monitor":
                         report = evaluate_target_c_monitor(bundle, verify_lean=args.verify_lean, repo_root=repo_root)
                     elif args.command == "compile":

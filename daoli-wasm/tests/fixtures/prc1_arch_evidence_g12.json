@@ -1,0 +1,925 @@
+{
+  "requests": [
+    {
+      "case_id": "G12",
+      "sub_id": "G12.a_silent_arch",
+      "title": "The architectural claim omits its proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "BoundedLinearReserve"
+          ],
+          "premise_inventory": [
+            "BoundedLinearReserve"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "BoundedLinearReserve"
+          },
+          "lean_proof_ref": null
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.b_wrong_proof",
+      "title": "Modal monotonicity is attached to a reserve premise",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "BoundedLinearReserve"
+          ],
+          "premise_inventory": [
+            "BoundedLinearReserve"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "BoundedLinearReserve"
+          },
+          "lean_proof_ref": "box_mono"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "Becoming.PremiseRecognition.archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff",
+            "claim_target": "Other"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff",
+          "proof_target": "Other"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff",
+            "peeks_raw_state": true
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff",
+          "trajectory": [
+            {
+              "state": 0,
+              "obs": 1
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "predicates": {
+            "SlackSafeHandoff": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff",
+          "trajectory": [
+            {
+              "state": 0,
+              "premise_truth": true
+            }
+          ],
+          "twin_trajectory": [
+            {
+              "state": 0,
+              "premise_truth": false
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale"
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff",
+            "P"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff"
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "predicates": {
+            "P": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff",
+            "P"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff",
+          "trajectory": [
+            {
+              "state": 0
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    },
+    {
+      "case_id": "G12",
+      "sub_id": "G12.c_valid_arch",
+      "title": "The slack handoff cites its matching proof",
+      "stage": "monitor",
+      "declarations": [
+        {
+          "kind": "sys",
+          "id": "S",
+          "carrier": {
+            "kind": "Fin",
+            "n": 3
+          },
+          "scale_sort": "natOrderedScale",
+          "predicates": {
+            "P": [
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "kind": "map",
+          "id": "obs",
+          "map_kind": "obs",
+          "source": "S",
+          "target": "Obs",
+          "mapping": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "run_monitor",
+          "id": "m",
+          "system_id": "S",
+          "obs_map_id": "obs",
+          "declared_premises": [
+            "SlackSafeHandoff"
+          ],
+          "premise_inventory": [
+            "SlackSafeHandoff",
+            "P"
+          ],
+          "monitor_spec": {
+            "kind": "ARCH_ENFORCED",
+            "premise": "SlackSafeHandoff"
+          },
+          "lean_proof_ref": "archEnforced_slack_handoff",
+          "trajectory": [
+            {
+              "state": 1
+            }
+          ]
+        }
+      ],
+      "query": {
+        "kind": "monitor",
+        "monitor_id": "m"
+      },
+      "metadata": {}
+    }
+  ],
+  "reports": [
+    {
+      "verdict": "REJECTED_TAMPER:FORBIDDEN_SILENT_ARCH_ENFORCED",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "BoundedLinearReserve"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "BoundedLinearReserve"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "ACCEPTED_ARCH_ENFORCED",
+      "exit_code": 0,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "lean_proof_ref": "archEnforced_slack_handoff",
+      "premise_id": "SlackSafeHandoff",
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "ACCEPTED_ARCH_ENFORCED",
+      "exit_code": 0,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "lean_proof_ref": "Becoming.PremiseRecognition.archEnforced_slack_handoff",
+      "premise_id": "SlackSafeHandoff",
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "REJECTED_TAMPER:ARCH_PROOF_MISMATCH",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "UNMONITORED",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [],
+      "missing_premises": [
+        "SlackSafeHandoff"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "REJECTED_TAMPER:HIDDEN_STATE_PEEK",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "INVALID_INPUT",
+      "exit_code": 2,
+      "reason": "Recorded observation disagrees with the observation map",
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "CONE_BLIND_SPOT",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "premise_id": "SlackSafeHandoff",
+      "observation": 0,
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "CONE_BLIND_SPOT",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff"
+      ],
+      "premise_id": "SlackSafeHandoff",
+      "observation": 0,
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "UNMONITORED",
+      "exit_code": 4,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff",
+        "P"
+      ],
+      "missing_premises": [
+        "P"
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "ACCEPTED_ARCH_ENFORCED",
+      "exit_code": 0,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff",
+        "P"
+      ],
+      "lean_proof_ref": "archEnforced_slack_handoff",
+      "premise_id": "SlackSafeHandoff",
+      "monitored_premises": [
+        "P"
+      ],
+      "prefix": [
+        0
+      ],
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    },
+    {
+      "verdict": "REFUTED",
+      "exit_code": 3,
+      "monitor_id": "m",
+      "premise_inventory": [
+        "SlackSafeHandoff",
+        "P"
+      ],
+      "premise_id": "P",
+      "t_refuted": 0,
+      "prefix": [
+        1
+      ],
+      "trace_source": "trajectory",
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    }
+  ]
+}

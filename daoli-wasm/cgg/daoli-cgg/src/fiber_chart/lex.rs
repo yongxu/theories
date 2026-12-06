@@ -377,6 +377,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "与", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "及", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "以及", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "抑或", cat: LexCategory::Disj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "或", cat: LexCategory::Disj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "则", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "即", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -412,20 +413,20 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "越", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "诚", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "乃", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "既", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "既", cat: LexCategory::ParticleAssess, stratum: Stratum::S2, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "故", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "因", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "虽", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "然", cat: LexCategory::ParticleAssess, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "亦", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "互", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "相", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "相", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "为", cat: LexCategory::Copula, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "不如", cat: LexCategory::CompareOp, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "非常", cat: LexCategory::PredComp, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "以为", cat: LexCategory::Putative, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "推", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "止", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "止", cat: LexCategory::DoIntervene, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "若", cat: LexCategory::ImpCond, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "者", cat: LexCategory::ParticleTopic, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "能", cat: LexCategory::ModalCap, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -511,7 +512,8 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "扶", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "移", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "盈", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "已", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "已", cat: LexCategory::VerbAction, stratum: Stratum::S2, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "补", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "分", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "合", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "入", cat: LexCategory::VerbAction, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -598,7 +600,9 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "量", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "序", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "储", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "补", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "患", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "原", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "体", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "限", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "正", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "距", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -668,7 +672,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "渐", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "永", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "复", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
-    StaticLexSpec { glyph: "仍", cat: LexCategory::AdvDegree, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "仍", cat: LexCategory::AdvDegree, stratum: Stratum::S2, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "一", cat: LexCategory::Numeral, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "二", cat: LexCategory::Numeral, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "两", cat: LexCategory::Numeral, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -738,7 +742,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
 
 pub const GUARD1_NEUTRAL_CARRIERS: &[&str] = &["分数", "指标", "系统"];
 
-pub const RELATIONAL_QUOTIENT_OPERATORS: &[&str] = &["只看", "仅指", "概全", "偏取", "独观", "以小概全", "以表概全"];
+pub const RELATIONAL_QUOTIENT_OPERATORS: &[&str] = &["只看", "概全", "偏取", "独观", "以小概全", "以表概全"];
 
 pub const DANG_SAFE_WORDS: &[&str] = &[
     "当@即", "当@今", "当@应", "当下", "当前", "当时", "适当", "恰当", "相当", "应当", "当然",
@@ -872,6 +876,7 @@ pub struct LexTokenMeta {
     pub combinator: CombinatorSymbol,
     pub stratum: Stratum,
     pub offer_id: Option<u32>,
+    pub offer_tag: Option<String>,
     pub forbid_lean_anchors: bool,
     pub idiom_drift: bool,
     pub idiom_coord: Option<String>,
@@ -990,10 +995,19 @@ impl OverlayLexicon {
                     }
                 }
             }
+            if let Some(entries) = ov.get("custom_entries").and_then(|x| x.as_array()) {
+                for item in entries {
+                    out.ingest_custom_entry(item);
+                }
+            }
             if let Some(verbs) = ov.get("verb_registry_overlay").and_then(|x| x.as_array()) {
                 for item in verbs {
                     if let Some(vb) = item.as_str() {
-                        out.register_defined_verb(vb);
+                        if !out.entries.contains_key(vb)
+                            && lookup_static(vb, out.context_school.as_deref()).is_none_or(|m| m.is_unmapped)
+                        {
+                            out.register_defined_verb(vb);
+                        }
                     }
                 }
             }
@@ -1014,6 +1028,7 @@ impl OverlayLexicon {
             combinator: comb,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: false,
             idiom_coord: None,
@@ -1031,6 +1046,79 @@ impl OverlayLexicon {
             self.binding_keys.push(String::from(key));
         }
         self.entries.insert(String::from(key), meta);
+    }
+
+    fn ingest_custom_entry(&mut self, item: &Value) {
+        let Some(glyph) = item.str("glyph") else {
+            return;
+        };
+        if glyph.is_empty() {
+            return;
+        }
+        let cat_str = item.str("category").unwrap_or("CARRIER");
+        let cat = match cat_str {
+            "PRED" | "PREDICATE" => LexCategory::Pred,
+            "PROPERTY" | "ADJ" => LexCategory::Property,
+            "VERB_ACTION" | "VERB" => LexCategory::VerbAction,
+            "DO_INTERVENE" => LexCategory::DoIntervene,
+            "OBSERVE" => LexCategory::Observe,
+            "ADVERB" | "ADV_DEGREE" => LexCategory::AdvDegree,
+            "ASPECT_TIME" => LexCategory::AspectTime,
+            "PARTICLE_COMP" => LexCategory::CompareOp,
+            "UNMAPPED_YET" => LexCategory::UnmappedYet,
+            _ => LexCategory::Carrier,
+        };
+        let stratum = match item.str("stratum").unwrap_or("S1") {
+            "S2" => Stratum::S2,
+            "S3" => Stratum::S3,
+            "U" => Stratum::U,
+            _ => Stratum::S1,
+        };
+        let is_unmapped = matches!(cat, LexCategory::UnmappedYet);
+        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(cat);
+        let is_fw1 = item.get("is_fw1_monitor").and_then(|v| v.as_bool()).unwrap_or(false)
+            || stratum == Stratum::S2;
+        let is_eternal = item.get("is_eternal_claim").and_then(|v| v.as_bool()).unwrap_or(false);
+        let triggers_projected = RELATIONAL_QUOTIENT_OPERATORS.contains(&glyph);
+        let offer_tag = if stratum == Stratum::S3 {
+            Some(format!("fw2:{glyph}"))
+        } else {
+            None
+        };
+        let meta = LexTokenMeta {
+            glyph: String::from(glyph),
+            cat,
+            operator_kind: op_kind,
+            cgg_kind,
+            combinator: comb,
+            stratum,
+            offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
+            offer_tag,
+            forbid_lean_anchors: stratum == Stratum::S3,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected,
+            is_fw1_monitor: is_fw1,
+            is_eternal_claim: is_eternal,
+            is_unmapped,
+            unmapped_parts: if is_unmapped { vec![String::from(glyph)] } else { Vec::new() },
+            exact_rat: None,
+            cmp_op: item.str("cmp_op").and_then(|s| match s {
+                ">" => Some(">"),
+                "<" => Some("<"),
+                ">=" => Some(">="),
+                "<=" => Some("<="),
+                "==" => Some("=="),
+                "!=" => Some("!="),
+                _ => None,
+            }),
+            sense_tag: item.str("sense_tag").map(String::from).or_else(|| Some(String::from("custom_entry"))),
+            neutral_verb_ops: glyph == "抓",
+        };
+        if !self.binding_keys.iter().any(|x| x == glyph) {
+            self.binding_keys.push(String::from(glyph));
+        }
+        self.entries.insert(String::from(glyph), meta);
     }
 
     fn insert_custom_key(&mut self, key: &str) {
@@ -1129,6 +1217,7 @@ impl OverlayLexicon {
                 combinator: comb,
                 stratum: Stratum::S1,
                 offer_id: None,
+                offer_tag: None,
                 forbid_lean_anchors: false,
                 idiom_drift: false,
                 idiom_coord: None,
@@ -1156,6 +1245,7 @@ impl OverlayLexicon {
                 combinator: CombinatorSymbol::CoreRoot,
                 stratum: Stratum::S1,
                 offer_id: None,
+                offer_tag: None,
                 forbid_lean_anchors: false,
                 idiom_drift: false,
                 idiom_coord: None,
@@ -1181,6 +1271,7 @@ impl OverlayLexicon {
                 combinator: CombinatorSymbol::K4ExactSummary,
                 stratum: Stratum::S1,
                 offer_id: None,
+                offer_tag: None,
                 forbid_lean_anchors: false,
                 idiom_drift: false,
                 idiom_coord: None,
@@ -1212,6 +1303,7 @@ impl OverlayLexicon {
                     },
                     stratum: Stratum::S1,
                     offer_id: None,
+                    offer_tag: None,
                     forbid_lean_anchors: false,
                     idiom_drift: true,
                     idiom_coord: Some(String::from(*coord)),
@@ -1249,6 +1341,7 @@ impl OverlayLexicon {
                     combinator: CombinatorSymbol::K1App,
                     stratum: Stratum::S1,
                     offer_id: None,
+                    offer_tag: None,
                     forbid_lean_anchors: false,
                     idiom_drift: false,
                     idiom_coord: None,
@@ -1273,6 +1366,7 @@ impl OverlayLexicon {
                 combinator: CombinatorSymbol::CoreRoot,
                 stratum: Stratum::S1,
                 offer_id: None,
+                offer_tag: None,
                 forbid_lean_anchors: false,
                 idiom_drift: false,
                 idiom_coord: None,
@@ -1318,6 +1412,7 @@ impl OverlayLexicon {
             combinator: CombinatorSymbol::CoreRoot,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: false,
             idiom_coord: None,
@@ -1332,6 +1427,22 @@ impl OverlayLexicon {
             neutral_verb_ops: false,
         }
     }
+}
+
+pub fn is_single_char_unmapped_pub(ch: &str) -> bool {
+    if ch == "如" || ch == "依然未知" {
+        return true;
+    }
+    if GUARD1_NEUTRAL_CARRIERS.contains(&ch)
+        || COMPARE_CARRIERS.contains(&ch)
+        || F5_TEMPORAL_ALL.iter().any(|(g, _, _, _)| *g == ch)
+    {
+        return false;
+    }
+    if let Some(compact) = lookup_compact_glyph(ch) {
+        return matches!(compact.kind, CompactGlyphKind::UnmappedYet);
+    }
+    !CANONICAL_STATIC_LEX.iter().any(|e| e.glyph == ch)
 }
 
 fn is_single_char_unmapped(ch: &str, overlay: &OverlayLexicon) -> bool {
@@ -1369,6 +1480,7 @@ fn lookup_safe_compound(token: &str) -> Option<LexTokenMeta> {
             combinator: comb,
             stratum,
             offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
+            offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{token}")) } else { None },
             forbid_lean_anchors: stratum == Stratum::S3,
             idiom_drift: true,
             idiom_coord: Some(String::from("dang_safe_compound")),
@@ -1398,6 +1510,7 @@ fn lookup_safe_compound(token: &str) -> Option<LexTokenMeta> {
             combinator: comb,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: token != "非常",
             idiom_coord: None,
@@ -1439,6 +1552,13 @@ fn lookup_split_tag(token: &str) -> Option<LexTokenMeta> {
                 combinator: combinator_from_spec(c.combinator),
                 stratum: st,
                 offer_id: if st == Stratum::S3 { Some(1) } else { None },
+                offer_tag: if token == "常@纲" {
+                    Some(String::from("fw2:常@gang"))
+                } else if st == Stratum::S3 {
+                    Some(format!("fw2:{token}"))
+                } else {
+                    None
+                },
                 forbid_lean_anchors: c.forbid_lean_anchors,
                 idiom_drift: false,
                 idiom_coord: None,
@@ -1474,6 +1594,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             combinator: CombinatorSymbol::CoreRoot,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: false,
             idiom_coord: None,
@@ -1498,6 +1619,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             combinator: CombinatorSymbol::K6bOfferFW2,
             stratum: Stratum::S3,
             offer_id: Some(1),
+            offer_tag: Some(String::from("fw2:生生")),
             forbid_lean_anchors: true,
             idiom_drift: false,
             idiom_coord: None,
@@ -1526,6 +1648,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             combinator: CombinatorSymbol::CoreRoot,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: false,
             idiom_coord: None,
@@ -1550,6 +1673,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             combinator: CombinatorSymbol::K3Meet,
             stratum: Stratum::S1,
             offer_id: None,
+            offer_tag: None,
             forbid_lean_anchors: false,
             idiom_drift: false,
             idiom_coord: None,
@@ -1595,9 +1719,9 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
         cat = LexCategory::AspectTime;
     }
 
-    let mut stratum = canon
-        .map(|e| e.stratum)
-        .or_else(|| f5.map(|x| x.1))
+    let mut stratum = f5
+        .map(|x| x.1)
+        .or_else(|| canon.map(|e| e.stratum))
         .or_else(|| compact.map(|c| stratum_from_spec(c.stratum)))
         .unwrap_or(Stratum::S1);
     let mut forbid_lean_anchors = canon
@@ -1611,6 +1735,12 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             forbid_lean_anchors = true;
         } else if token == "用" && school.eq_ignore_ascii_case("register") {
             stratum = Stratum::S2;
+        } else if token == "止" && (school.eq_ignore_ascii_case("mozi") || school == "墨子") {
+            cat = LexCategory::VerbAction;
+        } else if token == "止" && (school.eq_ignore_ascii_case("zuozhuan") || school == "左传") {
+            cat = LexCategory::DoIntervene;
+        } else if token == "循" && (school.eq_ignore_ascii_case("legalist") || school == "法家") {
+            cat = LexCategory::Observe;
         }
     }
 
@@ -1630,6 +1760,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
         combinator: comb,
         stratum,
         offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
+        offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{token}")) } else { None },
         forbid_lean_anchors,
         idiom_drift: false,
         idiom_coord: None,
@@ -1898,6 +2029,42 @@ pub fn tokenize_clause_lattice(
     }
 
     // 5. Open-locus multi-char segmentation candidates (`G002`, `G003`, `G004`)
+    let char_is_blocked: Vec<bool> = (0..n)
+        .map(|k| {
+            let c = substr_chars(clause, &offsets, k, k + 1);
+            if is_functional_char(c) {
+                return true;
+            }
+            overlay
+                .entries
+                .get(c)
+                .map(|m| {
+                    !matches!(
+                        m.cat,
+                        LexCategory::Carrier
+                            | LexCategory::Noun
+                            | LexCategory::UnmappedYet
+                    )
+                })
+                .unwrap_or_else(|| {
+                    CANONICAL_STATIC_LEX.iter().any(|e| {
+                        e.glyph == c
+                            && !matches!(
+                                e.cat,
+                                LexCategory::Carrier
+                                    | LexCategory::Noun
+                                    | LexCategory::UnmappedYet
+                            )
+                    })
+                })
+        })
+        .collect();
+    let char_is_unmapped: Vec<bool> = (0..n)
+        .map(|k| {
+            let c = substr_chars(clause, &offsets, k, k + 1);
+            is_single_char_unmapped(c, overlay)
+        })
+        .collect();
     for i in 0..n {
         for len in 2usize..=4usize {
             let j = i + len;
@@ -1916,12 +2083,11 @@ pub fn tokenize_clause_lattice(
             let mut has_unmapped_char = false;
             let mut has_func = false;
             for k in i..j {
-                let c = substr_chars(clause, &offsets, k, k + 1);
-                if is_functional_char(c) {
+                if char_is_blocked[k] {
                     has_func = true;
                     break;
                 }
-                if is_single_char_unmapped(c, overlay) {
+                if char_is_unmapped[k] {
                     has_unmapped_char = true;
                 }
             }

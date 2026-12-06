@@ -26,6 +26,7 @@ pub struct SemNode {
     pub sym: CombinatorSymbol,
     pub stratum: Stratum,
     pub offers: BTreeSet<u32>,
+    pub offer_tags: BTreeSet<String>,
     pub unmapped_yet: bool,
     pub glyph: String,
     pub fate: CompositionFate,
@@ -36,6 +37,7 @@ pub struct SemNode {
     pub neutral_verb_ops: bool,
     pub exact_rat: Option<ExactRat>,
     pub cmp_op: Option<String>,
+    pub extra_meta: Vec<(String, Value)>,
     pub args: Vec<SemNode>,
     pub roles: Vec<(String, SemNode)>,
 }
@@ -64,6 +66,7 @@ impl SemNode {
     pub fn join_stratum_from_children(&mut self) {
         let mut acc = self.stratum;
         let mut offers = self.offers.clone();
+        let mut offer_tags = self.offer_tags.clone();
         for c in self.args.iter().chain(self.roles.iter().map(|(_, v)| v)) {
             if let Some(s) = acc.join_isolated(c.stratum) {
                 acc = s;
@@ -71,13 +74,19 @@ impl SemNode {
                 acc = Stratum::U;
             }
             offers.extend(c.offers.iter().copied());
+            offer_tags.extend(c.offer_tags.iter().cloned());
         }
         self.stratum = acc;
         self.offers = offers;
+        self.offer_tags = offer_tags;
     }
 
     pub fn to_cgg_wire_json(&self) -> Value {
-        let offers_arr: Vec<Value> = self.offers.iter().map(|&o| Value::u64_num(u64::from(o))).collect();
+        let offers_arr: Vec<Value> = if !self.offer_tags.is_empty() {
+            self.offer_tags.iter().map(|s| Value::from(s.as_str())).collect()
+        } else {
+            self.offers.iter().map(|&o| Value::u64_num(u64::from(o))).collect()
+        };
         let taint = Value::object(&[
             ("stratum", Value::from(self.stratum.as_str())),
             ("offers", Value::Array(offers_arr)),
@@ -117,6 +126,9 @@ impl SemNode {
         }
         if let Some(ref op) = self.cmp_op {
             meta_items.push(("cmp_op", Value::from(op.as_str())));
+        }
+        for (ek, ev) in &self.extra_meta {
+            meta_items.push((ek.as_str(), ev.clone()));
         }
         meta_items.push(("fate", Value::from(self.fate.as_str())));
 
@@ -165,6 +177,11 @@ pub fn make_carrier_node(label: &str, stratum: Stratum) -> SemNode {
         } else {
             BTreeSet::new()
         },
+        offer_tags: if stratum == Stratum::S3 {
+            [format!("fw2:{label}")].into_iter().collect()
+        } else {
+            BTreeSet::new()
+        },
         unmapped_yet: false,
         glyph: String::from(label),
         fate: CompositionFate::Intact,
@@ -175,6 +192,7 @@ pub fn make_carrier_node(label: &str, stratum: Stratum) -> SemNode {
         neutral_verb_ops: false,
         exact_rat: None,
         cmp_op: None,
+        extra_meta: Vec::new(),
         args: Vec::new(),
         roles: Vec::new(),
     }
@@ -196,6 +214,7 @@ pub fn make_binary_node(
         sym,
         stratum: Stratum::S1,
         offers: BTreeSet::new(),
+        offer_tags: BTreeSet::new(),
         unmapped_yet: false,
         glyph: String::from(label),
         fate,
@@ -206,6 +225,7 @@ pub fn make_binary_node(
         neutral_verb_ops: false,
         exact_rat: None,
         cmp_op: None,
+        extra_meta: Vec::new(),
         args: vec![left, right],
         roles: Vec::new(),
     };
@@ -269,6 +289,21 @@ fn reconstruct_cell(
         if let Some(oid) = m.offer_id {
             offers.insert(oid);
         }
+        let mut offer_tags = BTreeSet::new();
+        if let Some(ref tag) = m.offer_tag {
+            offer_tags.insert(tag.clone());
+        }
+        let mut extra_meta = Vec::new();
+        let mut leaf_args = Vec::new();
+        let mut leaf_roles = Vec::new();
+        if m.glyph == "生生" {
+            let gen_node = make_carrier_node("生", Stratum::S1);
+            extra_meta.push((String::from("transformation"), Value::from("reduplication")));
+            extra_meta.push((String::from("redup_mode"), Value::from("gfp")));
+            extra_meta.push((String::from("fixpoint_kind"), Value::from("greatest")));
+            leaf_args.push(gen_node.clone());
+            leaf_roles.push((String::from("generator"), gen_node));
+        }
         let inner = SemNode {
             operator_kind: String::from(m.operator_kind),
             cgg_kind: String::from(m.cgg_kind),
@@ -276,6 +311,7 @@ fn reconstruct_cell(
             sym: m.combinator,
             stratum: m.stratum,
             offers,
+            offer_tags,
             unmapped_yet: m.is_unmapped,
             glyph: m.glyph.clone(),
             fate: m.fate(),
@@ -286,9 +322,65 @@ fn reconstruct_cell(
             neutral_verb_ops: m.neutral_verb_ops,
             exact_rat: m.exact_rat,
             cmp_op: m.cmp_op.map(String::from),
-            args: Vec::new(),
-            roles: Vec::new(),
+            extra_meta,
+            args: leaf_args,
+            roles: leaf_roles,
         };
+        if m.is_unmapped && m.glyph.chars().count() > 1 {
+            let mut sub_nodes: Vec<SemNode> = Vec::new();
+            for ch in m.glyph.chars() {
+                let mut buf = [0u8; 4];
+                let s: &str = ch.encode_utf8(&mut buf);
+                if crate::fiber_chart::lex::is_single_char_unmapped_pub(s) {
+                    sub_nodes.push(SemNode {
+                        operator_kind: String::from("UNMAPPED_YET"),
+                        cgg_kind: String::from("UnmappedYet"),
+                        label: String::from(s),
+                        sym: CombinatorSymbol::CoreRoot,
+                        stratum: Stratum::S1,
+                        offers: BTreeSet::new(),
+                        offer_tags: BTreeSet::new(),
+                        unmapped_yet: true,
+                        glyph: String::from(s),
+                        fate: CompositionFate::OpenLocus,
+                        idiom_drift: false,
+                        idiom_coord: None,
+                        is_fw1_monitor: false,
+                        is_eternal_claim: false,
+                        neutral_verb_ops: false,
+                        exact_rat: None,
+                        cmp_op: None,
+                        extra_meta: Vec::new(),
+                        args: Vec::new(),
+                        roles: Vec::new(),
+                    });
+                } else {
+                    sub_nodes.push(make_carrier_node(s, Stratum::S1));
+                }
+            }
+            return SemNode {
+                operator_kind: String::from("AND"),
+                cgg_kind: String::from("Meet"),
+                label: m.glyph.clone(),
+                sym: CombinatorSymbol::K3Meet,
+                stratum: Stratum::S1,
+                offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
+                unmapped_yet: false,
+                glyph: m.glyph.clone(),
+                fate: CompositionFate::OpenLocus,
+                idiom_drift: false,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("contains_unmapped"), Value::Bool(true))],
+                args: sub_nodes,
+                roles: Vec::new(),
+            };
+        }
         if m.glyph == "不高兴" {
             let mut inner_happy = make_carrier_node("高兴", Stratum::S1);
             inner_happy.idiom_drift = true;
@@ -300,6 +392,7 @@ fn reconstruct_cell(
                 sym: CombinatorSymbol::K1App,
                 stratum: Stratum::S1,
                 offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
                 glyph: String::from("不高兴"),
                 fate: CompositionFate::Severed,
@@ -310,6 +403,7 @@ fn reconstruct_cell(
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
+                extra_meta: Vec::new(),
                 args: vec![inner_happy],
                 roles: Vec::new(),
             };
@@ -336,16 +430,199 @@ fn reconstruct_cell(
     combine_sem_nodes(bp.rule_id, left, right)
 }
 
+fn attach_put_body(mut left: SemNode, right: SemNode) -> SemNode {
+    if left.operator_kind == "NOT" && left.args.len() == 1 {
+        let inner = left.args.remove(0);
+        let updated = attach_put_body(inner, right);
+        left.args.push(updated);
+        left.join_stratum_from_children();
+        return left;
+    }
+    left.label = String::from("putative:以为");
+    left.roles.push((String::from("view"), right.clone()));
+    left.args.push(right);
+    left.extra_meta.extend([
+        (String::from("transformation"), Value::from("putative")),
+        (String::from("positional_shift"), Value::from("yi_dong")),
+        (String::from("positional_shift_zh"), Value::from("意动")),
+        (String::from("verb"), Value::from("以为")),
+        (String::from("separates_view_from_ground"), Value::Bool(true)),
+    ]);
+    left.join_stratum_from_children();
+    left
+}
+
+fn attach_subject_into(left: SemNode, mut right: SemNode) -> SemNode {
+    if right.operator_kind == "IMPLIES" && right.label == "推" && right.args.len() == 2 {
+        let rhs = right.args.remove(1);
+        return make_binary_node(
+            "IMPLIES",
+            "Implies",
+            "推",
+            CombinatorSymbol::K1App,
+            left,
+            rhs,
+        );
+    }
+    if right.operator_kind == "NOT" && right.args.len() == 1 {
+        let inner = right.args.remove(0);
+        if inner.operator_kind == "IMPLIES" && inner.label == "推" && inner.args.len() == 2 {
+            let mut inner = inner;
+            let rhs = inner.args.remove(1);
+            let imp = make_binary_node(
+                "IMPLIES",
+                "Implies",
+                "推",
+                CombinatorSymbol::K1App,
+                left,
+                rhs,
+            );
+            let mut neg = SemNode {
+                label: String::from("不推"),
+                args: vec![imp],
+                ..right
+            };
+            neg.join_stratum_from_children();
+            return neg;
+        }
+        let updated = attach_subject_into(left, inner);
+        right.args.push(updated);
+        right.join_stratum_from_children();
+        return right;
+    }
+    if right.operator_kind == "PERSPECTIVE" {
+        right.roles.retain(|(k, _)| k != "agent");
+        right.roles.push((String::from("agent"), left.clone()));
+        if !right.args.is_empty() && right.label.starts_with("putative:") {
+            right.args[0] = left;
+        } else {
+            right.args.insert(0, left);
+        }
+        right.join_stratum_from_children();
+        return right;
+    }
+    right.roles.push((String::from("agent"), left.clone()));
+    right.args.insert(0, left);
+    right.join_stratum_from_children();
+    right
+}
+
 fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> SemNode {
     match rule_id {
         rule_ids::NEG_PRED | rule_ids::NEG_PUTATIVE | rule_ids::NEG_CLAUSE => {
+            if left.label == "非常" {
+                let mut inner_eternal = SemNode {
+                    operator_kind: String::from("PRED"),
+                    cgg_kind: String::from("RolePred"),
+                    label: String::from("常@恒"),
+                    sym: CombinatorSymbol::K1App,
+                    stratum: Stratum::S1,
+                    offers: BTreeSet::new(),
+                    offer_tags: BTreeSet::new(),
+                    unmapped_yet: false,
+                    glyph: String::from("常@恒"),
+                    fate: right.fate,
+                    idiom_drift: right.idiom_drift,
+                    idiom_coord: None,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: true,
+                    neutral_verb_ops: false,
+                    exact_rat: None,
+                    cmp_op: None,
+                    extra_meta: vec![(String::from("temporal_aspect"), Value::from("常@恒"))],
+                    args: vec![right],
+                    roles: Vec::new(),
+                };
+                inner_eternal.join_stratum_from_children();
+                let mut neg = SemNode {
+                    operator_kind: String::from("NOT"),
+                    cgg_kind: String::from("Not"),
+                    label: String::from("非常"),
+                    sym: CombinatorSymbol::K1App,
+                    stratum: inner_eternal.stratum,
+                    offers: inner_eternal.offers.clone(),
+                    offer_tags: inner_eternal.offer_tags.clone(),
+                    unmapped_yet: false,
+                    glyph: String::from("非常"),
+                    fate: inner_eternal.fate,
+                    idiom_drift: inner_eternal.idiom_drift,
+                    idiom_coord: None,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: false,
+                    neutral_verb_ops: false,
+                    exact_rat: None,
+                    cmp_op: None,
+                    extra_meta: Vec::new(),
+                    args: vec![inner_eternal],
+                    roles: Vec::new(),
+                };
+                if let Some(s) = neg.stratum.join_isolated(left.stratum) {
+                    neg.stratum = s;
+                }
+                return neg;
+            }
+            if right.label == "过半" || right.cmp_op.as_deref() == Some(">1/2") {
+                let mut half_node = make_carrier_node("半", Stratum::S1);
+                half_node.exact_rat = ExactRat::new(crate::fiber_chart::lex::Sign::Pos, 1, 2).ok();
+                let mut cmp_node = SemNode {
+                    operator_kind: String::from("COMPARE"),
+                    cgg_kind: String::from("RoleApp"),
+                    label: String::from("过半"),
+                    sym: CombinatorSymbol::K1App,
+                    stratum: Stratum::S1,
+                    offers: BTreeSet::new(),
+                    offer_tags: BTreeSet::new(),
+                    unmapped_yet: false,
+                    glyph: String::from("过半"),
+                    fate: CompositionFate::Intact,
+                    idiom_drift: false,
+                    idiom_coord: None,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: false,
+                    neutral_verb_ops: false,
+                    exact_rat: None,
+                    cmp_op: Some(String::from(">")),
+                    extra_meta: vec![(String::from("surface"), Value::from("过半"))],
+                    args: vec![half_node],
+                    roles: Vec::new(),
+                };
+                cmp_node.join_stratum_from_children();
+                return SemNode {
+                    operator_kind: String::from("NOT"),
+                    cgg_kind: String::from("Not"),
+                    label: left.label.clone(),
+                    sym: CombinatorSymbol::K1App,
+                    stratum: cmp_node.stratum,
+                    offers: BTreeSet::new(),
+                    offer_tags: BTreeSet::new(),
+                    unmapped_yet: false,
+                    glyph: left.glyph,
+                    fate: cmp_node.fate,
+                    idiom_drift: false,
+                    idiom_coord: None,
+                    is_fw1_monitor: false,
+                    is_eternal_claim: false,
+                    neutral_verb_ops: false,
+                    exact_rat: None,
+                    cmp_op: None,
+                    extra_meta: Vec::new(),
+                    args: vec![cmp_node],
+                    roles: Vec::new(),
+                };
+            }
+            let lbl = if left.label == "不" && right.operator_kind == "IMPLIES" && right.label == "推" {
+                String::from("不推")
+            } else {
+                left.label.clone()
+            };
             let mut node = SemNode {
                 operator_kind: String::from("NOT"),
                 cgg_kind: String::from("Not"),
-                label: left.label.clone(),
+                label: lbl,
                 sym: CombinatorSymbol::K1App,
                 stratum: right.stratum,
                 offers: right.offers.clone(),
+                offer_tags: right.offer_tags.clone(),
                 unmapped_yet: false,
                 glyph: left.glyph,
                 fate: right.fate,
@@ -356,6 +633,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
+                extra_meta: Vec::new(),
                 args: vec![right],
                 roles: Vec::new(),
             };
@@ -363,6 +641,212 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 node.stratum = s;
             }
             node
+        }
+        rule_ids::MOD_CARRIER => {
+            if left.label == "其" || left.label == "吾" {
+                right.extra_meta.push((String::from("possessive"), Value::from(left.label.as_str())));
+                return right;
+            }
+            let lbl = format!("{}{}", left.label, right.label);
+            make_binary_node("REL", "Meet", &lbl, CombinatorSymbol::CoreRoot, left, right)
+        }
+        rule_ids::GEN_RHS => {
+            right.extra_meta.push((String::from("genitive_particle"), Value::from(left.label.as_str())));
+            right
+        }
+        rule_ids::CARRIER_GEN => {
+            let lbl = format!("{}之{}", left.label, right.label);
+            let mut node = make_binary_node("REL", "Meet", &lbl, CombinatorSymbol::CoreRoot, left, right);
+            node.extra_meta.push((String::from("particle"), Value::from("之")));
+            node
+        }
+        rule_ids::MING_ZHI => {
+            let mut rel_node = SemNode {
+                operator_kind: String::from("REL"),
+                cgg_kind: String::from("Meet"),
+                label: format!("Dyn({})", left.label),
+                sym: CombinatorSymbol::CoreRoot,
+                stratum: left.stratum,
+                offers: left.offers.clone(),
+                offer_tags: left.offer_tags.clone(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate,
+                idiom_drift: left.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("constitutive_dynamics"), Value::Bool(true))],
+                args: vec![left.clone()],
+                roles: vec![(String::from("norm_carrier"), left.clone())],
+            };
+            rel_node.join_stratum_from_children();
+            let lbl = format!("unfold:{}", left.label);
+            let mut node = SemNode {
+                operator_kind: String::from("UNFOLD"),
+                cgg_kind: String::from("Unfold"),
+                label: lbl,
+                sym: CombinatorSymbol::K1App,
+                stratum: Stratum::S1,
+                offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate.join_closed(right.fate),
+                idiom_drift: left.idiom_drift || right.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![
+                    (String::from("transformation"), Value::from("noun_unfold")),
+                    (String::from("positional_shift"), Value::from("ming_dong")),
+                    (String::from("positional_shift_zh"), Value::from("名动")),
+                ],
+                args: vec![rel_node, right.clone()],
+                roles: vec![
+                    (String::from("role_norm"), left),
+                    (String::from("subject"), right),
+                ],
+            };
+            node.join_stratum_from_children();
+            node
+        }
+        rule_ids::NOUN_UNFOLD => {
+            let mut rel_node = SemNode {
+                operator_kind: String::from("REL"),
+                cgg_kind: String::from("Meet"),
+                label: format!("Dyn({})", left.label),
+                sym: CombinatorSymbol::CoreRoot,
+                stratum: left.stratum,
+                offers: left.offers.clone(),
+                offer_tags: left.offer_tags.clone(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate,
+                idiom_drift: left.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("constitutive_dynamics"), Value::Bool(true))],
+                args: vec![left.clone()],
+                roles: vec![(String::from("norm_carrier"), left.clone())],
+            };
+            rel_node.join_stratum_from_children();
+            let lbl = format!("unfold:{}", left.label);
+            let mut node = SemNode {
+                operator_kind: String::from("UNFOLD"),
+                cgg_kind: String::from("Unfold"),
+                label: lbl,
+                sym: CombinatorSymbol::K1App,
+                stratum: Stratum::S1,
+                offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate.join_closed(right.fate),
+                idiom_drift: left.idiom_drift || right.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![
+                    (String::from("transformation"), Value::from("noun_unfold")),
+                    (String::from("positional_shift"), Value::from("ming_dong")),
+                    (String::from("positional_shift_zh"), Value::from("名动")),
+                ],
+                args: vec![rel_node, right.clone()],
+                roles: vec![
+                    (String::from("role_norm"), left),
+                    (String::from("subject"), right),
+                ],
+            };
+            node.join_stratum_from_children();
+            node
+        }
+        rule_ids::PUT_ADJ_BODY => {
+            let agent = make_carrier_node("吾", Stratum::S1);
+            let lbl = format!("putative:{}", left.label);
+            let mut internal_view = left.clone();
+            internal_view.extra_meta.push((String::from("ground_binding"), Value::from("internal_perspective")));
+            let mut obj_ground = right.clone();
+            obj_ground.extra_meta.push((String::from("ground_binding"), Value::from("objective_ground")));
+            let mut node = SemNode {
+                operator_kind: String::from("PERSPECTIVE"),
+                cgg_kind: String::from("ValenceAct"),
+                label: lbl,
+                sym: CombinatorSymbol::K1App,
+                stratum: Stratum::S1,
+                offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate.join_closed(right.fate),
+                idiom_drift: left.idiom_drift || right.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![
+                    (String::from("transformation"), Value::from("putative")),
+                    (String::from("positional_shift"), Value::from("yi_dong")),
+                    (String::from("positional_shift_zh"), Value::from("意动")),
+                    (String::from("verb"), Value::from(left.label.as_str())),
+                    (String::from("separates_view_from_ground"), Value::Bool(true)),
+                ],
+                args: vec![internal_view, obj_ground],
+                roles: vec![
+                    (String::from("agent"), agent),
+                    (String::from("target"), right),
+                    (String::from("view"), left),
+                ],
+            };
+            node.join_stratum_from_children();
+            node
+        }
+        rule_ids::REIFY_ZHE => {
+            let lbl = format!("{}者", left.label);
+            let mut node = SemNode {
+                operator_kind: String::from("REIFY"),
+                cgg_kind: String::from("Reify"),
+                label: lbl,
+                sym: CombinatorSymbol::K2SigmaRefine,
+                stratum: left.stratum,
+                offers: left.offers.clone(),
+                offer_tags: left.offer_tags.clone(),
+                unmapped_yet: false,
+                glyph: left.glyph.clone(),
+                fate: left.fate,
+                idiom_drift: left.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("nominalizer"), Value::from("者"))],
+                args: vec![left],
+                roles: Vec::new(),
+            };
+            node.join_stratum_from_children();
+            node
+        }
+        rule_ids::REIFY_DEF => make_binary_node("DEF_EQ", "WitnessTag", "者", CombinatorSymbol::K4ContextEq, left, right),
+        rule_ids::SHI_PRED => {
+            let shi = make_carrier_node("实", Stratum::S1);
+            attach_subject_into(shi, right)
         }
         rule_ids::QUOT_TARGET => {
             let mut node = SemNode {
@@ -372,6 +856,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 sym: CombinatorSymbol::K4ExactSummary,
                 stratum: Stratum::S1,
                 offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
                 glyph: left.glyph,
                 fate: left.fate.join_closed(right.fate).join_closed(CompositionFate::Projected),
@@ -382,6 +867,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
+                extra_meta: Vec::new(),
                 args: vec![right.clone()],
                 roles: vec![(String::from("target"), right)],
             };
@@ -396,6 +882,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 sym: CombinatorSymbol::K4ExactSummary,
                 stratum: Stratum::S1,
                 offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
                 glyph: String::from("概全"),
                 fate: CompositionFate::Projected,
@@ -406,6 +893,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
+                extra_meta: Vec::new(),
                 args: vec![left.clone()],
                 roles: vec![(String::from("target"), left)],
             };
@@ -432,90 +920,61 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             left.join_stratum_from_children();
             left
         }
-        rule_ids::SUBJ_PRED => {
-            // If `right` is `推(premise, S3)` -> replace `premise` with `left`!
-            if right.operator_kind == "IMPLIES" && right.label == "推" && right.args.len() == 2 {
-                let rhs = right.args.remove(1);
-                return make_binary_node(
-                    "IMPLIES",
-                    "Implies",
-                    "推",
-                    CombinatorSymbol::K1App,
-                    left,
-                    rhs,
-                );
-            }
-            // If `right` is `NOT(IMPLIES(premise, S3))` (`律不推义`) -> replace `premise` with `left`!
-            if right.operator_kind == "NOT" && right.args.len() == 1 {
-                let inner = right.args.remove(0);
-                if inner.operator_kind == "IMPLIES" && inner.label == "推" && inner.args.len() == 2 {
-                    let mut inner = inner;
-                    let rhs = inner.args.remove(1);
-                    let imp = make_binary_node(
-                        "IMPLIES",
-                        "Implies",
-                        "推",
-                        CombinatorSymbol::K1App,
-                        left,
-                        rhs,
-                    );
-                    let mut neg = SemNode {
-                        args: vec![imp],
-                        ..right
-                    };
-                    neg.join_stratum_from_children();
-                    return neg;
-                }
-                right.args.push(inner);
-            }
-            right.roles.push((String::from("agent"), left.clone()));
-            right.args.insert(0, left);
-            right.join_stratum_from_children();
-            right
-        }
+        rule_ids::SUBJ_PRED => attach_subject_into(left, right),
         rule_ids::CAUS_BODY => {
+            let agent = make_carrier_node("主体", Stratum::S1);
+            let mut target_node = right.clone();
+            let mut effect_node = right.clone();
+            if let Some(pos) = right.roles.iter().position(|(k, _)| k == "agent") {
+                target_node = right.roles[pos].1.clone();
+                if right.operator_kind == "AND" && right.args.len() >= 2 && right.args[0].roles.iter().any(|(k, _)| k == "agent") {
+                    effect_node = right;
+                } else {
+                    let mut eff = right;
+                    eff.roles.remove(pos);
+                    if !eff.args.is_empty() {
+                        eff.args.remove(0);
+                    }
+                    effect_node = eff;
+                }
+            }
+            let verb_lbl = left.label.clone();
             let mut node = SemNode {
                 operator_kind: String::from("DO_INTERVENE"),
                 cgg_kind: String::from("ValenceAct"),
-                label: format!("causative:{}", left.label),
+                label: format!("causative:{verb_lbl}"),
                 sym: CombinatorSymbol::K1App,
                 stratum: Stratum::S1,
                 offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
                 glyph: left.glyph,
-                fate: left.fate.join_closed(right.fate),
-                idiom_drift: right.idiom_drift,
+                fate: left.fate.join_closed(effect_node.fate).join_closed(target_node.fate),
+                idiom_drift: target_node.idiom_drift || effect_node.idiom_drift,
                 idiom_coord: None,
                 is_fw1_monitor: false,
                 is_eternal_claim: false,
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
-                args: vec![right.clone()],
-                roles: vec![(String::from("target"), right)],
+                extra_meta: vec![
+                    (String::from("transformation"), Value::from("causative")),
+                    (String::from("positional_shift"), Value::from("shi_dong")),
+                    (String::from("positional_shift_zh"), Value::from("使动")),
+                    (String::from("causal_pass_through"), Value::Bool(true)),
+                    (String::from("verb"), Value::from(verb_lbl.as_str())),
+                ],
+                args: vec![agent.clone(), target_node.clone(), effect_node.clone()],
+                roles: vec![
+                    (String::from("agent"), agent),
+                    (String::from("target"), target_node),
+                    (String::from("effect"), effect_node),
+                ],
             };
             node.join_stratum_from_children();
             node
         }
-        rule_ids::PUT_BODY => {
-            // Preserve negation if `left` was `NOT(以为)` (`彼不以为真`)!
-            if left.operator_kind == "NOT" && left.args.len() == 1 {
-                let mut inner_put = left.args.remove(0);
-                inner_put.roles.push((String::from("prop"), right.clone()));
-                inner_put.args.push(right);
-                inner_put.join_stratum_from_children();
-                let mut neg = SemNode {
-                    args: vec![inner_put],
-                    ..left
-                };
-                neg.join_stratum_from_children();
-                return neg;
-            }
-            left.roles.push((String::from("prop"), right.clone()));
-            left.args.push(right);
-            left.join_stratum_from_children();
-            left
-        }
+        rule_ids::PUT_BODY => attach_put_body(left, right),
         rule_ids::IMP_COND_ANTE => {
             // `right` is `IMPLIES(则, B)` or `B`; build `IMPLIES(left, B)`
             let rhs = if right.operator_kind == "IMPLIES" && right.args.len() == 1 {
@@ -540,6 +999,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 sym: CombinatorSymbol::K1App,
                 stratum: Stratum::S1,
                 offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
                 unmapped_yet: false,
                 glyph: String::from("则"),
                 fate: right.fate,
@@ -550,6 +1010,7 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 neutral_verb_ops: false,
                 exact_rat: None,
                 cmp_op: None,
+                extra_meta: Vec::new(),
                 args: vec![right],
                 roles: Vec::new(),
             };
@@ -600,9 +1061,36 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             if left.label == "若" {
                 return right;
             }
+            if let Some(s) = right.stratum.join_isolated(left.stratum) {
+                right.stratum = s;
+            }
+            for o in &left.offers {
+                right.offers.insert(*o);
+            }
+            for tag in &left.offer_tags {
+                right.offer_tags.insert(tag.clone());
+            }
             right.is_fw1_monitor |= left.is_fw1_monitor;
             right.is_eternal_claim |= left.is_eternal_claim;
-            right.args.insert(0, left);
+            if left.is_eternal_claim {
+                right.extra_meta.push((String::from("temporal_aspect"), Value::from(left.label.as_str())));
+            } else if left.is_fw1_monitor || left.stratum == Stratum::S2 {
+                right.extra_meta.push((String::from("aspect"), Value::from(left.label.as_str())));
+            } else if left.label == "可" {
+                right.extra_meta.push((String::from("modal"), Value::from("可")));
+            } else if left.label == "仅" {
+                right.extra_meta.push((String::from("restrict_only"), Value::Bool(true)));
+            }
+            if right.operator_kind != "NOT"
+                && right.operator_kind != "COMPARE"
+                && !left.is_fw1_monitor
+                && !left.is_eternal_claim
+                && left.stratum != Stratum::S3
+                && left.label != "可"
+                && left.label != "仅"
+            {
+                right.args.insert(0, left);
+            }
             right.join_stratum_from_children();
             right
         }
@@ -611,7 +1099,26 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             left.join_stratum_from_children();
             left
         }
-        rule_ids::CARRIER_COMPARE | rule_ids::COMPARE_UNARY => {
+        rule_ids::CARRIER_COMPARE => {
+            if right.operator_kind == "NOT" && right.args.len() == 1 {
+                let mut inner = right.args.remove(0);
+                if inner.operator_kind == "COMPARE" {
+                    inner.args.insert(0, left);
+                    inner.join_stratum_from_children();
+                    let mut neg = SemNode {
+                        args: vec![inner],
+                        ..right
+                    };
+                    neg.join_stratum_from_children();
+                    return neg;
+                }
+                right.args.push(inner);
+            }
+            if right.operator_kind == "COMPARE" {
+                right.args.insert(0, left);
+                right.join_stratum_from_children();
+                return right;
+            }
             let lbl = right.label.clone();
             make_binary_node(
                 "COMPARE",
@@ -622,15 +1129,30 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 right,
             )
         }
-        rule_ids::CARRIER_COPULA | rule_ids::COPULA_RHS => {
-            make_binary_node(
+        rule_ids::COMPARE_UNARY => {
+            let mut half_node = make_carrier_node("半", Stratum::S1);
+            half_node.exact_rat = ExactRat::new(crate::fiber_chart::lex::Sign::Pos, 1, 2).ok();
+            right.cmp_op = Some(String::from(">"));
+            right.extra_meta.push((String::from("surface"), Value::from("过半")));
+            right.args = vec![left, half_node];
+            right.join_stratum_from_children();
+            right
+        }
+        rule_ids::CARRIER_COPULA => {
+            let mut node = make_binary_node(
                 "DEF_EQ",
                 "WitnessTag",
                 "为",
                 CombinatorSymbol::K4ContextEq,
                 left,
                 right,
-            )
+            );
+            node.extra_meta.push((String::from("copula"), Value::from("为")));
+            node
+        }
+        rule_ids::COPULA_RHS => {
+            right.extra_meta.push((String::from("copula"), Value::from(left.label.as_str())));
+            right
         }
         rule_ids::CLAUSE_END_PART => left,
         rule_ids::SERIAL_PRED => {

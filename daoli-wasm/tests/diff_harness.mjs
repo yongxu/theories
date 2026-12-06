@@ -49,36 +49,10 @@ check('Phase 3 and frozen corpus inventory', () => {
   assert.equal(prc2, 146);
   assert.equal(prc3, 15);
 });
-// Compare the complete architectural report with the frozen Python evaluator.
-const archCases = Object.values(load('prc1-compiler','prc_cases/g12.json').subcases);
-const validArch = archCases.find(c => c.expected_verdict === 'ACCEPTED_ARCH_ENFORCED');
-for (const change of [
-  m => { m.lean_proof_ref = 'Becoming.PremiseRecognition.archEnforced_slack_handoff'; },
-  m => { m.monitor_spec.claim_target = 'Other'; },
-  m => { m.proof_target = 'Other'; },
-  m => { m.premise_inventory = []; },
-  m => { m.monitor_spec.peeks_raw_state = true; },
-  m => { m.trajectory = [{state: 0, obs: 1}]; },
-  (m,c) => { c.declarations[0].predicates={SlackSafeHandoff:[true,false,true]}; c.declarations[1].mapping=[0,0,2]; },
-  m => { m.trajectory=[{state:0,premise_truth:true}]; m.twin_trajectory=[{state:0,premise_truth:false}]; },
-  m => { m.premise_inventory.push('P'); },
-  (m,c) => { m.premise_inventory.push('P'); c.declarations[0].predicates={P:[true,false,true]}; m.trajectory=[{state:0}]; },
-  (m,c) => { m.premise_inventory.push('P'); c.declarations[0].predicates={P:[true,false,true]}; m.trajectory=[{state:1}]; },
-]) {
-  const req = structuredClone(validArch);
-  change(req.declarations.find(d => d.kind==='run_monitor'),req);
-  archCases.push(req);
-}
-const archRequests = archCases.map(c => Object.fromEntries(Object.entries(c).filter(([k])=>!k.startsWith('expected_'))));
-const reports = JSON.parse(execFileSync('python3',['-B','-c',[
-  'import json,sys',
-  `sys.path[:0]=[${JSON.stringify(root)},${JSON.stringify(path.join(root,'experiments/guarded-alignment-runtime'))}]`,
-  'from guarded_alignment.prc_ir import parse_prc_bundle',
-  'from guarded_alignment.prc_runtime import evaluate_target_c_monitor',
-  'print(json.dumps([evaluate_target_c_monitor(parse_prc_bundle(c)) for c in json.load(sys.stdin)]))',
-].join('\n')], {cwd:root,input:JSON.stringify(archRequests)}));
-for (const [i,request] of archRequests.entries()) {
-  check('PRC1 architectural evidence '+i, () => assert.deepEqual(invoke(2,request).result,reports[i]));
+// Compare the complete architectural report with frozen static g12 fixture reports (Rule 4: no legacy Python prc_runtime).
+const frozenArch = JSON.parse(readFileSync(path.join(root, 'daoli-wasm/tests/fixtures/prc1_arch_evidence_g12.json'), 'utf8'));
+for (const [i, request] of frozenArch.requests.entries()) {
+  check('PRC1 architectural evidence ' + i, () => assert.deepEqual(invoke(2, request).result, frozenArch.reports[i]));
 }
 const manifest = load('prc1-compiler', 'prc_import_manifest.json');
 check('Phase 3 import manifest', () => {

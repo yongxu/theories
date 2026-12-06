@@ -44,109 +44,6 @@ pub const STATUS_KERNEL_ADMISSIBLE: &str = "KERNEL_ADMISSIBLE";
 pub const STATUS_AMBIGUOUS_MULTI_PARSE: &str = "AMBIGUOUS_MULTI_PARSE";
 pub const STATUS_UNDECIDED_BUDGET_OVERFLOW: &str = "UNDECIDED_BUDGET_OVERFLOW";
 
-#[derive(Clone, Debug)]
-enum ClauseUnit {
-    DefEq { head: String, body: String },
-    IfThen { ante: String, cons: String },
-    OrElse { cond: String, alt: String },
-    Plain(String),
-}
-
-fn split_sentences_and_clauses(input: &str) -> Vec<ClauseUnit> {
-    let mut units = Vec::new();
-    for raw_sent in input.split(|c| matches!(c, '。' | '；' | ';' | '！' | '!' | '？' | '?' | '\n')) {
-        let sent = raw_sent.trim();
-        if sent.is_empty() {
-            continue;
-        }
-        // Check `X者，Y也` (DEF_EQ)
-        if let Some((lhs_raw, rhs_raw)) = split_def_eq_sentence(sent) {
-            units.push(ClauseUnit::DefEq {
-                head: String::from(lhs_raw),
-                body: String::from(rhs_raw),
-            });
-            continue;
-        }
-        // Check `若 A，则 B` / `A，则 B` (if-then at sentence level, NOT negated `非若...`)
-        if !sent.starts_with("非若") {
-            if let Some((ante, cons)) = split_if_then_sentence(sent) {
-                units.push(ClauseUnit::IfThen {
-                    ante: String::from(ante),
-                    cons: String::from(cons),
-                });
-                continue;
-            }
-            if let Some((cond, alt)) = split_or_else_sentence(sent) {
-                units.push(ClauseUnit::OrElse {
-                    cond: String::from(cond),
-                    alt: String::from(alt),
-                });
-                continue;
-            }
-        }
-        // Otherwise split on clause commas (`，`, `,`, `、`)
-        for sub in sent.split(|c| matches!(c, '，' | ',' | '、')) {
-            let s = sub.trim();
-            if !s.is_empty() {
-                units.push(ClauseUnit::Plain(String::from(s)));
-            }
-        }
-    }
-    units
-}
-
-fn split_def_eq_sentence(sent: &str) -> Option<(&str, &str)> {
-    let (lhs, rhs) = sent
-        .split_once("者，")
-        .or_else(|| sent.split_once("者,"))?;
-    let lhs = lhs.trim();
-    let rhs_trimmed = rhs.trim();
-    let rhs_body = rhs_trimmed.strip_suffix('也').unwrap_or(rhs_trimmed).trim();
-    if !lhs.is_empty() && !rhs_body.is_empty() && lhs.chars().count() <= 6 {
-        Some((lhs, rhs_body))
-    } else {
-        None
-    }
-}
-
-fn split_if_then_sentence(sent: &str) -> Option<(&str, &str)> {
-    let (lhs, rhs) = sent
-        .split_once("，则")
-        .or_else(|| sent.split_once(",则"))?;
-    let lhs_clean = lhs.trim().strip_prefix('若').unwrap_or(lhs.trim()).trim();
-    let rhs_clean = rhs.trim();
-    if !lhs_clean.is_empty()
-        && !rhs_clean.is_empty()
-        && !lhs_clean.contains('，')
-        && !lhs_clean.contains(',')
-        && !rhs_clean.contains('，')
-        && !rhs_clean.contains(',')
-    {
-        Some((lhs_clean, rhs_clean))
-    } else {
-        None
-    }
-}
-
-fn split_or_else_sentence(sent: &str) -> Option<(&str, &str)> {
-    let (lhs, rhs) = sent
-        .split_once("，否则")
-        .or_else(|| sent.split_once(",否则"))?;
-    let lhs_clean = lhs.trim();
-    let rhs_clean = rhs.trim();
-    if !lhs_clean.is_empty()
-        && !rhs_clean.is_empty()
-        && !lhs_clean.contains('，')
-        && !lhs_clean.contains(',')
-        && !rhs_clean.contains('，')
-        && !rhs_clean.contains(',')
-    {
-        Some((lhs_clean, rhs_clean))
-    } else {
-        None
-    }
-}
-
 struct CompiledUnit {
     alternatives: Vec<SemNode>,
     min_cost: ExactRat,
@@ -286,6 +183,850 @@ fn combine_compiled_units(
     }
 }
 
+fn compile_sentence_clauses(
+    clauses: &[&str],
+    overlay: &mut OverlayLexicon,
+    max_states: usize,
+    clause_summaries: &mut Vec<Value>,
+) -> Result<Result<CompiledUnit, BudgetOverflow>, Diagnostic> {
+    if clauses.is_empty() {
+        return Err(Diagnostic::err("E-CGG-SYNTAX", "Empty clause list"));
+    }
+    if clauses.len() == 1 {
+        let cl = clauses[0];
+        let cu = match compile_plain_clause(cl, overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("CLAUSE")),
+            ("text", Value::from(cl)),
+            ("fate", Value::from(cu.fate.as_str())),
+            ("projected_present", Value::Bool(cu.projected_present)),
+            ("has_open_locus", Value::Bool(cu.has_open_locus)),
+        ]));
+        return Ok(Ok(cu));
+    }
+
+    // Frame 1: `凡 X [者]，[必/则/即] Y`
+    if let Some(ante_raw) = clauses[0].strip_prefix('凡') {
+        let ante_clean = ante_raw.trim().strip_suffix('者').unwrap_or(ante_raw.trim()).trim();
+        let mut rest: Vec<String> = clauses[1..].iter().map(|s| String::from(s.trim())).collect();
+        let mut conn = "则";
+        let mut modal_nec = false;
+        if let Some(first) = rest.first_mut() {
+            if let Some(r) = first.strip_prefix('必') {
+                modal_nec = true;
+                *first = String::from(r.trim());
+            } else if let Some(r) = first.strip_prefix('则') {
+                conn = "则";
+                *first = String::from(r.trim());
+            } else if let Some(r) = first.strip_prefix('即') {
+                conn = "即";
+                *first = String::from(r.trim());
+            }
+            if let Some(r) = first.strip_prefix('必') {
+                modal_nec = true;
+                *first = String::from(r.trim());
+            }
+        }
+        let rest_refs: Vec<&str> = rest.iter().map(|s| s.as_str()).filter(|s| !s.is_empty()).collect();
+        if !ante_clean.is_empty() && !rest_refs.is_empty() {
+            let a = match compile_plain_clause(ante_clean, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let mut dummy = Vec::new();
+            let b = match compile_sentence_clauses(&rest_refs, overlay, max_states, &mut dummy)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let mut imp = combine_compiled_units(a, b, "IMPLIES", "Implies", "则", CombinatorSymbol::K1App);
+            for alt in &mut imp.alternatives {
+                alt.extra_meta.push((String::from("connective"), Value::from(conn)));
+                if modal_nec {
+                    alt.extra_meta.push((String::from("modal"), Value::from("必")));
+                }
+            }
+            let imp_node = imp.alternatives[0].clone();
+            let mut q = imp;
+            let q_node = SemNode {
+                operator_kind: String::from("QUANT"),
+                cgg_kind: String::from("Forall"),
+                label: String::from("forall"),
+                sym: CombinatorSymbol::K1Pi,
+                stratum: imp_node.stratum,
+                offers: imp_node.offers.clone(),
+                offer_tags: imp_node.offer_tags.clone(),
+                unmapped_yet: false,
+                glyph: String::from("凡"),
+                fate: q.fate,
+                idiom_drift: imp_node.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: imp_node.is_fw1_monitor,
+                is_eternal_claim: imp_node.is_eternal_claim,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("quantifier"), Value::from("凡"))],
+                args: vec![imp_node],
+                roles: Vec::new(),
+            };
+            q.alternatives = vec![q_node];
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("QUANT")),
+                ("fate", Value::from(q.fate.as_str())),
+                ("projected_present", Value::Bool(q.projected_present)),
+                ("has_open_locus", Value::Bool(q.has_open_locus)),
+            ]));
+            return Ok(Ok(q));
+        }
+    }
+
+    // Frame 2: Expressibility / FW1 boundary (`[N 可 V]，[非常 N]`)
+    if clauses.len() == 2 && clauses[0].contains('可') && clauses[1].starts_with("非常") {
+        let a = match compile_plain_clause(clauses[0], overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        let b = match compile_plain_clause(clauses[1], overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        let mut fw1 = combine_compiled_units(
+            a,
+            b,
+            "FW1_WINDOW",
+            "Monitor",
+            "有限可道⊭常道",
+            CombinatorSymbol::K6aMonitorFW1,
+        );
+        for alt in &mut fw1.alternatives {
+            if alt.stratum == Stratum::S1 {
+                alt.stratum = Stratum::S2;
+            }
+            alt.is_fw1_monitor = true;
+            alt.extra_meta.push((
+                String::from("fw1_principle"),
+                Value::from("finite_cannot_certify_eternal"),
+            ));
+            alt.extra_meta.push((String::from("rule2"), Value::Bool(true)));
+            alt.extra_meta.push((
+                String::from("overall_certification"),
+                Value::from(OVERALL_CERTIFICATION),
+            ));
+        }
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("FW1_WINDOW")),
+            ("fate", Value::from(fw1.fate.as_str())),
+            ("projected_present", Value::Bool(fw1.projected_present)),
+            ("has_open_locus", Value::Bool(fw1.has_open_locus)),
+        ]));
+        return Ok(Ok(fw1));
+    }
+
+    // Frame 3: `X，不如 Y` -> COMPARE(Y > X)
+    if let Some(last) = clauses.last() {
+        if let Some(rhs_raw) = last.strip_prefix("不如") {
+            let rhs_clean = rhs_raw.trim();
+            if !rhs_clean.is_empty() {
+                let mut dummy = Vec::new();
+                let lhs = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy)? {
+                    Ok(u) => u,
+                    Err(ov) => return Ok(Err(ov)),
+                };
+                let rhs = match compile_plain_clause(rhs_clean, overlay, max_states)? {
+                    Ok(u) => u,
+                    Err(ov) => return Ok(Err(ov)),
+                };
+                let mut cmp = combine_compiled_units(
+                    rhs,
+                    lhs,
+                    "COMPARE",
+                    "RoleApp",
+                    "不如",
+                    CombinatorSymbol::K1App,
+                );
+                for alt in &mut cmp.alternatives {
+                    alt.cmp_op = Some(String::from(">"));
+                    alt.extra_meta.push((String::from("surface"), Value::from("不如")));
+                    if alt.args.len() >= 2 {
+                        let pref = alt.args[0].clone();
+                        let comp = alt.args[1].clone();
+                        alt.roles = vec![
+                            (String::from("preferred"), pref),
+                            (String::from("compared"), comp),
+                        ];
+                    }
+                }
+                clause_summaries.push(Value::object(&[
+                    ("kind", Value::from("COMPARE")),
+                    ("fate", Value::from(cmp.fate.as_str())),
+                    ("projected_present", Value::Bool(cmp.projected_present)),
+                    ("has_open_locus", Value::Bool(cmp.has_open_locus)),
+                ]));
+                return Ok(Ok(cmp));
+            }
+        }
+    }
+
+    // Frame 4: `X [者]，Y 也/矣` -> DEF_EQ
+    if let Some(last) = clauses.last() {
+        let end_g_opt = if last.ends_with('也') {
+            Some("也")
+        } else if last.ends_with('矣') {
+            Some("矣")
+        } else {
+            None
+        };
+        if let Some(end_g) = end_g_opt {
+            let rhs_body = last.strip_suffix(end_g).unwrap_or(last).trim();
+            if !rhs_body.is_empty() {
+                let is_def_verb = clauses.len() == 2
+                    && clauses[0].ends_with('者')
+                    && clauses[0].strip_suffix('者').is_some_and(|h| !h.trim().is_empty() && h.trim().chars().count() <= 6);
+                let (lhs_unit, def_head_opt) = if is_def_verb {
+                    let head = clauses[0].strip_suffix('者').unwrap_or("").trim();
+                    let head_stratum = if head == "生" { Stratum::S3 } else { Stratum::S1 };
+                    let head_node = make_carrier_node(head, head_stratum);
+                    let u = CompiledUnit {
+                        alternatives: vec![head_node],
+                        min_cost: ExactRat::zero(),
+                        parse_count: 1,
+                        fate: CompositionFate::Intact,
+                        projected_present: false,
+                        severed_present: false,
+                        has_open_locus: false,
+                        unmapped_glyphs: Vec::new(),
+                        blindness_obligations: Vec::new(),
+                        errors: Vec::new(),
+                    };
+                    (u, Some(String::from(head)))
+                } else {
+                    let mut dummy = Vec::new();
+                    let u = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy)? {
+                        Ok(u) => u,
+                        Err(ov) => return Ok(Err(ov)),
+                    };
+                    (u, None)
+                };
+
+                let (neg_def, rhs_clean) = if rhs_body.starts_with('非') && !rhs_body.starts_with("非常") && rhs_body.chars().count() > 1 {
+                    (true, rhs_body.strip_prefix('非').unwrap_or(rhs_body).trim())
+                } else {
+                    (false, rhs_body)
+                };
+                let rhs_unit = match compile_plain_clause(rhs_clean, overlay, max_states)? {
+                    Ok(u) => u,
+                    Err(ov) => return Ok(Err(ov)),
+                };
+                if let Some(ref head) = def_head_opt {
+                    overlay.register_defined_verb(head);
+                }
+                let mut def_unit = combine_compiled_units(
+                    lhs_unit,
+                    rhs_unit,
+                    "DEF_EQ",
+                    "WitnessTag",
+                    "者也",
+                    CombinatorSymbol::K4ContextEq,
+                );
+                for alt in &mut def_unit.alternatives {
+                    alt.extra_meta.push((String::from("particle_end"), Value::from(end_g)));
+                }
+                if neg_def {
+                    let inner = def_unit.alternatives[0].clone();
+                    let neg_node = SemNode {
+                        operator_kind: String::from("NOT"),
+                        cgg_kind: String::from("Not"),
+                        label: String::from("非"),
+                        sym: CombinatorSymbol::K1App,
+                        stratum: inner.stratum,
+                        offers: inner.offers.clone(),
+                        offer_tags: inner.offer_tags.clone(),
+                        unmapped_yet: false,
+                        glyph: String::from("非"),
+                        fate: def_unit.fate,
+                        idiom_drift: inner.idiom_drift,
+                        idiom_coord: None,
+                        is_fw1_monitor: false,
+                        is_eternal_claim: false,
+                        neutral_verb_ops: false,
+                        exact_rat: None,
+                        cmp_op: None,
+                        extra_meta: Vec::new(),
+                        args: vec![inner],
+                        roles: Vec::new(),
+                    };
+                    def_unit.alternatives = vec![neg_node];
+                }
+                clause_summaries.push(Value::object(&[
+                    ("kind", Value::from("DEF_EQ")),
+                    ("head", Value::from(def_head_opt.as_deref().unwrap_or(clauses[0]))),
+                    ("fate", Value::from(def_unit.fate.as_str())),
+                    ("projected_present", Value::Bool(def_unit.projected_present)),
+                    ("has_open_locus", Value::Bool(def_unit.has_open_locus)),
+                ]));
+                return Ok(Ok(def_unit));
+            }
+        }
+    }
+
+    // Frame 5: `愈 A，愈 B` / `越 A，越 B`
+    if clauses.len() == 2
+        && (clauses[0].contains('愈') || clauses[0].contains('越'))
+        && (clauses[1].contains('愈') || clauses[1].contains('越'))
+    {
+        let a_s: String = clauses[0].chars().filter(|&c| c != '愈' && c != '越').collect();
+        let b_s: String = clauses[1].chars().filter(|&c| c != '愈' && c != '越').collect();
+        if !a_s.is_empty() && !b_s.is_empty() {
+            let a = match compile_plain_clause(&a_s, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let b = match compile_plain_clause(&b_s, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let mut fx = combine_compiled_units(a, b, "FIXPOINT", "Redup", "愈…愈…", CombinatorSymbol::K5Gfp);
+            for alt in &mut fx.alternatives {
+                alt.extra_meta.push((String::from("escalation"), Value::Bool(true)));
+                alt.extra_meta.push((String::from("frame"), Value::from("愈A愈B")));
+            }
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("FIXPOINT")),
+                ("fate", Value::from(fx.fate.as_str())),
+                ("projected_present", Value::Bool(fx.projected_present)),
+                ("has_open_locus", Value::Bool(fx.has_open_locus)),
+            ]));
+            return Ok(Ok(fx));
+        }
+    }
+
+    // Frame 5b: `非 A，即 B` -> OR(A, B)
+    if clauses.len() == 2
+        && clauses[0].starts_with('非')
+        && !clauses[0].starts_with("非常")
+        && clauses[1].starts_with('即')
+    {
+        let a_s = clauses[0].strip_prefix('非').unwrap_or("").trim();
+        let b_s = clauses[1].strip_prefix('即').unwrap_or("").trim();
+        if !a_s.is_empty() && !b_s.is_empty() {
+            let a = match compile_plain_clause(a_s, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let b = match compile_plain_clause(b_s, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let mut or_u = combine_compiled_units(a, b, "OR", "Seq", "非…即…", CombinatorSymbol::K3Meet);
+            for alt in &mut or_u.alternatives {
+                alt.extra_meta.push((String::from("connective"), Value::from("非即")));
+            }
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("OR")),
+                ("fate", Value::from(or_u.fate.as_str())),
+                ("projected_present", Value::Bool(or_u.projected_present)),
+                ("has_open_locus", Value::Bool(or_u.has_open_locus)),
+            ]));
+            return Ok(Ok(or_u));
+        }
+    }
+
+    // Frame 5c: Wall 3 counterfactual `否则` (`[若 P，则 A]，否则 B` -> `(P -> A) AND (¬P -> B)`)
+    if let Some(f_idx) = (1..clauses.len()).find(|&idx| clauses[idx].starts_with("否则")) {
+        let mut prefix: Vec<String> = clauses[..f_idx].iter().map(|s| String::from(s.trim())).collect();
+        if prefix.len() == 1 && prefix[0].starts_with('若') && prefix[0].chars().count() > 1 {
+            prefix[0] = String::from(prefix[0].strip_prefix('若').unwrap_or(&prefix[0]).trim());
+        }
+        let prefix_refs: Vec<&str> = prefix.iter().map(|s| s.as_str()).collect();
+        let mut dummy = Vec::new();
+        let mut prefix_unit = match compile_sentence_clauses(&prefix_refs, overlay, max_states, &mut dummy)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+
+        let else_head = clauses[f_idx].strip_prefix("否则").unwrap_or("").trim();
+        let mut else_clauses: Vec<&str> = Vec::new();
+        if !else_head.is_empty() {
+            else_clauses.push(else_head);
+        }
+        else_clauses.extend_from_slice(&clauses[f_idx + 1..]);
+        let else_unit = if else_clauses.is_empty() {
+            CompiledUnit {
+                alternatives: vec![make_carrier_node("空", Stratum::S1)],
+                min_cost: ExactRat::zero(),
+                parse_count: 1,
+                fate: CompositionFate::Intact,
+                projected_present: false,
+                severed_present: false,
+                has_open_locus: false,
+                unmapped_glyphs: Vec::new(),
+                blindness_obligations: Vec::new(),
+                errors: Vec::new(),
+            }
+        } else {
+            match compile_sentence_clauses(&else_clauses, overlay, max_states, &mut dummy)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            }
+        };
+
+        let p0 = prefix_unit.alternatives[0].clone();
+        if p0.operator_kind == "IMPLIES" && p0.args.len() >= 2 {
+            let cond = p0.args[0].clone();
+            let neg_cond = SemNode {
+                operator_kind: String::from("NOT"),
+                cgg_kind: String::from("Not"),
+                label: String::from("不然"),
+                sym: CombinatorSymbol::K1App,
+                stratum: cond.stratum,
+                offers: cond.offers.clone(),
+                offer_tags: cond.offer_tags.clone(),
+                unmapped_yet: false,
+                glyph: String::from("不然"),
+                fate: cond.fate,
+                idiom_drift: cond.idiom_drift,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![(String::from("wall3_reduction"), Value::from("不·然·则"))],
+                args: vec![cond],
+                roles: Vec::new(),
+            };
+            let neg_u = CompiledUnit {
+                alternatives: vec![neg_cond],
+                min_cost: prefix_unit.min_cost,
+                parse_count: 1,
+                fate: prefix_unit.fate,
+                projected_present: prefix_unit.projected_present,
+                severed_present: prefix_unit.severed_present,
+                has_open_locus: prefix_unit.has_open_locus,
+                unmapped_glyphs: prefix_unit.unmapped_glyphs.clone(),
+                blindness_obligations: prefix_unit.blindness_obligations.clone(),
+                errors: Vec::new(),
+            };
+            let mut else_imp = combine_compiled_units(neg_u, else_unit, "IMPLIES", "Implies", "则", CombinatorSymbol::K1App);
+            for alt in &mut else_imp.alternatives {
+                alt.extra_meta.push((String::from("connective"), Value::from("否则")));
+                alt.extra_meta.push((String::from("wall3_reduction"), Value::from("不·然·则")));
+            }
+            prefix_unit.alternatives = vec![p0];
+            let mut res = combine_compiled_units(prefix_unit, else_imp, "AND", "Meet", "否则", CombinatorSymbol::K3Meet);
+            for alt in &mut res.alternatives {
+                alt.extra_meta.push((String::from("connective"), Value::from("否则")));
+                alt.extra_meta.push((String::from("wall3_reduction"), Value::from("不·然·则")));
+            }
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("OR_ELSE")),
+                ("fate", Value::from(res.fate.as_str())),
+                ("projected_present", Value::Bool(res.projected_present)),
+                ("has_open_locus", Value::Bool(res.has_open_locus)),
+            ]));
+            return Ok(Ok(res));
+        }
+
+        let neg_cond = SemNode {
+            operator_kind: String::from("NOT"),
+            cgg_kind: String::from("Not"),
+            label: String::from("不然"),
+            sym: CombinatorSymbol::K1App,
+            stratum: p0.stratum,
+            offers: p0.offers.clone(),
+            offer_tags: p0.offer_tags.clone(),
+            unmapped_yet: false,
+            glyph: String::from("不然"),
+            fate: prefix_unit.fate,
+            idiom_drift: p0.idiom_drift,
+            idiom_coord: None,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            neutral_verb_ops: false,
+            exact_rat: None,
+            cmp_op: None,
+            extra_meta: vec![(String::from("wall3_reduction"), Value::from("不·然·则"))],
+            args: vec![p0],
+            roles: Vec::new(),
+        };
+        prefix_unit.alternatives = vec![neg_cond];
+        let mut res = combine_compiled_units(prefix_unit, else_unit, "IMPLIES", "Implies", "否则", CombinatorSymbol::K1App);
+        for alt in &mut res.alternatives {
+            alt.extra_meta.push((String::from("connective"), Value::from("否则")));
+            alt.extra_meta.push((String::from("wall3_reduction"), Value::from("不·然·则")));
+        }
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("OR_ELSE")),
+            ("fate", Value::from(res.fate.as_str())),
+            ("projected_present", Value::Bool(res.projected_present)),
+            ("has_open_locus", Value::Bool(res.has_open_locus)),
+        ]));
+        return Ok(Ok(res));
+    }
+
+    // Frame 6: `若 X，[则/即] Y`, `X，则/即/乃/故 Y`, or implicit consequence
+    let starts_with_ruo = clauses[0].starts_with('若') && clauses[0].chars().count() > 1;
+    let then_marker = ["则", "即", "乃", "故"]
+        .iter()
+        .copied()
+        .find(|&m| clauses[1].starts_with(m) && clauses[1].chars().count() > m.chars().count());
+    let c0_is_neg_start = clauses[0].starts_with('不') || clauses[0].starts_with('非');
+    let has_implicit_conseq = clauses.len() == 2
+        && !clauses[0].contains('愈')
+        && !clauses[0].contains('越')
+        && (clauses[1].starts_with('必')
+            || clauses[1].starts_with('愈')
+            || clauses[1].starts_with('越')
+            || clauses[1].starts_with("不足")
+            || clauses[1].starts_with("不可")
+            || clauses[1].starts_with('终')
+            || clauses[1].contains('必')
+            || (clauses[1].starts_with('非') && clauses[1].contains('即'))
+            || (clauses[0].contains('而')
+                && !clauses[0].ends_with('者')
+                && !clauses[1].contains("以及")
+                && !clauses[1].contains('吾')
+                && !c0_is_neg_start)
+            || ((clauses[1].starts_with('不') || clauses[1].starts_with('未'))
+                && clauses[1].chars().count() == 2
+                && (clauses[0].contains('抓')
+                    || clauses[0].contains('推')
+                    || clauses[0].contains('开')
+                    || clauses[0].contains('闭')
+                    || clauses[0].contains('持'))));
+
+    if (starts_with_ruo || then_marker.is_some() || has_implicit_conseq) && !clauses[0].starts_with("非若") {
+        let ante_s = if starts_with_ruo {
+            clauses[0].strip_prefix('若').unwrap_or(clauses[0]).trim()
+        } else {
+            clauses[0]
+        };
+        let ante_clean = ante_s.strip_prefix('则').unwrap_or(ante_s).trim();
+        let a = match compile_plain_clause(ante_clean, overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        let conn = then_marker.unwrap_or("则");
+        let mut cons_list: Vec<String> = clauses[1..].iter().map(|s| String::from(*s)).collect();
+        if let Some(m) = then_marker {
+            cons_list[0] = String::from(cons_list[0].strip_prefix(m).unwrap_or(&cons_list[0]).trim());
+        }
+        let cons_refs: Vec<&str> = cons_list.iter().map(|s| s.as_str()).filter(|s| !s.is_empty()).collect();
+        let mut dummy = Vec::new();
+        let b = match compile_sentence_clauses(&cons_refs, overlay, max_states, &mut dummy)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        let lbl = if starts_with_ruo { "若则" } else { conn };
+        let mut imp = combine_compiled_units(a, b, "IMPLIES", "Implies", lbl, CombinatorSymbol::K1App);
+        for alt in &mut imp.alternatives {
+            alt.extra_meta.push((String::from("connective"), Value::from(conn)));
+            alt.extra_meta.push((String::from("implicit_conseq"), Value::Bool(has_implicit_conseq)));
+        }
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("IMPLIES")),
+            ("fate", Value::from(imp.fate.as_str())),
+            ("projected_present", Value::Bool(imp.projected_present)),
+            ("has_open_locus", Value::Bool(imp.has_open_locus)),
+        ]));
+        return Ok(Ok(imp));
+    }
+
+    // Frame 7: `互文` parallel clauses (`不以物喜，不以己悲`)
+    if clauses.len() == 2 {
+        let c0 = clauses[0];
+        let c1 = clauses[1];
+        let (neg0, rest0) = if let Some(r) = c0.strip_prefix("不以") {
+            (true, r)
+        } else if let Some(r) = c0.strip_prefix('以') {
+            (false, r)
+        } else {
+            (false, "")
+        };
+        let (neg1, rest1) = if let Some(r) = c1.strip_prefix("不以") {
+            (true, r)
+        } else if let Some(r) = c1.strip_prefix('以') {
+            (false, r)
+        } else {
+            (false, "")
+        };
+        if !rest0.is_empty() && !rest1.is_empty() && neg0 == neg1 && rest0.chars().count() == 2 && rest1.chars().count() == 2 {
+            let s0: String = rest0.chars().take(1).collect();
+            let p0: String = rest0.chars().skip(1).take(1).collect();
+            let s1: String = rest1.chars().take(1).collect();
+            let p1: String = rest1.chars().skip(1).take(1).collect();
+            let subjs = [s0, s1];
+            let preds = [p0, p1];
+            let mut expanded_nodes: Vec<SemNode> = Vec::with_capacity(4);
+            for su in &subjs {
+                let s_unit = match compile_plain_clause(su, overlay, max_states)? {
+                    Ok(u) => u,
+                    Err(ov) => return Ok(Err(ov)),
+                };
+                for pr in &preds {
+                    let p_unit = match compile_plain_clause(pr, overlay, max_states)? {
+                        Ok(u) => u,
+                        Err(ov) => return Ok(Err(ov)),
+                    };
+                    let sn = s_unit.alternatives[0].clone();
+                    let pn = p_unit.alternatives[0].clone();
+                    let pair_lbl = format!("{}({})", pn.label, sn.label);
+                    let mut pair_node = SemNode {
+                        operator_kind: String::from("PRED"),
+                        cgg_kind: String::from("RolePred"),
+                        label: pair_lbl.clone(),
+                        sym: CombinatorSymbol::K1App,
+                        stratum: Stratum::S1,
+                        offers: BTreeSet::new(),
+                        offer_tags: BTreeSet::new(),
+                        unmapped_yet: false,
+                        glyph: pair_lbl,
+                        fate: sn.fate.join_closed(pn.fate),
+                        idiom_drift: sn.idiom_drift || pn.idiom_drift,
+                        idiom_coord: None,
+                        is_fw1_monitor: false,
+                        is_eternal_claim: false,
+                        neutral_verb_ops: false,
+                        exact_rat: None,
+                        cmp_op: None,
+                        extra_meta: vec![(String::from("expanded_from"), Value::from("dist_cross"))],
+                        args: vec![sn.clone(), pn.clone()],
+                        roles: vec![
+                            (String::from("subject"), sn),
+                            (String::from("predicate"), pn),
+                        ],
+                    };
+                    pair_node.join_stratum_from_children();
+                    if neg0 {
+                        let not_lbl = format!("not_{}", pair_node.label);
+                        pair_node = SemNode {
+                            operator_kind: String::from("NOT"),
+                            cgg_kind: String::from("Not"),
+                            label: not_lbl.clone(),
+                            sym: CombinatorSymbol::K1App,
+                            stratum: pair_node.stratum,
+                            offers: pair_node.offers.clone(),
+                            offer_tags: pair_node.offer_tags.clone(),
+                            unmapped_yet: false,
+                            glyph: not_lbl,
+                            fate: pair_node.fate,
+                            idiom_drift: pair_node.idiom_drift,
+                            idiom_coord: None,
+                            is_fw1_monitor: false,
+                            is_eternal_claim: false,
+                            neutral_verb_ops: false,
+                            exact_rat: None,
+                            cmp_op: None,
+                            extra_meta: Vec::new(),
+                            args: vec![pair_node],
+                            roles: Vec::new(),
+                        };
+                    }
+                    expanded_nodes.push(pair_node);
+                }
+            }
+            let mut root = SemNode {
+                operator_kind: String::from("AND"),
+                cgg_kind: String::from("Meet"),
+                label: String::from("dist_cross_expanded"),
+                sym: CombinatorSymbol::K3Meet,
+                stratum: Stratum::S1,
+                offers: BTreeSet::new(),
+                offer_tags: BTreeSet::new(),
+                unmapped_yet: false,
+                glyph: String::from("dist_cross_expanded"),
+                fate: CompositionFate::Intact,
+                idiom_drift: false,
+                idiom_coord: None,
+                is_fw1_monitor: false,
+                is_eternal_claim: false,
+                neutral_verb_ops: false,
+                exact_rat: None,
+                cmp_op: None,
+                extra_meta: vec![
+                    (String::from("transformation"), Value::from("dist_cross_expanded")),
+                    (String::from("bilinear_count"), Value::number(expanded_nodes.len())),
+                    (String::from("negated"), Value::Bool(neg0)),
+                ],
+                args: expanded_nodes,
+                roles: Vec::new(),
+            };
+            root.join_stratum_from_children();
+            let cu = CompiledUnit {
+                alternatives: vec![root],
+                min_cost: ExactRat::one(),
+                parse_count: 1,
+                fate: CompositionFate::Intact,
+                projected_present: false,
+                severed_present: false,
+                has_open_locus: false,
+                unmapped_glyphs: Vec::new(),
+                blindness_obligations: Vec::new(),
+                errors: Vec::new(),
+            };
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("DIST_CROSS")),
+                ("fate", Value::from("INTACT")),
+                ("projected_present", Value::Bool(false)),
+                ("has_open_locus", Value::Bool(false)),
+            ]));
+            return Ok(Ok(cu));
+        }
+    }
+
+    // Frame 7b: Multi-clause precondition + conditional branches (`杯近桌边，推而向外则坠，推而向内则安`)
+    if clauses.len() >= 3 && !clauses[0].contains('则') && !clauses[0].contains('即') {
+        let mut branches = Vec::with_capacity(clauses.len() - 1);
+        let mut all_imp = true;
+        for cl in &clauses[1..] {
+            let cu = match compile_plain_clause(cl, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            if cu.alternatives[0].operator_kind != "IMPLIES" {
+                all_imp = false;
+            }
+            branches.push(cu);
+        }
+        if all_imp {
+            let pre = match compile_plain_clause(clauses[0], overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            let mut b_acc = branches.remove(0);
+            for bn in branches {
+                b_acc = combine_compiled_units(b_acc, bn, "AND", "Meet", "与", CombinatorSymbol::K3Meet);
+            }
+            let mut imp = combine_compiled_units(pre, b_acc, "IMPLIES", "Implies", "境则", CombinatorSymbol::K1App);
+            for alt in &mut imp.alternatives {
+                alt.extra_meta.push((String::from("frame"), Value::from("precondition_branches")));
+                alt.extra_meta.push((String::from("connective"), Value::from("则")));
+            }
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("PRECOND_BRANCHES")),
+                ("fate", Value::from(imp.fate.as_str())),
+                ("projected_present", Value::Bool(imp.projected_present)),
+                ("has_open_locus", Value::Bool(imp.has_open_locus)),
+            ]));
+            return Ok(Ok(imp));
+        }
+    }
+
+    // Frame 8: General multi-clause coordination (`或`/`抑或`, `以及`, `AND`)
+    let mut parsed: Vec<CompiledUnit> = Vec::new();
+    let mut start_idx = 0usize;
+    if clauses.len() >= 2
+        && (clauses[0].starts_with('或') || clauses[0].starts_with("抑或"))
+        && (clauses[1].starts_with('或') || clauses[1].starts_with("抑或"))
+    {
+        let first_clean = clauses[0]
+            .strip_prefix("抑或")
+            .or_else(|| clauses[0].strip_prefix('或'))
+            .unwrap_or(clauses[0])
+            .trim();
+        let u0 = match compile_plain_clause(first_clean, overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("CLAUSE")),
+            ("text", Value::from(first_clean)),
+            ("fate", Value::from(u0.fate.as_str())),
+            ("projected_present", Value::Bool(u0.projected_present)),
+            ("has_open_locus", Value::Bool(u0.has_open_locus)),
+        ]));
+        parsed.push(u0);
+        start_idx = 1;
+    }
+
+    for &cl in &clauses[start_idx..] {
+        if (cl.starts_with("抑或") || cl.starts_with('或')) && !parsed.is_empty() {
+            let (conn_or, rhs_s) = if let Some(r) = cl.strip_prefix("抑或") {
+                ("抑或", r.trim())
+            } else {
+                ("或", cl.strip_prefix('或').unwrap_or(cl).trim())
+            };
+            let rhs = match compile_plain_clause(rhs_s, overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("CLAUSE")),
+                ("text", Value::from(rhs_s)),
+                ("fate", Value::from(rhs.fate.as_str())),
+                ("projected_present", Value::Bool(rhs.projected_present)),
+                ("has_open_locus", Value::Bool(rhs.has_open_locus)),
+            ]));
+            let prev = parsed.pop().unwrap_or_else(rhs_dummy);
+            let mut or_u = combine_compiled_units(prev, rhs, "OR", "Seq", conn_or, CombinatorSymbol::K3Meet);
+            for alt in &mut or_u.alternatives {
+                alt.extra_meta.push((String::from("connective"), Value::from(conn_or)));
+            }
+            parsed.push(or_u);
+            continue;
+        }
+        if let Some(rhs_s) = cl.strip_prefix("以及") {
+            let rhs = match compile_plain_clause(rhs_s.trim(), overlay, max_states)? {
+                Ok(u) => u,
+                Err(ov) => return Ok(Err(ov)),
+            };
+            clause_summaries.push(Value::object(&[
+                ("kind", Value::from("CLAUSE")),
+                ("text", Value::from(rhs_s.trim())),
+                ("fate", Value::from(rhs.fate.as_str())),
+                ("projected_present", Value::Bool(rhs.projected_present)),
+                ("has_open_locus", Value::Bool(rhs.has_open_locus)),
+            ]));
+            if let Some(prev) = parsed.pop() {
+                let mut and_u = combine_compiled_units(prev, rhs, "AND", "Meet", "以及", CombinatorSymbol::K3Meet);
+                for alt in &mut and_u.alternatives {
+                    alt.extra_meta.push((String::from("connective"), Value::from("以及")));
+                }
+                parsed.push(and_u);
+                continue;
+            }
+            parsed.push(rhs);
+            continue;
+        }
+        let cu = match compile_plain_clause(cl, overlay, max_states)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(Err(ov)),
+        };
+        clause_summaries.push(Value::object(&[
+            ("kind", Value::from("CLAUSE")),
+            ("text", Value::from(cl)),
+            ("fate", Value::from(cu.fate.as_str())),
+            ("projected_present", Value::Bool(cu.projected_present)),
+            ("has_open_locus", Value::Bool(cu.has_open_locus)),
+        ]));
+        parsed.push(cu);
+    }
+
+    let mut acc = parsed.remove(0);
+    for nxt in parsed {
+        acc = combine_compiled_units(acc, nxt, "AND", "Meet", "与", CombinatorSymbol::K3Meet);
+    }
+    Ok(Ok(acc))
+}
+
+fn rhs_dummy() -> CompiledUnit {
+    CompiledUnit {
+        alternatives: vec![make_carrier_node("空", Stratum::S1)],
+        min_cost: ExactRat::zero(),
+        parse_count: 1,
+        fate: CompositionFate::Intact,
+        projected_present: false,
+        severed_present: false,
+        has_open_locus: false,
+        unmapped_glyphs: Vec::new(),
+        blindness_obligations: Vec::new(),
+        errors: Vec::new(),
+    }
+}
+
 /// Core `Op 15` Fiber-Chart execution with configurable per-span state budget (`MAX_STATES_PER_SPAN = 256` default).
 pub fn execute_fiber_chart_with_budget(
     v: &Value,
@@ -307,120 +1048,35 @@ pub fn execute_fiber_chart_with_budget(
     }
 
     let mut overlay = OverlayLexicon::from_request(v)?;
-    let units = split_sentences_and_clauses(trimmed);
-    if units.is_empty() {
+    let raw_sents: Vec<&str> = trimmed
+        .split(|c| matches!(c, '。' | '；' | ';' | '！' | '!' | '？' | '?' | '\n'))
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if raw_sents.is_empty() {
         return Err(Diagnostic::err("E-CGG-SYNTAX", "No parseable clauses in input"));
     }
 
-    let mut compiled_units: Vec<CompiledUnit> = Vec::with_capacity(units.len());
-    let mut clause_summaries: Vec<Value> = Vec::with_capacity(units.len());
+    let mut compiled_units: Vec<CompiledUnit> = Vec::with_capacity(raw_sents.len());
+    let mut clause_summaries: Vec<Value> = Vec::with_capacity(raw_sents.len());
 
-    for unit in units {
-        match unit {
-            ClauseUnit::DefEq { head, body } => {
-                let compiled_body = match compile_plain_clause(&body, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                // Guard 5: `X者，Y也` registers `X` for subsequent clauses AND binds `X` as the
-                // defined head without flagging `X` as `UNMAPPED_YET`.
-                let head_stratum = if head == "生" { Stratum::S3 } else { Stratum::S1 };
-                let head_node = make_carrier_node(&head, head_stratum);
-                let head_unit = CompiledUnit {
-                    alternatives: vec![head_node],
-                    min_cost: ExactRat::zero(),
-                    parse_count: 1,
-                    fate: CompositionFate::Intact,
-                    projected_present: false,
-                    severed_present: false,
-                    has_open_locus: false,
-                    unmapped_glyphs: Vec::new(),
-                    blindness_obligations: Vec::new(),
-                    errors: Vec::new(),
-                };
-                let def_unit = combine_compiled_units(
-                    head_unit,
-                    compiled_body,
-                    "DEF_EQ",
-                    "WitnessTag",
-                    "者也",
-                    CombinatorSymbol::K4ContextEq,
-                );
-                overlay.register_defined_verb(&head);
-                clause_summaries.push(Value::object(&[
-                    ("kind", Value::from("DEF_EQ")),
-                    ("head", Value::from(head.as_str())),
-                    ("fate", Value::from(def_unit.fate.as_str())),
-                    ("projected_present", Value::Bool(def_unit.projected_present)),
-                    ("has_open_locus", Value::Bool(def_unit.has_open_locus)),
-                ]));
-                compiled_units.push(def_unit);
-            }
-            ClauseUnit::IfThen { ante, cons } => {
-                let a = match compile_plain_clause(&ante, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                let b = match compile_plain_clause(&cons, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                let imp = combine_compiled_units(
-                    a,
-                    b,
-                    "IMPLIES",
-                    "Implies",
-                    "则",
-                    CombinatorSymbol::K1App,
-                );
-                clause_summaries.push(Value::object(&[
-                    ("kind", Value::from("IMPLIES")),
-                    ("fate", Value::from(imp.fate.as_str())),
-                    ("projected_present", Value::Bool(imp.projected_present)),
-                    ("has_open_locus", Value::Bool(imp.has_open_locus)),
-                ]));
-                compiled_units.push(imp);
-            }
-            ClauseUnit::OrElse { cond, alt } => {
-                let a = match compile_plain_clause(&cond, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                let b = match compile_plain_clause(&alt, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                let or_unit = combine_compiled_units(
-                    a,
-                    b,
-                    "OR",
-                    "Seq",
-                    "否则",
-                    CombinatorSymbol::K3Meet,
-                );
-                clause_summaries.push(Value::object(&[
-                    ("kind", Value::from("OR_ELSE")),
-                    ("fate", Value::from(or_unit.fate.as_str())),
-                    ("projected_present", Value::Bool(or_unit.projected_present)),
-                    ("has_open_locus", Value::Bool(or_unit.has_open_locus)),
-                ]));
-                compiled_units.push(or_unit);
-            }
-            ClauseUnit::Plain(cl) => {
-                let cu = match compile_plain_clause(&cl, &overlay, max_states_per_span)? {
-                    Ok(u) => u,
-                    Err(ov) => return Ok(budget_overflow_json(ov)),
-                };
-                clause_summaries.push(Value::object(&[
-                    ("kind", Value::from("CLAUSE")),
-                    ("text", Value::from(cl.as_str())),
-                    ("fate", Value::from(cu.fate.as_str())),
-                    ("projected_present", Value::Bool(cu.projected_present)),
-                    ("has_open_locus", Value::Bool(cu.has_open_locus)),
-                ]));
-                compiled_units.push(cu);
-            }
+    for sent in raw_sents {
+        let clauses: Vec<&str> = sent
+            .split(|c| matches!(c, '，' | ',' | '、'))
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+            .collect();
+        if clauses.is_empty() {
+            continue;
         }
+        let cu = match compile_sentence_clauses(&clauses, &mut overlay, max_states_per_span, &mut clause_summaries)? {
+            Ok(u) => u,
+            Err(ov) => return Ok(budget_overflow_json(ov)),
+        };
+        compiled_units.push(cu);
+    }
+    if compiled_units.is_empty() {
+        return Err(Diagnostic::err("E-CGG-SYNTAX", "No parseable clauses in input"));
     }
 
     let mut acc = compiled_units.remove(0);
@@ -445,11 +1101,19 @@ pub fn execute_fiber_chart_with_budget(
     }
 
     let root_stratum = top_ast.stratum;
-    let offers_arr: Vec<Value> = top_ast
-        .offers
-        .iter()
-        .map(|&o| Value::u64_num(u64::from(o)))
-        .collect();
+    let offers_arr: Vec<Value> = if !top_ast.offer_tags.is_empty() {
+        top_ast
+            .offer_tags
+            .iter()
+            .map(|t| Value::from(t.as_str()))
+            .collect()
+    } else {
+        top_ast
+            .offers
+            .iter()
+            .map(|&o| Value::u64_num(u64::from(o)))
+            .collect()
+    };
     let taint_obj = Value::object(&[
         ("stratum", Value::from(root_stratum.as_str())),
         ("offers", Value::Array(offers_arr)),
