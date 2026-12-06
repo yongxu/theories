@@ -11,7 +11,7 @@
 | [buddhist/pali/anguttara](../by-system/buddhist.md) | 1 | 1 | 1 |
 | [buddhist/pali/digha](../by-system/buddhist.md) | 2 | 3 | 3 |
 | [buddhist/pali/majjhima](../by-system/buddhist.md) | 1 | 1 | 1 |
-| [buddhist/pali/samyutta](../by-system/buddhist.md) | 17 | 21 | 22 |
+| [buddhist/pali/samyutta](../by-system/buddhist.md) | 18 | 22 | 23 |
 
 ## [conditional-laws-of-the-corpus](../conditional-laws-of-the-corpus.md)
 
@@ -143,6 +143,15 @@
 - `s-buddhist-unfed-fire` · independent line `s-buddhist-dwelling-on-gratification` · [buddhist/pali/samyutta](../by-system/buddhist.md)
 - Source: Saṁyutta Nikāya · Upādānasutta, SN 12.52 §4.2–4.4, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
 - [unceasing-generation-needs-renewal](../unceasing-generation-needs-renewal.md) · **agreement** · not read by a second reader — Fuel being spent without further supplies
+
+
+## [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md)
+
+<span lang="pli-Latn">Yo cāyaṁ kāmesu kāmasukhallikānuyogo hīno gammo pothujjaniko anariyo anatthasaṁhito, yo cāyaṁ attakilamathānuyogo dukkho anariyo anatthasaṁhito.</span>
+
+- `s-fm1-buddhist-two-extremes-middle-way` · independent line `s-fm1-buddhist-two-extremes-middle-way` · [buddhist/pali/samyutta](../by-system/buddhist.md)
+- Source: Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §2.3, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — avoiding two ruinous extremes
 
 
 ## [w-measure](../w-measure.md)

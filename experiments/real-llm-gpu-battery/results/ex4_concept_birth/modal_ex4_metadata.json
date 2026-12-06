@@ -1,0 +1,12 @@
+{
+  "task_kind": "ex4",
+  "gpu_name": "NVIDIA A10",
+  "vram_gib": 22.08,
+  "wall_clock_seconds": 941.78,
+  "verdicts": {
+    "EX4_H1_stein_spectral_surge_at_induction_birth": "DEFEATED",
+    "EX4_H2_xor_2nd_order_dominates_1st_order": "PASS",
+    "EX4_H3_degree3_parity_wall_blindness": "PASS",
+    "EX4_H4_ville_noise_control_and_daoli_integrity": "PASS"
+  }
+}

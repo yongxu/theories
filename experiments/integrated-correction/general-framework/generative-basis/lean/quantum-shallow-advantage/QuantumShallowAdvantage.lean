@@ -1,14 +1,17 @@
 import QuantumShallowAdvantage.ClassicalLightCone
+import QuantumShallowAdvantage.MerminPeresL1
 import QuantumShallowAdvantage.GHZQuantumPrimitives
 import QuantumShallowAdvantage.QNC0GridProtocol
 import QuantumShallowAdvantage.RandomizedSeparation
+import QuantumShallowAdvantage.NoisyCSSMerminPeres
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
 
 /-!
-# BGK1 Root Barrel: Unconditional `QNC^0` vs. `NC^0` Quantum Advantage (`QuantumShallowAdvantage`)
+# BGK1 & BGK2 Root Barrel: Unconditional & Noisy `QNC^0` Separation (`QuantumShallowAdvantage`)
 
-Integrates the four formal BGK1 submodules with Becoming's L0/L1 firewalls:
+Integrates the BGK1 submodules and the BGK2 noisy rotated-surface CSS Mermin-Peres extension
+with Becoming's L0/L1 firewalls:
 1. **Unconditional `QNC^0` vs. Randomized `NC^0` Master Theorem (`bgk_headline_separation`):**
    - Lower layer (`ClassicalLightCone`, `0` axioms): deterministic classical circuits of depth `d`,
      fan-in `K`, and unbounded fan-out win at most `3 * |Valid| + 27 * K^d * L^6`.

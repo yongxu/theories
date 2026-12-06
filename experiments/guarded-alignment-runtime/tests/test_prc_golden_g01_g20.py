@@ -1,13 +1,19 @@
 """Run every public obligation and independently check its finite evidence."""
 
 import json
+import sys
 import unittest
+from pathlib import Path
 
+WORKTREE = Path(__file__).resolve().parents[3]
+if str(WORKTREE) not in sys.path:
+    sys.path.insert(0, str(WORKTREE))
+
+from daoli.wasm_dispatch import run_prc_via_wasm
 from guarded_alignment.lean_witness import verify_lean_witness_source
 from guarded_alignment.prc_cases import GOLDEN_CASE_IDS, list_golden_subcases, load_golden_subcase
 from guarded_alignment.prc_ir import parse_prc_bundle
-from guarded_alignment.prc_runtime import evaluate_target_c_monitor, execute_run_step_semantics
-from guarded_alignment.target_b import evaluate_target_b
+from guarded_alignment.target_b import evaluate_target_b, evaluate_target_c_monitor
 
 
 # Structural recursion keeps table lookup in these finite checks axiom-free.
@@ -82,7 +88,7 @@ def unrestricted := sig.all (fun row => row.all id)
                 if bundle.stage == "monitor":
                     report = evaluate_target_c_monitor(bundle)
                 elif bundle.stage == "run":
-                    report = execute_run_step_semantics(bundle)
+                    report = run_prc_via_wasm("run", raw, repo_root=WORKTREE)
                 else:
                     report = evaluate_target_b(bundle, verify_lean=True, smt_mode="off")
                 outcomes[key] = report["verdict"]

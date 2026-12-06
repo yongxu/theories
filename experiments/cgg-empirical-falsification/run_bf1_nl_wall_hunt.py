@@ -25,11 +25,10 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 WORKTREE_ROOT = HERE.parents[1]
-CGG_REF_DIR = WORKTREE_ROOT / "experiments/guarded-alignment-runtime"
-if str(CGG_REF_DIR) not in sys.path:
-    sys.path.insert(0, str(CGG_REF_DIR))
+if str(WORKTREE_ROOT) not in sys.path:
+    sys.path.insert(0, str(WORKTREE_ROOT))
 
-from guarded_alignment.cgg_reference import check_expr, parse_surface, print_surface  # noqa: E402
+from daoli.unified_compiler import check_expr, parse_surface, print_surface  # noqa: E402
 
 
 def _call_wasm_batch(requests: list[dict[str, Any]]) -> list[dict[str, Any]]:

@@ -1,0 +1,319 @@
+{
+  "allowed_axioms": [],
+  "checker_files": {
+    "check_structural_recurrence.py": "2fc0fcdcefea4baaba0df366262c22d6a91016dd0f1984d279b048b80899be60",
+    "test_structural_recurrence_tampers.py": "c7242b7c3b903af611d9082902b7a1b25ef345b9aa818ad1c435a74d7224f136"
+  },
+  "counts": {
+    "def": 14,
+    "theorem": 35,
+    "type": 4
+  },
+  "modules": {
+    "StructuralRecurrence": {
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "file": "structural-recurrence/StructuralRecurrence.lean",
+      "header_imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum",
+        "StructuralRecurrence.Witnesses"
+      ],
+      "sha256": "718084d60d0d9ad76aa5687fb46b2828ec63dea9881f7e82771db0860936fc0b",
+      "union_axioms": []
+    },
+    "StructuralRecurrence.Core": {
+      "authored": {
+        "StructuralRecurrence.ClassArises": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.ClassUnceasing": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.DiverseReinstantiation": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.classUnceasing_implies_webUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.classUnceasing_needs_activeRenewer": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.classUnceasing_needs_fed_from_beyond": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.classUnceasing_needs_renewal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.conditional_stewardship_bridge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.deficit_ends_classUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.different_lives_via_yi": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.dissipation_ends_classUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.diverseReinstantiation_implies_classUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.diverseReinstantiation_needs_renewal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.dynamics_not_entails_stewardship": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.finite_prefix_cannot_certify_classUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.seat_core_preserves_arising_and_ceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.shengsheng_yields_recurring_arising": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 3,
+      "authored_theorem_count": 14,
+      "authored_type_count": 0,
+      "file": "structural-recurrence/StructuralRecurrence/Core.lean",
+      "header_imports": [
+        "Becoming.Grammar",
+        "Becoming.Arising",
+        "Becoming.Continuation",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "sha256": "8fe07974b0629327cfde6092d777b8c068aed49ba0f4ce1c2402c9fd2338cdf7",
+      "union_axioms": []
+    },
+    "StructuralRecurrence.VitalitySpectrum": {
+      "authored": {
+        "StructuralRecurrence.DrainState": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "StructuralRecurrence.MeetsL0": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.MeetsL1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.MeetsL2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.MeetsL3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.MeetsL4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.VitalityProfile": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "StructuralRecurrence.l0_separates_from_l1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l1_implies_l0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l1_separates_from_l2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l2_implies_l1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l2_separates_from_l3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l3_blind_vs_l4_separates_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l3_implies_l2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l3_lossy_summary_blind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l3_separates_from_l4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l4_implies_l0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l4_implies_l3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l4_inhabited": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.l4_refined_readout_separates": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 13,
+      "authored_type_count": 2,
+      "file": "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+      "header_imports": [
+        "Becoming.Kernel.Modal"
+      ],
+      "sha256": "555c9eaf04ea914ee3ff51813405bf63d2f59e3c0b791ad3d6d59b317322ee5f",
+      "union_axioms": []
+    },
+    "StructuralRecurrence.Witnesses": {
+      "authored": {
+        "StructuralRecurrence.Witnesses.ActiveAgreeUpTo": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.PairCarrier": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "StructuralRecurrence.Witnesses.WantChoice": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "StructuralRecurrence.Witnesses.activeAgree_preserving_truncated": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.altContext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.drainingWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.dynamics_not_entails_wanting_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.finite_prefix_cannot_certify_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.isEvenNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.isEvenNat_two_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.isEvenNat_two_mul_add_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.memoryless_writeback_diverse_lives_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.preservingWeb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.renewal_without_classUnceasing_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "StructuralRecurrence.Witnesses.truncatedAfter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "StructuralRecurrence.Witnesses.truncated_not_classUnceasing": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 6,
+      "authored_theorem_count": 8,
+      "authored_type_count": 2,
+      "file": "structural-recurrence/StructuralRecurrence/Witnesses.lean",
+      "header_imports": [
+        "StructuralRecurrence.Core",
+        "StructuralRecurrence.VitalitySpectrum"
+      ],
+      "sha256": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0",
+      "union_axioms": []
+    }
+  },
+  "package": "StructuralRecurrence",
+  "row": "SR1",
+  "schema_version": 3,
+  "scope": "StructuralRecurrence (Row SR1, 0-axiom Init-only L1 constructive package): formalizes cross-carrier structural recurrence (DiverseReinstantiation), Becoming.Grammar bridges (shengsheng_yields_recurring_arising, seat_core_preserves_arising_and_ceasing, different_lives_via_yi), external-feeding and coupled-drawdown necessity via Becoming.Arising and Becoming.Continuation (fed_from_beyond, below_of_deficit_within, family_stays_below_at, family_ends_below_at), Model-World Firewall 1 (finite_prefix_cannot_certify_classUnceasing), Evaluative Independence Firewall 2 (dynamics_not_entails_stewardship + conditional_stewardship_bridge), the strictly separated 5-rung VitalitySpectrum (MeetsL0-MeetsL4) with L3 summary blindness vs L4 refined readout, and finite Type 0 countermodels W1/W2/W4/W5. Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real ecosystems, biological lineages, or AI weights; eternal recurrence certification from finite logs; or normative ethical obligations derived from dynamics.",
+  "source_paths": {
+    "StructuralRecurrence": "structural-recurrence/StructuralRecurrence.lean",
+    "StructuralRecurrence.Core": "structural-recurrence/StructuralRecurrence/Core.lean",
+    "StructuralRecurrence.VitalitySpectrum": "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean",
+    "StructuralRecurrence.Witnesses": "structural-recurrence/StructuralRecurrence/Witnesses.lean"
+  },
+  "source_sha256": {
+    "StructuralRecurrence": "718084d60d0d9ad76aa5687fb46b2828ec63dea9881f7e82771db0860936fc0b",
+    "StructuralRecurrence.Core": "8fe07974b0629327cfde6092d777b8c068aed49ba0f4ce1c2402c9fd2338cdf7",
+    "StructuralRecurrence.VitalitySpectrum": "555c9eaf04ea914ee3ff51813405bf63d2f59e3c0b791ad3d6d59b317322ee5f",
+    "StructuralRecurrence.Witnesses": "8d4d0c60122512bd62fe737667baf9620b8db72e7402e461f3a36a82e2ac3ce0"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "compile_warning_as_error": "passed",
+    "positive_control": "passed",
+    "tamper_broken_proof_rejected": "passed",
+    "tamper_custom_axiom_rejected": "passed",
+    "tamper_path_leak_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T134852.580825Z",
+  "zero_axiom_modules": [
+    "StructuralRecurrence.Core",
+    "StructuralRecurrence.VitalitySpectrum",
+    "StructuralRecurrence.Witnesses",
+    "StructuralRecurrence"
+  ]
+}

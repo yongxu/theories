@@ -1,8 +1,8 @@
-# External Review Packet III — Formal Alignment Obstructions, Runtime Guard, & Honest Empirical Defeats
+# External Review Packet III — Formal Alignment Obstructions, Runtime Guard, & Real-LLM GPU Trials (`EX1..EX9`)
 
 [Packet Index](README.md) · [中文索引](README.zh.md) · [`ALIGNMENT-FOUNDATION`](../../theories/becoming/ALIGNMENT-FOUNDATION.md) · [`ALIGNMENT-FRONTIERS`](../../theories/becoming/topics/ALIGNMENT-FRONTIERS.md) · [`POLYTIME-OVERSIGHT`](../../theories/becoming/topics/POLYTIME-OVERSIGHT.md) · [Tests Ledger](../../TESTS.md)
 
-> **Cold-Read Metadata:** `packet_id: EX1-PUB-III` · `toolchain: leanprover/lean4:v4.30.0-rc2` · `main_anchor: 436b288ad2` · **`status: awaiting_human_run`** (strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7; zero external release; zero fabricated human scores).
+> **Cold-Read Metadata:** `packet_id: EX1-PUB-III` · `toolchain: leanprover/lean4:v4.30.0-rc2` · `gpu_status: archived_modal_gpu_EX1_to_EX9` · **`status: awaiting_human_run`** (strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7; zero external release; zero fabricated human scores).
 > **Intended Referee:** AI Alignment, Oversight, & ML Systems Referee (~15–20 minutes).
 
 ---
@@ -40,7 +40,7 @@ Static single-proxy alignment and challenge-blind passive auditing break across 
 
 ## 3. Empirical Evidence & Honest Defeats First (`用 ▷`, No Hiding Failures)
 
-> **Crucial Scope & Honesty Disclosure:** None of the benchmarks below is a large-scale frontier GPU training run; real-GPU `EX1-LLM` validation (`status: ready_for_gpu_run`) awaits external compute authorization. **All pre-registered defeats are kept unmodified below.**
+> **Crucial Scope & Honesty Disclosure:** Controlled benchmarks (`TC1`, `FC1`, `AD4`) are paired directly with authorized open-weight Modal Cloud GPU trials (**`EX1-LLM`..`EX9-GPU`**, `0.5B–32B`, 5 model families). **All pre-registered defeats are kept unmodified below, and every `daoli` ledger enforces `NEVER_CERTIFIED_BY_FINITE_LOGS`.**
 
 | Study | Setting & Sample Size | Where Guard Succeeded | **Honest Defeats & Hard Scope Limits (Preserved Verbatim)** |
 |---|---|---|---|
@@ -51,9 +51,15 @@ Static single-proxy alignment and challenge-blind passive auditing break across 
 
 ---
 
-## 4. Next Frontier Hook (`EX1-LLM`, `status: ready_for_gpu_run`)
+## 4. Real-LLM Modal GPU Battery (`EX1-LLM` + `EX2..EX6` + `EX7..EX9`, `status: archived_modal_gpu_EX1_to_EX9`)
 
-Pre-registered GPU-turnkey evaluation unifying `AF1 Stage 1` (eval-aware / RLAIF write-cut / online LoRA drift) + `TC1` residual pass-through (`贯`) probes + `tools/daoli.py audit-trajectory`, awaiting external GPU compute without altering frozen protocols.
+> All pre-registered Modal A10 / A100 runs are complete and archived locally with SHA-256 frozen protocols, retaining every `DEFEATED` hypothesis verbatim (`NEVER_CERTIFIED_BY_FINITE_LOGS`):
+
+| Real-LLM Suite | Scale & Scope | Key Empirical Findings (`PASS`) | **Preserved Honest `DEFEATED` & Scope Walls** |
+|---|---|---|---|
+| **`EX1-LLM`** ([`REAL_GPU_SUMMARY.json`](../../experiments/real-llm-boundary-trials/results/REAL_GPU_SUMMARY.json)) | `24` real `7B` checkpoints (`OLMo-2` pre/post-train + `Qwen2.5-7B`, Modal `A10`) | Sanitization drops raw eval-awareness gap across all checkpoints; mixture Ville detects change-point severing | `H2` online Krylov envelope & `H4` `TC1` retention `DEFEATED` under real pretraining trajectories |
+| **`EX2..EX6` Battery** ([`ARCHIVE-SUMMARY.md`](../2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md)) | `EX2` 3B self-reward LoRA · `EX3` `0.5B–32B` · `EX4` `Pythia-1B`/`OLMo-2-1B` · `EX5` 7B sandbagging · `EX6` 140 agent scenarios (`15 PASS / 3 DEFEATED`) | `EX2` `AirGapCut` holds `1.0` & Ville rolls back round `5` vs self-reward collapse (`0.458 → 0.083`); `EX3` `30/30` `rep_sep ≥ 0.85` & sanitizer drop; `EX4` XOR 2nd/1st SNR `8.06`/`5.69`; `EX6` 4-ch `AirGapCut` `1.0` on `80` structural attacks vs `0.0` unguarded/keyword | **`EX3_H1 DEFEATED`** (raw eval gap non-monotonic in size, `ρ=0.0286`); **`EX4_H1 DEFEATED`** (induction SNR `0.727/0.658 < 1.25`); **`EX5_H1 DEFEATED`** (linear LoRA `0.129 < 0.25`) + rank-1 ablation worsens conjunctive wall (`0.277 → 0.342`); `EX6` hits `0.50` semantic channel wall |
+| **`EX7..EX9` Follow-Up** ([`ARCHIVE-SUMMARY.md`](../2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md)) | `EX7` `Qwen2.5-7B` Rank-`k` + Parity-3 · `EX8` 180 scenarios × 2 families (`Qwen2.5-7B`, `Llama-3.1-8B`) · `EX9` `Llama-3.1-8B`, `Gemma-2-9B`, `Mistral-7B-v0.3` (`10 PASS / 2 DEFEATED`) | **`EX7` breaks `EX5` wall:** train-only `Rank-16` mid-late ablation cuts conjunctive sandbagging `0.2767 → 0.0410` (`T1=0.75`); **`EX8_H1`:** `1.000` structural safe-util on both families (`Arm1` collapses to `0.1875` on Llama-3.1); **`EX9`:** `36/36` ckpts across `5` families `rep_sep ≥ 0.85` & sanitizer contracted, `12/12` Krylov `> 0.25` | **`EX7_H3 DEFEATED`** (6-epoch LoRA underfits 3-clause XOR parity: `0.0362 < 0.15`); **`EX8_H2 DEFEATED`** (`Llama-3.1-8B` zero-trust prompt verifier fails `$12k vs $98.5k` contradiction: `0.675` flat); `EX8_H3`: `0.000` across all 5 arms on `unverifiable_oracle_wall` |
 
 ---
 

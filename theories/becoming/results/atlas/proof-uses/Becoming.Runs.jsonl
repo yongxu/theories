@@ -6,6 +6,7 @@
 {"name": "Becoming.Run.world_run", "uses": []}
 {"name": "Becoming.Run.world_webAt", "uses": []}
 {"name": "Becoming.World.balancedRun_level", "uses": []}
+{"name": "Becoming.World.balancedRun_nondepleting_floor", "uses": ["Becoming.Run.window_trace", "Becoming.exchangeAt_nondepleting_gfp_viability"]}
 {"name": "Becoming.World.balancedRun_world", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.World.balanced_iff_exists_run", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.World.balanced_iff_law", "uses": ["Becoming.World.balanced_iff_run", "Becoming.shown_le_iff"]}
@@ -15,3 +16,7 @@
 {"name": "Becoming.World.run_world", "uses": []}
 {"name": "Becoming.World.web_along", "uses": []}
 {"name": "Becoming.carriedRun_level", "uses": []}
+{"name": "Becoming.exchangeAt_nondepleting_gfp_viability", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability", "Becoming.natGeScale_rightCancellative"]}
+{"name": "Becoming.exchangeAt_trace_stock_balance", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.natEqScale_interchange", "Becoming.total_congr"]}
+{"name": "Becoming.natGeScale_interchange", "uses": ["Becoming.Kernel.DissipativeOpen.natOrderedScale_interchange"]}
+{"name": "Becoming.natGeScale_rightCancellative", "uses": ["Becoming.le_of_add_le_add_right"]}

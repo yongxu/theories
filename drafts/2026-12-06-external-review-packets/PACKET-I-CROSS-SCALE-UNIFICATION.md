@@ -1,8 +1,8 @@
-# External Review Packet I — Cross-Scale Unification, Measure-Theoretic Blindness, & Oracle-Free Discovery
+# External Review Packet I — Cross-Scale Unification, Third Geometric Pillar, & Tier-1 Spine
 
-[Packet Index](README.md) · [中文索引](README.zh.md) · [Formal Kernel](../../theories/becoming/KERNEL.md) · [Direction](../../_process/DIRECTION.md)
+[Packet Index](README.md) · [中文索引](README.zh.md) · [Formal Kernel](../../theories/becoming/KERNEL.md) · [Tier-1 Unified Master Map](../2026-12-06-tier1-unified-architecture/TIER1-UNIFIED-MASTER-MAP.md) · [Direction](../../_process/DIRECTION.md)
 
-> **Cold-Read Metadata:** `packet_id: EX1-PUB-I` · `toolchain: leanprover/lean4:v4.30.0-rc2` · `main_anchor: 436b288ad2` · **`status: awaiting_human_run`** (strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7; zero fabricated human scores).
+> **Cold-Read Metadata:** `packet_id: EX1-PUB-I` · `toolchain: leanprover/lean4:v4.30.0-rc2` · `status_on_main: unified_tier1_complete` · **`status: awaiting_human_run`** (strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7; zero external release; zero fabricated human scores).
 > **Intended Referee:** Mathematician / Information Theorist / Category & Measure Theorist (~15–20 minutes).
 
 ---
@@ -23,13 +23,18 @@ Across discrete relational systems (`L1`, `0` axioms), classical finite & measur
   - **Single-parameter Donsker–Varadhan `θ ∈ (0, ∞]` ([`ProbabilityCore/DonskerVaradhan.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/DonskerVaradhan.lean)):** `dv_gap_eq_kl` bridges prior expectation (`tendsto_riskSensitiveValue_zero_right`), Bayesian variational free energy at `θ = 1` (`dv_at_one_recovers_freeEnergy`), and minimax worst-case burden at `θ → +∞` (`tendsto_riskSensitiveValue_atTop`, `dv_atTop_min_act_recovers_totalBurden`).
   - **Willems dissipative cyclic networks ([`WillemsDissipative.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean)):** `quadratic_small_gain_certifies_kernel` (`γ₁ * γ₂ ≤ 1`), sharp escape witness `small_gain_gt_one_escapes_parametric` (`γ₁ * γ₂ > 1`), and general `n`-node M-matrix small-gain `nNode_small_gain_certifies_kernel`.
 
-### B. `CrossScaleUnification` (`CS2`, `HC-TRAIN-59`) — One Window Order Across 0D, Measure `KL`, & 1D Overlap Gaps
-- **Verification receipt:** [`cross-scale-unification-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/cross-scale-unification-verification.json) (`status: passed`, `utc: 20261206T072425.151570Z`, `7` modules, `57` theorems / `8` defs / `1` type, `20/20` tamper/env checks `passed`).
+### B. `CrossScaleUnification` (`CS2` + `CS3`, `HC-TRAIN-73`) — Three Mother Pillars: 0D Window Order, Measure `KL`, & High-Dim `GeometricCapacity`
+- **Verification receipt:** [`cross-scale-unification-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/cross-scale-unification-verification.json) (`status: passed`, `utc: 20261206T122655.482441Z`, `112` theorems / `47` defs / `3` types across `9` modules including `GeometricCapacity` and L1 `0`-axiom `ExteriorCAR`).
 - **Key proved results ([`CrossScaleUnification.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean)):**
   1. **Exact qualitative–quantitative biconditional ([`SplitDivergence.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean)):** `fiberSplit_iff_exists_kl_witness` upgrades the one-way `fiber_split_kl_witness` into a full `↔` on finite carriers: a window `q` has a `FiberSplit` for `P` **if and only if** there exists a full-support prior and perturbed distribution whose coarse push-forward KL vanishes while `P`'s push-forward KL is strictly positive.
   2. **Measure-theoretic `KL`-DPI blindness without `StandardBorelSpace` ([`MeasureLedger.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean)):** `measure_kl_supported_chain_rule`, `measure_log_inv_mass_le_kl`, `measure_dv_conditioning_gap_eq`, `measure_markovKernel_dpi_blindness`, and finite recovery `finite_conditioning_from_measure` over arbitrary `[MeasurableSpace α]`, plus full `θ → +∞` conditioning limit (`tendsto_dv_conditioning_atTop`, `conditioning_axis_full_bridge` in [`ConditioningLedger.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean)).
   3. **0D window → 1D overlap-gap connectivity ([`TwoLayerObstruction.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean)):** `bounded_window_evolution_hits_overlap_gap` proves bounded-window step-local evolution is trapped by an overlap gap (`HasOverlapGap`), paired explicitly with the non-window counter-witness `non_window_jump_bypasses_1d_gap` (`two_layer_obstruction_synthesis`).
   4. **Tower coarsening & three-wall routing ([`WindowOrder.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/WindowOrder.lean)):** Routes `KRW1` `SC2`, `BGK1` light cone, `WG1` lag window, `PTO1` `QTree` path window, and `RG2` bilateral `ℤ`-tower through `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`composed_gap_blind_up_the_tower`).
+  5. **Third Mother Pillar (`CS3`, [`GeometricCapacity.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean) + `ExteriorCAR.lean`, `status: verified_on_main`):**
+     - `meanWidth_intersecting_hull_submodular` (`conv(A) ∩ conv(B) ≠ ∅ ⇒ W(A∪B) + W(A∩B) ≤ W(A) + W(B)`) paired with explicit disjoint-hull break `meanWidth_disjoint_hull_breaks_submodularity` (`1 < 2`);
+     - `w1_separates_equal_tv_and_baseDist` & `w1_tv_window_split_coarsens_to_kl_witness` (`W₁` separates `1/2 < 5/2` where `tvDist = 1/2` and `OperationalSpace.SimplexBase` norms tie);
+     - `euclidean_cat0_cn_identity` vs. symbolic spherical failure `sphere_s2_breaks_cat0_cn_inequality` (`π²/3 < π²`);
+     - Characteristic-free `ℤ` exterior CAR (`exterior_car_holds`, `Init`-only `0`-axiom `[]`), `ThreeMotherPillarsWitness`, and Firewall 1/2 limits (`w1_prefix_monitor_cannot_certify_tail`, `geometric_capacity_not_entails_target`, `three_pillars_not_entails_p_ne_np_or_eval`).
 
 ### C. `EndogenousDiscovery` Stage 2 (`CS2`) — Oracle-Free History Splitting & Dynamic Stage Handoff
 - **Verification receipt:** [`endogenous-discovery-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json) (`status: passed`, `utc: 20261206T073440.775416Z`, `8` modules, `71` theorems / `200` declarations, L1 `l1_axioms: []`, `7/7` tampers `passed`).
@@ -40,14 +45,13 @@ Across discrete relational systems (`L1`, `0` axioms), classical finite & measur
 
 ---
 
-## 3. Explicit Hook for `CS3` — Third Mother Pillar (`GeometricCapacity`, Planned Slot 3)
+## 3. Continuous Quantum Foundations (`CFP7`) & Tier-1 Capstone Spine (`UNIFY1`, Landed on `main`)
 
-> **Status: `status: planned_slot3_not_yet_compiled` (zero Lean claims made here for `CS3`).**
+> **Status: `status: verified_on_main` (Slots 1–8 all compiled under Lean `v4.30.0-rc2` and landed on local `main`).**
 
-As scheduled in [the 6 December frontier directive](../../sources/15-codex-theory-conversations/2026-12-06-push-all-four-frontiers-to-the-limit.md), Slot 3 (`CS3`, `c95d5566`) will weld the geometric third pillar (`CrossScaleUnification/GeometricCapacity.lean`) alongside the qualitative (`FiberSplit`) and information-theoretic (`KL`/`DV`) pillars, building on the verified pure-Python checks of [`NG1` Gate B1](../2026-12-06-narrow-gates/NG1-MASTER-SYNTHESIS.md):
-- `MeanWidthCapacity` intersecting-convex-hull submodularity (`0/150` 2D & `0/150` 3D violations) vs. explicit disjoint-hull submodularity break (`+1.591549`);
-- `W₁`-agree distance separation (`0.5 / 1.1667 / 2.5` at equal `TV = 0.5`) complementing trace-norm DPI;
-- `CAT(0)` Bruhat–Tits CN-inequality (`0/200` violations on $\mathbb{R}^3 / \mathbb{H}^2$ vs. `+8.629332` spherical $S^2$ counter-witness) and exact $\mathbb{Z}$ exterior CAR (`29/29` pairs).
+1. **Continuous Quantum Foundations ([`QuantumDeepFoundations`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean), `CFP7` `#124`):** [`quantum-deep-foundations-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/quantum-deep-foundations-verification.json) (`status: passed`, `104` theorems / `36` defs / `7` types, `54/54` contracts) formalizes measure-theoretic continuous PBR (`μ₀ ⟂ₘ μ₁ ⇒ klDiv μ₀ μ₁ = ⊤` vs. `n=1` `1/2` overlap wall), `d ≥ 3` complex reconstruction vs. `Y⊗Y` `FiberSplit`, and coupled spatial CSL / microcausality nets on `ℓ²(ℕ, ℂ)`.
+2. **Cross-Pillar Unified Spine ([`Tier1UnifiedSpine`](../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/Tier1UnifiedSpine.lean), `UNIFY1` `#128`, `HC-TRAIN-85`):** [`tier1-unified-spine-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/tier1-unified-spine/tier1-unified-spine-verification.json) (`status: passed`, `utc: 20261206T152301.768445Z`, `21` theorems / `11` defs / `10` types / `17` contracts, `23/23` tampers) seats all 5 Tier-1 pillars under `tier1_unified_master_synthesis` with zero `UniversalKernel` imports, alongside the bilingual [`TIER1-UNIFIED-MASTER-MAP.md`](../2026-12-06-tier1-unified-architecture/TIER1-UNIFIED-MASTER-MAP.md).
+3. **Rule-9 Mother-Law Net Subtraction (`UFOLD1` `HC-TRAIN-82` Fulfilled):** [`tier1_rewire_plan.py`](../../experiments/external-review-kit/tier1_rewire_plan.py) now verifies **`TIER1_REWIRE_FULFILLED` (`0` remaining callers)** across all `7` downstream packages (`11` `.lean` import lines migrated onto `ObservationalChannels.ObservationalFidelity` & `ProbabilityCore.FiniteProbKrylov`) and `consequence-duality/` duplicate defs folded, clearing all `19` zero-decl compatibility shells for atomic M5 retirement.
 
 ---
 
@@ -55,7 +59,7 @@ As scheduled in [the 6 December frontier directive](../../sources/15-codex-theor
 
 1. **No complexity separation proved (`Rule 2`):** `CrossScaleUnification` explicitly disclaims `P ≠ NP`, `P ≠ BQP`, `P ⊄ NC^1`, the KRW conjecture, and any complexity gap between `KW_{f ⋄ g}` and `KW_f ⊛ KW_g` ([`CrossScaleUnification.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification.lean#L39-L41)).
 2. **Non-window bypass:** `non_window_jump_bypasses_1d_gap` proves that global/non-window jump algorithms bypass 1D `HasOverlapGap` obstructions cleanly; window blindness never forbids non-local solvers.
-3. **Rule-9 Tier-1 Subtraction Handoff (Slot 5):** [`tier1_rewire_plan.py`](../../experiments/external-review-kit/tier1_rewire_plan.py) stages the deterministic rewire of `EndogenousDiscovery/DistributionalWall.lean` (plus `6` sibling packages) off the `FiniteProbKrylov` / `ObservationalFidelity` compatibility shells once Slots 1–4 clear.
+3. **Rule-9 Mother-Law Net Subtraction Status (`UFOLD1` Fulfilled -> `UFOLD2` / `M5`):** `EndogenousDiscovery/DistributionalWall.lean` and all `6` sibling packages are verified off the retired compatibility shells (`0` legacy callers remaining; [`tier1_rewire_plan.py`](../../experiments/external-review-kit/tier1_rewire_plan.py) `5/5` tests green).
 
 ---
 

@@ -1,6 +1,6 @@
 import Becoming.Kernel.Modal
 import Becoming.CausalAbstraction
-import ObservationalFidelity
+import ObservationalChannels.ObservationalFidelity
 import ProbabilityClosure.CausalCore
 import Mathlib.Tactic
 

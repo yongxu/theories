@@ -21,7 +21,157 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .cgg_reference import TimeAtom, TimeSupport
+class TimeAtom(str, Enum):
+    """Four classical temporal support atoms (`道`, `已`, `今`, `未`)."""
+
+    DAO = "dao"
+    JI = "ji"
+    JIN = "jin"
+    WEI = "wei"
+
+    def bit(self) -> int:
+        return {
+            TimeAtom.DAO: 1,
+            TimeAtom.JI: 2,
+            TimeAtom.JIN: 4,
+            TimeAtom.WEI: 8,
+        }[self]
+
+    def as_zh(self) -> str:
+        return {
+            TimeAtom.DAO: "道",
+            TimeAtom.JI: "已",
+            TimeAtom.JIN: "今",
+            TimeAtom.WEI: "未",
+        }[self]
+
+    def as_math(self) -> str:
+        return {
+            TimeAtom.DAO: "Dao",
+            TimeAtom.JI: "Ji",
+            TimeAtom.JIN: "Jin",
+            TimeAtom.WEI: "Wei",
+        }[self]
+
+    def as_ascii(self) -> str:
+        return self.value
+
+    @staticmethod
+    def parse(s: str) -> TimeAtom | None:
+        return {
+            "dao": TimeAtom.DAO, "Dao": TimeAtom.DAO, "道": TimeAtom.DAO,
+            "ji": TimeAtom.JI, "Ji": TimeAtom.JI, "已": TimeAtom.JI,
+            "jin": TimeAtom.JIN, "Jin": TimeAtom.JIN, "今": TimeAtom.JIN,
+            "wei": TimeAtom.WEI, "Wei": TimeAtom.WEI, "未": TimeAtom.WEI,
+        }.get(s)
+
+
+@dataclass(frozen=True, slots=True)
+class TimeSupport:
+    """Bitmask lattice over `TimeAtom` capturing `V4` temporal difference subgroups."""
+
+    mask: int = 0
+
+    @staticmethod
+    def empty() -> TimeSupport:
+        return TimeSupport(0)
+
+    @staticmethod
+    def singleton(atom: TimeAtom) -> TimeSupport:
+        return TimeSupport(atom.bit())
+
+    def join(self, other: TimeSupport) -> TimeSupport:
+        return TimeSupport(self.mask | other.mask)
+
+    def contains(self, atom: TimeAtom) -> bool:
+        return (self.mask & atom.bit()) != 0
+
+    def has_dao(self) -> bool:
+        return (self.mask & 1) != 0
+
+    def has_ji(self) -> bool:
+        return (self.mask & 2) != 0
+
+    def has_jin(self) -> bool:
+        return (self.mask & 4) != 0
+
+    def has_wei(self) -> bool:
+        return (self.mask & 8) != 0
+
+    def has_empirical_past_or_present(self) -> bool:
+        return (self.has_ji() or self.has_jin()) and not self.has_dao()
+
+    def is_pure_dao_target(self) -> bool:
+        return self.has_dao() and not self.has_ji()
+
+    def fw1_past_to_eternal_mix(self) -> bool:
+        return self.has_dao() and (self.has_ji() or self.has_jin())
+
+    def split_required(self) -> bool:
+        return self.mask.bit_count() >= 2
+
+    def atoms(self) -> list[str]:
+        return [a.value for a in (TimeAtom.DAO, TimeAtom.JI, TimeAtom.JIN, TimeAtom.WEI) if self.contains(a)]
+
+    def diff_subgroup_str(self) -> str:
+        if self.mask.bit_count() <= 1:
+            return "trivial"
+        if self.mask in (0b0011, 0b1100):
+            return "dao_ji"
+        if self.mask in (0b1001, 0b0110):
+            return "dao_wei"
+        if self.mask in (0b0101, 0b1010):
+            return "dao_jin"
+        return "full_v4"
+
+    def status_str(self) -> str:
+        if self.mask == 0:
+            return "unmarked"
+        if self.mask.bit_count() == 1:
+            return "pure"
+        return {
+            "dao_ji": "mixed_past_collapsed",
+            "dao_wei": "mixed_future_collapsed",
+            "dao_jin": "mixed_parity_only",
+        }.get(self.diff_subgroup_str(), "mixed_full_v4_collapse")
+
+    def preserved_bits(self) -> int:
+        dg = self.diff_subgroup_str()
+        if dg == "trivial":
+            return 2
+        if dg == "full_v4":
+            return 0
+        return 1
+
+    def derivable_queries(self) -> list[str]:
+        return {
+            "trivial": ["yin_past", "guo_future", "parity_yin_xor_guo"],
+            "dao_ji": ["guo_future"],
+            "dao_wei": ["yin_past"],
+            "dao_jin": ["parity_yin_xor_guo"],
+            "full_v4": [],
+        }[self.diff_subgroup_str()]
+
+    def lost_queries(self) -> list[str]:
+        return {
+            "trivial": [],
+            "dao_ji": ["yin_past", "parity_yin_xor_guo"],
+            "dao_wei": ["guo_future", "parity_yin_xor_guo"],
+            "dao_jin": ["yin_past", "guo_future"],
+            "full_v4": ["yin_past", "guo_future", "parity_yin_xor_guo"],
+        }[self.diff_subgroup_str()]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "atoms": self.atoms(),
+            "diff_subgroup": self.diff_subgroup_str(),
+            "status": self.status_str(),
+            "preserved_bits": self.preserved_bits(),
+            "derivable_queries": self.derivable_queries(),
+            "lost_queries": self.lost_queries(),
+            "fw1_past_to_eternal_mix": self.fw1_past_to_eternal_mix(),
+            "split_required": self.split_required(),
+        }
 
 _REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 _LEXICON_SPEC_PATH: Path = _REPO_ROOT / "spec" / "daoli_lexicon.json"

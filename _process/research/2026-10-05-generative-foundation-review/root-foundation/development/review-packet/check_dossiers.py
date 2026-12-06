@@ -33,6 +33,8 @@ TOKEN = re.compile(r'`([^`\s]+)`')
 BLOCK_DIRS = LEAN_DIRS + [ROOT / 'experiments/integrated-correction/general-framework/generative-basis/lean/deeper',
                           OUR.parent / 'review-scripts']
 DECL = r'(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|example)\s'
+# Operational JSON/doc status tokens cited verbatim in COLD-READ-2026-12-05.md & HUMAN-COLD-READ-GUIDE*.md
+NON_LEAN_TOKENS = frozenset({'lean_anchors', 'live_metrics.runtime_metrics', 'awaiting_human_run'})
 
 
 def units():
@@ -163,7 +165,7 @@ def main(paths):
             t = m.group(1).strip('.,;:()')
             if not ('«' in t or re.fullmatch(r'[A-Za-z][\w\']*(\.[\w\'«»]+)+', t) or re.fullmatch(r'[a-z]+(_[a-z0-9]+)+', t)):
                 continue
-            if '/' in t or t.endswith(('.md', '.lean', '.py', '.json', '.tsv', '.xlsx')):
+            if '/' in t or t in NON_LEAN_TOKENS or t.endswith(('.md', '.lean', '.py', '.json', '.tsv', '.xlsx', '.mjs')):
                 continue
             last = t.split('.')[-1]
             if t not in decls and last not in decls:

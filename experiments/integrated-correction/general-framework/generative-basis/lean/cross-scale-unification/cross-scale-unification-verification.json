@@ -6,19 +6,19 @@
   ],
   "bridge_module": "CrossScaleUnification",
   "checker_files": {
-    "check_cross_scale_unification.py": "bbd925efe05aaa19f222f51c80498662e7e7f25eb87df9e0e3145b056c411b9e",
-    "test_cross_scale_unification_tampers.py": "a6a925aff21be85036f0d4eede5adb7a5f4e044c797c0eeedd6c642c0c4a150f"
+    "check_cross_scale_unification.py": "bc21414f5613df68c704b1fa8574811bed14037c390a9c3b04b22f51e89408b3",
+    "test_cross_scale_unification_tampers.py": "d719bec447637a4fd6861fd715e73d3b36b4247d67477660b501334174fd5f30"
   },
   "counts": {
-    "def": 8,
-    "theorem": 57,
-    "type": 1
+    "def": 47,
+    "theorem": 112,
+    "type": 3
   },
   "frozen": {
     "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "c27c0c8a30f4e9173e30f63c68eee183baf90b80",
-    "main": "f1c7ae6d6f54da4ab72c6b33e5244cb55bc55977",
+    "head": "4b58b5c25ff756bdc89f7d11ccb0f818888b0809",
+    "main": "0ef4680e2825716bd9e56ae1a3eef6f3c1438387",
     "paths": [
       "becoming/GenerativeCore.lean",
       "GenerativeCore.lean",
@@ -52,10 +52,12 @@
         "CrossScaleUnification.WindowOrder",
         "CrossScaleUnification.SplitDivergence",
         "CrossScaleUnification.MeasureLedger",
-        "CrossScaleUnification.TwoLayerObstruction"
+        "CrossScaleUnification.TwoLayerObstruction",
+        "CrossScaleUnification.ExteriorCAR",
+        "CrossScaleUnification.GeometricCapacity"
       ],
       "other_constants": {},
-      "sha256": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
+      "sha256": "9a4ff53e301d763ea3f4a7f87f32e02fbea5aea405a009ac8f29c0024f03a498",
       "union_axioms": [
         "Quot.sound"
       ]
@@ -371,6 +373,1200 @@
         }
       },
       "sha256": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CrossScaleUnification.ExteriorCAR": {
+      "authored": {
+        "CrossScaleUnification.ExteriorCARLaw": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "CrossScaleUnification.FockBasis": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "CrossScaleUnification.FockState": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.annihOp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign_add_not_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.applySign_not_add_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.applySign_xor_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.applySign_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.bool_xor_not_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.bool_xor_not_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.carDelta": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.car_DD_anticomm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DD_gt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DD_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DL_anticomm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DL_ne_gt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DL_ne_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_DL_same": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_LL_anticomm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_LL_gt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.car_LL_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.createOp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.exterior_car_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.finExtVal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.getBit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.getBit_setBit_same": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_add_left_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_add_right_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_add_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_neg_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_subNatNat_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.int_zero_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.natBeqFalseOfNe": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.natBeqSelf": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.nat_sub_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.nat_sub_succ_succ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.nat_zero_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.parityBelow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_flip_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.parityBelow_setBit_of_gt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.parityBelow_setBit_same": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.setBit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.setBit_getBit": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.setBit_same": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.unsignedCreateOp": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.unsigned_create_breaks_anticomm": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 9,
+      "authored_theorem_count": 38,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "CrossScaleUnification.car_LL_anticomm",
+        "CrossScaleUnification.car_DD_anticomm",
+        "CrossScaleUnification.car_DL_anticomm",
+        "CrossScaleUnification.unsigned_create_breaks_anticomm",
+        "CrossScaleUnification.exterior_car_holds"
+      ],
+      "file": "CrossScaleUnification/ExteriorCAR.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init"
+      ],
+      "other_constants": {
+        "CrossScaleUnification.ExteriorCARLaw.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.ddZero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.dlDelta": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.llZero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "CrossScaleUnification.ExteriorCARLaw.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis._sizeOf_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis._sizeOf_inst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.below": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.brecOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.brecOn.eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.FockBasis.brecOn.go": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.cons": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "CrossScaleUnification.FockBasis.cons.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.cons.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.ctorElim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.ctorElimType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.nil": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "CrossScaleUnification.FockBasis.nil.elim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.noConfusion": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.noConfusionType": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.FockBasis.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "CrossScaleUnification.FockBasis.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.annihOp.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign_add_not_zero.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign_not_add_zero.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign_xor_self.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.applySign_zero.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.bool_xor_not_left.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.bool_xor_not_right.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.createOp.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.finExtVal.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit.match_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_ne._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_ne.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_ne.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_same._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_same.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.getBit_setBit_same.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.int_add_left_neg.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.int_add_right_neg.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.int_add_zero.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.int_neg_neg.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.int_zero_add.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.natBeqFalseOfNe._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.natBeqFalseOfNe.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.natBeqSelf._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.natBeqSelf.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_sub_self._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_sub_self.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_sub_succ_succ._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_sub_succ_succ.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_zero_add._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.nat_zero_add.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_flip_of_lt._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_flip_of_lt.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_flip_of_lt.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_of_gt._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_of_gt.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_of_gt.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_same._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_same.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.parityBelow_setBit_same.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit._sunfold": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit._unsafe_rec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit.match_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_comm._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_comm.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_comm.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_getBit._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_getBit.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_getBit.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_getBit.match_1_5": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_same._f": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_same.match_1_1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.setBit_same.match_1_3": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "sha256": "80e2f0e25f928d5e931e15625d9d77129da1069c37126ed8ef0003e081aa6cbb",
+      "union_axioms": []
+    },
+    "CrossScaleUnification.GeometricCapacity": {
+      "authored": {
+        "CrossScaleUnification.InConvexHull": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.abel_summation_fin": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.cdfAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.dirWidth": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.dirWidth_intersecting_hull_submodular": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjHullA": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjHullB": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjPtA0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjPtA1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjPtB0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjPtB1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.dotProd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.euclidean_cat0_cn_identity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.geomDirs": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.geomE0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.geomE1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.geometric_capacity_not_entails_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.inConvexHull_dot_bounds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.inConvexHull_nonempty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.lip1_expectation_diff_le_w1PathDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.meanWidth": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.meanWidth_disjoint_hull_breaks_submodularity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.meanWidth_intersecting_hull_submodular": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathP0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.pathQFar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.pathQNear": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.sphereDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.spherePtM": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.spherePtX": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.spherePtY": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.spherePtZ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.sphere_s2_breaks_cat0_cn_inequality": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.sqDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1DualWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1DualWitness_lip1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1DualWitness_step": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1JumpAfter": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1NearBool": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1NearBool_iff_le_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1Pair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1PathDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1PathDist_attained_by_lip1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1Prefix": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1StayNear": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.w1_prefix_monitor_cannot_certify_tail": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1_separates_equal_tv_and_baseDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.w1_tv_window_split_coarsens_to_kl_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 30,
+      "authored_theorem_count": 17,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CrossScaleUnification.dirWidth_intersecting_hull_submodular",
+        "CrossScaleUnification.meanWidth_intersecting_hull_submodular",
+        "CrossScaleUnification.meanWidth_disjoint_hull_breaks_submodularity",
+        "CrossScaleUnification.lip1_expectation_diff_le_w1PathDist",
+        "CrossScaleUnification.w1PathDist_attained_by_lip1",
+        "CrossScaleUnification.w1_separates_equal_tv_and_baseDist",
+        "CrossScaleUnification.euclidean_cat0_cn_identity",
+        "CrossScaleUnification.sphere_s2_breaks_cat0_cn_inequality",
+        "CrossScaleUnification.w1_tv_window_split_coarsens_to_kl_witness",
+        "CrossScaleUnification.w1_prefix_monitor_cannot_certify_tail",
+        "CrossScaleUnification.geometric_capacity_not_entails_target"
+      ],
+      "file": "CrossScaleUnification/GeometricCapacity.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CrossScaleUnification.ExteriorCAR",
+        "CrossScaleUnification.SplitDivergence",
+        "CrossScaleUnification.MeasureLedger",
+        "CrossScaleUnification.TwoLayerObstruction",
+        "ProbabilityCore.FiniteProbKrylov",
+        "OperationalSpace.SimplexBase",
+        "Becoming.FinitePrefixFirewall",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "CrossScaleUnification.abel_summation_fin._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.abel_summation_fin.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.disjHullA.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjHullB.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjPtA0.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjPtA1.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjPtB0._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjPtB0.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.disjPtB1.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.geomDirs.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.geomE0.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.geomE1.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathP0._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathP0._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathP0._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathP0.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQFar._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQFar._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQFar.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQNear._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQNear._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.pathQNear.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.spherePtM.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.spherePtX.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.spherePtY.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.spherePtZ.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "ea61df6ea8e76fa44e012829ba1d85c7ce90d6b759d24ed14045e231ffe87132",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -753,20 +1949,24 @@
   "package": "CrossScaleUnification",
   "python_optimize": true,
   "row": "GU0",
-  "scope": "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A, grand-unification bridge over landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, QuantumShallowAdvantage #112, InfiniteDimOperational #115, OverlapGapGluing #116, PolyTimeOversight #121, ProbabilityCore, Becoming.Kernel.Modal): strong composition KW_f ⊛ KW_g = KW_{f ⋄ g} strengthened by KW_f pulled back along evalBlocks g; SC2 gap splits FiberRel g; conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) across full theta in (0, +inf] (tendsto_dv_conditioning_atTop, conditioning_axis_full_bridge, min_entropy_bound_via_conditioning) lifted upward to arbitrary [MeasurableSpace] with zero StandardBorelSpace (MeasureLedger: measure_kl_supported_chain_rule, measure_markovKernel_dpi_blindness, finite_conditioning_from_measure); WindowOrder unifying KRW1 SC2, BGK1 light cone, WG1 lag window, PTO1 QTree path window, and RG2 bilateral Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; and honest TwoLayerObstruction (0D bounded-window evolution -> 1D overlap-gap trap vs global gaussianJumpSolver escape, plus 1D parity gluing holonomy). Not proved here (Rule 2): P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, or empirical premise satisfaction.",
+  "scope": "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A + Row CS3 Third Mother Pillar, grand-unification bridge over landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, QuantumShallowAdvantage #112, InfiniteDimOperational #115, OverlapGapGluing #116, PolyTimeOversight #121, ProbabilityCore, OperationalSpace, Becoming.Kernel.Modal, Becoming.FinitePrefixFirewall): strong composition KW_f ⊛ KW_g = KW_{f ⋄ g} strengthened by KW_f pulled back along evalBlocks g; SC2 gap splits FiberRel g; conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) across full theta in (0, +inf] (tendsto_dv_conditioning_atTop, conditioning_axis_full_bridge, min_entropy_bound_via_conditioning) lifted upward to arbitrary [MeasurableSpace] with zero StandardBorelSpace (MeasureLedger: measure_kl_supported_chain_rule, measure_markovKernel_dpi_blindness, finite_conditioning_from_measure); WindowOrder unifying KRW1 SC2, BGK1 light cone, WG1 lag window, PTO1 QTree path window, and RG2 bilateral Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; honest TwoLayerObstruction (0D bounded-window evolution -> 1D overlap-gap trap vs global gaussianJumpSolver escape, plus 1D parity gluing holonomy); and Third Mother Pillar CS3 (strictly 0-axiom Init-only ExteriorCAR {L_i,L_j}=0, {D_i,D_j}=0, {D_j,L_i}=delta_ij I + unsigned Rule-2 break; GeometricCapacity finite-suite meanWidth intersecting-hull submodularity with disjoint break, W_1 path duality with dual attainment and equal-TV separation, CAT(0) CN identity vs S^2 positive-curvature break, cross-pillar w1_tv_window_split_coarsens_to_kl_witness, and Two Proved Non-Entailments w1_prefix_monitor_cannot_certify_tail / geometric_capacity_not_entails_target). Not proved here (Rule 2): complexity-class separations (P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture; out of scope), unbounded submodularity without convex-hull overlap, or empirical premise satisfaction.",
   "source_paths": {
     "CrossScaleUnification": "cross-scale-unification/CrossScaleUnification.lean",
     "CrossScaleUnification.CompositionAsRenormalization": "cross-scale-unification/CrossScaleUnification/CompositionAsRenormalization.lean",
     "CrossScaleUnification.ConditioningLedger": "cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean",
+    "CrossScaleUnification.ExteriorCAR": "cross-scale-unification/CrossScaleUnification/ExteriorCAR.lean",
+    "CrossScaleUnification.GeometricCapacity": "cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean",
     "CrossScaleUnification.MeasureLedger": "cross-scale-unification/CrossScaleUnification/MeasureLedger.lean",
     "CrossScaleUnification.SplitDivergence": "cross-scale-unification/CrossScaleUnification/SplitDivergence.lean",
     "CrossScaleUnification.TwoLayerObstruction": "cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean",
     "CrossScaleUnification.WindowOrder": "cross-scale-unification/CrossScaleUnification/WindowOrder.lean"
   },
   "source_sha256": {
-    "CrossScaleUnification": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
+    "CrossScaleUnification": "9a4ff53e301d763ea3f4a7f87f32e02fbea5aea405a009ac8f29c0024f03a498",
     "CrossScaleUnification.CompositionAsRenormalization": "f9321b90e462de185381adb678b1d34020096336cac0fc6b6fd12599cc2ab220",
     "CrossScaleUnification.ConditioningLedger": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+    "CrossScaleUnification.ExteriorCAR": "80e2f0e25f928d5e931e15625d9d77129da1069c37126ed8ef0003e081aa6cbb",
+    "CrossScaleUnification.GeometricCapacity": "ea61df6ea8e76fa44e012829ba1d85c7ce90d6b759d24ed14045e231ffe87132",
     "CrossScaleUnification.MeasureLedger": "6ac218d264cc750a0fdb781f16aa496c93a55d6c78e549074f04d76613ff8221",
     "CrossScaleUnification.SplitDivergence": "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747",
     "CrossScaleUnification.TwoLayerObstruction": "9c64f2173e494da455e25313c0740a7722bc3dde491be340b7701384beebed61",
@@ -787,6 +1987,7 @@
     "forbidden_imports": "passed",
     "lexical_injection": "passed",
     "light_cone_exact_bypass": "passed",
+    "mean_width_disjoint_bypass": "passed",
     "missing_or_renamed_tamper_receipt": "passed",
     "positive_control": "passed",
     "source_hygiene": "passed",
@@ -794,8 +1995,12 @@
     "strong_equals_composed_bypass": "passed",
     "unreferenced_axiom_leak": "passed",
     "unused_kernel_premise": "passed",
-    "unused_variable_warning": "passed"
+    "unused_variable_warning": "passed",
+    "zero_axiom_propext_leak": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T072425.151570Z"
+  "utc": "20261206T122655.482441Z",
+  "zero_axiom_modules": [
+    "CrossScaleUnification.ExteriorCAR"
+  ]
 }

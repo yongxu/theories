@@ -49,7 +49,7 @@
     },
     {
       "id": "cgg5_reverify",
-      "path": "experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json",
+      "path": "daoli/unified_cgg4_reverification.json",
       "sha256": "761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7"
     },
     {

@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "id": "interconnected-becoming-and-phase-transitions",
+  "title": {
+    "en": "Interconnected becoming, three-way causal dependence partition, and real-valued phase transitions"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "InterconnectedBecoming formalizes the distinction between living mutual dance, static freeze, and extractive collapse, proves an exhaustive three-way causal dependence partition with non-self boundary widening, and establishes real-valued horizon-discount and monoculture phase transitions across 2 modules (38 authored theorems)."
+  },
+  "laws": [
+    {
+      "en": "Zero-axiom interconnected becoming core (InterconnectedBecomingCore, Init+Becoming 0-ax): separates living dance from stasis and collapse (collapse_stasis_dance_three_way_separation), proves coupled cooperation sustains joint viability and open futures while extraction destroys its own support and non-self boundary widening eliminates blindspots (coupled_cooperation_preserves_joint_viability_and_open_future, coupled_extractive_destroys_own_viability_and_open_future, non_self_boundary_relativity_and_whole_collapse, cognitive_boundary_covers_feeders_and_refutes_blindspot, diverse_dance_survives_arbitrary_env_shifts), partitions causal dependence exhaustively across coupled, uncoupled, and retired feeders while preserving both firewalls and the exact boundary-invariance seat of shengsheng (causal_dependence_three_way_exhaustive_partition, regime4_finite_uncoupling_never_certifies_irrelevance, exact_seat_of_shengsheng_boundary_invariance, interconnected_becoming_complete_picture_master_theorem).",
+      "declarations": [
+        "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
+        "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
+        "InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future",
+        "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
+        "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
+        "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+        "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
+        "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
+        "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem"
+      ]
+    },
+    {
+      "en": "Real-valued interconnected phase transitions (InterconnectedBecomingPhaseTransitions, Std-3): derives closed-form coupled orbits showing extraction produces initial gains followed by delayed collapse, characterizes monoculture collapse vs. diverse-dance headroom and horizon-discount phase thresholds, and proves continuous downstream laws remain independent of evaluative orientation (coupled_extraction_initial_gain_then_delayed_ego_collapse, coupled_extraction_vs_cooperation_dichotomy, monoculture_vs_diverse_dance_phase_transition, horizon_discount_phase_boundary_iff, continuous_downstream_firewall_not_entails, interconnected_becoming_phase_transitions_master_synthesis).",
+      "declarations": [
+        "InterconnectedBecomingDynamics.coupled_extraction_initial_gain_then_delayed_ego_collapse",
+        "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy",
+        "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition",
+        "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff",
+        "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails",
+        "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 InterconnectedBecoming package: 38 authored theorems (28 zero-axiom core theorems in InterconnectedBecomingCore and 10 Mathlib theorems in InterconnectedBecomingPhaseTransitions)."
+    },
+    {
+      "en": "Delayed collapse and horizon-discount dichotomies hold under explicit coupled feedback, extraction, and renewal-rate parameters."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Interconnected causal invariants and boundary invariance never entail normative concern without an independent orientation premise.",
+      "witness": "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite prefixes of uncoupled observation never certify permanent causal irrelevance (regime4_finite_uncoupling_never_certifies_irrelevance).",
+      "witness": "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Recognizing which ecological, social, or multi-agent feeders belong to a real system's causal boundary is an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+      "detail": {
+        "en": "frozen_monoculture_fails_dance_and_crashes_on_shift and decoupled_extractive_firewall_witness show frozen monocultures failing shifts and finite uncoupling hiding downstream depletion."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+      "detail": {
+        "en": "coupled_extraction_initial_gain_then_delayed_ego_collapse exhibits short-run ego gains converting into delayed self-collapse."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in interconnected-becoming-verification.json (status: passed, python_optimize: true, tampers_checked: true): 2 modules, 38 authored theorems (28 zero-axiom Core + 10 Mathlib PhaseTransitions)."
+  },
+  "correspondence": {
+    "en": "Formalizes how mutual interdependence splits into living diversity, static monoculture, or delayed self-depleting extraction inside one causal unfolding."
+  },
+  "next_delta": {
+    "en": "Connect the three-way causal dependence partition to dynamic empirical causal-discovery probes."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+  "aliases": [
+    "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem",
+    "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+    "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy",
+    "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in exact_seat_of_shengsheng_boundary_invariance and continuous_downstream_firewall_not_entails."
+      }
+    },
+    {
+      "id": "immanent-causal-chain-and-pass-through",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Shares one-unfolding coinductive viability and cross-boundary pass-through structure."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+      "role": "proof",
+      "declarations": [
+        "InterconnectedBecoming.collapse_stasis_dance_three_way_separation",
+        "InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future",
+        "InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future",
+        "InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse",
+        "InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot",
+        "InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts",
+        "InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition",
+        "InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance",
+        "InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance",
+        "InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem"
+      ],
+      "sha256": "746094b5e7a88586c3b31b803961a6dc3a87e7119bd8c31b388d78a20e347b12"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+      "role": "proof",
+      "declarations": [
+        "InterconnectedBecomingDynamics.coupled_extraction_initial_gain_then_delayed_ego_collapse",
+        "InterconnectedBecomingDynamics.coupled_extraction_vs_cooperation_dichotomy",
+        "InterconnectedBecomingDynamics.monoculture_vs_diverse_dance_phase_transition",
+        "InterconnectedBecomingDynamics.horizon_discount_phase_boundary_iff",
+        "InterconnectedBecomingDynamics.continuous_downstream_firewall_not_entails",
+        "InterconnectedBecomingDynamics.interconnected_becoming_phase_transitions_master_synthesis"
+      ],
+      "sha256": "3ea7f47939dbe9136f4594f2f13c093eed23ad8a8509aa7abbda679d9b4f4930"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "01b8fced128efd4967dcdc6b4328bce69c67b8a5a7aa0dd12a13c2917159b807"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/check_interconnected_becoming.py",
+      "role": "integration",
+      "sha256": "5af954c0f11d72a69bae48e60970c9cf0ce9b85f8a758d126a6807fb019b74ba"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/test_interconnected_becoming_tampers.py",
+      "role": "provenance",
+      "sha256": "84f7b7c7ae4dda82a1f645922b2da275a1c8dda50662345e6e6e335fa8ef197c"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+      "sha256_pointer": "/modules/InterconnectedBecomingCore/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/interconnected-becoming-verification.json",
+      "sha256_pointer": "/modules/InterconnectedBecomingPhaseTransitions/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified InterconnectedBecoming package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

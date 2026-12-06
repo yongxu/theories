@@ -230,20 +230,55 @@ def _scan_shell_metadata(lean_root: Path, spec: ShellSpec) -> dict[str, Any]:
     }
 
 
-def _scan_import_callers(lean_root: Path, spec: ShellSpec) -> list[dict[str, Any]]:
-    pattern = re.compile(rf"^(\s*import\s+){re.escape(spec.shell_module)}(\s*)$")
+def _strip_comments_keep_lines(text: str) -> str:
+    """Remove block and line comments for accurate import/namespace scanning."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    depth = 0
+    while i < n:
+        if depth == 0 and text.startswith("/-", i):
+            depth = 1
+            i += 2
+            continue
+        if depth > 0:
+            if text.startswith("/-", i):
+                depth += 1
+                i += 2
+            elif text.startswith("-/", i):
+                depth -= 1
+                i += 2
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if text.startswith("--", i):
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        out.append(text[i])
+        i += 1
+    return "".join(out)
+
+
+def _scan_import_callers(lean_root: Path, spec: ShellSpec) -> tuple[list[dict[str, Any]], str]:
+    pattern = re.compile(rf"^(\s*import\s+){re.escape(spec.shell_module)}(\s*(?:--.*)?)$")
     hits: list[dict[str, Any]] = []
 
     for lean_file in sorted(lean_root.rglob("*.lean")):
         if ".lake" in lean_file.parts:
             continue
         rel = lean_file.relative_to(lean_root).as_posix()
-        lines = lean_file.read_text(encoding="utf-8").splitlines(keepends=True)
-        for lineno, raw_line in enumerate(lines, 1):
-            stripped_nl = raw_line.rstrip("\r\n")
+        orig_text = lean_file.read_text(encoding="utf-8")
+        lines = orig_text.splitlines(keepends=True)
+        stripped_lines = _strip_comments_keep_lines(orig_text).splitlines()
+        for lineno, stripped_nl in enumerate(stripped_lines, 1):
             m = pattern.match(stripped_nl)
             if m:
-                newline = raw_line[len(stripped_nl) :]
+                raw_line = lines[lineno - 1]
+                raw_no_nl = raw_line.rstrip("\r\n")
+                newline = raw_line[len(raw_no_nl) :]
                 replacement = f"{m.group(1)}{spec.canonical_import}{m.group(2)}{newline}"
                 hits.append(
                     {
@@ -251,28 +286,45 @@ def _scan_import_callers(lean_root: Path, spec: ShellSpec) -> list[dict[str, Any
                         "lean_rel_path": rel,
                         "repo_rel_path": (LEAN_REL_ROOT / rel).as_posix(),
                         "line": lineno,
-                        "old_line": stripped_nl,
+                        "old_line": raw_no_nl,
                         "new_line": replacement.rstrip("\r\n"),
                     }
                 )
 
     found_files = tuple(sorted(h["lean_rel_path"] for h in hits))
     expected_files = tuple(sorted(spec.expected_import_files))
-    if found_files != expected_files:
-        raise RuntimeError(
-            f"Caller mismatch for {spec.shell_module}: found={found_files}, expected={expected_files}"
-        )
+    if found_files == expected_files:
+        found_pkgs = tuple(sorted({h["package"] for h in hits}))
+        expected_pkgs = tuple(sorted(spec.expected_caller_packages))
+        if found_pkgs != expected_pkgs:
+            raise RuntimeError(
+                f"Package mismatch for {spec.shell_module}: found={found_pkgs}, expected={expected_pkgs}"
+            )
+        return hits, "pending_rewire"
 
-    found_pkgs = tuple(sorted({h["package"] for h in hits}))
-    expected_pkgs = tuple(sorted(spec.expected_caller_packages))
-    if found_pkgs != expected_pkgs:
-        raise RuntimeError(
-            f"Package mismatch for {spec.shell_module}: found={found_pkgs}, expected={expected_pkgs}"
-        )
-    return hits
+    if found_files == ():
+        canonical_pat = re.compile(rf"^\s*import\s+{re.escape(spec.canonical_import)}(?:\s|$)")
+        missing_canonical: list[str] = []
+        for rel in expected_files:
+            fp = lean_root / rel
+            if not fp.is_file():
+                missing_canonical.append(f"{rel} (missing)")
+                continue
+            stripped_lines = _strip_comments_keep_lines(fp.read_text(encoding="utf-8")).splitlines()
+            if not any(canonical_pat.match(ln) for ln in stripped_lines):
+                missing_canonical.append(rel)
+        if missing_canonical:
+            raise RuntimeError(
+                f"Zero legacy imports for {spec.shell_module}, but canonical import `{spec.canonical_import}` missing in: {missing_canonical}"
+            )
+        return [], "fulfilled_zero_remaining_callers"
+
+    raise RuntimeError(
+        f"Partial/unexpected caller state for {spec.shell_module}: found={found_files}, expected={expected_files}"
+    )
 
 
-def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any], state: str) -> dict[str, Any]:
     shell_names = {s.shell_module for s in SHELL_SPECS}
     manifest_shells: list[dict[str, Any]] = []
     for mod in manifest.get("modules", []):
@@ -293,13 +345,23 @@ def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any]) -> dic
 
     checker_updates: list[dict[str, Any]] = []
     # Check exact known secondary coupling in package checkers & tamper suites
-    rules: tuple[tuple[str, str, str, str], ...] = (
+    ed_rule = (
         (
             "endogenous-discovery/check_endogenous_discovery.py",
             '"FiniteProbKrylov"',
             "rewire_required",
             'Update L2_ALLOWED_IMPORTS entry "FiniteProbKrylov" -> "ProbabilityCore.FiniteProbKrylov"',
-        ),
+        )
+        if state == "pending_rewire"
+        else (
+            "endogenous-discovery/check_endogenous_discovery.py",
+            '"ProbabilityCore.FiniteProbKrylov"',
+            "rewire_fulfilled",
+            'L2_ALLOWED_IMPORTS updated to canonical "ProbabilityCore.FiniteProbKrylov" (UFOLD1)',
+        )
+    )
+    rules: tuple[tuple[str, str, str, str], ...] = (
+        ed_rule,
         (
             "crypto-closure/check_crypto_closure.py",
             "observational-fidelity/ObservationalFidelity.lean",
@@ -337,6 +399,11 @@ def _scan_secondary_references(lean_root: Path, manifest: dict[str, Any]) -> dic
             "Prose/SCOPE mention only; namespace ObservationalFidelity preserved identically",
         ),
     )
+
+    if state == "fulfilled_zero_remaining_callers":
+        ed_text = (lean_root / "endogenous-discovery/check_endogenous_discovery.py").read_text(encoding="utf-8")
+        if '"FiniteProbKrylov"' in ed_text:
+            raise RuntimeError('Stale `"FiniteProbKrylov"` allowlist entry still present in check_endogenous_discovery.py')
 
     for rel_py, needle, action, note in rules:
         fp = lean_root / rel_py
@@ -460,27 +527,76 @@ def simulate_rewire_in_tempdir(repo_root: Path, hits: list[dict[str, Any]]) -> d
 
 
 def build_plan(repo_root: Path, run_simulation: bool = True) -> dict[str, Any]:
-    """Build the complete Rule-9 Tier-1 rewire audit and Slot 5 execution plan."""
+    """Build or verify completion of the Rule-9 Tier-1 rewire audit and Slot 7 execution plan."""
     lean_root = repo_root / LEAN_REL_ROOT
     manifest = json.loads((lean_root / "periphery-manifest.json").read_text(encoding="utf-8"))
 
     shells_summary: list[dict[str, Any]] = []
     all_hits: list[dict[str, Any]] = []
+    states: set[str] = set()
     for spec in SHELL_SPECS:
         shells_summary.append(_scan_shell_metadata(lean_root, spec))
-        all_hits.extend(_scan_import_callers(lean_root, spec))
+        hits, spec_state = _scan_import_callers(lean_root, spec)
+        all_hits.extend(hits)
+        states.add(spec_state)
 
-    secondary = _scan_secondary_references(lean_root, manifest)
-    patches = _build_unified_diffs(lean_root, all_hits)
-    simulation = simulate_rewire_in_tempdir(repo_root, all_hits) if run_simulation else None
+    if len(states) != 1:
+        raise RuntimeError(f"Inconsistent shell rewire state across specs: {sorted(states)}")
+    state = next(iter(states))
 
-    caller_packages = sorted({h["package"] for h in all_hits})
-    if len(caller_packages) != 7 or len(all_hits) != 11:
-        raise RuntimeError(
-            f"Unexpected Tier-1 caller inventory: packages={len(caller_packages)}, lines={len(all_hits)}"
+    secondary = _scan_secondary_references(lean_root, manifest, state)
+
+    if state == "pending_rewire":
+        patches = _build_unified_diffs(lean_root, all_hits)
+        simulation = simulate_rewire_in_tempdir(repo_root, all_hits) if run_simulation else None
+        caller_packages = sorted({h["package"] for h in all_hits})
+        if len(caller_packages) != 7 or len(all_hits) != 11:
+            raise RuntimeError(
+                f"Unexpected Tier-1 caller inventory: packages={len(caller_packages)}, lines={len(all_hits)}"
+            )
+        summary_block: dict[str, Any] = {
+            "compat_shells_targeted": len(SHELL_SPECS),
+            "caller_packages_count": len(caller_packages),
+            "caller_packages": caller_packages,
+            "lean_files_to_rewire": len(patches),
+            "import_lines_to_rewire": len(all_hits),
+            "observational_fidelity_packages": list(SHELL_SPECS[0].expected_caller_packages),
+            "observational_fidelity_files": len(SHELL_SPECS[0].expected_import_files),
+            "finite_prob_krylov_packages": list(SHELL_SPECS[1].expected_caller_packages),
+            "finite_prob_krylov_files": len(SHELL_SPECS[1].expected_import_files),
+        }
+    else:
+        patches = []
+        simulation = (
+            {
+                "status": "skipped_already_fulfilled",
+                "simulated_lean_files": 0,
+                "rewired_import_lines": 0,
+                "leftover_legacy_shell_imports": 0,
+                "simulated_checker_allowlist_updated": True,
+                "repo_working_tree_untouched": True,
+            }
+            if run_simulation
+            else None
         )
+        canonical_packages = sorted({p for s in SHELL_SPECS for p in s.expected_caller_packages})
+        canonical_files_count = sum(len(s.expected_import_files) for s in SHELL_SPECS)
+        summary_block = {
+            "compat_shells_targeted": len(SHELL_SPECS),
+            "remaining_caller_packages_count": 0,
+            "remaining_caller_packages": [],
+            "remaining_lean_files": 0,
+            "remaining_import_lines": 0,
+            "canonical_verified_packages_count": len(canonical_packages),
+            "canonical_verified_packages": canonical_packages,
+            "canonical_verified_files": canonical_files_count,
+            "observational_fidelity_remaining_files": 0,
+            "finite_prob_krylov_remaining_files": 0,
+            "observational_fidelity_canonical_files": len(SHELL_SPECS[0].expected_import_files),
+            "finite_prob_krylov_canonical_files": len(SHELL_SPECS[1].expected_import_files),
+        }
 
-    slot5_commands = [
+    slot7_commands = [
         f"PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 BECOMING_LEAN_SLOTS=1 lake +leanprover/lean4:v4.30.0-rc2 build {entry['lake_target']}"
         for entry in SLOT5_PACKAGE_CHECKERS
     ] + [
@@ -492,26 +608,17 @@ def build_plan(repo_root: Path, run_simulation: bool = True) -> dict[str, Any]:
     ]
 
     report: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "task": "EX1-PUB_Rule9_Tier1_Caller_Rewire_Plan",
-        "slot_target": "Slot 5 (post-SS1, post-CFP7, post-CS3, post-BGK2)",
-        "execution_mode": "EXACT_LEAN=0_dry_run_audit_only",
-        "summary": {
-            "compat_shells_targeted": len(SHELL_SPECS),
-            "caller_packages_count": len(caller_packages),
-            "caller_packages": caller_packages,
-            "lean_files_to_rewire": len(patches),
-            "import_lines_to_rewire": len(all_hits),
-            "observational_fidelity_packages": list(SHELL_SPECS[0].expected_caller_packages),
-            "observational_fidelity_files": len(SHELL_SPECS[0].expected_import_files),
-            "finite_prob_krylov_packages": list(SHELL_SPECS[1].expected_caller_packages),
-            "finite_prob_krylov_files": len(SHELL_SPECS[1].expected_import_files),
-        },
+        "status": state,
+        "slot_target": "Slot 7 (UFOLD1)",
+        "execution_mode": "EXACT_LEAN=0_static_audit",
+        "summary": summary_block,
         "shells": shells_summary,
         "import_rewires": all_hits,
         "patches": patches,
         "secondary_references": secondary,
-        "slot5_ordered_verification_commands": slot5_commands,
+        "slot5_ordered_verification_commands": slot7_commands,
         "tempdir_simulation": simulation,
     }
 
@@ -548,14 +655,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     summary = plan["summary"]
-    sys.stdout.write(
-        "TIER1_REWIRE_PLAN_OK "
-        f"shells={summary['compat_shells_targeted']} "
-        f"packages={summary['caller_packages_count']} "
-        f"files={summary['lean_files_to_rewire']} "
-        f"lines={summary['import_lines_to_rewire']} "
-        f"sim_leftover={plan['tempdir_simulation']['leftover_legacy_shell_imports']}\n"
-    )
+    if plan["status"] == "pending_rewire":
+        sys.stdout.write(
+            "TIER1_REWIRE_PLAN_OK "
+            f"shells={summary['compat_shells_targeted']} "
+            f"packages={summary['caller_packages_count']} "
+            f"files={summary['lean_files_to_rewire']} "
+            f"lines={summary['import_lines_to_rewire']} "
+            f"sim_leftover={plan['tempdir_simulation']['leftover_legacy_shell_imports']}\n"
+        )
+    else:
+        sys.stdout.write(
+            "TIER1_REWIRE_FULFILLED "
+            f"shells={summary['compat_shells_targeted']} "
+            f"remaining_packages={summary['remaining_caller_packages_count']} "
+            f"remaining_files={summary['remaining_lean_files']} "
+            f"remaining_lines={summary['remaining_import_lines']} "
+            f"canonical_verified_files={summary['canonical_verified_files']}\n"
+        )
     return 0
 
 

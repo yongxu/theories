@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 2 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 3 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Supports:
@@ -39,6 +39,7 @@ FORBIDDEN_TOKENS = (
     r"@\[[^\]]*\bextern\b",
     r"\bnative_decide\b",
     r"skipKernelTC",
+    r"\bset_option\b",
     r"\bopaque\b",
     r"\bpartial\b",
     r"\bprivate\b",
@@ -65,20 +66,31 @@ FROZEN_PREFIXES = (
 SCOPE = (
     "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom "
     "Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and "
-    "two standard-Mathlib L2 modules (CatalyticAndConvexityWalls, root PnPFrontierBridge). "
-    "Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D Manhattan physical "
-    "light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). "
-    "This package covers: (1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time "
-    "1D TM compliance; (2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not "
-    "subset C plus concrete GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-"
-    "Information defect, conditional Liu-Pass adaptive n-query prefix inversion, and CHOPRS "
-    "locality barrier vs non-black-box code access; (4) HJKP convexity ceilings vs Parity_3 "
-    "(10 > 9), Cook-Mertz ZMod m 3-register catalytic commutator restoration, collision-bounded "
-    "randomized gap < 1, and noisy majority-3 amplification. Limitations and failure walls: "
-    "GAP_1 general CAPP and GAP_2 NEXP-to-NP non-entailment remain open, the 4-link "
-    "OWF-to-NP-completeness missing middle is unclosed, finite empirical benchmarks never "
-    "certify eternal asymptotic separation (Finite not-entails Eternal), and 3D packing bounds "
-    "never rule out poly-time SAT (SpatialPacking not-entails P != NP)."
+    "three standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, root "
+    "PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D "
+    "Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in "
+    "OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall "
+    "2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and "
+    "EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT "
+    "witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive "
+    "n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; "
+    "(4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic "
+    "commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 "
+    "amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF "
+    "quantile/boundary-refinement FastCAPP (zero weight bound W for soundness/error, arbitrary "
+    "depth d >= 2, certified additive error <= s_1/(2*B) <= eps, CAPP (2/3,1/3) promise decision "
+    "soundness, and unit-integer-op budget 2^(n - n/16) / 2^(n - Omega(n^(1/3))) without "
+    "materializing 2^n truth tables) wired via a conditional WilliamsBridge wrapper, "
+    "Quantile-Tensor-MITM Wall 1B budget boundary (L*s_1 <= n/4 vs s_1 >= n + 1), Theorem A4a "
+    "exact t-wise polynomial/L_inf/sandwiching obstruction, and arithmetic cores of Theorem "
+    "A4b-c (parity-free escapes, DNF grouping lower bound, magnification padding collapse). "
+    "Limitations and failure walls: "
+    "Wall 1B general TC^0 (s_1 = n^(1+delta)), GAP_1 general CAPP, and GAP_2 NEXP-to-NP "
+    "non-entailment remain open, the 4-link OWF-to-NP-completeness missing middle is unclosed, "
+    "finite empirical benchmarks never certify eternal asymptotic separation (Finite "
+    "not-entails Eternal), complexity bounds never entail normative orientation (Dynamics "
+    "not-entails Orientation), and 3D packing bounds never rule out poly-time SAT "
+    "(SpatialPacking not-entails P != NP)."
 )
 
 COMPILER_SUFFIXES = (
@@ -180,6 +192,43 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+        "rel": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.evalIntLTF_eq_full_dotInt",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.upper_threshold_kleene_sound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.greedy_quantile_bin_count_le_two_B",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.exact_boundary_refinement_soundness",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_ambig_count_union_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_certified_additive_error",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_capp_promise_iff",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_capp_decides_two_thirds_one_third",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.exponential_weight_ltf_witness",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_subexp_ops_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_linear_saving",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.quantile_mitm_cube_root_saving",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.tc0_sparse_bottom_williams_separation",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.tc0_sparse_bottom_williams_dichotomy",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.wall_1b_tensor_blowup_above_threshold",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.wall_1b_superlinear_tc0_exceeds_brute_force",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.wall_1b_sharp_phase_dichotomy",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4a_low_deg_poly_zero_advantage",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4a_linf_approx_lower_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4a_sandwiching_gap_lower_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4b_planted_tribe_coupling_tv_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4b_noisy_repetition_hellinger_tv_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4c_dnf_grouping_lower_bound",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.theorem_a4c_magnification_padding_collapse",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.tc0_nexp_separation_never_entails_np_separation",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.sparse_tc0_separation_never_entails_general_tc0_separation",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.sparse_tc0_not_entails_general_tc0",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_finite_benchmarks_never_entail_asymptotic_separation",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_tc0_bounds_never_entail_orientation",
+            "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_tc0_not_entails_orientation",
+        }),
+    },
+    {
         "mod": "PnPFrontierBridge",
         "rel": "pnp-frontier-bridge/PnPFrontierBridge.lean",
         "layer": "L2",
@@ -263,7 +312,9 @@ def scan_source(path: Path, forbidden_imports: tuple[str, ...]) -> None:
                 f"Forbidden import {mod!r} in {path.name}",
             )
     # Gate 2/3c & naming hygiene on declarations (no `firewall` substring, no `_h*` binders, no market words)
-    decl_pat = re.compile(r"(?m)^(?:theorem|def|abbrev|structure|inductive)\s+([A-Za-z0-9_.']+)")
+    decl_pat = re.compile(
+        r"(?m)^(?:(?:noncomputable|protected)\s+)*(?:theorem|def|abbrev|structure|inductive)\s+([A-Za-z0-9_.']+)"
+    )
     for dm in decl_pat.finditer(code):
         dname = dm.group(1)
         require("firewall" not in dname.lower(), f"Gate 3c forbidden 'firewall' identifier {dname!r} in {path.name}")
@@ -507,7 +558,7 @@ def check_frozen_untouched() -> list[str]:
     touched = []
     for line in proc.stdout.splitlines():
         if len(line) >= 4:
-            rel = line[3:].strip().split(" -> ")[-1]
+            rel = line[3:].strip().split(" -> ")[-1].strip('"')
             for prefix in FROZEN_PREFIXES:
                 require(not rel.startswith(prefix), f"Frozen path modified: {rel}")
             touched.append(rel)

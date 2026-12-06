@@ -12,7 +12,7 @@
 
 | 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
-| **结构定理**（关系素核） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `213` / `145` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
+| **结构定理**（关系素核） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `9` 模块 `L0-kernel` 层内） | `213` / `145` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
 | **操作数学**（操作算核） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `16` | `447` / `287` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`SimplexBase`、Willems 环路网络、无穷维对偶与锥几何（`L2`/`L3`/DV/Barnum 姊妹模型位于下游包中） |
 | **构造法 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `26`（`7` 支柱、拆分理论与证人、桥接模块、根模块） | `668` / `448` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 无主（自协）重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
 | **构造法 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `25` | `637` / `327` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
@@ -96,7 +96,7 @@
 
 ### 2.1 关系与组合的结构定理
 
-以下十项基本构造分布在 `Becoming.Kernel.*`（关系素核）的五个锚点文件中。它们所在的闭合层共 16 个模块，只用 Lean 自带的基础库 `Init` 和仓库内的定义。读者因此可以独立于 Mathlib 检查这些关系规律。公理依赖另行核验，各项证明的公理清单均为空。五个文件除相互引用外，还用到 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 和 `GenerativeCore`。
+以下十项基本构造分布在 `Becoming.Kernel.*`（关系素核）的五个锚点文件中。它们所在的闭合层共 9 个模块，只用 Lean 自带的基础库 `Init` 和仓库内的定义。读者因此可以独立于 Mathlib 检查这些关系规律。公理依赖另行核验，各项证明的公理清单均为空。五个文件除相互引用外，还用到 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 和 `GenerativeCore`。
 
 内核文件中哪些定理被 `Becoming/Kernel/` 之外的证明直接调用，由研究文件夹的 `kernel_table.py` 从证明调用打印计数（§1）；这个数字随每次合入而变，本页不手写。这些调用涉及：闭包与分解定理（第 1–2 项）、参数独立性（第 3 项）、不动点（第 4 项：`gfp_step_viability` 与 `gfp_fixed` 给出 `Viability.kernel_iff_gfp` 与 `kernel_step_iff`，`gfp_guardBoxOp_iff_within_closure` 给出 `held_iff_iter`）、轨迹定理与网络定理（第 5 项：`Stock.trace_balance` 与 `trace_falls` 是 `DiscreteDissipative.trace_paired_le` 的特例）、非扩张映射、`iterMap` 与 `ScaleTube`（第 6 项）、秩的稳定（第 8 项）、对角化（第 9 项：`Becoming.Diagonal` 的展开就是内核的展开），以及存量、鸽笼与 `(2, 3)` 冲突引理（第 10 项）。在核心包里，内核之外没有任何证明调用 `BoundaryCone`、`VSimulation`、交叉语境诸定理（第 7 项）、互素相位引理、`Network.pooled_le` 或双组件诸定理。其他包的情况按源码读出：`ScaleIrreducibility` 调用交叉语境诸定理，§2.2 的 Willems 定理中有五条是对 `Network.pooled_le` 与上述组件定理的调用；第 4 节的信念博弈不动点建立在 Mathlib 的 `OrderHom.gfp` 上，并与内核的 `Gfp` 等同（`mem_winningBelief_iff_gfp`）；该包的回执在 Mathlib 的三条标准公理下核验了这一连接。
 

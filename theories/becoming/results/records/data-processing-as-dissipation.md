@@ -63,7 +63,7 @@ The first law reads the data-processing inequality as Willems dissipativity with
 - **formal-reuse**: [market-protected-continuation](market-protected-continuation.md). The pairs within a bound are stated as a certificate and as lying in the invariance kernel of that record's law, Becoming.Viability.Certificate and Becoming.Viability.Kernel.
 - **formal-reuse**: [a-network-of-dissipative-parts-is-one-part](a-network-of-dissipative-parts-is-one-part.md). A channel acting on a pair of states is that record's dissipative system with zero supply; the distance bound and the certificate are its sublevel laws (RelDissipative.storage_trace_le_of_nonpos_supply, sublevel_to_viability_certificate, sublevel_certifies_kernel and run_dissipation_telescope in WillemsDissipative.lean).
 
-**Used by:** [infinite-dimensional-operational-base-and-exergy-bridge](infinite-dimensional-operational-base-and-exergy-bridge.md)
+**Used by:** [infinite-dimensional-operational-base-and-exergy-bridge](infinite-dimensional-operational-base-and-exergy-bridge.md) · [info-theory-closure-and-slepian-wolf-bounds](info-theory-closure-and-slepian-wolf-bounds.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -209,22 +209,56 @@ def run_checker(entry: dict, tampers: bool, env: dict) -> dict:
     }
 
 
-def run_side_by_side(targets: list[dict], tampers: dict[str, bool], env: dict, jobs: int) -> dict[str, dict]:
-    """Run the targets' checkers, `jobs` at once, each after the targets it reads. Fails fast if `read_before` contains a cycle."""
+def is_mathlib_entry(entry: dict) -> bool:
+    """Whether `entry` requires Mathlib (`mathlib: false` runs on the fast Init-only lane)."""
+    return entry.get("mathlib", True) is not False
+
+
+def run_side_by_side(
+    targets: list[dict],
+    tampers: dict[str, bool],
+    env: dict,
+    jobs: int,
+    light_jobs: int = 2,
+) -> dict[str, dict]:
+    """Run the targets' checkers in two lanes (`heavy` Mathlib capped by `jobs`, `light` Init-only
+    capped by `light_jobs`), each after the targets it reads. Fails fast if `read_before` contains a cycle."""
     before = read_before(targets)
     by_name = {e["module"]: e for e in targets}
+    heavy_cap = max(1, jobs)
+    light_cap = max(1, light_jobs)
+    has_light = any(not is_mathlib_entry(e) for e in targets)
+    pool_workers = heavy_cap + light_cap if has_light else heavy_cap
+
+    child_env = dict(env)
+    if heavy_cap == 1 and not child_env.get("BECOMING_LEAN_THREADS"):
+        child_env["BECOMING_LEAN_THREADS"] = str(max(2, min(4, (os.cpu_count() or 2) // 3)))
+
     left, ended, running, results = [e["module"] for e in targets], set(), {}, {}
-    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+    running_heavy = 0
+    running_light = 0
+    with ThreadPoolExecutor(max_workers=pool_workers) as pool:
         while left or running:
             ready = [m for m in left if before[m] <= ended]
             if not ready and not running:
                 raise ValueError(f"Cyclic read_before dependency among {left}")
-            for m in ready[:max(0, max(1, jobs) - len(running))]:
+            ready_light = [m for m in ready if not is_mathlib_entry(by_name[m])]
+            ready_heavy = [m for m in ready if is_mathlib_entry(by_name[m])]
+            for m in ready_light[:max(0, light_cap - running_light)]:
                 left.remove(m)
-                running[pool.submit(run_checker, by_name[m], tampers[m], env)] = m
+                running[pool.submit(run_checker, by_name[m], tampers[m], child_env)] = (m, False)
+                running_light += 1
+            for m in ready_heavy[:max(0, heavy_cap - running_heavy)]:
+                left.remove(m)
+                running[pool.submit(run_checker, by_name[m], tampers[m], child_env)] = (m, True)
+                running_heavy += 1
             done, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in done:
-                m = running.pop(future)
+                m, is_heavy = running.pop(future)
+                if is_heavy:
+                    running_heavy -= 1
+                else:
+                    running_light -= 1
                 results[m] = future.result()
                 ended.add(m)
     return results
@@ -260,7 +294,9 @@ def main() -> int:
     mode.add_argument("--check-tampers", action="store_true",
                       help="Read-only: fail where a checker offers a tamper suite and its receipt does not say it ran")
     parser.add_argument("--jobs", type=int, default=int(os.environ.get("PERIPHERY_JOBS") or 3),
-                        help="Checkers run at once (default 3, or PERIPHERY_JOBS); 1 runs them one after another")
+                        help="Heavy (Mathlib) checkers run at once (default 3, or PERIPHERY_JOBS); 1 runs them one after another")
+    parser.add_argument("--light-jobs", type=int, default=int(os.environ.get("PERIPHERY_LIGHT_JOBS") or 2),
+                        help="Lightweight (Init-only, mathlib: false) checkers run on the fast lane (default 2, or PERIPHERY_LIGHT_JOBS)")
     parser.add_argument("--tampers", choices=("keep", "all", "none"), default="keep",
                         help="keep: run a tamper suite where the receipt being replaced says it ran (default); "
                              "all: run every suite a checker offers; none: run none")
@@ -325,7 +361,7 @@ def main() -> int:
     selected_names = {e["module"] for e in targets}
     tampers = {e["module"]: with_tampers(e, args.tampers) for e in targets}
     carried = [e["module"] for e in targets if offers_tampers(e) and tampers_ran(e)]
-    ran = run_side_by_side(targets, tampers, env, args.jobs)
+    ran = run_side_by_side(targets, tampers, env, args.jobs, light_jobs=args.light_jobs)
     first_failures = []
     results = [ran[e["module"]] for e in targets]
     failed = [r["module"] for r in results if r["returncode"] != 0]
@@ -342,6 +378,7 @@ def main() -> int:
     print(json.dumps({
         "toolchain": ws_tc,
         "jobs": args.jobs,
+        "light_jobs": args.light_jobs,
         "total": len(entries),
         "active_count": len(active_entries),
         "compat_alias_count": len(compat_entries),

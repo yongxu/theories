@@ -137,7 +137,7 @@
         "QuantumShallowAdvantage.bgk_cannot_entail_target",
         "QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp"
       ],
-      "sha256": "f1184fd471fdcb0d3e7c3aca5d8c70fcf09f8d6f90c6bda4a74ad96338cc2007"
+      "sha256": "58936974cc61dc685bf964b8db2534064b42011b8c1cd63df995087344a6fb8f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/ClassicalLightCone.lean",
@@ -193,17 +193,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2155118879c3805cac18fb88f846b25c5a57fa06393058f336f941048ec72f93"
+      "sha256": "fb1b649ce073abde047d2185ce5bb1f3d5c7b668bd2fbe7c58cd932b074da3c2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/check_quantum_shallow_advantage.py",
       "role": "integration",
-      "sha256": "0b9f32e74c41d839c4066b0de406e58b44912abe1eac66d5dabcbcfc7c3322d4"
+      "sha256": "37a90cbfee62e1746ece395d80ed312a788e65ae0cbb99384fffc393b77e7a52"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/test_quantum_shallow_advantage_tampers.py",
       "role": "provenance",
-      "sha256": "d2baf54a4789a35eb499ec41bffceb05addcf53eb84deee4b08e5131ec2439ed"
+      "sha256": "f098c7aeaef106d47b557aaed9ed633006646218c1a473953af48a143e788f75"
     },
     {
       "path": "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",

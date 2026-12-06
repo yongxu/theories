@@ -1,0 +1,18 @@
+{
+  "row": "HA4",
+  "lab": "aesthetic-mirror-ha4-lab",
+  "dev_seeds": [
+    1001,
+    1020
+  ],
+  "held_out_seeds": [
+    77101,
+    77180
+  ],
+  "file_sha256": {
+    "PROTOCOL.md": "ba60770119347aa07ae85e27064642b5dd6a8a2d0c3a25c4632cefa65163e0e5",
+    "sim.py": "6c40da845946c276b3327585ad63508a03f3b36e30ac72aad826a098a9cba8ae",
+    "run_lab.py": "766bb414420d5d303a7eb3474d4f0a712fe78485baf887be59506fcff5677423",
+    "test_lab.py": "de0c05236a0df666ca545826b7a2ea54c779cbd907f17e2b58f842042767fdbd"
+  }
+}

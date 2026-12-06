@@ -63,6 +63,8 @@ Provides the resource-bounded oversight and delegated-verification leg of Seeing
 - **formal-reuse**: [universal-process-kernel-and-classicality-separations](universal-process-kernel-and-classicality-separations.md). Reuses OperationalSpace.metaethical_firewall_universal in pto_evaluative_non_entails.
 - **formal-reuse**: [counting-under-enclosure](counting-under-enclosure.md). Uses Becoming.Kernel.FiniteCounting pigeonhole bounds in accepted_challenges_le_openings.
 
+**Used by:** [alignment-frontiers-eval-aware-krylov-and-airgap](alignment-frontiers-eval-aware-krylov-and-airgap.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

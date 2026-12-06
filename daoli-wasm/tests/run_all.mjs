@@ -280,7 +280,7 @@ function computePlan(opts) {
         f.startsWith("daoli/semantic_compiler/") ||
         f === "daoli/canonical_lexicon.py" ||
         f === "daoli/zh_grammar.py" ||
-        f === "daoli/cgg_reference.py" ||
+        f === "daoli/unified_compiler.py" ||
         f === "daoli/cgg_golden_v1.json" ||
         f === "daoli/wasm_dispatch.py"
       ) {

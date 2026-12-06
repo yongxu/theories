@@ -1205,7 +1205,6 @@ class TestE2EA3TargetBRefuterAndLeanWitness(unittest.TestCase):
             "typed_ir.py",
             "unified_runtime.py",
             "prc_ir.py",
-            "prc_runtime.py",
             "target_a.py",
             "prc_surface.py",
         ):

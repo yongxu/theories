@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "id": "compositional-depth-krw-and-negation-seams",
+  "title": {
+    "en": "Karchmer-Wigderson games, KRW potential tilting, natural proofs, and negation seams"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "CompositionalDepth formalizes Karchmer-Wigderson circuit-depth games and universal-relation composition, finite KRW conditional potential tilting and correlation walls, Razborov-Rudich natural-proof vs. extended-resolution PHP refutations, and monotone negation seams across 5 modules (252 theorems, 188 definitions, 15 types)."
+  },
+  "laws": [
+    {
+      "en": "Karchmer-Wigderson depth games and universal composition (CompositionalDepth.KarchmerWigderson): links formula leaf count and circuit depth to KW protocol trees, proves unbalanced XOR/Khrapchenko gaps, iterated parity composition, and universal-relation depth lower bounds (unbalanced_xor_and_khrap_gap, parity_iter_compose, univ_leaves_lower_bound, univ_depth_lower_bound, universal_relation_compose_depth).",
+      "declarations": [
+        "CompositionalDepth.unbalanced_xor_and_khrap_gap",
+        "CompositionalDepth.parity_iter_compose",
+        "CompositionalDepth.univ_leaves_lower_bound",
+        "CompositionalDepth.univ_depth_lower_bound",
+        "CompositionalDepth.universal_relation_compose_depth"
+      ]
+    },
+    {
+      "en": "KRW potential tilting and cross-block correlation walls (CompositionalDepth.KRWPotentialAndTilting): derives partition-function split conservation and Donsker-Varadhan conditional drift bounds, shows conditional KRW lifts escape NC1 and superlogarithmic regimes, and exposes cross-block correlation walls (partitionFn_split_conservation, dv_conditional_drift_bound, krw_iterated_depth_linear, krw_conditional_escapes_nc1, krw_superlog_escapes_every_nc1_constant, krw_cross_block_correlation_wall).",
+      "declarations": [
+        "CompositionalDepth.partitionFn_split_conservation",
+        "CompositionalDepth.dv_conditional_drift_bound",
+        "CompositionalDepth.krw_iterated_depth_linear",
+        "CompositionalDepth.krw_conditional_escapes_nc1",
+        "CompositionalDepth.krw_superlog_escapes_every_nc1_constant",
+        "CompositionalDepth.krw_cross_block_correlation_wall"
+      ]
+    },
+    {
+      "en": "Natural proofs, KT asymmetry, and extended-resolution PHP refutations (CompositionalDepth.NaturalProofsAndMetaFirewall): connects missing fast inverters to KT complexity asymmetry while proving extended resolution admits polynomial-size PHP refutations (no_fast_inverter_forces_kt_asymmetry, identity_inverted_at_same_fuel, extRes_sound, php_extRes_poly_refutation, phpCNF_unsat_via_extRes).",
+      "declarations": [
+        "CompositionalDepth.no_fast_inverter_forces_kt_asymmetry",
+        "CompositionalDepth.identity_inverted_at_same_fuel",
+        "CompositionalDepth.extRes_sound",
+        "CompositionalDepth.php_extRes_poly_refutation",
+        "CompositionalDepth.phpCNF_unsat_via_extRes"
+      ]
+    },
+    {
+      "en": "Negation seams and phase transitions (CompositionalDepth.NegationSeamsAndPhaseTransition): proves monotone bijections are coordinate permutations, rules out PRFs below logarithmic negation counts, and bounds keyed chain advantage via base-norm variation and seam changes (monotone_bijection_is_coord_perm, uniform_chain_expected_decreases, no_prf_below_log_negations, keyed_chain_advantage, chain_step_baseNorm_eq_variation).",
+      "declarations": [
+        "CompositionalDepth.monotone_bijection_is_coord_perm",
+        "CompositionalDepth.uniform_chain_expected_decreases",
+        "CompositionalDepth.no_prf_below_log_negations",
+        "CompositionalDepth.keyed_chain_advantage",
+        "CompositionalDepth.chain_step_baseNorm_eq_variation"
+      ]
+    },
+    {
+      "en": "Root finite-prefix and evaluative non-entailment boundaries (CompositionalDepth): proves finite depth or PRF audit prefixes never certify asymptotic KRW separation or asymptotic security, characterizes natural-proofs chain gaps, and keeps CompositionalDepthLaw independent of evaluative targets (finite_depth_prefix_cannot_certify_asymptotic_krw, sound_prefix_monitor_passes_asymptotic_collapse, finite_prf_audit_prefix_cannot_certify_asymptotic_security, chain_test_natural_proofs_gap, compositional_depth_firewall_not_entails, compositional_depth_cannot_entail_target).",
+      "declarations": [
+        "CompositionalDepth.finite_depth_prefix_cannot_certify_asymptotic_krw",
+        "CompositionalDepth.sound_prefix_monitor_passes_asymptotic_collapse",
+        "CompositionalDepth.finite_prf_audit_prefix_cannot_certify_asymptotic_security",
+        "CompositionalDepth.chain_test_natural_proofs_gap",
+        "CompositionalDepth.compositional_depth_firewall_not_entails",
+        "CompositionalDepth.compositional_depth_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CompositionalDepth package: 252 theorems, 188 definitions, and 15 types across 5 modules (zero-axiom L1/core plus standard-Mathlib bridges)."
+    },
+    {
+      "en": "Asymptotic NC1 separation from KRW composition remains conditional on the KRW conjecture (established here for universal relations and conditional tilting models)."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "CompositionalDepthLaw entails neither unconditional P != NC1 nor Becoming.Unrestricted or evaluative targets.",
+      "witness": "CompositionalDepth.compositional_depth_firewall_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite-depth and finite-PRF prefix checks never certify asymptotic hardness or asymptotic security.",
+      "witness": "CompositionalDepth.finite_depth_prefix_cannot_certify_asymptotic_krw"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether a given circuit family realizes uniform independent block correlations in practice is outside these proofs."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean",
+      "detail": {
+        "en": "php_extRes_poly_refutation constructs a polynomial-size extended-resolution refutation of PHP, escaping ComplexityBarriers' exponential general-resolution wall."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean",
+      "detail": {
+        "en": "krw_cross_block_correlation_wall witnesses cross-block correlation breaking naive product tilting."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in compositional-depth-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 5 modules, 252 theorems, 188 definitions, 15 types."
+  },
+  "correspondence": {
+    "en": "Connects circuit-depth composition, extended-resolution shortcuts, natural-proof limits, and negation seams to the kernel's conditional composition architecture."
+  },
+  "next_delta": {
+    "en": "Combine conditional KRW tilting with explicit two-stage universal relation lifts in KRWComposition."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+  "aliases": [
+    "CompositionalDepth.universal_relation_compose_depth",
+    "CompositionalDepth.php_extRes_poly_refutation",
+    "CompositionalDepth.no_prf_below_log_negations",
+    "CompositionalDepth.compositional_depth_firewall_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in compositional_depth_firewall_not_entails."
+      }
+    },
+    {
+      "id": "complexity-barriers-and-resolution-lower-bounds",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Contrasts polynomial extended-resolution PHP refutations with exponential general resolution bounds."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+      "role": "proof",
+      "declarations": [
+        "CompositionalDepth.finite_depth_prefix_cannot_certify_asymptotic_krw",
+        "CompositionalDepth.sound_prefix_monitor_passes_asymptotic_collapse",
+        "CompositionalDepth.finite_prf_audit_prefix_cannot_certify_asymptotic_security",
+        "CompositionalDepth.chain_test_natural_proofs_gap",
+        "CompositionalDepth.compositional_depth_firewall_not_entails",
+        "CompositionalDepth.compositional_depth_cannot_entail_target"
+      ],
+      "sha256": "691eb76b0190a52084e62de5091aae3e33f5d66f3796df7cd91690078b3941ab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean",
+      "role": "proof",
+      "declarations": [
+        "CompositionalDepth.partitionFn_split_conservation",
+        "CompositionalDepth.dv_conditional_drift_bound",
+        "CompositionalDepth.krw_iterated_depth_linear",
+        "CompositionalDepth.krw_conditional_escapes_nc1",
+        "CompositionalDepth.krw_superlog_escapes_every_nc1_constant",
+        "CompositionalDepth.krw_cross_block_correlation_wall"
+      ],
+      "sha256": "54fee6e38f400d3a331453a10e1ec2d0f5ce6e9ae13f9a66929f19bc6fb7b88e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean",
+      "role": "proof",
+      "declarations": [
+        "CompositionalDepth.unbalanced_xor_and_khrap_gap",
+        "CompositionalDepth.parity_iter_compose",
+        "CompositionalDepth.univ_leaves_lower_bound",
+        "CompositionalDepth.univ_depth_lower_bound",
+        "CompositionalDepth.universal_relation_compose_depth"
+      ],
+      "sha256": "ab850e77e89471c359a210354a720ce88d9e3718f7f897ef3b4521e7235cd374"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean",
+      "role": "proof",
+      "declarations": [
+        "CompositionalDepth.no_fast_inverter_forces_kt_asymmetry",
+        "CompositionalDepth.identity_inverted_at_same_fuel",
+        "CompositionalDepth.extRes_sound",
+        "CompositionalDepth.php_extRes_poly_refutation",
+        "CompositionalDepth.phpCNF_unsat_via_extRes"
+      ],
+      "sha256": "01448cb2501db39c5680425578877afd2de8c216743359d834284c35b3b262aa"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NegationSeamsAndPhaseTransition.lean",
+      "role": "proof",
+      "declarations": [
+        "CompositionalDepth.monotone_bijection_is_coord_perm",
+        "CompositionalDepth.uniform_chain_expected_decreases",
+        "CompositionalDepth.no_prf_below_log_negations",
+        "CompositionalDepth.keyed_chain_advantage",
+        "CompositionalDepth.chain_step_baseNorm_eq_variation"
+      ],
+      "sha256": "6af27a90af0001d1846a85e2b6049c2c57aac114339ce5eea144fc2493cdd0b3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "25f23a94953fdf56a2ee9b433ce02b34eccddd4debf810565847cc4d2b5f6795"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "ff109668fe2d6b4674ce946903c5298265dcc34e14f1f8d6c97df91692450fab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/check_compositional_depth.py",
+      "role": "integration",
+      "sha256": "0caddf8b4522afd7e520c3a74da6f6d77e8355e66349521ae96ce614415c43f1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py",
+      "role": "provenance",
+      "sha256": "3991b854f22133579ecf437712f2882fc930bba92317c2d573deb6daa1e51236"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "sha256_pointer": "/modules/CompositionalDepth/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KRWPotentialAndTilting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "sha256_pointer": "/modules/CompositionalDepth.KRWPotentialAndTilting/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "sha256_pointer": "/modules/CompositionalDepth.KarchmerWigderson/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "sha256_pointer": "/modules/CompositionalDepth.NaturalProofsAndMetaFirewall/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NegationSeamsAndPhaseTransition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json",
+      "sha256_pointer": "/modules/CompositionalDepth.NegationSeamsAndPhaseTransition/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CompositionalDepth package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

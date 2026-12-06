@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from guarded_alignment import cli, prc_ir as ir, prc_runtime, prc_surface as surf, target_a, target_b
+from guarded_alignment import cli, prc_ir as ir, prc_surface as surf, target_a, target_b
 
 
 LAW = {"kind": "law", "id": "L"}
@@ -262,7 +262,7 @@ class Iteration10TargetTests(unittest.TestCase):
         mon = {"kind": "run_monitor", "id": "m", "system_id": "S", "obs_map_id": "obs",
                "premise_inventory": ["safe"], "trajectory": [{"state": 0}],
                "monitor_spec": {"mode": "predicate", "premise": "safe"}}
-        self.assertEqual(prc_runtime.evaluate_target_c_monitor(bundle(system, obs, mon))["verdict"], ir.VERDICT_REFUTED)
+        self.assertEqual(target_b.evaluate_target_c_monitor(bundle(system, obs, mon))["verdict"], ir.VERDICT_REFUTED)
 
     def test_cli_firewall_verdict_and_exit_code(self):
         for b, code in ((bundle({**LAW, "val_obj_decls": [{"id": "v", "stratum": "S3"}]}), ir.COMPILE_ERR_SMUGGLE),

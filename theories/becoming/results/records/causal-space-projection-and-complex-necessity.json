@@ -1,0 +1,306 @@
+{
+  "schema_version": 2,
+  "id": "causal-space-projection-and-complex-necessity",
+  "title": {
+    "en": "Operational projection taxonomy, Renou complex-versus-real quantum separation, and local tomography"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-06T12:00:00+00:00",
+  "statement": {
+    "en": "CausalSpaceProjection formalizes a five-stage operational projection hierarchy, signaling-free local channels and purification uniqueness, six operational discriminating situations, and the Renou network separation between complex and real quantum theory across 6 Mathlib modules (151 authored theorems, 92 definitions, 7 types)."
+  },
+  "laws": [
+    {
+      "en": "No-signaling, purification existence and unitary uniqueness, classical extreme-state Dirac characterization, basis invariance for isolated systems, and coupling-induced basis selection (causality_implies_no_signaling_effects, quantum_purification_exists, quantum_purification_unique_unitary, classical_extreme_iff_dirac, classical_mixed_no_purification, isolated_no_privileged_basis, coupling_breaks_basis_symmetry).",
+      "declarations": [
+        "CausalSpaceProjection.causality_implies_no_signaling_effects",
+        "CausalSpaceProjection.quantum_purification_exists",
+        "CausalSpaceProjection.quantum_purification_unique_unitary",
+        "CausalSpaceProjection.classical_extreme_iff_dirac",
+        "CausalSpaceProjection.classical_mixed_no_purification",
+        "CausalSpaceProjection.isolated_no_privileged_basis",
+        "CausalSpaceProjection.coupling_breaks_basis_symmetry"
+      ]
+    },
+    {
+      "en": "Single-system real quantum models reproduce complex probability bounds, whereas composite local tomography holds for complex Hermitian states and fails on real symmetric matrices via sigma-Y witnesses and blind states (single_system_real_reproduces_complex, complex_unique_local_tomography_dim, complex_local_tomography_holds, real_local_tomography_fails_sigmaY_witness, realBlindStates_povm_and_baseDist_one, single_source_chsh_real_attains_tsirelson).",
+      "declarations": [
+        "CausalSpaceProjection.single_system_real_reproduces_complex",
+        "CausalSpaceProjection.complex_unique_local_tomography_dim",
+        "CausalSpaceProjection.complex_local_tomography_holds",
+        "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+        "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one",
+        "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson"
+      ]
+    },
+    {
+      "en": "In the Renou independent-source network, every real-quantum strategy scores strictly below 6*sqrt(2) whereas the complex witness attains 6*sqrt(2) exactly (renou_network_le_six_sqrt_two, renou_real_network_strictly_below_six_sqrt_two, renou_complex_network_attains_six_sqrt_two, renou_complex_strictly_beats_every_real_network).",
+      "declarations": [
+        "CausalSpaceProjection.renou_network_le_six_sqrt_two",
+        "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network"
+      ]
+    },
+    {
+      "en": "Five-stage projection taxonomy and six operational discriminating rungs: unitary basis changes incur zero loss, partial trace and biased pinching lose distinguishability, Luders measurement separates from decoherence, macro means hide bimodal peaks, and widening resolves coarse fiber splits across six substrate criteria (stage1_unitary_projection_zero_loss, stage2_partial_trace_collapses_distinguishability, stage3_pinching_idempotent_and_classical, stage4_strictly_separated_from_stage3_decoherence, stage5_macro_mean_projection_hides_bimodal_peaks, stage5_unified_two_projection_bridge).",
+      "declarations": [
+        "CausalSpaceProjection.stage1_unitary_projection_zero_loss",
+        "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability",
+        "CausalSpaceProjection.stage3_pinching_idempotent_and_classical",
+        "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence",
+        "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks",
+        "CausalSpaceProjection.stage5_unified_two_projection_bridge"
+      ]
+    },
+    {
+      "en": "Six operational rungs separate passive prefixes, classicality, real vs. complex quantum states, post-quantum GPTs, pure vs. mixed dynamics, and einselection; root witnesses show finite prefixes never certify global projection invariance and CausalSpaceProjectionLaw never entails evaluative targets (operationalSplit_refutes_coarse_and_widening_separates, rung1_passive_prefix_vs_causal_intervention, rung3_real_vs_complex_quantum, rung6_isolated_basis_symmetry_vs_einselection, causal_space_projection_firewall1_prefix_wall, causal_space_projection_firewall2_not_entails).",
+      "declarations": [
+        "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates",
+        "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention",
+        "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria",
+        "CausalSpaceProjection.rung3_real_vs_complex_quantum",
+        "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt",
+        "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed",
+        "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection"
+      ]
+    },
+    {
+      "en": "Root synthesis and dual boundaries: causalSpaceProjectionLaw_inhabited witnesses consistency while finite prefixes never rule out delayed transitions and evaluative parameters remain independent (causalSpaceProjectionLaw_inhabited, causal_space_projection_firewall1_prefix_wall, causal_space_projection_firewall2_not_entails, causal_space_projection_cannot_entail_target).",
+      "declarations": [
+        "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited",
+        "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall",
+        "CausalSpaceProjection.causal_space_projection_firewall2_not_entails",
+        "CausalSpaceProjection.causal_space_projection_cannot_entail_target"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CausalSpaceProjection package: 151 authored theorems, 92 definitions, and 7 types across 6 standard-Mathlib modules using Classical.choice, Quot.sound, and propext."
+    },
+    {
+      "en": "The Renou network separation assumes independent sources Alice-Bob and Bob-Charlie with finite-dimensional real vs. complex Hilbert spaces and projective/POVM measurements."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "CausalSpaceProjectionLaw entails neither Becoming.Unrestricted nor any evaluative target.",
+      "witness": "CausalSpaceProjection.causal_space_projection_firewall2_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "Single-system experiments and single-source CHSH cannot separate real from complex quantum theory (single_system_real_reproduces_complex, single_source_chsh_real_attains_tsirelson).",
+      "witness": "CausalSpaceProjection.single_system_real_reproduces_complex"
+    },
+    {
+      "kind": "correspondence",
+      "en": "That experimental network sources satisfy exact statistical independence and finite-dimensional modeling is an empirical recognition outside these proofs."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean",
+      "detail": {
+        "en": "real_local_tomography_fails_sigmaY_witness and realBlindStates_povm_and_baseDist_one construct orthogonal states indistinguishable by real symmetric local measurements yet separated at unit base distance."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "detail": {
+        "en": "stage5_macro_mean_projection_hides_bimodal_peaks and stage5_bell_release_verbal_ceiling demonstrate coarse projections concealing bimodal splits and delayed entanglement releases."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in causal-space-projection-verification.json (status: passed, python_optimize: true, tampers_checked: true, headline_contracts_verified: true): 6 modules, 151 theorems, 92 definitions, 7 types, standard Mathlib axioms only."
+  },
+  "correspondence": {
+    "en": "Maps physical observation regimes, real-vs-complex quantum correlations, and measurement stages onto projection fiber splits and no-signaling hierarchy."
+  },
+  "next_delta": {
+    "en": "Connect the six operational discriminating rungs to experimental certification benchmarks for quantum network tomography."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
+  "aliases": [
+    "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network",
+    "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+    "CausalSpaceProjection.quantum_purification_unique_unitary",
+    "CausalSpaceProjection.causal_space_projection_firewall2_not_entails"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Unrestricted and ParamIndep in causal_space_projection_firewall2_not_entails."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-classicality-separations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses OperationalSpace base norms, classicality predicates, and no-broadcasting separations."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.causalSpaceProjectionLaw_inhabited",
+        "CausalSpaceProjection.causal_space_projection_firewall1_prefix_wall",
+        "CausalSpaceProjection.causal_space_projection_firewall2_not_entails",
+        "CausalSpaceProjection.causal_space_projection_cannot_entail_target"
+      ],
+      "sha256": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.single_system_real_reproduces_complex",
+        "CausalSpaceProjection.complex_unique_local_tomography_dim",
+        "CausalSpaceProjection.complex_local_tomography_holds",
+        "CausalSpaceProjection.real_local_tomography_fails_sigmaY_witness",
+        "CausalSpaceProjection.realBlindStates_povm_and_baseDist_one",
+        "CausalSpaceProjection.single_source_chsh_real_attains_tsirelson"
+      ],
+      "sha256": "5266874aad526e6c525d357d705979dd9168b3c564afca4065f66ca310dc64f6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.stage1_unitary_projection_zero_loss",
+        "CausalSpaceProjection.stage2_partial_trace_collapses_distinguishability",
+        "CausalSpaceProjection.stage3_pinching_idempotent_and_classical",
+        "CausalSpaceProjection.stage4_strictly_separated_from_stage3_decoherence",
+        "CausalSpaceProjection.stage5_macro_mean_projection_hides_bimodal_peaks",
+        "CausalSpaceProjection.stage5_unified_two_projection_bridge"
+      ],
+      "sha256": "031b887aab473f7cb0078d7f49d975650e4ae361e07c03ba46658fd1938109c4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/RenouNetwork.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.renou_network_le_six_sqrt_two",
+        "CausalSpaceProjection.renou_real_network_strictly_below_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_network_attains_six_sqrt_two",
+        "CausalSpaceProjection.renou_complex_strictly_beats_every_real_network"
+      ],
+      "sha256": "122b62a2bdf6604a9e89fb23f73255f8e0053c31b560b22723c765ab973cd90a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SituationalDiscrimination.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.operationalSplit_refutes_coarse_and_widening_separates",
+        "CausalSpaceProjection.rung1_passive_prefix_vs_causal_intervention",
+        "CausalSpaceProjection.rung2_classical_vs_quantum_four_criteria",
+        "CausalSpaceProjection.rung3_real_vs_complex_quantum",
+        "CausalSpaceProjection.rung4_quantum_vs_postquantum_gpt",
+        "CausalSpaceProjection.rung5_pure_wavefunction_vs_open_mixed",
+        "CausalSpaceProjection.rung6_isolated_basis_symmetry_vs_einselection"
+      ],
+      "sha256": "9813646cfacb9cc019515c9b9df55e2cd52fd8a2ad76352868615a89f8ef2b7b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SpaceHierarchy.lean",
+      "role": "proof",
+      "declarations": [
+        "CausalSpaceProjection.causality_implies_no_signaling_effects",
+        "CausalSpaceProjection.quantum_purification_exists",
+        "CausalSpaceProjection.quantum_purification_unique_unitary",
+        "CausalSpaceProjection.classical_extreme_iff_dirac",
+        "CausalSpaceProjection.classical_mixed_no_purification",
+        "CausalSpaceProjection.isolated_no_privileged_basis",
+        "CausalSpaceProjection.coupling_breaks_basis_symmetry"
+      ],
+      "sha256": "4d8356a30feed4cad45c26c68b5957ae2ee2d5582253e9539dc18d36c5cb6d46"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/HeadlineContracts.lean",
+      "role": "integration",
+      "sha256": "31294a2d9c8486829ea24ad790f4fd733b72241304a71b1ebfcc1b869a83a594"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "060d863c21e419fe5389027efb344c6a2f593a4c21ff858b0988ec2eb50e264e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/check_causal_space_projection.py",
+      "role": "integration",
+      "sha256": "3bc3b8f770808f6521b7a116674199c7d4f9f8143a31f9bb7308821da5789495"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/test_causal_space_projection_tampers.py",
+      "role": "provenance",
+      "sha256": "366f9efca1106647133c9f98736c7d61a5093a765667803bbb7d946d3933e81e"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ComplexNecessity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection.ComplexNecessity/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/ProjectionTaxonomy.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection.ProjectionTaxonomy/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/RenouNetwork.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection.RenouNetwork/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SituationalDiscrimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection.SituationalDiscrimination/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/SpaceHierarchy.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/causal-space-projection-verification.json",
+      "sha256_pointer": "/modules/CausalSpaceProjection.SpaceHierarchy/sha256",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CausalSpaceProjection package from Lean sources and receipt. AI-written."
+    }
+  ]
+}

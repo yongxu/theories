@@ -16,10 +16,14 @@
     "type": 3
   },
   "frozen": {
-    "diff_main_tip": [],
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json"
+    ],
     "diff_merge_base": [],
-    "head": "3008ccdfc43e32e01dc009d9a7beb7a818ccaa61",
-    "main": "3351fcd6996a2e08bd32457963b93eb27d7b1fbe",
+    "head": "87e53187e666458d8e866725266ca691c478f275",
+    "main": "1298dd99514c245935ba03234d37c25f4aa1c377",
     "paths": [
       "becoming/Becoming",
       "operational-space/OperationalSpace",
@@ -815,7 +819,7 @@
       "header_imports": [
         "Init",
         "Init",
-        "ObservationalFidelity",
+        "ObservationalChannels.ObservationalFidelity",
         "OperationalSpace.Base",
         "ObservationalChannels.ClassicalL2",
         "Becoming.Kernel.Modal",
@@ -982,7 +986,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "b5a90cb4259d7ca46c73658ada7fdbbe550daad0ec7e2db9aee5354d24f2e3bb",
+      "sha256": "28763f18dfcfda8c02526b8361efcea8680fabf4ec0b221b21dff913fa156a5a",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1178,7 +1182,7 @@
       "header_imports": [
         "Init",
         "Init",
-        "ObservationalFidelity",
+        "ObservationalChannels.ObservationalFidelity",
         "ConstructiveSynthesis.APSSelfGeneration",
         "ConstructiveSynthesis.WaldChernoffDetection",
         "CryptoClosure.ZeroKnowledgeAndThreshold",
@@ -1249,7 +1253,7 @@
           "kind": "def"
         }
       },
-      "sha256": "5520aa840980b4838f094d5d5245d5e22617f3418f72362b1cfa62b55b5a93bc",
+      "sha256": "0d9b6cc65b9335b1639d277c610f2ec60106a4a57abf4943602b28c69f2e6391",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1655,8 +1659,8 @@
   "source_sha256": {
     "CryptoClosure": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4",
     "CryptoClosure.CommitmentAndAntiRewrite": "39bc6687752df50a33c6ac6894c793bbfe69813000123a093c1433bb94c3992a",
-    "CryptoClosure.ComputationalIndistinguishability": "b5a90cb4259d7ca46c73658ada7fdbbe550daad0ec7e2db9aee5354d24f2e3bb",
-    "CryptoClosure.ThresholdAndAPSBridge": "5520aa840980b4838f094d5d5245d5e22617f3418f72362b1cfa62b55b5a93bc",
+    "CryptoClosure.ComputationalIndistinguishability": "28763f18dfcfda8c02526b8361efcea8680fabf4ec0b221b21dff913fa156a5a",
+    "CryptoClosure.ThresholdAndAPSBridge": "0d9b6cc65b9335b1639d277c610f2ec60106a4a57abf4943602b28c69f2e6391",
     "CryptoClosure.ZeroKnowledgeAndThreshold": "5a2aa4c83637e29b38b8b66863ceb067273e87409e2d75a2d1659ad02e53d2d8"
   },
   "status": "passed",
@@ -1681,5 +1685,5 @@
     "zk_predictable_challenge_wall": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T061208.070986Z"
+  "utc": "20261206T135921.440090Z"
 }

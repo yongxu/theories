@@ -3039,41 +3039,56 @@ Definitions and types:
 <a id="module-1e3859f085ea"></a>
 
 <details>
-<summary>DeliveryThroughBranches.lean — 22 explicit declarations</summary>
+<summary>DeliveryThroughBranches.lean — 37 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean`
 
-Imports: `Becoming.Continuity`
+Imports: `Becoming.GaleNetwork`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.DeliveryThroughBranches.required_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L54) | 54 |
-| [Becoming.DeliveryThroughBranches.through_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L65) | 65 |
-| [Becoming.DeliveryThroughBranches.subtree_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L75) | 75 |
-| [Becoming.DeliveryThroughBranches.inflow_eq_subtree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L81) | 81 |
-| [Becoming.DeliveryThroughBranches.received](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L93) | 93 |
-| [Becoming.DeliveryThroughBranches.balancing_of_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L110) | 110 |
-| [Becoming.DeliveryThroughBranches.conserved_of_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L143) | 143 |
-| [Becoming.DeliveryThroughBranches.root_sum_eq_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L148) | 148 |
-| [Becoming.DeliveryThroughBranches.delivery_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L163) | 163 |
-| [Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L217) | 217 |
-| [Becoming.DeliveryThroughBranches.Fork.three_farms_supplied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L227) | 227 |
-| [Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L236) | 236 |
+| [Becoming.DeliveryThroughBranches.required_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L55) | 55 |
+| [Becoming.DeliveryThroughBranches.through_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L66) | 66 |
+| [Becoming.DeliveryThroughBranches.subtree_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L76) | 76 |
+| [Becoming.DeliveryThroughBranches.inflow_eq_subtree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L82) | 82 |
+| [Becoming.DeliveryThroughBranches.received](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L94) | 94 |
+| [Becoming.DeliveryThroughBranches.balancing_of_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L111) | 111 |
+| [Becoming.DeliveryThroughBranches.conserved_of_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L144) | 144 |
+| [Becoming.DeliveryThroughBranches.root_sum_eq_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L149) | 149 |
+| [Becoming.DeliveryThroughBranches.tree_inflow_of_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L170) | 170 |
+| [Becoming.DeliveryThroughBranches.subtreeSum_le_of_gale_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L197) | 197 |
+| [Becoming.DeliveryThroughBranches.tree_gale_feasible_of_delivers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L224) | 224 |
+| [Becoming.DeliveryThroughBranches.delivers_iff_gale_feasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L246) | 246 |
+| [Becoming.DeliveryThroughBranches.inSubtree_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L274) | 274 |
+| [Becoming.DeliveryThroughBranches.inSubtree_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L277) | 277 |
+| [Becoming.DeliveryThroughBranches.inSubtree_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L281) | 281 |
+| [Becoming.DeliveryThroughBranches.inSubtree_rank_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L293) | 293 |
+| [Becoming.DeliveryThroughBranches.inSubtree_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L306) | 306 |
+| [Becoming.DeliveryThroughBranches.inSubtree_root_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L335) | 335 |
+| [Becoming.DeliveryThroughBranches.total_inSubtree_eq_subtreeSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L341) | 341 |
+| [Becoming.DeliveryThroughBranches.tree_gale_cut_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L555) | 555 |
+| [Becoming.DeliveryThroughBranches.delivery_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L662) | 662 |
+| [Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L711) | 711 |
+| [Becoming.DeliveryThroughBranches.Fork.three_farms_supplied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L721) | 721 |
+| [Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L730) | 730 |
 
 Definitions and types:
 
-- `structure` [Becoming.DeliveryThroughBranches.Tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L21) (L21)
-- `def` [Becoming.DeliveryThroughBranches.move](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L35) (L35)
-- `def` [Becoming.DeliveryThroughBranches.relation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L38) (L38)
-- `def` [Becoming.DeliveryThroughBranches.required](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L41) (L41)
-- `def` [Becoming.DeliveryThroughBranches.through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L46) (L46)
-- `def` [Becoming.DeliveryThroughBranches.subtreeSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L51) (L51)
-- `def` [Becoming.DeliveryThroughBranches.Delivers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L157) (L157)
-- `inductive` [Becoming.DeliveryThroughBranches.Fork.Site](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L177) (L177)
-- `def` [Becoming.DeliveryThroughBranches.Fork.canal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L187) (L187)
-- `def` [Becoming.DeliveryThroughBranches.Fork.terminalPromises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L210) (L210)
+- `structure` [Becoming.DeliveryThroughBranches.Tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L22) (L22)
+- `def` [Becoming.DeliveryThroughBranches.move](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L36) (L36)
+- `def` [Becoming.DeliveryThroughBranches.relation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L39) (L39)
+- `def` [Becoming.DeliveryThroughBranches.required](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L42) (L42)
+- `def` [Becoming.DeliveryThroughBranches.through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L47) (L47)
+- `def` [Becoming.DeliveryThroughBranches.subtreeSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L52) (L52)
+- `def` [Becoming.DeliveryThroughBranches.Delivers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L158) (L158)
+- `def` [Becoming.DeliveryThroughBranches.treeCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L163) (L163)
+- `def` [Becoming.DeliveryThroughBranches.treeSupply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L167) (L167)
+- `def` [Becoming.DeliveryThroughBranches.inSubtree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L267) (L267)
+- `inductive` [Becoming.DeliveryThroughBranches.Fork.Site](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L671) (L671)
+- `def` [Becoming.DeliveryThroughBranches.Fork.canal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L681) (L681)
+- `def` [Becoming.DeliveryThroughBranches.Fork.terminalPromises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean#L704) (L704)
 
 </details>
 
@@ -3947,104 +3962,121 @@ Definitions and types:
 <a id="module-c3e95a2db8d1"></a>
 
 <details>
-<summary>DivisionAcrossConditions.lean — 85 explicit declarations</summary>
+<summary>DivisionAcrossConditions.lean — 102 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean`
 
-Imports: `Becoming.Exclusion`, `Becoming.ListFootprints`
+Imports: `Becoming.Exclusion`, `Becoming.ListFootprints`, `Becoming.GaleNetwork`
 
 | Theorem or lemma | Line |
 |---|---:|
 | [Becoming.DivisionAcrossConditions.mem_neighbors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L51) | 51 |
 | [Becoming.DivisionAcrossConditions.filtered_sublist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L57) | 57 |
 | [Becoming.DivisionAcrossConditions.neighbors_sublist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L65) | 65 |
-| [Becoming.DivisionAcrossConditions.mem_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L71) | 71 |
-| [Becoming.DivisionAcrossConditions.outside_sublist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L78) | 78 |
-| [Becoming.DivisionAcrossConditions.hall_of_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L82) | 82 |
-| [Becoming.DivisionAcrossConditions.hall_reserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L97) | 97 |
-| [Becoming.DivisionAcrossConditions.outside_shorter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L107) | 107 |
-| [Becoming.DivisionAcrossConditions.assigned_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L170) | 170 |
-| [Becoming.DivisionAcrossConditions.mem_assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L176) | 176 |
-| [Becoming.DivisionAcrossConditions.pick_mem_assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L188) | 188 |
-| [Becoming.DivisionAcrossConditions.assigned_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L197) | 197 |
-| [Becoming.DivisionAcrossConditions.hall_of_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L208) | 208 |
-| [Becoming.DivisionAcrossConditions.hall_remaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L221) | 221 |
-| [Becoming.DivisionAcrossConditions.hall_erase_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L270) | 270 |
-| [Becoming.DivisionAcrossConditions.assignment_iff_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L414) | 414 |
-| [Becoming.DivisionAcrossConditions.hall_all_iff_headcount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L421) | 421 |
-| [Becoming.DivisionAcrossConditions.finRange_nodup_and_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L440) | 440 |
-| [Becoming.DivisionAcrossConditions.indexed_assignment_iff_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L471) | 471 |
-| [Becoming.DivisionAcrossConditions.get_injective_on_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L500) | 500 |
-| [Becoming.DivisionAcrossConditions.assignment_iff_indexed_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L514) | 514 |
-| [Becoming.DivisionAcrossConditions.hall_iff_indexed_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L542) | 542 |
-| [Becoming.DivisionAcrossConditions.mem_block](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L553) | 553 |
-| [Becoming.DivisionAcrossConditions.block_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L565) | 565 |
-| [Becoming.DivisionAcrossConditions.block_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L568) | 568 |
-| [Becoming.DivisionAcrossConditions.mem_tokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L582) | 582 |
-| [Becoming.DivisionAcrossConditions.tokens_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L592) | 592 |
-| [Becoming.DivisionAcrossConditions.tokens_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L602) | 602 |
-| [Becoming.DivisionAcrossConditions.token_bounds_iff_reachable_provision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L633) | 633 |
-| [Becoming.DivisionAcrossConditions.division_iff_reachable_provision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L692) | 692 |
-| [Becoming.DivisionAcrossConditions.draws_planOfUnits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L718) | 718 |
-| [Becoming.DivisionAcrossConditions.exclusive_plan_of_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L724) | 724 |
-| [Becoming.DivisionAcrossConditions.withinJoint_of_headcount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L744) | 744 |
-| [Becoming.DivisionAcrossConditions.mem_drawsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L761) | 761 |
-| [Becoming.DivisionAcrossConditions.withinJoint_of_division](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L782) | 782 |
-| [Becoming.DivisionAcrossConditions.block_in_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L819) | 819 |
-| [Becoming.DivisionAcrossConditions.tokens_in_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L823) | 823 |
-| [Becoming.DivisionAcrossConditions.assigned_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L833) | 833 |
-| [Becoming.DivisionAcrossConditions.filter_at_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L843) | 843 |
-| [Becoming.DivisionAcrossConditions.formationDraw_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L854) | 854 |
-| [Becoming.DivisionAcrossConditions.taken_eq_drawsAt_of_formation_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L872) | 872 |
-| [Becoming.DivisionAcrossConditions.filter_eq_keep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L899) | 899 |
-| [Becoming.DivisionAcrossConditions.total_formationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L909) | 909 |
-| [Becoming.DivisionAcrossConditions.withinJoint_and_zero_of_formation_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L935) | 935 |
-| [Becoming.DivisionAcrossConditions.reachable_provision_of_flow_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L953) | 953 |
-| [Becoming.DivisionAcrossConditions.feasible_flow_iff_reachable_provision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L994) | 994 |
-| [Becoming.DivisionAcrossConditions.Rations.enough_bags_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1054) | 1054 |
-| [Becoming.DivisionAcrossConditions.Rations.withinJoint_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1064) | 1064 |
-| [Becoming.DivisionAcrossConditions.Rations.assignment_after_release](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1077) | 1077 |
-| [Becoming.DivisionAcrossConditions.Rations.restricted_store_cannot_meet_double_need](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1084) | 1084 |
-| [Becoming.DivisionAcrossConditions.CrewDays.each_field_has_day_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1128) | 1128 |
-| [Becoming.DivisionAcrossConditions.CrewDays.assignment_after_monday_opens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1139) | 1139 |
-| [Becoming.DivisionAcrossConditions.repeated_need_can_fail_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1145) | 1145 |
-| [Becoming.DivisionAcrossConditions.repeated_unit_can_pass_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1156) | 1156 |
+| [Becoming.DivisionAcrossConditions.assigned_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L102) | 102 |
+| [Becoming.DivisionAcrossConditions.mem_assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L108) | 108 |
+| [Becoming.DivisionAcrossConditions.pick_mem_assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L120) | 120 |
+| [Becoming.DivisionAcrossConditions.assigned_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L129) | 129 |
+| [Becoming.DivisionAcrossConditions.mem_block](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L146) | 146 |
+| [Becoming.DivisionAcrossConditions.block_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L158) | 158 |
+| [Becoming.DivisionAcrossConditions.block_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L161) | 161 |
+| [Becoming.DivisionAcrossConditions.mem_tokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L175) | 175 |
+| [Becoming.DivisionAcrossConditions.tokens_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L185) | 185 |
+| [Becoming.DivisionAcrossConditions.tokens_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L195) | 195 |
+| [Becoming.DivisionAcrossConditions.distinct_bVertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L243) | 243 |
+| [Becoming.DivisionAcrossConditions.total_map_inl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L254) | 254 |
+| [Becoming.DivisionAcrossConditions.total_map_inr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L260) | 260 |
+| [Becoming.DivisionAcrossConditions.total_sublist_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L266) | 266 |
+| [Becoming.DivisionAcrossConditions.single_le_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L272) | 272 |
+| [Becoming.DivisionAcrossConditions.filter_sublist_of_imp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L280) | 280 |
+| [Becoming.DivisionAcrossConditions.total_filter_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L297) | 297 |
+| [Becoming.DivisionAcrossConditions.cutCondition_of_reachableProvision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L312) | 312 |
+| [Becoming.DivisionAcrossConditions.trimRow_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L387) | 387 |
+| [Becoming.DivisionAcrossConditions.trimRow_zero_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L399) | 399 |
+| [Becoming.DivisionAcrossConditions.trimRow_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L409) | 409 |
+| [Becoming.DivisionAcrossConditions.prefixBefore_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L445) | 445 |
+| [Becoming.DivisionAcrossConditions.prefixBefore_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L461) | 461 |
+| [Becoming.DivisionAcrossConditions.findSlotInRow_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L504) | 504 |
+| [Becoming.DivisionAcrossConditions.findSlotInRow_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L511) | 511 |
+| [Becoming.DivisionAcrossConditions.divFlowAux_total_cs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L721) | 721 |
+| [Becoming.DivisionAcrossConditions.divFlowAux_sum_fs_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L764) | 764 |
+| [Becoming.DivisionAcrossConditions.slotsAtC_distinct_and_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L807) | 807 |
+| [Becoming.DivisionAcrossConditions.divFlow_le_cap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L849) | 849 |
+| [Becoming.DivisionAcrossConditions.divFlow_pos_allows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L864) | 864 |
+| [Becoming.DivisionAcrossConditions.divFlow_total_cs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L884) | 884 |
+| [Becoming.DivisionAcrossConditions.division_iff_reachable_provision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L935) | 935 |
+| [Becoming.DivisionAcrossConditions.assignment_iff_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1134) | 1134 |
+| [Becoming.DivisionAcrossConditions.hall_all_iff_headcount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1162) | 1162 |
+| [Becoming.DivisionAcrossConditions.finRange_nodup_and_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1181) | 1181 |
+| [Becoming.DivisionAcrossConditions.indexed_assignment_iff_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1212) | 1212 |
+| [Becoming.DivisionAcrossConditions.get_injective_on_nodup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1241) | 1241 |
+| [Becoming.DivisionAcrossConditions.assignment_iff_indexed_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1255) | 1255 |
+| [Becoming.DivisionAcrossConditions.hall_iff_indexed_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1283) | 1283 |
+| [Becoming.DivisionAcrossConditions.draws_planOfUnits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1300) | 1300 |
+| [Becoming.DivisionAcrossConditions.exclusive_plan_of_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1306) | 1306 |
+| [Becoming.DivisionAcrossConditions.withinJoint_of_headcount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1326) | 1326 |
+| [Becoming.DivisionAcrossConditions.mem_drawsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1343) | 1343 |
+| [Becoming.DivisionAcrossConditions.withinJoint_of_division](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1364) | 1364 |
+| [Becoming.DivisionAcrossConditions.block_in_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1401) | 1401 |
+| [Becoming.DivisionAcrossConditions.tokens_in_roster](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1405) | 1405 |
+| [Becoming.DivisionAcrossConditions.assigned_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1415) | 1415 |
+| [Becoming.DivisionAcrossConditions.filter_at_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1425) | 1425 |
+| [Becoming.DivisionAcrossConditions.formationDraw_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1436) | 1436 |
+| [Becoming.DivisionAcrossConditions.taken_eq_drawsAt_of_formation_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1454) | 1454 |
+| [Becoming.DivisionAcrossConditions.filter_eq_keep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1481) | 1481 |
+| [Becoming.DivisionAcrossConditions.total_formationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1491) | 1491 |
+| [Becoming.DivisionAcrossConditions.withinJoint_and_zero_of_formation_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1517) | 1517 |
+| [Becoming.DivisionAcrossConditions.reachable_provision_of_flow_takes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1535) | 1535 |
+| [Becoming.DivisionAcrossConditions.feasible_flow_iff_reachable_provision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1576) | 1576 |
+| [Becoming.DivisionAcrossConditions.Rations.enough_bags_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1636) | 1636 |
+| [Becoming.DivisionAcrossConditions.Rations.withinJoint_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1646) | 1646 |
+| [Becoming.DivisionAcrossConditions.Rations.assignment_after_release](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1659) | 1659 |
+| [Becoming.DivisionAcrossConditions.Rations.restricted_store_cannot_meet_double_need](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1666) | 1666 |
+| [Becoming.DivisionAcrossConditions.CrewDays.each_field_has_day_without_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1710) | 1710 |
+| [Becoming.DivisionAcrossConditions.CrewDays.assignment_after_monday_opens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1721) | 1721 |
+| [Becoming.DivisionAcrossConditions.repeated_need_can_fail_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1727) | 1727 |
+| [Becoming.DivisionAcrossConditions.repeated_unit_can_pass_hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1738) | 1738 |
 
 Definitions and types:
 
 - `structure` [Becoming.DivisionAcrossConditions.Assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L37) (L37)
 - `def` [Becoming.DivisionAcrossConditions.neighbors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L44) (L44)
 - `def` [Becoming.DivisionAcrossConditions.Hall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L48) (L48)
-- `def` [Becoming.DivisionAcrossConditions.outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L68) (L68)
-- `def` [Becoming.DivisionAcrossConditions.scanSublists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L121) (L121)
-- `def` [Becoming.DivisionAcrossConditions.tight_or_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L146) (L146)
-- `def` [Becoming.DivisionAcrossConditions.assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L167) (L167)
-- `def` [Becoming.DivisionAcrossConditions.eligible_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L256) (L256)
-- `def` [Becoming.DivisionAcrossConditions.merge_assignments](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L298) (L298)
-- `def` [Becoming.DivisionAcrossConditions.combine_assignments](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L352) (L352)
-- `def` [Becoming.DivisionAcrossConditions.cons_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L359) (L359)
-- `def` [Becoming.DivisionAcrossConditions.assignWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L379) (L379)
-- `def` [Becoming.DivisionAcrossConditions.assignmentOfHall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L408) (L408)
-- `def` [Becoming.DivisionAcrossConditions.listedPosition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L491) (L491)
-- `def` [Becoming.DivisionAcrossConditions.block](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L550) (L550)
-- `def` [Becoming.DivisionAcrossConditions.tokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L579) (L579)
-- `abbrev` [Becoming.DivisionAcrossConditions.Division](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L614) (L614)
-- `def` [Becoming.DivisionAcrossConditions.ReachableProvision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L619) (L619)
-- `def` [Becoming.DivisionAcrossConditions.divisionOfReachableProvision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L701) (L701)
-- `def` [Becoming.DivisionAcrossConditions.planOfUnits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L714) (L714)
-- `def` [Becoming.DivisionAcrossConditions.drawsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L757) (L757)
-- `def` [Becoming.DivisionAcrossConditions.formationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L829) (L829)
-- `def` [Becoming.DivisionAcrossConditions.Rations.households](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1047) (L1047)
-- `def` [Becoming.DivisionAcrossConditions.Rations.bags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1048) (L1048)
-- `def` [Becoming.DivisionAcrossConditions.Rations.stored](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1049) (L1049)
-- `def` [Becoming.DivisionAcrossConditions.Rations.released](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1050) (L1050)
-- `inductive` [Becoming.DivisionAcrossConditions.CrewDays.Day](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1107) (L1107)
-- `def` [Becoming.DivisionAcrossConditions.CrewDays.fields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1111) (L1111)
-- `def` [Becoming.DivisionAcrossConditions.CrewDays.days](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1112) (L1112)
-- `def` [Becoming.DivisionAcrossConditions.CrewDays.workable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1114) (L1114)
-- `def` [Becoming.DivisionAcrossConditions.CrewDays.extended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1120) (L1120)
+- `def` [Becoming.DivisionAcrossConditions.scanSublists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L69) (L69)
+- `def` [Becoming.DivisionAcrossConditions.assigned](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L99) (L99)
+- `def` [Becoming.DivisionAcrossConditions.block](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L143) (L143)
+- `def` [Becoming.DivisionAcrossConditions.tokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L172) (L172)
+- `abbrev` [Becoming.DivisionAcrossConditions.Division](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L207) (L207)
+- `def` [Becoming.DivisionAcrossConditions.ReachableProvision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L212) (L212)
+- `def` [Becoming.DivisionAcrossConditions.bVertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L226) (L226)
+- `def` [Becoming.DivisionAcrossConditions.bCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L229) (L229)
+- `def` [Becoming.DivisionAcrossConditions.bSupply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L235) (L235)
+- `def` [Becoming.DivisionAcrossConditions.bDemand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L239) (L239)
+- `def` [Becoming.DivisionAcrossConditions.trimRow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L381) (L381)
+- `def` [Becoming.DivisionAcrossConditions.exactFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L437) (L437)
+- `def` [Becoming.DivisionAcrossConditions.prefixBefore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L441) (L441)
+- `def` [Becoming.DivisionAcrossConditions.findSlotInRow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L497) (L497)
+- `def` [Becoming.DivisionAcrossConditions.divisionOfFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L555) (L555)
+- `def` [Becoming.DivisionAcrossConditions.divisionOfReachableProvision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L641) (L641)
+- `def` [Becoming.DivisionAcrossConditions.divFlowAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L707) (L707)
+- `def` [Becoming.DivisionAcrossConditions.divFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L716) (L716)
+- `def` [Becoming.DivisionAcrossConditions.slotsAtC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L755) (L755)
+- `def` [Becoming.DivisionAcrossConditions.assignmentOfHall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1105) (L1105)
+- `def` [Becoming.DivisionAcrossConditions.listedPosition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1232) (L1232)
+- `def` [Becoming.DivisionAcrossConditions.planOfUnits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1296) (L1296)
+- `def` [Becoming.DivisionAcrossConditions.drawsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1339) (L1339)
+- `def` [Becoming.DivisionAcrossConditions.formationDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1411) (L1411)
+- `def` [Becoming.DivisionAcrossConditions.Rations.households](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1629) (L1629)
+- `def` [Becoming.DivisionAcrossConditions.Rations.bags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1630) (L1630)
+- `def` [Becoming.DivisionAcrossConditions.Rations.stored](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1631) (L1631)
+- `def` [Becoming.DivisionAcrossConditions.Rations.released](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1632) (L1632)
+- `inductive` [Becoming.DivisionAcrossConditions.CrewDays.Day](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1689) (L1689)
+- `def` [Becoming.DivisionAcrossConditions.CrewDays.fields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1693) (L1693)
+- `def` [Becoming.DivisionAcrossConditions.CrewDays.days](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1694) (L1694)
+- `def` [Becoming.DivisionAcrossConditions.CrewDays.workable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1696) (L1696)
+- `def` [Becoming.DivisionAcrossConditions.CrewDays.extended](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean#L1702) (L1702)
 
 </details>
 
