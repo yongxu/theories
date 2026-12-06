@@ -34,7 +34,7 @@ How do adaptive systems change, learn, and coordinate without exhausting what su
 
 ## What we are trying next (True Priorities)
 
-Ren’s 29 November instruction appoints the Codex coordinator, establishes English as the operational language and requires six individual 9/10 decisions. The [working record](reviews/2026-11-29/COORDINATION.md) tracks the three project dimensions and independent scientist, mathematician and alignment-researcher reviews.
+Ren’s 29 November instruction appoints the Codex coordinator and requires six individual 9/10 decisions (its English-only operational language clause was lifted on [6 December 2026](../sources/15-codex-theory-conversations/2026-12-06-situational-working-language.md) so languages are used situationally). The [working record](reviews/2026-11-29/COORDINATION.md) tracks the three project dimensions and independent scientist, mathematician and alignment-researcher reviews.
 
 The [working frontier plan · 前沿推进计划](FRONTIER-PLAN.md) locates the relevant proofs and experiments, identifies which questions can use them now, and names the evidence that would move each next question forward. Active cross-session deduplication, serialized `-j 1` Lean convergence order, and the priority pivot toward Rule 4/9 compression and prospective non-toy empirical contact are governed by [`COORDINATION-CONVERGENCE-2026-12-06.md`](COORDINATION-CONVERGENCE-2026-12-06.md) (Row `CC2`).
 
