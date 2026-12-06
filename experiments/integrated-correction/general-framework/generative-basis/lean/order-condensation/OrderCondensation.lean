@@ -86,7 +86,7 @@ theorem order_condensation_awakening_phase_separation
     (sLock : CapturedMindState) (hLock : sLock.locked = true) (hLoss0 : sLock.lossAccrued = 0)
     (floor T_nr shockThreshold t_wake : Nat)
     (hNoRet : NoReturnAt floor T_nr sLock) (hPast : T_nr ≤ shockThreshold)
-    (hBefore : t_wake < T_nr) (hFloorPre : floor ≤ sLock.reserve - t_wake)
+    (hFloorPre : floor ≤ sLock.reserve - t_wake)
     (hResPos : 0 < sLock.residualDrive) :
     (∀ t : Nat, (iterState (sealedIntrospectionStep S) t sLock).locked = true) ∧
     ¬ Viability.Kernel (painShockProc shockThreshold) (fun s => floor ≤ s.reserve) sLock ∧
@@ -95,8 +95,8 @@ theorem order_condensation_awakening_phase_separation
   have hLate := pain_shock_awakening_past_no_return_fails_viability
     floor T_nr shockThreshold sLock hLock hLoss0 hNoRet hPast
   have hEarly := early_awakening_before_no_return_restores_viability_and_open_future
-    floor T_nr t_wake sLock hBefore hFloorPre hResPos
-  exact ⟨fun t => (hSealed.2 t).1, hLate.2.2, hEarly.2⟩
+    floor T_nr t_wake sLock hNoRet hFloorPre hResPos
+  exact ⟨fun t => (hSealed.2.2 t).1, hLate.2.2, hEarly.2⟩
 
 /-- Living `OPEN_LOCUS` preserves both `Viability.Kernel` and `OpenFuture`. -/
 def LivingLocusViableAndOpen (floor : Nat) (s₀ : OpenLocusValueState) : Prop :=

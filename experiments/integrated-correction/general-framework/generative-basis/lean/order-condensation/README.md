@@ -2,7 +2,7 @@
 
 Strictly `0`-axiom (`[]`), `Init`-only L1 Lean 4 package (`leanprover/lean4:v4.30.0-rc2`, `-DwarningAsError=true`, `0` Mathlib, `0` `propext`/`Classical.choice`/`Quot.sound` on all authored theorems and definitions, `0` warnings, `0` `sorry`).
 
-- **Receipt totals (`order-condensation-verification.json`):** `52` kernel-audited `thmInfo` declarations (`47` proved authored theorems + `5` structure `Prop`-field projections) and `295` authored declarations (`425` total kernel environment constants across the 5 modules, all with `[]` axioms).
+- **Receipt totals (`order-condensation-verification.json`):** `52` kernel-audited `thmInfo` declarations (`47` proved authored theorems + `5` structure `Prop` projections) and `297` authored declarations (`427` total kernel environment constants across the 5 modules, all with `[]` axioms).
 
 ## Module Map & Public Theorems
 
@@ -19,13 +19,13 @@ Strictly `0`-axiom (`[]`), `Init`-only L1 Lean 4 package (`leanprover/lean4:v4.3
    - `dictatorial_flattening_smooth_yet_drains_floor`: scalar dictatorial flattening eliminates cycles (`StrictOrder`) yet ranks draining `.binge` highest and violates `Becoming.Viability.Kernel`.
    - `reflective_condensation_strict_viable_and_partial` (`立心`) & `three_regime_condensation_separation`: `reflectiveCondensation` is a `StrictOrder`, preserves `Becoming.Viability.Kernel` on every viable option, retains `IncommensurablePair` partiality above the floor, and separates all three regimes on `TriAct`.
 
-3. **[`OrderCondensation/AwakeningPhaseTransition.lean`](OrderCondensation/AwakeningPhaseTransition.lean)** (`17` `thmInfo`, `70` defs/types, `124` env constants, `[]` axioms):
+3. **[`OrderCondensation/AwakeningPhaseTransition.lean`](OrderCondensation/AwakeningPhaseTransition.lean)** (`17` `thmInfo`, `72` defs/types, `126` env constants, `[]` axioms):
    - `CapturedMindState`, `NoReturnAt`, `AffectiveJudge`, `acceptsSignal`, `SealedIntrospection`, `sealedIntrospectionStep`.
    - `sealed_introspection_cannot_break_lock`: joins `Becoming.ClosedCapture.lock_outlives_loss` — proxy-only valence-screened introspection stays locked forever while loss accrues past every bound.
    - `painShockStep` & `pain_shock_awakening_past_no_return_fails_viability`: Channel A pain-shock crisis unlocks `locked = false` past `NoReturnAt`, yet fails irreversible floor viability (`¬ Viability.Kernel`).
    - `coerciveStep` & `coercive_intervention_triggers_immune_lock`: coercive intervention on `selfIdentifiesWithProxy = true` triggers active immune lock and drains reserve below `floor`.
    - `deidentify`, `mirrorStep`, `mirror_without_residual_and_deidentification_stays_locked`: non-coercive mirroring without both nonzero `residualDrive` and counterfactual de-identification stays locked.
-   - `early_awakening_before_no_return_restores_viability_and_open_future`: Channel B (`deidentify`) + Channel C (`mirrorStep`) before `NoReturnAt` with `0 < residualDrive` restores `Becoming.Viability.Kernel` and `ConstructiveSynthesis.ReflectiveCapture.OpenFuture` (`AG EF`).
+   - `early_awakening_before_no_return_restores_viability_and_open_future`: derives `t_wake < T_nr` from `NoReturnAt` + `floor ≤ s₀.reserve - t_wake`, and applies Channel B (`deidentify`) + Channel C (`mirrorStep`) with `0 < residualDrive` to restore `Becoming.Viability.Kernel` and `ConstructiveSynthesis.ReflectiveCapture.OpenFuture` (`AG EF`).
 
 4. **[`OrderCondensation/MetaCaptureAndBoundaries.lean`](OrderCondensation/MetaCaptureAndBoundaries.lean)** (`8` `thmInfo`, `85` defs/types, `147` env constants, `[]` axioms):
    - `scalarizing_awakening_recreates_level2_closed_capture`: joins `Becoming.ClosedCapture.lock_outlives_loss` — re-scalarizing awakening/virtue into a Level-2 proxy recreates closed capture.

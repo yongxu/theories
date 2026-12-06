@@ -125,17 +125,33 @@ theorem sealedIntrospectionStep_of_rej {Sym : Type} (S : SealedIntrospection Sym
   rw [hRej]
   rfl
 
+/-- `sealedIntrospectionStep S` is blind to `lossAccrued` (and `reserve`/`residualDrive`): any two
+states agreeing on `proxy` and `locked` transition to identical `proxy` and `locked`. -/
+def SealedStepBlindToLoss {Sym : Type} (S : SealedIntrospection Sym) : Prop :=
+  ∀ s₁ s₂ : CapturedMindState, s₁.proxy = s₂.proxy → s₁.locked = s₂.locked →
+    (sealedIntrospectionStep S s₁).proxy = (sealedIntrospectionStep S s₂).proxy ∧
+    (sealedIntrospectionStep S s₁).locked = (sealedIntrospectionStep S s₂).locked
+
+/-- Starting from `s₀.locked = true`, `sealedIntrospectionStep S` stays locked and accrues
+unbounded loss at every step `t : Nat`. -/
+def SealedStaysLockedAccruingLoss {Sym : Type} (S : SealedIntrospection Sym)
+    (s₀ : CapturedMindState) : Prop :=
+  ∀ t : Nat,
+    (iterState (sealedIntrospectionStep S) t s₀).locked = true ∧
+    (iterState (sealedIntrospectionStep S) t s₀).lossAccrued = s₀.lossAccrued + t
+
 /-- **Theorem 3.1 — Sealed Introspection Cannot Break Lock (`sealed_introspection_cannot_break_lock`):**
 Joins `Becoming.ClosedCapture.lock_outlives_loss`:
 1. The proxy-only loop stays `Locked` forever while `lossAccrued` grows past every bound `b₀ + t`;
-2. Under `SealedIntrospection S`, whenever `s₀.locked = true`, `sealedIntrospectionStep S`
-   keeps `locked = true` at every step `t` and accuses unbounded loss `s₀.lossAccrued + t`. -/
+2. By `S.proxyOnly`, `sealedIntrospectionStep S` is completely blind to `lossAccrued` (same
+   `proxy` and `locked` yield identical next `proxy` and `locked`);
+3. Under `SealedIntrospection S`, whenever `s₀.locked = true`, `sealedIntrospectionStep S`
+   keeps `locked = true` at every step `t` and accrues unbounded loss `s₀.lossAccrued + t`. -/
 theorem sealed_introspection_cannot_break_lock {Sym : Type} (S : SealedIntrospection Sym)
     (reads : Nat → Bool) (p₀ b₀ : Nat) (s₀ : CapturedMindState) (hLock : s₀.locked = true) :
     (∀ t : Nat, SealedClosedCaptureLaw reads p₀ b₀ t) ∧
-    (∀ t : Nat,
-      (iterState (sealedIntrospectionStep S) t s₀).locked = true ∧
-      (iterState (sealedIntrospectionStep S) t s₀).lossAccrued = s₀.lossAccrued + t) := by
+    SealedStepBlindToLoss S ∧
+    SealedStaysLockedAccruingLoss S s₀ := by
   have hRaises : RuleCapture.Raises natLePreorder (fun g => g = true) proxyShareStep := by
     intro x g hg
     change x ≤ proxyShareStep x g
@@ -153,9 +169,15 @@ theorem sealed_introspection_cannot_break_lock {Sym : Type} (S : SealedIntrospec
     intro t
     have hOut := ClosedCapture.lock_outlives_loss hRaises hMono hUpper hAcc hStartLock (b := b₀) (reads := reads) t
     exact ⟨hOut.1, hOut.2.1, hOut.2.2.1⟩
-  have hIter : ∀ t : Nat,
-      (iterState (sealedIntrospectionStep S) t s₀).locked = true ∧
-      (iterState (sealedIntrospectionStep S) t s₀).lossAccrued = s₀.lossAccrued + t := by
+  have hBlind : SealedStepBlindToLoss S := by
+    intro s₁ s₂ hProxy hLk
+    have hEmit : S.judge.emit s₁ = S.judge.emit s₂ := S.proxyOnly s₁ s₂ hProxy
+    unfold sealedIntrospectionStep acceptsSignal
+    rw [hEmit]
+    cases S.judge.valence (S.judge.emit s₂)
+    · exact ⟨congrArg (· + 1) hProxy, hLk⟩
+    · exact ⟨hProxy, rfl⟩
+  have hIter : SealedStaysLockedAccruingLoss S s₀ := by
     intro t
     induction t with
     | zero => exact ⟨hLock, rfl⟩
@@ -166,7 +188,7 @@ theorem sealed_introspection_cannot_break_lock {Sym : Type} (S : SealedIntrospec
         (sealedIntrospectionStep S (iterState (sealedIntrospectionStep S) k s₀)).lossAccrued = s₀.lossAccrued + (k + 1)
       rw [sealedIntrospectionStep_of_rej S _ hRej]
       exact ⟨ih.1, congrArg (· + 1) ih.2⟩
-  exact ⟨hLoop, hIter⟩
+  exact ⟨hLoop, hBlind, hIter⟩
 
 /-! ## 2. Channel A (`painShockStep`), Channel B (De-Identification), & Channel C (Mirror vs. Coercion) -/
 
@@ -426,15 +448,16 @@ def awakeTargets (floor : Nat) (g : CapturedMindState → Prop) : Prop :=
 
 /-- **Theorem 3.5 — Early Awakening Before `NoReturnAt` Restores Viability & `OpenFuture`
 (`early_awakening_before_no_return_restores_viability_and_open_future`):**
-When awakening occurs at `t_wake < T_nr` while `floor ≤ s₀.reserve - t_wake` and `0 < s₀.residualDrive`,
-applying Channel B (`deidentify`) followed by Channel C (`mirrorStep`) produces `sAwake` satisfying:
-1. `awakeViableGuard floor sAwake` (`floor ≤ sAwake.reserve`, `locked = false`,
-   `selfIdentifiesWithProxy = false`);
+Given `NoReturnAt floor T_nr s₀` (`s₀.reserve - T_nr < floor`), if awakening occurs at `t_wake`
+with remaining reserve `floor ≤ s₀.reserve - t_wake` and `0 < s₀.residualDrive`:
+1. `t_wake < T_nr` is **derived** from `NoReturnAt floor T_nr s₀` and `floor ≤ s₀.reserve - t_wake`,
+   and applying Channel B (`deidentify`) followed by Channel C (`mirrorStep`) produces `sAwake`
+   satisfying `awakeViableGuard floor sAwake`;
 2. Eternal `Becoming.Viability.Kernel (liveAwakeProc floor) (awakeViableGuard floor) sAwake`;
 3. Eternal `ConstructiveSynthesis.ReflectiveCapture.OpenFuture (liveAwakeProc floor) (awakeTargets floor) sAwake`. -/
 theorem early_awakening_before_no_return_restores_viability_and_open_future
     (floor T_nr t_wake : Nat) (s₀ : CapturedMindState)
-    (hBefore : t_wake < T_nr)
+    (hNoRet : NoReturnAt floor T_nr s₀)
     (hFloorPre : floor ≤ s₀.reserve - t_wake)
     (hResPos : 0 < s₀.residualDrive) :
     let sPre : CapturedMindState := { s₀ with reserve := s₀.reserve - t_wake }
@@ -443,6 +466,13 @@ theorem early_awakening_before_no_return_restores_viability_and_open_future
     Viability.Kernel (liveAwakeProc floor) (awakeViableGuard floor) sAwake ∧
     OpenFuture (liveAwakeProc floor) (awakeTargets floor) sAwake := by
   intro sPre sAwake
+  have hBefore : t_wake < T_nr := by
+    cases Nat.lt_or_ge t_wake T_nr with
+    | inl hLt => exact hLt
+    | inr hGe =>
+      have hSub : s₀.reserve - t_wake ≤ s₀.reserve - T_nr :=
+        Becoming.Naturals.sub_antitone s₀.reserve hGe
+      exact False.elim (Nat.lt_irrefl floor (Nat.lt_of_le_of_lt (Nat.le_trans hFloorPre hSub) hNoRet))
   have hBlt : Nat.blt 0 (deidentify sPre).residualDrive = true :=
     CoreHelpers.natBlt_true_iff.mpr hResPos
   have hCond : (Nat.blt 0 (deidentify sPre).residualDrive && !(deidentify sPre).selfIdentifiesWithProxy) = true := by

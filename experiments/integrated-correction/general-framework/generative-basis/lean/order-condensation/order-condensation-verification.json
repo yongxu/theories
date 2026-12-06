@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T203643.905185Z",
+  "utc": "20261206T204523.807667Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `OrderCondensation` (`Row OC1`) across four zero-axiom Init-only L1 modules (`SeeingVsCounting`, `SecondOrderCondensation`, `AwakeningPhaseTransition`, `MetaCaptureAndBoundaries`) plus root barrel (`OrderCondensation.lean`). Formalizes epistemic faithfulness vs. counting (`faithful_seeing_compatible_with_zero_counting`, `linear_tradeoff_swamped_by_proxy_flood`, `veto_guarded_order_strict_and_resists_proxy_flood`, `deflattening_creates_incomparability_friction`), second-order condensation `立心` vs. akrasia and dictatorial flattening (`cue_switched_drives_produce_akrasia_cycle`, `dictatorial_flattening_smooth_yet_drains_floor`, `reflective_condensation_strict_viable_and_partial`, `three_regime_condensation_separation`), awakening phase transitions (`sealed_introspection_cannot_break_lock`, `pain_shock_awakening_past_no_return_fails_viability`, `coercive_intervention_triggers_immune_lock`, `mirror_without_residual_and_deidentification_stays_locked`, `early_awakening_before_no_return_restores_viability_and_open_future`), and Level-2 meta-capture vs. Living `OPEN_LOCUS` & dual boundaries (`scalarizing_awakening_recreates_level2_closed_capture`, `open_locus_value_invariant_prevents_meta_capture`, `finite_open_prefix_cannot_certify_eternal_openness`, `awakening_dynamics_not_entails_unrestricted`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real minds, institutions, or LLM training runs (Rule 2); finite passing open prefixes never certify eternal openness (`验 ⊭`); awakening past `NoReturnAt` fails irreversible floor viability; and unlocked reflective dynamics never entails `Becoming.Unrestricted` toward uncoupled one-way bearers (`独 ⊭`).",
   "source_paths": {
@@ -19,9 +19,9 @@
   "source_sha256": {
     "OrderCondensation.SeeingVsCounting": "474aa615a5f34a194694d8804193a817d0a12a5ed2e2a1b53c229922579482e6",
     "OrderCondensation.SecondOrderCondensation": "e1d6e961de7ad867acae351bcc1cb30c3e0dc5ffb3fa13c624b510337671a4e3",
-    "OrderCondensation.AwakeningPhaseTransition": "17f50b72322d0971cabe1e48425d8d4714b677bd891f584988bf6f2380d877b9",
+    "OrderCondensation.AwakeningPhaseTransition": "9d597e7a9c2c986046f05d92e54c7ec0e1b5c43e529d1e56da90bcbbf38c18f8",
     "OrderCondensation.MetaCaptureAndBoundaries": "d5c715ff132705fa2ef4dd056f7f39d605b416d2a8867b64a6cc98a35df636ad",
-    "OrderCondensation": "5db120dc4f79683425980f902968d14684f2333cfd65a19fab19c240d9114295"
+    "OrderCondensation": "21f2548a993a2917484d34195a64e097adf3eb87c96f5491281406e9a8f7d5f2"
   },
   "modules": [
     {
@@ -744,7 +744,7 @@
     {
       "module": "OrderCondensation.AwakeningPhaseTransition",
       "file": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
-      "sha256": "17f50b72322d0971cabe1e48425d8d4714b677bd891f584988bf6f2380d877b9",
+      "sha256": "9d597e7a9c2c986046f05d92e54c7ec0e1b5c43e529d1e56da90bcbbf38c18f8",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -757,9 +757,9 @@
         "Init"
       ],
       "transitive_import_count": 685,
-      "total_env_constants": 124,
+      "total_env_constants": 126,
       "authored_theorem_count": 17,
-      "authored_def_and_type_count": 70,
+      "authored_def_and_type_count": 72,
       "compiler_helper_count": 37,
       "authored_theorems": {
         "OrderCondensation.SealedIntrospection.proxyOnly": [],
@@ -828,6 +828,8 @@
         "OrderCondensation.SealedIntrospection.mk.noConfusion": [],
         "OrderCondensation.SealedIntrospection.noConfusion": [],
         "OrderCondensation.SealedIntrospection.recOn": [],
+        "OrderCondensation.SealedStaysLockedAccruingLoss": [],
+        "OrderCondensation.SealedStepBlindToLoss": [],
         "OrderCondensation.acceptsSignal": [],
         "OrderCondensation.awakeTargets": [],
         "OrderCondensation.awakeViableGuard": [],
@@ -1170,6 +1172,16 @@
         },
         {
           "name": "OrderCondensation.SealedIntrospection.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "OrderCondensation.SealedStaysLockedAccruingLoss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "OrderCondensation.SealedStepBlindToLoss",
           "kind": "definition",
           "axioms": []
         },
@@ -1903,7 +1915,7 @@
     {
       "module": "OrderCondensation",
       "file": "order-condensation/OrderCondensation.lean",
-      "sha256": "5db120dc4f79683425980f902968d14684f2333cfd65a19fab19c240d9114295",
+      "sha256": "21f2548a993a2917484d34195a64e097adf3eb87c96f5491281406e9a8f7d5f2",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -1967,5 +1979,5 @@
     }
   ],
   "total_authored_theorems": 52,
-  "total_authored_declarations": 295
+  "total_authored_declarations": 297
 }
