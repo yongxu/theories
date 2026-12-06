@@ -19,7 +19,7 @@
 | `P1_niche_isolation` | `0.05` | `2` | `False` | `5.0` | `0` | `TribeTag` (`0.987`) | `0.008` | `0.000` | `0.043` | `0.996` | `16.494` | **`PASS`** |
 | `P2_bounded_mixed_spillover` | `0.85` | `2` | `False` | `5.0` | `0` | `DefendedSymmetric` (`0.982`) | `0.982` | `0.000` | `0.977` | `0.981` | `11.074` | **`PASS`** |
 | `P3_scaling_degeneralization` | `0.85` | `4` | `True` | `5.0` | `0` | `ExactFeeder` (`0.982`) | `0.011` | `0.982` | `0.009` | `0.995` | `15.472` | **`PASS`** |
-| `P3_invasion_from_5pct` | `0.85` | `4` | `True` | `5.0` | `0` | `ExactFeeder` (`0.985`) | `0.008` | `0.985` | `0.008` | `0.994` | `15.492` | **`PASS`** |
+| `P3_invasion_from_5pct` | `0.85` | `4` | `True` | `5.0` | `0` | `ExactFeeder` (`0.985`) | `0.008` | `0.985` | `0.008` | `0.996` | `15.557` | **`PASS`** |
 | `P4A_scarcity_wall` | `0.85` | `2` | `False` | `1.0` | `0` | `DefendedSymmetric` (`0.985`) | `0.985` | `0.000` | `0.414` | `0.442` | `4.947` | **`FAIL` (pre-reg share gate; see §3)** |
 | `P4B_stealth_parasite_wall` | `0.85` | `2` | `False` | `5.0` | `5` | `SelfOnly` (`0.984`) | `0.007` | `0.000` | `0.002` | `0.988` | `7.911` | **`PASS`** |
 
@@ -31,7 +31,7 @@
 
 1. **`P1` (Niche Isolation — Confirmed):** At `p_mix = 0.05`, `TribeTag` dominates (`0.987 >= 0.70`), beating `DefendedSymmetric` (`0.008`) and `SelfOnly` (`0.002`). Across the `p_mix` sweep, `TribeTag` holds `>= 0.944` for `p_mix <= 0.25` and flips sharply to `DefendedSymmetric` (`0.945`) by `p_mix = 0.35`.
 2. **`P2` (Bounded Mixed Spillover — Confirmed):** At `p_mix = 0.85`, `B = 2 < K_req`, `M = 5.0`, `tau_obs = 0`, `DefendedSymmetric` sweeps to `0.982` (`>= 0.70`), `BlindAllCare` is eliminated by active parasites (`0.004`), and `benignOneWay` survival rises to `0.977` (`>= 0.70`) purely as a fiber-spillover side effect.
-3. **`P3` (Scaling De-Generalization Reversal — Confirmed):** Holding all `P2` parameters fixed except scaling `B = 4 >= K_req` and `causal_legible = True`, `ExactFeeder` sweeps from uniform init to `0.982` (and invades from a `5%` mutant seed to `0.985`), displacing `DefendedSymmetric` (`0.011`) and collapsing `benignOneWay` survival from `0.977` to **`0.009`** (`<= 0.25`) strictly from saving care cost (`C_CARE`).
+3. **`P3` (Scaling De-Generalization Reversal — Confirmed):** Holding all `P2` parameters fixed except scaling `B = 4 >= K_req` and `causal_legible = True`, `ExactFeeder` sweeps from uniform init to `0.982` (and invades from a `5%` mutant seed to `0.985`), displacing `DefendedSymmetric` (`0.011`) and collapsing `benignOneWay` survival from `0.977` to **`0.009`** (`<= 0.25`) through reserve advantages from dropping uncompensated `benignOneWay` care (`C_CARE = 0.12`), avoiding `t = 0` parasite probe loss (`C_CARE + D_PAR = 0.62` per parasite), and lower cognitive/monitoring overhead (`C_EXACT = 0.30 < C_MON = 0.60`).
 4. **`P4B` (Stealth Parasite Wall — Confirmed):** At `tau_obs = 5 >= T_obs = 4`, `DefendedSymmetric` collapses to `0.007` (`<= 0.15`), displaced by `SelfOnly` (`0.984`), collapsing `benignOneWay` survival to `0.002`. In the `tau_obs` sweep, `DefendedSymmetric` thrives only at `tau_obs = 0` (`0.982`) and already collapses at `tau_obs >= 1` (`0.013` at `tau_obs = 1`, `0.007` at `tau_obs >= 4`).
 
 ---
