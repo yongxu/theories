@@ -608,3 +608,8 @@ roots = ["AestheticMirrorHA4"]
 name = "Tier1UnifiedSpine"
 srcDir = "tier1-unified-spine"
 roots = ["Tier1UnifiedSpine"]
+
+[[lean_lib]]
+name = "EpistemicConcernUnification"
+srcDir = "epistemic-concern-unification"
+roots = ["EpistemicConcernUnification"]
