@@ -1722,6 +1722,20 @@
       "receipt": "language-emergence-grounding/language-emergence-grounding-verification.json",
       "checker": "language-emergence-grounding/check_language_emergence_grounding.py",
       "tamper_test": "language-emergence-grounding/test_language_emergence_grounding_tampers.py"
+    },
+    {
+      "module": "CompressionSpillover",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-compression-spillover-four-phase-scope-genesis-and-scaling-degeneralization-wall",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "compression-spillover/CompressionSpillover.lean",
+      "receipt": "compression-spillover/compression-spillover-verification.json",
+      "checker": "compression-spillover/check_compression_spillover.py",
+      "tamper_test": "compression-spillover/test_compression_spillover_tampers.py"
     }
   ]
 }

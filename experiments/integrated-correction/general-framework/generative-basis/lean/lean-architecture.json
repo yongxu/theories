@@ -279,7 +279,8 @@
         "BatchCoordination",
         "OrderCondensation",
         "IntersubjectiveScopeWidening",
-        "LanguageEmergenceGrounding"
+        "LanguageEmergenceGrounding",
+        "CompressionSpillover"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -350,7 +351,8 @@
         "BatchCoordination",
         "OrderCondensation",
         "IntersubjectiveScopeWidening",
-        "LanguageEmergenceGrounding"
+        "LanguageEmergenceGrounding",
+        "CompressionSpillover"
       ],
       "compat_alias_modules": []
     }

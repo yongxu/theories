@@ -669,3 +669,8 @@ roots = ["IntersubjectiveScopeWidening"]
 name = "LanguageEmergenceGrounding"
 srcDir = "language-emergence-grounding"
 roots = ["LanguageEmergenceGrounding"]
+
+[[lean_lib]]
+name = "CompressionSpillover"
+srcDir = "compression-spillover"
+roots = ["CompressionSpillover"]
