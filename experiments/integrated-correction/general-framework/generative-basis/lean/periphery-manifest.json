@@ -1764,6 +1764,20 @@
       "receipt": "tier1-unified-spine/tier1-unified-spine-verification.json",
       "checker": "tier1-unified-spine/check_tier1_unified_spine.py",
       "tamper_test": "tier1-unified-spine/test_tier1_unified_spine_tampers.py"
+    },
+    {
+      "module": "EpistemicConcernUnification",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "epistemic-concern-unification-scope-truncation-subrank-ablation-and-dormant-fiber-walls",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "epistemic-concern-unification/EpistemicConcernUnification.lean",
+      "receipt": "epistemic-concern-unification/epistemic-concern-unification-verification.json",
+      "checker": "epistemic-concern-unification/check_epistemic_concern_unification.py",
+      "tamper_test": "epistemic-concern-unification/test_epistemic_concern_unification_tampers.py"
     }
   ]
 }

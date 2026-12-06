@@ -185,7 +185,8 @@
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
-        "Tier1UnifiedSpine"
+        "Tier1UnifiedSpine",
+        "EpistemicConcernUnification"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -226,7 +227,8 @@
         "AestheticMirrorDeepening",
         "QuantumDeepFoundations",
         "AestheticMirrorHA4",
-        "Tier1UnifiedSpine"
+        "Tier1UnifiedSpine",
+        "EpistemicConcernUnification"
       ]
     },
     "bridges-legacy": {
