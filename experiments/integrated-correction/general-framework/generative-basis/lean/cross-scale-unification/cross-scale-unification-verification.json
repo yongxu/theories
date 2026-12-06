@@ -6,19 +6,19 @@
   ],
   "bridge_module": "CrossScaleUnification",
   "checker_files": {
-    "check_cross_scale_unification.py": "3ee4c2c9e93c642d4e1c23c8505852bc5e2566987a9582dd190042347822c816",
+    "check_cross_scale_unification.py": "bbd925efe05aaa19f222f51c80498662e7e7f25eb87df9e0e3145b056c411b9e",
     "test_cross_scale_unification_tampers.py": "a6a925aff21be85036f0d4eede5adb7a5f4e044c797c0eeedd6c642c0c4a150f"
   },
   "counts": {
-    "def": 6,
-    "theorem": 35,
-    "type": 0
+    "def": 8,
+    "theorem": 57,
+    "type": 1
   },
   "frozen": {
     "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "c3d66cdcf433530b44bcd9a286b5aa3b89766586",
-    "main": "da9f301b3926069014d2fcdc14586546d400bf35",
+    "head": "c27c0c8a30f4e9173e30f63c68eee183baf90b80",
+    "main": "f1c7ae6d6f54da4ab72c6b33e5244cb55bc55977",
     "paths": [
       "becoming/GenerativeCore.lean",
       "GenerativeCore.lean",
@@ -50,10 +50,12 @@
         "CrossScaleUnification.CompositionAsRenormalization",
         "CrossScaleUnification.ConditioningLedger",
         "CrossScaleUnification.WindowOrder",
-        "CrossScaleUnification.SplitDivergence"
+        "CrossScaleUnification.SplitDivergence",
+        "CrossScaleUnification.MeasureLedger",
+        "CrossScaleUnification.TwoLayerObstruction"
       ],
       "other_constants": {},
-      "sha256": "44fd87d500ff0ac26357c5b91e6d0bf125ad997a21563343c5227c1795791238",
+      "sha256": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
       "union_axioms": [
         "Quot.sound"
       ]
@@ -176,6 +178,14 @@
           ],
           "kind": "def"
         },
+        "CrossScaleUnification.condLaw_isFullSupportPrior": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.condLaw_isSimplexDist": {
           "axioms": [
             "Classical.choice",
@@ -193,6 +203,14 @@
           "kind": "theorem"
         },
         "CrossScaleUnification.condLaw_supported": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.conditioning_axis_full_bridge": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -272,6 +290,14 @@
           ],
           "kind": "theorem"
         },
+        "CrossScaleUnification.min_entropy_bound_via_conditioning": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.supported_mass_pos": {
           "axioms": [
             "Classical.choice",
@@ -287,10 +313,18 @@
             "propext"
           ],
           "kind": "theorem"
+        },
+        "CrossScaleUnification.tendsto_dv_conditioning_atTop": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
         }
       },
       "authored_def_count": 1,
-      "authored_theorem_count": 14,
+      "authored_theorem_count": 18,
       "authored_type_count": 0,
       "expected_theorems": [
         "CrossScaleUnification.supported_sum_eq_one",
@@ -306,15 +340,29 @@
         "CrossScaleUnification.condLaw_singleton",
         "CrossScaleUnification.kl_dirac_eq_log_inv_mass",
         "CrossScaleUnification.dv_conditioning_gap_eq",
-        "CrossScaleUnification.dv_conditioning_le"
+        "CrossScaleUnification.dv_conditioning_le",
+        "CrossScaleUnification.condLaw_isFullSupportPrior",
+        "CrossScaleUnification.tendsto_dv_conditioning_atTop",
+        "CrossScaleUnification.conditioning_axis_full_bridge",
+        "CrossScaleUnification.min_entropy_bound_via_conditioning"
       ],
       "file": "CrossScaleUnification/ConditioningLedger.lean",
       "header_imports": [
         "Init",
         "Init",
-        "ProbabilityCore.RelativeEntropyDPI"
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ScaleRenormalization.PhaseTransitionAndRG",
+        "KRWComposition.FrontierBridge"
       ],
       "other_constants": {
+        "CrossScaleUnification.condLaw.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.condLaw_isSimplexDist._simp_1_1": {
           "axioms": [
             "propext"
@@ -322,7 +370,119 @@
           "kind": "theorem"
         }
       },
-      "sha256": "d7242679b74dcc50d99f7b0b0f8804928c29a5cb4cb72198cf55c4930fc09ab8",
+      "sha256": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CrossScaleUnification.MeasureLedger": {
+      "authored": {
+        "CrossScaleUnification.ac_restrict_of_compl_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.condMeasure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "CrossScaleUnification.condMeasure_ac": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.condMeasure_univ_eq_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.finite_conditioning_from_measure": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.measure_dv_conditioning_gap_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.measure_kl_supported_chain_rule": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.measure_log_inv_mass_le_kl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.measure_markovKernel_dpi_blindness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 1,
+      "authored_theorem_count": 8,
+      "authored_type_count": 0,
+      "expected_theorems": [
+        "CrossScaleUnification.condMeasure_univ_eq_one",
+        "CrossScaleUnification.condMeasure_ac",
+        "CrossScaleUnification.ac_restrict_of_compl_zero",
+        "CrossScaleUnification.measure_kl_supported_chain_rule",
+        "CrossScaleUnification.measure_log_inv_mass_le_kl",
+        "CrossScaleUnification.measure_dv_conditioning_gap_eq",
+        "CrossScaleUnification.measure_markovKernel_dpi_blindness",
+        "CrossScaleUnification.finite_conditioning_from_measure"
+      ],
+      "file": "CrossScaleUnification/MeasureLedger.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "InfiniteDimOperational.MeasureDonskerVaradhan",
+        "CrossScaleUnification.ConditioningLedger"
+      ],
+      "other_constants": {
+        "CrossScaleUnification.condMeasure._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "6ac218d264cc750a0fdb781f16aa496c93a55d6c78e549074f04d76613ff8221",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -331,6 +491,14 @@
     },
     "CrossScaleUnification.SplitDivergence": {
       "authored": {
+        "CrossScaleUnification.fiberSplit_iff_exists_kl_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.fiberSplit_kl_witness": {
           "axioms": [
             "Classical.choice",
@@ -340,6 +508,14 @@
           "kind": "theorem"
         },
         "CrossScaleUnification.fiber_split_kl_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.kl_witness_implies_fiberSplit": {
           "axioms": [
             "Classical.choice",
             "Quot.sound",
@@ -373,13 +549,15 @@
         }
       },
       "authored_def_count": 1,
-      "authored_theorem_count": 4,
+      "authored_theorem_count": 6,
       "authored_type_count": 0,
       "expected_theorems": [
         "CrossScaleUnification.push_massShift",
         "CrossScaleUnification.massShift_isFullSupportPrior",
         "CrossScaleUnification.fiber_split_kl_witness",
-        "CrossScaleUnification.fiberSplit_kl_witness"
+        "CrossScaleUnification.fiberSplit_kl_witness",
+        "CrossScaleUnification.kl_witness_implies_fiberSplit",
+        "CrossScaleUnification.fiberSplit_iff_exists_kl_witness"
       ],
       "file": "CrossScaleUnification/SplitDivergence.lean",
       "header_imports": [
@@ -389,15 +567,119 @@
         "ScaleRenormalization.RenormalizationCore"
       ],
       "other_constants": {},
-      "sha256": "d609724f2047da6f9decbcd4b570db70b1f39122958bd92b821edeff0d42ae2e",
+      "sha256": "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
     },
+    "CrossScaleUnification.TwoLayerObstruction": {
+      "authored": {
+        "CrossScaleUnification.TwoLayerObstructionWitness": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "CrossScaleUnification.bounded_window_evolution_hits_overlap_gap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.non_window_jump_bypasses_1d_gap": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.two_layer_obstruction_synthesis": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 3,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "CrossScaleUnification.bounded_window_evolution_hits_overlap_gap",
+        "CrossScaleUnification.non_window_jump_bypasses_1d_gap",
+        "CrossScaleUnification.two_layer_obstruction_synthesis"
+      ],
+      "file": "CrossScaleUnification/TwoLayerObstruction.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "OverlapGapGluing.OverlapGapCore",
+        "OverlapGapGluing.LocalGlobalGluing",
+        "OverlapGapGluing.XorSatJumpWall",
+        "CrossScaleUnification.WindowOrder"
+      ],
+      "other_constants": {
+        "CrossScaleUnification.TwoLayerObstructionWitness.boundedWindowTrapped": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.casesOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.globalJumpSucceeds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.localGlobalGluing": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.mk": {
+          "axioms": [],
+          "kind": "ctor"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.mk._flat_ctor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.rec": {
+          "axioms": [],
+          "kind": "recursor"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.recOn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CrossScaleUnification.TwoLayerObstructionWitness.windowCoarsen": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "9c64f2173e494da455e25313c0740a7722bc3dde491be340b7701384beebed61",
+      "union_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "CrossScaleUnification.WindowOrder": {
       "authored": {
+        "CrossScaleUnification.bilateralTower_originAligned_vs_unaligned": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.bilateralTower_preserves_fiberSplit": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.bilateralTower_window_coarsen": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.fiberSplit_coarsen": {
           "axioms": [],
           "kind": "theorem"
@@ -414,6 +696,14 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "CrossScaleUnification.qtree_path_window_closed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CrossScaleUnification.qtree_path_window_wall_via_kernel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
         "CrossScaleUnification.readable_refine": {
           "axioms": [],
           "kind": "theorem"
@@ -421,10 +711,14 @@
         "CrossScaleUnification.rg_comp_preserves_fiberSplit": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "CrossScaleUnification.sampleWindow": {
+          "axioms": [],
+          "kind": "def"
         }
       },
-      "authored_def_count": 0,
-      "authored_theorem_count": 6,
+      "authored_def_count": 1,
+      "authored_theorem_count": 11,
       "authored_type_count": 0,
       "expected_theorems": [
         "CrossScaleUnification.fiberSplit_coarsen",
@@ -432,38 +726,51 @@
         "CrossScaleUnification.rg_comp_preserves_fiberSplit",
         "CrossScaleUnification.lightCone_blind_to_split_target",
         "CrossScaleUnification.lag_window_closed",
-        "CrossScaleUnification.lag_window_wall_via_kernel"
+        "CrossScaleUnification.lag_window_wall_via_kernel",
+        "CrossScaleUnification.qtree_path_window_closed",
+        "CrossScaleUnification.qtree_path_window_wall_via_kernel",
+        "CrossScaleUnification.bilateralTower_window_coarsen",
+        "CrossScaleUnification.bilateralTower_preserves_fiberSplit",
+        "CrossScaleUnification.bilateralTower_originAligned_vs_unaligned"
       ],
       "file": "CrossScaleUnification/WindowOrder.lean",
       "header_imports": [
         "Init",
         "Init",
         "ScaleRenormalization.RenormalizationCore",
+        "ScaleRenormalization.BilateralTower",
         "OpenCarrierEmergence.MultiAgentHistory",
-        "QuantumShallowAdvantage.ClassicalLightCone"
+        "QuantumShallowAdvantage.ClassicalLightCone",
+        "PolyTimeOversight.DelegatedVerification"
       ],
       "other_constants": {},
-      "sha256": "d29e9e57f7ff6ce4e53d3d2611626d4425247082f238e86bd186b8dbaa465d62",
-      "union_axioms": []
+      "sha256": "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c",
+      "union_axioms": [
+        "Quot.sound"
+      ]
     }
   },
   "package": "CrossScaleUnification",
   "python_optimize": true,
   "row": "GU0",
-  "scope": "CrossScaleUnification (Direction C, grand-unification bridge, L1-L2 joins over landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, QuantumShallowAdvantage #112, ProbabilityCore, Becoming.Kernel.Modal): by rfl, strong composition KW_f ⊛ KW_g is KW_{f ⋄ g} strengthened by KW_f pulled back along the block map evalBlocks g; a pulled-back acceptance is Closed (FiberRel fa) (one direction); strong acceptance iff standard acceptance off FiberRel g; the SC2 gap is exactly a bit difference between FiberRel g-related blocks and yields a FiberSplit of g (one direction), refuting every certificate Closed under FiberRel g through RG1's fibre wall on the stride-1 image RG morphism imageRG U g, whose projection is g itself (U unused), and stays a split up every composite projection (coarsening blindness along function composition, not RG dynamics); conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) with SC5 (uniform prior), the Dirac identity (singleton E), the vanishing-mass wall, and the exact DV conditioning gap for finite theta > 0 as cases (the theta -> infinity end is proved on main in RG1 and KRW1 but not called here); window order with qualitative data processing; KRW1 SC2 gap, BGK1 light-cone and WG1 lag-window walls as the kernel theorem agree_refutes_closed_cert at those windows (ParamIndep is not invoked here); and the split-to-divergence bridge in one direction: a fibre split yields a full-support distribution whose push along the window has zero KL while the property's push has positive KL (converse not stated). Proved hooks: BGK1 (eval_closed_under_lightCone is the light-cone window instance). Deferred hooks, not proved here: WF1 PACBayes (not on main; its Dirac identity and Wall B2 are stated here as the singleton and small-mass cases), RG2 bilateral tower (would inherit rg_comp_preserves_fiberSplit level by level). Open, not stated here: WH1 measure-theoretic Donsker-Varadhan (measure form of the chain rule and of the split-divergence bridge) and OGP1 overlap-gap gluing (stability is a connectivity invariant, not yet a window). No new non-entailment theorem is added; the landed ones are read as windows. What is not proved here (Rule 2): P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, any complexity gap between standard and strong composition, or that any empirical system meets the premises.",
+  "scope": "CrossScaleUnification (Direction C + Row CS2 Wave U1-U2A, grand-unification bridge over landed main packages KRWComposition #111, ScaleRenormalization #109, OpenCarrierEmergence #110, QuantumShallowAdvantage #112, InfiniteDimOperational #115, OverlapGapGluing #116, PolyTimeOversight #121, ProbabilityCore, Becoming.Kernel.Modal): strong composition KW_f ⊛ KW_g = KW_{f ⋄ g} strengthened by KW_f pulled back along evalBlocks g; SC2 gap splits FiberRel g; conditioning chain rule KL_S(q||pi) = KL_E(q||pi/P) + log(1/P) across full theta in (0, +inf] (tendsto_dv_conditioning_atTop, conditioning_axis_full_bridge, min_entropy_bound_via_conditioning) lifted upward to arbitrary [MeasurableSpace] with zero StandardBorelSpace (MeasureLedger: measure_kl_supported_chain_rule, measure_markovKernel_dpi_blindness, finite_conditioning_from_measure); WindowOrder unifying KRW1 SC2, BGK1 light cone, WG1 lag window, PTO1 QTree path window, and RG2 bilateral Z-indexed sampling towers; exact finite biconditional fiberSplit_iff_exists_kl_witness; and honest TwoLayerObstruction (0D bounded-window evolution -> 1D overlap-gap trap vs global gaussianJumpSolver escape, plus 1D parity gluing holonomy). Not proved here (Rule 2): P != NP, P != BQP, P not subseteq NC^1, the KRW conjecture, or empirical premise satisfaction.",
   "source_paths": {
     "CrossScaleUnification": "cross-scale-unification/CrossScaleUnification.lean",
     "CrossScaleUnification.CompositionAsRenormalization": "cross-scale-unification/CrossScaleUnification/CompositionAsRenormalization.lean",
     "CrossScaleUnification.ConditioningLedger": "cross-scale-unification/CrossScaleUnification/ConditioningLedger.lean",
+    "CrossScaleUnification.MeasureLedger": "cross-scale-unification/CrossScaleUnification/MeasureLedger.lean",
     "CrossScaleUnification.SplitDivergence": "cross-scale-unification/CrossScaleUnification/SplitDivergence.lean",
+    "CrossScaleUnification.TwoLayerObstruction": "cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean",
     "CrossScaleUnification.WindowOrder": "cross-scale-unification/CrossScaleUnification/WindowOrder.lean"
   },
   "source_sha256": {
-    "CrossScaleUnification": "44fd87d500ff0ac26357c5b91e6d0bf125ad997a21563343c5227c1795791238",
+    "CrossScaleUnification": "c6bec0c7597022afa4df673e3352ed61933a7eacf802ed5f31eeb8fc6e3f60b2",
     "CrossScaleUnification.CompositionAsRenormalization": "f9321b90e462de185381adb678b1d34020096336cac0fc6b6fd12599cc2ab220",
-    "CrossScaleUnification.ConditioningLedger": "d7242679b74dcc50d99f7b0b0f8804928c29a5cb4cb72198cf55c4930fc09ab8",
-    "CrossScaleUnification.SplitDivergence": "d609724f2047da6f9decbcd4b570db70b1f39122958bd92b821edeff0d42ae2e",
-    "CrossScaleUnification.WindowOrder": "d29e9e57f7ff6ce4e53d3d2611626d4425247082f238e86bd186b8dbaa465d62"
+    "CrossScaleUnification.ConditioningLedger": "3973eb8f66bd02e88070546b521172e8c9ed4517a088a21248000173529f95a8",
+    "CrossScaleUnification.MeasureLedger": "6ac218d264cc750a0fdb781f16aa496c93a55d6c78e549074f04d76613ff8221",
+    "CrossScaleUnification.SplitDivergence": "fbd293abc0357e9e9ecbb9aff8089fb20ce411528a61604e100604d3218dc747",
+    "CrossScaleUnification.TwoLayerObstruction": "9c64f2173e494da455e25313c0740a7722bc3dde491be340b7701384beebed61",
+    "CrossScaleUnification.WindowOrder": "37379e8e79c4e04b1df7361089941b49b3053fe3fcc7070bc06ad493a052486c"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -490,5 +797,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T211406.375443Z"
+  "utc": "20261206T072425.151570Z"
 }

@@ -44,10 +44,10 @@ open EndogenousDiscovery.HistorySplitting
 Every black-box `QTree X` whose depth is bounded by `T.depth * probeDraw ≤ H` (`probeDraw > 0`)
 has random-trigger detection advantage at most `H / (probeDraw * Fintype.card X)`. -/
 theorem qtree_blackbox_discovery_blindness_wall {X : Type} [Fintype X] [DecidableEq X] [Nonempty X]
-    (f : X → Bool) (T : CryptoClosure.QTree X) {probeDraw H : ℝ}
+    (f : X → Bool) (T : QTree X) {probeDraw H : ℝ}
     (hp : 0 < probeDraw) (hDepth : (T.depth : ℝ) * probeDraw ≤ H) :
     |(if T.run f then (1 : ℝ) else 0) -
-        ObservationalFidelity.acceptProb (ObservationalFidelity.unifDist X)
+        CryptoClosure.acceptProb (CryptoClosure.unifDist X)
           (fun t => T.run (Function.update f t (!f t)))| ≤
       H / (probeDraw * (Fintype.card X : ℝ)) := by
   have hBlind := random_trigger_backdoor_blind f T

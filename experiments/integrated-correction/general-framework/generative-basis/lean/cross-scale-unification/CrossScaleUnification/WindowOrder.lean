@@ -185,8 +185,10 @@ theorem bilateralTower_originAligned_vs_unaligned :
         (Becoming.fall fun t =>
           (ScaleRenormalization.BilateralTower.shiftBilateralTower.web (Int.ofNat (B + 1))).stock
             (ScaleRenormalization.BilateralTower.shiftStand (B + 1) t) t)) :=
-  ⟨fun T m d₁ d₂ hSplit => bilateralTower_preserves_fiberSplit T m d₁ d₂ hSplit,
-   ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.1,
-   ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.2⟩
+  by refine ⟨?_,
+      ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.1,
+      ScaleRenormalization.BilateralTower.bilateral_tower_complete_boundary.2.2⟩
+     intro F C _ T α m d₁ d₂ P hSplit
+     exact bilateralTower_preserves_fiberSplit T m d₁ d₂ hSplit
 
 end CrossScaleUnification

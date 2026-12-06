@@ -29,6 +29,7 @@ falsely conflating 1D path connectivity (`HasOverlapGap`) with 0D window indisti
 namespace CrossScaleUnification
 
 open OverlapGapGluing
+open ScaleRenormalization.RenormalizationCore
 
 /-! ## 1. 0D Bounded-Window Evolution → 1D Overlap-Gap Trap -/
 
@@ -70,8 +71,8 @@ gluing vs. contradiction holonomy). -/
 structure TwoLayerObstructionWitness (n δ : Nat) : Prop where
   windowCoarsen : ∀ {S Q₁ Q₂ : Type} {q₁ : S → Q₁} {q₂ : S → Q₂} {P : S → Prop},
     (∀ s t, q₁ s = q₁ t → q₂ s = q₂ t) →
-    Becoming.Kernel.Modal.FiberSplit q₁ P →
-    Becoming.Kernel.Modal.FiberSplit q₂ P
+    FiberSplit q₁ P →
+    FiberSplit q₂ P
   boundedWindowTrapped : ∀ (A : XorSatSystem n → Word n),
     BoundedLightConeAlg (twoIslandPath n) A δ →
     XorSatSystem.Sat (twoIslandSystem n 0) (A (twoIslandSystem n 0)) →

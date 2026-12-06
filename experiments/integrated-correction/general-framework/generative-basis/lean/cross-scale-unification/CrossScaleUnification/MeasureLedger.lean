@@ -96,9 +96,9 @@ theorem measure_kl_supported_chain_rule {α : Type u} [MeasurableSpace α]
     exact hμEc
   have hμ_res : μ.restrict E = μ := Measure.restrict_eq_self_of_ae_mem h_ae_mem
   have h_wd : μ = 0 + (ν.restrict E).withDensity (μ.rnDeriv ν) := by
-    rw [zero_add, ← Measure.restrict_withDensity hE, Measure.withDensity_rnDeriv_eq μ ν h_ac, hμ_res]
+    rw [zero_add, ← restrict_withDensity hE, Measure.withDensity_rnDeriv_eq μ ν h_ac, hμ_res]
   have h_rn_eq : μ.rnDeriv ν =ᵐ[ν.restrict E] μ.rnDeriv (ν.restrict E) :=
-    Measure.eq_rnDeriv (Measure.measurable_rnDeriv μ ν) MutuallySingular.zero_left h_wd
+    Measure.eq_rnDeriv (Measure.measurable_rnDeriv μ ν) Measure.MutuallySingular.zero_left h_wd
   have h_llr_res : llr μ (ν.restrict E) =ᵐ[μ] llr μ ν := by
     filter_upwards [h_ac_res.ae_le h_rn_eq] with x hx
     simp only [llr, hx]
@@ -180,7 +180,7 @@ theorem measure_markovKernel_dpi_blindness {α β γ : Type*}
     klDiv (τ ∘ₘ (κ ∘ₘ μ)) (τ ∘ₘ (κ ∘ₘ ν)) = 0 := by
   have hDPI := measure_klDiv_markovKernel_dpi τ (κ ∘ₘ μ) (κ ∘ₘ ν)
   rw [hZero] at hDPI
-  exact le_antisymm hDPI (zero_le _)
+  exact le_antisymm hDPI zero_le
 
 /-! ## 4. Recovery of finite `ConditioningLedger` from the measure layer -/
 

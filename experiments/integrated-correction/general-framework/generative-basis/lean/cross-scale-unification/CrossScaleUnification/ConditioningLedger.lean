@@ -291,7 +291,7 @@ theorem tendsto_dv_conditioning_atTop {U : Type*} [DecidableEq U] (S E : Finset 
   have hSupLe : E.sup' hE ℓ ≤ S.sup' (nonempty_of_isFullSupportPrior hπ) ℓ :=
     Finset.sup'_le hE _ fun u hu => Finset.le_sup' ℓ (hES hu)
   exact ⟨hLower,
-    tendsto_riskSensitiveValue_atTop E hE (condLaw E π) (condLaw_isFullSupportPrior hπE hE),
+    tendsto_riskSensitiveValue_atTop E hE (condLaw E π) ℓ (condLaw_isFullSupportPrior hπE hE),
     tendsto_riskSensitiveValue_atTop S (nonempty_of_isFullSupportPrior hπ) π ℓ hπ,
     hSupLe⟩
 

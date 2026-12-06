@@ -150,7 +150,7 @@ theorem kl_witness_implies_fiberSplit {U W : Type*} [DecidableEq U] [DecidableEq
     ∃ s ∈ S, ∃ t ∈ S, q s = q t ∧ p s ≠ p t := by
   classical
   by_contra hNo
-  push_neg at hNo
+  push Not at hNo
   let d : W → Bool := fun w =>
     if hw : ∃ u ∈ S, q u = w then p (Classical.choose hw) else false
   have hFactor : ∀ u ∈ S, p u = d (q u) := by
@@ -191,7 +191,7 @@ exists a full-support distribution `μ` invisible to `q` (`KL = 0`) and visible 
 theorem fiberSplit_iff_exists_kl_witness {U W : Type*} [Fintype U] [DecidableEq U] [DecidableEq W]
     (q : U → W) (p : U → Bool) (ν : U → ℝ)
     (hν : IsFullSupportPrior Finset.univ ν) :
-    Becoming.Kernel.Modal.FiberSplit q (fun u => p u = true) ↔
+    FiberSplit q (fun u => p u = true) ↔
       ∃ μ : U → ℝ, IsFullSupportPrior Finset.univ μ ∧
         ProbabilityCore.klDiv (Finset.univ.image q)
           (push Finset.univ q μ) (push Finset.univ q ν) = 0 ∧

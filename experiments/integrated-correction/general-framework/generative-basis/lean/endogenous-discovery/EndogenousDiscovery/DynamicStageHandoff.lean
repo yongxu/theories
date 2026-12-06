@@ -43,7 +43,7 @@ set_option genSizeOfSpec false
 namespace EndogenousDiscovery.DynamicStageHandoff
 
 open Becoming
-open Becoming.Generative
+open Generative
 open Becoming.Viability
 
 universe u v w
@@ -105,7 +105,7 @@ def EnabledStep {S A : Type} (P : Process S A) (K : S → Prop) : Prop :=
 
 def subOneLe : (a b : Nat) → a ≤ b → a - 1 ≤ b
   | 0, _, _ => Nat.zero_le _
-  | _ + 1, b, h => Nat.le_trans (Nat.pred_le _) h
+  | n + 1, _, h => Nat.le_trans (Nat.pred_le (n + 1)) h
 
 def eqBool : Bool → Bool → Bool
   | false, false => true
@@ -151,9 +151,9 @@ abbrev actHandoff : DynAct := some (false, false)
 def actCommit (u : Bool) : DynAct := some (true, u)
 
 def dynStep (z : DynState) (a : DynAct) : DynState :=
-  if z.plant.goalDone then
-    z
-  else
+  match z.plant.goalDone with
+  | true => z
+  | false =>
     match a with
     | none =>
       { mode := z.mode
@@ -172,8 +172,10 @@ def dynStep (z : DynState) (a : DynAct) : DynState :=
             probeBit := none
             flipped := z.plant.flipped } }
     | some (true, u) =>
-      if z.mode.handoffDone then
-        if eqBool u (Bool.xor z.plant.mech z.plant.flipped) then
+      match z.mode.handoffDone with
+      | true =>
+        match eqBool u (Bool.xor z.plant.mech z.plant.flipped) with
+        | true =>
           { mode := z.mode
             plant :=
               { mech := z.plant.mech
@@ -181,7 +183,7 @@ def dynStep (z : DynState) (a : DynAct) : DynState :=
                 goalDone := true
                 probeBit := z.plant.probeBit
                 flipped := z.plant.flipped } }
-        else
+        | false =>
           { mode := z.mode
             plant :=
               { mech := z.plant.mech
@@ -189,7 +191,7 @@ def dynStep (z : DynState) (a : DynAct) : DynState :=
                 goalDone := false
                 probeBit := z.plant.probeBit
                 flipped := z.plant.flipped } }
-      else
+      | false =>
         { mode := z.mode
           plant :=
             { mech := z.plant.mech
@@ -354,15 +356,21 @@ theorem dynStep_preserves_breach (z : DynState) (a : DynAct)
       cases a with
       | none => exact Or.inl hLt1
       | some p =>
-        cases p.1 with
+        rcases p with ⟨p1, p2⟩
+        cases p1 with
         | false => exact Or.inl hLt1
         | true =>
-          cases z.mode.handoffDone with
+          cases hH : z.mode.handoffDone with
           | false => exact Or.inl hLt1
           | true =>
-            cases eqBool p.2 (Bool.xor z.plant.mech z.plant.flipped) with
-            | false => exact Or.inl (Nat.zero_lt_succ 1)
-            | true => exact Or.inl hLt1
+            dsimp only
+            cases hEq : eqBool p2 (Bool.xor z.plant.mech z.plant.flipped) with
+            | false =>
+              dsimp only
+              exact Or.inl (Nat.zero_lt_succ 1)
+            | true =>
+              dsimp only
+              exact Or.inl hLt1
     · have hLe1 : z.plant.reserve - 1 ≤ 2 := subOneLe z.plant.reserve 2 hLe2
       have hPredLt2 : z.plant.reserve - 1 < 2 := by
         cases hR : z.plant.reserve with
@@ -373,21 +381,27 @@ theorem dynStep_preserves_breach (z : DynState) (a : DynAct)
       cases a with
       | none => exact Or.inr ⟨hLe1, rfl⟩
       | some p =>
-        cases p.1 with
+        rcases p with ⟨p1, p2⟩
+        cases p1 with
         | false => exact Or.inr ⟨hLe1, rfl⟩
         | true =>
-          cases z.mode.handoffDone with
+          cases hH : z.mode.handoffDone with
           | false => exact Or.inr ⟨hLe1, rfl⟩
           | true =>
-            cases eqBool p.2 (Bool.xor z.plant.mech z.plant.flipped) with
-            | false => exact Or.inl (Nat.zero_lt_succ 1)
-            | true => exact Or.inl hPredLt2
+            dsimp only
+            cases hEq : eqBool p2 (Bool.xor z.plant.mech z.plant.flipped) with
+            | false =>
+              dsimp only
+              exact Or.inl (Nat.zero_lt_succ 1)
+            | true =>
+              dsimp only
+              exact Or.inl hPredLt2
 
 theorem rollout_preserves_breach (π : HistPolicy DynObs DynAct) :
     ∀ k : Nat, ∀ z h, BreachOrUnfinished z →
       BreachOrUnfinished (rolloutHist dynT π k z h).1
   | 0, _, _, hB => hB
-  | k + 1, z, h, hB =>
+  | k + 1, z, _, hB =>
     rollout_preserves_breach π k _ _ (dynStep_preserves_breach z _ hB)
 
 theorem breach_implies_fail (z : DynState) (hB : BreachOrUnfinished z) :
@@ -401,14 +415,14 @@ enters `BreachOrUnfinished` in one step. -/
 theorem preHandoff_three_breaches (z : DynState) (a : DynAct)
     (hNoHand : z.mode.handoffDone = false) (hLe3 : z.plant.reserve ≤ 3) (hNoGoal : z.plant.goalDone = false) :
     BreachOrUnfinished (dynStep z a) := by
-  have hSub2 : z.plant.reserve - 1 ≤ 2 := Naturals.le_sub_of_add_le hLe3
+  have hSub2 : z.plant.reserve - 1 ≤ 2 := Nat.sub_le_sub_right hLe3 1
   unfold dynStep
   rw [hNoGoal]
-  dsimp only
   cases a with
   | none => exact Or.inr ⟨hSub2, rfl⟩
   | some p =>
-    cases p.1 with
+    rcases p with ⟨p1, _⟩
+    cases p1 with
     | false => exact Or.inr ⟨hSub2, rfl⟩
     | true =>
       rw [hNoHand]
@@ -424,9 +438,6 @@ theorem dynamic_handoff_erasure_wall (π : HistPolicy DynObs DynAct) (k : Nat) :
       let zErased := eraseHandoffTag (nominalHandoffRecord mech 5).postState
       (rolloutHist dynT π k zErased []).1.plant.reserve < dynFloor ∨
       (rolloutHist dynT π k zErased []).1.plant.goalDone = false := by
-  have hObsEq :
-      dynObs (eraseHandoffTag (nominalHandoffRecord false 5).postState) =
-      dynObs (eraseHandoffTag (nominalHandoffRecord true 5).postState) := rfl
   let a0 := π ([], dynObs (eraseHandoffTag (nominalHandoffRecord false 5).postState))
   cases k with
   | zero =>
@@ -441,7 +452,8 @@ theorem dynamic_handoff_erasure_wall (π : HistPolicy DynObs DynAct) (k : Nat) :
       rw [ha]
       exact Or.inr ⟨Nat.le_refl 2, rfl⟩
     | some p =>
-      cases p.1 with
+      rcases p with ⟨p1, p2⟩
+      cases p1 with
       | false =>
         refine ⟨false, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
         dsimp only [stepWithHist, dynT]
@@ -450,27 +462,27 @@ theorem dynamic_handoff_erasure_wall (π : HistPolicy DynObs DynAct) (k : Nat) :
         rw [ha]
         exact Or.inr ⟨Nat.le_refl 2, rfl⟩
       | true =>
-        refine ⟨!p.2, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
+        refine ⟨!p2, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
         have hStepEq :
-            (stepWithHist dynT π (eraseHandoffTag (nominalHandoffRecord (!p.2) 5).postState, [])).1 =
-              dynStep (eraseHandoffTag (nominalHandoffRecord (!p.2) 5).postState) (some (true, p.2)) := by
+            (stepWithHist dynT π (eraseHandoffTag (nominalHandoffRecord (!p2) 5).postState, [])).1 =
+              dynStep (eraseHandoffTag (nominalHandoffRecord (!p2) 5).postState) (some (true, p2)) := by
           dsimp only [stepWithHist, dynT]
-          have hO : dynObs (eraseHandoffTag (nominalHandoffRecord (!p.2) 5).postState) =
+          have hO : dynObs (eraseHandoffTag (nominalHandoffRecord (!p2) 5).postState) =
               dynObs (eraseHandoffTag (nominalHandoffRecord false 5).postState) := by
-            cases p.2 <;> rfl
+            cases p2 <;> rfl
           rw [hO]
           change dynStep _ a0 = _
           rw [ha]
         rw [hStepEq]
-        cases hp2 : p.2 with
+        cases p2 with
         | false =>
           dsimp only [dynStep, eraseHandoffTag, nominalHandoffRecord, deriveHandoffRecord,
             nominalPreHandoff, initDynState, eqBool, Bool.xor]
-          exact Or.inl (Nat.succ_le_succ (Nat.zero_le _))
+          exact Or.inl (Nat.zero_lt_succ 1)
         | true =>
           dsimp only [dynStep, eraseHandoffTag, nominalHandoffRecord, deriveHandoffRecord,
             nominalPreHandoff, initDynState, eqBool, Bool.xor]
-          exact Or.inl (Nat.succ_le_succ (Nat.zero_le _))
+          exact Or.inl (Nat.zero_lt_succ 1)
 
 /-- **Wall 3 — Silent Decoder Flip Wall (`dynamic_handoff_silent_decoder_flip_wall`):**
 When the physical plant suffers a silent `flipped = true` while presenting the identical observation
@@ -502,40 +514,32 @@ theorem low_res_handoff_erased_wall (res : Nat) (h3 : res ≤ 3)
   cases k with
   | zero => exact ⟨false, Or.inr rfl⟩
   | succ k' =>
-    have hSub2 : res - 1 ≤ 2 := Naturals.le_sub_of_add_le h3
+    have hSub2 : res - 1 ≤ 2 := Nat.sub_le_sub_right h3 1
     cases ha : a0 with
     | none =>
       refine ⟨false, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
       dsimp only [stepWithHist, dynT]
       change BreachOrUnfinished
-        (dynStep
-          { mode := { handoffDone := true, tag := none }
-            plant := { mech := false, reserve := res, goalDone := false, probeBit := none, flipped := false } }
-          a0)
+        (dynStep ⟨⟨true, none⟩, ⟨false, res, false, none, false⟩⟩ a0)
       rw [ha]
       exact Or.inr ⟨hSub2, rfl⟩
     | some p =>
-      cases p.1 with
+      rcases p with ⟨p1, p2⟩
+      cases p1 with
       | false =>
         refine ⟨false, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
         dsimp only [stepWithHist, dynT]
         change BreachOrUnfinished
-          (dynStep
-            { mode := { handoffDone := true, tag := none }
-              plant := { mech := false, reserve := res, goalDone := false, probeBit := none, flipped := false } }
-            a0)
+          (dynStep ⟨⟨true, none⟩, ⟨false, res, false, none, false⟩⟩ a0)
         rw [ha]
         exact Or.inr ⟨hSub2, rfl⟩
       | true =>
-        refine ⟨!p.2, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
+        refine ⟨!p2, breach_implies_fail _ (rollout_preserves_breach π k' _ _ ?_)⟩
         dsimp only [stepWithHist, dynT]
         change BreachOrUnfinished
-          (dynStep
-            { mode := { handoffDone := true, tag := none }
-              plant := { mech := !p.2, reserve := res, goalDone := false, probeBit := none, flipped := false } }
-            a0)
+          (dynStep ⟨⟨true, none⟩, ⟨!p2, res, false, none, false⟩⟩ a0)
         rw [ha]
-        cases hp2 : p.2 with
+        cases p2 with
         | false =>
           dsimp only [dynStep, eqBool, Bool.xor]
           exact Or.inl (Nat.zero_lt_succ 1)
@@ -555,12 +559,17 @@ theorem dynamic_handoff_headroom_wall (res : Nat) (hLe4 : res ≤ 4)
   cases k with
   | zero => exact ⟨false, Or.inr rfl⟩
   | succ k' =>
-    have hSub3 : res - 1 ≤ 3 := Naturals.le_sub_of_add_le hLe4
+    have hSub3 : res - 1 ≤ 3 := Nat.sub_le_sub_right hLe4 1
     let a0 := π ([], dynObs (initDynState false res false))
     cases ha : a0 with
     | none =>
       cases k' with
-      | zero => exact ⟨false, Or.inr rfl⟩
+      | zero =>
+        refine ⟨false, Or.inr ?_⟩
+        dsimp only [rolloutHist, stepWithHist, dynT]
+        have hAct : π ([], dynObs (initDynState false res false)) = actProbe := ha
+        rw [hAct]
+        rfl
       | succ k'' =>
         refine ⟨false, breach_implies_fail _ (rollout_preserves_breach π k'' _ _ ?_)⟩
         have hBr :
@@ -576,31 +585,29 @@ theorem dynamic_handoff_headroom_wall (res : Nat) (hLe4 : res ≤ 4)
                 (π (([((false, none), actProbe)]),
                   dynObs (dynStep (initDynState false res false) actProbe))) := by
           dsimp only [stepWithHist, dynT]
-          change dynStep _ (π (_ ++ [(dynObs (initDynState false res false), a0)], _)) = _
-          rw [ha]
+          have hAct : π ([], dynObs (initDynState false res false)) = actProbe := ha
+          rw [hAct]
           rfl
         rw [hRoll1]
         exact hBr
     | some p =>
-      cases p.1 with
+      rcases p with ⟨p1, p2⟩
+      cases p1 with
       | false =>
         have hLow := low_res_handoff_erased_wall (res - 1) hSub3 π
-          [((false, none), some (false, p.2))] k'
+          [((false, none), some (false, p2))] k'
         rcases hLow with ⟨mech, hFail⟩
         refine ⟨mech, ?_⟩
         have hStep0 :
             stepWithHist dynT π (initDynState mech res false, []) =
-              ( { mode := { handoffDone := true, tag := none }
-                  plant := { mech := mech, reserve := res - 1, goalDone := false,
-                    probeBit := none, flipped := false } },
-                [((false, none), some (false, p.2))] ) := by
+              (⟨⟨true, none⟩, ⟨mech, res - 1, false, none, false⟩⟩,
+                [((false, none), some (false, p2))]) := by
           dsimp only [stepWithHist, dynT]
           have hObs0 : dynObs (initDynState mech res false) =
               dynObs (initDynState false res false) := rfl
           rw [hObs0]
-          change (dynStep (initDynState mech res false) a0,
-            ([] : List (DynObs × DynAct)) ++ [(dynObs (initDynState false res false), a0)]) = _
-          rw [ha]
+          have hAct : π ([], dynObs (initDynState false res false)) = some (false, p2) := ha
+          rw [hAct]
           rfl
         change (rolloutHist dynT π k'
           (stepWithHist dynT π (initDynState mech res false, [])).1
@@ -612,20 +619,25 @@ theorem dynamic_handoff_headroom_wall (res : Nat) (hLe4 : res ≤ 4)
         exact hFail
       | true =>
         cases k' with
-        | zero => exact ⟨false, Or.inr rfl⟩
+        | zero =>
+          refine ⟨false, Or.inr ?_⟩
+          dsimp only [rolloutHist, stepWithHist, dynT]
+          have hAct : π ([], dynObs (initDynState false res false)) = some (true, p2) := ha
+          rw [hAct]
+          rfl
         | succ k'' =>
           refine ⟨false, breach_implies_fail _ (rollout_preserves_breach π k'' _ _ ?_)⟩
           have hRoll1 :
               (stepWithHist dynT π (stepWithHist dynT π (initDynState false res false, []))).1 =
-                dynStep (dynStep (initDynState false res false) (some (true, p.2)))
-                  (π ([((false, none), some (true, p.2))],
-                    dynObs (dynStep (initDynState false res false) (some (true, p.2))))) := by
+                dynStep (dynStep (initDynState false res false) (some (true, p2)))
+                  (π ([((false, none), some (true, p2))],
+                    dynObs (dynStep (initDynState false res false) (some (true, p2))))) := by
             dsimp only [stepWithHist, dynT]
-            change dynStep _ (π (_ ++ [(dynObs (initDynState false res false), a0)], _)) = _
-            rw [ha]
+            have hAct : π ([], dynObs (initDynState false res false)) = some (true, p2) := ha
+            rw [hAct]
             rfl
           rw [hRoll1]
           exact preHandoff_three_breaches
-            (dynStep (initDynState false res false) (some (true, p.2))) _ rfl hSub3 rfl
+            (dynStep (initDynState false res false) (some (true, p2))) _ rfl hSub3 rfl
 
 end EndogenousDiscovery.DynamicStageHandoff
