@@ -26,6 +26,12 @@ pub const TAMPER_BOUNDS: &str = "REJECTED_TAMPER:INDEX_OUT_OF_BOUNDS";
 pub const VERDICT_OBSTRUCTED: &str = "OBSTRUCTED";
 pub const VERDICT_WITNESS_FOUND: &str = "WITNESS_FOUND";
 
+pub const MAX_STEPPER_STATES: usize = 4096;
+pub const MAX_STEPPER_INPUTS: usize = 4096;
+pub const MAX_STEPPER_OUTPUTS: usize = 4096;
+pub const MAX_STEPPER_STEPS: usize = 10_000;
+const MAX_STEPPER_TABLE_CELLS: usize = 1_048_576;
+
 const CLOCK_KEYS: [&str; 5] = ["detect", "switch", "deplete", "lockout", "self_blind"];
 
 struct StepErr {
@@ -176,15 +182,30 @@ fn to_exact_int(v: &V, label: &str) -> StepResult<i64> {
     }
 }
 
+fn bounded_usize(val: i64, label: &str, max: usize) -> StepResult<usize> {
+    if val < 0 {
+        return Err(StepErr::invalid(format!("{label} must be nonnegative")));
+    }
+    let n = usize::try_from(val)
+        .map_err(|_| StepErr::invalid(format!("{label} {val} exceeds maximum {max}")))?;
+    if n > max {
+        return Err(StepErr::invalid(format!("{label} {n} exceeds maximum {max}")));
+    }
+    Ok(n)
+}
+
 fn check_index(v: &V, size: usize) -> StepResult<usize> {
     let i = to_exact_int(v, "index")?;
-    if i < 0 || (i as usize) >= size {
+    let idx = usize::try_from(i).map_err(|_| {
+        StepErr::reject(TAMPER_BOUNDS, format!("index {i} outside Fin {size}"))
+    })?;
+    if idx >= size {
         return Err(StepErr::reject(
             TAMPER_BOUNDS,
             format!("index {i} outside Fin {size}"),
         ));
     }
-    Ok(i as usize)
+    Ok(idx)
 }
 
 fn check_vector(v: &V, dims: &[usize], label: &str) -> StepResult<Vec<usize>> {
@@ -378,7 +399,13 @@ fn requested_steps(run: Option<&V>, query: &BTreeMap<String, V>) -> StepResult<O
                 .array()
                 .map_err(|_| StepErr::invalid("trajectory must be an array"))?;
             if !traj.is_empty() {
-                let mut reqs = Vec::with_capacity(traj.len().saturating_sub(1));
+                let step_count = traj.len().saturating_sub(1);
+                if step_count > MAX_STEPPER_STEPS {
+                    return Err(StepErr::invalid(format!(
+                        "trajectory length {step_count} exceeds maximum {MAX_STEPPER_STEPS}"
+                    )));
+                }
+                let mut reqs = Vec::with_capacity(step_count);
                 for pair in traj.windows(2) {
                     let before = pair[0]
                         .get("state")
@@ -400,6 +427,12 @@ fn requested_steps(run: Option<&V>, query: &BTreeMap<String, V>) -> StepResult<O
         return Ok(Some(vec![(before.clone(), action, after.clone())]));
     }
     if let Some(V::Array(items)) = query.get("trace") {
+        if items.len() > MAX_STEPPER_STEPS {
+            return Err(StepErr::invalid(format!(
+                "trace length {} exceeds maximum {MAX_STEPPER_STEPS}",
+                items.len()
+            )));
+        }
         let mut reqs = Vec::with_capacity(items.len());
         for item in items {
             let row = item
@@ -446,17 +479,29 @@ fn parse_step_triple(
         Some(v) => {
             let idx = if let Some(s) = v.string() {
                 if let Some(pos) = labels.iter().position(|l| l == s) {
-                    pos as i64
+                    pos
                 } else {
-                    to_exact_int(v, "action")?
+                    let raw = to_exact_int(v, "action")?;
+                    u32::try_from(raw)
+                        .ok()
+                        .and_then(|u| usize::try_from(u).ok())
+                        .ok_or_else(|| {
+                            StepErr::reject(TAMPER_BOUNDS, "action outside its carrier")
+                        })?
                 }
             } else {
-                to_exact_int(v, "action")?
+                let raw = to_exact_int(v, "action")?;
+                u32::try_from(raw)
+                    .ok()
+                    .and_then(|u| usize::try_from(u).ok())
+                    .ok_or_else(|| {
+                        StepErr::reject(TAMPER_BOUNDS, "action outside its carrier")
+                    })?
             };
-            if idx < 0 || actions.is_some_and(|lim| (idx as usize) >= lim) {
+            if actions.is_some_and(|lim| idx >= lim) {
                 return Err(StepErr::reject(TAMPER_BOUNDS, "action outside its carrier"));
             }
-            idx as usize
+            idx
         }
     };
     Ok((check_index(s_v, n)?, a, check_index(t_v, n)?))
@@ -530,7 +575,7 @@ fn parse_component(raw: &V, rows: &[V], side: usize, default_sort: &str) -> Step
     if n_i64 < 1 {
         return Err(StepErr::invalid("incomplete component storage"));
     }
-    let n = n_i64 as usize;
+    let n = bounded_usize(n_i64, "component carrier size", MAX_STEPPER_STATES)?;
     let sort = validate_scale_sort(raw.str("scale_sort").unwrap_or(default_sort))?;
     let storage_arr = raw
         .get("storage")
@@ -564,8 +609,8 @@ fn parse_component(raw: &V, rows: &[V], side: usize, default_sort: &str) -> Step
         if nu_i < 0 || ny_i < 0 {
             return Err(StepErr::invalid("n_inputs and n_outputs must be nonnegative"));
         }
-        let nu = nu_i as usize;
-        let ny = ny_i as usize;
+        let nu = bounded_usize(nu_i, "n_inputs", MAX_STEPPER_INPUTS)?;
+        let ny = bounded_usize(ny_i, "n_outputs", MAX_STEPPER_OUTPUTS)?;
         let out_rows = out_v
             .array()
             .map_err(|_| StepErr::invalid("Expected array for out"))?;
@@ -693,6 +738,16 @@ fn parse_component(raw: &V, rows: &[V], side: usize, default_sort: &str) -> Step
             return Err(StepErr::invalid("missing component step quantities"));
         }
         let nu = events.len();
+        if nu > MAX_STEPPER_INPUTS {
+            return Err(StepErr::invalid(format!(
+                "n_inputs {nu} exceeds maximum {MAX_STEPPER_INPUTS}"
+            )));
+        }
+        if n.checked_mul(nu).is_none_or(|cells| cells > MAX_STEPPER_TABLE_CELLS) {
+            return Err(StepErr::invalid(format!(
+                "component table size {n}x{nu} exceeds maximum {MAX_STEPPER_TABLE_CELLS}"
+            )));
+        }
         let draw_tbl: Vec<Vec<Rat>> = events.iter().map(|(_, _, d, _)| vec![d.clone()]).collect();
         let supply_tbl: Vec<Vec<Rat>> = events.iter().map(|(_, _, _, s)| vec![s.clone()]).collect();
         let out_tbl = vec![vec![0usize; nu]; n];
@@ -853,6 +908,11 @@ fn pair_trace(
                     .cloned()
                     .unwrap_or_else(|| rows[0].get("before").cloned().unwrap_or(V::Null));
                 let steps_n = limit.unwrap_or(1);
+                if steps_n > MAX_STEPPER_STEPS {
+                    return Err(StepErr::invalid(format!(
+                        "steps {steps_n} exceeds maximum {MAX_STEPPER_STEPS}"
+                    )));
+                }
                 for _ in 0..steps_n {
                     let mut choices: Vec<([usize; 2], V)> = Vec::new();
                     for (i, row) in rows.iter().enumerate() {
@@ -1220,11 +1280,18 @@ fn problem_size(problem: &BTreeMap<String, V>) -> StepResult<Option<usize>> {
             if n <= 0 {
                 return Err(StepErr::invalid("graph requires a nonempty state carrier"));
             }
-            return Ok(Some(n as usize));
+            let n_usize = bounded_usize(n, "graph carrier size", MAX_STEPPER_STATES)?;
+            return Ok(Some(n_usize));
         }
     }
     for key in ["P", "obs", "states"] {
         if let Some(V::Array(arr)) = problem.get(key) {
+            if arr.len() > MAX_STEPPER_STATES {
+                return Err(StepErr::invalid(format!(
+                    "graph carrier size {} exceeds maximum {MAX_STEPPER_STATES}",
+                    arr.len()
+                )));
+            }
             return Ok(Some(arr.len()));
         }
     }
@@ -1233,6 +1300,12 @@ fn problem_size(problem: &BTreeMap<String, V>) -> StepResult<Option<usize>> {
             let row = first
                 .array()
                 .map_err(|_| StepErr::invalid("Expected array in live"))?;
+            if row.len() > MAX_STEPPER_STATES {
+                return Err(StepErr::invalid(format!(
+                    "graph carrier size {} exceeds maximum {MAX_STEPPER_STATES}",
+                    row.len()
+                )));
+            }
             return Ok(Some(row.len()));
         }
     }
@@ -1261,7 +1334,7 @@ fn graph_trace(
             if cnt < 0 {
                 return Err(StepErr::invalid("action count must be nonnegative"));
             }
-            Some(cnt as usize)
+            Some(bounded_usize(cnt, "action count", MAX_STEPPER_INPUTS)?)
         }
         None => None,
     };
@@ -1270,6 +1343,12 @@ fn graph_trace(
         let arr = lv
             .array()
             .map_err(|_| StepErr::invalid("action_labels must be an array"))?;
+        if arr.len() > MAX_STEPPER_INPUTS {
+            return Err(StepErr::invalid(format!(
+                "action_labels count {} exceeds maximum {MAX_STEPPER_INPUTS}",
+                arr.len()
+            )));
+        }
         let mut seen = BTreeSet::new();
         for item in arr {
             let s = item
@@ -1306,6 +1385,11 @@ fn graph_trace(
     let mut steps_set: BTreeSet<(usize, usize, usize)> = BTreeSet::new();
     for row in edge_rows {
         steps_set.insert(parse_step_triple(row, n, actions, &labels)?);
+    }
+    if n > MAX_STEPPER_STATES {
+        return Err(StepErr::invalid(format!(
+            "graph carrier size {n} exceeds maximum {MAX_STEPPER_STATES}"
+        )));
     }
     let mut adj: Vec<Vec<(usize, usize)>> = vec![Vec::new(); n];
     for &(s, a, t) in &steps_set {
@@ -1352,7 +1436,11 @@ fn graph_trace(
         if i < 0 {
             return Err(StepErr::invalid("action must be nonnegative"));
         }
-        Ok(i as usize)
+        let idx = u32::try_from(i)
+            .ok()
+            .and_then(|u| usize::try_from(u).ok())
+            .ok_or_else(|| StepErr::invalid("action index out of range"))?;
+        Ok(idx)
     };
 
     let guard = match problem.get("allowed") {
@@ -1400,6 +1488,11 @@ fn graph_trace(
             let mut walked = Vec::new();
             let mut state = initial;
             let steps_n = limit.unwrap_or(1);
+            if steps_n > MAX_STEPPER_STEPS {
+                return Err(StepErr::invalid(format!(
+                    "steps {steps_n} exceeds maximum {MAX_STEPPER_STEPS}"
+                )));
+            }
             for _ in 0..steps_n {
                 if adj[state].is_empty() {
                     break;
@@ -1506,7 +1599,7 @@ fn execute_inner(input: &V) -> StepResult<V> {
             if n < 0 {
                 return Err(StepErr::invalid("steps must be nonnegative"));
             }
-            Some(n as usize)
+            Some(bounded_usize(n, "steps", MAX_STEPPER_STEPS)?)
         }
     };
 
@@ -1606,18 +1699,27 @@ fn execute_inner(input: &V) -> StepResult<V> {
     }
 
     let steps_executed = trace.iter().filter(|row| row.flag("allowed")).count();
+    let last_fields: Option<Vec<(String, V)>> = match trace.last() {
+        Some(V::Object(last_map)) => Some(
+            last_map
+                .iter()
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect(),
+        ),
+        _ => None,
+    };
 
     let mut result = V::object(&[
         ("verdict", V::from(verdict)),
         ("exit_code", V::number(verdict_exit_code(verdict))),
-        ("trace", V::Array(trace.clone())),
+        ("trace", V::Array(trace)),
         ("trajectory", V::Array(trajectory)),
         ("steps_executed", V::number(steps_executed)),
     ]);
 
-    if let Some(V::Object(last_map)) = trace.last() {
-        for (k, v) in last_map {
-            result.insert(k, v.clone());
+    if let Some(fields) = last_fields {
+        for (k, v) in fields {
+            result.insert(&k, v);
         }
     } else {
         result.insert("bound_exceeded", V::Bool(false));
@@ -1808,5 +1910,115 @@ mod tests {
         assert_eq!(rep_bad.str("verdict"), Some("COMPILE_ERROR:TAINT_ERASURE"));
         assert_eq!(rep_bad.get("exit_code"), Some(&V::number(4)));
         assert_eq!(rep_bad.str("overall_certification"), Some(ANTI_GREEN_LIGHT_CERTIFICATION));
+    }
+
+    #[test]
+    fn rejects_u32_wraparound_index_action_and_steps() {
+        // 1. index = 2^32 (4294967296) must return TAMPER_BOUNDS, never wrap to 0 on wasm32.
+        let bad_graph_init = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":3},"initial":4294967296,"relations":{"step":[[0,0,1]]}}],"query":{"kind":"monitor","system_id":"S"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&bad_graph_init);
+        assert_eq!(rep.str("verdict"), Some(TAMPER_BOUNDS));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(4)));
+
+        let bad_graph_edge_src = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":3},"initial":0,"relations":{"step":[[4294967296,0,1]]}}],"query":{"kind":"monitor","system_id":"S"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&bad_graph_edge_src);
+        assert_eq!(rep.str("verdict"), Some(TAMPER_BOUNDS));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(4)));
+
+        // 2. action = 2^32 (4294967296) must return TAMPER_BOUNDS in parse_step_triple (with and without n_actions).
+        let bad_action_bounded = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":3},"n_actions":2,"initial":0,"relations":{"step":[[0,4294967296,1]]}}],"query":{"kind":"monitor","system_id":"S"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&bad_action_bounded);
+        assert_eq!(rep.str("verdict"), Some(TAMPER_BOUNDS));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(4)));
+
+        let bad_action_unbounded = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":3},"initial":0,"relations":{"step":[[0,4294967296,1]]}}],"query":{"kind":"monitor","system_id":"S"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&bad_action_unbounded);
+        assert_eq!(rep.str("verdict"), Some(TAMPER_BOUNDS));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(4)));
+
+        // 3. action = 2^32 in graph trajectory action_index must return INVALID_INPUT, never wrap to 0.
+        let bad_traj_action = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":3},"initial":0,"relations":{"step":[[0,0,1]]}},{"kind":"run_monitor","id":"m","system_id":"S","trajectory":[{"t":0,"state":0,"action":4294967296},{"t":1,"state":1}]}],"query":{"kind":"monitor","system_id":"S","monitor_id":"m"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&bad_traj_action);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
+
+        // 4. steps = 2^32 (4294967296) on an OBSTRUCTED bundle must return INVALID_INPUT, never wrap to 0 -> WITNESS_FOUND.
+        let mut wrap_steps = json::parse(G17_RUN).unwrap();
+        wrap_steps.insert("steps", V::Number("4294967296".into()));
+        let rep = execute(&wrap_steps);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
+        assert_eq!(rep.str("overall_certification"), Some(ANTI_GREEN_LIGHT_CERTIFICATION));
+    }
+
+    #[test]
+    fn rejects_unbounded_allocations_and_steps() {
+        // Huge graph n (would OOM vec![Vec::new(); n] without bound).
+        for bad_n in ["2000000000", "4294967296", "4294967299", "4097"] {
+            let s = format!(
+                r#"{{"declarations":[{{"kind":"sys","id":"S","carrier":{{"kind":"Fin","n":{bad_n}}},"initial":0,"relations":{{"step":[[0,0,1]]}}}}],"query":{{"kind":"monitor","system_id":"S"}}}}"#
+            );
+            let rep = execute(&json::parse(&s).unwrap());
+            assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"), "n={bad_n}");
+            assert_eq!(rep.get("exit_code"), Some(&V::number(2)), "n={bad_n}");
+        }
+
+        // Huge component n / n_inputs / n_outputs (would OOM vec![ny; nu] without bound).
+        let huge_inputs = json::parse(
+            r#"{"declarations":[
+              {"kind":"sys","id":"D1","carrier":{"kind":"Fin","n":2},"scale_sort":"natOrderedScale","storage":[0,1],"relations":{"step":[[0,0,1]]},"n_inputs":2000000000,"n_outputs":1,"out":[[0],[0]],"draw":[[1]],"supply":[[1]]},
+              {"kind":"sys","id":"D2","carrier":{"kind":"Fin","n":2},"scale_sort":"natOrderedScale","storage":[0,1],"relations":{"step":[[0,0,1]]},"n_inputs":1,"n_outputs":1,"out":[[0],[0]],"draw":[[1]],"supply":[[1]]},
+              {"kind":"pair","id":"P","left_sys":"D1","right_sys":"D2","scale_sort":"natOrderedScale","bound_R":2,"allowed":{"guard":"all","steps":[]}}
+            ],"query":{"kind":"coupled_pair","pair_id":"P"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&huge_inputs);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
+
+        let huge_outputs = json::parse(
+            r#"{"declarations":[
+              {"kind":"sys","id":"D1","carrier":{"kind":"Fin","n":2},"scale_sort":"natOrderedScale","storage":[0,1],"relations":{"step":[[0,0,1]]},"n_inputs":1,"n_outputs":2000000000,"out":[[0],[0]],"draw":[[1]],"supply":[[1]]},
+              {"kind":"sys","id":"D2","carrier":{"kind":"Fin","n":2},"scale_sort":"natOrderedScale","storage":[0,1],"relations":{"step":[[0,0,1]]},"n_inputs":1,"n_outputs":1,"out":[[0],[0]],"draw":[[1]],"supply":[[1]]},
+              {"kind":"pair","id":"P","left_sys":"D1","right_sys":"D2","scale_sort":"natOrderedScale","bound_R":2,"allowed":{"guard":"all","steps":[]}}
+            ],"query":{"kind":"coupled_pair","pair_id":"P"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&huge_outputs);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
+
+        // Huge steps on a cycle (would hang/OOM without MAX_STEPPER_STEPS cap).
+        let huge_steps_cycle = json::parse(&format!(
+            r#"{{"steps":{},"declarations":[{{"kind":"sys","id":"S","carrier":{{"kind":"Fin","n":2}},"initial":0,"relations":{{"step":[[0,0,1],[1,0,0]]}}}}],"query":{{"kind":"monitor","system_id":"S"}}}}"#,
+            MAX_STEPPER_STEPS + 1
+        ))
+        .unwrap();
+        let rep = execute(&huge_steps_cycle);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
+
+        let huge_n_actions = json::parse(
+            r#"{"declarations":[{"kind":"sys","id":"S","carrier":{"kind":"Fin","n":2},"n_actions":2000000000,"initial":0,"relations":{"step":[[0,0,1]]}}],"query":{"kind":"monitor","system_id":"S"}}"#,
+        )
+        .unwrap();
+        let rep = execute(&huge_n_actions);
+        assert_eq!(rep.str("verdict"), Some("INVALID_INPUT"));
+        assert_eq!(rep.get("exit_code"), Some(&V::number(2)));
     }
 }
