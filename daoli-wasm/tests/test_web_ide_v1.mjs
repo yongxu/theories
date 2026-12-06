@@ -7,7 +7,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { createHandler, projectUnifiedSurface, selectCggOp, moduleEnvelope } from '../web/worker.mjs';
+import { createHandler, projectUnifiedSurface, selectCggOp, moduleEnvelope, instantiateBufferModule } from '../web/worker.mjs';
 import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples } from '../web/examples.mjs';
 
 assert.equal(process.versions.node.split('.')[0], '23', 'Use pinned Node 23');
@@ -18,6 +18,66 @@ execFileSync(process.execPath, [path.join(root, 'web/copy_wasm.mjs')], { stdio: 
 const manifest = JSON.parse(readFileSync(path.join(root, 'web/dist/manifest.json'), 'utf8'));
 for (const req of ['daoli_core_wasm', 'daoli_kernel_wasm', 'daoli_stage0_wasm', 'daoli_elab_wasm', 'daoli_smt_wasm', 'daoli_cgg_wasm', 'wen-stage2']) {
   assert.ok(manifest[req]?.bytes > 1000, `manifest missing ${req}`);
+}
+assert.equal(manifest.daoli_kernel_wasm.bytes, 155753, 'daoli_kernel_wasm.wasm frozen byte length');
+assert.equal(
+  manifest.daoli_kernel_wasm.sha256,
+  'ed668410e1ad01cec9e37883c45215913d46d58f8e87087c58f1d6e3435745aa',
+  'daoli_kernel_wasm.wasm frozen SHA-256',
+);
+{
+  const elabBytes = new Uint8Array(readFileSync(path.join(root, 'web/dist/daoli_elab_wasm.wasm')));
+  assert.equal(WebAssembly.validate(elabBytes), true, 'daoli_elab_wasm.wasm valid');
+  const elabMod = new WebAssembly.Module(elabBytes);
+  assert.equal(WebAssembly.Module.imports(elabMod).length, 0, 'daoli_elab_wasm.wasm 0 imports');
+  let p = 8;
+  const uleb = () => {
+    let n = 0, shift = 0;
+    while (true) { const b = elabBytes[p++]; n += (b & 0x7f) * 2 ** shift; if ((b & 0x80) === 0) return n; shift += 7; }
+  };
+  const sleb = () => { while ((elabBytes[p++] & 0x80) !== 0) {} };
+  const checkVal = (t) => { assert.notEqual(t, 0x7d, 'f32 forbidden'); assert.notEqual(t, 0x7c, 'f64 forbidden'); };
+  const floatOps = new Set([0x2a, 0x2b, 0x38, 0x39, 0x43, 0x44, 0x5b, 0x5c, 0x5d, 0x5e, 0x5f, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66]);
+  for (let op = 0x8b; op <= 0xa6; op++) floatOps.add(op);
+  for (let op = 0xb2; op <= 0xbf; op++) floatOps.add(op);
+  while (p < elabBytes.length) {
+    const id = elabBytes[p++];
+    const len = uleb();
+    const end = p + len;
+    if (id === 1) {
+      const n = uleb();
+      for (let i = 0; i < n; i++) {
+        assert.equal(elabBytes[p++], 0x60);
+        const np = uleb(); for (let j = 0; j < np; j++) checkVal(elabBytes[p++]);
+        const nr = uleb(); for (let j = 0; j < nr; j++) checkVal(elabBytes[p++]);
+      }
+      assert.equal(p, end);
+    } else if (id === 10) {
+      const fnCount = uleb();
+      for (let f = 0; f < fnCount; f++) {
+        const bodySize = uleb();
+        const bEnd = p + bodySize;
+        const lg = uleb();
+        for (let g = 0; g < lg; g++) { uleb(); checkVal(elabBytes[p++]); }
+        while (p < bEnd) {
+          const op = elabBytes[p++];
+          assert.ok(!floatOps.has(op), `daoli_elab_wasm float opcode 0x${op.toString(16)} forbidden`);
+          if (op === 0x02 || op === 0x03 || op === 0x04) {
+            const bt = elabBytes[p]; checkVal(bt);
+            if ([0x40, 0x7f, 0x7e, 0x7b, 0x70, 0x6f].includes(bt)) p++; else sleb();
+          } else if ([0x0c, 0x0d, 0x10, 0x12, 0x20, 0x21, 0x22, 0x23, 0x24, 0x3f, 0x40].includes(op)) uleb();
+          else if (op === 0x0e) { const n = uleb(); for (let i = 0; i <= n; i++) uleb(); }
+          else if (op === 0x11 || op === 0x13) { uleb(); uleb(); }
+          else if (op === 0x1c) { const n = uleb(); for (let i = 0; i < n; i++) checkVal(elabBytes[p++]); }
+          else if (op >= 0x28 && op <= 0x3e) { uleb(); uleb(); }
+          else if (op === 0x41 || op === 0x42) sleb();
+          else if (op === 0xfc) { const sub = uleb(); assert.ok(sub > 7, 'float trunc forbidden'); if ([8, 10, 12].includes(sub)) { uleb(); uleb(); } else if (sub === 9 || sub === 11 || sub >= 13) uleb(); }
+        }
+        assert.equal(p, bEnd);
+      }
+      assert.equal(p, end);
+    } else p = end;
+  }
 }
 console.log('PASS web/dist manifest carries all required zero-import WASMs:', Object.keys(manifest).join(', '));
 
@@ -144,6 +204,119 @@ assert.equal(projectUnifiedSurface(m53Zh, 'wen'), m53Wen, '文 -> 中文 -> 文 
 assert.match(projectUnifiedSurface('import A;\nclass C where { x : DNat };\nstructure S where { y : DNat };', 'wen'), /^引 A;\n类 C 曰 \{ x : DNat \};\n构 S 曰/);
 assert.match(projectUnifiedSurface('导入 A;\n类型类 C 曰 { x : DNat };', 'ascii'), /^import A;\nclass C where/);
 console.log('PASS IDE v2 M5.3 projection: 引/构/类/例/算/化/得/链 <-> import/struct/class/instance/smt/simp/have/calc (文/中文/EN round trips)');
+
+// v2-3b. Independent 3-surface (文 / 中文骨架 / EN ASCII) parse -> elaborate -> kernel re-verification roundtrip
+{
+  const elabInvoke = await instantiateBufferModule(await readDist('daoli_elab_wasm'));
+  const kernelInvoke = await instantiateBufferModule(await readDist('daoli_kernel_wasm'));
+  const utf8 = new TextEncoder();
+  const dec = new TextDecoder('utf-8', { fatal: true });
+  const u32le = (n) => {
+    const b = new Uint8Array(4);
+    new DataView(b.buffer).setUint32(0, n >>> 0, true);
+    return b;
+  };
+  const verifyKernelDirect = (certBytes, goalBytes) => {
+    const frame = new Uint8Array(24 + certBytes.length + goalBytes.length);
+    const dv = new DataView(frame.buffer);
+    dv.setUint32(16, certBytes.length, true);
+    frame.set(certBytes, 20);
+    dv.setUint32(20 + certBytes.length, goalBytes.length, true);
+    frame.set(goalBytes, 24 + certBytes.length);
+    return JSON.parse(dec.decode(kernelInvoke(1, frame)));
+  };
+
+  // Direct 3-surface (wen / zh / ascii) handler({ tab: 'elab' }) roundtrips
+  const directRoundtrips = [
+    { name: 'M5.3 算 SMT Proof', src: elabExamples['M5.3 算 SMT Proof'] },
+    { name: 'M5.3 构/类/例 Struct+Class', src: elabExamples['M5.3 构/类/例 Struct+Class'] },
+    {
+      name: 'Inductive+Where+Have+If+Pre',
+      src: `序;
+型 Flag : Type 曰 | ok : Flag;
+律 flag_t : 前[DTrue] ⊩ 若 Flag 则 ∀ (x : Flag), DEq Flag x x := 证 {
+  引 h _ x;
+  得 y : Flag := x;
+  自反;
+};`,
+    },
+    {
+      name: 'Full 14-Keyword Have/Calc/Smt/Class Roundtrip',
+      src: `序;
+类 Pointed (A : Type) 曰 { pt : A };
+例 natPointed : Pointed DNat := Pointed.mk 5;
+律 full_tri (P Q : 命) (a b c : DNat) (hp : P) (hpq : P → Q) (hab : a 同于 b) (hbc : b 同于 c) : DAnd Q (DAnd (a 同于 c) (DEq DNat Pointed.pt 5)) := 证 {
+  得 hq : Q := hpq hp;
+  得 h_eq : a 同于 c := 证 { 链 [ a 同于 b := hab; _ 同于 c := hbc ] };
+  得 h_pt : DEq DNat Pointed.pt 5 := 证 { 自反 };
+  确 (DAnd.conj hq (DAnd.conj h_eq h_pt));
+};`,
+    },
+    {
+      name: 'Full 14-Keyword Offer/Let/Smt S2 Roundtrip',
+      src: `序;
+愿 shengsheng (id := 1) : "keep future open";
+函 s2v [S2@1] : DBool := btrue;
+律 s2_tri [S2@1] : DEq DBool btrue btrue := 证 {
+  得 h_s2 : DEq DBool btrue btrue := (令 _ := s2v in DEq.refl btrue);
+  确 h_s2;
+};`,
+    },
+  ];
+  for (const item of directRoundtrips) {
+    for (const surface of ['wen', 'zh', 'ascii']) {
+      const proj = (await handler({ tab: 'project', input: item.src, surface })).projected;
+      const out = await handler({ tab: 'elab', input: proj });
+      assert.equal(out.ok, true, `${item.name} [${surface}]: ${JSON.stringify({ ...out, certificate: undefined, goal: undefined })}`);
+      assert.equal(out.verdict, 'PROVED_DUAL_REFEREE_OK', `${item.name} [${surface}]`);
+      assert.equal(out.kernel?.ok, true, `${item.name} [${surface}] kernel`);
+      assert.ok(out.dcert_bytes > 6, `${item.name} [${surface}] dcert_bytes`);
+    }
+  }
+
+  // Goal-guided 3-surface roundtrips for Modus Ponens & Nat Induction (zh skeleton tactic elaborated via op=5 + kernel replay)
+  for (const name of ['Modus Ponens (文 1.0)', 'Nat Induction (归纳证明)']) {
+    const src = elabExamples[name];
+    const wenOut = await handler({ tab: 'elab', input: (await handler({ tab: 'project', input: src, surface: 'wen' })).projected });
+    const asciiOut = await handler({ tab: 'elab', input: (await handler({ tab: 'project', input: src, surface: 'ascii' })).projected });
+    assert.equal(wenOut.ok, true, `${name} [wen]`);
+    assert.equal(asciiOut.ok, true, `${name} [ascii]`);
+    assert.equal(wenOut.kernel?.ok, true, `${name} [wen] kernel`);
+    assert.equal(asciiOut.kernel?.ok, true, `${name} [ascii] kernel`);
+    const zhProj = (await handler({ tab: 'project', input: src, surface: 'zh' })).projected;
+    const tacMatch = zhProj.match(/以证\s*\{[\s\S]*?\}/);
+    assert.ok(tacMatch, `${name} [zh] must contain 以证 { ... }`);
+    const goalBytes = new Uint8Array(asciiOut.goal);
+    const tacBytes = utf8.encode(tacMatch[0]);
+    const frame5 = new Uint8Array(4 + goalBytes.length + tacBytes.length);
+    frame5.set(u32le(goalBytes.length), 0);
+    frame5.set(goalBytes, 4);
+    frame5.set(tacBytes, 4 + goalBytes.length);
+    const zhElab = JSON.parse(dec.decode(elabInvoke(5, frame5)));
+    assert.equal(zhElab.ok, true, `${name} [zh op=5]: ${JSON.stringify(zhElab)}`);
+    const zhKernel = verifyKernelDirect(new Uint8Array(zhElab.dcert), goalBytes);
+    assert.equal(zhKernel.ok, true, `${name} [zh kernel]: ${JSON.stringify(zhKernel)}`);
+  }
+
+  const fw2Zh = projectUnifiedSurface(elabExamples['Firewall 2 Guard (S3 ⊬ S1 负例)'], 'zh');
+  assert.match(fw2Zh, /设 p := s3_val/);
+  const fw2ZhOut = await handler({ tab: 'elab', input: fw2Zh });
+  assert.equal(fw2ZhOut.ok, false);
+  assert.equal(fw2ZhOut.verdict, 'E-FW2-TAINT-DROP');
+
+  const anchorZh = await handler({ tab: 'elab', input: '引入序; 愿景 bad_o (id := 3) [形式锚] : "smuggled"; 定理 d : DTrue := DTrue.intro;' });
+  assert.equal(anchorZh.ok, false);
+  assert.equal(anchorZh.verdict, 'E-FW2-OFFER-LEAN-ANCHOR');
+
+  const readZh = await handler({ tab: 'elab', input: '引入序; 解读 obs (id := 9) : "trace"; 定义 u [S1] : DBool := obs;' });
+  assert.equal(readZh.ok, false);
+  assert.equal(readZh.verdict, 'E-READ-IMPORT');
+
+  const unifyZh = await handler({ tab: 'elab', input: '引入序; 定理 u : 凡 (x : DNat), DEq DNat x x := 以证 { 引入 x; 既得 _y : DNat := x; 统一 x 与 x; 同反 };' });
+  assert.equal(unifyZh.ok, true, JSON.stringify({ ...unifyZh, certificate: undefined, goal: undefined }));
+  assert.equal(unifyZh.kernel?.ok, true);
+  console.log('PASS IDE v2 3-surface roundtrip (文 / 中文骨架 / EN ASCII): all suites + FW2/unify Chinese skeleton verified');
+}
 
 // v2-4. Tab 语 · Semantic CGG — Op 12 (`cgg-wall3-v1` SemExpr wire)
 const cggKeys = Object.keys(cggExamples);

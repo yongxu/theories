@@ -22,6 +22,7 @@ from .verb_schemas import (
     AddEdge,
     AddEntity,
     AllowTransitions,
+    BindCoupling,
     DeltaAttr,
     MergeEntities,
     Precondition,
@@ -31,6 +32,7 @@ from .verb_schemas import (
     SetAttr,
     SetView,
     SplitEntity,
+    UpdateSupport,
     VerbRegistry,
     get_verb_schema,
 )
@@ -229,6 +231,603 @@ class RelationalState:
         )
         return replace(self, transitions=filtered | {(entity, action, status)})
 
+    def to_unfolding_state(self) -> UnfoldingState:
+        """Lift this 5-domain ``RelationalState`` losslessly into ``UnfoldingState``."""
+        return UnfoldingState.from_relational_state(self)
+
+    @classmethod
+    def from_unfolding_state(cls, state: UnfoldingState) -> RelationalState:
+        """Project an ``UnfoldingState`` losslessly onto 5-domain ``RelationalState``."""
+        return state.to_relational_state()
+
+
+_VALID_STEP_OUTCOMES: frozenset[str] = frozenset({
+    "APPLIED",
+    "BLOCKED_PRECONDITION",
+    "UNDECIDED",
+})
+
+
+def _to_exact_fraction(value: Any, context: str) -> Fraction:
+    """Convert ``int`` or ``Fraction`` to exact ``Fraction``; reject ``bool`` and ``float``."""
+    if isinstance(value, (bool, float)) or not isinstance(value, (int, Fraction)):
+        raise TypeError(f"{context} requires int or Fraction, got {type(value).__name__}")
+    return value if isinstance(value, Fraction) else Fraction(value, 1)
+
+
+@dataclass(frozen=True, slots=True)
+class Locus:
+    """Relatively enduring locus/fiber formed within the causal unfolding."""
+
+    locus_id: str
+    kind: str = "entity"
+    attrs: tuple[tuple[str, Any], ...] = ()
+    allowed_transitions: tuple[str, ...] = ()
+    blocked_transitions: tuple[str, ...] = ()
+    extra_transitions: tuple[tuple[str, str], ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.locus_id:
+            raise ValueError("Locus.locus_id must be non-empty")
+        dedup_attrs: dict[str, Any] = {}
+        for k, v in self.attrs:
+            _reject_float_recursive(v, f"Locus({self.locus_id!r}).attrs[{k!r}]")
+            dedup_attrs[str(k)] = v
+        object.__setattr__(
+            self,
+            "attrs",
+            tuple(sorted(dedup_attrs.items(), key=lambda kv: kv[0])),
+        )
+        object.__setattr__(
+            self,
+            "allowed_transitions",
+            tuple(sorted({str(a) for a in self.allowed_transitions})),
+        )
+        object.__setattr__(
+            self,
+            "blocked_transitions",
+            tuple(sorted({str(a) for a in self.blocked_transitions})),
+        )
+        object.__setattr__(
+            self,
+            "extra_transitions",
+            tuple(sorted({(str(act), str(st)) for act, st in self.extra_transitions})),
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class Coupling:
+    """Immanent causal coupling between two loci inside the unfolding."""
+
+    observer_locus: str
+    observed_locus: str
+    fiber_map: tuple[tuple[str, Any], ...] = ()
+    disturbance: tuple[tuple[str, Any], ...] = ()
+
+    def __post_init__(self) -> None:
+        dedup_fiber: dict[str, Any] = {}
+        for k, v in self.fiber_map:
+            _reject_float_recursive(
+                v,
+                f"Coupling({self.observer_locus!r}->{self.observed_locus!r}).fiber_map[{k!r}]",
+            )
+            dedup_fiber[str(k)] = v
+        object.__setattr__(
+            self,
+            "fiber_map",
+            tuple(sorted(dedup_fiber.items(), key=lambda kv: kv[0])),
+        )
+        dedup_dist: dict[str, Any] = {}
+        for k, v in self.disturbance:
+            _reject_float_recursive(
+                v,
+                f"Coupling({self.observer_locus!r}->{self.observed_locus!r}).disturbance[{k!r}]",
+            )
+            dedup_dist[str(k)] = v
+        object.__setattr__(
+            self,
+            "disturbance",
+            tuple(sorted(dedup_dist.items(), key=lambda kv: kv[0])),
+        )
+
+    @property
+    def is_classical(self) -> bool:
+        """Return True iff coupling has zero backaction/disturbance."""
+        return len(self.disturbance) == 0
+
+    def has_fiber(self, key: str) -> bool:
+        """Return True iff ``key`` is recorded in ``fiber_map``."""
+        for k, _ in self.fiber_map:
+            if k == key:
+                return True
+        return False
+
+    def get_fiber(self, key: str, default: Any = None) -> Any:
+        """Return fiber projection value for ``key``, or ``default``."""
+        for k, v in self.fiber_map:
+            if k == key:
+                return v
+        return default
+
+
+@dataclass(frozen=True, slots=True)
+class TransitionStep:
+    """Explicit transition step recorded in ``UnfoldingState.step_relation``."""
+
+    step_id: str
+    verb: str
+    actor_locus: str
+    target_locus: str
+    preconditions_checked: tuple[str, ...] = ()
+    couplings_activated: tuple[tuple[str, str], ...] = ()
+    support_delta: tuple[tuple[str, Fraction], ...] = ()
+    outcome_status: str = "APPLIED"
+
+    def __post_init__(self) -> None:
+        if self.outcome_status not in _VALID_STEP_OUTCOMES:
+            raise ValueError(
+                f"TransitionStep.outcome_status must be in {sorted(_VALID_STEP_OUTCOMES)}; "
+                f"got {self.outcome_status!r}"
+            )
+        object.__setattr__(
+            self,
+            "preconditions_checked",
+            tuple(str(p) for p in self.preconditions_checked),
+        )
+        object.__setattr__(
+            self,
+            "couplings_activated",
+            tuple((str(a), str(b)) for a, b in self.couplings_activated),
+        )
+        norm_deltas = tuple(
+            (str(ch), _to_exact_fraction(delta, f"TransitionStep.support_delta[{ch!r}]"))
+            for ch, delta in self.support_delta
+        )
+        object.__setattr__(self, "support_delta", norm_deltas)
+
+
+@dataclass(frozen=True, slots=True)
+class SupportFlow:
+    """Directed support channel between loci with exact rational capacity and rate."""
+
+    source_locus: str
+    sink_locus: str
+    channel: str
+    capacity: Fraction
+    flow_rate: Fraction
+    depleted: bool = False
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self,
+            "capacity",
+            _to_exact_fraction(self.capacity, "SupportFlow.capacity"),
+        )
+        object.__setattr__(
+            self,
+            "flow_rate",
+            _to_exact_fraction(self.flow_rate, "SupportFlow.flow_rate"),
+        )
+        object.__setattr__(self, "depleted", bool(self.depleted))
+
+
+@dataclass(frozen=True, slots=True)
+class UnfoldingState:
+    """Immanent causal unfolding state ``(Loci, Edges, Couplings, StepRelation, SupportFlows)``."""
+
+    state_id: str
+    loci: tuple[tuple[str, Locus], ...] = ()
+    edges: frozenset[tuple[str, str, str]] = frozenset()
+    couplings: tuple[Coupling, ...] = ()
+    step_relation: tuple[TransitionStep, ...] = ()
+    support_flows: tuple[SupportFlow, ...] = ()
+
+    def __post_init__(self) -> None:
+        dedup_loci: dict[str, Locus] = {}
+        for lid, locus in self.loci:
+            if str(lid) != locus.locus_id:
+                raise ValueError(
+                    f"UnfoldingState.loci key {lid!r} does not match locus_id {locus.locus_id!r}"
+                )
+            dedup_loci[locus.locus_id] = locus
+        object.__setattr__(
+            self,
+            "loci",
+            tuple(sorted(dedup_loci.items(), key=lambda kv: kv[0])),
+        )
+        object.__setattr__(
+            self,
+            "edges",
+            frozenset((str(r), str(s), str(d)) for r, s, d in self.edges),
+        )
+        merged_couplings: dict[tuple[str, str], Coupling] = {}
+        for c in self.couplings:
+            pair = (c.observer_locus, c.observed_locus)
+            if pair in merged_couplings:
+                prev = merged_couplings[pair]
+                fmap = dict(prev.fiber_map)
+                fmap.update(c.fiber_map)
+                dmap = dict(prev.disturbance)
+                dmap.update(c.disturbance)
+                merged_couplings[pair] = Coupling(
+                    observer_locus=pair[0],
+                    observed_locus=pair[1],
+                    fiber_map=tuple(fmap.items()),
+                    disturbance=tuple(dmap.items()),
+                )
+            else:
+                merged_couplings[pair] = c
+        object.__setattr__(
+            self,
+            "couplings",
+            tuple(
+                merged_couplings[k]
+                for k in sorted(merged_couplings.keys())
+            ),
+        )
+        object.__setattr__(self, "step_relation", tuple(self.step_relation))
+        dedup_flows: dict[tuple[str, str, str], SupportFlow] = {}
+        for fl in self.support_flows:
+            dedup_flows[(fl.source_locus, fl.sink_locus, fl.channel)] = fl
+        object.__setattr__(
+            self,
+            "support_flows",
+            tuple(dedup_flows[k] for k in sorted(dedup_flows.keys())),
+        )
+
+    def has_locus(self, locus_id: str) -> bool:
+        """Return True iff ``locus_id`` is present in ``loci``."""
+        for lid, _ in self.loci:
+            if lid == locus_id:
+                return True
+        return False
+
+    def has_entity(self, entity: str) -> bool:
+        """Alias for ``has_locus`` matching ``RelationalState.has_entity``."""
+        return self.has_locus(entity)
+
+    def get_locus(self, locus_id: str) -> Locus | None:
+        """Return ``Locus`` for ``locus_id``, or ``None``."""
+        for lid, locus in self.loci:
+            if lid == locus_id:
+                return locus
+        return None
+
+    def has_attr(self, entity: str, key: str) -> bool:
+        """Return True iff ``(entity, key)`` is recorded on ``Locus``."""
+        locus = self.get_locus(entity)
+        if locus is None:
+            return False
+        if key == "__locus_kind__":
+            return locus.kind != "entity"
+        for k, _ in locus.attrs:
+            if k == key:
+                return True
+        return False
+
+    def get_attr(self, entity: str, key: str, default: Any = None) -> Any:
+        """Return attribute value for ``(entity, key)``, or ``default``."""
+        locus = self.get_locus(entity)
+        if locus is None:
+            return default
+        if key == "__locus_kind__":
+            return locus.kind if locus.kind != "entity" else default
+        for k, v in locus.attrs:
+            if k == key:
+                return v
+        return default
+
+    def has_edge(self, rel: str, src: str, dst: str) -> bool:
+        """Return True iff directed edge ``(rel, src, dst)`` is present."""
+        return (rel, src, dst) in self.edges
+
+    def has_coupling(self, observer_locus: str, observed_locus: str) -> bool:
+        """Return True iff a ``Coupling`` exists for ``(observer_locus, observed_locus)``."""
+        return self.get_coupling(observer_locus, observed_locus) is not None
+
+    def get_coupling(self, observer_locus: str, observed_locus: str) -> Coupling | None:
+        """Return ``Coupling`` for ``(observer_locus, observed_locus)``, or ``None``."""
+        for c in self.couplings:
+            if c.observer_locus == observer_locus and c.observed_locus == observed_locus:
+                return c
+        return None
+
+    def has_view(self, viewer: str, target: str, key: str) -> bool:
+        """Return True iff ``Coupling(viewer, target)`` records ``key`` in ``fiber_map``."""
+        coupling = self.get_coupling(viewer, target)
+        return coupling is not None and coupling.has_fiber(key)
+
+    def get_view(self, viewer: str, target: str, key: str, default: Any = None) -> Any:
+        """Return ``Coupling(viewer, target).fiber_map[key]``, or ``default``."""
+        coupling = self.get_coupling(viewer, target)
+        if coupling is None:
+            return default
+        return coupling.get_fiber(key, default)
+
+    def is_transition_blocked(self, entity: str, action: str) -> bool:
+        """Return True iff ``action`` is in ``blocked_transitions`` for ``entity``."""
+        locus = self.get_locus(entity)
+        if locus is None:
+            return False
+        return action in locus.blocked_transitions
+
+    def with_locus(self, locus_id: str, kind: str = "entity") -> UnfoldingState:
+        """Return a new state containing ``locus_id``."""
+        existing = self.get_locus(locus_id)
+        if existing is not None:
+            if kind == "entity" or existing.kind == kind:
+                return self
+            updated_loci = [
+                (lid, replace(loc, kind=kind) if lid == locus_id else loc)
+                for lid, loc in self.loci
+            ]
+            return replace(self, loci=tuple(updated_loci))
+        new_locus = Locus(locus_id=locus_id, kind=kind)
+        return replace(self, loci=(*self.loci, (locus_id, new_locus)))
+
+    def with_entity(self, entity: str) -> UnfoldingState:
+        """Alias for ``with_locus`` matching ``RelationalState.with_entity``."""
+        return self.with_locus(entity)
+
+    def without_locus(self, locus_id: str) -> UnfoldingState:
+        """Return a new state with ``locus_id`` and its incident records removed."""
+        if not self.has_locus(locus_id):
+            return self
+        new_loci = tuple((lid, loc) for lid, loc in self.loci if lid != locus_id)
+        new_edges = frozenset(
+            e for e in self.edges if e[1] != locus_id and e[2] != locus_id
+        )
+        new_couplings = tuple(
+            c
+            for c in self.couplings
+            if c.observer_locus != locus_id and c.observed_locus != locus_id
+        )
+        new_flows = tuple(
+            f
+            for f in self.support_flows
+            if f.source_locus != locus_id and f.sink_locus != locus_id
+        )
+        return replace(
+            self,
+            loci=new_loci,
+            edges=new_edges,
+            couplings=new_couplings,
+            support_flows=new_flows,
+        )
+
+    def without_entity(self, entity: str) -> UnfoldingState:
+        """Alias for ``without_locus`` matching ``RelationalState.without_entity``."""
+        return self.without_locus(entity)
+
+    def with_attr(self, entity: str, key: str, value: Any) -> UnfoldingState:
+        """Return a new state with ``(entity, key)`` updated to ``value``."""
+        _reject_float_recursive(value, f"UnfoldingState.with_attr({entity!r}, {key!r})")
+        cur = self.with_locus(entity)
+        updated_loci: list[tuple[str, Locus]] = []
+        for lid, loc in cur.loci:
+            if lid != entity:
+                updated_loci.append((lid, loc))
+                continue
+            if key == "__locus_kind__":
+                updated_loci.append((lid, replace(loc, kind=str(value))))
+            else:
+                amap = dict(loc.attrs)
+                amap[key] = value
+                updated_loci.append((lid, replace(loc, attrs=tuple(amap.items()))))
+        return replace(cur, loci=tuple(updated_loci))
+
+    def with_edge(self, rel: str, src: str, dst: str) -> UnfoldingState:
+        """Return a new state with edge ``(rel, src, dst)`` added."""
+        edge = (rel, src, dst)
+        if edge in self.edges:
+            return self
+        return replace(self, edges=self.edges | {edge})
+
+    def without_edge(self, rel: str, src: str, dst: str) -> UnfoldingState:
+        """Return a new state with edge ``(rel, src, dst)`` removed."""
+        edge = (rel, src, dst)
+        if edge not in self.edges:
+            return self
+        return replace(self, edges=self.edges - {edge})
+
+    def with_coupling(self, coupling: Coupling) -> UnfoldingState:
+        """Insert or replace ``coupling`` keyed by ``(observer_locus, observed_locus)``."""
+        filtered = [
+            c
+            for c in self.couplings
+            if not (
+                c.observer_locus == coupling.observer_locus
+                and c.observed_locus == coupling.observed_locus
+            )
+        ]
+        filtered.append(coupling)
+        return replace(self, couplings=tuple(filtered))
+
+    def with_view(
+        self,
+        viewer: str,
+        target: str,
+        key: str,
+        value: Any,
+        *,
+        disturbance: tuple[tuple[str, Any], ...] = (),
+    ) -> UnfoldingState:
+        """Update immanent ``Coupling(viewer, target)`` with ``(key, value)`` and optional disturbance."""
+        _reject_float_recursive(value, f"UnfoldingState.with_view({viewer!r}, {target!r}, {key!r})")
+        existing = self.get_coupling(viewer, target)
+        fmap = dict(existing.fiber_map) if existing is not None else {}
+        fmap[key] = value
+        dmap = dict(existing.disturbance) if existing is not None else {}
+        for dk, dv in disturbance:
+            dmap[str(dk)] = dv
+        new_coupling = Coupling(
+            observer_locus=viewer,
+            observed_locus=target,
+            fiber_map=tuple(fmap.items()),
+            disturbance=tuple(dmap.items()),
+        )
+        return self.with_coupling(new_coupling)
+
+    def with_transition_status(self, entity: str, action: str, status: str) -> UnfoldingState:
+        """Set transition status (e.g. ``'blocked'`` / ``'allowed'``) for ``(entity, action)``."""
+        cur = self.with_locus(entity)
+        updated_loci: list[tuple[str, Locus]] = []
+        for lid, loc in cur.loci:
+            if lid != entity:
+                updated_loci.append((lid, loc))
+                continue
+            allowed = [a for a in loc.allowed_transitions if a != action]
+            blocked = [a for a in loc.blocked_transitions if a != action]
+            extra = [(a, s) for a, s in loc.extra_transitions if a != action]
+            if status == "allowed":
+                allowed.append(action)
+            elif status == "blocked":
+                blocked.append(action)
+            else:
+                extra.append((action, status))
+            updated_loci.append(
+                (
+                    lid,
+                    replace(
+                        loc,
+                        allowed_transitions=tuple(allowed),
+                        blocked_transitions=tuple(blocked),
+                        extra_transitions=tuple(extra),
+                    ),
+                )
+            )
+        return replace(cur, loci=tuple(updated_loci))
+
+    def with_support_flow(self, flow: SupportFlow) -> UnfoldingState:
+        """Insert or replace a ``SupportFlow`` keyed by ``(source_locus, sink_locus, channel)``."""
+        filtered = [
+            f
+            for f in self.support_flows
+            if not (
+                f.source_locus == flow.source_locus
+                and f.sink_locus == flow.sink_locus
+                and f.channel == flow.channel
+            )
+        ]
+        filtered.append(flow)
+        return replace(self, support_flows=tuple(filtered))
+
+    def with_step(self, step: TransitionStep) -> UnfoldingState:
+        """Append a ``TransitionStep`` to ``step_relation``."""
+        return replace(self, step_relation=(*self.step_relation, step))
+
+    def to_relational_state(self) -> RelationalState:
+        """Project this ``UnfoldingState`` losslessly onto 5-domain ``RelationalState``."""
+        entities = frozenset(locus_id for locus_id, _ in self.loci)
+        attrs_list: list[tuple[tuple[str, str], Any]] = []
+        trans_set: set[tuple[str, str, str]] = set()
+
+        for locus_id, locus in self.loci:
+            if locus.kind != "entity":
+                locus_attr_items = sorted(
+                    [*locus.attrs, ("__locus_kind__", locus.kind)],
+                    key=lambda kv: kv[0],
+                )
+            else:
+                locus_attr_items = list(locus.attrs)
+            for k, v in locus_attr_items:
+                attrs_list.append(((locus_id, k), v))
+            for act in locus.allowed_transitions:
+                trans_set.add((locus_id, act, "allowed"))
+            for act in locus.blocked_transitions:
+                trans_set.add((locus_id, act, "blocked"))
+            for act, status in locus.extra_transitions:
+                trans_set.add((locus_id, act, status))
+
+        views_list: list[tuple[tuple[str, str, str], Any]] = []
+        for coupling in self.couplings:
+            for k, v in coupling.fiber_map:
+                views_list.append(
+                    ((coupling.observer_locus, coupling.observed_locus, k), v)
+                )
+
+        return RelationalState(
+            state_id=self.state_id,
+            entities=entities,
+            attrs=tuple(attrs_list),
+            edges=self.edges,
+            views=tuple(views_list),
+            transitions=frozenset(trans_set),
+        )
+
+    @classmethod
+    def from_relational_state(cls, rel_state: RelationalState) -> UnfoldingState:
+        """Lift a 5-domain ``RelationalState`` losslessly into ``UnfoldingState``."""
+        entity_names: set[str] = set(rel_state.entities)
+        attrs_by_ent: dict[str, dict[str, Any]] = {}
+        kind_by_ent: dict[str, str] = {}
+        for (ent, key), val in rel_state.attrs:
+            entity_names.add(ent)
+            if key == "__locus_kind__":
+                kind_by_ent[ent] = str(val)
+            else:
+                attrs_by_ent.setdefault(ent, {})[key] = val
+
+        allowed_by_ent: dict[str, list[str]] = {}
+        blocked_by_ent: dict[str, list[str]] = {}
+        extra_by_ent: dict[str, list[tuple[str, str]]] = {}
+        for ent, act, status in rel_state.transitions:
+            entity_names.add(ent)
+            if status == "allowed":
+                allowed_by_ent.setdefault(ent, []).append(act)
+            elif status == "blocked":
+                blocked_by_ent.setdefault(ent, []).append(act)
+            else:
+                extra_by_ent.setdefault(ent, []).append((act, status))
+
+        loci_list: list[tuple[str, Locus]] = []
+        for ent in sorted(entity_names):
+            ent_attrs = tuple(sorted(attrs_by_ent.get(ent, {}).items(), key=lambda kv: kv[0]))
+            locus = Locus(
+                locus_id=ent,
+                kind=kind_by_ent.get(ent, "entity"),
+                attrs=ent_attrs,
+                allowed_transitions=tuple(sorted(allowed_by_ent.get(ent, ()))),
+                blocked_transitions=tuple(sorted(blocked_by_ent.get(ent, ()))),
+                extra_transitions=tuple(sorted(extra_by_ent.get(ent, ()))),
+            )
+            loci_list.append((ent, locus))
+
+        fibers_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+        for (obs, tgt, key), val in rel_state.views:
+            fibers_by_pair.setdefault((obs, tgt), {})[key] = val
+
+        couplings_list = tuple(
+            Coupling(
+                observer_locus=obs,
+                observed_locus=tgt,
+                fiber_map=tuple(sorted(fmap.items(), key=lambda kv: kv[0])),
+                disturbance=(),
+            )
+            for (obs, tgt), fmap in sorted(fibers_by_pair.items())
+        )
+
+        return cls(
+            state_id=rel_state.state_id,
+            loci=tuple(loci_list),
+            edges=rel_state.edges,
+            couplings=couplings_list,
+            step_relation=(),
+            support_flows=(),
+        )
+
+
+def relational_states_equivalent(a: RelationalState, b: RelationalState) -> bool:
+    """Return True iff ``a`` and ``b`` agree across all 5 relational domains (order-invariant)."""
+    return (
+        a.state_id == b.state_id
+        and a.entities == b.entities
+        and a.edges == b.edges
+        and a.transitions == b.transitions
+        and dict(a.attrs) == dict(b.attrs)
+        and dict(a.views) == dict(b.views)
+    )
+
 
 @dataclass(frozen=True, slots=True)
 class StateRule:
@@ -393,18 +992,63 @@ class Situation:
                 return state
         return None
 
-    def apply_rules(self, state: RelationalState, max_steps: int = 8) -> RelationalState:
+    def apply_rules(self, state: RelationalState | UnfoldingState, max_steps: int = 8) -> RelationalState | UnfoldingState:
         """Apply ``dynamics_rules`` until fixed point or ``max_steps``."""
         return apply_state_rules(state, self.dynamics_rules, max_steps=max_steps)
 
 
-def apply_state_rules(
-    state: RelationalState,
+def apply_state_rules_unfolding(
+    state: UnfoldingState,
     rules: tuple[StateRule, ...],
     *,
     max_steps: int = 8,
-) -> RelationalState:
+) -> UnfoldingState:
+    """Apply ``rules`` to an ``UnfoldingState`` while preserving disturbance, steps, and flows."""
+    if not rules:
+        return state
+    rel = state.to_relational_state()
+    nxt_rel = apply_state_rules(rel, rules, max_steps=max_steps)
+    lifted = UnfoldingState.from_relational_state(nxt_rel)
+    dist_by_pair = {
+        (c.observer_locus, c.observed_locus): c.disturbance
+        for c in state.couplings
+        if c.disturbance
+    }
+    if dist_by_pair:
+        seen_pairs: set[tuple[str, str]] = set()
+        merged_couplings: list[Coupling] = []
+        for c in lifted.couplings:
+            pair = (c.observer_locus, c.observed_locus)
+            seen_pairs.add(pair)
+            dist = dist_by_pair.get(pair, ())
+            merged_couplings.append(replace(c, disturbance=dist) if dist else c)
+        for pair, dist in dist_by_pair.items():
+            if pair not in seen_pairs:
+                merged_couplings.append(
+                    Coupling(
+                        observer_locus=pair[0],
+                        observed_locus=pair[1],
+                        fiber_map=(),
+                        disturbance=dist,
+                    )
+                )
+        lifted = replace(lifted, couplings=tuple(merged_couplings))
+    return replace(
+        lifted,
+        step_relation=state.step_relation,
+        support_flows=state.support_flows,
+    )
+
+
+def apply_state_rules(
+    state: RelationalState | UnfoldingState,
+    rules: tuple[StateRule, ...],
+    *,
+    max_steps: int = 8,
+) -> RelationalState | UnfoldingState:
     """Apply ``rules`` iteratively until fixed point or ``max_steps``."""
+    if isinstance(state, UnfoldingState):
+        return apply_state_rules_unfolding(state, rules, max_steps=max_steps)
     if not rules:
         return state
     cur = state
@@ -567,10 +1211,159 @@ def apply_graph_ops(
             for act in op.allowed_actions:
                 cur = cur.with_transition_status(ent, act, "allowed")
 
+        elif isinstance(op, BindCoupling):
+            obs = _resolve_placeholder(op.observer, role_env)
+            tgt = _resolve_placeholder(op.observed, role_env)
+            val = _resolve_op_value(op.value, role_env)
+            cur = cur.with_view(obs, tgt, op.key, val)
+
+        elif isinstance(op, UpdateSupport):
+            src = _resolve_placeholder(op.source, role_env)
+            flow_key = f"support:{op.channel}"
+            base_rate = cur.get_attr(src, flow_key, Fraction(0, 1))
+            cur = cur.with_attr(src, flow_key, _exact_add(base_rate, op.delta))
+
         else:
             raise TypeError(f"Unsupported GraphOp {type(op).__name__}")
 
     return apply_state_rules(cur, rules)
+
+
+def apply_graph_ops_unfolding(
+    state: UnfoldingState,
+    ops: tuple[Any, ...],
+    role_env: dict[str, str],
+    direction_deltas: dict[str, int | Fraction] | None = None,
+    rules: tuple[StateRule, ...] = (),
+    *,
+    disturbance_keys: tuple[str, ...] = (),
+) -> UnfoldingState:
+    """Execute ``GraphOp``s natively on ``UnfoldingState`` and stabilize via ``rules``."""
+    cur = state
+    dir_map = direction_deltas or {}
+
+    for op in ops:
+        if isinstance(op, AddEntity):
+            ent = _resolve_placeholder(op.entity, role_env)
+            cur = cur.with_locus(ent, kind=op.kind)
+
+        elif isinstance(op, RemoveEntity):
+            ent = _resolve_placeholder(op.entity, role_env)
+            cur = cur.without_locus(ent)
+
+        elif isinstance(op, SplitEntity):
+            src = _resolve_placeholder(op.source, role_env)
+            parts = tuple(_resolve_placeholder(p, role_env) for p in op.parts)
+            if not parts:
+                parts = (f"{src}_part1", f"{src}_part2")
+            for part in parts:
+                cur = cur.with_locus(part).with_edge(op.part_rel, part, src)
+            cur = cur.with_attr(src, "intact", False).with_attr(src, "orig_intact", False)
+
+        elif isinstance(op, MergeEntities):
+            tgt = _resolve_placeholder(op.target, role_env)
+            parts = tuple(_resolve_placeholder(p, role_env) for p in op.parts)
+            if not parts:
+                parts = tuple(sorted(e[1] for e in cur.edges if e[2] == tgt and e[1] != tgt))
+            for part in parts:
+                cur = cur.without_locus(part)
+            cur = cur.with_locus(tgt)
+            prev_seam = cur.get_attr(tgt, op.seam_attr, 0)
+            cur = cur.with_attr(tgt, op.seam_attr, _exact_add(prev_seam, 1))
+            cur = cur.with_attr(tgt, "intact", True).with_attr(tgt, "orig_intact", False)
+
+        elif isinstance(op, AddEdge):
+            src = _resolve_placeholder(op.src, role_env)
+            dst = _resolve_placeholder(op.dst, role_env)
+            cur = cur.with_edge(op.rel, src, dst)
+
+        elif isinstance(op, RemoveEdge):
+            src = _resolve_placeholder(op.src, role_env)
+            dst = _resolve_placeholder(op.dst, role_env)
+            cur = cur.without_edge(op.rel, src, dst)
+
+        elif isinstance(op, SetAttr):
+            ent = _resolve_placeholder(op.entity, role_env)
+            val = _resolve_op_value(op.value, role_env)
+            cur = cur.with_attr(ent, op.key, val)
+
+        elif isinstance(op, DeltaAttr):
+            ent = _resolve_placeholder(op.entity, role_env)
+            eff_delta: int | Fraction = op.delta
+            if op.delta_role is not None:
+                role_val = role_env.get(op.delta_role)
+                if isinstance(role_val, str) and role_val in dir_map:
+                    eff_delta = dir_map[role_val]
+                elif isinstance(role_val, (int, Fraction)) and not isinstance(role_val, bool):
+                    eff_delta = role_val
+            base_val = cur.get_attr(ent, op.key, 0)
+            cur = cur.with_attr(ent, op.key, _exact_add(base_val, eff_delta))
+
+        elif isinstance(op, SetView):
+            viewer = _resolve_placeholder(op.viewer, role_env)
+            target = _resolve_placeholder(op.target, role_env)
+            val = _resolve_op_value(op.value, role_env)
+            explicit_dist = tuple(
+                (dk, val if dk == op.key else True)
+                for dk in disturbance_keys
+            )
+            cur = cur.with_view(viewer, target, op.key, val, disturbance=explicit_dist)
+
+        elif isinstance(op, BindCoupling):
+            obs = _resolve_placeholder(op.observer, role_env)
+            tgt = _resolve_placeholder(op.observed, role_env)
+            val = _resolve_op_value(op.value, role_env)
+            resolved_dist = tuple(
+                (dk, _resolve_op_value(dv, role_env))
+                for dk, dv in op.disturbance
+            )
+            cur = cur.with_view(obs, tgt, op.key, val, disturbance=resolved_dist)
+
+        elif isinstance(op, UpdateSupport):
+            src = _resolve_placeholder(op.source, role_env)
+            snk = _resolve_placeholder(op.sink, role_env)
+            delta_frac = _to_exact_fraction(op.delta, "UpdateSupport.delta")
+            existing_flow = None
+            for fl in cur.support_flows:
+                if fl.source_locus == src and fl.sink_locus == snk and fl.channel == op.channel:
+                    existing_flow = fl
+                    break
+            if existing_flow is not None:
+                new_rate = existing_flow.flow_rate + delta_frac
+                new_flow = SupportFlow(
+                    source_locus=src,
+                    sink_locus=snk,
+                    channel=op.channel,
+                    capacity=existing_flow.capacity,
+                    flow_rate=new_rate,
+                    depleted=(new_rate <= Fraction(0, 1)),
+                )
+            else:
+                cap = delta_frac if delta_frac > Fraction(0, 1) else Fraction(0, 1)
+                new_flow = SupportFlow(
+                    source_locus=src,
+                    sink_locus=snk,
+                    channel=op.channel,
+                    capacity=cap,
+                    flow_rate=delta_frac,
+                    depleted=(delta_frac <= Fraction(0, 1)),
+                )
+            cur = cur.with_support_flow(new_flow)
+
+        elif isinstance(op, RestrictTransitions):
+            ent = _resolve_placeholder(op.entity, role_env)
+            for act in op.blocked_actions:
+                cur = cur.with_transition_status(ent, act, "blocked")
+
+        elif isinstance(op, AllowTransitions):
+            ent = _resolve_placeholder(op.entity, role_env)
+            for act in op.allowed_actions:
+                cur = cur.with_transition_status(ent, act, "allowed")
+
+        else:
+            raise TypeError(f"Unsupported GraphOp {type(op).__name__}")
+
+    return apply_state_rules_unfolding(cur, rules)
 
 
 def build_role_env(
@@ -616,6 +1409,76 @@ def apply_verb(
         direction_deltas=binding.direction_delta_dict(),
         rules=rules,
     )
+
+
+def apply_verb_unfolding(
+    state: UnfoldingState,
+    verb_name: str,
+    binding: SituationBinding,
+    *,
+    role_overrides: dict[str, str] | None = None,
+    registry: VerbRegistry | None = None,
+    rules: tuple[StateRule, ...] = (),
+) -> UnfoldingState:
+    """Execute ``verb_name`` natively on ``UnfoldingState``, recording ``TransitionStep``."""
+    schema = get_verb_schema(verb_name, registry)
+    if schema is None:
+        raise ValueError(f"Unregistered verb schema {verb_name!r}")
+    role_env = build_role_env(binding, role_overrides)
+    pre_labels = tuple(f"{p.kind}:{p.subject}.{p.key_or_rel}" for p in schema.preconditions)
+    ok_pre, _ = check_preconditions(state, schema.preconditions, role_env)
+    actor = role_env.get("agent", binding.resolve_entity(binding.active_agent))
+    target = role_env.get("target", binding.resolve_entity(binding.active_target))
+    step_id = f"step_{len(state.step_relation)}_{verb_name}"
+
+    if not ok_pre:
+        blocked_step = TransitionStep(
+            step_id=step_id,
+            verb=verb_name,
+            actor_locus=actor,
+            target_locus=target,
+            preconditions_checked=pre_labels,
+            outcome_status="BLOCKED_PRECONDITION",
+        )
+        return state.with_step(blocked_step)
+
+    couplings_touched: list[tuple[str, str]] = []
+    support_deltas: list[tuple[str, Fraction]] = []
+    for op in schema.effects:
+        if isinstance(op, SetView):
+            obs = _resolve_placeholder(op.viewer, role_env)
+            tgt = _resolve_placeholder(op.target, role_env)
+            if (obs, tgt) not in couplings_touched:
+                couplings_touched.append((obs, tgt))
+        elif isinstance(op, BindCoupling):
+            obs = _resolve_placeholder(op.observer, role_env)
+            tgt = _resolve_placeholder(op.observed, role_env)
+            if (obs, tgt) not in couplings_touched:
+                couplings_touched.append((obs, tgt))
+        elif isinstance(op, UpdateSupport):
+            support_deltas.append(
+                (op.channel, _to_exact_fraction(op.delta, "UpdateSupport.delta"))
+            )
+
+    nxt = apply_graph_ops_unfolding(
+        state,
+        schema.effects,
+        role_env,
+        direction_deltas=binding.direction_delta_dict(),
+        rules=rules,
+        disturbance_keys=schema.disturbance_keys,
+    )
+    applied_step = TransitionStep(
+        step_id=step_id,
+        verb=verb_name,
+        actor_locus=actor,
+        target_locus=target,
+        preconditions_checked=pre_labels,
+        couplings_activated=tuple(couplings_touched),
+        support_delta=tuple(support_deltas),
+        outcome_status="APPLIED",
+    )
+    return nxt.with_step(applied_step)
 
 
 # ---------------------------------------------------------------------------
@@ -1357,18 +2220,27 @@ def build_five_domain_situations() -> dict[str, tuple[Situation, SituationBindin
 build_demo_situations = build_five_domain_situations
 
 __all__ = [
+    "Coupling",
     "DEFAULT_COMPARE_VERBS",
+    "Locus",
     "PredicateSpec",
     "RelationalState",
     "Situation",
     "SituationBinding",
     "StateRule",
+    "SupportFlow",
+    "TransitionStep",
+    "UnfoldingState",
     "apply_graph_ops",
+    "apply_graph_ops_unfolding",
     "apply_state_rules",
+    "apply_state_rules_unfolding",
     "apply_verb",
+    "apply_verb_unfolding",
     "build_demo_situations",
     "build_five_domain_situations",
     "build_role_env",
     "check_preconditions",
     "compare_values",
+    "relational_states_equivalent",
 ]

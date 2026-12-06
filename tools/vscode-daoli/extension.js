@@ -297,6 +297,26 @@ class DaoliLspClient {
     if (this.initialized) this.notify('textDocument/didClose', { textDocument: { uri } });
   }
 
+  didChangeConfiguration(school) {
+    if (!this.initialized) return;
+    this.notify('workspace/didChangeConfiguration', {
+      settings: { daoli: { school: String(school || '') } },
+    });
+  }
+
+  async verifyKernel(doc, position) {
+    if (!this.initialized) {
+      throw new Error('见道 LSP server is not initialized');
+    }
+    const uri = doc.uri.toString();
+    if (!this.openUris.has(uri)) this.didOpen(doc);
+    return this.request('daoli/verifyKernel', {
+      textDocument: { uri },
+      position: { line: position.line, character: position.character },
+      export_lean: true,
+    });
+  }
+
   async hover(doc, position) {
     if (!this.initialized) return null;
     const uri = doc.uri.toString();
@@ -379,8 +399,69 @@ function activate(context) {
       await restart();
       vscode.window.setStatusBarMessage(lspEnabled() ? '见道 LSP restarted' : '见道 LSP disabled (daoli.enableLsp)', 3000);
     }),
+    vscode.commands.registerCommand('daoli.verifyKernel', async () => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor || editor.document.languageId !== LANGUAGE_ID) {
+        vscode.window.showInformationMessage('Open a Daoli (.wen / .daoli / .dl) document to verify at cursor.');
+        return;
+      }
+      if (!lspEnabled()) {
+        vscode.window.showWarningMessage('见道 LSP is disabled (daoli.enableLsp = false).');
+        return;
+      }
+      try {
+        if (!client.proc) client.start();
+        if (client.ready) await client.ready;
+        const verdict = await client.verifyKernel(editor.document, editor.selection.active);
+        const shaShort = verdict && verdict.sha256 ? String(verdict.sha256).slice(0, 12) : 'none';
+        const dcertLen = verdict && verdict.dcert_len !== null && verdict.dcert_len !== undefined ? verdict.dcert_len : 'n/a';
+        output.appendLine('--- 见道 Kernel Verification ---');
+        output.appendLine(`sentence: ${verdict && verdict.sentence ? verdict.sentence : ''}`);
+        output.appendLine(`school: ${verdict && verdict.school ? verdict.school : 'neutral'}`);
+        output.appendLine(`op: ${verdict && verdict.op !== null && verdict.op !== undefined ? verdict.op : 'none'}`);
+        output.appendLine(`status: ${verdict && verdict.status ? verdict.status : 'UNKNOWN'} (kernel_verified=${Boolean(verdict && verdict.kernel_verified)})`);
+        output.appendLine(`overall_certification: ${verdict && verdict.overall_certification ? verdict.overall_certification : 'NEVER_CERTIFIED_BY_FINITE_LOGS'}`);
+        output.appendLine(`sha256: ${verdict && verdict.sha256 ? verdict.sha256 : 'none'}`);
+        output.appendLine(`dcert_len: ${dcertLen}`);
+        if (verdict && verdict.lean4) {
+          output.appendLine('lean4:');
+          output.appendLine(String(verdict.lean4));
+        }
+        output.show(true);
+        if (verdict && verdict.kernel_verified) {
+          vscode.window.showInformationMessage(
+            `见道 Verified (Op ${verdict.op}): sha256=${shaShort}… dcert=${dcertLen}B [${verdict.overall_certification}]`,
+          );
+        } else if (verdict && verdict.status === 'UNDECIDED_UNMAPPED_YET') {
+          vscode.window.showInformationMessage(
+            `见道 Rule 2 依然未知: ${verdict.status} [${verdict.overall_certification}]`,
+          );
+        } else {
+          vscode.window.showWarningMessage(
+            `见道 Kernel Verdict: ${verdict ? verdict.status : 'UNKNOWN'} [${verdict && verdict.overall_certification ? verdict.overall_certification : 'NEVER_CERTIFIED_BY_FINITE_LOGS'}]`,
+          );
+        }
+      } catch (err) {
+        client.log(`verifyKernel: ${err && err.message}`);
+        vscode.window.showWarningMessage(`见道 verifyKernel failed: ${err && err.message}`);
+      }
+    }),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('daoli')) restart();
+      if (!e.affectsConfiguration('daoli')) return;
+      const needsRestart =
+        e.affectsConfiguration('daoli.enableLsp') ||
+        e.affectsConfiguration('daoli.pythonPath') ||
+        e.affectsConfiguration('daoli.cliPath') ||
+        e.affectsConfiguration('daoli.serverCommand');
+      if (needsRestart) {
+        restart();
+        return;
+      }
+      if (e.affectsConfiguration('daoli.school') && client && client.initialized) {
+        const school = String(vscode.workspace.getConfiguration('daoli').get('school') || '');
+        client.log(`school changed dynamically -> ${JSON.stringify(school)}`);
+        client.didChangeConfiguration(school);
+      }
     }),
   );
 
