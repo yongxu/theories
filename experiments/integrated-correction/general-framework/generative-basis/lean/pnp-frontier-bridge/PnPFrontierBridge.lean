@@ -5,6 +5,7 @@ import PnPFrontierBridge.MetaComplexityKt
 import PnPFrontierBridge.WilliamsBridge
 import PnPFrontierBridge.CatalyticAndConvexityWalls
 import PnPFrontierBridge.WhiteBoxTC0FastCAPP
+import PnPFrontierBridge.SuperlinearWireTC0FastCAPP
 
 /-!
 # P vs NP Frontier Bridge (`PnPFrontierBridge`)
@@ -36,6 +37,19 @@ light-cone geometry lives in `OGP1` `OverlapGapGluing`*):
   `Quantile-Tensor-MITM` Wall 1B budget boundary (`L * s₁ ≤ n / 4` vs. `s₁ ≥ n + 1`), `Theorem A4a`
   exact `t`-wise polynomial/`L_∞`/sandwiching obstruction, and the arithmetic cores of `Theorem A4b–c`
   (parity-free escapes, DNF grouping lower bound, hardness-magnification padding collapse).
+- **Stage 5 — Superlinear-Width & Superlinear-Wire White-Box `TC^0` `FastCAPP` & Wall 1B-2
+  (`PnPFrontierBridge.SuperlinearWireTC0FastCAPP`, L2):**
+  Strictly breaks `PNP4`'s `s₁ = O(n / log n)` dense-tensor Wall 1B along all four `TC0-2` routes:
+  Route 1A exact `0.0`-error `IS-Collapse` (`|K| ≥ n / (1 + D₂)`, superlinear width `s₁ ≥ n + 1`
+  and balanced superlinear wires `w = n * d`, wired directly into
+  `WilliamsBridge.williams_algo_to_lb_contradiction`), Route 1B integer-safe Hoeffding freezing +
+  critical-index branching (`w = n^(9/8 - γ)` with explicit `ServedioRegularityPremise`,
+  `w = n^(6/5 - γ)` general regular, `w = n^(5/4 - γ)` regular with fan-in gap), Route 2 exact
+  integer-cleared rank-1 / constant-rank `W = U * V` latent collapse eliminating `(2*B)^s₁`
+  empty-cell blowup + Gaussian sketch failure counterexample, and Route 3 sharp Wall 1B-2 dense
+  full-rank expander obstruction (`w = s₁ * n`, `G_C = K_n`, `|K| ≤ 1`, `s₁ ≤ r`) preserving
+  `Depth2Superlinear ⊭ General TC^0`, `NEXP ⊭ NP`, `Finite ⊭ Eternal`, and
+  `Dynamics ⊭ Orientation`.
 - **Explicit Proved Non-Entailments (`pnp_finite_monitors_never_entail_eternal_premise`,
   `pnp_complexity_invariants_never_entail_orientation`,
   `spatial_packing_never_entails_p_ne_np`):**
@@ -53,6 +67,7 @@ open PnPFrontierBridge.MetaComplexityKt
 open PnPFrontierBridge.WilliamsBridge
 open PnPFrontierBridge.CatalyticAndConvexityWalls
 open PnPFrontierBridge.WhiteBoxTC0FastCAPP
+open PnPFrontierBridge.SuperlinearWireTC0FastCAPP
 
 /-! ## 1. Finite-Prefix Empirical Monitoring vs. Asymptotic Separation (`Finite ⊭ Eternal`) -/
 

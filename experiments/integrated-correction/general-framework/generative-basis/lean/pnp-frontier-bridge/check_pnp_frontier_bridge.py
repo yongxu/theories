@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 3 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 4 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Supports:
@@ -66,29 +66,38 @@ FROZEN_PREFIXES = (
 SCOPE = (
     "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom "
     "Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and "
-    "three standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, root "
-    "PnPFrontierBridge). Per CC2 cross-session deduplication arbitration (6 Dec 2026), 2D "
-    "Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) lives authoritatively in "
-    "OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing radius wall "
-    "2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and "
+    "four standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, "
+    "SuperlinearWireTC0FastCAPP, root PnPFrontierBridge). Per CC2 cross-session deduplication "
+    "arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) "
+    "lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing "
+    "radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and "
     "EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT "
     "witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive "
     "n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; "
     "(4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic "
     "commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 "
     "amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF "
-    "quantile/boundary-refinement FastCAPP (zero weight bound W for soundness/error, arbitrary "
-    "depth d >= 2, certified additive error <= s_1/(2*B) <= eps, CAPP (2/3,1/3) promise decision "
-    "soundness, and unit-integer-op budget 2^(n - n/16) / 2^(n - Omega(n^(1/3))) without "
-    "materializing 2^n truth tables) wired via a conditional WilliamsBridge wrapper, "
-    "Quantile-Tensor-MITM Wall 1B budget boundary (L*s_1 <= n/4 vs s_1 >= n + 1), Theorem A4a "
-    "exact t-wise polynomial/L_inf/sandwiching obstruction, and arithmetic cores of Theorem "
-    "A4b-c (parity-free escapes, DNF grouping lower bound, magnification padding collapse). "
+    "quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, "
+    "and Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width "
+    "and superlinear-wire white-box TC^0 FastCAPP breaking PNP4's s_1 = O(n / log n) Wall 1B via "
+    "Route 1A exact 0.0-error IS-Collapse (|K| >= n / (1 + D_2), superlinear width s_1 = n^(1+delta) "
+    "and balanced wires w = n^(1+delta), wired into WilliamsBridge.williams_algo_to_lb_contradiction), "
+    "Route 1B integer-safe Hoeffding-margin integrality, cross-gate union-bound freezing soundness, "
+    "critical-index leaf-partition certified error, leaf Q-MITM budget, and the exponent-balancing "
+    "arithmetic cores for unbalanced wires (w = n^(9/8-gamma) under explicit "
+    "ServedioRegularityPremise, w = n^(6/5-gamma) general regular, w = n^(5/4-gamma) regular with "
+    "fan-in gap; Hoeffding exponential tail, Berry-Esseen, Servedio junta, and MCE potential "
+    "lemmas remain cited from TC0-2), Route 2 exact rank-1 and constant-rank W = U*V "
+    "latent collapse eliminating exponential (2*B)^s_1 empty-cell blowup + Gaussian sketch "
+    "counterexample, and Route 3 sharp Wall 1B-2 dense full-rank expander obstruction (w = s_1*n, "
+    "G_C = K_n, |K| <= 1, s_1 <= r, plus Route 1B single-round leaf-capacity arithmetic core). "
     "Limitations and failure walls: "
-    "Wall 1B general TC^0 (s_1 = n^(1+delta)), GAP_1 general CAPP, and GAP_2 NEXP-to-NP "
-    "non-entailment remain open, the 4-link OWF-to-NP-completeness missing middle is unclosed, "
-    "finite empirical benchmarks never certify eternal asymptotic separation (Finite "
-    "not-entails Eternal), complexity bounds never entail normative orientation (Dynamics "
+    "Wall 1B-2 (dense full-rank regular THR o THR at s_1 = Theta(n), w = Theta(n^2)), the "
+    "depth-independent wire exponent required for general NEXP not subset TC^0 / HasSuccinctCookLevin, "
+    "GAP_1 general CAPP, and GAP_2 NEXP-to-NP non-entailment remain open; depth-2 superlinear-wire "
+    "separations never entail general TC^0 separation, the 4-link OWF-to-NP-completeness missing "
+    "middle is unclosed, finite empirical benchmarks never certify eternal asymptotic separation "
+    "(Finite not-entails Eternal), complexity bounds never entail normative orientation (Dynamics "
     "not-entails Orientation), and 3D packing bounds never rule out poly-time SAT "
     "(SpatialPacking not-entails P != NP)."
 )
@@ -226,6 +235,53 @@ MODULE_SPECS = [
             "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_finite_benchmarks_never_entail_asymptotic_separation",
             "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_tc0_bounds_never_entail_orientation",
             "PnPFrontierBridge.WhiteBoxTC0FastCAPP.whitebox_tc0_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "PnPFrontierBridge.SuperlinearWireTC0FastCAPP",
+        "rel": "pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_degree_sum_le_pair_sum",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_is_turan_lower_bound",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_sat_soundness",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_breaks_wall_1b_superlinear_width",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_superlinear_balanced_wires",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_superlinear_width_breaks_pnp4",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_separation",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_dichotomy",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_freezing_union_bound_soundness",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ci_branch_prune_certified_error",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_unbalanced_wire_saving_positive",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_arbitrary_weights_nine_eighths",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_general_regular_six_fifths",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_regular_gap_five_fourths",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_dot_factors_through_latent",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_circuit_factors_through_latent",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_exact_latent_collapse",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.one_sided_tight_partition_soundness",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_wire_count",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_cooccurrence_complete",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_wall_1b2_expander_witness",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_nexp_never_entails_np",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_never_entails_general_tc0",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_finite_benchmarks_never_entail_asymptotic_separation",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_bounds_never_entail_orientation",
+            "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_not_entails_orientation",
         }),
     },
     {
