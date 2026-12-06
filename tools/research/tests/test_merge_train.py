@@ -228,6 +228,253 @@ class MergeTrainTests(unittest.TestCase):
         self.assertTrue((self.root / 'f1.txt').is_file())
         self.assertTrue((self.root / 'f2.txt').is_file())
 
+    def test_drop_on_red_single_blame_evicts_culprit_and_lands_good_branches(self) -> None:
+        self._make_branch('good-1', {'g1.txt': 'ok1\n'}, 'good 1')
+        bad_sha = self._make_branch('bad-1', {'bad.txt': 'boom\n'}, 'bad 1')
+        self._make_branch('good-2', {'g2.txt': 'ok2\n'}, 'good 2')
+
+        gate_stub = self.root / 'tools/research/gate.py'
+        gate_stub.parent.mkdir(parents=True, exist_ok=True)
+        gate_stub.write_text(
+            'import json, pathlib, sys\n'
+            'if sys.argv[1] == "plan":\n'
+            '    print(json.dumps({"selected": {}, "before_the_gate": []}))\n'
+            'elif sys.argv[1] == "run":\n'
+            '    if pathlib.Path("bad.txt").exists():\n'
+            f'        print(json.dumps({{"failed": ["stub"], "results": {{"stub": {{"status": "failed", "landings": [{bad_sha!r}]}}}}}}))\n'
+            '        sys.exit(1)\n'
+            '    print(json.dumps({"failed": [], "results": {"stub": {"status": "passed"}}}))\n',
+            encoding='utf-8',
+        )
+        _git(self.root, 'add', 'tools/research/gate.py')
+        _git(self.root, 'commit', '-q', '-m', 'add single-blame gate stub')
+
+        merge_train.enqueue('good-1', here=self.root, row='G1')
+        merge_train.enqueue('bad-1', here=self.root, row='B1')
+        merge_train.enqueue('good-2', here=self.root, row='G2')
+
+        code, res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            train_id='T-BLAME-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual(res['status'], 'landed')
+        self.assertEqual({m['branch'] for m in res['merged']}, {'good-1', 'good-2'})
+        self.assertEqual(len(res['deferred_gate_failures']), 1)
+        self.assertEqual(res['deferred_gate_failures'][0]['branch'], 'bad-1')
+        self.assertEqual(res['deferred_gate_failures'][0]['reason'], 'gate_blame')
+        self.assertTrue((self.root / 'g1.txt').is_file())
+        self.assertTrue((self.root / 'g2.txt').is_file())
+        self.assertFalse((self.root / 'bad.txt').exists())
+        st = merge_train.status(here=self.root)
+        self.assertEqual(st['pending_count'], 0)
+        self.assertEqual(st['deferred_count'], 1)
+        self.assertEqual(len(st['landed_recent']), 2)
+
+    def test_drop_on_red_bisect_without_blame_isolates_culprit_and_lands_rest(self) -> None:
+        self._make_branch('ok-a', {'oka.txt': 'a\n'}, 'ok a')
+        self._make_branch('poison', {'poison.txt': 'toxic\n'}, 'poison')
+        self._make_branch('ok-b', {'okb.txt': 'b\n'}, 'ok b')
+
+        gate_stub = self.root / 'tools/research/gate.py'
+        gate_stub.parent.mkdir(parents=True, exist_ok=True)
+        gate_stub.write_text(
+            'import json, pathlib, sys\n'
+            'if sys.argv[1] == "plan":\n'
+            '    print(json.dumps({"selected": {}, "before_the_gate": []}))\n'
+            'elif sys.argv[1] == "run":\n'
+            '    if pathlib.Path("poison.txt").exists():\n'
+            '        print(json.dumps({"failed": ["stub"], "results": {"stub": {"status": "failed"}}}))\n'
+            '        sys.exit(1)\n'
+            '    print(json.dumps({"failed": [], "results": {"stub": {"status": "passed"}}}))\n',
+            encoding='utf-8',
+        )
+        _git(self.root, 'add', 'tools/research/gate.py')
+        _git(self.root, 'commit', '-q', '-m', 'add bisect gate stub')
+
+        merge_train.enqueue('ok-a', here=self.root, row='OA')
+        merge_train.enqueue('poison', here=self.root, row='PX')
+        merge_train.enqueue('ok-b', here=self.root, row='OB')
+
+        code, res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            train_id='T-BISECT-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual(res['status'], 'landed')
+        self.assertEqual({m['branch'] for m in res['merged']}, {'ok-a', 'ok-b'})
+        self.assertEqual([d['branch'] for d in res['deferred_gate_failures']], ['poison'])
+        self.assertTrue((self.root / 'oka.txt').is_file())
+        self.assertTrue((self.root / 'okb.txt').is_file())
+        self.assertFalse((self.root / 'poison.txt').exists())
+
+    def test_board_waiting_card_parsing_and_ingestion_respects_held_head(self) -> None:
+        sha1 = self._make_branch('w-branch-1', {'w1.txt': 'w1\n'}, 'w1')
+        # Advance w-branch-1 past pinned sha1 to verify pinned SHA takes precedence
+        _git(self.root, 'checkout', '-q', 'w-branch-1')
+        (self.root / 'w1_extra.txt').write_text('extra\n', encoding='utf-8')
+        _git(self.root, 'add', 'w1_extra.txt')
+        _git(self.root, 'commit', '-q', '-m', 'advance beyond pin')
+        _git(self.root, 'checkout', '-q', 'main')
+
+        sha2 = self._make_branch('w-branch-2', {'w2.txt': 'w2\n'}, 'w2')
+        _git(self.root, 'update-ref', 'refs/salvage/w2-test', sha2)
+
+        cards = {
+            '_process/board/queue/20261206T000001Z-W1.md': (
+                f'---\nitem: W1\nstate: waiting\n---\n`W1` (`w-branch-1` @ `{sha1}`, strictly local).\n'
+            ),
+            '_process/board/queue/20261206T000002Z-W2.md': (
+                f'---\nitem: W2\nstate: waiting\n---\n`W2` passed on branch `w-branch-2` (`commit: {sha2}`, `salvage: refs/salvage/w2-test`).\n'
+            ),
+            '_process/board/queue/20261206T000003Z-BADTXT.md': (
+                '---\nitem: BADTXT\nstate: waiting\n---\nUnparseable prose-only waiting note.\n'
+            ),
+            '_process/board/queue/20261206T000004Z-HEAD.md': (
+                '---\nitem: HC-TEST\nstate: head\n---\nActive head.\n'
+            ),
+        }
+        for rel, body in cards.items():
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(body, encoding='utf-8')
+        _git(self.root, 'add', '_process/board')
+        _git(self.root, 'commit', '-q', '-m', 'add board waiting and head cards')
+
+        st = merge_train.status(here=self.root)
+        by_item = {w['item']: w for w in st['board_queue']['waiting']}
+        self.assertTrue(by_item['W1']['parseable'])
+        self.assertEqual(by_item['W1']['resolved_sha'], sha1)
+        self.assertTrue(by_item['W1']['branch_head_differs'])
+        self.assertTrue(by_item['W2']['parseable'])
+        self.assertEqual(by_item['W2']['resolved_sha'], sha2)
+        self.assertFalse(by_item['BADTXT']['parseable'])
+
+        # Held head must block normal landing
+        blocked_code, blocked_res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            include_board_waiting=True,
+            train_id='T-HELD',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(blocked_code, 2)
+        self.assertEqual(blocked_res['status'], 'board_head_held')
+
+        # Release held head and ingest waiting cards cleanly
+        _git(self.root, 'rm', '-q', '_process/board/queue/20261206T000004Z-HEAD.md')
+        _git(self.root, 'commit', '-q', '-m', 'release queue head')
+
+        code, res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            include_board_waiting=True,
+            train_id='T-WAIT-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual(res['status'], 'landed')
+        self.assertTrue((self.root / 'w1.txt').is_file())
+        self.assertFalse((self.root / 'w1_extra.txt').exists())
+        self.assertTrue((self.root / 'w2.txt').is_file())
+        self.assertEqual([u['item'] for u in res['unparsed_waiting_cards']], ['BADTXT'])
+        self.assertIn('state: landed', (self.root / '_process/board/queue/20261206T000001Z-W1.md').read_text(encoding='utf-8'))
+        self.assertIn('state: landed', (self.root / '_process/board/queue/20261206T000002Z-W2.md').read_text(encoding='utf-8'))
+
+    def test_reduce_only_preconverges_into_output_branch_without_touching_main_or_tickets(self) -> None:
+        self._make_branch('red-a', {'ra.txt': 'ok\n'}, 'ra')
+        bad_sha = self._make_branch('red-bad', {'bad.txt': 'fail\n'}, 'rbad')
+        self._make_branch('red-b', {'rb.txt': 'ok\n'}, 'rb')
+
+        gate_stub = self.root / 'tools/research/gate.py'
+        gate_stub.parent.mkdir(parents=True, exist_ok=True)
+        gate_stub.write_text(
+            'import json, pathlib, sys\n'
+            'if sys.argv[1] == "plan":\n'
+            '    print(json.dumps({"selected": {}, "before_the_gate": []}))\n'
+            'elif sys.argv[1] == "run":\n'
+            '    if pathlib.Path("bad.txt").exists():\n'
+            f'        print(json.dumps({{"failed": ["stub"], "results": {{"stub": {{"status": "failed", "landings": [{bad_sha!r}]}}}}}}))\n'
+            '        sys.exit(1)\n'
+            '    print(json.dumps({"failed": [], "results": {"stub": {"status": "passed"}}}))\n',
+            encoding='utf-8',
+        )
+        head_card = self.root / '_process/board/queue/20261206T000005Z-HEAD.md'
+        head_card.parent.mkdir(parents=True, exist_ok=True)
+        head_card.write_text('---\nitem: H1\nstate: head\n---\nHeld.\n', encoding='utf-8')
+        _git(self.root, 'add', 'tools/research/gate.py', '_process/board')
+        _git(self.root, 'commit', '-q', '-m', 'add gate stub and held head')
+        main_before = _git(self.root, 'rev-parse', 'main')
+
+        merge_train.enqueue('red-a', here=self.root, row='RA')
+        merge_train.enqueue('red-bad', here=self.root, row='RBAD')
+        merge_train.enqueue('red-b', here=self.root, row='RB')
+
+        code, res = merge_train.run_train(
+            here=self.root,
+            from_queue=True,
+            reduce_only=True,
+            output_branch='reduce/preview',
+            train_id='T-REDUCE-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual(res['status'], 'reduced')
+        self.assertEqual({m['branch'] for m in res['merged']}, {'red-a', 'red-b'})
+        self.assertEqual([d['branch'] for d in res['deferred_gate_failures']], ['red-bad'])
+        # Main and dropbox tickets must remain completely untouched
+        self.assertEqual(_git(self.root, 'rev-parse', 'main'), main_before)
+        self.assertEqual(merge_train.status(here=self.root)['pending_count'], 3)
+        out_sha = _git(self.root, 'rev-parse', '--verify', 'reduce/preview')
+        self.assertTrue(out_sha.startswith(res['reduce_head']))
+
+    def test_micro_batch_dispatch_policy_and_main_sync_hotspot_autoresolve(self) -> None:
+        self.assertFalse(merge_train._should_dispatch_batch(0, 0.0, 200.0, batch_size=3, batch_wait=120))
+        self.assertFalse(merge_train._should_dispatch_batch(2, 100.0, 150.0, batch_size=3, batch_wait=120))
+        self.assertTrue(merge_train._should_dispatch_batch(3, 100.0, 101.0, batch_size=3, batch_wait=120))
+        self.assertTrue(merge_train._should_dispatch_batch(1, 100.0, 225.0, batch_size=3, batch_wait=120))
+
+        self._make_branch('feat-idx', {'sources/README.md': '# branch idx\n', 'payload.txt': 'p\n'}, 'branch idx')
+        gate_stub = self.root / 'tools/research/gate.py'
+        gate_stub.parent.mkdir(parents=True, exist_ok=True)
+        marker = self.root / '.git/sync_hotspot_once'
+        gate_stub.write_text(
+            'import json, pathlib, subprocess, sys\n'
+            'cmd = sys.argv[1]\n'
+            'if cmd == "plan":\n'
+            '    print(json.dumps({"selected": {}, "before_the_gate": []}))\n'
+            'elif cmd == "run":\n'
+            f'    m = pathlib.Path({str(marker)!r})\n'
+            f'    main_repo = pathlib.Path({str(self.root)!r})\n'
+            '    if not m.exists():\n'
+            '        m.write_text("1")\n'
+            '        s = main_repo / "sources/README.md"\n'
+            '        s.parent.mkdir(parents=True, exist_ok=True)\n'
+            '        s.write_text("# concurrent main idx\\n")\n'
+            '        subprocess.run(["git", "add", "sources/README.md"], cwd=main_repo, check=True)\n'
+            '        subprocess.run(["git", "commit", "-q", "-m", "concurrent hotspot move"], cwd=main_repo, check=True)\n'
+            '    print(json.dumps({"failed": [], "results": {"stub": {"status": "passed"}}}))\n',
+            encoding='utf-8',
+        )
+        _git(self.root, 'add', 'tools/research/gate.py')
+        _git(self.root, 'commit', '-q', '-m', 'add hotspot retry gate stub')
+
+        code, res = merge_train.run_train(
+            ['feat-idx'],
+            here=self.root,
+            train_id='T-HOTRETRY-1',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(code, 0, res)
+        self.assertEqual(res['status'], 'landed')
+        self.assertEqual(res['retries_used'], 1)
+        self.assertIn('sources/README.md', res['hotspot_conflicts_resolved'])
+        self.assertTrue((self.root / 'payload.txt').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()
