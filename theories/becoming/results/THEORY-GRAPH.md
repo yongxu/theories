@@ -4,7 +4,7 @@
 
 [Home](../../../README.md) · [中文](../../../README.zh.md) · **Read** · [One page](../ONE-PAGE.md) · [The theory](../topics/THE-THEORY-OF-BECOMING.md) · [Chapters](../chapters/README.md) · [Uses](../topics/USES.md) · **Check** · [Tests](../../../TESTS.md) · [Results](../../../RESULTS.md) · [Proofs](../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../OPEN-QUESTIONS.md) · [Reviewers](../review/README.md) · **See** · [Atlas](atlas/ATLAS.md) · [Graph](THEORY-GRAPH.md) · [Connections](atlas/CROSSWALK.md) · [How it grew](../../LINEAGE.md) · [Glossary](../../../GLOSSARY.md) · [Where everything is](../../../MAP.md)
 
-[中文（各章一览）](THEORY-GRAPH.zh.md) · 101–132 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–47 minutes.
+[中文（各章一览）](THEORY-GRAPH.zh.md) · 101–131 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–47 minutes.
 
 One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3811 nodes, 9371 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
 
@@ -18,7 +18,7 @@ Two pictures, the dynamics first: [the terrain](atlas/TERRAIN.md) shows the dyna
 
 ## The chapters at a glance
 
-**How to read it.** Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke's width gives the share, and the count beside its chapter the number, of the chapter's core modules that state their theorems on the grammar. A solid curve from one chapter to another counts the uses of the other's results recorded as formal-reuse, the kind [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for verified inferences, as labelled in the result records. The graph does not verify the use in Lean. Dashed and dotted curves between chapters are other dependences, and a darker curve is an earlier chapter's results using a later one's, the chapters being numbered for reading. About a tenth of the 117 central declarations are read as cases of grammar theorems or of a root form: 11 [derived](../../../GLOSSARY.md#derived), cases of grammar theorems, and 1, a root form at one step, under a stated hypothesis; the rest are counting theorems, below the grammar (6), or stand at a [named distance](../../../GLOSSARY.md#named-distance), each with its reason named (99). Of the 825 uses between chapters, 437 go into the root and the map, and 332 run backward. Under the places, a strip gives the five shared laws: the central rows resting on each and, hatched, those whose compiled type or value reaches the grammar ([their table](#the-five-shared-laws)). The three boxes are what ranking results take as hypotheses, each where its theorem takes it, drawn as hypotheses and not as premises of the ethics: the continuation condition held de se, which says whose losses count and ranks nothing; self-concern, a property of an order over courses; and C (`Comparison`), a requirement on an order. In the account, every evaluation is with respect to something that formed: there is no should beyond becoming and no good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation answers to is built and what relations it opens and closes belong to the map, when it is legitimate for what it is for belongs there too and is open, and the represented dynamics alone fix no significance ([07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)); and its ethics emerges from continuation, from a life going on through what sustains it ([07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order) says how, how far that has been seen, and what is open); what is offered, for life, 生生, AI within it, is counting the losses that never come back to whoever causes them, with a way of seeing what each course draws on, what it opens and closes, and who bears it ([T8](../chapters/07-SIGNIFICANCE.md#t8)). The badges T1 to T8 are the theses at the chapters that state them, coloured by how their frozen tests came out, each in its row's words in the table below.
+**How to read it.** Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke's width gives the share, and the count beside its chapter the number, of the chapter's core modules that state their theorems on the grammar. A solid curve from one chapter to another counts the uses of the other's results recorded as formal-reuse, the kind [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for verified inferences, as labelled in the result records. The graph does not verify the use in Lean. Dashed and dotted curves between chapters are other dependences, and a darker curve is an earlier chapter's results using a later one's, the chapters being numbered for reading. About a tenth of the 117 central declarations are read as cases of grammar theorems or of a root form: 11 [derived](../../../GLOSSARY.md#derived), cases of grammar theorems, and 1, a root form at one step, under a stated hypothesis; the rest are counting theorems, below the grammar (6), or stand at a [named distance](../../../GLOSSARY.md#named-distance), each with its reason named (99). Of the 844 uses between chapters, 439 go into the root and the map, and 344 run backward. Under the places, a strip gives the five shared laws: the central rows resting on each and, hatched, those whose compiled type or value reaches the grammar ([their table](#the-five-shared-laws)). The three boxes are what ranking results take as hypotheses, each where its theorem takes it, drawn as hypotheses and not as premises of the ethics: the continuation condition held de se, which says whose losses count and ranks nothing; self-concern, a property of an order over courses; and C (`Comparison`), a requirement on an order. In the account, every evaluation is with respect to something that formed: there is no should beyond becoming and no good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation answers to is built and what relations it opens and closes belong to the map, when it is legitimate for what it is for belongs there too and is open, and the represented dynamics alone fix no significance ([07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)); and its ethics emerges from continuation, from a life going on through what sustains it ([07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order) says how, how far that has been seen, and what is open); what is offered, for life, 生生, AI within it, is counting the losses that never come back to whoever causes them, with a way of seeing what each course draws on, what it opens and closes, and who bears it ([T8](../chapters/07-SIGNIFICANCE.md#t8)). The badges T1 to T8 are the theses at the chapters that state them, coloured by how their frozen tests came out, each in its row's words in the table below.
 
 ![The eight chapters and their recorded uses of one another: circles sized by their results, solid curves counting formal-reuse uses between chapters' results and dashed and dotted ones other dependences, the five shared laws under the places, the continuation condition, self-concern and C coming into chapter 7 as hypotheses, and T1 to T8 at their homes coloured by test outcome](spine.svg)
 
@@ -94,21 +94,20 @@ A region's results are the records whose home section is in its chapter, so the 
 | Region | Concepts | Results | Modules | Texts |
 |---|---:|---:|---:|---:|
 | The root: relation, condition, class, continuation, core | 31 | 92 | 91 | 0 |
-| The map: generation, keeping, degeneration, orders, capture and the lock | 5 | 145 | 140 | 0 |
-| Knowing and testing | 0 | 188 | 147 | 0 |
-| Life and evolution | 0 | 70 | 52 | 0 |
+| The map: generation, keeping, degeneration, orders, capture and the lock | 5 | 149 | 140 | 0 |
+| Knowing and testing | 0 | 195 | 147 | 0 |
+| Life and evolution | 0 | 71 | 52 | 0 |
 | Collectives and selection | 0 | 95 | 56 | 0 |
 | The classical texts | 5 | 16 | 12 | 1724 |
-| Significance and alignment | 0 | 113 | 81 | 0 |
+| Significance and alignment | 0 | 118 | 81 | 0 |
 | Method and the formal core | 0 | 26 | 29 | 0 |
 | To retire | 0 | 7 | 0 | 0 |
-| Not yet assigned | 0 | 17 | 0 | 0 |
 
 <a id="the-spine-what-it-shows-and-does-not-show"></a>
 
 ## What the picture shows and does not show
 
-**What it shows.** Each circle is a chapter's region, its area proportional to the results the region holds; the centre is the grammar (41 concepts). A solid curve from one chapter to another counts uses of the second's results by the first's under `formal-reuse`, which [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for "a verified inference using the cited result". The result records assign this label. The registry checks that an interface has its fields and cites a file among the record's hashed references (on 1,018 of all 1,938 such edges; each cites a Lean file), and this check does not establish a Lean proof dependency. Darker curves are an earlier chapter's results using a later one's: 12 of the 24 pairs drawn, the largest the root to the map with 60. Dashed curves between chapters are `interpretive`, kept for "an argument dependency", and dotted ones `application`; `related`, which RESULT-WORKFLOW keeps for analogy, is not drawn (1,740 edges). Not drawn as formal-reuse curves: 19 pairs with fewer than 10 formal-reuse uses (101 uses), 2 of them drawn as a dotted application curve; not drawn as dashed curves: 16 interpretive pairs with fewer than 3 (19 edges); and the counts of curves under 15 uses are not written. The list under "Edge kinds between chapters" has every pair with an edge. Beside a circle, "within" counts formal-reuse between results of the same chapter; interpretive edges within a chapter are on the diagonal of the interpretive table. A spoke's width, and the "k of m modules on the grammar" beside its chapter, count the region's core modules that state their theorems on the grammar, as the region lists below say. Results in To retire, Not yet assigned (72 edges touch them) are in that list only. The continuation condition, self-concern and C come into chapter 7 as hypotheses where a ranking result takes them: "a proof claim states the hypotheses its theorem takes: where a result ranks courses, the continuation condition, self-concern or `Comparison` (C), as its theorem takes them" ([07](../chapters/07-SIGNIFICANCE.md)). T1 to T8 stand at their homes, coloured by test outcome; their words, chosen from their rows in [08 §9](../chapters/08-METHOD.md#theses), saying first how far each has been seen, are in the theses table above.
+**What it shows.** Each circle is a chapter's region, its area proportional to the results the region holds; the centre is the grammar (41 concepts). A solid curve from one chapter to another counts uses of the second's results by the first's under `formal-reuse`, which [RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) keeps for "a verified inference using the cited result". The result records assign this label. The registry checks that an interface has its fields and cites a file among the record's hashed references (on 1,018 of all 1,938 such edges; each cites a Lean file), and this check does not establish a Lean proof dependency. Darker curves are an earlier chapter's results using a later one's: 12 of the 24 pairs drawn, the largest the root to the map with 60. Dashed curves between chapters are `interpretive`, kept for "an argument dependency", and dotted ones `application`; `related`, which RESULT-WORKFLOW keeps for analogy, is not drawn (1,740 edges). Not drawn as formal-reuse curves: 19 pairs with fewer than 10 formal-reuse uses (101 uses), 2 of them drawn as a dotted application curve; not drawn as dashed curves: 15 interpretive pairs with fewer than 3 (18 edges); and the counts of curves under 15 uses are not written. The list under "Edge kinds between chapters" has every pair with an edge. Beside a circle, "within" counts formal-reuse between results of the same chapter; interpretive edges within a chapter are on the diagonal of the interpretive table. A spoke's width, and the "k of m modules on the grammar" beside its chapter, count the region's core modules that state their theorems on the grammar, as the region lists below say. Results in To retire (33 edges touch them) are in that list only. The continuation condition, self-concern and C come into chapter 7 as hypotheses where a ranking result takes them: "a proof claim states the hypotheses its theorem takes: where a result ranks courses, the continuation condition, self-concern or `Comparison` (C), as its theorem takes them" ([07](../chapters/07-SIGNIFICANCE.md)). T1 to T8 stand at their homes, coloured by test outcome; their words, chosen from their rows in [08 §9](../chapters/08-METHOD.md#theses), saying first how far each has been seen, are in the theses table above.
 
 **What it does not show.** An edge records a dependence, a citation or a registered reading, not an agreement in meaning, as this page begins. Nor does a curve say how far a chapter's results reach the grammar, which 08 §7 counts two ways. "Each of the 117 distinct central declarations is placed once against the edge of one root. Eleven are derived, each a case of grammar theorems, through bridges checked in Lean as equivalences and support the review reads where a row has them"; "One, `GroupEnding.Flow.all_end`, is under a stated hypothesis"; "Six are counting, below the grammar. The other 99 stand at a named distance, each with its reason: 23 connected, reaching grammar theorems without being declared a case of one" ([08 §7](../chapters/08-METHOD.md#r-one-root-to-its-edge)). And "The connectivity measure counts, at each landing, the shared laws that a central declaration's compiled type or value reaches"; "Counted once each, the 117 distinct declarations fall four ways: 46 reach the grammar; 30 rest on balance, which the grammar represents both ways and cannot state without amounts, so they are no gap" ([08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)). Reaching the grammar is that dependence of a declaration's compiled type or value; being derived is a place, a declaration read as a case of grammar laws through bridges checked in Lean as equivalences and support the review reads where a row has them. So 45 and 11 count different things, and the curves draw neither. Nor does a spoke: it counts modules that state their laws on the grammar, not results that reach it.
 
@@ -123,12 +122,12 @@ First, one table per kind among the eight chapters: a row is the chapter whose r
 | from \ to | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Root | 145 | 60 | 29 | 10 | 6 | 1 | 13 | 7 |
-| 02 Map | 71 | 267 | 44 | 14 | 24 | · | 37 | 4 |
-| 03 Knowing and testing | 58 | 58 | 236 | · | 12 | 1 | 20 | 4 |
-| 04 Life and evolution | 12 | 28 | 9 | 109 | 9 | · | 12 | · |
+| 02 Map | 71 | 268 | 50 | 14 | 24 | · | 38 | 4 |
+| 03 Knowing and testing | 58 | 58 | 244 | · | 12 | 1 | 24 | 4 |
+| 04 Life and evolution | 12 | 28 | 9 | 109 | 9 | · | 13 | · |
 | 05 Collectives and selection | 22 | 26 | 33 | 6 | 104 | · | 18 | 2 |
 | 06 Classical texts | 11 | 5 | 9 | · | · | 14 | · | · |
-| 07 Significance and alignment | 39 | 39 | 34 | 8 | 8 | · | 177 | 5 |
+| 07 Significance and alignment | 40 | 40 | 39 | 8 | 8 | · | 184 | 5 |
 | 08 Method and the formal core | 6 | 2 | 5 | · | · | · | 4 | 12 |
 
 **interpretive**
@@ -136,8 +135,8 @@ First, one table per kind among the eight chapters: a row is the chapter whose r
 | from \ to | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 Root | 2 | · | 1 | · | · | · | · | · |
-| 02 Map | 1 | · | · | · | · | · | 1 | · |
-| 03 Knowing and testing | 5 | 3 | 43 | 1 | · | · | 7 | · |
+| 02 Map | 1 | · | · | · | · | · | 3 | · |
+| 03 Knowing and testing | 5 | 3 | 43 | 1 | · | · | 9 | · |
 | 04 Life and evolution | · | · | 2 | 1 | 1 | · | · | · |
 | 05 Collectives and selection | · | 1 | · | 2 | 6 | · | 1 | · |
 | 06 Classical texts | 1 | · | 2 | · | 1 | 5 | · | 1 |
@@ -170,7 +169,7 @@ First, one table per kind among the eight chapters: a row is the chapter whose r
 | 07 Significance and alignment | 7 | 40 | 23 | 8 | 15 | 3 | 207 | 3 |
 | 08 Method and the formal core | 20 | 8 | 11 | 4 | 2 | · | 10 | 7 |
 
-Then every pair with an edge, To retire, Not yet assigned included:
+Then every pair with an edge, To retire included:
 
 | Edges from results of | to results of | formal-reuse | interpretive | application | related |
 |---|---|---:|---:|---:|---:|
@@ -184,21 +183,21 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | The root | Method and the formal core | 7 | 0 | 0 | 31 |
 | The root | To retire | 0 | 0 | 0 | 1 |
 | The map | The root | 71 | 1 | 1 | 30 |
-| The map | The map | 267 | 0 | 2 | 182 |
-| The map | Knowing and testing | 44 | 0 | 0 | 30 |
+| The map | The map | 268 | 0 | 2 | 182 |
+| The map | Knowing and testing | 50 | 0 | 0 | 30 |
 | The map | Life and evolution | 14 | 0 | 0 | 12 |
 | The map | Collectives and selection | 24 | 0 | 0 | 19 |
 | The map | The classical texts | 0 | 0 | 0 | 20 |
-| The map | Significance and alignment | 37 | 1 | 0 | 32 |
+| The map | Significance and alignment | 38 | 3 | 0 | 32 |
 | The map | Method and the formal core | 4 | 0 | 0 | 13 |
 | The map | To retire | 0 | 0 | 0 | 1 |
 | Knowing and testing | The root | 58 | 5 | 0 | 19 |
 | Knowing and testing | The map | 58 | 3 | 0 | 41 |
-| Knowing and testing | Knowing and testing | 236 | 43 | 0 | 250 |
+| Knowing and testing | Knowing and testing | 244 | 43 | 0 | 250 |
 | Knowing and testing | Life and evolution | 0 | 1 | 0 | 8 |
 | Knowing and testing | Collectives and selection | 12 | 0 | 0 | 6 |
 | Knowing and testing | The classical texts | 1 | 0 | 0 | 5 |
-| Knowing and testing | Significance and alignment | 20 | 7 | 0 | 24 |
+| Knowing and testing | Significance and alignment | 24 | 9 | 0 | 24 |
 | Knowing and testing | Method and the formal core | 4 | 0 | 0 | 11 |
 | Knowing and testing | To retire | 0 | 0 | 0 | 2 |
 | Life and evolution | The root | 12 | 0 | 0 | 8 |
@@ -207,7 +206,7 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | Life and evolution | Life and evolution | 109 | 1 | 0 | 114 |
 | Life and evolution | Collectives and selection | 9 | 1 | 0 | 5 |
 | Life and evolution | The classical texts | 0 | 0 | 0 | 4 |
-| Life and evolution | Significance and alignment | 12 | 0 | 0 | 3 |
+| Life and evolution | Significance and alignment | 13 | 0 | 0 | 3 |
 | Life and evolution | Method and the formal core | 0 | 0 | 0 | 4 |
 | Collectives and selection | The root | 22 | 0 | 0 | 3 |
 | Collectives and selection | The map | 26 | 1 | 0 | 22 |
@@ -226,13 +225,13 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | The classical texts | The classical texts | 14 | 5 | 0 | 18 |
 | The classical texts | Significance and alignment | 0 | 0 | 0 | 3 |
 | The classical texts | Method and the formal core | 0 | 1 | 0 | 0 |
-| Significance and alignment | The root | 39 | 0 | 0 | 7 |
-| Significance and alignment | The map | 39 | 3 | 1 | 40 |
-| Significance and alignment | Knowing and testing | 34 | 0 | 0 | 23 |
+| Significance and alignment | The root | 40 | 0 | 0 | 7 |
+| Significance and alignment | The map | 40 | 3 | 1 | 40 |
+| Significance and alignment | Knowing and testing | 39 | 0 | 0 | 23 |
 | Significance and alignment | Life and evolution | 8 | 0 | 0 | 8 |
 | Significance and alignment | Collectives and selection | 8 | 0 | 3 | 15 |
 | Significance and alignment | The classical texts | 0 | 0 | 0 | 3 |
-| Significance and alignment | Significance and alignment | 177 | 9 | 3 | 207 |
+| Significance and alignment | Significance and alignment | 184 | 9 | 3 | 207 |
 | Significance and alignment | Method and the formal core | 5 | 0 | 0 | 3 |
 | Method and the formal core | The root | 6 | 1 | 0 | 20 |
 | Method and the formal core | The map | 2 | 1 | 0 | 8 |
@@ -249,11 +248,6 @@ Then every pair with an edge, To retire, Not yet assigned included:
 | To retire | Collectives and selection | 2 | 0 | 0 | 1 |
 | To retire | Significance and alignment | 0 | 0 | 0 | 1 |
 | To retire | To retire | 4 | 0 | 0 | 4 |
-| Not yet assigned | The root | 1 | 0 | 0 | 0 |
-| Not yet assigned | The map | 1 | 0 | 0 | 0 |
-| Not yet assigned | Knowing and testing | 18 | 0 | 0 | 0 |
-| Not yet assigned | Significance and alignment | 10 | 4 | 0 | 0 |
-| Not yet assigned | Not yet assigned | 5 | 0 | 0 | 0 |
 
 ## How far the corpus has been read
 
@@ -402,7 +396,7 @@ Modules (91, 26 stated on the grammar): `BalanceRegions`, `BranchingCorresponden
 
 ## The map: generation, keeping, degeneration, orders, capture and the lock
 
-Results (145):
+Results (149):
 
 - [A chooser reading what couples in, its rule read from the count of its choices](records/capture-by-counted-choices.md) (recorded-checked)
 - [A continuing family cannot go unfed from beyond](records/continuing-self-fed-from-beyond.md) (recorded-checked)
@@ -439,10 +433,12 @@ Results (145):
 - [Costed switchover SeamLoop bridge on executed controller runs](records/seam-loop-switchover-bridge.md) (recorded-checked) ◆ ·
 - [Coupled regimes: a margin that is not its own](records/coupled-regimes.md) (recorded-checked) ◆
 - [Coupled webs: support across a web, and the cascade of ends](records/coupled-webs.md) (recorded-checked) ◆
+- [Cross-scale unification: window order, renormalization pullback, conditioning ledger, and split divergence](records/cross-scale-unification-windows-and-conditioning.md) (recorded-checked) ·
 - [Degeneration from a horizon](records/degeneration-from-a-horizon.md) (recorded-checked)
 - [Dependence that forms, holds, breaks and transforms](records/becoming-dependence-dynamics.md) (recorded-checked)
 - [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](records/derived-evolutionary-drawdown-and-transitions.md) (recorded-checked) ◆ ·
 - [Differences below the threshold](records/differences-below-threshold.md) (recorded-checked)
+- [Discrete and continuous Francis-Wonham perturbation robustness, nonlinear ISS small-gain tracking, and stabilizing synthesis](records/robust-internal-model-stability-and-nonlinear-iss.md) (recorded-checked) ·
 - [Dormancy over a stretch, and final ending](records/dormancy-over-a-stretch.md) (recorded-checked)
 - [Dynamic site/cap discovery across lease windows, joint probing, and minimax switchover](records/dynamic-site-cap-and-minimax-switchover.md) (recorded-checked) ◆ ·
 - [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability](records/dynamical-scope-and-reciprocal-stability.md) (recorded-checked) ◆ ·
@@ -464,6 +460,7 @@ Results (145):
 - [How much difference arrives](records/how-much-difference-arrives.md) (recorded-checked)
 - [How often couplings act: settling, runaway and its rate](records/how-often-couplings-act.md) (recorded-checked)
 - [Immanent causal chain, multi-axis creature spectra, and quantitative pass-through thresholds](records/immanent-causal-chain-and-pass-through.md) (recorded-checked) ·
+- [Infinite-dimensional signed-measure and C*-algebra base-norm spaces, measure DV, no-broadcasting, and exergy Willems bridge](records/infinite-dimensional-operational-base-and-exergy-bridge.md) (recorded-checked) ·
 - [Lax multi-scale viability: simulation, chains of any depth, and non-lumping kernel transfer](records/lax-multi-scale-viability.md) (recorded-checked) ◆ ·
 - [Limits and remedies for four guarded-runtime failure regimes over the reals](records/quantitative-transfer-of-four-guard-failure-regimes.md) (recorded-checked) ◆ ·
 - [Loops lie within what a law reads, and a loop acting through a stock forms no earlier than its break](records/loops-within-what-a-law-reads.md) (recorded-checked)
@@ -534,6 +531,7 @@ Results (145):
 - [Unclamped pre-overdraw stock–flow embedding, finite-horizon trap, and coupled indexed correspondence](records/unclamped-stock-flow-bridge.md) (recorded-checked) ◆ ·
 - [Unified drawdown, parametric open fleet restraint, overdraw separation, and temporal aliasing](records/unified-drawdown-overdraw-and-aliasing.md) (recorded-checked) ◆ ·
 - [Unified real-valued periphery joining all nine Mathlib becoming modules](records/unified-becoming-over-reals.md) (recorded-checked) ◆ ·
+- [Unified structural axes, cross-scale renormalization trichotomy, and complete time-scale self-similarity boundaries](records/unified-structural-axes-and-scale-renormalization.md) (recorded-checked) ·
 - [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](records/whole-becoming-master-spine.md) (recorded-checked) ◆ ·
 - [Viability-preserving transformative continuation order separating evolution from widening and churn](records/transformative-viability-order.md) (recorded-checked) ◆ ·
 - [Webs with a recent giving](records/webs-with-a-recent-giving.md) (recorded-checked)
@@ -555,7 +553,7 @@ Modules (140, 32 stated on the grammar): `AdaptiveLoops`, `Admission`, `Alignmen
 
 ## Knowing and testing
 
-Results (188):
+Results (195):
 
 - [A balanced margin runs out in time while its mean is kept](records/a-balanced-margin-runs-out-in-time.md) (recorded-checked) ·
 - [A bounded recurrence check on an observable spanning orbit certifies a companion that makes any augmented controller carry the model](records/a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound.md) (recorded-checked)
@@ -614,6 +612,7 @@ Results (188):
 - [Diagonal halting at Mathlib's partial recursive codes](records/no-partial-recursive-code-decides-diagonal-halting.md) (recorded-checked)
 - [Dissipation in expectation: how likely a sublevel is left](records/expected-dissipation-and-the-sublevel-exit-bound.md) (recorded-checked) ·
 - [Dual witnesses for gluing over fields and groups of prime exponent](records/gluing-by-dual-witnesses.md) (recorded-checked)
+- [Dual-timescale plasticity, superposition interference, hierarchical predictive coding, and Edge-of-Stability oscillation tubes](records/neural-cognitive-dynamics-four-primitives.md) (recorded-checked) ·
 - [Empirical scope of encounter control and retained use](records/encounter-control-and-retention.md) (reviewed-scoped)
 - [Endogenous detection before capture lock and split evidence](records/endogenous-detection-before-capture-lock.md) (recorded-checked) ◆ ·
 - [Evidence through change: candidates propagated through every admitted change](records/evidence-through-change.md) (recorded-checked)
@@ -642,6 +641,7 @@ Results (188):
 - [Learning a rule by narrowing: safe and greatest answers](records/learning-a-rule-by-narrowing.md) (recorded-checked)
 - [Learning through a map is tracking in the limit](records/learning-through-a-map-is-tracking-in-the-limit.md) (recorded-checked) ◆
 - [Live duality, trust-coupled symbolic flow, active immune rejection, and tripartite residual pass-through](records/symbolic-flow-and-live-duality.md) (recorded-checked) ·
+- [Local-global parity gluing, light-cone horizons, and the overlap-gap wall vs. global jumps](records/overlap-gap-gluing-and-step-stability.md) (recorded-checked) ·
 - [Löb’s theorem from the derivability conditions](records/self-trust-only-for-what-is-proved.md) (recorded-checked)
 - [Mean wealth and growth on a shared course](records/mean-and-typical-growth-on-a-course.md) (recorded-checked)
 - [Moving-feature cone characterization, Schur reduction, and delay headroom](records/moving-feature-cone-and-delay-headroom.md) (recorded-checked) ·
@@ -657,6 +657,7 @@ Results (188):
 - [Open ontology without pre-stated state spaces and endogenous scale condensation across L1–L3](records/open-ontology-and-scale-condensation.md) (recorded-checked) ·
 - [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](records/oplax-history-comparison-and-relational-loss.md) (recorded-checked) ◆ ·
 - [Option-value coarsening loss, complementary entry screening, and handoff bounds](records/handoff-option-value-and-entry-screening.md) (recorded-checked) ◆ ·
+- [P vs. NP frontier bridge: 3D spatial packing, Williams algorithm-to-lower-bound, K^t meta-complexity, and catalytic/convexity walls](records/pnp-frontier-bridge-and-complexity-walls.md) (recorded-checked) ·
 - [Pairwise joint tables and linearly independent generating points](records/pairwise-tables-and-independent-generating-points.md) (recorded-checked) ·
 - [Partial recursive codes as a family with a universal member](records/partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead.md) (recorded-checked)
 - [Partial recursive codes under the length-first pairing](records/partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing.md) (recorded-checked)
@@ -668,6 +669,7 @@ Results (188):
 - [Public-data boundary of naming and target gaze](records/naming-attention-coverage.md) (reviewed-scoped)
 - [Public-data correspondence for context-sensitive updating](records/context-sensitive-updating-correspondence.md) (reviewed-scoped)
 - [Public-data correspondence for situated recovery](records/situated-recovery-empirical-correspondence.md) (reviewed-scoped)
+- [Quantitative measurement-dependence ceilings, deterministic AC^0 switching walls, and WKST parity-halving separation](records/quantum-ac0-advantage-and-leaky-bgk.md) (recorded-checked) ·
 - [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](records/observational-fidelity-and-multi-regime-error.md) (recorded-checked) ◆ ·
 - [Question fidelity and unique factors of open joining maps](records/joining-open-map-factor.md) (recorded-checked)
 - [Question translation and history recovery across finite operation scales](records/finite-granularity-question-recovery.md) (recorded-checked)
@@ -712,10 +714,13 @@ Results (188):
 - [The split that makes sense, and states read off a history](records/the-split-that-makes-sense.md) (recorded-checked)
 - [Transition grouping recovers encoded word sequences](records/transition-grouping-word-partition.md) (recorded-checked)
 - [Two courses kept related off what a difference reaches](records/levels-kept-related-off-what-a-difference-reaches.md) (recorded-checked) ·
+- [Two-stage universal-relation depth, Meir-CKM strong composition, and agreement-compatible spectral DV bounds](records/krw-composition-universal-and-spectral-bounds.md) (recorded-checked) ·
 - [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](records/universal-process-kernel-and-classicality-separations.md) (recorded-checked) ·
 - [Typicality by counting](records/typicality-by-counting.md) (recorded-checked)
 - [Unanchored incidence questions lose real continuation distinctions](records/unanchored-incidence-collapse.md) (recorded-checked)
+- [Unconditional QNC^0 vs NC^0 quantum circuit advantage, 2D-local GHZ grid protocol, and classical light-cone lower bounds](records/quantum-shallow-circuit-advantage-and-light-cone-bound.md) (recorded-checked) ·
 - [Universal decoding for held, detecting regulators implies limited omniscience](records/a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md) (recorded-checked)
+- [VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias](records/statistical-learning-bounds-and-bandit-blindness.md) (recorded-checked) ·
 - [Variational free energy bounds surprisal](records/free-energy-bounds-surprisal.md) (recorded-checked)
 - [What a center can come to know of its region, step by step](records/what-a-center-can-know-by-a-step.md) (recorded-checked)
 - [What a course chosen through its model does not test](records/what-a-course-chosen-through-its-model-does-not-test.md) (recorded-checked)
@@ -751,7 +756,7 @@ Modules (147, 23 stated on the grammar): `ActiveInquiryLoop`, `AffectedPartyVeri
 
 ## Life and evolution
 
-Results (70):
+Results (71):
 
 - [A certified drain lets nothing outlast its stock](records/a-certified-drain-lets-nothing-outlast-its-stock.md) (recorded-checked)
 - [A confined rise within a whole, and what a founding carries](records/confined-rise-within-a-whole.md) (recorded-checked) ◆
@@ -810,6 +815,7 @@ Results (70):
 - [The selection term proper, over generations](records/selection-term-over-generations.md) (recorded-checked) ◆
 - [The stock buys time where the rebuild draws on it](records/the-stock-buys-time-where-the-rebuild-draws-on-it.md) (recorded-checked)
 - [The updater line: development, memory, replacement and margins of a learning network](records/the-updater-line.md) (recorded-checked)
+- [Time-varying open carriers, non-Markov history policies, structural renewal richness, and one-way newborn walls](records/open-carrier-emergence-and-non-markov-scope.md) (recorded-checked) ·
 - [Transmission as inheritance with a bounded need](records/transmission-is-inheritance-and-need.md) (recorded-checked) ◆
 - [Two kinds breeding into each other forget their start](records/two-kinds-breeding-into-each-other-forget-their-start.md) (recorded-checked)
 - [What a lasting lineage draws and returns](records/a-lineage-open-to-inflow.md) (recorded-checked)
@@ -956,7 +962,7 @@ Modules (12, 4 stated on the grammar): `GrammarCandidates`, `GrammarConditionals
 
 ## Significance and alignment
 
-Results (113):
+Results (118):
 
 - [A correspondence discipline for conditions](records/condition-correspondence-discipline.md) (recorded-checked)
 - [A line alive after a window never overdrew in it](records/a-line-alive-after-a-window.md) (recorded-checked)
@@ -965,8 +971,10 @@ Results (113):
 - [A narrowing above its widening](records/a-narrowing-above-its-widening.md) (recorded-checked)
 - [A selection removing its own readers](records/a-selection-removing-its-readers.md) (recorded-checked)
 - [AI alignment direction under widening and the practical commitments](records/alignment-direction-under-widening.md) (reviewed-scoped) ◆
+- [Aesthetic mirror deepening: Pace-derived gate lag, Z/mZ abelian cycle holonomy, nonlinear quadratic-ISS learning tubes, and cross-frontier folding](records/aesthetic-mirror-deepening-generalized-comma-and-lag.md) (recorded-checked) ·
 - [Affective attractors, valence routing, and moral alignment dynamics](records/affective-attractors-and-moral-alignment.md) (recorded-checked) ·
 - [Alignment approaches under the selection laws](records/alignment-approaches-under-the-selection-laws.md) (reviewed-scoped) ◆
+- [Alignment frontiers: evaluation-aware deception, online Krylov drift with change-point Ville mixtures, and write-access air-gap audit cones](records/alignment-frontiers-eval-aware-krylov-and-airgap.md) (recorded-checked) ·
 - [Assured arrival in the three-route process](records/assured-route-criterion.md) (recorded-checked)
 - [Basic-condition priority](records/protection-priority-excludes-uniform-aggregation.md) (recorded-checked)
 - [Certain positive ground with open forms in visible futures](records/positive-ground-open-futures.md) (recorded-checked)
@@ -999,14 +1007,17 @@ Results (113):
 - [Living significance on held lives](records/living-significance-on-held-lives.md) (recorded-checked) ◆
 - [Living significance on the Becoming spine, characterized by a seed and boundary neutrality](records/metaethical-core-characterization.md) (recorded-checked) ◆
 - [Loss beyond a region](records/loss-beyond-a-region.md) (recorded-checked)
+- [Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts](records/harmony-aesthetics-and-six-word-boundaries.md) (recorded-checked) ·
 - [Mutual dependence gives the condition held de se](records/mutual-dependence-gives-the-condition-de-se.md) (recorded-checked)
 - [Need and feeding, read with time](records/need-and-feeding-read-with-time.md) (recorded-checked)
+- [Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning](records/aesthetic-mirror-frustration-and-cognitive-learning.md) (recorded-checked) ·
 - [No selection read off a continuation selects beyond the coupling](records/selection-read-off-continuations.md) (recorded-checked)
 - [Non-possessive support (L1-L3)](records/non-possessive-support.md) (recorded-checked)
 - [One line reaching another through a shared condition](records/reach-through-a-shared-condition.md) (recorded-checked)
 - [Own widening within the margin](records/own-widening-within-the-margin.md) (recorded-checked) ◆
 - [Past one's own end: the reach of a line under a class](records/reach-past-ones-own-end.md) (recorded-checked)
 - [Pending-task applicability and supported continuation](records/pending-task-context-applicability.md) (recorded-checked)
+- [Polynomial-time oversight blindness, asymptotic hybrid indistinguishability, and delegated verification bounds](records/polynomial-time-oversight-and-delegated-verification.md) (recorded-checked) ·
 - [Positive reasons addressed to every situated position](records/positioned-positive-reason.md) (recorded-checked)
 - [Practical judgment under living significance and the practical commitments](records/practical-judgment-under-living-significance.md) (reviewed-scoped)
 - [Read relationally, comparison ranks consuming formation below its absence](records/relational-reading-comparison.md) (recorded-checked)
@@ -1120,29 +1131,6 @@ Results (7):
 - [Drawers in turn within capacities](records/drawers-in-turn-within-capacities.md) (superseded) ·
 - [Five-condition acceptance of the conditional foundation](records/conditional-foundation-assessment.md) (superseded) ·
 - [Revision comes to drawing everything](records/revision-comes-to-drawing-everything.md) (superseded) ·
-
-
-## Not yet assigned
-
-Results (17):
-
-- [Aesthetic mirror deepening: Pace-derived gate lag, Z/mZ abelian cycle holonomy, nonlinear quadratic-ISS learning tubes, and cross-frontier folding](records/aesthetic-mirror-deepening-generalized-comma-and-lag.md) (recorded-checked) ·
-- [Alignment frontiers: evaluation-aware deception, online Krylov drift with change-point Ville mixtures, and write-access air-gap audit cones](records/alignment-frontiers-eval-aware-krylov-and-airgap.md) (recorded-checked) ·
-- [Cross-scale unification: window order, renormalization pullback, conditioning ledger, and split divergence](records/cross-scale-unification-windows-and-conditioning.md) (recorded-checked) ·
-- [Discrete and continuous Francis-Wonham perturbation robustness, nonlinear ISS small-gain tracking, and stabilizing synthesis](records/robust-internal-model-stability-and-nonlinear-iss.md) (recorded-checked) ·
-- [Dual-timescale plasticity, superposition interference, hierarchical predictive coding, and Edge-of-Stability oscillation tubes](records/neural-cognitive-dynamics-four-primitives.md) (recorded-checked) ·
-- [Infinite-dimensional signed-measure and C*-algebra base-norm spaces, measure DV, no-broadcasting, and exergy Willems bridge](records/infinite-dimensional-operational-base-and-exergy-bridge.md) (recorded-checked) ·
-- [Local-global parity gluing, light-cone horizons, and the overlap-gap wall vs. global jumps](records/overlap-gap-gluing-and-step-stability.md) (recorded-checked) ·
-- [Musical incommensurability, dissipative aesthetic persistence, and the six-word boundary cuts](records/harmony-aesthetics-and-six-word-boundaries.md) (recorded-checked) ·
-- [Negative aesthetics, taste communities, arbitrary-length cycle holonomy, dynamic six-word gates, and shared structural mechanisms across learning](records/aesthetic-mirror-frustration-and-cognitive-learning.md) (recorded-checked) ·
-- [P vs. NP frontier bridge: 3D spatial packing, Williams algorithm-to-lower-bound, K^t meta-complexity, and catalytic/convexity walls](records/pnp-frontier-bridge-and-complexity-walls.md) (recorded-checked) ·
-- [Polynomial-time oversight blindness, asymptotic hybrid indistinguishability, and delegated verification bounds](records/polynomial-time-oversight-and-delegated-verification.md) (recorded-checked) ·
-- [Quantitative measurement-dependence ceilings, deterministic AC^0 switching walls, and WKST parity-halving separation](records/quantum-ac0-advantage-and-leaky-bgk.md) (recorded-checked) ·
-- [Time-varying open carriers, non-Markov history policies, structural renewal richness, and one-way newborn walls](records/open-carrier-emergence-and-non-markov-scope.md) (recorded-checked) ·
-- [Two-stage universal-relation depth, Meir-CKM strong composition, and agreement-compatible spectral DV bounds](records/krw-composition-universal-and-spectral-bounds.md) (recorded-checked) ·
-- [Unconditional QNC^0 vs NC^0 quantum circuit advantage, 2D-local GHZ grid protocol, and classical light-cone lower bounds](records/quantum-shallow-circuit-advantage-and-light-cone-bound.md) (recorded-checked) ·
-- [Unified structural axes, cross-scale renormalization trichotomy, and complete time-scale self-similarity boundaries](records/unified-structural-axes-and-scale-renormalization.md) (recorded-checked) ·
-- [VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias](records/statistical-learning-bounds-and-bandit-blindness.md) (recorded-checked) ·
 
 
 ## Not yet on the root
