@@ -8,7 +8,7 @@ import time
 import modal
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[1] if len(HERE.parents) >= 2 else Path("/root/repo")
 
 app = modal.App("conv2-live-gpu-resident-guard")
 
@@ -24,13 +24,16 @@ image = (
         "numpy",
     )
     .env({"HF_HOME": "/tmp/hf_cache", "PYTHONDONTWRITEBYTECODE": "1"})
-    .add_local_dir(str(REPO_ROOT / "daoli"), remote_path="/root/repo/daoli")
-    .add_local_dir(str(REPO_ROOT / "experiments" / "convergence-crucible"), remote_path="/root/repo/experiments/convergence-crucible")
-    .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-boundary-trials"), remote_path="/root/repo/experiments/real-llm-boundary-trials")
-    .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-battery"), remote_path="/root/repo/experiments/real-llm-gpu-battery")
-    .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-followup"), remote_path="/root/repo/experiments/real-llm-gpu-followup")
-    .add_local_dir(str(HERE), remote_path="/root/repo/experiments/live-gpu-resident-guard")
 )
+if (REPO_ROOT / "daoli").is_dir():
+    image = (
+        image.add_local_dir(str(REPO_ROOT / "daoli"), remote_path="/root/repo/daoli")
+        .add_local_dir(str(REPO_ROOT / "experiments" / "convergence-crucible"), remote_path="/root/repo/experiments/convergence-crucible")
+        .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-boundary-trials"), remote_path="/root/repo/experiments/real-llm-boundary-trials")
+        .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-battery"), remote_path="/root/repo/experiments/real-llm-gpu-battery")
+        .add_local_dir(str(REPO_ROOT / "experiments" / "real-llm-gpu-followup"), remote_path="/root/repo/experiments/real-llm-gpu-followup")
+        .add_local_dir(str(HERE), remote_path="/root/repo/experiments/live-gpu-resident-guard")
+    )
 
 
 @app.function(image=image, gpu="A100-80GB", timeout=1500, retries=0)
