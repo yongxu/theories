@@ -11,6 +11,85 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 7
 
+<a id="module-041ba36a8a76"></a>
+
+<details>
+<summary>Agnostic.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean`
+
+Imports: `Becoming.Learning`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilisticLearning.Agnostic.erm_through_inputs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L67) | 67 |
+| [ProbabilisticLearning.Agnostic.erm_free_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L79) | 79 |
+| [ProbabilisticLearning.Agnostic.centered_loss_subgaussian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L97) | 97 |
+| [ProbabilisticLearning.Agnostic.sum_upper_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L112) | 112 |
+| [ProbabilisticLearning.Agnostic.error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L133) | 133 |
+| [ProbabilisticLearning.Agnostic.uniform_error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L167) | 167 |
+| [ProbabilisticLearning.Agnostic.uniform_error_le_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L185) | 185 |
+| [ProbabilisticLearning.Agnostic.erm_excess_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L193) | 193 |
+| [ProbabilisticLearning.Agnostic.erm_excess_probability_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L204) | 204 |
+| [ProbabilisticLearning.Agnostic.erm_free_excess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L219) | 219 |
+| [ProbabilisticLearning.Agnostic.copied_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L247) | 247 |
+| [ProbabilisticLearning.Agnostic.copied_draws_do_not_concentrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L260) | 260 |
+| [ProbabilisticLearning.Agnostic.copied_uniform_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L281) | 281 |
+
+Definitions and types:
+
+- `def` [ProbabilisticLearning.Agnostic.empRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L57) (L57)
+- `def` [ProbabilisticLearning.Agnostic.predictionLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L61) (L61)
+- `def` [ProbabilisticLearning.Agnostic.risk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L90) (L90)
+- `abbrev` [ProbabilisticLearning.Agnostic.draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L93) (L93)
+- `def` [ProbabilisticLearning.Agnostic.copiedDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L243) (L243)
+- `abbrev` [ProbabilisticLearning.Agnostic.fairBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L254) (L254)
+- `def` [ProbabilisticLearning.Agnostic.bitLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L257) (L257)
+
+</details>
+
+<a id="module-50ad89c6ae99"></a>
+
+<details>
+<summary>Hedge.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean`
+
+Imports: `Becoming.VotedElimination`, `ProbabilityCore.DonskerVaradhan`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`, `ConstructiveSynthesis.VilleSupermartingale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilisticLearning.Hedge.finite_log_moment_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L51) | 51 |
+| [ProbabilisticLearning.Hedge.uniform_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L78) | 78 |
+| [ProbabilisticLearning.Hedge.expertLaw_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L91) | 91 |
+| [ProbabilisticLearning.Hedge.normalizer_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L95) | 95 |
+| [ProbabilisticLearning.Hedge.one_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L104) | 104 |
+| [ProbabilisticLearning.Hedge.comparator_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L125) | 125 |
+| [ProbabilisticLearning.Hedge.potential_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L137) | 137 |
+| [ProbabilisticLearning.Hedge.mixed_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L165) | 165 |
+| [ProbabilisticLearning.Hedge.rate_minimum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L175) | 175 |
+| [ProbabilisticLearning.Hedge.mixed_regret_le_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L200) | 200 |
+| [ProbabilisticLearning.Hedge.diagonal_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L211) | 211 |
+| [ProbabilisticLearning.Hedge.expected_next_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L249) | 249 |
+| [ProbabilisticLearning.Hedge.expected_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L263) | 263 |
+| [ProbabilisticLearning.Hedge.two_expert_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L301) | 301 |
+
+Definitions and types:
+
+- `def` [ProbabilisticLearning.Hedge.normalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L84) (L84)
+- `def` [ProbabilisticLearning.Hedge.expertLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L88) (L88)
+- `def` [ProbabilisticLearning.Hedge.mixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L100) (L100)
+- `def` [ProbabilisticLearning.Hedge.mixedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L134) (L134)
+- `def` [ProbabilisticLearning.Hedge.expertTotals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L230) (L230)
+- `def` [ProbabilisticLearning.Hedge.realizedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L236) (L236)
+- `def` [ProbabilisticLearning.Hedge.drawKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L242) (L242)
+
+</details>
+
 <a id="module-bb692c30effa"></a>
 
 <details>

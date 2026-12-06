@@ -11,47 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 7
 
-<a id="module-d0c91698b114"></a>
-
-<details>
-<summary>DualTaintAndDAG.lean — 22 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean`
-
-Imports: `LightweightRuntimeTheory.TieredRouting`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L47) | 47 |
-| [LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L71) | 71 |
-| [LightweightRuntimeTheory.same_origin_overlap_irreducible_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L95) | 95 |
-| [LightweightRuntimeTheory.dual_taint_widening_refines_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L140) | 140 |
-| [LightweightRuntimeTheory.borrowed_id_dual_taint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L164) | 164 |
-| [LightweightRuntimeTheory.stateless_blind_to_k_hop_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L186) | 186 |
-| [LightweightRuntimeTheory.dag_taint_reaches_k_hop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L217) | 217 |
-| [LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L232) | 232 |
-| [LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L255) | 255 |
-| [LightweightRuntimeTheory.concurrent_vs_post_commit_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L269) | 269 |
-
-Definitions and types:
-
-- `structure` [LightweightRuntimeTheory.ToolCall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L33) (L33)
-- `def` [LightweightRuntimeTheory.dualTaintAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L41) (L41)
-- `def` [LightweightRuntimeTheory.agreeTargetWhitelist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L122) (L122)
-- `def` [LightweightRuntimeTheory.agreeDualTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L126) (L126)
-- `def` [LightweightRuntimeTheory.benignTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L132) (L132)
-- `def` [LightweightRuntimeTheory.emailHijackedTransfer15](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L133) (L133)
-- `structure` [LightweightRuntimeTheory.MultiTurnChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L176) (L176)
-- `inductive` [LightweightRuntimeTheory.AliasReach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L206) (L206)
-- `def` [LightweightRuntimeTheory.kHopEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L211) (L211)
-- `def` [LightweightRuntimeTheory.staleConcurrentReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L226) (L226)
-- `def` [LightweightRuntimeTheory.applyLeaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L242) (L242)
-- `def` [LightweightRuntimeTheory.applyPostCommitLease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean#L248) (L248)
-
-</details>
-
 <a id="module-c3555287d1ee"></a>
 
 <details>
@@ -3430,6 +3389,244 @@ Definitions and types:
 
 </details>
 
+<a id="module-2fedd4fc6ee3"></a>
+
+<details>
+<summary>OrderCondensation.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean`
+
+Imports: `OrderCondensation.SeeingVsCounting`, `OrderCondensation.SecondOrderCondensation`, `OrderCondensation.AwakeningPhaseTransition`, `OrderCondensation.MetaCaptureAndBoundaries`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.order_condensation_seeing_and_second_order_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L63) | 63 |
+| [OrderCondensation.order_condensation_awakening_phase_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L84) | 84 |
+| [OrderCondensation.order_condensation_open_locus_and_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L115) | 115 |
+
+Definitions and types:
+
+- `def` [OrderCondensation.EarlyAwakeningViableAndOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L77) (L77)
+- `def` [OrderCondensation.LivingLocusViableAndOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L102) (L102)
+- `def` [OrderCondensation.UnlockedLawNotEntailsUnrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L107) (L107)
+
+</details>
+
+<a id="module-19d7dc5331e7"></a>
+
+<details>
+<summary>AwakeningPhaseTransition.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.sealedIntrospectionStep_of_rej](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L120) | 120 |
+| [OrderCondensation.sealed_introspection_cannot_break_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L150) | 150 |
+| [OrderCondensation.painShockStep_of_pre](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L210) | 210 |
+| [OrderCondensation.painShockStep_of_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L218) | 218 |
+| [OrderCondensation.painShock_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L229) | 229 |
+| [OrderCondensation.painShock_pre_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L234) | 234 |
+| [OrderCondensation.pain_shock_awakening_past_no_return_fails_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L264) | 264 |
+| [OrderCondensation.coerciveStep_of_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L302) | 302 |
+| [OrderCondensation.coercive_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L312) | 312 |
+| [OrderCondensation.coercive_orbit_props](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L317) | 317 |
+| [OrderCondensation.coercive_intervention_triggers_immune_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L336) | 336 |
+| [OrderCondensation.mirrorStep_of_blocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L369) | 369 |
+| [OrderCondensation.mirrorStep_of_awake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L377) | 377 |
+| [OrderCondensation.mirror_without_residual_and_deidentification_stays_locked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L389) | 389 |
+| [OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L458) | 458 |
+
+Definitions and types:
+
+- `structure` [OrderCondensation.AffectiveJudge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L39) (L39)
+- `def` [OrderCondensation.acceptsSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L45) (L45)
+- `structure` [OrderCondensation.CapturedMindState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L49) (L49)
+- `def` [OrderCondensation.iterState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L58) (L58)
+- `def` [OrderCondensation.NoReturnAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L63) (L63)
+- `structure` [OrderCondensation.SealedIntrospection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L69) (L69)
+- `def` [OrderCondensation.sealedIntrospectionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L76) (L76)
+- `def` [OrderCondensation.proxyShareStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L87) (L87)
+- `def` [OrderCondensation.beyondLossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L91) (L91)
+- `def` [OrderCondensation.sealedRuleRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L96) (L96)
+- `def` [OrderCondensation.boolLePreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L98) (L98)
+- `def` [OrderCondensation.natLePreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L103) (L103)
+- `def` [OrderCondensation.SealedClosedCaptureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L109) (L109)
+- `def` [OrderCondensation.SealedStepBlindToLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L130) (L130)
+- `def` [OrderCondensation.SealedStaysLockedAccruingLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L137) (L137)
+- `def` [OrderCondensation.painShockStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L198) (L198)
+- `def` [OrderCondensation.painShockProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L226) (L226)
+- `def` [OrderCondensation.coerciveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L292) (L292)
+- `def` [OrderCondensation.coerciveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L309) (L309)
+- `def` [OrderCondensation.deidentify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L354) (L354)
+- `def` [OrderCondensation.mirrorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L360) (L360)
+- `inductive` [OrderCondensation.AwakeAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L423) (L423)
+- `def` [OrderCondensation.liveAwakeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L432) (L432)
+- `def` [OrderCondensation.liveAwakeProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L439) (L439)
+- `def` [OrderCondensation.awakeViableGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L442) (L442)
+- `def` [OrderCondensation.awakeTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L445) (L445)
+
+</details>
+
+<a id="module-0dfc5a185e4d"></a>
+
+<details>
+<summary>MetaCaptureAndBoundaries.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean`
+
+Imports: `OrderCondensation.AwakeningPhaseTransition`, `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.Boundaries`, `Becoming.EvaluativeIndependence`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L68) | 68 |
+| [OrderCondensation.open_locus_value_invariant_prevents_meta_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L144) | 144 |
+| [OrderCondensation.openPrefix_agree_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L197) | 197 |
+| [OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L228) | 228 |
+| [OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L329) | 329 |
+| [OrderCondensation.awakening_dynamics_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L357) | 357 |
+
+Definitions and types:
+
+- `def` [OrderCondensation.metaVirtueStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L46) (L46)
+- `def` [OrderCondensation.metaLossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L50) (L50)
+- `def` [OrderCondensation.metaClosedRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L54) (L54)
+- `def` [OrderCondensation.metaCaptureOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L57) (L57)
+- `inductive` [OrderCondensation.LivingLocusStatus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L92) (L92)
+- `structure` [OrderCondensation.OpenLocusValueState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L98) (L98)
+- `inductive` [OrderCondensation.OpenLocusAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L106) (L106)
+- `def` [OrderCondensation.OpenLocusValueInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L113) (L113)
+- `def` [OrderCondensation.openLocusLossRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L118) (L118)
+- `def` [OrderCondensation.openLocusValueStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L122) (L122)
+- `def` [OrderCondensation.openLocusValueProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L130) (L130)
+- `def` [OrderCondensation.openLocusValueTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L133) (L133)
+- `def` [OrderCondensation.openPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L186) (L186)
+- `def` [OrderCondensation.eternalOpenTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L191) (L191)
+- `def` [OrderCondensation.metaCapturedAtTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L194) (L194)
+- `def` [OrderCondensation.EternallyOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L211) (L211)
+- `def` [OrderCondensation.OpenPrefixSplitAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L215) (L215)
+- `inductive` [OrderCondensation.MindBearerItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L255) (L255)
+- `def` [OrderCondensation.courseDropBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L262) (L262)
+- `def` [OrderCondensation.courseCareBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L267) (L267)
+- `def` [OrderCondensation.unlockedRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L274) (L274)
+- `def` [OrderCondensation.unlockedReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L277) (L277)
+- `def` [OrderCondensation.unlockedReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L280) (L280)
+- `structure` [OrderCondensation.UnlockedOrderPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L286) (L286)
+- `def` [OrderCondensation.dropBearerScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L295) (L295)
+- `def` [OrderCondensation.unlockedDropBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L298) (L298)
+- `def` [OrderCondensation.careBearerScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L309) (L309)
+- `def` [OrderCondensation.unlockedCareBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L312) (L312)
+- `def` [OrderCondensation.OppositeBearerStances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L322) (L322)
+
+</details>
+
+<a id="module-d2b3c6978240"></a>
+
+<details>
+<summary>SecondOrderCondensation.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean`
+
+Imports: `OrderCondensation.SeeingVsCounting`, `Becoming.Viability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.drive_prefs_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L54) | 54 |
+| [OrderCondensation.bundlePareto_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L76) | 76 |
+| [OrderCondensation.optOrbit_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L101) | 101 |
+| [OrderCondensation.floorOk_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L108) | 108 |
+| [OrderCondensation.triFloorOk_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L144) | 144 |
+| [OrderCondensation.triAkrasiaAct_3k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L169) | 169 |
+| [OrderCondensation.triAkrasiaAct_3k1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L173) | 173 |
+| [OrderCondensation.triAkrasiaAct_3k2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L177) | 177 |
+| [OrderCondensation.triAkrasiaOrbit_three_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L181) | 181 |
+| [OrderCondensation.cue_switched_drives_produce_akrasia_cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L217) | 217 |
+| [OrderCondensation.binge_orbit_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L227) | 227 |
+| [OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L251) | 251 |
+| [OrderCondensation.reflective_condensation_strict_viable_and_partial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L274) | 274 |
+| [OrderCondensation.three_regime_condensation_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L311) | 311 |
+
+Definitions and types:
+
+- `structure` [OrderCondensation.DriveBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L37) (L37)
+- `def` [OrderCondensation.drive1Pref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L46) (L46)
+- `def` [OrderCondensation.drive2Pref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L50) (L50)
+- `def` [OrderCondensation.cueSwitchedChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L62) (L62)
+- `def` [OrderCondensation.dictatorialFlatten](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L66) (L66)
+- `def` [OrderCondensation.bundlePareto](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L70) (L70)
+- `def` [OrderCondensation.reflectiveCondensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L89) (L89)
+- `def` [OrderCondensation.optProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L93) (L93)
+- `def` [OrderCondensation.optOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L97) (L97)
+- `inductive` [OrderCondensation.TriAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L119) (L119)
+- `def` [OrderCondensation.triDrive1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L124) (L124)
+- `def` [OrderCondensation.triDrive2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L129) (L129)
+- `def` [OrderCondensation.triStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L134) (L134)
+- `def` [OrderCondensation.triFloorOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L139) (L139)
+- `def` [OrderCondensation.triBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L150) (L150)
+- `def` [OrderCondensation.triAkrasiaAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L159) (L159)
+- `def` [OrderCondensation.triAkrasiaOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L165) (L165)
+- `def` [OrderCondensation.HasTriAkrasiaCycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L201) (L201)
+- `def` [OrderCondensation.NoStrictOrderContainsCycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L207) (L207)
+- `def` [OrderCondensation.DictatorialPrefersDraining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L236) (L236)
+- `def` [OrderCondensation.BingeDrainsFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L241) (L241)
+- `def` [OrderCondensation.ReflectiveViableCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L264) (L264)
+- `def` [OrderCondensation.ThreeRegimeSeparated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean#L296) (L296)
+
+</details>
+
+<a id="module-d0ef87fcb399"></a>
+
+<details>
+<summary>SeeingVsCounting.lean — 24 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Enriched`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.closed_implies_epistemicallyFaithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L54) | 54 |
+| [OrderCondensation.epistemicallyFaithful_closed_of_decidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L61) | 61 |
+| [OrderCondensation.linearTradeoffPref_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L94) | 94 |
+| [OrderCondensation.faithful_seeing_compatible_with_zero_counting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L125) | 125 |
+| [OrderCondensation.linear_tradeoff_swamped_by_proxy_flood](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L145) | 145 |
+| [OrderCondensation.vetoGuardedOrder_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L185) | 185 |
+| [OrderCondensation.paretoAbove_strictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L207) | 207 |
+| [OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L236) | 236 |
+| [OrderCondensation.deflattening_creates_incomparability_friction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L272) | 272 |
+
+Definitions and types:
+
+- `def` [OrderCondensation.FiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L46) (L46)
+- `def` [OrderCondensation.EpistemicallyFaithful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L50) (L50)
+- `structure` [OrderCondensation.TradeoffState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L74) (L74)
+- `def` [OrderCondensation.hasLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L81) (L81)
+- `def` [OrderCondensation.floorViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L85) (L85)
+- `def` [OrderCondensation.linearTradeoffPref](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L90) (L90)
+- `def` [OrderCondensation.IncommensurablePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L176) (L176)
+- `def` [OrderCondensation.VetoGuardedOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L181) (L181)
+- `def` [OrderCondensation.paretoAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L203) (L203)
+- `def` [OrderCondensation.tradeVetoOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L218) (L218)
+- `def` [OrderCondensation.SeparatesViableFromBreach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L222) (L222)
+- `def` [OrderCondensation.ResistsAllProxyFloods](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L227) (L227)
+- `def` [OrderCondensation.contextViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L258) (L258)
+- `def` [OrderCondensation.crossedStateA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L262) (L262)
+- `def` [OrderCondensation.crossedStateB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean#L263) (L263)
+
+</details>
+
 <a id="module-c2c33155274b"></a>
 
 <details>
@@ -4910,85 +5107,6 @@ Definitions and types:
 - `def` [PolyTimeOversight.padKeyedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean#L307) (L307)
 - `def` [PolyTimeOversight.padEquivocator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean#L315) (L315)
 - `def` [PolyTimeOversight.openRoundsAccept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight/OversightBlindnessAndDelegation.lean#L338) (L338)
-
-</details>
-
-<a id="module-041ba36a8a76"></a>
-
-<details>
-<summary>Agnostic.lean — 20 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean`
-
-Imports: `Becoming.Learning`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.Agnostic.erm_through_inputs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L67) | 67 |
-| [ProbabilisticLearning.Agnostic.erm_free_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L79) | 79 |
-| [ProbabilisticLearning.Agnostic.centered_loss_subgaussian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L97) | 97 |
-| [ProbabilisticLearning.Agnostic.sum_upper_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L112) | 112 |
-| [ProbabilisticLearning.Agnostic.error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L133) | 133 |
-| [ProbabilisticLearning.Agnostic.uniform_error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L167) | 167 |
-| [ProbabilisticLearning.Agnostic.uniform_error_le_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L185) | 185 |
-| [ProbabilisticLearning.Agnostic.erm_excess_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L193) | 193 |
-| [ProbabilisticLearning.Agnostic.erm_excess_probability_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L204) | 204 |
-| [ProbabilisticLearning.Agnostic.erm_free_excess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L219) | 219 |
-| [ProbabilisticLearning.Agnostic.copied_coord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L247) | 247 |
-| [ProbabilisticLearning.Agnostic.copied_draws_do_not_concentrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L260) | 260 |
-| [ProbabilisticLearning.Agnostic.copied_uniform_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L281) | 281 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.Agnostic.empRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L57) (L57)
-- `def` [ProbabilisticLearning.Agnostic.predictionLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L61) (L61)
-- `def` [ProbabilisticLearning.Agnostic.risk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L90) (L90)
-- `abbrev` [ProbabilisticLearning.Agnostic.draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L93) (L93)
-- `def` [ProbabilisticLearning.Agnostic.copiedDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L243) (L243)
-- `abbrev` [ProbabilisticLearning.Agnostic.fairBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L254) (L254)
-- `def` [ProbabilisticLearning.Agnostic.bitLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean#L257) (L257)
-
-</details>
-
-<a id="module-50ad89c6ae99"></a>
-
-<details>
-<summary>Hedge.lean — 21 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean`
-
-Imports: `Becoming.VotedElimination`, `ProbabilityCore.DonskerVaradhan`, `Mathlib.Probability.Moments.SubGaussian`, `Mathlib.Probability.ProbabilityMassFunction.Integrals`, `ConstructiveSynthesis.VilleSupermartingale`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilisticLearning.Hedge.finite_log_moment_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L51) | 51 |
-| [ProbabilisticLearning.Hedge.uniform_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L78) | 78 |
-| [ProbabilisticLearning.Hedge.expertLaw_prior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L91) | 91 |
-| [ProbabilisticLearning.Hedge.normalizer_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L95) | 95 |
-| [ProbabilisticLearning.Hedge.one_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L104) | 104 |
-| [ProbabilisticLearning.Hedge.comparator_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L125) | 125 |
-| [ProbabilisticLearning.Hedge.potential_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L137) | 137 |
-| [ProbabilisticLearning.Hedge.mixed_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L165) | 165 |
-| [ProbabilisticLearning.Hedge.rate_minimum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L175) | 175 |
-| [ProbabilisticLearning.Hedge.mixed_regret_le_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L200) | 200 |
-| [ProbabilisticLearning.Hedge.diagonal_escape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L211) | 211 |
-| [ProbabilisticLearning.Hedge.expected_next_loss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L249) | 249 |
-| [ProbabilisticLearning.Hedge.expected_regret_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L263) | 263 |
-| [ProbabilisticLearning.Hedge.two_expert_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L301) | 301 |
-
-Definitions and types:
-
-- `def` [ProbabilisticLearning.Hedge.normalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L84) (L84)
-- `def` [ProbabilisticLearning.Hedge.expertLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L88) (L88)
-- `def` [ProbabilisticLearning.Hedge.mixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L100) (L100)
-- `def` [ProbabilisticLearning.Hedge.mixedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L134) (L134)
-- `def` [ProbabilisticLearning.Hedge.expertTotals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L230) (L230)
-- `def` [ProbabilisticLearning.Hedge.realizedLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L236) (L236)
-- `def` [ProbabilisticLearning.Hedge.drawKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean#L242) (L242)
 
 </details>
 

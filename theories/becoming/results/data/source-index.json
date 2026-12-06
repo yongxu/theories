@@ -5981,6 +5981,16 @@
         "sources/15-codex-theory-conversations/2026-11-28-open-ontology-deep-water-track-a.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md": {
+      "title": "`OrderCondensation` — Order Condensation (`立心`), Seeing vs. Counting, Awakening Phase Transition, & Open Boundaries (`OC1`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md": {
       "title": "Probabilistic learning",
       "local_links": [
@@ -12880,12 +12890,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
         "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
         "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md": {
@@ -12908,12 +12920,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/FullPictureBridge.lean",
         "sources/07-shengsheng-buxi/ssbx-repo/义理/I_八卦全集.md",
         "sources/15-codex-theory-conversations/2026-12-07-bipolar-open-tower-swarm-directive.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
-        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md",
+        "tools/daoli.py"
       ]
     },
     "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md": {
@@ -12952,6 +12966,8 @@
         "TERMINOLOGY.md",
         "THEWAY.md",
         "daoli/full_picture_audit.py",
+        "daoli/nexus_online.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/structural-recurrence-dynamics-verification.json",
@@ -12973,6 +12989,8 @@
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
       ]
     },
@@ -12984,6 +13002,8 @@
         "TERMINOLOGY.md",
         "THEWAY.md",
         "daoli/full_picture_audit.py",
+        "daoli/nexus_online.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/ReservePhaseTransition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/StructuralRecurrenceDynamics/RiskSensitiveRecurrence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence-dynamics/structural-recurrence-dynamics-verification.json",
@@ -13005,6 +13025,8 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-GLYPH-ATLAS.zh.md",
         "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
       ]
     },
@@ -13304,8 +13326,10 @@
         "TERMINOLOGY.md",
         "TESTS.md",
         "THEWAY.md",
+        "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -13313,6 +13337,7 @@
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
         "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-co-language-without-coblindness.md",
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
@@ -13331,8 +13356,10 @@
         "TERMINOLOGY.md",
         "TESTS.zh.md",
         "THEWAY.md",
+        "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -13340,6 +13367,7 @@
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
         "experiments/real-llm-gpu-followup/results/ex9_cross_family_scaling/ex9_cross_family_report.json",
         "experiments/transformer-superposition-guard/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-12-07-co-language-without-coblindness.md",
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
