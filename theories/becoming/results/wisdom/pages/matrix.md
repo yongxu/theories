@@ -16,6 +16,7 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Reversal at an extreme](w-reversal.md) | 2 | — | 2 | — | 15 | 1 | 2 | — | 5 | — | — | — | — | — | — | — | — | 4 | — | — | 2 | — | — | — |
 | [Measure and knowing when to stop](w-measure.md) | 1 | — | — | 1 | 8 | — | 1 | — | 5 | 1 | 1 | — | — | — | 1 | — | — | 6 | — | — | 1 | — | — | — |
 | [Repair and forgiveness after a breach](w-repair.md) | 4 | 1 | 4 | 1 | 3 | — | 3 | 1 | — | 1 | — | — | — | — | — | — | — | 5 | 1 | — | 1 | — | — | — |
+| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning](w-aesthetic-mirror-and-learning.md) | — | — | — | 1 | 2 | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | 3 | — | — | 2 |
 | [Ending and letting go](dt-ending-and-letting-go.md) | — | — | — | 2 | 2 | — | — | — | 1 | 3 | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Practical wisdom: rule and weighing](dt-practical-wisdom.md) | 2 | — | — | — | 4 | — | — | — | — | — | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — |
 | [Flourishing beyond mere continuing](dt-flourishing-beyond-continuing.md) | — | — | — | — | 3 | — | — | — | — | 1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -55,7 +56,6 @@ Each cell counts distinct independent lines, not readings or translations. A das
 | [Anytime-Valid Ville Audits & Active Private Probes](ir-k9-anytime-ville-and-probes.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Guardian-Free Open Common Ground](ir-s3-open-common-ground.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Ethics of Shengsheng (Counting One-Way Losses)](ir-s3-shengsheng-one-way-care.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| [Mirror Sides of Harmony: Headroom Rupture, Costly Canon, Cycle Holonomy, Dynamic Gates, and Shared Grammar Across Learning](w-aesthetic-mirror-and-learning.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Firewall-2 Automatic Bifurcation & Classical Wisdom Mechanism Index (Awaits Lake Root Receipt)](w-firewall-2-bifurcation.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | [Six-Word Confluence Lives Behind Four Asymmetric Cuts, Never in Partial Proxies](w-harmony-six-word-boundaries.md) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
@@ -81,6 +81,7 @@ All reachable laws, most independent lines first. Relation columns count reading
 | [where-a-formations-acts-return](where-a-formations-acts-return.md) | 12 | 3 | 9 | 18 | 0 | 0 | 18 | 0 | 0 |
 | [supported-renewal-recovery](supported-renewal-recovery.md) | 11 | 3 | 7 | 12 | 1 | 3 | 8 | 0 | 0 |
 | [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 | 0 | 1 | 8 | 0 | 1 |
+| [aesthetic-mirror-frustration-and-cognitive-learning](aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 3 | 7 | 9 | 0 | 2 | 7 | 0 | 0 |
 | [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md) | 9 | 2 | 3 | 9 | 1 | 2 | 6 | 0 | 0 |
 | [giving-that-waits-on-giving](giving-that-waits-on-giving.md) | 8 | 7 | 8 | 10 | 0 | 3 | 7 | 0 | 0 |
 | [learned-procedure-transmission](learned-procedure-transmission.md) | 8 | 5 | 7 | 8 | 0 | 0 | 8 | 0 | 0 |
@@ -288,13 +289,13 @@ All reachable laws, most independent lines first. Relation columns count reading
 
 ## Coverage and gaps
 
-2360 sayings on 2023 independent lines; 1213 readings. Browse [35 languages](languages.md) or [299 systems in 24 families](systems.md).
+2364 sayings on 2027 independent lines; 1222 readings. Browse [35 languages](languages.md) or [300 systems in 24 families](systems.md).
 
 [Frontier](frontier.md) · [Contrary readings](contrary.md)
 
 | Gap | Items |
 | --- | --- |
 | no-counterpart | 128 |
-| text-owed | 561 |
+| text-owed | 563 |
 | withheld-copyright | 105 |
 | withheld-other | 2 |

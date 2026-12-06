@@ -27,7 +27,7 @@
 | [chinese/daoist/laozi](../by-system/chinese.md) | 4 | 4 | 5 |
 | [chinese/daoist/taiping-jing](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/daoist/xuanxue/wang-bi](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/daoist/zhuangzi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/daoist/zhuangzi](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/historical-thought/wang-fuzhi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/early-han](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/historiography/guoyu](../by-system/chinese.md) | 1 | 1 | 1 |
@@ -699,6 +699,15 @@
 - `s-chinese-yantielun-official-price-rule` · independent line `s-chinese-yantielun-bulk-purchases` · [chinese/statecraft/salt-and-iron/official](../by-system/chinese.md)
 - Source: 鹽鐵論, 卷一 本議第一, 大夫 on 平準, Chinese Wikisource, 鹽鐵論, received Chinese transcription
 - [two-sided-regulation-and-late-reading](../two-sided-regulation-and-late-reading.md) · **scope** · not read by a second reader — The official’s stated direction of intervention.
+
+
+## [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md)
+
+<span lang="lzh-Hans">我与若，不能相知也，则人固受其黮暗，吾谁使正之？使同乎若者正之，既与若同矣，恶能正之？使同乎我者正之，既同乎我矣，恶能正之？使异乎我与若者正之，既异乎我与若矣，恶能正之？使同乎我与若者正之，既同乎我与若矣，恶能正之？</span>
+
+- `s-fm1-zhuangzi-chengxin-and-arbitration` · independent line `s-fm1-zhuangzi-chengxin-and-arbitration` · [chinese/daoist/zhuangzi](../by-system/chinese.md)
+- Source: 《庄子·齐物论》, 我与若，不能相知也……吾谁使正之
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — 吾谁使正之 (same-camp arbiter blindness)
 
 
 ## [w-judging-together](../w-judging-together.md)

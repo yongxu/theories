@@ -16,7 +16,7 @@
 | science/ecology/architecture-for-a-living-earth | 6 | 6 | 8 |
 | science/ecology/deep-ecology | 1 | 1 | 1 |
 | science/ecology/fire | 1 | 1 | 1 |
-| science/economics-politics-sociology | 26 | 26 | 0 |
+| science/economics-politics-sociology | 26 | 26 | 1 |
 | science/ethnography/tuhoe | 1 | 1 | 1 |
 | science/evolution/bet-hedging | 1 | 1 | 2 |
 | science/game-theory/volunteering | 1 | 1 | 0 |
@@ -31,8 +31,8 @@
 | science/physiology/hormesis | 2 | 2 | 3 |
 | science/physiology/internal-environment | 1 | 1 | 1 |
 | science/project-history/relational-theory | 3 | 4 | 3 |
-| science/psychology-alignment-logic | 18 | 18 | 0 |
-| science/systems-cybernetics | 36 | 36 | 0 |
+| science/psychology-alignment-logic | 18 | 18 | 1 |
+| science/systems-cybernetics | 36 | 36 | 1 |
 
 ## science/anthropology/balinese-irrigation
 
@@ -503,6 +503,7 @@ Original text owed
 
 - `s-cx-econ-goodhart-regularity` · independent line `s-cx-econ-goodhart-regularity` · [und](../by-language/und.md)
 - Source: Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — statistical regularity collapsing under target pressure
 
 Original text owed
 
@@ -791,6 +792,7 @@ Original text owed
 
 - `s-cx-pal-goodhart-taxonomy` · independent line `s-cx-pal-goodhart-taxonomy` · [und](../by-language/und.md)
 - Source: Manheim and Garrabrant (2018), Categorizing variants of Goodhart's law; Goodhart (1975); Campbell (1979), locator unverified
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · relation adopted from the second reader by the link's owner (Hidden drain and counterfeit capture touch the causal and adversarial kinds. A general tendency to fail, plus the regressional and extremal mechanisms, are behavioral and statistical claims the laws do not prove.) — Goodhart taxonomy (causal, adversarial, extremal, regressional)
 
 Original text owed
 
@@ -859,6 +861,7 @@ Original text owed
 
 - `s-cx-syscyb-ashby-requisite-variety` · independent line `s-cx-syscyb-ashby-requisite-variety` · [und](../by-language/und.md)
 - Source: W. Ross Ashby, An Introduction to Cybernetics (1956), chapter 11
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — regulator discrimination variety floor
 
 Original text owed
 

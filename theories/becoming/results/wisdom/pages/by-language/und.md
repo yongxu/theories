@@ -8,8 +8,10 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
+| [chinese/daoist/zhuangzi](../by-system/chinese.md) | 1 | 1 | 1 |
 | [indigenous/inuit/nunavut](../by-system/indigenous.md) | 1 | 1 | 1 |
 | [indigenous/kichwa/sarayaku](../by-system/indigenous.md) | 1 | 1 | 1 |
+| [japanese/aesthetic/wabi-sabi](../by-system/japanese.md) | 1 | 1 | 1 |
 | [lineage/alignment-selection-on-cognition](../by-system/lineage.md) | 62 | 62 | 0 |
 | [lineage/architecture-for-a-living-earth](../by-system/lineage.md) | 30 | 30 | 0 |
 | [lineage/context-as-existence-runtimes](../by-system/lineage.md) | 53 | 53 | 0 |
@@ -28,13 +30,13 @@
 | [lineage/zhishan-intelligence-must-be-good](../by-system/lineage.md) | 75 | 75 | 0 |
 | [science/dynamics-physics-complexity](../by-system/science.md) | 31 | 31 | 0 |
 | [science/ecology-evolution](../by-system/science.md) | 33 | 33 | 0 |
-| [science/economics-politics-sociology](../by-system/science.md) | 26 | 26 | 0 |
-| [science/psychology-alignment-logic](../by-system/science.md) | 18 | 18 | 0 |
-| [science/systems-cybernetics](../by-system/science.md) | 36 | 36 | 0 |
+| [science/economics-politics-sociology](../by-system/science.md) | 26 | 26 | 1 |
+| [science/psychology-alignment-logic](../by-system/science.md) | 18 | 18 | 1 |
+| [science/systems-cybernetics](../by-system/science.md) | 36 | 36 | 1 |
 | [tradition/abrahamic-islamic](../by-system/tradition.md) | 32 | 32 | 0 |
 | [tradition/buddhist](../by-system/tradition.md) | 10 | 10 | 0 |
 | [tradition/chinese-classical](../by-system/tradition.md) | 11 | 11 | 0 |
-| [tradition/greek-roman](../by-system/tradition.md) | 48 | 48 | 0 |
+| [tradition/greek-roman](../by-system/tradition.md) | 48 | 48 | 2 |
 | [tradition/indigenous-african](../by-system/tradition.md) | 12 | 12 | 0 |
 | [tradition/modern-philosophy](../by-system/tradition.md) | 62 | 62 | 0 |
 | [tradition/other-indian](../by-system/tradition.md) | 30 | 30 | 0 |
@@ -46,6 +48,51 @@ Original withheld (copyright)
 - `s-indigenous-aupilaarjuq-wisdom` · independent line `s-indigenous-aupilaarjuq-wisdom` · [indigenous/inuit/nunavut](../by-system/indigenous.md)
 - Source: Mariano Aupilaarjuq, remarks on Inuit Qaujimajatuqangit, Aupilaarjuq’s remarks on reasoning, knowledge and living in harmony, quoted on p. 2 of Tagalik., Government of Nunavut, Department of Education (2000a), as quoted on p. 2 by Tagalik in the English edition; source language unverified
 - [evaluative-independence-universal](../evaluative-independence-universal.md) · **divergence** · second reader could not judge (Text withheld for copyright and no rendering supplied, so the saying cannot be read.) — The purpose for which knowledge is used.
+
+
+## [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md)
+
+Original text owed
+
+- `s-cx-econ-goodhart-regularity` · independent line `s-cx-econ-goodhart-regularity` · [science/economics-politics-sociology](../by-system/science.md)
+- Source: Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — statistical regularity collapsing under target pressure
+
+Original text owed
+
+- `s-cx-greek-aristotle-cleverness` · independent line `s-cx-greek-aristotle-cleverness` · [tradition/greek-roman](../by-system/tradition.md)
+- Source: Aristotle, Nicomachean Ethics, VI.12-13 (1144a23-1144b32), as recalled
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — capability hitting targets without practical wisdom
+
+Original text owed
+
+- `s-cx-greek-aristotle-mean` · independent line `s-cx-greek-aristotle-mean` · [tradition/greek-roman](../by-system/tradition.md)
+- Source: Aristotle, Nicomachean Ethics, II.2 (1104a11-27); II.6 (1106a26-1107a27), as recalled
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — mean between excess and deficiency
+
+Original text owed
+
+- `s-cx-pal-goodhart-taxonomy` · independent line `s-cx-pal-goodhart-taxonomy` · [science/psychology-alignment-logic](../by-system/science.md)
+- Source: Manheim and Garrabrant (2018), Categorizing variants of Goodhart's law; Goodhart (1975); Campbell (1979), locator unverified
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · relation adopted from the second reader by the link's owner (Hidden drain and counterfeit capture touch the causal and adversarial kinds. A general tendency to fail, plus the regressional and extremal mechanisms, are behavioral and statistical claims the laws do not prove.) — Goodhart taxonomy (causal, adversarial, extremal, regressional)
+
+Original text owed
+
+- `s-cx-syscyb-ashby-requisite-variety` · independent line `s-cx-syscyb-ashby-requisite-variety` · [science/systems-cybernetics](../by-system/science.md)
+- Source: W. Ross Ashby, An Introduction to Cybernetics (1956), chapter 11
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — regulator discrimination variety floor
+
+Original text owed
+
+- `s-fm1-japanese-wabi-sabi-imperfection` · independent line `s-fm1-japanese-wabi-sabi-imperfection` · [japanese/aesthetic/wabi-sabi](../by-system/japanese.md)
+- Source: Japanese wabi-sabi craft/tea tradition, unverified primary locator
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **divergence** · **checked** by a second reader — asymmetry and unfinished clearance
+
+Original text owed
+
+- `s-fm1-zhuangzi-paoding-headroom` · independent line `s-fm1-zhuangzi-paoding-headroom` · [chinese/daoist/zhuangzi](../by-system/chinese.md)
+- Source: 《庄子·养生主》, 庖丁解牛 (not stored past heading in DS05.txt)
+- [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — 游刃有余 (moving within open clearance)
 
 
 ## [what-lasts-is-fed-from-within-through-a-loop](../what-lasts-is-fed-from-within-through-a-loop.md)
@@ -1661,11 +1708,6 @@ Original text owed
 
 Original text owed
 
-- `s-cx-econ-goodhart-regularity` · independent line `s-cx-econ-goodhart-regularity` · [science/economics-politics-sociology](../by-system/science.md)
-- Source: Charles Goodhart, 'Problems of Monetary Management: The U.K. Experience' (1975), the statement of the law; page unverified
-
-Original text owed
-
 - `s-cx-econ-granovetter-distribution` · independent line `s-cx-econ-granovetter-distribution` · [science/economics-politics-sociology](../by-system/science.md)
 - Source: Mark Granovetter, 'Threshold Models of Collective Behavior' (1978), the riot example; page unverified
 
@@ -2146,11 +2188,6 @@ Original text owed
 
 Original text owed
 
-- `s-cx-greek-aristotle-cleverness` · independent line `s-cx-greek-aristotle-cleverness` · [tradition/greek-roman](../by-system/tradition.md)
-- Source: Aristotle, Nicomachean Ethics, VI.12-13 (1144a23-1144b32), as recalled
-
-Original text owed
-
 - `s-cx-greek-aristotle-function` · independent line `s-cx-greek-aristotle-function` · [tradition/greek-roman](../by-system/tradition.md)
 - Source: Aristotle, Nicomachean Ethics; Physics; Politics, NE I.7, 1097b22-1098a20; Physics II.8; Politics I.2, as recalled
 
@@ -2163,11 +2200,6 @@ Original text owed
 
 - `s-cx-greek-aristotle-limit-against-more` · independent line `s-cx-greek-aristotle-limit-against-more` · [tradition/greek-roman](../by-system/tradition.md)
 - Source: Aristotle, Politics, I.8-10 (1256b-1258a) on wealth; VII.4 (1326a-b) on the size of a city, as recalled
-
-Original text owed
-
-- `s-cx-greek-aristotle-mean` · independent line `s-cx-greek-aristotle-mean` · [tradition/greek-roman](../by-system/tradition.md)
-- Source: Aristotle, Nicomachean Ethics, II.2 (1104a11-27); II.6 (1106a26-1107a27), as recalled
 
 Original text owed
 
@@ -4311,11 +4343,6 @@ Original text owed
 
 Original text owed
 
-- `s-cx-pal-goodhart-taxonomy` · independent line `s-cx-pal-goodhart-taxonomy` · [science/psychology-alignment-logic](../by-system/science.md)
-- Source: Manheim and Garrabrant (2018), Categorizing variants of Goodhart's law; Goodhart (1975); Campbell (1979), locator unverified
-
-Original text owed
-
 - `s-cx-pal-gradual-disempowerment` · independent line `s-cx-pal-gradual-disempowerment` · [science/psychology-alignment-logic](../by-system/science.md)
 - Source: Kulveit, Douglas, Ammann, Turan, Krueger and Duvenaud (2025), Gradual disempowerment, locator unverified
 
@@ -5148,11 +5175,6 @@ Original text owed
 
 - `s-cx-sty-yi-stable-bare-root` · independent line `s-cx-sty-yi-stable-bare-root` · [lineage/spirit-space-token-and-yi-substrate](../by-system/lineage.md)
 - Source: theories/spirit-space-token-and-yi-substrate/README.md, The Yi turn; Claims 146, 150-153, 221
-
-Original text owed
-
-- `s-cx-syscyb-ashby-requisite-variety` · independent line `s-cx-syscyb-ashby-requisite-variety` · [science/systems-cybernetics](../by-system/science.md)
-- Source: W. Ross Ashby, An Introduction to Cybernetics (1956), chapter 11
 
 Original text owed
 
