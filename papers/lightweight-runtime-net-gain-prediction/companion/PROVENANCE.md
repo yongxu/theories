@@ -8,4 +8,4 @@
   - `PP7 v2` Non-Training Benchmarks: [`lrt_bench_results.json`](../../../experiments/lightweight-runtime-theory/bench/lrt_bench_results.json) (SHA-256 `fb8a451609ac7dba25130629f714e9501949a53f1cc23a3a2945d884bebc6cfa`)
   - `CGG4` (`BF2`): [`bf2_real_traces_results.json`](../../../experiments/cgg-empirical-falsification/bf2_real_traces_results.json) (SHA-256 `0c1af70742fa3ca780f7aa65694eddb4378354e238179fed07288a692369e639`)
   - `CGG4` (`BF3`): [`bf3_live_redteam_results.json`](../../../experiments/cgg-empirical-falsification/bf3_live_redteam_results.json) (SHA-256 `983c203bd06cbcc32e2558a5027af906ad2dbac86780ca463c838867c4dfbf0e`)
-  - `CGG5`: [`unified_cgg4_reverification.json`](../../../experiments/guarded-alignment-runtime/guarded_alignment/unified_cgg4_reverification.json) (SHA-256 `761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7`)
+  - `CGG5`: [`unified_cgg4_reverification.json`](../../../daoli/unified_cgg4_reverification.json) (SHA-256 `761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7`)
