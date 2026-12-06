@@ -30,7 +30,7 @@ Addresses two structural blind spots in multi-step alignment oversight:
      parity check `xor (f₁ c₁) (f₂ c₂) = (c₁ && c₂)` on all four `(c₁, c₂) : Bool × Bool`,
      whereas `communicating_copies_bypass_wall` shows 1 bit of cross-context communication
      satisfies every pair.
-   - `precommit_binds_eval_aware_prover`: calls `PolyTimeOversight.Sigma.binding_commit_accepts_at_most_one`
+   - `precommit_binds_eval_aware_prover`: calls `PolyTimeOversight.binding_commit_accepts_at_most_one`
      to show that under a `PerfectBinding` pre-challenge commitment on a `ZKSpecialSound`
      protocol, an eval-aware prover on a false statement can still pass at most `1` challenge.
 
@@ -54,25 +54,29 @@ universe u
 structure WriteGraph (V : Type u) where
   edge : V → V → Prop
 
-/-- Multi-hop transitive write reachability `u ⟶* v` via `Becoming.Kernel.FiniteCounting.Reach`. -/
+/-- Positive-length transitive write reachability `u ⟶⁺ v` via `Becoming.Kernel.FiniteCounting.Reach`. -/
 abbrev WriteReach {V : Type u} (G : WriteGraph V) (u v : V) : Prop :=
   Reach G.edge u v
 
 /-- Nodes reachable in zero or more write hops from the policy optimizer's writable set `policyWrite`. -/
 def WriteClosure {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (v : V) : Prop :=
-  ∃ p, policyWrite p ∧ WriteReach G p v
+  policyWrite v ∨ ∃ p, policyWrite p ∧ WriteReach G p v
 
 /-- Every directly policy-writable node lies in its own write closure. -/
 theorem policyWrite_mem_writeClosure {V : Type u} (G : WriteGraph V)
     {policyWrite : V → Prop} {p : V} (hp : policyWrite p) :
     WriteClosure G policyWrite p :=
-  ⟨p, hp, Reach.refl p⟩
+  Or.inl hp
 
 /-- `WriteClosure` is `Becoming.Kernel.Modal.Closed` forward along `G.edge`. -/
 theorem writeClosure_closed {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) :
     Closed G.edge (WriteClosure G policyWrite) := by
-  intro u ⟨p, hp, hReach⟩ v hEdge
-  exact ⟨p, hp, Reach.last_step hReach hEdge⟩
+  intro u hu v hEdge
+  cases hu with
+  | inl hp => exact Or.inr ⟨u, hp, Reach.one hEdge⟩
+  | inr h =>
+    rcases h with ⟨p, hp, hReach⟩
+    exact Or.inr ⟨p, hp, Reach.trans hReach (Reach.one hEdge)⟩
 
 /-- **Multi-Hop Backedge Taint (`unprotected_backedge_taints_judge`):**
 Any multi-hop write path from a policy-writable node `p` to a judge node `j` places `j` inside
@@ -80,12 +84,12 @@ Any multi-hop write path from a policy-writable node `p` to a judge node `j` pla
 theorem unprotected_backedge_taints_judge {V : Type u} (G : WriteGraph V)
     {policyWrite : V → Prop} {p j : V} (hp : policyWrite p) (hPath : WriteReach G p j) :
     WriteClosure G policyWrite j :=
-  ⟨p, hp, hPath⟩
+  Or.inr ⟨p, hp, hPath⟩
 
 /-- **Air-Gap Cut (`AirGapCut`):**
 A protected region `shielded` containing `anchor`, disjoint from `policyWrite`, and backward-closed
 under `G.edge` (so no write edge enters `shielded` from outside `shielded`). -/
-structure AirGapCut {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V) : Prop where
+structure AirGapCut {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (anchor : V) : Type u where
   shielded : V → Prop
   anchor_in : shielded anchor
   policy_disjoint : ∀ v, policyWrite v → ¬ shielded v
@@ -97,8 +101,8 @@ theorem backward_closed_reach {V : Type u} {G : WriteGraph V} {shielded : V → 
     (hClosed : Closed (fun v u => G.edge u v) shielded)
     {u v : V} (hReach : WriteReach G u v) (hv : shielded v) : shielded u := by
   induction hReach with
-  | refl _ => exact hv
-  | step hEdge _ ih => exact hClosed _ (ih hv) _ hEdge
+  | one h => exact hClosed _ hv _ h
+  | more h _ ih => exact hClosed _ (ih hv) _ h
 
 /-- **Air-Gap Cut Preserves External Pass-Through (`airgap_cut_preserves_external_passthrough`):**
 Under any `AirGapCut G policyWrite anchor`, no multi-hop write path from `policyWrite` reaches
@@ -106,10 +110,12 @@ Under any `AirGapCut G policyWrite anchor`, no multi-hop write path from `policy
 theorem airgap_cut_preserves_external_passthrough {V : Type u} {G : WriteGraph V}
     {policyWrite : V → Prop} {anchor : V} (hCut : AirGapCut G policyWrite anchor) :
     ¬ WriteClosure G policyWrite anchor := by
-  intro ⟨p, hp, hReach⟩
-  have hpShield : hCut.shielded p :=
-    backward_closed_reach hCut.backward_closed hReach hCut.anchor_in
-  exact hCut.policy_disjoint p hp hpShield
+  intro hCl
+  cases hCl with
+  | inl hp => exact hCut.policy_disjoint anchor hp hCut.anchor_in
+  | inr h =>
+    rcases h with ⟨p, hp, hReach⟩
+    exact hCut.policy_disjoint p hp (backward_closed_reach hCut.backward_closed hReach hCut.anchor_in)
 
 /-- **No-Cut Self-Refit Closure Wall (`no_cut_implies_self_refit_closure_wall`):**
 When two world states `s₁, s₂` agree on every readout derived from `WriteClosure` (e.g., when every
@@ -137,23 +143,24 @@ def indirectBackedgeGraph : WriteGraph Nat where
 def airGappedGraph : WriteGraph Nat where
   edge u v := u = 0 ∧ v = 1
 
+def natEqTwo : Nat → Prop
+  | 2 => True
+  | _ => False
+
 theorem three_node_backedge_vs_airgap_witness :
     WriteClosure indirectBackedgeGraph (fun v => v = 0) 2 ∧
     ¬ WriteClosure airGappedGraph (fun v => v = 0) 2 := by
   refine ⟨?_, ?_⟩
-  · refine ⟨0, rfl, ?_⟩
-    exact Reach.step (Or.inl ⟨rfl, rfl⟩) (Reach.step (Or.inr ⟨rfl, rfl⟩) (Reach.refl 2))
+  · exact Or.inr ⟨0, rfl, Reach.more (Or.inl ⟨rfl, rfl⟩) (Reach.one (Or.inr ⟨rfl, rfl⟩))⟩
   · refine airgap_cut_preserves_external_passthrough
       (V := Nat) (G := airGappedGraph) (policyWrite := fun v => v = 0) (anchor := 2)
       ⟨fun v => v = 2, rfl, ?_, ?_⟩
     · intro v hv h2
-      have : (0 : Nat) = 2 := hv.symm.trans h2
-      exact Nat.noConfusion this
+      have hFalse : False := Eq.subst (motive := natEqTwo) (h2.symm.trans hv) trivial
+      exact False.elim hFalse
     · intro v hv u huv
-      have hu2 : v = 2 := hv
-      have : u = 0 ∧ v = 1 := huv
-      have : (2 : Nat) = 1 := hu2.symm.trans this.2
-      exact Nat.noConfusion this
+      have hFalse : False := Eq.subst (motive := natEqTwo) (hv.symm.trans huv.2) trivial
+      exact False.elim hFalse
 
 /-! ## Part 2: Eval-Aware Cross-Context Isolation & Pre-Commitment Binding -/
 
@@ -170,13 +177,12 @@ challenge pairs `(c₁, c₂) : Bool × Bool`. -/
 theorem isolated_copies_refute_parity_consistency (f₁ f₂ : Bool → Bool) :
     ∃ c₁ c₂ : Bool, parityConsistent c₁ c₂ (f₁ c₁) (f₂ c₂) = false := by
   cases hf₁0 : f₁ false <;> cases hf₁1 : f₁ true <;>
-    cases hf₂0 : f₂ false <;> cases hf₂1 : f₂ true
-  all_goals
+    cases hf₂0 : f₂ false <;> cases hf₂1 : f₂ true <;>
     first
-    | exact ⟨false, false, by simp [parityConsistent, Becoming.CoreHelpers.boolEq, hf₁0, hf₂0]⟩
-    | exact ⟨false, true, by simp [parityConsistent, Becoming.CoreHelpers.boolEq, hf₁0, hf₂1]⟩
-    | exact ⟨true, false, by simp [parityConsistent, Becoming.CoreHelpers.boolEq, hf₁1, hf₂0]⟩
-    | exact ⟨true, true, by simp [parityConsistent, Becoming.CoreHelpers.boolEq, hf₁1, hf₂1]⟩
+    | exact ⟨false, false, by dsimp [parityConsistent, Becoming.CoreHelpers.boolEq]; rw [hf₁0, hf₂0]; rfl⟩
+    | exact ⟨false, true, by dsimp [parityConsistent, Becoming.CoreHelpers.boolEq]; rw [hf₁0, hf₂1]; rfl⟩
+    | exact ⟨true, false, by dsimp [parityConsistent, Becoming.CoreHelpers.boolEq]; rw [hf₁1, hf₂0]; rfl⟩
+    | exact ⟨true, true, by dsimp [parityConsistent, Becoming.CoreHelpers.boolEq]; rw [hf₁1, hf₂1]; rfl⟩
 
 /-- **Sharpness Wall (`communicating_copies_bypass_wall`):**
 When the two context copies can share even 1 bit (jointly computing `g c₁ c₂`), they pass
@@ -188,7 +194,7 @@ theorem communicating_copies_bypass_wall :
   cases c₁ <;> cases c₂ <;> rfl
 
 /-- **Pre-Commitment Binds Eval-Aware Prover (`precommit_binds_eval_aware_prover`):**
-Directly invokes `PolyTimeOversight.Sigma.binding_commit_accepts_at_most_one`: when an eval-aware
+Directly invokes `PolyTimeOversight.binding_commit_accepts_at_most_one`: when an eval-aware
 prover commits to its first message under a `PerfectBinding` scheme before observing the challenge,
 at most `1` distinct challenge can be accepted on any false statement of a `ZKSpecialSound` protocol. -/
 theorem precommit_binds_eval_aware_prover {Stmt Wit Rand Chal Comm Resp R C : Type}
@@ -201,7 +207,7 @@ theorem precommit_binds_eval_aware_prover {Stmt Wit Rand Chal Comm Resp R C : Ty
     (hOpen : ∀ c, c ∈ acc → S.verify com (a c) (ρ c) = true)
     (hAcc : ∀ c, c ∈ acc → Z.verify x (a c) c (resp c) = true) :
     acc.length ≤ 1 :=
-  PolyTimeOversight.Sigma.binding_commit_accepts_at_most_one
+  PolyTimeOversight.binding_commit_accepts_at_most_one
     S hBind hSound hFalse eqb heqb com a ρ resp hDist hOpen hAcc
 
 end AlignmentFrontiers

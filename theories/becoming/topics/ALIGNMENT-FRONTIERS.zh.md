@@ -3,7 +3,7 @@
 [对齐基石](../ALIGNMENT-FOUNDATION.zh.md) · [形式内核](../KERNEL.zh.md) · [检验总账](../../../TESTS.md) · [English](ALIGNMENT-FRONTIERS.md) · **中文**
 
 *看板条目 `AF1` · 2026 年 12 月 6 日（`Seeing the Way / 见道`：`理 ⊢ · 用 ▷ · 验 ⊭ · 独 ⊭`）。*
-*当前校验状态：Phase 1 静态扫描 / 反漂移门禁 / 精确有理数实验已就绪（`EXACT_LEAN=0`）；Phase 2 单线程 `-j 1` Lean 编译按机器负载纪律排在 `@lean-subtractor` 与 `CS2` 之后。*
+*校验状态：**Phase 2 Lean `v4.30.0-rc2` 内核已验证通过**（[`alignment-frontiers-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json)：`5` 模块 + `HeadlineContracts` 共 `51` 条自作者定理、`25` 个定义、`5` 个类型；`WriteGraphAndCausalCommit` `L1` 严格零公理 `[]`；`L2`/根模块仅用标准 Mathlib 三公理；`21/21` 篡改与语义壁垒全部通过；反漂移门禁 `2, 3a, 3b, 3c, 4` 零违规；精确有理数实验 `5/5` 通过）。*
 
 ---
 

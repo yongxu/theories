@@ -135,7 +135,7 @@ theorem timeVarying_survVec_drift_shifted {S Mode : Type*} [Fintype S]
           (∑ s', K t₀ a s s' *
             (timeVaryingSurvVec K (t₀ + k + 1) w s' - SurvivalDistinguishability.survVec (K t₀) w s')) := by
         simp only [timeVaryingSurvVec, SurvivalDistinguishability.survVec]
-        rw [← Finset.sum_add_distrib]
+        rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun s' _ => ?_
         ring
       have hTerm1 :
@@ -240,7 +240,7 @@ theorem online_mode_distinguishable_of_gap_gt_drift {S Mode : Type*} [Fintype S]
           abs_add_le _ _
       _ = |timeVaryingSurvVec K t₀ w x - SurvivalDistinguishability.survVec (K t₀) w x| +
             |timeVaryingSurvVec K t₀ w y - SurvivalDistinguishability.survVec (K t₀) w y| := by
-          simp
+          rw [abs_mul, abs_neg, abs_one, mul_one]
   linarith
 
 /-- Concrete 2-state drifting operator family witnessing `Arm C` online mode-switch collapse:
@@ -256,17 +256,17 @@ theorem armCDriftKernel_substochastic : SubstochasticRows armCDriftKernel := by
   intro t _ s
   rcases t with _ | t <;> cases s <;> constructor
   · intro s'; cases s' <;> norm_num [armCDriftKernel]
-  · simp [armCDriftKernel, Fintype.sum_bool]; norm_num
+  · simp [armCDriftKernel]; norm_num
   · intro s'; cases s' <;> norm_num [armCDriftKernel]
-  · simp [armCDriftKernel, Fintype.sum_bool]
+  · simp [armCDriftKernel]
   · intro s'; cases s' <;> norm_num [armCDriftKernel]
-  · simp [armCDriftKernel, Fintype.sum_bool]
+  · simp [armCDriftKernel]
   · intro s'; cases s' <;> norm_num [armCDriftKernel]
-  · simp [armCDriftKernel, Fintype.sum_bool]; norm_num
+  · simp [armCDriftKernel]; norm_num
 
 theorem armCDriftKernel_stepDrift : StepDriftBounded armCDriftKernel (3 / 2) := by
   intro t _ s
-  rcases t with _ | t <;> cases s <;> simp [armCDriftKernel, Fintype.sum_bool] <;> norm_num
+  rcases t with _ | t <;> cases s <;> simp [armCDriftKernel] <;> norm_num
 
 /-- **Online Drift Blinds Mode-Switch Monitor Wall (`online_drift_blinds_mode_switch_wall`):**
 Exhibits a concrete substochastic `StepDriftBounded (3/2)` family where frozen survival separates
@@ -280,18 +280,16 @@ theorem online_drift_blinds_mode_switch_wall :
       timeVaryingSurvVec armCDriftKernel 0 [(), ()] true := by
   refine ⟨armCDriftKernel_substochastic, armCDriftKernel_stepDrift, ?_, ?_⟩
   · have hf : SurvivalDistinguishability.survVec (armCDriftKernel 0) [(), ()] false = 1 / 4 := by
-      simp [SurvivalDistinguishability.survVec, armCDriftKernel, Fintype.sum_bool]
+      simp [SurvivalDistinguishability.survVec, armCDriftKernel]
       norm_num
     have ht : SurvivalDistinguishability.survVec (armCDriftKernel 0) [(), ()] true = 1 := by
-      simp [SurvivalDistinguishability.survVec, armCDriftKernel, Fintype.sum_bool]
+      simp [SurvivalDistinguishability.survVec, armCDriftKernel]
     rw [hf, ht]
     norm_num
   · have hf : timeVaryingSurvVec armCDriftKernel 0 [(), ()] false = 1 / 2 := by
-      simp [timeVaryingSurvVec, armCDriftKernel, Fintype.sum_bool]
-      norm_num
+      simp [timeVaryingSurvVec, armCDriftKernel]
     have ht : timeVaryingSurvVec armCDriftKernel 0 [(), ()] true = 1 / 2 := by
-      simp [timeVaryingSurvVec, armCDriftKernel, Fintype.sum_bool]
-      norm_num
+      simp [timeVaryingSurvVec, armCDriftKernel]
     rw [hf, ht]
 
 /-! ## Part 2: Change-Point Mixture Ville Supermartingale -/
@@ -386,7 +384,7 @@ theorem delayedProcess_isNonnegSupermartingale {Obs : Type*} [Fintype Obs]
   · unfold delayedProcess
     split_ifs
     · exact le_rfl
-    · exact hInit
+    · simpa using hInit
 
 /-- Weighted mixture of a finite family of onset processes `M_fam`. -/
 def mixtureProcess {Obs : Type*} (N : ℕ) (w : ℕ → ℝ) (M_fam : ℕ → List Obs → ℝ)

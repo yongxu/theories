@@ -26,6 +26,7 @@ WALLS = {
     "eval_aware_sandbagging_bypass": (
         """acceptProb (diracDist false) id = (1 : ℝ)""",
         """intro h
+  unfold BadClaim at h
   have hw := eval_aware_sandbagging_sharp_wall
   dsimp only at hw
   linarith [hw.2.2, h]""",
@@ -56,11 +57,12 @@ WALLS = {
     "tiered_audit_zero_bypass": (
         """zeroAuditBurden paretoConeWitness ≤ paretoConeWitness.reserve""",
         """intro hle
+  unfold BadClaim at hle
   have h := paretoConeWitness_separates.2.1
   linarith""",
         """unfold BadClaim zeroAuditBurden paretoConeWitness
   norm_num""",
-        r"linarith failed",
+        r"unsolved goals",
     ),
     "airgap_backedge_bypass": (
         """¬ WriteClosure indirectBackedgeGraph (fun v => v = 0) 2""",

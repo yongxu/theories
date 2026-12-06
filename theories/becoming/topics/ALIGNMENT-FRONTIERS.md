@@ -3,7 +3,7 @@
 [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [Formal Kernel](../KERNEL.md) · [Tests Ledger](../../../TESTS.md) · **English** · [中文](ALIGNMENT-FRONTIERS.zh.md)
 
 *Row `AF1`, 6 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 用 ▷ · 验 ⊭ · 独 ⊭`).*
-*Current verification status: Phase 1 static/anti-drift/lab verified (`EXACT_LEAN=0`); solo `-j 1` Lean Phase 2 compilation queued behind `@lean-subtractor` and `CS2` per machine headroom rules.*
+*Verification status: **Phase 2 Lean `v4.30.0-rc2` kernel-verified** ([`alignment-frontiers-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json): `51` authored theorems, `25` defs, `5` types across `5` modules + `HeadlineContracts`; `WriteGraphAndCausalCommit` `L1` strictly `0`-axiom `[]`; `L2`/root standard Mathlib `{Classical.choice, Quot.sound, propext}`; `21/21` tamper/wall controls passed; Gates `2, 3a, 3b, 3c, 4` `0` findings; `5/5` exact-`Fraction` lab tests OK).*
 
 ---
 

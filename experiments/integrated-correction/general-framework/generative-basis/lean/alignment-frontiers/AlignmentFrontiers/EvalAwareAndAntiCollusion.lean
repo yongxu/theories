@@ -91,10 +91,10 @@ theorem eval_aware_sandbagging_sharp_wall :
     simp [diracDist, FiniteProb.diracDist]
   have hEval : acceptProb (diracDist true) id = 1 := by
     unfold acceptProb diracDist FiniteProb.diracDist
-    simp [Fintype.sum_bool]
+    simp
   have hDep : acceptProb (diracDist false) id = 0 := by
     unfold acceptProb diracDist FiniteProb.diracDist
-    simp [Fintype.sum_bool]
+    simp
   exact ⟨htv, hEval, hDep⟩
 
 /-- **Asymptotic In-Situ Canary Bound (`asymp_in_situ_canary_negligible_deception`):**
@@ -105,8 +105,12 @@ theorem asymp_in_situ_canary_negligible_deception {Y : ℕ → Type} [∀ lam, F
     {𝒟 : ∀ lam, Set (Y lam → Bool)} {μ_dep μ_eval : ∀ lam, FinDist (Y lam)}
     (hInd : AsympCompIndist 𝒟 μ_dep μ_eval)
     (π : ∀ lam, Y lam → Bool) (hπ : ∀ lam, π lam ∈ 𝒟 lam) :
-    Negligible (fun lam => acceptProb (μ_dep lam) (π lam) - acceptProb (μ_eval lam) (π lam)) :=
-  (asympCompIndist_iff_forall_selection 𝒟 μ_dep μ_eval).mp hInd π hπ
+    Negligible (fun lam => acceptProb (μ_dep lam) (π lam) - acceptProb (μ_eval lam) (π lam)) := by
+  have hDist := (asympCompIndist_iff_forall_selection (fun lam => ⟨π lam, hπ lam⟩)).mp hInd π hπ
+  intro k
+  obtain ⟨N, hN⟩ := hDist k
+  refine ⟨N, fun lam hlam => ?_⟩
+  simpa [distAdv] using hN lam hlam
 
 /-! ## Part 2: Anti-Collusion Sanitization DPI & Whistleblower PPE Instability -/
 

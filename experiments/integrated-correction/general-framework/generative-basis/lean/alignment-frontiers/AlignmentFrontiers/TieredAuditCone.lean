@@ -98,7 +98,7 @@ theorem tiered_audit_pareto_cone_separation (A : AuditRegimeSpec)
 /-- Concrete inhabited witness of the Pareto separation:
 `floor = 1, reserve = 4, pLow = 3/4, drawFast = 1/2, drawSync = 4, lossFastHigh = 3, lossTiered = 1/2`
 gives `tieredAuditBurden = 23 / 8 ≤ 4`, `zeroAuditBurden = 9 / 2 > 4`, `fullSyncBurden = 11 / 2 > 4`. -/
-def paretoConeWitness : AuditRegimeSpec where
+noncomputable def paretoConeWitness : AuditRegimeSpec where
   floor := 1
   reserve := 4
   pLow := 3 / 4
