@@ -9,6 +9,7 @@ import ast
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,107 @@ from daoli.trajectory_audit import builtin_trajectory_demos
 
 _REPO_ROOT: Path = Path(__file__).resolve().parents[3]
 _TOOLS_DAOLI: Path = _REPO_ROOT / "tools" / "daoli.py"
+_CGG_WASM_REL_CANDIDATES: tuple[Path, ...] = (
+    Path("daoli-wasm") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_cgg_wasm.wasm",
+    Path("daoli-wasm") / "cgg" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_cgg_wasm.wasm",
+    Path("daoli-wasm") / "web" / "dist" / "daoli_cgg_wasm.wasm",
+)
+
+
+def _probe_wave1_cgg_wasm(wasm_path: Path) -> bool:
+    from daoli import wasm_client
+
+    if not wasm_path.is_file():
+        return False
+    probe_payload = wasm_client.encode_json_no_floats({
+        "schema_version": bus.CGG_OP14_SCHEMA_VERSION,
+        "stratum": "S1",
+        "theorem_targets": ["thm_unfolding_step"],
+        "loci": [{"id": "probe"}],
+        "support_flows": [
+            {"locus": "probe", "reserve_before": "1/1", "supply": "0/1", "draw": "0/1", "floor": "0/1"}
+        ],
+        "unfolding_step": {
+            "verb": "probe",
+            "preconditions_hold": True,
+            "expected_step_admissible": True,
+        },
+        "trajectory": {
+            "nodes": ["q0"],
+            "initial": "q0",
+            "transitions": [],
+            "viable_nodes": ["q0"],
+            "captured_basin": [],
+        },
+        "target_branch": "open_future",
+    })
+    try:
+        res = wasm_client.invoke_wasm_path(
+            wasm_path,
+            14,
+            probe_payload,
+            repo_root=_REPO_ROOT,
+            parse_float_as_fraction=True,
+        )
+    except (OSError, RuntimeError, ValueError, TypeError):
+        return False
+    indep = res.get("independent_goal_sha256")
+    return (
+        res.get("status") == "FINITE_MODEL_PROPERTY_PROVED"
+        and res.get("kernel_verified") is True
+        and isinstance(indep, str)
+        and len(indep) == 64
+        and indep == res.get("goal_sha256")
+    )
+
+
+def _discover_wave1_cgg_wasm() -> Path | None:
+    candidates: list[Path] = []
+    env_dir = os.environ.get("DAOLI_WASM_DIR", "").strip()
+    if env_dir:
+        candidates.append(Path(env_dir) / "daoli_cgg_wasm.wasm")
+    for rel in _CGG_WASM_REL_CANDIDATES:
+        candidates.append(_REPO_ROOT / rel)
+
+    seen: set[Path] = set()
+    for cand in candidates:
+        resolved = cand.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if _probe_wave1_cgg_wasm(resolved):
+            return resolved
+
+    try:
+        proc = subprocess.run(
+            ["git", "worktree", "list", "--porcelain"],
+            cwd=str(_REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+
+    wt_candidates: list[Path] = []
+    for line in proc.stdout.splitlines():
+        if line.startswith("worktree "):
+            wt_root = Path(line.split(" ", 1)[1].strip())
+            for rel in _CGG_WASM_REL_CANDIDATES:
+                p = wt_root / rel
+                if p.is_file():
+                    wt_candidates.append(p)
+    wt_candidates.sort(key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    for cand in wt_candidates:
+        resolved = cand.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if _probe_wave1_cgg_wasm(resolved):
+            return resolved
+    return None
 
 
 def _forbid_json_float(token: str) -> Any:
@@ -497,6 +599,288 @@ class TestGuardCliAndWasmHook(unittest.TestCase):
                 rc_fw2 = daoli_main(["guard", str(p_bad_fw2), "--json"])
             self.assertEqual(rc_fw2, 2)
             self.assertIn("Firewall 2", buf_err.getvalue())
+
+
+class TestOp14BridgeAndKernelVerifier(unittest.TestCase):
+    """Test Op 14 forwarding (support_flows, step_relation/fiber_map, target_branch) & verify_envelope_in_kernel."""
+
+    def test_build_op14_payload_forwards_support_flows_step_relation_and_target_branch(self) -> None:
+        state = {
+            "loci": [{"id": "soil"}, {"id": "water"}, {"id": "unrelated"}],
+            "couplings": [
+                {
+                    "observer": "obs",
+                    "observed": "soil",
+                    "fiber_map": {"s0": "o_same", "s1": "o_same", "s2": "o_diff"},
+                    "disturbance": [],
+                }
+            ],
+            "step_relation": [["s0", "s0"], ["s1", "s2"], ["s2", "s2"]],
+            "support_flows": [
+                {
+                    "locus": "soil",
+                    "reserve_before": "3/2",
+                    "supply": "1/3",
+                    "draw": "5/6",
+                    "floor": 1,
+                },
+                {
+                    "locus": "water",
+                    "reserve_before": 2,
+                    "supply": Fraction(1, 2),
+                    "draw": "3/2",
+                    "floor": "1/2",
+                },
+            ],
+            "missing_observations": [],
+        }
+        payload = bus.build_op14_payload(
+            stratum="S1",
+            unfolding_state=state,
+            verb="step_soil",
+            preconditions_hold=True,
+            mutated_loci=["soil"],
+            observed_locus="unrelated",
+            captured=False,
+            target_branch="open_future",
+        )
+        _assert_no_float_instances(self, payload)
+        self.assertEqual(payload["target_branch"], "open_future")
+        self.assertEqual(
+            payload["support_flows"],
+            [
+                {
+                    "locus": "soil",
+                    "reserve_before": "3/2",
+                    "supply": "1/3",
+                    "draw": "5/6",
+                    "floor": "1/1",
+                },
+                {
+                    "locus": "water",
+                    "reserve_before": "2/1",
+                    "supply": "1/2",
+                    "draw": "3/2",
+                    "floor": "1/2",
+                },
+            ],
+        )
+        self.assertEqual(
+            payload["couplings"][0]["fiber_map"],
+            [["s0", "o_same"], ["s1", "o_same"], ["s2", "o_diff"]],
+        )
+        self.assertEqual(
+            payload["step_relation"],
+            [["s0", "s0"], ["s1", "s2"], ["s2", "s2"]],
+        )
+
+        # Reject invalid target_branch and negative support_flow values
+        with self.assertRaises(ValueError):
+            bus.build_op14_payload(
+                stratum="S1",
+                unfolding_state=state,
+                target_branch="bogus_branch",
+            )
+        bad_flow_state = dict(
+            state,
+            support_flows=[
+                {"locus": "soil", "reserve_before": "-1/2", "supply": 0, "draw": 0, "floor": 0}
+            ],
+        )
+        with self.assertRaises(ValueError):
+            bus.build_op14_payload(stratum="S1", unfolding_state=bad_flow_state)
+
+    def test_reserve_metrics_derivation_for_diagnostics_and_real_trajectories(self) -> None:
+        # Diagnostics report with reserve witness metrics derives bounded support_flows.
+        rep = diag.DiagnosticReport(
+            name="diag_reserve_check",
+            verdict=diag.Verdict.GUARDED,
+            summary="reserve headroom verified in finite window",
+            rule2_boundary="Finite window reserve check never certifies eternal reserve safety.",
+            checks=[
+                diag.CheckItem(
+                    label="substrate_reserve",
+                    verdict=diag.Verdict.GUARDED,
+                    detail="reserve stays above floor",
+                    witness={
+                        "initial_reserve": Fraction(10, 1),
+                        "renewal_per_step": Fraction(2, 1),
+                        "draw_per_step": Fraction(3, 1),
+                        "critical_threshold": Fraction(4, 1),
+                    },
+                )
+            ],
+        )
+        diag_env = diag.to_observation_envelope(rep)
+        self.assertTrue(diag_env.op14_payload.get("support_flows"))
+        self.assertEqual(diag_env.op14_payload["target_branch"], "open_future")
+        fl = diag_env.op14_payload["support_flows"][0]
+        self.assertEqual(fl["reserve_before"], "10/1")
+        self.assertEqual(fl["supply"], "2/1")
+        self.assertEqual(fl["draw"], "3/1")
+        self.assertEqual(fl["floor"], "4/1")
+        _assert_no_float_instances(self, diag_env.to_dict())
+
+        # Real trajectories B5 quantized flow with huge denominator is cleanly bounded <= 256.
+        b5_env = rtraj.to_observation_envelope(rtraj.build_real_audit(n_seeds=1))
+        b5_flows = b5_env.op14_payload.get("support_flows", [])
+        self.assertTrue(b5_flows)
+        self.assertEqual(b5_env.op14_payload["target_branch"], "capture")
+        for f in b5_flows:
+            for k in ("reserve_before", "supply", "draw", "floor"):
+                frac = bus.to_exact_fraction(f[k])
+                self.assertGreaterEqual(frac, Fraction(0, 1))
+                self.assertLessEqual(frac.denominator, bus.MAX_OP14_SUPPORT_FLOW_DEN)
+                self.assertLessEqual(frac.numerator, bus.MAX_OP14_SUPPORT_FLOW_NAT)
+
+    def test_verify_envelope_in_kernel_validation_guards(self) -> None:
+        env = proposal.to_observation_envelope(
+            builtin_example_specs()["proposal_guarded_open_alignment"]
+        )
+        # Missing WASM dir returns graceful WASM_UNAVAILABLE with FW1 preserved.
+        with tempfile.TemporaryDirectory() as missing_root:
+            unavail = bus.verify_envelope_in_kernel(env, repo_root=Path(missing_root))
+        self.assertEqual(unavail["status"], "WASM_UNAVAILABLE")
+        self.assertFalse(unavail["kernel_verified"])
+        self.assertEqual(unavail["overall_certification"], bus.OVERALL_CERTIFICATION)
+
+        good_sha = "a" * 64
+        bad_sha = "b" * 64
+        # Tampered independent_goal_sha256 != goal_sha256 MUST raise ValueError.
+        tampered_sha_resp = {
+            "ok": True,
+            "status": "FINITE_MODEL_PROPERTY_PROVED",
+            "kernel_verified": True,
+            "overall_certification": bus.OVERALL_CERTIFICATION,
+            "independent_goal_sha256": good_sha,
+            "goal_sha256": bad_sha,
+            "theorems": [
+                {
+                    "name": "thm_unfolding_step",
+                    "independent_goal_sha256": good_sha,
+                    "goal_sha256": good_sha,
+                }
+            ],
+        }
+        with mock.patch("daoli.wasm_client.invoke_module", return_value=tampered_sha_resp):
+            with self.assertRaises(ValueError):
+                bus.verify_envelope_in_kernel(env, repo_root=_REPO_ROOT)
+
+        # Forged FW1 overall_certification MUST raise ValueError.
+        forged_fw1_resp = dict(
+            tampered_sha_resp,
+            goal_sha256=good_sha,
+            overall_certification="CERTIFIED_ETERNAL",
+        )
+        with mock.patch("daoli.wasm_client.invoke_module", return_value=forged_fw1_resp):
+            with self.assertRaises(ValueError):
+                bus.verify_envelope_in_kernel(env, repo_root=_REPO_ROOT)
+
+        # S3 response attempting to smuggle lean_anchors or kernel_verified MUST raise ValueError.
+        s3_env = colearning.to_observation_envelope(
+            colearning.get_colearning_preset("guarded_colearning_studio")
+        )
+        forged_s3_resp = {
+            "ok": False,
+            "status": "NORMATIVE_OFFER_UNANCHORED",
+            "kernel_verified": False,
+            "overall_certification": bus.OVERALL_CERTIFICATION,
+            "lean_anchors": ["Becoming.Kernel.Modal"],
+        }
+        with mock.patch("daoli.wasm_client.invoke_module", return_value=forged_s3_resp):
+            with self.assertRaises(ValueError):
+                bus.verify_envelope_in_kernel(s3_env, repo_root=_REPO_ROOT)
+
+    def test_verify_envelope_in_kernel_live_op14_smoke(self) -> None:
+        wasm_path = _discover_wave1_cgg_wasm()
+        self.assertIsNotNone(
+            wasm_path,
+            "Wave 1 daoli_cgg_wasm.wasm with independent_goal_sha256 not found",
+        )
+        # 1. Passing proposal (S1): FlowBudgetHolds + OpenFutureWitness
+        guarded_env = proposal.to_observation_envelope(
+            builtin_example_specs()["proposal_guarded_open_alignment"]
+        )
+        res_ok = bus.verify_envelope_in_kernel(guarded_env, wasm_path=wasm_path, export_lean=True)
+        self.assertTrue(res_ok["ok"], res_ok)
+        self.assertEqual(res_ok["status"], "FINITE_MODEL_PROPERTY_PROVED")
+        self.assertTrue(res_ok["kernel_verified"])
+        self.assertTrue(res_ok["goal_sha256_verified"])
+        self.assertEqual(res_ok["independent_goal_sha256"], res_ok["goal_sha256"])
+        self.assertEqual(res_ok["overall_certification"], bus.OVERALL_CERTIFICATION)
+        self.assertIn("FlowBudgetHolds", res_ok["op14_result"].get("lean4", ""))
+        self.assertIn("OpenFutureWitness", res_ok["op14_result"].get("lean4", ""))
+        _assert_no_float_instances(self, res_ok)
+
+        # 2. Depleted support_flows with expected_step_admissible=True -> E-CGG-SUPPORT-FLOW-DEPLETED
+        dep_state = {
+            "loci": [{"id": "soil"}],
+            "couplings": [],
+            "step_relation": [],
+            "support_flows": [
+                {
+                    "locus": "soil",
+                    "reserve_before": "1/2",
+                    "supply": "1/3",
+                    "draw": "2/3",
+                    "floor": "1/2",
+                }
+            ],
+            "missing_observations": [],
+        }
+        dep_env = bus.UnfoldingObservationEnvelope(
+            schema=bus.SCHEMA_VERSION,
+            source_module="diagnostics",
+            stratum="S1",
+            verdict="OBSTRUCTED",
+            overall_certification=bus.OVERALL_CERTIFICATION,
+            unfolding_state=dep_state,
+            op14_payload=bus.build_op14_payload(
+                stratum="S1",
+                unfolding_state=dep_state,
+                verb="overdraw",
+                preconditions_hold=True,
+                expected_step_admissible=True,
+                captured=True,
+            ),
+            exact_rat_metrics={"reserve_before": "1/2"},
+            lean_anchors=[],
+            diagnostics={"summary": "depleted reserve test"},
+        )
+        res_dep = bus.verify_envelope_in_kernel(dep_env, wasm_path=wasm_path)
+        self.assertFalse(res_dep["ok"])
+        self.assertEqual(res_dep["status"], "KERNEL_REJECTED")
+        self.assertEqual(res_dep["op14_result"]["error_codes"], ["E-CGG-SUPPORT-FLOW-DEPLETED"])
+        self.assertEqual(
+            res_dep["op14_result"]["refutation_witness"]["branch"],
+            "support_flow_depleted",
+        )
+        self.assertTrue(res_dep["goal_sha256_verified"])
+
+        # 3. DynamicFiberSplit in observational_fidelity -> fiber_split_witness
+        fs_env = fidelity.to_observation_envelope(
+            fidelity.check_fiber_viability_split(
+                {"good": "macro_0", "bad": "macro_0"},
+                {"good": True, "bad": False},
+                ["good", "bad"],
+            )
+        )
+        res_fs = bus.verify_envelope_in_kernel(fs_env, wasm_path=wasm_path, export_lean=True)
+        self.assertTrue(res_fs["kernel_verified"], res_fs)
+        self.assertEqual(res_fs["op14_result"]["disturbance_branch"], "fiber_split_witness")
+        self.assertEqual(res_fs["op14_result"]["open_future_branch"], "post_fixed_capture")
+        self.assertIn("CGGExists.intro", res_fs["op14_result"].get("lean4", ""))
+        self.assertIn("CaptureWitness", res_fs["op14_result"].get("lean4", ""))
+
+        # 4. S3 colearning envelope remains unanchored (NORMATIVE_OFFER_UNANCHORED)
+        s3_env = colearning.to_observation_envelope(
+            colearning.get_colearning_preset("guarded_colearning_studio")
+        )
+        res_s3 = bus.verify_envelope_in_kernel(s3_env, wasm_path=wasm_path)
+        self.assertFalse(res_s3["ok"])
+        self.assertFalse(res_s3["kernel_verified"])
+        self.assertEqual(res_s3["status"], "NORMATIVE_OFFER_UNANCHORED")
+        self.assertEqual(res_s3["lean_anchors"], [])
 
 
 class TestAlignmentBusHygiene(unittest.TestCase):
