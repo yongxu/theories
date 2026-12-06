@@ -34,12 +34,18 @@ SCOPE = (
 )
 
 L1 = 'QuantumShallowAdvantage.ClassicalLightCone'
+L1_MODULES = (
+    'QuantumShallowAdvantage.ClassicalLightCone',
+    'QuantumShallowAdvantage.MerminPeresL1',
+)
 L1_FLAGS = ('-DgenInjectivity=false', '-DgenSizeOfSpec=false')
 EXPECTED = (
     'QuantumShallowAdvantage.ClassicalLightCone',
+    'QuantumShallowAdvantage.MerminPeresL1',
     'QuantumShallowAdvantage.GHZQuantumPrimitives',
     'QuantumShallowAdvantage.QNC0GridProtocol',
     'QuantumShallowAdvantage.RandomizedSeparation',
+    'QuantumShallowAdvantage.NoisyCSSMerminPeres',
     'QuantumShallowAdvantage',
 )
 STANDARD_AXIOMS = frozenset({'Classical.choice', 'Quot.sound', 'propext'})
@@ -110,10 +116,39 @@ HEADLINE_THEOREMS = (
     'QuantumShallowAdvantage.bgk_evaluative_non_entails',
     'QuantumShallowAdvantage.bgk_cannot_entail_target',
     'QuantumShallowAdvantage.bgk_separation_cannot_entail_p_ne_bqp',
+    'QuantumShallowAdvantage.mp_det_no_all_nine',
+    'QuantumShallowAdvantage.mp_det_win_count_le_eight',
+    'QuantumShallowAdvantage.mp_det_tight_eight',
+    'QuantumShallowAdvantage.mp_randomized_lhv_le_eight_ninths',
+    'QuantumShallowAdvantage.mp_quantum_win_prob_one',
+    'QuantumShallowAdvantage.mp_quantum_avg_win_prob_one',
+    'QuantumShallowAdvantage.rotatedSurface_css_commute',
+    'QuantumShallowAdvantage.rotatedSurface_rot90_checks_iff',
+    'QuantumShallowAdvantage.rotatedSurface_rot90_xLogical_equiv_zLogical',
+    'QuantumShallowAdvantage.rotatedSurface_zDistance_ge_d',
+    'QuantumShallowAdvantage.rotatedSurface_xDistance_ge_d',
+    'QuantumShallowAdvantage.rotatedSurface_decoder_recovers_below_half_distance',
+    'QuantumShallowAdvantage.rotatedSurface_x_decoder_recovers_below_half_distance',
+    'QuantumShallowAdvantage.bernoulli_tail_le_choose_pow',
+    'QuantumShallowAdvantage.singlePatchFailProb_le_choose_pow',
+    'QuantumShallowAdvantage.noisy_css_low_weight_prob_ge',
+    'QuantumShallowAdvantage.fourPatchLowWeightProb_le_decodedGameWinProb',
+    'QuantumShallowAdvantage.noisy_css_decoded_game_win_prob_ge',
+    'QuantumShallowAdvantage.noisy_css_d3_beats_eight_ninths_at_q0',
+    'QuantumShallowAdvantage.noisy_css_d3_d5_d7_monotone_at_q1',
+    'QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q0',
+    'QuantumShallowAdvantage.noisyCSSMPUnionFailBound_diverges_q1',
+    'QuantumShallowAdvantage.bgk2_code_capacity_prep_not_entails_full_rhg',
+    'QuantumShallowAdvantage.bgk2_noisy_separation_not_entails_p_ne_bqp',
+    'QuantumShallowAdvantage.bgk2_evaluative_non_entails',
+    'QuantumShallowAdvantage.bgk2_finite_noise_benchmark_prefix_wall',
+    'QuantumShallowAdvantage.bgk2_headline_noisy_css_separation',
 )
 MANDATORY_TAMPERS = frozenset('''
     ghz_local_3_of_4_wall nonisolated_depth1_cheat finite_grid_prefix_wall
     evaluative_independence qnc0_not_entails_p_ne_bqp
+    mp_local_8_of_9_wall bgk2_code_capacity_not_entails_rhg bgk2_not_entails_p_ne_bqp
+    bgk2_evaluative_non_entails
     lexical_injection forbidden_imports source_hygiene unused_variable_warning
     unreferenced_axiom_leak l1_axiom_leak unused_kernel_premise
     environment_attribute environment_extern environment_implemented_by
@@ -233,7 +268,7 @@ def scan_source(path, module_name=None):
     for imp in header:
         root = imp.split('.')[0]
         require(root not in FORBIDDEN_IMPORTS, f'forbidden import: {root}')
-        if module_name == L1:
+        if module_name in L1_MODULES:
             require(root != 'Mathlib', f'forbidden L1 Mathlib import: {imp}')
     return stripped
 
@@ -336,14 +371,14 @@ def audit_environment(build, context, modules, _extra):
         if parts[0] == 'I' and len(parts) == 3:
             _, mod, imp = parts
             require(imp.split('.')[0] not in FORBIDDEN_IMPORTS, f'forbidden import in {mod}: {imp}')
-            if mod == L1:
+            if mod in L1_MODULES:
                 require(imp.split('.')[0] != 'Mathlib', f'L1 forbids Mathlib import: {imp}')
             audited[mod]['header_imports'].append(imp)
         elif parts[0] == 'C' and len(parts) == 5:
             _, mod, cname, kind, ax_str = parts
             require(kind in ALLOWED_KINDS, f'forbidden constant kind: {cname} ({kind})')
             axs = [a for a in ax_str.split(',') if a]
-            if mod == L1:
+            if mod in L1_MODULES:
                 require(not axs, f'L1 requires zero axioms: {cname}: {axs}')
             else:
                 bad = [a for a in axs if a not in STANDARD_AXIOMS]
@@ -360,7 +395,7 @@ def audit_environment(build, context, modules, _extra):
     return audited
 
 
-def verify_contracts(build, context, path, expected):
+def parse_contracts_static(path, expected):
     code = scan_source(path)
     examples = re.split(r'^example\s*:\s*', code, flags=re.M)
     require(
@@ -376,6 +411,11 @@ def verify_contracts(build, context, path, expected):
         require(match is not None, 'expected a direct theorem reference in contract')
         names.append(match[1])
     require(sorted(names) == sorted(expected), f'headline contract coverage mismatch: {sorted(names)} vs {sorted(expected)}')
+    return names
+
+
+def verify_contracts(build, context, path, expected):
+    names = parse_contracts_static(path, expected)
     clean(lean(context, build, path))
     return names
 
@@ -416,7 +456,7 @@ def compile_and_audit(build, context):
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src_orig.read_bytes())
         olean = dst.with_suffix('.olean')
-        flags = L1_FLAGS if module == L1 else ()
+        flags = L1_FLAGS if module in L1_MODULES else ()
         clean(lean(context, build, *flags, '-o', olean, dst))
         meta[module] = {'sha256': digest(src_orig)}
     return audit_environment(build, context, meta, {})
@@ -437,8 +477,8 @@ def expected_source_paths():
 def build_receipt(audited, frozen, contracts, tampers_checked=False, tamper_results=None):
     thm_count = sum(len(v['expected_theorems']) for v in audited.values())
     def_count = sum(1 for v in audited.values() for d in v['authored'].values() if d['kind'] == 'def')
-    l1_ax = sorted({ax for d in audited[L1]['authored'].values() for ax in d['axioms']}
-                   | {ax for d in audited[L1]['other_constants'].values() for ax in d['axioms']})
+    l1_ax = sorted({ax for m in L1_MODULES for d in audited[m]['authored'].values() for ax in d['axioms']}
+                   | {ax for m in L1_MODULES for d in audited[m]['other_constants'].values() for ax in d['axioms']})
     receipt = {
         'schema_version': 3,
         'package': 'QuantumShallowAdvantage',
@@ -514,9 +554,40 @@ def run_check_only():
     print(json.dumps({'mode': 'check-only', 'status': 'passed', 'counts': saved['counts']}, indent=2))
 
 
+def run_scan_only(with_tampers=False):
+    frozen = frozen_evidence()
+    check_frozen(frozen)
+    sha = {}
+    for module in EXPECTED:
+        src = HERE / relative(module)
+        scan_source(src, module_name=module)
+        sha[module] = digest(src)
+    contracts = parse_contracts_static(CONTRACTS, HEADLINE_THEOREMS)
+    tamper_results = None
+    if with_tampers:
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import test_quantum_shallow_advantage_tampers as tamper_suite
+        tamper_results = tamper_suite.run_static_tests()
+    print(json.dumps({
+        'mode': 'scan-only',
+        'status': 'passed',
+        'modules': len(EXPECTED),
+        'l1_modules': list(L1_MODULES),
+        'headline_contracts': len(contracts),
+        'tampers_checked': bool(with_tampers),
+        'static_tamper_results': tamper_results,
+        'source_sha256': sha,
+    }, indent=2))
+
+
 def main():
+    scan_only = '--scan-only' in sys.argv[1:]
     check_only = '--check-only' in sys.argv[1:]
     with_tampers = '--with-tampers' in sys.argv[1:]
+    if scan_only:
+        run_scan_only(with_tampers=with_tampers)
+        return
     if check_only:
         run_check_only()
         return

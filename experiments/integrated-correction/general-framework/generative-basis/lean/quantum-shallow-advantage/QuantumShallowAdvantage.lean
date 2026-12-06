@@ -1,14 +1,17 @@
 import QuantumShallowAdvantage.ClassicalLightCone
+import QuantumShallowAdvantage.MerminPeresL1
 import QuantumShallowAdvantage.GHZQuantumPrimitives
 import QuantumShallowAdvantage.QNC0GridProtocol
 import QuantumShallowAdvantage.RandomizedSeparation
+import QuantumShallowAdvantage.NoisyCSSMerminPeres
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
 
 /-!
-# BGK1 Root Barrel: Unconditional `QNC^0` vs. `NC^0` Quantum Advantage (`QuantumShallowAdvantage`)
+# BGK1 & BGK2 Root Barrel: Unconditional & Noisy `QNC^0` Separation (`QuantumShallowAdvantage`)
 
-Integrates the four formal BGK1 submodules with Becoming's L0/L1 firewalls:
+Integrates the BGK1 submodules and the BGK2 noisy rotated-surface CSS Mermin-Peres extension
+with Becoming's L0/L1 firewalls:
 1. **Unconditional `QNC^0` vs. Randomized `NC^0` Master Theorem (`bgk_headline_separation`):**
    - Lower layer (`ClassicalLightCone`, `0` axioms): deterministic classical circuits of depth `d`,
      fan-in `K`, and unbounded fan-out win at most `3 * |Valid| + 27 * K^d * L^6`.
@@ -184,5 +187,24 @@ theorem bgk_separation_cannot_entail_p_ne_bqp :
   have hInd : Becoming.Kernel.Modal.ParamIndep (fun (s : BGKSystem) (_ : Bool) => BGKLaw s) :=
     fun _ _ _ h => h
   exact hInd.cannot_entail (v := true) bgkWitnessSystem_holds (v₀ := false) Bool.noConfusion
+
+/-- **BGK2 Master Separation Package (`bgk2_headline_noisy_css_separation`):**
+    Combines the randomized `8/9` Mermin-Peres LHV ceiling, exact noiseless 4-qubit
+    `{CNOT, H, Z-meas}` Born win `= 1`, odd-`d = 2t + 1` rotated-surface `[[d^2, 1, d]]`
+    decoded noisy CSS game win lower bound `>= 91/100 > 8/9` at `q0 = 1/40`,
+    and the explicit scope-label Firewalls against 3D RHG and `P != BQP`. -/
+theorem bgk2_headline_noisy_css_separation :
+    (∀ rng : RandomizedMPStrategy, mpRandomizedAvgWinProb rng ≤ (8 : ℝ) / 9) ∧
+    (∀ r c : MPIdx, mpQuantumQueryWinProb r c = 1) ∧
+    fourPatchLowWeightProb 3 1 ((1 : ℝ) / 40) ≥ (91 : ℝ) / 100 ∧
+    (∀ r c : MPIdx, (8 : ℝ) / 9 < fourPatchDecodedGameWinProb r c 1 ((1 : ℝ) / 40)) ∧
+    ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → w.provesFull3DRHGFaultTolerance = true) ∧
+    ¬ (∀ w : BGK2Witness, BGK2NoisyLaw w → w.establishesPNeBQP = true) :=
+  ⟨mp_randomized_lhv_le_eight_ninths,
+   mp_quantum_win_prob_one,
+   noisy_css_d3_beats_eight_ninths_at_q0.1,
+   noisy_css_d3_beats_eight_ninths_at_q0.2.1,
+   bgk2_code_capacity_prep_not_entails_full_rhg,
+   bgk2_noisy_separation_not_entails_p_ne_bqp⟩
 
 end QuantumShallowAdvantage
