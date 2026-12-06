@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "task": "EX1-PUB_Rule9_Tier1_Caller_Rewire_Plan",
-  "status": "fulfilled_zero_remaining_callers",
+  "status": "shells_retired",
   "slot_target": "Slot 7 (UFOLD1)",
   "execution_mode": "EXACT_LEAN=0_static_audit",
   "summary": {
@@ -32,6 +32,8 @@
       "canonical_import": "ObservationalChannels.ObservationalFidelity",
       "shell_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
       "canonical_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean",
+      "shell_retired_in_m5": true,
+      "shell_file_exists": false,
       "shell_declaration_count": 0,
       "canonical_namespaces_verified": [
         "ObservationalFidelity"
@@ -43,6 +45,8 @@
       "canonical_import": "ProbabilityCore.FiniteProbKrylov",
       "shell_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
       "canonical_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/FiniteProbKrylov.lean",
+      "shell_retired_in_m5": true,
+      "shell_file_exists": false,
       "shell_declaration_count": 0,
       "canonical_namespaces_verified": [
         "FiniteProb",
@@ -55,24 +59,7 @@
   "import_rewires": [],
   "patches": [],
   "secondary_references": {
-    "manifest_shells": [
-      {
-        "module": "FiniteProbKrylov",
-        "role": "compat-alias",
-        "layer": "L2-continuous",
-        "source": "finite-prob-krylov/FiniteProbKrylov.lean",
-        "receipt": "finite-prob-krylov/finite-prob-krylov-verification.json",
-        "checker": "finite-prob-krylov/check_finite_prob_krylov.py"
-      },
-      {
-        "module": "ObservationalFidelity",
-        "role": "compat-alias",
-        "layer": "L2-continuous",
-        "source": "observational-fidelity/ObservationalFidelity.lean",
-        "receipt": "observational-fidelity/observational-fidelity-verification.json",
-        "checker": "observational-fidelity/check_observational_fidelity.py"
-      }
-    ],
+    "manifest_shells": [],
     "checker_and_tamper_references": [
       {
         "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py",
@@ -84,31 +71,22 @@
         "note": "L2_ALLOWED_IMPORTS updated to canonical \"ProbabilityCore.FiniteProbKrylov\" (UFOLD1)"
       },
       {
-        "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
-        "needle": "observational-fidelity/ObservationalFidelity.lean",
-        "lines": [
-          70
-        ],
-        "action": "keep_during_rewire_update_on_shell_retire",
-        "note": "FROZEN list names shell path; keep during caller rewire, drop/update only on atomic M5 shell retirement"
-      },
-      {
         "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",
         "needle": "\"ObservationalFidelity\"",
         "lines": [
           98
         ],
         "action": "keep_denylist_entry",
-        "note": "L1_FORBIDDEN_IMPORTS already blocks both ObservationalFidelity and ObservationalChannels; keep both"
+        "note": "L1_FORBIDDEN_IMPORTS continues to block both ObservationalFidelity and ObservationalChannels (UFOLD1-4)"
       },
       {
         "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/test_probability_closure_tampers.py",
-        "needle": "AUDIT_IMPORT\\tObservationalFidelity",
+        "needle": "AUDIT_IMPORT\\tObservationalChannels.ObservationalFidelity",
         "lines": [
           143
         ],
-        "action": "rewire_or_keep_audit_tamper",
-        "note": "Update tamper fixture if shell is retired; until M5 retirement, keep/verify against ObservationalChannels.ObservationalFidelity"
+        "action": "rewired_audit_tamper_post_m5",
+        "note": "Mock audit import updated to canonical ObservationalChannels.ObservationalFidelity in M5"
       },
       {
         "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
@@ -117,7 +95,7 @@
           84
         ],
         "action": "keep_denylist_tamper",
-        "note": "L1 negative tamper test for forbidden L2 import; keep intact"
+        "note": "L1 negative tamper test for forbidden L2 import kept intact post-M5 (UFOLD1-4)"
       },
       {
         "repo_rel_path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/check_daoli_native.py",
@@ -173,7 +151,7 @@
     "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest tools.research.tests.test_anti_drift_gates tools.research.tests.test_lean_manifest_sync -v"
   ],
   "tempdir_simulation": {
-    "status": "skipped_already_fulfilled",
+    "status": "skipped_shells_retired_in_m5",
     "simulated_lean_files": 0,
     "rewired_import_lines": 0,
     "leftover_legacy_shell_imports": 0,

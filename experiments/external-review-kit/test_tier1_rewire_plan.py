@@ -20,7 +20,9 @@ PACKETS_DIR = REPO_ROOT / "drafts/2026-12-06-external-review-packets"
 class TestTier1RewireAndExternalPackets(unittest.TestCase):
     def test_exact_seven_caller_packages_rewired_zero_remaining(self) -> None:
         plan = trp.build_plan(REPO_ROOT, run_simulation=True)
-        self.assertEqual(plan["status"], "fulfilled_zero_remaining_callers")
+        self.assertEqual(plan["status"], "shells_retired")
+        self.assertTrue(all(sh["shell_retired_in_m5"] and not sh["shell_file_exists"] for sh in plan["shells"]))
+        self.assertEqual(plan["secondary_references"]["manifest_shells"], [])
         s = plan["summary"]
         self.assertEqual(s["compat_shells_targeted"], 2)
         self.assertEqual(s["remaining_caller_packages_count"], 0)
@@ -45,6 +47,7 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
         self.assertEqual(s["observational_fidelity_canonical_files"], 8)
         self.assertEqual(s["finite_prob_krylov_canonical_files"], 3)
         self.assertEqual(s["canonical_verified_files"], 11)
+        self.assertEqual(plan["tempdir_simulation"]["status"], "skipped_shells_retired_in_m5")
         self.assertEqual(plan["tempdir_simulation"]["leftover_legacy_shell_imports"], 0)
         self.assertTrue(plan["tempdir_simulation"]["simulated_checker_allowlist_updated"])
         self.assertTrue(plan["tempdir_simulation"]["repo_working_tree_untouched"])
@@ -60,15 +63,15 @@ class TestTier1RewireAndExternalPackets(unittest.TestCase):
             "endogenous-discovery/check_endogenous_discovery.py",
             '"ProbabilityCore.FiniteProbKrylov"',
         )
-        cc_key = (
+        pc_tamp_key = (
             "experiments/integrated-correction/general-framework/generative-basis/lean/"
-            "crypto-closure/check_crypto_closure.py",
-            "observational-fidelity/ObservationalFidelity.lean",
+            "probability-closure/test_probability_closure_tampers.py",
+            r"AUDIT_IMPORT\tObservationalChannels.ObservationalFidelity",
         )
         self.assertIn(ed_key, refs)
         self.assertEqual(refs[ed_key]["action"], "rewire_fulfilled")
-        self.assertIn(cc_key, refs)
-        self.assertEqual(refs[cc_key]["action"], "keep_during_rewire_update_on_shell_retire")
+        self.assertIn(pc_tamp_key, refs)
+        self.assertEqual(refs[pc_tamp_key]["action"], "rewired_audit_tamper_post_m5")
 
     def test_saved_json_matches_fresh_build_deterministically(self) -> None:
         json_path = REPO_ROOT / trp.DEFAULT_JSON_REL
