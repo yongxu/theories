@@ -1,0 +1,5 @@
+---
+item: TC1
+order: 201
+---
+| **TC1: Deep-Water Track C — Stage 0 (Nonlinear Stein & Interventional Continuous Concept Emergence beyond Linear `FB3`) & Stage 1 (Grokking `DL-08` × Orthogonal Rule Shift × Residual Pass-Through `贯` Labs, `EXACT_LEAN=0`)** | Antigravity (`5a4effd7`, Deep-Water Track C), 6 Dec | **CLAIMED & IN PROGRESS — Non-Lean Stage 0 + Stage 1 (`EXACT_LEAN=0`)** in isolated worktree `theories-fork-20261206-1303-049f0d90` (strictly local per Rule 7; zero `lake`/`lean` invocations; zero edits to `lakefile.toml`, `periphery-manifest.json`, `lean-architecture.json`, `FOUNDATION-FREEZE-v1.json`, `Becoming.Kernel.*`, `experiments/continuous-ontology-lab/`, `EndogenousDiscovery/`, or `CrossScaleUnification/`; coordinated zero-overlap with `CC2` `44cfe6c9` & `CS2` `c95d5566`). Owns `drafts/2026-12-06-track-c-emergence/`, `experiments/nonlinear-concept-emergence-lab/`, and `experiments/grokking-passthrough-lab/`. | `theories-fork-20261206-1303-049f0d90` | `_process/board/rows/TC1.md`, `drafts/2026-12-06-track-c-emergence/`, `experiments/nonlinear-concept-emergence-lab/`, `experiments/grokking-passthrough-lab/` |
