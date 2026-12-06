@@ -13,31 +13,34 @@ to arbitrary finite cyclic groups `ℤ/mℤ` (`m ≥ 2` additive modular residua
 ## What is proved
 1. `zero_holonomy_mod_iff_potential_witness` & `zero_holonomy_canonical_iff_potential_witness`:
    for any `m ≥ 2` (in fact `0 < m`), a cycle defect list `d :: ds` has zero cycle sum mod `m`
-   (`holonomyZ m (d :: ds) = 0`) iff an explicit `ℤ/mℤ` vertex potential exists, constructed via
-   path integration `integrateZ`, with `m`-fold gauge freedom (`potential_witness_gauge_mod`).
+   (`holonomyZ m (d :: ds) = 0`) iff an explicit `ℤ/mℤ` vertex potential (`rest.length = ds.length`)
+   exists, constructed via path integration `integrateZ`, with `m`-fold gauge freedom
+   (`potential_witness_gauge_mod`).
 2. `nonzero_holonomy_cycle_frustration_lower_bound` & `nonzero_holonomy_residual_lower_bound`:
-   when `holonomyZ m (d :: ds) ≠ 0`, no `ℤ/mℤ` vertex potential realizes the cycle, every vertex
-   potential leaves at least `1` edge unmet (`1 ≤ hammingZ`), the integrated potential attains the
-   exact minimum `1`, and the total `Nat` modular residual sum over any closed cycle satisfies
-   `holonomyZ m ((indexList L).map δ) ≤ totalResidualZ m L p δ`.
+   when `holonomyZ m (d :: ds) ≠ 0`, no `ℤ/mℤ` vertex potential (`rest.length = ds.length`) realizes
+   the cycle, every vertex potential leaves at least `1` edge unmet (`1 ≤ hammingZ`), the integrated
+   potential attains the exact minimum `1`, and the total `Nat` modular residual sum over any closed
+   cycle satisfies `holonomyZ m ((indexList L).map δ) ≤ totalResidualZ m L p δ`.
 3. `weighted_discrepancy_monotonicity`: weighted edge discrepancy `∑ w_k * err_k` is monotone
    in both weights and edge discrepancies, scales linearly, and under uniform positive weight
-   floor `wMin ≤ w_k` and nonzero holonomy satisfies both `wMin ≤ weightedDiscrepancy` (unmet count)
-   and `wMin * holonomyZ ≤ weightedDiscrepancy` (modular residual).
+   floor `wMin ≤ w_k` and nonzero holonomy satisfies both `wMin * holonomyZ ≤ weightedDiscrepancy`
+   and `wMin ≤ weightedDiscrepancy` for the modular residual `edgeResidualZ m p δ`.
 4. `general_zmod_cycle_gluing_contradiction`: lifts the arbitrary `ℤ/mℤ` cycle system to
    `Becoming.LinearGluing.LinearSystem` over `zmodAmounts m hm : Amounts (Fin m)`, proving
    `Annihilates`, `Contradicts`, `not_all_met`, and `met_le` (`met + 1 ≤ L`).
 5. `ha2_xor_holonomy_recovered_from_zmod`: recovers HA2's binary (`m = 2`) XOR cycle holonomy
-   (`zero_holonomy_iff_potential_witness`, `odd_holonomy_cycle_frustration_exactly_one_edge`,
-   `frustrated_triangle_no_zero_discrepancy`) directly as the `m = 2` specialization.
+   (`zero_holonomy_iff_potential_witness` and no-potential + `hammingDistance = 1` witness from
+   `m = 2` specialization, together with HA2's `frustrated_triangle_no_zero_discrepancy` packaged
+   side-by-side).
 
 ## Limitations & Failure Walls
 What is not proved: (1) empirical correspondence between any concrete tuning, taste, or neural
 system and a single-cycle `ℤ/mℤ` model is outside the proof (Rule 2 correspondence boundary);
 (2) only single cycles are treated here (multi-cycle graph cycle spaces and NP-hard frustration
-index minimization over arbitrary graphs remain outside this module); (3) finite passing checks
-on cycle edges never certify global graph consistency (`验 ⊭`), and algebraic frustration bounds
-never entail ethical or aesthetic value selections (`独 ⊭`).
+index minimization over arbitrary graphs remain outside this module); (3) finite passing edge
+checks never certify global graph consistency (`验 ⊭`), and no `EvalTriple` / normative parameter
+enters these algebraic theorems (`独 ⊭`; explicit `Independent` / `FinitePrefixFirewall` witnesses
+stand in sibling HA2/HA3 modules).
 -/
 
 namespace AestheticMirrorDeepening
@@ -63,7 +66,7 @@ theorem add_mod_left_of_pos {m : Nat} (hm : 0 < m) (a b : Nat) : (a % m + b) % m
   have hDecomp : a = (a / m) * m + a % m := (div_mod_decomp hm a).1
   have hSum : a + b = (a / m) * m + (a % m + b) :=
     (congrArg (· + b) hDecomp).trans (Nat.add_assoc ((a / m) * m) (a % m) b)
-  exact (FiniteCounting.mod_mul_add_self hm (a % m + b) (a / m)).symm.trans
+  exact (mod_mul_add_self hm (a % m + b) (a / m)).symm.trans
     (congrArg (· % m) hSum.symm)
 
 /-- For `0 < m`, `(a + b % m) % m = (a + b) % m`. -/
@@ -132,7 +135,7 @@ theorem subZ_self {m : Nat} (hm : 0 < m) (a : Nat) : subZ m a a = 0 := by
     (add_compl_mod_eq hm a).trans (Nat.add_zero _).symm
   show (a + (m - a % m)) % m = 0
   rw [hSum]
-  exact (FiniteCounting.mod_mul_add_self hm 0 (a / m + 1)).trans (mod_eq_self_of_lt hm hm)
+  exact (mod_mul_add_self hm 0 (a / m + 1)).trans (mod_eq_self_of_lt hm hm)
 
 /-- Telescoping law in `ℤ/mℤ`: `(b - a) + (c - b) ≡ c - a (mod m)`. -/
 theorem subZ_telescope {m : Nat} (hm : 0 < m) (a b c : Nat) :
@@ -144,7 +147,7 @@ theorem subZ_telescope {m : Nat} (hm : 0 < m) (a b c : Nat) :
       ((Nat.add_add_add_comm b (m - a % m) (m - b % m) c).trans
         (congrArg ((b + (m - b % m)) + ·) (Nat.add_comm (m - a % m) c)))
   rw [hSwap, add_compl_mod_eq hm b]
-  exact FiniteCounting.mod_mul_add_self hm (c + (m - a % m)) (b / m + 1)
+  exact mod_mul_add_self hm (c + (m - a % m)) (b / m + 1)
 
 /-- `(cur + d) - cur ≡ d (mod m)`. -/
 theorem subZ_addZ_cancel {m : Nat} (hm : 0 < m) (cur d : Nat) :
@@ -153,7 +156,7 @@ theorem subZ_addZ_cancel {m : Nat} (hm : 0 < m) (cur d : Nat) :
   rw [add_mod_left_of_pos hm (cur + d) (m - cur % m),
       Nat.add_right_comm cur d (m - cur % m),
       add_compl_mod_eq hm cur]
-  exact FiniteCounting.mod_mul_add_self hm d (cur / m + 1)
+  exact mod_mul_add_self hm d (cur / m + 1)
 
 /-- `b + (a - b) ≡ a (mod m)`. -/
 theorem addZ_subZ_cancel {m : Nat} (hm : 0 < m) (a b : Nat) :
@@ -165,16 +168,14 @@ theorem addZ_subZ_cancel {m : Nat} (hm : 0 < m) (a b : Nat) :
       Nat.add_assoc a b (m - b % m),
       Nat.add_comm a (b + (m - b % m)),
       add_compl_mod_eq hm b]
-  exact FiniteCounting.mod_mul_add_self hm a (b / m + 1)
+  exact mod_mul_add_self hm a (b / m + 1)
 
 /-- Left cancellation for modular addition: `addZ m d x = addZ m d y → x % m = y % m`. -/
 theorem addZ_left_cancel {m : Nat} (hm : 0 < m) {d x y : Nat}
     (hEq : addZ m d x = addZ m d y) : x % m = y % m := by
   have hSub := congrArg (fun z => subZ m z d) hEq
-  have hx : subZ m (addZ m d x) d = x % m :=
-    (congrArg (fun z => subZ m z d) (addZ_comm m d x)).trans (subZ_addZ_cancel hm x d)
-  have hy : subZ m (addZ m d y) d = y % m :=
-    (congrArg (fun z => subZ m z d) (addZ_comm m d y)).trans (subZ_addZ_cancel hm y d)
+  have hx : subZ m (addZ m d x) d = x % m := subZ_addZ_cancel hm d x
+  have hy : subZ m (addZ m d y) d = y % m := subZ_addZ_cancel hm d y
   exact hx.symm.trans (hSub.trans hy)
 
 /-- Shift equivalence along integration: `addZ m d h = subZ m start cur ↔ h % m = subZ m start (addZ m cur d)`. -/
@@ -191,7 +192,7 @@ theorem subZ_shift_iff {m : Nat} (hm : 0 < m) (d h start cur : Nat) :
     exact h1.symm.trans h2
   refine ⟨fun hEq => ?_, fun hEq => ?_⟩
   · have hEq' : addZ m d (subZ m start (addZ m cur d)) = addZ m d h := hTel.trans hEq.symm
-    exact (addZ_left_cancel hm hEq').symm
+    exact (addZ_left_cancel hm hEq').symm.trans (mod_eq_self_of_lt hm (subZ_lt hm start (addZ m cur d)))
   · have hL : addZ m d h = addZ m d (h % m) := (addZ_mod_right hm d h).symm
     have hR : addZ m d (h % m) = addZ m d (subZ m start (addZ m cur d)) :=
       congrArg (addZ m d) hEq
@@ -228,12 +229,12 @@ def integrateZ (m : Nat) : Nat → List Nat → List Nat
 theorem walkCoboundaryZ_length (m start : Nat) :
     ∀ (rest : List Nat) (cur : Nat), (walkCoboundaryZ m start cur rest).length = rest.length + 1
   | [], _ => rfl
-  | _ :: rest, nxt => congrArg Nat.succ (walkCoboundaryZ_length m start rest nxt)
+  | nxt :: rest, _ => congrArg Nat.succ (walkCoboundaryZ_length m start rest nxt)
 
 theorem walkCoboundaryZ_lt {m : Nat} (hm : 0 < m) (start : Nat) :
     ∀ (rest : List Nat) (cur x : Nat), x ∈ walkCoboundaryZ m start cur rest → x < m
   | [], cur, _, .head _ => subZ_lt hm start cur
-  | _ :: _, _, _, .tail _ mem => absurd mem ListTests.not_mem_nil
+  | [], _, _, .tail _ mem => absurd mem ListTests.not_mem_nil
   | nxt :: _, cur, _, .head _ => subZ_lt hm nxt cur
   | nxt :: rest, _, x, .tail _ mem => walkCoboundaryZ_lt hm start rest nxt x mem
 
@@ -534,9 +535,9 @@ theorem total_coboundary_mod_eq {m : Nat} (hm : 0 < m) (p : Nat → Nat) :
   | n + 1 => by
     show (subZ m (p (n + 1)) (p n) + total (indexList n) (fun k => subZ m (p (k + 1)) (p k))) % m =
       subZ m (p (n + 1)) (p 0)
-    rw [add_mod_right_of_pos hm (subZ m (p (n + 1)) (p n)) _,
+    rw [← add_mod_right_of_pos hm (subZ m (p (n + 1)) (p n)) _,
         total_coboundary_mod_eq hm p n]
-    exact subZ_telescope hm (p 0) (p n) (p (n + 1))
+    exact (addZ_comm m _ _).trans (subZ_telescope hm (p 0) (p n) (p (n + 1)))
 
 theorem total_coboundary_add_residual_mod {m : Nat} (hm : 0 < m) (p δ : Nat → Nat) :
     ∀ n : Nat,
@@ -583,12 +584,14 @@ theorem nonzero_holonomy_residual_lower_bound {m : Nat} (hm : 2 ≤ m)
   have hDecomp : S₂ = (S₂ / m) * m + S₂ % m := (div_mod_decomp hmPos S₂).1
   have hLe : holonomyZ m ((indexList L).map δ) ≤ S₂ := by
     rw [← hModEq]
-    exact hDecomp ▸ Nat.le_add_left (S₂ % m) ((S₂ / m) * m)
+    exact Nat.le_trans (Nat.le_add_left (S₂ % m) ((S₂ / m) * m)) (Nat.le_of_eq hDecomp.symm)
   have hOne : holonomyZ m ((indexList L).map δ) ≠ 0 → 1 ≤ S₂ := by
     intro hNz
     cases hVal : holonomyZ m ((indexList L).map δ) with
     | zero => exact absurd hVal hNz
-    | succ k => exact Nat.le_trans (Nat.succ_le_succ (Nat.zero_le k)) (hVal ▸ hLe)
+    | succ k =>
+      have hLeK : k + 1 ≤ S₂ := by rw [← hVal]; exact hLe
+      exact Nat.le_trans (Nat.succ_le_succ (Nat.zero_le k)) hLeK
   exact ⟨hModEq, hLe, hOne⟩
 
 /-- Weighted discrepancy across an edge list: `∑ k ∈ edges, w k * err k`. -/
@@ -626,7 +629,7 @@ theorem weightedDiscrepancy_scale (c : Nat) (w err : Nat → Nat) :
 theorem weightedDiscrepancy_floor_ge_mul_total (wMin : Nat) (w err : Nat → Nat) :
     ∀ edges : List Nat, (∀ k, k ∈ edges → wMin ≤ w k) →
       wMin * total edges err ≤ weightedDiscrepancy w err edges
-  | [], _ => by rw [Nat.mul_zero]; exact Nat.le_refl 0
+  | [], _ => by change wMin * 0 ≤ 0; rw [Nat.mul_zero]; exact Nat.le_refl 0
   | k :: ks, hW => by
     have hHead : wMin * err k ≤ w k * err k := Nat.mul_le_mul_right (err k) (hW k (.head ks))
     have hTail : wMin * total ks err ≤ weightedDiscrepancy w err ks :=
@@ -640,9 +643,8 @@ theorem weightedDiscrepancy_floor_ge_mul_total (wMin : Nat) (w err : Nat → Nat
 2. monotone in per-edge discrepancy (`err₁ ≤ err₂`);
 3. scales linearly under weight multiplication;
 4. for any cycle of length `L` with closed vertex assignment `p L = p 0`, nonzero `ℤ/mℤ` holonomy,
-   and weight floor `wMin ≤ w k`, weighted residual discrepancy is at least
-   `wMin * holonomyZ m ((indexList L).map δ)` (hence at least `wMin`), and weighted mismatch
-   discrepancy is at least `wMin` whenever `L ≥ 1` (or `wMin * 1`). -/
+   and weight floor `wMin ≤ w k`, weighted modular residual discrepancy `edgeResidualZ m p δ` is at
+   least `wMin * holonomyZ m ((indexList L).map δ)` (hence at least `wMin`). -/
 theorem weighted_discrepancy_monotonicity {m : Nat} (hm : 2 ≤ m)
     (w₁ w₂ err₁ err₂ : Nat → Nat) (edges : List Nat) :
     ((∀ k, k ∈ edges → w₁ k ≤ w₂ k) →
@@ -675,7 +677,7 @@ theorem weighted_discrepancy_monotonicity {m : Nat} (hm : 2 ≤ m)
     | zero => exact absurd hVal hNz
     | succ k => exact Nat.succ_le_succ (Nat.zero_le k)
   have hWMin : wMin ≤ wMin * holonomyZ m ((indexList L).map δ) :=
-    (Nat.mul_one wMin).symm ▸ Nat.mul_le_mul_left wMin hPos
+    Nat.le_trans (Nat.le_of_eq (Nat.mul_one wMin).symm) (Nat.mul_le_mul_left wMin hPos)
   exact ⟨hMain, Nat.le_trans hWMin hMain⟩
 
 /-! ## §4. Lift to `Becoming.LinearGluing` over `Fin m` (`m ≥ 2`) -/
@@ -713,7 +715,7 @@ theorem telescope_zmod (m : Nat) (hm : 0 < m) (F : Nat → Fin m) : ∀ n : Nat,
         ((zmodAmounts m hm).totalOf (indexList n) (fun k => subFin m hm (F (k + 1)) (F k))) =
       subFin m hm (F (n + 1)) (F 0)
     rw [telescope_zmod m hm F n]
-    exact Fin.ext (subZ_telescope hm (F 0).val (F n).val (F (n + 1)).val)
+    exact Fin.ext ((addZ_comm m _ _).trans (subZ_telescope hm (F 0).val (F n).val (F (n + 1)).val))
 
 theorem holonomyZ_map_eq_totalOf {m : Nat} (hm : 0 < m) {X : Type} (δ : X → Fin m) :
     ∀ l : List X,
@@ -870,12 +872,12 @@ theorem walkCoboundary_eq_walkCoboundaryZ2 (start : Bool) :
         walkCoboundaryZ 2 (boolToZ2 start) (boolToZ2 cur) (rest.map boolToZ2)
   | [], cur => by
     show [boolToZ2 (xor cur start)] = [subZ 2 (boolToZ2 start) (boolToZ2 cur)]
-    rw [boolToZ2_sub start cur, Bool.xor_comm cur start]
+    rw [Bool.xor_comm cur start, boolToZ2_sub start cur]
   | nxt :: rest, cur => by
     show boolToZ2 (xor cur nxt) :: (walkCoboundary start nxt rest).map boolToZ2 =
       subZ 2 (boolToZ2 nxt) (boolToZ2 cur) ::
         walkCoboundaryZ 2 (boolToZ2 start) (boolToZ2 nxt) (rest.map boolToZ2)
-    rw [boolToZ2_sub nxt cur, Bool.xor_comm cur nxt, walkCoboundary_eq_walkCoboundaryZ2 start rest nxt]
+    rw [Bool.xor_comm cur nxt, boolToZ2_sub nxt cur, walkCoboundary_eq_walkCoboundaryZ2 start rest nxt]
 
 theorem cycleCoboundary_eq_cycleCoboundaryZ2 (start : Bool) (rest : List Bool) :
     (cycleCoboundary start rest).map boolToZ2 =
@@ -898,14 +900,14 @@ theorem hamming_eq_hammingZ2 :
       mismatchZ 2 (boolToZ2 x) (boolToZ2 y) + hammingZ 2 (xs.map boolToZ2) (ys.map boolToZ2)
     rw [mismatch_eq_mismatchZ2 x y, hamming_eq_hammingZ2 xs ys]
 
-/-- **HA2 Binary (`m = 2`) XOR Holonomy Recovered as the `m = 2` Instance (`ha2_xor_holonomy_recovered_from_zmod`):**
+/-- **HA2 Binary (`m = 2`) XOR Holonomy Bridge (`ha2_xor_holonomy_recovered_from_zmod`):**
 Specializing `zero_holonomy_canonical_iff_potential_witness` and
-`nonzero_holonomy_cycle_frustration_lower_bound` to `m = 2` directly recovers:
+`nonzero_holonomy_cycle_frustration_lower_bound` to `m = 2` recovers:
 1. HA2's `zero_holonomy_iff_potential_witness`: `cycleCoboundary` realizes `d :: ds` iff
    `holonomy (d :: ds) = false`;
-2. HA2's `odd_holonomy_cycle_frustration_exactly_one_edge`: odd holonomy forbids any `Bool`
-   potential and attains `hammingDistance = 1` via `integrateZ 2`;
-3. HA2's `frustrated_triangle_no_zero_discrepancy` as the `m = 2, L = 3` specialization. -/
+2. the binary frustration core: odd holonomy forbids any `Bool` potential and attains
+   `hammingDistance = 1` via `integrateZ 2` (with length matching `ds.length`);
+3. HA2's `frustrated_triangle_no_zero_discrepancy` packaged alongside the `m = 2` specialization. -/
 theorem ha2_xor_holonomy_recovered_from_zmod :
     (∀ (d : Bool) (ds : List Bool),
       (∃ start : Bool, ∃ rest : List Bool, cycleCoboundary start rest = d :: ds) ↔

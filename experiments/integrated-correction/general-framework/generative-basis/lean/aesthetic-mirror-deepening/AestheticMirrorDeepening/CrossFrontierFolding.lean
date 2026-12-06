@@ -1,12 +1,13 @@
 import HarmonyAesthetics
 import AestheticCognitionMirror
-import OverlapGapGluing
+import OverlapGapGluing.LocalGlobalGluing
 import PolyTimeOversight
-import CrossScaleUnification
+import CrossScaleUnification.WindowOrder
+import CrossScaleUnification.SplitDivergence
 import Mathlib.Tactic
 
 /-!
-# Cross-Frontier Rule 4/9 Folding (`AestheticMirrorDeepening.CrossFrontierFolding`)
+# Cross-Frontier Rule 4 Folding (`AestheticMirrorDeepening.CrossFrontierFolding`)
 
 Row `HA3`, Route B, Std-3 Mathlib `L2` module (`propext`, `Classical.choice`, `Quot.sound`; zero
 `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`/`opaque`/`partial`/`lemma`/`private`/`class`/
@@ -99,7 +100,7 @@ theorem mem_indexList_of_lt : ∀ {n m : Nat}, m < n → m ∈ indexList n
     rcases Nat.lt_or_ge m n with hLt | hGe
     · exact List.Mem.tail n (mem_indexList_of_lt hLt)
     · have hEq : m = n := Nat.le_antisymm (Nat.le_of_lt_succ h) hGe
-      subst hEq
+      subst m
       exact List.Mem.head (indexList n)
 
 /-- `indexList n` has no duplicate vertices or edges. -/
@@ -112,7 +113,7 @@ theorem natEqb_eq : ∀ {a b : Nat}, natEqb a b = true → a = b
   | 0, 0, _ => rfl
   | 0, _ + 1, h => Bool.noConfusion h
   | _ + 1, 0, h => Bool.noConfusion h
-  | a + 1, b + 1, h => congrArg Nat.succ (natEqb_eq h)
+  | _ + 1, _ + 1, h => congrArg Nat.succ (natEqb_eq h)
 
 /-- Edge-vertex incidence mask of the `L`-cycle: edge `k` counts vertex `c` iff `c` sits at
 exactly one of the two endpoints `wrapIndex L (k + 1)` and `wrapIndex L k`. -/
@@ -129,6 +130,7 @@ def cycleParitySystem (L : Nat) (δ : Nat → Bool) : Becoming.ParitySystem Nat 
 theorem cycleParityCounts_and_eq_vertexMark (L k c : Nat) (g : Bool) :
     (cycleParityCounts L k c && g) =
       xor (vertexMark L c g (k + 1)) (vertexMark L c g k) := by
+  unfold cycleParityCounts vertexMark
   cases g <;> cases natEqb (wrapIndex L (k + 1)) c <;> cases natEqb (wrapIndex L k) c <;> rfl
 
 /-- Pointwise evaluation of `cycleParitySystem L δ` agrees identically with `oddCycleDefectSystem L δ`. -/
@@ -147,6 +149,7 @@ theorem cycleParitySystem_support_iff (L : Nat) (δ : Nat → Bool) (k : Nat) (v
     (cycleParitySystem L δ).support k v ↔ (oddCycleDefectSystem L δ).support k v := by
   unfold Becoming.ParitySystem.support Becoming.LinearSystem.support
   rw [cycleParitySystem_value_eq]
+  rfl
 
 /-- Odd cycle holonomy produces a `Becoming.ParitySystem.Contradicts` witness over `indexList L`. -/
 theorem cycleParitySystem_contradicts_of_odd_holonomy (L : Nat) (δ : Nat → Bool)
@@ -286,12 +289,10 @@ theorem cycleEdgeLocalAssign_support {L : Nat} (hL : 2 ≤ L) (δ : Nat → Bool
     unfold cycleEdgeLocalAssign vertexMark
     cases hCk : natEqb c k with
     | false =>
-      dsimp only
       cases natEqb (wrapIndex L (k + 1)) c <;> cases natEqb (wrapIndex L k) c <;> rfl
     | true =>
       have hEq : c = k := natEqb_eq hCk
-      subst hEq
-      rw [hWrapK, hWrapSuccNe, natEqb_refl k]
+      rw [hEq, hWrapK, hWrapSuccNe, natEqb_refl k]
       cases δ k <;> rfl
   rw [hCongr]
   exact parityTotal_spike_indexList L k (δ k) hkLt
@@ -430,6 +431,7 @@ theorem pullback_const_in_queryBounded {Y Obs : Type} (lam : ℕ)
     (fun w => D (embed w)) ∈ CryptoClosure.QueryBounded (lam + 1) lam := by
   rcases hD with ⟨g, hG⟩
   refine ⟨∅, by simp, fun x y _ => ?_⟩
+  dsimp only
   rw [hG (embed x), hG (embed y), hConst x, hConst y]
 
 /-- `cleanWeights lam` gives probability `1` to `GroundedRenewal` (via `portOpen`) on
@@ -450,18 +452,16 @@ theorem parityCultureEmbed_grounding_prob (lam : ℕ) :
         ∑ x : Fin (lam + 1) → Bool,
           (CryptoClosure.parityDist (lam + 1) (Nat.succ_pos lam) false).w x := by
       refine Finset.sum_congr rfl fun x _ => ?_
-      unfold parityCultureEmbed CryptoClosure.parityDist
-      dsimp only
-      cases hP : CryptoClosure.bitParity x <;> simp [wGenuineCulture, wHypeBubble]
+      by_cases hP : CryptoClosure.bitParity x = true <;>
+        simp [parityCultureEmbed, CryptoClosure.parityDist, hP, wGenuineCulture, wHypeBubble]
     rw [hEq, (CryptoClosure.parityDist (lam + 1) (Nat.succ_pos lam) false).sum_eq_one]
   have hPlant : CryptoClosure.acceptProb (PolyTimeOversight.plantedWeights lam)
       (fun w => (parityCultureEmbed lam w).portOpen) = 0 := by
     unfold CryptoClosure.acceptProb PolyTimeOversight.plantedWeights
     rw [CryptoClosure.commitDist_parityBoundedCommit_eq]
     refine Finset.sum_eq_zero fun x _ => ?_
-    unfold parityCultureEmbed CryptoClosure.parityDist
-    dsimp only
-    cases hP : CryptoClosure.bitParity x <;> simp [wGenuineCulture, wHypeBubble]
+    by_cases hP : CryptoClosure.bitParity x = true <;>
+      simp [parityCultureEmbed, CryptoClosure.parityDist, hP, wGenuineCulture, wHypeBubble]
   exact ⟨hClean, hPlant⟩
 
 /-- `cleanWeights lam` passes `sixGatesPass` with probability `1` on `paritySixWordEmbed`, while
@@ -490,9 +490,8 @@ theorem paritySixWordEmbed_gates_prob (face : SixWordCounterfeitFace) (lam : ℕ
         ∑ x : Fin (lam + 1) → Bool,
           (CryptoClosure.parityDist (lam + 1) (Nat.succ_pos lam) false).w x := by
       refine Finset.sum_congr rfl fun x _ => ?_
-      unfold paritySixWordEmbed CryptoClosure.parityDist
-      dsimp only
-      cases hP : CryptoClosure.bitParity x <;> simp [hPassGood, hFailBad]
+      by_cases hP : CryptoClosure.bitParity x = true <;>
+        simp [paritySixWordEmbed, CryptoClosure.parityDist, hP, hPassGood, hFailBad]
     rw [hEq, (CryptoClosure.parityDist (lam + 1) (Nat.succ_pos lam) false).sum_eq_one]
   have hPlant : CryptoClosure.acceptProb (PolyTimeOversight.plantedWeights lam)
       (fun w => sixGatesPass (paritySixWordEmbed face lam w).1
@@ -500,9 +499,8 @@ theorem paritySixWordEmbed_gates_prob (face : SixWordCounterfeitFace) (lam : ℕ
     unfold CryptoClosure.acceptProb PolyTimeOversight.plantedWeights
     rw [CryptoClosure.commitDist_parityBoundedCommit_eq]
     refine Finset.sum_eq_zero fun x _ => ?_
-    unfold paritySixWordEmbed CryptoClosure.parityDist
-    dsimp only
-    cases hP : CryptoClosure.bitParity x <;> simp [hPassGood, hFailBad]
+    by_cases hP : CryptoClosure.bitParity x = true <;>
+      simp [paritySixWordEmbed, CryptoClosure.parityDist, hP, hPassGood, hFailBad]
   exact ⟨hClean, hPlant⟩
 
 /-- **Folding `HA2` `T2`/`T4` blindness into `PolyTimeOversight` query boundaries:**
@@ -735,7 +733,8 @@ theorem sixGate_lag_window_wall_via_windowOrder (N w : Nat) (hN : 2 ≤ N)
 /-- **Quantitative KL witness via `CrossScaleUnification.fiberSplit_kl_witness`:**
 On `{false ↦ sixGateConfluentState, true ↦ sixWordCounterfeitWitness face}`, every full-support
 prior `ν` admits a full-support `μ` whose coarse `sixWordSurfaceObs` KL divergence is `0` while
-its confluence-indicator KL divergence is strictly positive. -/
+its `sixGatesPass` Boolean indicator KL divergence is strictly positive (which agrees with
+`SixWordConfluence` on `sixGateConfluentState` and `sixWordCounterfeitWitness face`). -/
 theorem sixGate_surface_kl_split_witness (face : SixWordCounterfeitFace) (ν : Bool → ℝ)
     (hν : ProbabilityCore.DonskerVaradhan.IsFullSupportPrior Finset.univ ν) :
     let q : Bool → Nat × Nat × Bool × EvalTriple :=
@@ -765,7 +764,7 @@ theorem sixGate_surface_kl_split_witness (face : SixWordCounterfeitFace) (ν : B
 
 /-! ## §4. Cross-Frontier Folding Master Synthesis -/
 
-/-- Named summary packaging all three Rule 4/9 cross-frontier foldings (`OverlapGapGluing`,
+/-- Named summary packaging all three Rule 4 cross-frontier foldings (`OverlapGapGluing.LocalGlobalGluing`,
 `PolyTimeOversight`, and `CrossScaleUnification.WindowOrder`). -/
 structure CrossFrontierFoldingSummary : Prop where
   ogpCommaFold : ∀ (N : Nat) (hN : 2 ≤ N) (H : Nat), isOdd H = true →
@@ -783,7 +782,7 @@ structure CrossFrontierFoldingSummary : Prop where
       PolyTimeOversight.Negligible (fun lam =>
         CryptoClosure.acceptProb (PolyTimeOversight.cleanWeights lam) (M lam) -
           CryptoClosure.acceptProb (PolyTimeOversight.plantedWeights lam) (M lam))
-  windowLagFold : ∀ (N w : Nat) (hN : 2 ≤ N), w ≤ N + N - 2 →
+  windowLagFold : ∀ (N w : Nat), 2 ≤ N → w ≤ N + N - 2 →
     ∀ (face : SixWordCounterfeitFace)
       (π : OpenCarrierEmergence.HistoryPolicy SixWordState Bool w),
       ¬ Becoming.Pace.StretchFixes Bool N (N + N - 2) ∧

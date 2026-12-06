@@ -65,19 +65,21 @@ CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer", "UniversalKernel")
 
 SCOPE = (
-    "Stratum-1 Lean 4 formalization of Aesthetic Mirror Deepening (`Row HA3`, `AestheticMirrorDeepening`) "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of Aesthetic Mirror Deepening (`Row HA3`, `AestheticMirrorDeepening`) "
     "across two zero-axiom Init-only L1 modules (PaceDerivedGateLag, AbelianGroupHolonomy) and two "
     "standard-Mathlib L2 modules (NonlinearISSLearningBridge, CrossFrontierFolding) plus root barrel. "
-    "Derives the 2N - 1 stealth-burst detection lag directly from Becoming.Pace (closing HA2's hWindow gap "
-    "with sub-window dissolving indistinguishability and sharp viability-iff-margin), generalizes HA2's "
-    "binary XOR cycle holonomy to arbitrary finite cyclic groups Z/mZ (m >= 2) with frustration lower bounds "
-    "and weighted discrepancy monotonicity, lifts HA2's linear plasticity sandwich to nonlinear quadratic-ISS "
-    "contraction with bounded disturbance tubes and sharp runaway/frozen/shock walls, and folds HA1/HA2 "
-    "boundaries into OverlapGapGluing, PolyTimeOversight, and CrossScaleUnification. Limitations and failure "
-    "walls: theorems hold only inside explicit discrete or quadratic-ISS real models (Rule 2 empirical "
-    "correspondence wall), finite passing logs never certify eternal confluence (`验 ⊭`, "
-    "`NEVER_CERTIFIED_BY_FINITE_LOGS`), bursts exceeding 2N - 1 headroom or shocks exceeding ISS budgets "
-    "defeat viability (`WALL-HA3-1`, `WALL-HA3-2`), and mechanistic invariants never entail value choices (`独 ⊭`)."
+    "Derives 2N - 1 <= latency and 1 <= latency from Becoming.Pace.StretchFixes (generalizing HA2's hWindow "
+    "with sub-window dissolving indistinguishability and viability-iff-margin), generalizes HA2's binary "
+    "XOR cycle holonomy to arbitrary finite cyclic groups Z/mZ (m >= 2) with frustration lower bounds and "
+    "weighted residual discrepancy monotonicity, lifts HA2's linear plasticity loop to nonlinear quadratic-ISS "
+    "contraction with bounded disturbance tubes and counterexample breakdown walls, and folds HA1/HA2 boundaries "
+    "into OverlapGapGluing.LocalGlobalGluing, PolyTimeOversight, and CrossScaleUnification.{WindowOrder,SplitDivergence}. "
+    "Limitations and failure walls: theorems hold only inside explicit discrete or quadratic-ISS real models "
+    "(Rule 2 empirical correspondence wall), finite passing logs never certify eternal confluence (`验 ⊭`, "
+    "`NEVER_CERTIFIED_BY_FINITE_LOGS`), formal ISS counterexamples defeat viability under runaway gain, "
+    "DualTimescale frozen slow weights, or single-step shock R < eps^2 (while the companion empirical neural "
+    "lab exhibits `WALL-HA3-1` lag exhaustion and `WALL-HA3-2` 96% probe aliasing), and mechanistic invariants "
+    "never entail value choices (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (

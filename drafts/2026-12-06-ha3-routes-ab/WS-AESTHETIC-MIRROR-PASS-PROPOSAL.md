@@ -3,7 +3,7 @@
 **Status:** Proposal parked cleanly in `drafts/` (`HA3` Route B). **Zero edits** made to `theories/becoming/results/wisdom/` or `tools/research/wisdom.py` (owned by active Row `SS1`). Ready for `SS1` / `WS` Stage 4B review, `wisdom.py check`, and blind second-reader scoring (`PROCESS.md` v7).
 
 **Target Wisdom Node:** [`w-aesthetic-mirror-and-learning.json`](../../theories/becoming/results/wisdom/wisdoms/w-aesthetic-mirror-and-learning.json)  
-**Primary Formal Record:** [`aesthetic-mirror-frustration-and-cognitive-learning.json`](../../theories/becoming/results/records/aesthetic-mirror-frustration-and-cognitive-learning.json) (`AestheticCognitionMirror`, `#118`) + Route B [`CrossFrontierFolding.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/CrossFrontierFolding.lean) (Phase 1 `EXACT_LEAN=0`).
+**Primary Formal Record:** [`aesthetic-mirror-frustration-and-cognitive-learning.json`](../../theories/becoming/results/records/aesthetic-mirror-frustration-and-cognitive-learning.json) (`AestheticCognitionMirror`, `#118`) + Route B [`CrossFrontierFolding.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/CrossFrontierFolding.lean) (Phase 2 verified in `AestheticMirrorDeepening`).
 
 ---
 
@@ -64,7 +64,7 @@ Per `PROCESS.md` Qualification Standard #3 (*a saying held elsewhere is cited, n
     "en": "Zhuangzi (Cook Ding): a blade with no thickness entering joints that have room"
   },
   "sense": {
-    "en": "Cook Ding's blade stays sharp for nineteen years because the ox's joints have spaces while the blade has no thickness, so it moves with room to spare (恢恢乎其於游刃必有余地矣), whereas a hasty butcher hacks against bone and blunts or breaks the edge."
+    "en": "Recalled summary (no stored primary text in DS05.txt): Cook Ding's blade stays sharp for nineteen years because it passes through the open clearances between the ox's joints, whereas a hasty butcher strikes solid bone and blunts or breaks the edge."
   },
   "basis": "recalled",
   "source_basis": "ai-knowledge",
@@ -113,10 +113,10 @@ Per `PROCESS.md` Qualification Standard #3 (*a saying held elsewhere is cited, n
   "lang": "und",
   "system": "japanese/aesthetic/wabi-sabi",
   "name": {
-    "en": "Wabi-sabi: beauty and durability in deliberate incompleteness, asymmetry, and weathering"
+    "en": "Wabi-sabi: valuing deliberate incompleteness, asymmetry, and weathering (working summary)"
   },
   "sense": {
-    "en": "In Japanese tea-aesthetic and craft traditions associated with wabi-sabi (侘寂), refusing slick, zero-defect uniformity leaves unforced irregularity and open joints that absorb wear, ageing, and repair rather than shattering under the first flaw. Formulated from AI knowledge without a stored Japanese primary text."
+    "en": "Recalled working paraphrase (no stored Japanese primary text): Japanese wabi-sabi tea and craft traditions appreciate unforced irregularity, asymmetry, and weathering rather than slick perfection; structurally juxtaposed here (via divergence) with open slack, without claiming wabi-sabi states a formal perturbation theorem."
   },
   "basis": "recalled",
   "source_basis": "ai-knowledge",
@@ -130,7 +130,7 @@ Per `PROCESS.md` Qualification Standard #3 (*a saying held elsewhere is cited, n
 
 ## 3. Proposed Version-7 Links to `w-aesthetic-mirror-and-learning`
 
-Each proposed link follows `PROCESS.md` v7 (`scope`, `divergence`, or `no-counterpart`), explicitly separating **true overlap** from **true divergence** and strictly honoring Firewall 2 (`独 ⊭`: dynamics never entail values or practices).
+Each proposed link follows `PROCESS.md` v7 (`scope`, `divergence`, or `no-counterpart`), explicitly separating **true overlap** from **true divergence** and strictly honoring Non-Entailment 2 (`独 ⊭`: dynamics never entail values or practices).
 
 | Saying ID | Target Theorem(s) in `w-aesthetic-mirror-and-learning` | Proposed Relation | True Overlap (`carries` / `neighbour`) | True Divergence (`source_adds` / `account_adds` / `独 ⊭`) |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Each proposed link follows `PROCESS.md` v7 (`scope`, `divergence`, or `no-counte
 | `s-ha3-buddhist-two-extremes-middle-way` | `AestheticCognitionMirror.monotone_consonance_trapped_vs_dissonant_excursion`, `AestheticCognitionMirrorDynamics.plasticity_slack_sandwich_vs_collapse_and_forgetting` | `divergence` | Rejecting two ruinous extremes (`kāmasukhallikānuyogo` vs `attakilamathānuyogo dukkho`) structurally echoes avoiding both stagnant collapse (`同` / frozen plasticity) and destructive excess (`乱` / overshoot beyond headroom). | `SN 56.11` teaches the Noble Eightfold Path toward *nibbāna* and cessation of craving (*taṇhā*); formal `HA2`/`HA3` models address finite dynamical reserves, plasticity gain `0 < g < 2`, and `WALL-T5` shift breaches, not soteriology (`no-counterpart` remains on *dukkha* itself per `s-buddhist-understanding-suffering`). |
 | `s-ha3-japanese-wabi-sabi-imperfection` | `AestheticCognitionMirror.wabi_sabi_asymmetry_preserves_slack_and_open_future` | `divergence` | Deliberate asymmetry and open space (`slack`) absorbing perturbation before touching reserve mirrors `wabi_sabi_asymmetry_preserves_slack_and_open_future` (contrasting viable slack against rigid zero-slack `同` and collapsed `乱`). | Traditional *wabi-sabi* invokes impermanence (*mujō*) and quietude as aesthetic/spiritual ideals (`美` / contemplative taste), whereas `T1` proves only that an explicit discrete `slack` buffer absorbs disturbances bounded by `slack + headroom` while `WALL-T1` breaches above it. |
 | `s-cx-syscyb-ashby-requisite-variety` (existing) | `AestheticCognitionMirror.coarse_obs_score_admits_counterfeit_capture`, `AestheticCognitionMirror.stealth_detection_window_lower_bound`, + Route B `sixGate_lag_window_wall_via_windowOrder` | `scope` | A regulator/monitor whose observation quotient or window (`sixWordSurfaceObs`, `QueryBounded (lam + 1) lam`, `HistoryPolicy` with `w ≤ N + N - 2`) has strictly smaller discrimination capacity than the disturbance/state space cannot separate split continuations. | Ashby's law bounds outcome variety in a deterministic regulator table (`V(O) ≥ V(D)/V(R)`); `T4` + `CrossFrontierFolding` prove `CompIndist` zero-advantage, `TPR + TNR ≤ 1 + ε`, `2N - 1` `Pace` horizon, and `KL` split witnesses (`fiberSplit_kl_witness`). |
-| `s-cx-econ-goodhart-regularity` / `s-cx-pal-goodhart-taxonomy` / `s-cx-ma-vs-goodhart-and-lock-in` (existing) | `AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain`, `AestheticCognitionMirror.static_proxy_saturates_without_graded_weight`, `AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag`, `AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate` | `scope` (with `true_divergence` preserved) | Making a coarse proxy (`staticPartialProxyScore`) the selection criterion drives hidden-port/downstream drain (`goodhartHiddenDrainDyn`) while raising the score for `0 < wXie ∨ 0 < wHe`; `T4` adds the constructive defense (`dynamic_six_gate_preserves_confluence_under_bounded_lag`) and its exact `2N - 1` stealth-burst limit (`WALL-T4`: `80/80` breach at step `2N - 1`). | Goodhart (1975) and Manheim–Garrabrant (2018) treat statistical monetary/noisy-proxy breakdowns (`regressional`/`causal`); `T4` models deterministic channel omission with a saturation caveat (`static_proxy_saturates_without_graded_weight` at `wXie = wHe = 0`) and supplied lag `hWindow`. |
+| `s-cx-econ-goodhart-regularity` / `s-cx-pal-goodhart-taxonomy` / `s-cx-ma-vs-goodhart-and-lock-in` (existing) | `AestheticCognitionMirror.static_partial_proxy_defeated_by_goodhart_hidden_drain`, `AestheticCognitionMirror.static_proxy_saturates_without_graded_weight`, `AestheticCognitionMirror.dynamic_six_gate_preserves_confluence_under_bounded_lag`, `AestheticCognitionMirror.stealth_burst_exceeds_headroom_beats_dynamic_six_gate`, + Route A `pace_derived_stealth_burst_beats_gate` | `scope` (with `true_divergence` preserved) | Making a coarse proxy (`staticPartialProxyScore`) the selection criterion drives hidden-port/downstream drain (`goodhartHiddenDrainDyn`) while raising the score for `0 < wXie ∨ 0 < wHe`; `T4` adds the constructive defense (`dynamic_six_gate_preserves_confluence_under_bounded_lag`) and its exact `2N - 1` stealth-burst limit (`WALL-T4`: `80/80` breach at step `2N - 1`), generalized by Route A to `Pace.StretchFixes`. | Goodhart (1975) and Manheim–Garrabrant (2018) treat statistical monetary/noisy-proxy breakdowns (`regressional`/`causal`); `T4` models deterministic channel omission with a saturation caveat (`static_proxy_saturates_without_graded_weight` at `wXie = wHe = 0`), while `PaceDerivedGateLag` derives `2N - 1 ≤ latency` from an assumed `Pace.StretchFixes` premise. |
 
 ---
 

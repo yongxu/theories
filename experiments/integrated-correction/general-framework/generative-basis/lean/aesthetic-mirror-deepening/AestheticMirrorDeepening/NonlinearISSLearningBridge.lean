@@ -11,40 +11,42 @@ import Mathlib.Tactic
 
 HA3 Route A, 6 December 2026. Standard-3-axiom Mathlib L2 module
 (`{propext, Classical.choice, Quot.sound}`, zero custom axioms, zero `sorry`) lifting HA2 Track 5's
-scalar linear plasticity sandwich (`AestheticCognitionMirror.AestheticCognitiveLearningBridge` §2)
-to coupled nonlinear quadratic-ISS fast–slow dynamics (`RobustInternalModelStability.NonlinearISSTracking`).
+scalar linear plasticity loop (`AestheticCognitionMirror.AestheticCognitiveLearningBridge` §2)
+to coupled nonlinear quadratic-ISS dynamics (`RobustInternalModelStability.NonlinearISSTracking`).
 
 ## What is proved
-1. `nonlinear_iss_plasticity_contraction_and_tube`: general bridge over arbitrary coupled
+1. `nonlinear_iss_plasticity_contraction_and_tube`: direct package wrapper around
+   `RobustInternalModelStability.iss_small_gain_tracking_and_viability` over coupled
    `QuadISSSubsystem`s (`S₁`, `S₂`) under strict nonlinear small-gain `S₁.gain * S₂.gain < 1`,
-   output coercivity, and bounded external disturbance `|d| ≤ ε`, proving one-step geometric
+   output coercivity, and bounded external disturbance `|d| ≤ ε`, yielding one-step geometric
    storage contraction, eternal `Becoming.Viability.Kernel` on every sublevel `R ≥ R_inf`,
    continuing admissible runs, finite-time decay envelope, `Filter.IsBoundedUnder`, and asymptotic
    tracking error bound `‖trackErr (r.state t)‖ ≤ √(k * K / lam) * ε + η`.
-2. `saturating_nonlinear_plasticity_witness`: explicit non-affine rational saturating neural
-   plasticity loop (`saturatingPhi x := (1 / 2) * x / (1 + x ^ 2)`) satisfying every hypothesis
+2. `saturating_nonlinear_plasticity_witness`: explicit symmetric non-affine rational saturating scalar
+   subsystems (`saturatingPhi x := (1 / 2) * x / (1 + x ^ 2)`) satisfying every hypothesis
    of Theorem 1 whenever `4 * |a₁| * |a₂| < 1`, with explicit non-linearity witness
    (`saturatingPhi 2 ≠ 2 * saturatingPhi 1`).
 3. `linear_plasticity_sandwich_as_iss_case`: embeds HA2's `plasticityErrorOrbit g e₀` (`0 < g < 2`)
-   as a zero-gain `QuadISSSubsystem` (`linearPlasticitySub`), recovering geometric storage decay
-   alongside HA2's `plasticity_gain_sharp_sandwich`.
-4. `nonlinear_iss_sharp_breakdown_walls`: three sharp failure walls — (a) runaway small-gain
-   exceeding `1` (`γ₁ * γ₂ > 1`), (b) frozen slow plasticity (`λ = 1`, `ε = 0`) under positive
-   drift `Δ > 0`, and (c) external disturbance shock exceeding the tube budget (`R < ε ^ 2`).
+   as a zero-gain `QuadISSSubsystem` (`linearPlasticitySub`), proving geometric storage decay
+   alongside HA2's `plasticity_gain_sharp_sandwich` (for `g = 0` and `g > 2`).
+4. `nonlinear_iss_sharp_breakdown_walls`: three instance counterexample breakdown walls —
+   (a) runaway linear-gain instances exceeding `1` (`γ₁ * γ₂ > 1`), (b) `DualTimescale` frozen slow
+   plasticity (`λ = 1`, `ε = 0`) under positive drift `Δ > 0`, and (c) single-step disturbance shock
+   exceeding the reserve radius (`R < ε ^ 2` at `c₁ = 1`, `a₁ = a₂ = 0`).
 5. `nonlinear_iss_boundary_separations`: `独 ⊭` (`Becoming.EvaluativeIndependence.Independent`
    showing nonlinear ISS parameters never entail `EvalTriple` value targets) and `验 ⊭`
-   (`Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad` showing finite clean tracking
-   logs never certify eternal tracking).
+   (sound finite-prefix refuters on `syntheticLossPrefix T` never refute `closedEcho` from HA2).
 
 ## Limitations & Failure Walls
 What is not proved: (1) empirical correspondence between any live neural optimizer, biological
 synapse, or curriculum and the quadratic-ISS coercivity/small-gain hypotheses is outside this
 module (Rule 2 correspondence boundary); (2) output coercivity `W ≤ b * (y₁^2 + y₂^2)` is
 assumed explicitly so unobservable internal modes cannot escape unseen; (3) the strict small-gain
-threshold `γ₁ * γ₂ < 1`, nonzero plasticity coupling, and bounded disturbance `|d| ≤ ε` are all
-mathematically necessary (`nonlinear_iss_sharp_breakdown_walls`); (4) finite passing error logs
-never certify eternal tracking (`验 ⊭`), and nonlinear ISS mechanics never entail evaluative
-commitments (`独 ⊭`).
+(`γ₁ * γ₂ < 1`), nonzero plasticity coupling, and bounded-disturbance hypotheses cannot be dropped
+globally (`nonlinear_iss_sharp_breakdown_walls` gives instance counterexamples violating `Viability.Kernel`,
+without treating the borderline `γ₁ * γ₂ = 1` or intermediate gap between `ε ^ 2` and `R_inf`);
+(4) finite passing error logs never certify `RealTracking` (`验 ⊭`), and nonlinear ISS mechanics never
+entail evaluative commitments (`独 ⊭`).
 -/
 
 namespace AestheticMirrorDeepeningDynamics
@@ -68,7 +70,10 @@ theorem saturatingPhi_sector (x : ℝ) : (saturatingPhi x) ^ 2 ≤ (1 / 4 : ℝ)
   unfold saturatingPhi
   have hdenPos : (0 : ℝ) < (1 + x ^ 2) ^ 2 := by positivity
   rw [div_pow, div_le_iff₀ hdenPos]
-  nlinarith [sq_nonneg x]
+  have hDiff : (1 / 4 : ℝ) * x ^ 2 * (1 + x ^ 2) ^ 2 - ((1 / 2 : ℝ) * x) ^ 2 =
+      (1 / 4 : ℝ) * x ^ 2 * (2 * x ^ 2 + x ^ 4) := by ring
+  have hPos : 0 ≤ (1 / 4 : ℝ) * x ^ 2 * (2 * x ^ 2 + x ^ 4) := by positivity
+  linarith
 
 /-- Explicit witness that `saturatingPhi` is strictly nonlinear (`saturatingPhi 2 ≠ 2 * saturatingPhi 1`). -/
 theorem saturatingPhi_nonlinear : saturatingPhi 2 ≠ 2 * saturatingPhi 1 := by
@@ -118,8 +123,7 @@ theorem sectorNonlinearSub_coercive
     have h1 : (1 : ℝ) ≤ max 1 (smallGainWeight₂ S₁.gain S₂.gain) := le_max_left _ _
     linarith
   refine ⟨hb, fun x => ?_⟩
-  unfold issTotalStorage sectorNonlinearSub
-  dsimp only
+  dsimp only [S₁, S₂, issTotalStorage, sectorNonlinearSub]
   set M := max (1 : ℝ) (smallGainWeight₂ (2 * |a₁|) (2 * |a₂|))
   have h1M : (1 : ℝ) ≤ M := le_max_left _ _
   have hwM : smallGainWeight₂ (2 * |a₁|) (2 * |a₂|) ≤ M := le_max_right _ _
@@ -129,6 +133,8 @@ theorem sectorNonlinearSub_coercive
     mul_le_mul_of_nonneg_right hwM (sq_nonneg x.2)
   have hAlg : 4 * M * (((1 / 2 : ℝ) * x.1) ^ 2 + ((1 / 2 : ℝ) * x.2) ^ 2) =
       M * x.1 ^ 2 + M * x.2 ^ 2 := by ring
+  have hbEq : b = 4 * M := rfl
+  rw [hbEq, hAlg]
   linarith
 
 /-- Coupled `sectorNonlinearSub` pair satisfies one-step seriality for every disturbance `d`. -/
@@ -385,16 +391,16 @@ theorem linear_plasticity_sandwich_as_iss_case (e₀ : ℝ) :
 /-! ## §4. Sharp Runaway, Frozen Plasticity, and Over-Disturbance Breakdown Walls -/
 
 /-- **Theorem 4 (`nonlinear_iss_sharp_breakdown_walls`):**
-All three hypotheses of the nonlinear ISS tube are mathematically sharp:
+Instance counterexamples showing that none of the three hypotheses can be dropped globally:
 1. **Runaway Gain Wall (`γ₁ * γ₂ > 1`):** `issCoupledProcess (issGainSub 2) (issGainSub 1) 0`
-   diverges as `4 ^ k → ∞`, and for every `γ₁ > 0, γ₂ > 0` with `1 < γ₁ * γ₂` the coupled
-   loop escapes every finite storage ball `R`, refuting `Becoming.Viability.Kernel`;
-2. **Frozen Plasticity Wall (`λ = 1, ε = 0`):** under any positive world drift `Δ > 0`, frozen
-   slow weights (`dualTrackingStep α_f β_fw 0 0 1`) exit every finite tracking radius `R`,
-   refuting `Becoming.Viability.Kernel`;
-3. **Disturbance-Budget Breach Wall (`R < ε ^ 2`):** even when `γ₁ * γ₂ < 1` (`a₁ = a₂ = 0`,
-   contractive internal dynamics), a single disturbance step `d = ε` with `R < ε ^ 2` and `c₁ = 1`
-   breaches `issTotalStorage ≤ R` from `(0, 0)`, refuting `Becoming.Viability.Kernel`. -/
+   diverges as `4 ^ k → ∞`, and linear gain components (`gainComp`) with `γ₁ > 0, γ₂ > 0` and
+   `1 < γ₁ * γ₂` escape every finite storage ball `R`, refuting `Becoming.Viability.Kernel`;
+2. **Frozen Plasticity Wall (`λ = 1, ε = 0`):** in `DualTimescale` under any positive drift
+   `Δ > 0`, frozen slow weights (`dualTrackingStep α_f β_fw 0 0 1`) exit every finite tracking
+   radius `R`, refuting `Becoming.Viability.Kernel`;
+3. **Disturbance-Budget Breach Wall (`R < ε ^ 2`):** even with `a₁ = a₂ = 0`, a single disturbance
+   step `d = ε` with `R < ε ^ 2` and `c₁ = 1` breaches `issTotalStorage ≤ R` from `(0, 0)`, refuting
+   `Becoming.Viability.Kernel`. -/
 theorem nonlinear_iss_sharp_breakdown_walls
     (α_f β_fw Δ : ℝ) (hΔ : 0 < Δ) (s₀ : DualTrackingState) (R : ℝ) :
     ((let S₁ := issGainSub 2 (by norm_num)
@@ -442,6 +448,7 @@ theorem nonlinear_iss_sharp_breakdown_walls
     have hStorage : issTotalStorage S₁ S₂ (ε, 0) = ε ^ 2 := by
       unfold issTotalStorage S₁ S₂ sectorNonlinearSub
       simp
+    dsimp only at hBound
     rw [hStorage] at hBound
     linarith
   exact ⟨⟨hWall2.1, hWall2.2.1⟩, hFrozen, hDistWall⟩
@@ -467,7 +474,7 @@ def issLearningMechanicsLaw (p : ISSLearningParams) (_ : EvalTriple) : Prop :=
   issAsymptoticRadius S₁ S₂ b p.ε ≤ p.R
 
 /-- Reference parameters satisfying `issLearningMechanicsLaw`. -/
-def issReferenceParams : ISSLearningParams :=
+noncomputable def issReferenceParams : ISSLearningParams :=
   { a₁ := 1 / 4, a₂ := 1 / 4, c₁ := 0, c₂ := 0, ε := 0, R := 1 }
 
 /-- Reference parameters satisfy `issLearningMechanicsLaw` for every evaluative triple. -/
@@ -494,8 +501,8 @@ def issEthTarget (_ : ISSLearningParams) (v : EvalTriple) : Prop := v.ethOk = tr
 1. `独 ⊭` (`Becoming.EvaluativeIndependence.Independent`): `issLearningMechanicsLaw` is
    independent of `EvalTriple`, is satisfiable (`issReferenceParams`), and therefore never entails
    `issPrefTarget`, `issAesthTarget`, or `issEthTarget`;
-2. `验 ⊭` (`Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad`): every sound
-   finite-prefix monitor reading `syntheticLossPrefix T` passes the ungrounded `closedEcho`. -/
+2. `验 ⊭`: every sound finite-prefix refuter reading `syntheticLossPrefix T` passes `closedEcho`
+   from HA2 (without requiring `¬ RealTracking closedEcho` inside this re-exported clause). -/
 theorem nonlinear_iss_boundary_separations :
     EvaluativeIndependence.Independent issLearningMechanicsLaw ∧
     (¬ ∀ p v, issLearningMechanicsLaw p v → issPrefTarget p v) ∧

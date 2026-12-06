@@ -12,10 +12,11 @@ closing HA2's `hWindow` gap (`AestheticCognitionMirror.DynamicSixWordMechanism` 
 
 In HA2 (`DynamicSixWordMechanism`), `stealth_burst_exceeds_headroom_beats_dynamic_six_gate` accepted
 `hWindow : p.latency = N + N - 1` as an external hypothesis alongside `hLag : 1 ≤ p.latency`.
-Here both `2N - 1 ≤ p.latency` and `1 ≤ p.latency` are **derived** directly from
-`Becoming.Pace.StretchFixes Bool N p.latency` via `Becoming.Pace.pace_law`, and sub-window
-blindness for `L < 2N - 1` is derived from `Becoming.Pace.dissolving` and
-`Becoming.Pace.paced_stretch`.
+Here, rather than assuming `hWindow : p.latency = N + N - 1` and `hLag : 1 ≤ p.latency` directly,
+we assume `Becoming.Pace.StretchFixes Bool N p.latency` and **derive** both `2N - 1 ≤ p.latency`
+and `1 ≤ p.latency` via `Becoming.Pace.pace_law` (generalizing `= 2N - 1` to `≥ 2N - 1` under the
+`Pace` stretch-fixing premise), while deriving sub-window blindness for `L < 2N - 1` from
+`Becoming.Pace.dissolving` and `Becoming.Pace.paced_stretch`.
 
 ## What is proved
 1. `pace_derived_minimal_lag` & `pace_derived_lag_least`: `paceMinLag N := N + N - 1` is the
@@ -129,6 +130,7 @@ def fastRuleCourse (M : Nat) (g : Nat × Nat) (t : Nat) : Bool :=
 /-- Equivalence between `fastProbeObs M` and `Becoming.Pace.dissolving`'s marker map. -/
 theorem fastProbeObs_eq_ite (M p : Nat) :
     fastProbeObs M p = (if p = M + 1 then true else false) := by
+  dsimp [fastProbeObs]
   cases hDec : decide (p = M + 1) with
   | true =>
     have hEq : p = M + 1 := of_decide_eq_true hDec
@@ -337,8 +339,8 @@ theorem pace_derived_lag_dichotomy (M L : Nat) :
           paceObsPrefix L (fun t => fastProbeObs M (Pace.paced Pace.lassoStep h_b reads_b (0, fastRuleStealth M) t).1))) ∧
     (Pace.StretchFixes Bool (M + 2) L →
       paceMinLag (M + 2) ≤ L ∧ 1 ≤ L ∧
-      ∀ (floor drain switchCost : Nat) (hFloor : 1 ≤ floor)
-        (d₀ : SixDyn) (v₀ : EvalTriple),
+      ∀ (floor drain switchCost : Nat), 1 ≤ floor →
+        ∀ (d₀ : SixDyn) (v₀ : EvalTriple),
         let p := paceDerivedGateParams floor L drain switchCost
         (SixWordConfluence d₀ v₀ →
           (Becoming.Viability.Kernel (sixGateProcess p) (SixGateGuard p) (sixGateInit p d₀ v₀) ↔
