@@ -15,9 +15,11 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +51,28 @@ FLAGSHIP_L1_MODULES: tuple[str, ...] = (
     "Becoming.EndogenousTurning",
     "Becoming.MasterSpine",
 )
+
+L0_CENSUS_MODULES: tuple[str, ...] = (
+    *L0_KERNEL_MODULES,
+    "Becoming.FinitePrefixFirewall",
+    "Becoming.EvaluativeIndependence",
+    "Becoming.PremiseRecognition",
+    "Becoming.OplaxHistory",
+    "Becoming.DoubleKernel",
+)
+
+FORBIDDEN_OVERLAY_PREFIXES: tuple[str, ...] = (
+    "Mathlib",
+    "OperationalSpace",
+    "Batteries",
+    "Aesop",
+    "Qq",
+    "ProofWidgets",
+    "Std",
+    "Lake",
+)
+
+_IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)")
 
 FAILURE_BUCKETS: tuple[str, ...] = (
     "nat_depth",
@@ -126,6 +150,153 @@ def resolve_lean_path(lean_dir: Path = LEAN_DIR) -> str:
     return os.pathsep.join(entries)
 
 
+def _find_local_lean_source(module_name: str, lean_dir: Path = LEAN_DIR) -> Path | None:
+    rel_parts = module_name.split(".")
+    for base in (lean_dir / "becoming", lean_dir / "constructive-synthesis"):
+        cand = base / Path(*rel_parts).with_suffix(".lean")
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _parse_lean_imports(src: Path) -> list[str]:
+    imports: list[str] = []
+    for line in src.read_text(encoding="utf-8").splitlines():
+        m = _IMPORT_RE.match(line)
+        if m:
+            imports.append(m.group(1))
+    return imports
+
+
+def _find_olean_in_paths(module_name: str, search_dirs: list[Path]) -> Path | None:
+    rel = Path(*module_name.split(".")).with_suffix(".olean")
+    for d in search_dirs:
+        cand = d / rel
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _prepare_fresh_init_overlay(
+    modules: list[str] | tuple[str, ...],
+    base_lean_path: str,
+    lean_dir: Path,
+    lean_bin: str,
+    overlay_dir: Path,
+    timeout: int = 180,
+) -> list[str]:
+    """Compile ONLY stale/missing local Init-only `.olean`s into `overlay_dir`.
+
+    Never touches main `.lake` and strictly refuses any module whose import closure
+    references Mathlib/OperationalSpace/Std/Batteries (`BO10` Light Fast-Lane).
+    """
+    base_dirs = [Path(p) for p in base_lean_path.split(os.pathsep) if p]
+    visited: set[str] = set()
+    order: list[str] = []
+    deps_map: dict[str, list[str]] = {}
+    src_map: dict[str, Path] = {}
+
+    def walk(mod: str) -> bool:
+        if any(mod == p or mod.startswith(p + ".") for p in FORBIDDEN_OVERLAY_PREFIXES):
+            return False
+        if mod in visited:
+            return mod in src_map
+        visited.add(mod)
+        src = _find_local_lean_source(mod, lean_dir)
+        if src is None:
+            return False
+        imports = _parse_lean_imports(src)
+        if any(
+            any(imp == p or imp.startswith(p + ".") for p in FORBIDDEN_OVERLAY_PREFIXES)
+            for imp in imports
+        ):
+            return False
+        local_deps: list[str] = []
+        for imp in imports:
+            if walk(imp):
+                local_deps.append(imp)
+        src_map[mod] = src
+        deps_map[mod] = local_deps
+        order.append(mod)
+        return True
+
+    for m in modules:
+        walk(m)
+
+    effective_mtime_ns: dict[str, int] = {}
+    to_build: list[str] = []
+    for mod in order:
+        olean = _find_olean_in_paths(mod, base_dirs)
+        dep_max_ns = 0
+        dep_rebuilt = False
+        for dep in deps_map[mod]:
+            if dep in to_build:
+                dep_rebuilt = True
+            dep_ns = effective_mtime_ns.get(dep, 0)
+            if dep_ns > dep_max_ns:
+                dep_max_ns = dep_ns
+        needs_build = dep_rebuilt or olean is None or (dep_max_ns > 0 and olean.stat().st_mtime_ns < dep_max_ns)
+        if not needs_build and olean is not None:
+            effective_mtime_ns[mod] = olean.stat().st_mtime_ns
+        else:
+            to_build.append(mod)
+
+    if not to_build:
+        return []
+
+    # Lean stops at the first LEAN_PATH entry containing a namespace directory (e.g. `Becoming/`),
+    # so symlink sibling prebuilt `.olean`s into `overlay_dir` for any namespace directory we populate.
+    to_build_set = set(to_build)
+    populated_ns_dirs: set[Path] = set()
+    for mod in to_build:
+        rel_dir = Path(*mod.split(".")).parent
+        if rel_dir not in populated_ns_dirs:
+            populated_ns_dirs.add(rel_dir)
+            target_dir = overlay_dir / rel_dir
+            target_dir.mkdir(parents=True, exist_ok=True)
+            for bd in base_dirs:
+                src_dir = bd / rel_dir
+                if not src_dir.is_dir():
+                    continue
+                for entry in src_dir.iterdir():
+                    if entry.suffix == ".olean":
+                        mod_parts = list(rel_dir.parts) + [entry.stem]
+                        mod_name = ".".join(p for p in mod_parts if p and p != ".")
+                        if mod_name not in to_build_set:
+                            link_path = target_dir / entry.name
+                            if not link_path.exists():
+                                os.symlink(entry, link_path)
+                    elif entry.is_dir():
+                        sub_rel = rel_dir / entry.name
+                        if sub_rel not in populated_ns_dirs:
+                            link_path = target_dir / entry.name
+                            if not link_path.exists():
+                                os.symlink(entry, link_path)
+
+    compiled: list[str] = []
+    for mod in to_build:
+        out_olean = overlay_dir / Path(*mod.split(".")).with_suffix(".olean")
+        out_olean.parent.mkdir(parents=True, exist_ok=True)
+        env = dict(os.environ)
+        env["LEAN_NUM_THREADS"] = "1"
+        env["BECOMING_LEAN_SLOTS"] = "1"
+        env["LEAN_PATH"] = f"{overlay_dir}{os.pathsep}{base_lean_path}"
+        proc = subprocess.run(
+            [lean_bin, "-o", str(out_olean), str(src_map[mod])],
+            cwd=str(lean_dir),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        if proc.returncode != 0:
+            err = (proc.stderr.strip() or proc.stdout.strip())[:500]
+            raise RuntimeError(f"Fresh Init overlay compile failed for {mod} (rc={proc.returncode}): {err}")
+        compiled.append(mod)
+    return compiled
+
+
 def run_dump_lean(
     modules: list[str] | tuple[str, ...],
     *,
@@ -134,37 +305,50 @@ def run_dump_lean(
     include_helpers: bool = False,
     str_cap: int = 0,
     timeout: int = 180,
+    refresh_stale_init: bool = True,
 ) -> dict[str, Any]:
     lean_bin = resolve_lean_bin()
-    lean_path = resolve_lean_path(LEAN_DIR)
-    env = dict(os.environ)
-    env["LEAN_NUM_THREADS"] = "1"
-    env["BECOMING_LEAN_SLOTS"] = "1"
-    env["LEAN_PATH"] = lean_path
+    base_lean_path = resolve_lean_path(LEAN_DIR)
 
-    cmd: list[str] = [lean_bin, "--run", str(DUMP_LEAN)]
-    if decls:
-        cmd.extend([modules[0], *decls])
-    else:
-        cmd.extend(["--modules", ",".join(modules)])
-    if not use_twins:
-        cmd.append("--no-twins")
-    if include_helpers:
-        cmd.append("--include-helpers")
-    if str_cap > 0:
-        cmd.extend(["--str-cap", str(str_cap)])
+    with tempfile.TemporaryDirectory(prefix="lean_dcert_overlay_") as td:
+        lean_path = base_lean_path
+        if refresh_stale_init:
+            overlay_dir = Path(td)
+            built = _prepare_fresh_init_overlay(
+                modules, base_lean_path, LEAN_DIR, lean_bin, overlay_dir, timeout=timeout
+            )
+            if built:
+                lean_path = f"{overlay_dir}{os.pathsep}{base_lean_path}"
 
-    proc = subprocess.run(
-        cmd,
-        cwd=str(LEAN_DIR),
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        check=False,
-    )
+        env = dict(os.environ)
+        env["LEAN_NUM_THREADS"] = "1"
+        env["BECOMING_LEAN_SLOTS"] = "1"
+        env["LEAN_PATH"] = lean_path
+
+        cmd: list[str] = [lean_bin, "--run", str(DUMP_LEAN)]
+        if decls:
+            cmd.extend([modules[0], *decls])
+        else:
+            cmd.extend(["--modules", ",".join(modules)])
+        if not use_twins:
+            cmd.append("--no-twins")
+        if include_helpers:
+            cmd.append("--include-helpers")
+        if str_cap > 0:
+            cmd.extend(["--str-cap", str(str_cap)])
+
+        proc = subprocess.run(
+            cmd,
+            cwd=str(LEAN_DIR),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
     if proc.returncode != 0:
-        raise RuntimeError(f"Dump.lean failed (rc={proc.returncode}): {proc.stderr.strip()[:500]}")
+        err = (proc.stderr.strip() or proc.stdout.strip())[:500]
+        raise RuntimeError(f"Dump.lean failed (rc={proc.returncode}): {err}")
     lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
     if not lines:
         raise RuntimeError(f"Dump.lean produced empty output: {proc.stderr.strip()[:500]}")
@@ -557,7 +741,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--preset",
-        choices=("l0", "l0+l1", "sample"),
+        choices=("l0", "l0-census", "l0+l1", "sample"),
         default="l0",
         help="Module preset when --modules is omitted.",
     )
@@ -567,6 +751,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--export-lean", action="store_true", help="Also exercise op 6 roundtrip Lean 4 export.")
     parser.add_argument("--no-twins", action="store_true", help="Disable twin substitutions.")
     parser.add_argument("--include-std3-sample", action="store_true", help="Include OperationalSpace.Base Std3 cited check.")
+    parser.add_argument(
+        "--preserve-std3-from",
+        type=Path,
+        default=None,
+        help="Preserve pinned lean_checked_std3_cited entries from an existing census JSON without invoking Mathlib.",
+    )
     parser.add_argument("--max-steps", type=int, default=None, help="Optional kernel max_steps cap per target.")
     parser.add_argument("--max-traversals", type=int, default=None, help="Optional kernel max_traversals cap per target.")
     parser.add_argument("--max-branches", type=int, default=None, help="Optional kernel max_level_branches cap per target.")
@@ -579,6 +769,8 @@ def main(argv: list[str] | None = None) -> int:
             mods = [m.strip() for m in args.modules.split(",") if m.strip()]
         elif args.preset == "l0":
             mods = list(L0_KERNEL_MODULES)
+        elif args.preset == "l0-census":
+            mods = list(L0_CENSUS_MODULES)
         elif args.preset == "l0+l1":
             mods = list(L0_KERNEL_MODULES) + list(FLAGSHIP_L1_MODULES)
         else:
@@ -601,6 +793,19 @@ def main(argv: list[str] | None = None) -> int:
         receipt["totals"]["lean_checked_std3_cited"] += std3_receipt["totals"]["lean_checked_std3_cited"]
         receipt["totals"]["targets"] += std3_receipt["totals"]["targets"]
         receipt["per_module"].extend(std3_receipt["per_module"])
+    elif args.preserve_std3_from and args.preserve_std3_from.is_file():
+        prev = json.loads(args.preserve_std3_from.read_text(encoding="utf-8"))
+        prev_std3 = list(prev.get("std3_sample") or [])
+        if prev_std3:
+            receipt["std3_sample"] = prev_std3
+            receipt["totals"]["lean_checked_std3_cited"] += len(prev_std3)
+            receipt["totals"]["targets"] += len(prev_std3)
+            std3_mods = {str(it.get("module")) for it in prev_std3}
+            existing_mods = {str(m.get("module")) for m in receipt["per_module"]}
+            for pm in prev.get("per_module") or ():
+                if str(pm.get("module")) in std3_mods and str(pm.get("module")) not in existing_mods:
+                    receipt["per_module"].append(pm)
+            receipt["per_module"] = sorted(receipt["per_module"], key=lambda r: r["module"])
 
     text = json.dumps(receipt, indent=2, ensure_ascii=False)
     if args.out:

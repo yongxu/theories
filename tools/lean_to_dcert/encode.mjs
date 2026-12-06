@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -340,6 +341,28 @@ export function buildDcertPair(dumpJson, rootName) {
   return buildDcertPairFromIndex(byName, rootName, dumpJson.goal_source || 'lean-exported');
 }
 
+function resolveCommonDirKernelWasm() {
+  try {
+    const raw = execFileSync('git', ['-C', REPO_ROOT, 'rev-parse', '--git-common-dir'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (!raw) return null;
+    const gitCommon = path.isAbsolute(raw) ? raw : path.resolve(REPO_ROOT, raw);
+    const mainRoot = path.dirname(gitCommon);
+    const candidates = [
+      path.join(mainRoot, 'daoli-wasm', 'target', 'wasm32-unknown-unknown', 'release', 'daoli_kernel_wasm.wasm'),
+      path.join(mainRoot, 'daoli-wasm', 'web', 'dist', 'daoli_kernel_wasm.wasm'),
+    ];
+    for (const c of candidates) {
+      if (existsSync(c)) return c;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export class KernelVerifier {
   constructor(host, info) {
     this.host = host;
@@ -347,7 +370,20 @@ export class KernelVerifier {
   }
 
   static async create() {
-    const loadModule = await createNodeModuleLoader();
+    const baseLoader = await createNodeModuleLoader();
+    const loadModule = async (req) => {
+      try {
+        return await baseLoader(req);
+      } catch (err) {
+        if (!req.wasm_path && (req.module === 'kernel' || req.module === 'daoli_kernel_wasm')) {
+          const fallback = resolveCommonDirKernelWasm();
+          if (fallback) {
+            return await baseLoader({ ...req, wasm_path: fallback });
+          }
+        }
+        throw err;
+      }
+    };
     const host = createDaoliHost({ loadModule });
     const resp = await host.handleRequest({ action: 'invoke', module: 'kernel', op: 4 });
     if (!resp.ok) throw new Error(`daoli-kernel op 4 failed: ${JSON.stringify(resp)}`);
@@ -362,7 +398,6 @@ export class KernelVerifier {
       const n = Number(val) >>> 0;
       return n === 0 ? def : Math.min(n, ceil);
     };
-    // Default to generous ceilings up to op 4 so deep Lean closures don't trip 200k/32MiB defaults.
     return {
       maxSteps: clamp(budget.max_steps, c.max_steps, c.max_steps),
       maxBranches: clamp(budget.max_level_branches, c.max_level_branches, c.max_level_branches),
@@ -372,8 +407,18 @@ export class KernelVerifier {
     };
   }
 
-  async verifyDcert(certBytes, goalBytes, { declaredStratum = 'S1', budget = {}, exportLean = false } = {}) {
-    const b = this.clampBudget(budget);
+  fastBudget() {
+    const c = this.info.ceilings;
+    return {
+      maxSteps: Math.min(5_000_000, c.max_steps),
+      maxBranches: Math.min(1_048_576, c.max_level_branches),
+      maxTraversals: Math.min(25_000_000, c.max_traversals),
+      maxDepth: c.max_depth,
+      maxAllocBytes: Math.min(134_217_728, c.max_alloc_bytes),
+    };
+  }
+
+  async invokeOp5(certBytes, goalBytes, b) {
     const frame = Buffer.allocUnsafe(20 + 4 + certBytes.length + 4 + goalBytes.length);
     let off = 0;
     frame.writeUInt32LE(b.maxSteps, off); off += 4;
@@ -399,8 +444,39 @@ export class KernelVerifier {
         detail: resp.error?.message || 'WASM invocation failed',
       };
     }
-    const parsed = JSON.parse(utf8Decoder.decode(decodeBase64(resp.result_b64)));
-    if (!parsed.ok) return parsed;
+    return JSON.parse(utf8Decoder.decode(decodeBase64(resp.result_b64)));
+  }
+
+  async verifyDcert(certBytes, goalBytes, { declaredStratum = 'S1', budget = {}, exportLean = false } = {}) {
+    const hasExplicitBudget =
+      budget &&
+      (budget.max_steps !== undefined ||
+        budget.max_level_branches !== undefined ||
+        budget.max_traversals !== undefined ||
+        budget.max_depth !== undefined ||
+        budget.max_alloc_bytes !== undefined);
+
+    let b = hasExplicitBudget ? this.clampBudget(budget) : this.fastBudget();
+    let parsed = await this.invokeOp5(certBytes, goalBytes, b);
+    let escalated = false;
+
+    if (
+      !parsed.ok &&
+      !hasExplicitBudget &&
+      typeof parsed.code === 'string' &&
+      parsed.code.startsWith('E-LIMIT:') &&
+      parsed.code !== 'E-LIMIT:DEPTH'
+    ) {
+      b = this.clampBudget({});
+      parsed = await this.invokeOp5(certBytes, goalBytes, b);
+      escalated = true;
+    }
+
+    if (!parsed.ok) {
+      if (escalated) parsed.budget_escalated = true;
+      return parsed;
+    }
+    if (escalated) parsed.budget_escalated = true;
 
     if (declaredStratum && !stratumLe(parsed.stratum, declaredStratum)) {
       return {
