@@ -11,6 +11,106 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 6
 
+<a id="module-9e5e6cf6186d"></a>
+
+<details>
+<summary>ScaleCondensationWalls.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean`
+
+Imports: `OpenOntology.ScaleCondensationTheory`, `OpenOntology.ScaleCondensationWitnesses`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.broken_u1_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L28) | 28 |
+| [OpenOntology.ScaleCondensation.broken_u2_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L38) | 38 |
+| [OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L49) | 49 |
+| [OpenOntology.ScaleCondensation.condWireNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L80) | 80 |
+| [OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L124) | 124 |
+| [OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L155) | 155 |
+| [OpenOntology.ScaleCondensation.coneIface_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L181) | 181 |
+| [OpenOntology.ScaleCondensation.extLe_extMin_of_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L210) | 210 |
+| [OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L224) | 224 |
+| [OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L445) | 445 |
+
+Definitions and types:
+
+- `def` [OpenOntology.ScaleCondensation.brokenNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L21) (L21)
+- `def` [OpenOntology.ScaleCondensation.brokenGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L25) (L25)
+- `def` [OpenOntology.ScaleCondensation.condWireNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L77) (L77)
+- `def` [OpenOntology.ScaleCondensation.condWireMicroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L86) (L86)
+- `def` [OpenOntology.ScaleCondensation.condWireEvilMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L104) (L104)
+- `def` [OpenOntology.ScaleCondensation.coneDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L162) (L162)
+- `def` [OpenOntology.ScaleCondensation.coneIface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L168) (L168)
+- `def` [OpenOntology.ScaleCondensation.coneOOver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L172) (L172)
+- `def` [OpenOntology.ScaleCondensation.coneOCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L175) (L175)
+- `def` [OpenOntology.ScaleCondensation.coneOMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWalls.lean#L178) (L178)
+
+</details>
+
+<a id="module-dd51793c91a9"></a>
+
+<details>
+<summary>ScaleCondensationWitnesses.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean`
+
+Imports: `OpenOntology.ScaleCondensationTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.ScaleCondensation.mem_dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L21) | 21 |
+| [OpenOntology.ScaleCondensation.dom4_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L27) | 27 |
+| [OpenOntology.ScaleCondensation.eqLeft_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L45) | 45 |
+| [OpenOntology.ScaleCondensation.coneNext_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L62) | 62 |
+| [OpenOntology.ScaleCondensation.coneNext_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L69) | 69 |
+| [OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L79) | 79 |
+| [OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L105) | 105 |
+| [OpenOntology.ScaleCondensation.macroBlockFalse_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L160) | 160 |
+| [OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L195) | 195 |
+| [OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L241) | 241 |
+| [OpenOntology.ScaleCondensation.macroConeStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L306) | 306 |
+| [OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L349) | 349 |
+| [OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L392) | 392 |
+| [OpenOntology.ScaleCondensation.microRichStage_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L472) | 472 |
+| [OpenOntology.ScaleCondensation.nextScaleMacroStage_kernel_of_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L546) | 546 |
+| [OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L668) | 668 |
+
+Definitions and types:
+
+- `def` [OpenOntology.ScaleCondensation.dom4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L18) (L18)
+- `def` [OpenOntology.ScaleCondensation.eqLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L42) (L42)
+- `def` [OpenOntology.ScaleCondensation.coneNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L52) (L52)
+- `def` [OpenOntology.ScaleCondensation.coneActs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L55) (L55)
+- `def` [OpenOntology.ScaleCondensation.coneDebitNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L57) (L57)
+- `def` [OpenOntology.ScaleCondensation.coneGuardB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L60) (L60)
+- `def` [OpenOntology.ScaleCondensation.macroBlockFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L154) (L154)
+- `def` [OpenOntology.ScaleCondensation.macroBlockTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L157) (L157)
+- `def` [OpenOntology.ScaleCondensation.macroConeBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L164) (L164)
+- `def` [OpenOntology.ScaleCondensation.coneReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L169) (L169)
+- `def` [OpenOntology.ScaleCondensation.microConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L175) (L175)
+- `def` [OpenOntology.ScaleCondensation.overCoarseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L222) (L222)
+- `def` [OpenOntology.ScaleCondensation.macroConeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L280) (L280)
+- `def` [OpenOntology.ScaleCondensation.macroConeStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L288) (L288)
+- `def` [OpenOntology.ScaleCondensation.condensePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L337) (L337)
+- `def` [OpenOntology.ScaleCondensation.microConeCondensedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L342) (L342)
+- `def` [OpenOntology.ScaleCondensation.microRichStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L453) (L453)
+- `def` [OpenOntology.ScaleCondensation.microRichStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L456) (L456)
+- `def` [OpenOntology.ScaleCondensation.nextScaleAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L502) (L502)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L507) (L507)
+- `def` [OpenOntology.ScaleCondensation.nextScaleMacroStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L519) (L519)
+- `def` [OpenOntology.ScaleCondensation.nextScaleStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L543) (L543)
+- `def` [OpenOntology.ScaleCondensation.macroToNextRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L600) (L600)
+- `def` [OpenOntology.ScaleCondensation.richToMacroHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L629) (L629)
+- `def` [OpenOntology.ScaleCondensation.macroToNextHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L644) (L644)
+- `def` [OpenOntology.ScaleCondensation.microToNextScaleChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationWitnesses.lean#L657) (L657)
+
+</details>
+
 <a id="module-0cf9bf6190ee"></a>
 
 <details>

@@ -3860,6 +3860,23 @@
         "theories/becoming/chapters/02-MAP.md"
       ]
     },
+    "experiments/daoli-kernel-verification/fuzz/findings/IMAX-MAX-REFLEXIVITY-DIAGNOSTIC.md": {
+      "title": "Static Diagnostic: `imax-max-reflexivity.lean` Lean-Oracle Compatibility Finding",
+      "local_links": [
+        "experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md",
+        "experiments/daoli-kernel-verification/check_matrix.py",
+        "experiments/daoli-kernel-verification/fuzz/findings/imax-max-idempotence.lean",
+        "experiments/daoli-kernel-verification/fuzz/findings/imax-max-idempotence.log",
+        "experiments/daoli-kernel-verification/fuzz/findings/imax-max-reflexivity.lean",
+        "experiments/daoli-kernel-verification/fuzz/findings/imax-max-reflexivity.log",
+        "experiments/daoli-kernel-verification/fuzz/fuzz-report.json",
+        "experiments/daoli-kernel-verification/fuzz/run_fuzz_suite.py",
+        "experiments/daoli-kernel-verification/fuzz/rust_prop_runner/src/algebra.rs",
+        "experiments/daoli-kernel-verification/fuzz/shrink_levels.py",
+        "experiments/daoli-kernel-verification/matrix.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/LevelAlgebra.lean"
+      ]
+    },
     "experiments/drain-beyond-the-reward/DESIGN.md": {
       "title": "LA4: the drain beyond the reward, under training by gradient (design)",
       "local_links": [

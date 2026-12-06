@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2975,
-    "distinct_byte_contents": 2595,
+    "lean_paths": 2980,
+    "distinct_byte_contents": 2600,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1781
+      "working-source": 1786
     },
-    "working_named_theorem_lemma_occurrences": 51336,
-    "working_explicit_named_declaration_occurrences": 78662,
+    "working_named_theorem_lemma_occurrences": 51465,
+    "working_explicit_named_declaration_occurrences": 78839,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 593,
-      "becoming-periphery": 511,
+      "becoming-periphery": 516,
       "becoming-ring": 19,
       "concern": 15,
       "core": 180,
@@ -8128,6 +8128,51 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-cognition-mirror/AestheticCognitionMirror/TasteCommunityAndStyleEvolution.lean",
       "sha256": "f5a0c09e70bb3a244d089716b26cc9af73d1f9b90e654526271d265317cdf89d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening.lean",
+      "sha256": "5b8d56c9febae9f086d7e17b113553c66bfc47356abe9f802d53f5c123494e48",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/AbelianGroupHolonomy.lean",
+      "sha256": "59c98edcbe265bcfd6a16e2d419e9833a5524ac9fee3528977628731ed5f060e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/CrossFrontierFolding.lean",
+      "sha256": "60adeb90bcfea7c930817137855ae6eb3f950bb7d7c167a5d1f57e67c32fee15",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/NonlinearISSLearningBridge.lean",
+      "sha256": "a05d31e3210d42bb9a068d778b3199fb86c6cb688582ad8a2a277080ce19f3f4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/PaceDerivedGateLag.lean",
+      "sha256": "d6ee04bacfa70f60640bc095eaa3ffb751211f6266cba11603e539e70ce2577b",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -20123,7 +20168,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "experiments/daoli-kernel-verification/fuzz/findings/IMAX-MAX-REFLEXIVITY-DIAGNOSTIC.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -302433,6 +302480,546 @@
       },
       "print_axioms_commands": 0
     },
+    "59c98edcbe265bcfd6a16e2d419e9833a5524ac9fee3528977628731ed5f060e": {
+      "byte_size": 53106,
+      "line_count": 1000,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.LinearGluing",
+        "AestheticCognitionMirror.FrustrationGluingCore"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "mod_lt_of_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.mod_lt_of_pos",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "mod_mod_of_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.mod_mod_of_pos",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "add_mod_left_of_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.add_mod_left_of_pos",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "add_mod_right_of_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.add_mod_right_of_pos",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "add_mod_both_of_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.add_mod_both_of_pos",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "addZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "negZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.negZ",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "subZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_lt",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "subZ_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ_lt",
+          "line": 94
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_comm",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_comm",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_assoc",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_assoc",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_zero_mod",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_zero_mod",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_addZ_mod",
+          "qualified_name_hint": "AestheticMirrorDeepening.zero_addZ_mod",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_zero_of_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_zero_of_lt",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_addZ_of_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.zero_addZ_of_lt",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_mod_left",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_mod_left",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_mod_right",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_mod_right",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "add_compl_mod_eq",
+          "qualified_name_hint": "AestheticMirrorDeepening.add_compl_mod_eq",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "subZ_self",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ_self",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "subZ_telescope",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ_telescope",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "subZ_addZ_cancel",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ_addZ_cancel",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_subZ_cancel",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_subZ_cancel",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "addZ_left_cancel",
+          "qualified_name_hint": "AestheticMirrorDeepening.addZ_left_cancel",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "subZ_shift_iff",
+          "qualified_name_hint": "AestheticMirrorDeepening.subZ_shift_iff",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "holonomyZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomyZ_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ_lt",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "walkCoboundaryZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.walkCoboundaryZ",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "cycleCoboundaryZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleCoboundaryZ",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "integrateZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.integrateZ",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCoboundaryZ_length",
+          "qualified_name_hint": "AestheticMirrorDeepening.walkCoboundaryZ_length",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCoboundaryZ_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.walkCoboundaryZ_lt",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "integrateZ_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.integrateZ_lt",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomyZ_walkCoboundary",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ_walkCoboundary",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomyZ_cycleCoboundary",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ_cycleCoboundary",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCoboundaryZ_integrate",
+          "qualified_name_hint": "AestheticMirrorDeepening.walkCoboundaryZ_integrate",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "map_mod_eq_self",
+          "qualified_name_hint": "AestheticMirrorDeepening.map_mod_eq_self",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomyZ_map_mod",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ_map_mod",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_holonomy_mod_iff_potential_witness",
+          "qualified_name_hint": "AestheticMirrorDeepening.zero_holonomy_mod_iff_potential_witness",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_holonomy_canonical_iff_potential_witness",
+          "qualified_name_hint": "AestheticMirrorDeepening.zero_holonomy_canonical_iff_potential_witness",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "potential_witness_gauge_mod",
+          "qualified_name_hint": "AestheticMirrorDeepening.potential_witness_gauge_mod",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "mismatchZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.mismatchZ",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "hammingZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.hammingZ",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "mismatchZ_self",
+          "qualified_name_hint": "AestheticMirrorDeepening.mismatchZ_self",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "mismatchZ_congr_iff",
+          "qualified_name_hint": "AestheticMirrorDeepening.mismatchZ_congr_iff",
+          "line": 365
+        },
+        {
+          "kind": "theorem",
+          "name": "hammingZ_walk_integrate",
+          "qualified_name_hint": "AestheticMirrorDeepening.hammingZ_walk_integrate",
+          "line": 387
+        },
+        {
+          "kind": "theorem",
+          "name": "eq_mod_of_hammingZ_zero",
+          "qualified_name_hint": "AestheticMirrorDeepening.eq_mod_of_hammingZ_zero",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "nonzero_holonomy_cycle_frustration_lower_bound",
+          "qualified_name_hint": "AestheticMirrorDeepening.nonzero_holonomy_cycle_frustration_lower_bound",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "edgeResidualZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.edgeResidualZ",
+          "line": 524
+        },
+        {
+          "kind": "def",
+          "name": "totalResidualZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.totalResidualZ",
+          "line": 528
+        },
+        {
+          "kind": "theorem",
+          "name": "total_coboundary_mod_eq",
+          "qualified_name_hint": "AestheticMirrorDeepening.total_coboundary_mod_eq",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "total_coboundary_add_residual_mod",
+          "qualified_name_hint": "AestheticMirrorDeepening.total_coboundary_add_residual_mod",
+          "line": 542
+        },
+        {
+          "kind": "theorem",
+          "name": "nonzero_holonomy_residual_lower_bound",
+          "qualified_name_hint": "AestheticMirrorDeepening.nonzero_holonomy_residual_lower_bound",
+          "line": 567
+        },
+        {
+          "kind": "def",
+          "name": "weightedDiscrepancy",
+          "qualified_name_hint": "AestheticMirrorDeepening.weightedDiscrepancy",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedDiscrepancy_mono_weights",
+          "qualified_name_hint": "AestheticMirrorDeepening.weightedDiscrepancy_mono_weights",
+          "line": 601
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedDiscrepancy_mono_err",
+          "qualified_name_hint": "AestheticMirrorDeepening.weightedDiscrepancy_mono_err",
+          "line": 610
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedDiscrepancy_scale",
+          "qualified_name_hint": "AestheticMirrorDeepening.weightedDiscrepancy_scale",
+          "line": 619
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedDiscrepancy_floor_ge_mul_total",
+          "qualified_name_hint": "AestheticMirrorDeepening.weightedDiscrepancy_floor_ge_mul_total",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_discrepancy_monotonicity",
+          "qualified_name_hint": "AestheticMirrorDeepening.weighted_discrepancy_monotonicity",
+          "line": 648
+        },
+        {
+          "kind": "def",
+          "name": "addFin",
+          "qualified_name_hint": "AestheticMirrorDeepening.addFin",
+          "line": 686
+        },
+        {
+          "kind": "def",
+          "name": "subFin",
+          "qualified_name_hint": "AestheticMirrorDeepening.subFin",
+          "line": 690
+        },
+        {
+          "kind": "def",
+          "name": "zmodAmounts",
+          "qualified_name_hint": "AestheticMirrorDeepening.zmodAmounts",
+          "line": 694
+        },
+        {
+          "kind": "def",
+          "name": "vertexMarkZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.vertexMarkZ",
+          "line": 701
+        },
+        {
+          "kind": "theorem",
+          "name": "vertexMarkZ_closes",
+          "qualified_name_hint": "AestheticMirrorDeepening.vertexMarkZ_closes",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "telescope_zmod",
+          "qualified_name_hint": "AestheticMirrorDeepening.telescope_zmod",
+          "line": 709
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomyZ_map_eq_totalOf",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomyZ_map_eq_totalOf",
+          "line": 720
+        },
+        {
+          "kind": "def",
+          "name": "cycleDefectSystemZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleDefectSystemZ",
+          "line": 732
+        },
+        {
+          "kind": "def",
+          "name": "cycleWitnessZ",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleWitnessZ",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleWitnessZ_length",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleWitnessZ_length",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "fst_mem_tagged",
+          "qualified_name_hint": "AestheticMirrorDeepening.fst_mem_tagged",
+          "line": 750
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleWitnessZ_annihilates",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleWitnessZ_annihilates",
+          "line": 762
+        },
+        {
+          "kind": "theorem",
+          "name": "general_zmod_cycle_gluing_contradiction",
+          "qualified_name_hint": "AestheticMirrorDeepening.general_zmod_cycle_gluing_contradiction",
+          "line": 784
+        },
+        {
+          "kind": "def",
+          "name": "boolToZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2",
+          "line": 825
+        },
+        {
+          "kind": "def",
+          "name": "z2ToBool",
+          "qualified_name_hint": "AestheticMirrorDeepening.z2ToBool",
+          "line": 828
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToZ2_lt_two",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2_lt_two",
+          "line": 830
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToZ2_inj",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2_inj",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToZ2_z2ToBool_of_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2_z2ToBool_of_lt",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "map_boolToZ2_inj",
+          "qualified_name_hint": "AestheticMirrorDeepening.map_boolToZ2_inj",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToZ2_xor",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2_xor",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "boolToZ2_sub",
+          "qualified_name_hint": "AestheticMirrorDeepening.boolToZ2_sub",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "holonomy_eq_holonomyZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.holonomy_eq_holonomyZ2",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCoboundary_eq_walkCoboundaryZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.walkCoboundary_eq_walkCoboundaryZ2",
+          "line": 869
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleCoboundary_eq_cycleCoboundaryZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.cycleCoboundary_eq_cycleCoboundaryZ2",
+          "line": 882
+        },
+        {
+          "kind": "theorem",
+          "name": "mismatch_eq_mismatchZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.mismatch_eq_mismatchZ2",
+          "line": 887
+        },
+        {
+          "kind": "theorem",
+          "name": "hamming_eq_hammingZ2",
+          "qualified_name_hint": "AestheticMirrorDeepening.hamming_eq_hammingZ2",
+          "line": 893
+        },
+        {
+          "kind": "theorem",
+          "name": "ha2_xor_holonomy_recovered_from_zmod",
+          "qualified_name_hint": "AestheticMirrorDeepening.ha2_xor_holonomy_recovered_from_zmod",
+          "line": 911
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "theorem": 66
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "5a22ea5b09b1a621cc91ccca50eeaca9644985bbeb5a21ddc91c51d08108bfd6": {
       "byte_size": 10951,
       "line_count": 217,
@@ -308189,6 +308776,26 @@
         "structure": 1,
         "theorem": 89
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5b8d56c9febae9f086d7e17b113553c66bfc47356abe9f802d53f5c123494e48": {
+      "byte_size": 3127,
+      "line_count": 41,
+      "imports": [
+        "AestheticMirrorDeepening.PaceDerivedGateLag",
+        "AestheticMirrorDeepening.AbelianGroupHolonomy",
+        "AestheticMirrorDeepening.NonlinearISSLearningBridge",
+        "AestheticMirrorDeepening.CrossFrontierFolding"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -322796,6 +323403,298 @@
         "def": 35,
         "structure": 1,
         "theorem": 161
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "60adeb90bcfea7c930817137855ae6eb3f950bb7d7c167a5d1f57e67c32fee15": {
+      "byte_size": 46554,
+      "line_count": 811,
+      "imports": [
+        "HarmonyAesthetics",
+        "AestheticCognitionMirror",
+        "OverlapGapGluing.LocalGlobalGluing",
+        "PolyTimeOversight",
+        "CrossScaleUnification.WindowOrder",
+        "CrossScaleUnification.SplitDivergence",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "addParity_eq_xor",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.addParity_eq_xor",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOver_eq_holonomy",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.oddOver_eq_holonomy",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOver_eq_parityAmounts_totalOf",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.oddOver_eq_parityAmounts_totalOf",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_indexList_lt",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.mem_indexList_lt",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_indexList_of_lt",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.mem_indexList_of_lt",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "indexList_distinct",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.indexList_distinct",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_eq",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.natEqb_eq",
+          "line": 112
+        },
+        {
+          "kind": "def",
+          "name": "cycleParityCounts",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParityCounts",
+          "line": 120
+        },
+        {
+          "kind": "def",
+          "name": "cycleParitySystem",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParitySystem",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleParityCounts_and_eq_vertexMark",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParityCounts_and_eq_vertexMark",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleParitySystem_value_eq",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParitySystem_value_eq",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleParitySystem_support_iff",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParitySystem_support_iff",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleParitySystem_contradicts_of_odd_holonomy",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleParitySystem_contradicts_of_odd_holonomy",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "cycle_frustration_forbids_ogp_global_section",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycle_frustration_forbids_ogp_global_section",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "cycle_glues_or_contradicts_via_ogp",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycle_glues_or_contradicts_via_ogp",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "parityTotal_spike_indexList",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.parityTotal_spike_indexList",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "cycleEdgeLocalAssign",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleEdgeLocalAssign",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleEdgeLocalAssign_support",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycleEdgeLocalAssign_support",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "cycle_mixture_ceiling_and_indexed_gap",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cycle_mixture_ceiling_and_indexed_gap",
+          "line": 303
+        },
+        {
+          "kind": "theorem",
+          "name": "comma_cycle_folds_into_ogp_obstruction",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.comma_cycle_folds_into_ogp_obstruction",
+          "line": 332
+        },
+        {
+          "kind": "def",
+          "name": "ObsFactored",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.ObsFactored",
+          "line": 350
+        },
+        {
+          "kind": "theorem",
+          "name": "acceptProb_diracDist",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.acceptProb_diracDist",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "obsFactored_merged_pair_blind",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.obsFactored_merged_pair_blind",
+          "line": 372
+        },
+        {
+          "kind": "def",
+          "name": "parityCultureEmbed",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.parityCultureEmbed",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "consensusSurface_parityCultureEmbed_const",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.consensusSurface_parityCultureEmbed_const",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "paritySixWordEmbed",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.paritySixWordEmbed",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "sixWordSurfaceObs_paritySixWordEmbed_const",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixWordSurfaceObs_paritySixWordEmbed_const",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "pullback_const_in_queryBounded",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.pullback_const_in_queryBounded",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "parityCultureEmbed_grounding_prob",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.parityCultureEmbed_grounding_prob",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "paritySixWordEmbed_gates_prob",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.paritySixWordEmbed_gates_prob",
+          "line": 469
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_plant_folds_t2_t4_blindness",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.parity_plant_folds_t2_t4_blindness",
+          "line": 515
+        },
+        {
+          "kind": "def",
+          "name": "sixGateFullWindow",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGateFullWindow",
+          "line": 556
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGateFull_refines_surface",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGateFull_refines_surface",
+          "line": 562
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGateSurface_fiberSplit",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGateSurface_fiberSplit",
+          "line": 572
+        },
+        {
+          "kind": "theorem",
+          "name": "staticProxy_fiberSplit_persists_to_score",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.staticProxy_fiberSplit_persists_to_score",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGate_surface_vs_full_windowOrder",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGate_surface_vs_full_windowOrder",
+          "line": 601
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGateStreamPrefix_coarsen",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGateStreamPrefix_coarsen",
+          "line": 636
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGate_prefix_split_coarsens",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGate_prefix_split_coarsens",
+          "line": 657
+        },
+        {
+          "kind": "def",
+          "name": "uniformSixHistory",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.uniformSixHistory",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "takePrefix_uniformSixHistory_append",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.takePrefix_uniformSixHistory_append",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGate_lag_window_wall_via_windowOrder",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGate_lag_window_wall_via_windowOrder",
+          "line": 706
+        },
+        {
+          "kind": "theorem",
+          "name": "sixGate_surface_kl_split_witness",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sixGate_surface_kl_split_witness",
+          "line": 738
+        },
+        {
+          "kind": "structure",
+          "name": "CrossFrontierFoldingSummary",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.CrossFrontierFoldingSummary",
+          "line": 769
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_frontier_folding_master",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.cross_frontier_folding_master",
+          "line": 803
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 1,
+        "theorem": 35
       },
       "textual_markers": {
         "sorry": [],
@@ -506145,6 +507044,154 @@
       },
       "print_axioms_commands": 4
     },
+    "a05d31e3210d42bb9a068d778b3199fb86c6cb688582ad8a2a277080ce19f3f4": {
+      "byte_size": 29277,
+      "line_count": 530,
+      "imports": [
+        "RobustInternalModelStability.NonlinearISSTracking",
+        "RobustInternalModelStability.SynthesisAndWalls",
+        "AestheticCognitionMirror.AestheticCognitiveLearningBridge",
+        "HarmonyAesthetics.SixWordBoundaryFirewall",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "saturatingPhi",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.saturatingPhi",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "saturatingPhi_sector",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.saturatingPhi_sector",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "saturatingPhi_nonlinear",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.saturatingPhi_nonlinear",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "sectorNonlinearSub",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sectorNonlinearSub",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorNonlinearSub_coercive",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sectorNonlinearSub_coercive",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "sectorNonlinearSub_serial",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.sectorNonlinearSub_serial",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_iss_plasticity_contraction_and_tube",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.nonlinear_iss_plasticity_contraction_and_tube",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "saturating_nonlinear_plasticity_witness",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.saturating_nonlinear_plasticity_witness",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "linearPlasticitySub",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.linearPlasticitySub",
+          "line": 284
+        },
+        {
+          "kind": "def",
+          "name": "trivialZeroISSSub",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.trivialZeroISSSub",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "linear_plasticity_sandwich_as_iss_case",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.linear_plasticity_sandwich_as_iss_case",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_iss_sharp_breakdown_walls",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.nonlinear_iss_sharp_breakdown_walls",
+          "line": 404
+        },
+        {
+          "kind": "structure",
+          "name": "ISSLearningParams",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.ISSLearningParams",
+          "line": 459
+        },
+        {
+          "kind": "def",
+          "name": "issLearningMechanicsLaw",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issLearningMechanicsLaw",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "issReferenceParams",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issReferenceParams",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "issReferenceParams_satisfies",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issReferenceParams_satisfies",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "issPrefTarget",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issPrefTarget",
+          "line": 496
+        },
+        {
+          "kind": "def",
+          "name": "issAesthTarget",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issAesthTarget",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "issEthTarget",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.issEthTarget",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_iss_boundary_separations",
+          "qualified_name_hint": "AestheticMirrorDeepeningDynamics.nonlinear_iss_boundary_separations",
+          "line": 506
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 1,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a0712f4c89f898a22d513885a88b779c0eb14d431f07978e2b735b4375b873ae": {
       "byte_size": 9533,
       "line_count": 176,
@@ -669281,6 +670328,193 @@
       "declaration_counts": {
         "def": 3,
         "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d6ee04bacfa70f60640bc095eaa3ffb751211f6266cba11603e539e70ce2577b": {
+      "byte_size": 30920,
+      "line_count": 491,
+      "imports": [
+        "Becoming.Pace",
+        "Becoming.PacedStock",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "AestheticCognitionMirror.DynamicSixWordMechanism"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "paceMinLag",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceMinLag",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "paceMinLag_succ_two",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceMinLag_succ_two",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "dissolving_step_eq",
+          "qualified_name_hint": "AestheticMirrorDeepening.dissolving_step_eq",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "paceMinLag_pos",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceMinLag_pos",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_derived_minimal_lag",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_derived_minimal_lag",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_derived_lag_least",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_derived_lag_least",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "fastRuleSafe",
+          "qualified_name_hint": "AestheticMirrorDeepening.fastRuleSafe",
+          "line": 118
+        },
+        {
+          "kind": "def",
+          "name": "fastRuleStealth",
+          "qualified_name_hint": "AestheticMirrorDeepening.fastRuleStealth",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "fastProbeObs",
+          "qualified_name_hint": "AestheticMirrorDeepening.fastProbeObs",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "fastRuleCourse",
+          "qualified_name_hint": "AestheticMirrorDeepening.fastRuleCourse",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "fastProbeObs_eq_ite",
+          "qualified_name_hint": "AestheticMirrorDeepening.fastProbeObs_eq_ite",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "paceObsPrefix",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceObsPrefix",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "paceObsPrefix_eq_of_lt",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceObsPrefix_eq_of_lt",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "paced_fast_eq_orbit_on_prefix",
+          "qualified_name_hint": "AestheticMirrorDeepening.paced_fast_eq_orbit_on_prefix",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "subwindow_stealth_indistinguishable",
+          "qualified_name_hint": "AestheticMirrorDeepening.subwindow_stealth_indistinguishable",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_lt_of_lt_add",
+          "qualified_name_hint": "AestheticMirrorDeepening.nat_sub_lt_of_lt_add",
+          "line": 256
+        },
+        {
+          "kind": "def",
+          "name": "paceDerivedGateParams",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceDerivedGateParams",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "gate_latency_derived_bounds",
+          "qualified_name_hint": "AestheticMirrorDeepening.gate_latency_derived_bounds",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_derived_gate_viable_iff_margin",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_derived_gate_viable_iff_margin",
+          "line": 279
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_derived_stealth_burst_beats_gate",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_derived_stealth_burst_beats_gate",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_derived_lag_dichotomy",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_derived_lag_dichotomy",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_stock_coupled_impossibility",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_stock_coupled_impossibility",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "PaceGateMechanicsLaw",
+          "qualified_name_hint": "AestheticMirrorDeepening.PaceGateMechanicsLaw",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "paceGateWitnessCfg",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceGateWitnessCfg",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "paceGateWitnessCfg_satisfies",
+          "qualified_name_hint": "AestheticMirrorDeepening.paceGateWitnessCfg_satisfies",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_gate_finite_prefix_never_certifies",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_gate_finite_prefix_never_certifies",
+          "line": 453
+        },
+        {
+          "kind": "theorem",
+          "name": "pace_gate_mechanics_never_entails_value",
+          "qualified_name_hint": "AestheticMirrorDeepening.pace_gate_mechanics_never_entails_value",
+          "line": 469
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 18
       },
       "textual_markers": {
         "sorry": [],
