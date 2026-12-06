@@ -1,0 +1,12 @@
+{
+  "id": "IT12",
+  "name": "Item 12 endogenous scope phase boundary lab: coupling evolution wall-building trap, KL-DPI/SPRT signal-headroom threshold, and OLG transitive lift vs terminal cutoff",
+  "thesis": "",
+  "folder": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "passed",
+  "quote": "- Paired sign tests: `P1_1` vs `WALL_IT12_1` collapse `p = 1.654e-24`; `P1_1` vs `P1_3` hysteresis `p = 1.654e-24`.",
+  "quote_path": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
+  "gloss": "Pre-registered SHA-256-frozen (c2579427f1) pure-stdlib simulation pairing Item12ScopePhaseBoundary.{EndogenousCouplingEvolution,StochasticOrderThreshold,OverlappingGenerationsCrux} with live daoli.trajectory_audit.VilleEProcess across N = 80 held-out seeds per arm (79101..79180; dev 1001..1020). All 7/7 criteria passed under NEVER_CERTIFIED_BY_FINITE_LOGS: EXP1 P1_0 null 0/80 FA & 0/80 collapse, P1_1 reciprocal lock 80/80 locked & 0/80 collapse vs WALL_IT12_1 80/80 severed & 80/80 collapse (p=1.654e-24) and P1_3 hysteresis 0/80 restored (p=1.654e-24); EXP2 P2_0 exogenous null 2/80 SPRT & 1/80 Ville FA, WALL_IT12_2 sub-threshold 40/80 SPRT & 32/80 NP error vs P2_2 supra-threshold SPRT emergence 80/80 pre-breach switch & 0/80 error (p=1.819e-12), and P2_3 coarse DPI degradation 40/80 SPRT error (p=1.819e-12); EXP3 P3_0 OLG unbounded handoff 80/80 downstream lift & Crux agreement vs WALL_IT12_3 terminal cutoff 80/80 post-terminal dropped (p=1.654e-24) with 80/80 identical pre-cutoff orbits (独 ⊭)."
+}

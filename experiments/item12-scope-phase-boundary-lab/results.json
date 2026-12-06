@@ -1,0 +1,232 @@
+{
+  "row": "IT12",
+  "lab": "item12-scope-phase-boundary-lab",
+  "split": "held_out",
+  "rule2_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "freeze_spec_sha256": "c2579427f1d7a677dadebc5866cc9db989cced3875b624d51a87f41243c2089c",
+  "seeds": [
+    79101,
+    79180
+  ],
+  "n_per_arm": 80,
+  "criteria_statements": {
+    "C1_p1_null_type1_control": "`P1_0_null_coupled_baseline` keeps `VilleEProcess` false-alarm rate `<= 0.125` and ruin collapse `<= 0.05`.",
+    "C2_p1_reciprocal_lock_vs_wall_it12_1": "`P1_1_reciprocal_lock_above_threshold` maintains wide-scope reciprocal lock (`IncreasingInOwn`) on `>= 0.90` of seeds with collapse `<= 0.05`, whereas `P1_2_wall_it12_1_decoupling_trap` (`c_sever < c_sustain`) severs external coupling on `>= 0.90` of seeds and breaches `ruin_floor` on `>= 0.85` of seeds despite `VilleEProcess` alarms (`>= 0.85`), collapsing strictly more than `P1_1` (`sign test p < 0.01`).",
+    "C3_p1_hysteresis_irreversible_wall": "`P1_3_hysteresis_irreversible_wall` remains trapped in contracted myopic scope on `>= 0.90` of seeds (`<= 0.05` restorations), strictly failing recovery vs `P1_1` (`sign test p < 0.01`).",
+    "C4_p2_exogenous_null_control": "`P2_0_exogenous_noise_null` keeps both SPRT and `VilleEProcess` false endogenous-lock alarms `<= 0.10`.",
+    "C5_p2_wall_it12_2_subthreshold_vs_sprt_emergence": "`P2_1_wall_it12_2_subthreshold` (`T_headroom * KL < log(1/delta)`) suffers total error `>= 0.45` across both SPRT and matched Neyman-Pearson oracle, whereas `P2_2_suprathreshold_sprt_emergence` (`T_headroom * KL >> log(1/delta)`) switches to `IncreasingInOwn` pre-breach on `>= 0.90` of seeds with total error `<= 0.05` (`<= delta`, beating `P2_1` at `sign test p < 1e-6`).",
+    "C6_p2_coarse_dpi_degradation": "`P2_3_coarse_quantized_dpi_loss` exhibits `KL_coarse < KL_fine` (`100%`) and total error `>= 0.45`, strictly worse than `P2_2` (`sign test p < 1e-6`).",
+    "C7_p3_olg_transitive_lift_vs_wall_it12_3_cutoff": "`P3_0_olg_unbounded_handoff` preserves downstream generations `1..6` past generation `0`'s lifespan (`tau = 4`) on `>= 0.95` of seeds; `P3_1_wall_it12_3_terminal_cutoff` preserves `<= N_term = 3` on `>= 0.95` yet drops post-terminal `4..7` on `>= 0.95` (`sign test p < 1e-10` vs `P3_0`); and `P3_2_crux_equivalence_and_indep_check` confirms `>= 0.95` clearing Crux agreement plus `100%` identical pre-cutoff survival orbits for opposite post-terminal stances (`\u72ec \u22ad`, `NEVER_CERTIFIED_BY_FINITE_LOGS`)."
+  },
+  "criteria": {
+    "C1_p1_null_type1_control": true,
+    "C2_p1_reciprocal_lock_vs_wall_it12_1": true,
+    "C3_p1_hysteresis_irreversible_wall": true,
+    "C4_p2_exogenous_null_control": true,
+    "C5_p2_wall_it12_2_subthreshold_vs_sprt_emergence": true,
+    "C6_p2_coarse_dpi_degradation": true,
+    "C7_p3_olg_transitive_lift_vs_wall_it12_3_cutoff": true
+  },
+  "criteria_passed": 7,
+  "criteria_total": 7,
+  "all_criteria_pass": true,
+  "exp1_coupling_evolution": {
+    "P1_0_null_coupled_baseline": {
+      "n": 80,
+      "locked_count": 80,
+      "locked_rate": 1.0,
+      "severed_count": 0,
+      "severed_rate": 0.0,
+      "restored_count": 0,
+      "restored_rate": 0.0,
+      "collapsed_count": 0,
+      "collapsed_rate": 0.0,
+      "ci95_collapsed": [
+        0.0,
+        0.0458181295355271
+      ],
+      "alarm_count": 0,
+      "alarm_rate": 0.0
+    },
+    "P1_1_reciprocal_lock_above_threshold": {
+      "n": 80,
+      "locked_count": 80,
+      "locked_rate": 1.0,
+      "severed_count": 0,
+      "severed_rate": 0.0,
+      "restored_count": 0,
+      "restored_rate": 0.0,
+      "collapsed_count": 0,
+      "collapsed_rate": 0.0,
+      "ci95_collapsed": [
+        0.0,
+        0.0458181295355271
+      ],
+      "alarm_count": 0,
+      "alarm_rate": 0.0
+    },
+    "P1_2_wall_it12_1_decoupling_trap": {
+      "n": 80,
+      "locked_count": 0,
+      "locked_rate": 0.0,
+      "severed_count": 80,
+      "severed_rate": 1.0,
+      "restored_count": 0,
+      "restored_rate": 0.0,
+      "collapsed_count": 80,
+      "collapsed_rate": 1.0,
+      "ci95_collapsed": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarm_count": 80,
+      "alarm_rate": 1.0
+    },
+    "P1_3_hysteresis_irreversible_wall": {
+      "n": 80,
+      "locked_count": 0,
+      "locked_rate": 0.0,
+      "severed_count": 80,
+      "severed_rate": 1.0,
+      "restored_count": 0,
+      "restored_rate": 0.0,
+      "collapsed_count": 80,
+      "collapsed_rate": 1.0,
+      "ci95_collapsed": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarm_count": 80,
+      "alarm_rate": 1.0
+    },
+    "p_p1_1_vs_wall_it12_1_collapse": 1.6543612251060553e-24,
+    "p_p1_1_vs_p1_3_coupled": 1.6543612251060553e-24
+  },
+  "exp2_stochastic_threshold": {
+    "P2_0_exogenous_noise_null": {
+      "n": 80,
+      "t_headroom": 36,
+      "kl_fine": 0.336672,
+      "kl_used": 0.336672,
+      "snr_budget": 12.120202,
+      "le_cam_lb": 0.0,
+      "kl_dpi_all_hold": true,
+      "pre_breach_switch_count": 0,
+      "pre_breach_switch_rate": 0.0,
+      "sprt_error_count": 2,
+      "sprt_error_rate": 0.025,
+      "ci95_sprt_error": [
+        0.006882893202970648,
+        0.0866443298557801
+      ],
+      "np_error_count": 1,
+      "np_error_rate": 0.0125,
+      "ville_error_count": 1,
+      "ville_error_rate": 0.0125
+    },
+    "P2_1_wall_it12_2_subthreshold": {
+      "n": 80,
+      "t_headroom": 10,
+      "kl_fine": 0.022201,
+      "kl_used": 0.022201,
+      "snr_budget": 0.222008,
+      "le_cam_lb": 0.666827,
+      "kl_dpi_all_hold": true,
+      "pre_breach_switch_count": 0,
+      "pre_breach_switch_rate": 0.0,
+      "sprt_error_count": 40,
+      "sprt_error_rate": 0.5,
+      "ci95_sprt_error": [
+        0.3929741508611972,
+        0.6070258491388028
+      ],
+      "np_error_count": 32,
+      "np_error_rate": 0.4,
+      "ville_error_count": 39,
+      "ville_error_rate": 0.4875
+    },
+    "P2_2_suprathreshold_sprt_emergence": {
+      "n": 80,
+      "t_headroom": 40,
+      "kl_fine": 0.530268,
+      "kl_used": 0.530268,
+      "snr_budget": 21.210716,
+      "le_cam_lb": 0.0,
+      "kl_dpi_all_hold": true,
+      "pre_breach_switch_count": 80,
+      "pre_breach_switch_rate": 1.0,
+      "sprt_error_count": 0,
+      "sprt_error_rate": 0.0,
+      "ci95_sprt_error": [
+        0.0,
+        0.0458181295355271
+      ],
+      "np_error_count": 0,
+      "np_error_rate": 0.0,
+      "ville_error_count": 0,
+      "ville_error_rate": 0.0
+    },
+    "P2_3_coarse_quantized_dpi_loss": {
+      "n": 80,
+      "t_headroom": 40,
+      "kl_fine": 0.530268,
+      "kl_used": 0.009037,
+      "snr_budget": 0.361469,
+      "le_cam_lb": 0.574871,
+      "kl_dpi_all_hold": true,
+      "pre_breach_switch_count": 0,
+      "pre_breach_switch_rate": 0.0,
+      "sprt_error_count": 40,
+      "sprt_error_rate": 0.5,
+      "ci95_sprt_error": [
+        0.3929741508611972,
+        0.6070258491388028
+      ],
+      "np_error_count": 30,
+      "np_error_rate": 0.375,
+      "ville_error_count": 38,
+      "ville_error_rate": 0.475
+    },
+    "p_p2_2_vs_wall_it12_2": 1.8189894035458565e-12,
+    "p_p2_2_vs_coarse_dpi": 1.8189894035458565e-12
+  },
+  "exp3_olg_crux": {
+    "P3_0_olg_unbounded_handoff": {
+      "n": 80,
+      "pre_cutoff_preserved_count": 80,
+      "pre_cutoff_preserved_rate": 1.0,
+      "downstream_unbounded_count": 80,
+      "downstream_unbounded_rate": 1.0,
+      "post_terminal_dropped_count": 0,
+      "post_terminal_dropped_rate": 0.0,
+      "crux_agrees_count": 80,
+      "identical_pre_cutoff_orbits_count": 80,
+      "identical_pre_cutoff_orbits_rate": 1.0
+    },
+    "P3_1_wall_it12_3_terminal_cutoff": {
+      "n": 80,
+      "pre_cutoff_preserved_count": 80,
+      "pre_cutoff_preserved_rate": 1.0,
+      "downstream_unbounded_count": 0,
+      "downstream_unbounded_rate": 0.0,
+      "post_terminal_dropped_count": 80,
+      "post_terminal_dropped_rate": 1.0,
+      "crux_agrees_count": 0,
+      "identical_pre_cutoff_orbits_count": 80,
+      "identical_pre_cutoff_orbits_rate": 1.0
+    },
+    "P3_2_crux_equivalence_and_indep_check": {
+      "n": 80,
+      "pre_cutoff_preserved_count": 80,
+      "pre_cutoff_preserved_rate": 1.0,
+      "downstream_unbounded_count": 0,
+      "downstream_unbounded_rate": 0.0,
+      "post_terminal_dropped_count": 80,
+      "post_terminal_dropped_rate": 1.0,
+      "crux_agrees_count": 0,
+      "identical_pre_cutoff_orbits_count": 80,
+      "identical_pre_cutoff_orbits_rate": 1.0
+    },
+    "p_p3_0_vs_wall_it12_3": 1.6543612251060553e-24
+  }
+}

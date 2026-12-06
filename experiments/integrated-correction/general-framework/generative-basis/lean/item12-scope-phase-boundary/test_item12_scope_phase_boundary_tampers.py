@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Negative tamper tests for `check_item12_scope_phase_boundary.py` (`-B -O`-safe, zero bare `assert`)."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import check_item12_scope_phase_boundary as checker  # noqa: E402
+
+
+class TestItem12ScopePhaseBoundaryTampers(unittest.TestCase):
+    def test_01_rejects_sorry_admit_and_axiom(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "BadSorry.lean"
+            p1.write_text("theorem t : True := by sorry\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*sorry"):
+                checker.scan_source(p1, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+            p2 = Path(td) / "BadAdmit.lean"
+            p2.write_text("theorem t : True := by admit\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*admit"):
+                checker.scan_source(p2, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+            p3 = Path(td) / "BadAxiom.lean"
+            p3.write_text("axiom cheat : False\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*axiom"):
+                checker.scan_source(p3, checker.PHASE_FORBIDDEN_IMPORTS, checker.COMMON_FORBIDDEN_TOKENS)
+
+    def test_02_rejects_escape_tokens_in_l1_and_l2(self) -> None:
+        common_cases = [
+            ("theorem t : 1 + 1 = 2 := by native_decide\n", r"native_decide"),
+            ("unsafe def f : Nat := 0\n", r"unsafe"),
+            ("@[extern \"c_fn\"] def f : Nat := 0\n", r"extern"),
+            ("@[implemented_by f] def g : Nat := 0\n", r"implemented_by"),
+            ("opaque x : Nat := 0\n", r"opaque"),
+            ("partial def loop (n : Nat) : Nat := loop n\n", r"partial"),
+            ("def bad := skipKernelTC\n", r"skipKernelTC"),
+            ("lemma bad_lem : True := trivial\n", r"lemma"),
+            ("private def bad_priv : Nat := 0\n", r"private"),
+            ("class BadClass where\n  x : Nat\n", r"class"),
+            ("instance : Inhabited Nat := ⟨0⟩\n", r"instance"),
+            ("#eval 1 + 1\n", r"#eval"),
+            ("#reduce 1 + 1\n", r"#reduce"),
+            ("#exit\n", r"#exit"),
+        ]
+        l1_cases = [
+            ("theorem bad_funext : True := by funext\n", r"funext"),
+            ("theorem bad_cases : True := by by_cases h : True\n", r"by_cases"),
+            ("theorem bad_classical : True := Classical.em True |>.elim (fun _ => trivial) (fun _ => trivial)\n", r"Classical"),
+        ]
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for idx, (src, pat) in enumerate(common_cases):
+                p = Path(td) / f"CommonEscape{idx}.lean"
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.PHASE_FORBIDDEN_IMPORTS, checker.COMMON_FORBIDDEN_TOKENS)
+            for idx, (src, pat) in enumerate(l1_cases):
+                p = Path(td) / f"L1Escape{idx}.lean"
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+    def test_03_rejects_forbidden_and_retired_m5_imports(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            l1_bad = [
+                ("import\n  Mathlib.Data.Real.Basic\n", r"Forbidden import 'Mathlib\.Data\.Real\.Basic'"),
+                ("import UniversalKernel.Base\n", r"Forbidden import 'UniversalKernel\.Base'"),
+                ("import QuantumOperatorLayer\n", r"Forbidden import 'QuantumOperatorLayer'"),
+            ]
+            for idx, (src, pat) in enumerate(l1_bad):
+                p = Path(td) / f"BadL1_{idx}.lean"
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+            m5_bad = [
+                ("import ObservationalFidelity\n", r"Forbidden import 'ObservationalFidelity'"),
+                ("import FiniteProbKrylov\n", r"Forbidden import 'FiniteProbKrylov'"),
+                ("import PassThrough.Core\n", r"Forbidden import 'PassThrough\.Core'"),
+                ("import LayerJoins.ClosedCones\n", r"Forbidden import 'LayerJoins\.ClosedCones'"),
+                ("import QuantumOperatorLayer.Core\n", r"Forbidden import 'QuantumOperatorLayer\.Core'"),
+                ("import UniversalKernel\n", r"Forbidden import 'UniversalKernel'"),
+            ]
+            for idx, (src, pat) in enumerate(m5_bad):
+                p = Path(td) / f"BadM5_{idx}.lean"
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.PHASE_FORBIDDEN_IMPORTS, checker.COMMON_FORBIDDEN_TOKENS)
+
+    def test_04_rejects_comment_masking_and_unclosed_comment(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "BadMask.lean"
+            p1.write_text("-- /-\ntheorem sneaky : False := sorry\n-- -/\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*sorry"):
+                checker.scan_source(p1, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+            p2 = Path(td) / "Unclosed.lean"
+            p2.write_text("/- unclosed\ntheorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Unclosed block comment"):
+                checker.scan_source(p2, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+    def test_05_rejects_home_path_and_anti_drift_gate_2_and_3c(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "HomePath.lean"
+            needle = "/" + "Users" + "/someone/secret\n"
+            p.write_text(f"-- {needle}theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Absolute home path"):
+                checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS, checker.L1_FORBIDDEN_TOKENS)
+
+        bad_fw_bp = [("bad/Bad.lean", "def item12_firewall_helper : Nat := 0\n")]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3c"):
+            checker.check_anti_drift_on_package(bad_fw_bp, check_expected=False)
+
+        bad_unused = [("bad/Bad.lean", "theorem foo (_hUnused : Nat) : True := trivial\n")]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 2"):
+            checker.check_anti_drift_on_package(bad_unused, check_expected=False)
+
+    def test_06_compiler_helper_classification(self) -> None:
+        self.assertFalse(checker.is_compiler_helper("Item12ScopePhaseBoundary.sneaky", "theorem", False, False))
+        self.assertFalse(checker.is_compiler_helper("Item12ScopePhaseBoundary.CouplingState.mk.injEq", "theorem", True, True))
+        self.assertFalse(checker.is_compiler_helper("Item12ScopePhaseBoundary.foo._proof_1", "theorem", True, False))
+        self.assertTrue(checker.is_compiler_helper("Item12ScopePhaseBoundary.CouplingState.mk.injEq", "theorem", False, True))
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_07_rejects_propext_leak_in_l1(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "PropextLeak.lean"
+            p.write_text(
+                "theorem leak : (True ∧ True) = True := propext ⟨fun h => h.1, fun h => ⟨h, h⟩⟩\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms \['propext'\] on authored theorem leak"):
+                checker.compile_and_audit_module(
+                    p,
+                    "PropextLeak",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.L1_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"leak"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_08_rejects_custom_axiom_in_l2(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "CustomAx.lean"
+            p.write_text(
+                "axiom bogusAx : False\ntheorem bogus : False := bogusAx\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*axiom"):
+                checker.compile_and_audit_module(
+                    p,
+                    "CustomAx",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"bogus"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_09_rejects_missing_expected_theorem(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingThm.lean"
+            p.write_text("theorem onlyOne : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*endogenous_decoupling_wall_building_trap"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingThm",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.L1_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyOne", "endogenous_decoupling_wall_building_trap"}),
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()
