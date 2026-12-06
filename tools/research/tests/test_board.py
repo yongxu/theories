@@ -201,6 +201,14 @@ class InARepository(unittest.TestCase):
         broken = [(b['file'], b['target']) for b in moves.check_links(self.root)['list']]
         self.assertEqual(broken, [], broken)
 
+    def test_revision_files_batch_read_matches_git_show(self):
+        files = board.Files(self.root, 'HEAD')
+        self.assertTrue(files.paths)
+        for rel in files.paths:
+            expected = git(self.root, 'show', f'HEAD:{board.FOLDER}/{rel}')
+            self.assertEqual(files.read(rel), expected)
+        self.assertIsNotNone(files._cache)
+
 
 if __name__ == '__main__':
     unittest.main()

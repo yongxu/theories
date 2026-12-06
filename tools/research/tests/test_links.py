@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tools.research import moves, paths
+from tools.research import moves, paths, research
 
 
 class AnchorTests(unittest.TestCase):
@@ -107,6 +107,54 @@ class LinkCheckTests(unittest.TestCase):
             result = moves.check_links(root, only=['experiments/lab'], classifier=classifier)
             self.assertEqual([(b['target'], b['kind']) for b in result['list']],
                              [('../../docs/NOPE.md', 'missing-path')])
+
+    def test_links_changed_paths_incremental_and_sound_fallbacks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for rel, body in {
+                'docs/A.md': '# A\n## Keep\n[b](B.md#sec)\n',
+                'docs/B.md': '# B\n## Sec\n',
+                'src/code.py': 'x = 1\n',
+            }.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(body)
+            subprocess.run(['git', 'init', '-q', '-b', 'main'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'Test'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 't@t.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'add', '-A'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-q', '-m', 'base'], cwd=root, check=True)
+            subprocess.run(['git', 'checkout', '-q', '-b', 'feat'], cwd=root, check=True)
+
+            # 1. Pure non-Markdown change -> empty list (skip link scan)
+            (root / 'src/code.py').write_text('x = 2\n')
+            subprocess.run(['git', 'commit', '-q', '-am', 'py only'], cwd=root, check=True)
+            sel, mode = research.links_changed_paths(root, 'main')
+            self.assertEqual(sel, [])
+            self.assertEqual(mode, 'incremental_no_md_changes')
+
+            # 2. Add/edit Markdown while keeping existing anchors -> only changed .md selected
+            (root / 'docs/B.md').write_text('# B\n## Sec\n## Added\n')
+            (root / 'docs/C.md').write_text('# C\n[a](A.md#keep)\n')
+            subprocess.run(['git', 'add', 'docs/B.md', 'docs/C.md'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-q', '-m', 'add md'], cwd=root, check=True)
+            sel, mode = research.links_changed_paths(root, 'main')
+            self.assertEqual(mode, 'incremental')
+            self.assertEqual(sel, ['docs/B.md', 'docs/C.md'])
+
+            # 3. Removing an anchor from a modified live .md -> falls back to full scan
+            (root / 'docs/B.md').write_text('# B\n## Added\n')
+            subprocess.run(['git', 'commit', '-q', '-am', 'drop anchor'], cwd=root, check=True)
+            sel, mode = research.links_changed_paths(root, 'main')
+            self.assertIsNone(sel)
+            self.assertEqual(mode, 'full_fallback_removed_anchor')
+
+            # 4. Restoring anchor and deleting a base file -> falls back to full scan
+            (root / 'docs/B.md').write_text('# B\n## Sec\n## Added\n')
+            subprocess.run(['git', 'rm', '-q', 'docs/A.md'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-q', '-am', 'delete A'], cwd=root, check=True)
+            sel, mode = research.links_changed_paths(root, 'main')
+            self.assertIsNone(sel)
+            self.assertEqual(mode, 'full_fallback_deleted_file')
 
 
 if __name__ == '__main__':
