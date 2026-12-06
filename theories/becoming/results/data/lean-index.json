@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3039,
-    "distinct_byte_contents": 2659,
+    "lean_paths": 3048,
+    "distinct_byte_contents": 2668,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1845
+      "working-source": 1854
     },
-    "working_named_theorem_lemma_occurrences": 53228,
-    "working_explicit_named_declaration_occurrences": 82232,
+    "working_named_theorem_lemma_occurrences": 53373,
+    "working_explicit_named_declaration_occurrences": 82555,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 567,
+      "becoming-periphery": 576,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -23743,6 +23743,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+      "sha256": "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean",
+      "sha256": "181593f6ac2704c4005dadd162dfa72638ee2b8b2d4c6f7b60c55a7842342098",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/OverlappingGenerationsCrux.lean",
+      "sha256": "6520dac4df70d02e7a470d1c66b7f4ecc6eae8cc614fdb996c80e4e6234ea4a8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean",
+      "sha256": "97e5f380df98c65c61d03e73eaef939e171f156fdd637d1bebe67abae22a3bc0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean",
       "sha256": "4f94444920cc85d8fedcb633ffda9eebbd6c5ba148520906ff8f991051e24b80",
       "role": "working-source",
@@ -25623,6 +25659,61 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
+      "sha256": "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AnticipatoryPullback.lean",
+      "sha256": "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/AutopoieticLadder.lean",
+      "sha256": "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/MultiChannelAndBudget.lean",
+      "sha256": "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean",
+      "sha256": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/README.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -107880,6 +107971,540 @@
       },
       "print_axioms_commands": 0
     },
+    "181593f6ac2704c4005dadd162dfa72638ee2b8b2d4c6f7b60c55a7842342098": {
+      "byte_size": 72947,
+      "line_count": 1471,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "FrontierB.RevealedPreferenceCore",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "lt_sub_of_add_lt",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.lt_sub_of_add_lt",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_false_zero",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.cond_false_zero",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "cond_true_val",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.cond_true_val",
+          "line": 82
+        },
+        {
+          "kind": "inductive",
+          "name": "EvoNode",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.EvoNode",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "evoItems",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoItems",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "evoEq",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoEq",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "evoEq_true_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoEq_true_iff",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "evoCoreScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreScope",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "evoWideScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideScope",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "evoAll",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoAll",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "evoCoreRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreRel",
+          "line": 149
+        },
+        {
+          "kind": "def",
+          "name": "evoWideRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideRel",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "evoCoreScope_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCoreScope_iff",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "evoWideScope_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoWideScope_iff",
+          "line": 183
+        },
+        {
+          "kind": "structure",
+          "name": "CouplingTrapModel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.CouplingTrapModel",
+          "line": 217
+        },
+        {
+          "kind": "structure",
+          "name": "CouplingGraphState",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.CouplingGraphState",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "trapChoiceRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceRenew",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "trapChoiceDraw",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceDraw",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "trapChoiceFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoiceFormation",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "coupledTrapRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapRenew",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "coupledTrapFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapFormation",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "severedTrapRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapRenew",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "severedTrapFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "coEvolveTrapStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coEvolveTrapStep",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "trapChoice_sever_beats_keep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.trapChoice_sever_beats_keep",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledTrapFormation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupledTrapFormation_recip",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "severedTrapFormation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_recip",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "severedTrapFormation_ext_zero_return",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_ext_zero_return",
+          "line": 508
+        },
+        {
+          "kind": "theorem",
+          "name": "severedTrapFormation_oneWay_zero_return",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.severedTrapFormation_oneWay_zero_return",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_decoupling_wall_building_trap",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.endogenous_decoupling_wall_building_trap",
+          "line": 548
+        },
+        {
+          "kind": "def",
+          "name": "wallTrapWitnessModel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wallTrapWitnessModel",
+          "line": 583
+        },
+        {
+          "kind": "def",
+          "name": "concreteDelayedTrapStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.concreteDelayedTrapStep",
+          "line": 599
+        },
+        {
+          "kind": "def",
+          "name": "concreteDelayedTrapFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.concreteDelayedTrapFormation",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "wall_building_trap_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wall_building_trap_witness",
+          "line": 638
+        },
+        {
+          "kind": "structure",
+          "name": "RecipNetworkModel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.RecipNetworkModel",
+          "line": 669
+        },
+        {
+          "kind": "structure",
+          "name": "NetState",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.NetState",
+          "line": 681
+        },
+        {
+          "kind": "def",
+          "name": "AssortativeClosed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.AssortativeClosed",
+          "line": 687
+        },
+        {
+          "kind": "def",
+          "name": "ModalLocked",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.ModalLocked",
+          "line": 692
+        },
+        {
+          "kind": "def",
+          "name": "WideLockInvariant",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.WideLockInvariant",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "netNextCoupled",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netNextCoupled",
+          "line": 698
+        },
+        {
+          "kind": "def",
+          "name": "netStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netStep",
+          "line": 705
+        },
+        {
+          "kind": "def",
+          "name": "netStepRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.netStepRel",
+          "line": 711
+        },
+        {
+          "kind": "theorem",
+          "name": "net_threshold_sustain_beats_sever",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_threshold_sustain_beats_sever",
+          "line": 714
+        },
+        {
+          "kind": "theorem",
+          "name": "net_wide_lock_modal_gfp",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_wide_lock_modal_gfp",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "net_reciprocation_spread_one_step",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.net_reciprocation_spread_one_step",
+          "line": 744
+        },
+        {
+          "kind": "def",
+          "name": "wideLockedRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedRenew",
+          "line": 762
+        },
+        {
+          "kind": "def",
+          "name": "wideLockedFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedFormation",
+          "line": 766
+        },
+        {
+          "kind": "def",
+          "name": "coreOnlyRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyRenew",
+          "line": 774
+        },
+        {
+          "kind": "def",
+          "name": "coreOnlyFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyFormation",
+          "line": 778
+        },
+        {
+          "kind": "theorem",
+          "name": "wideLockedFormation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.wideLockedFormation_recip",
+          "line": 786
+        },
+        {
+          "kind": "theorem",
+          "name": "coreOnlyFormation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coreOnlyFormation_recip",
+          "line": 881
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_reciprocation_spread_and_lock_threshold",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.endogenous_reciprocation_spread_and_lock_threshold",
+          "line": 957
+        },
+        {
+          "kind": "def",
+          "name": "evoRecipNetwork",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoRecipNetwork",
+          "line": 989
+        },
+        {
+          "kind": "theorem",
+          "name": "evoRecipNetwork_assortativeClosed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoRecipNetwork_assortativeClosed",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "reciprocation_spread_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.reciprocation_spread_witness",
+          "line": 1019
+        },
+        {
+          "kind": "structure",
+          "name": "HysteresisModel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.HysteresisModel",
+          "line": 1047
+        },
+        {
+          "kind": "structure",
+          "name": "HystState",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.HystState",
+          "line": 1062
+        },
+        {
+          "kind": "def",
+          "name": "WideEquilibrium",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.WideEquilibrium",
+          "line": 1066
+        },
+        {
+          "kind": "def",
+          "name": "hystStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystStep",
+          "line": 1069
+        },
+        {
+          "kind": "def",
+          "name": "hystOrbit",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystOrbit",
+          "line": 1085
+        },
+        {
+          "kind": "theorem",
+          "name": "hyst_wide_equilibrium_closed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hyst_wide_equilibrium_closed",
+          "line": 1089
+        },
+        {
+          "kind": "theorem",
+          "name": "hyst_contracted_step_stays_false",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hyst_contracted_step_stays_false",
+          "line": 1101
+        },
+        {
+          "kind": "theorem",
+          "name": "hysteresis_irreversible_contraction_wall",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hysteresis_irreversible_contraction_wall",
+          "line": 1132
+        },
+        {
+          "kind": "def",
+          "name": "hystWitnessModel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hystWitnessModel",
+          "line": 1173
+        },
+        {
+          "kind": "theorem",
+          "name": "hysteresis_lock_in_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.hysteresis_lock_in_witness",
+          "line": 1191
+        },
+        {
+          "kind": "def",
+          "name": "evoTracePrefix",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoTracePrefix",
+          "line": 1207
+        },
+        {
+          "kind": "def",
+          "name": "eternalWideCoupledTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.eternalWideCoupledTrace",
+          "line": 1211
+        },
+        {
+          "kind": "def",
+          "name": "delayedDecoupleTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.delayedDecoupleTrace",
+          "line": 1213
+        },
+        {
+          "kind": "def",
+          "name": "EternallyWideCoupled",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.EternallyWideCoupled",
+          "line": 1215
+        },
+        {
+          "kind": "theorem",
+          "name": "evoTracePrefix_agree_before",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoTracePrefix_agree_before",
+          "line": 1218
+        },
+        {
+          "kind": "def",
+          "name": "PrefixCertImpossible",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.PrefixCertImpossible",
+          "line": 1232
+        },
+        {
+          "kind": "theorem",
+          "name": "coupling_evolution_prefix_separation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_prefix_separation",
+          "line": 1243
+        },
+        {
+          "kind": "def",
+          "name": "evoDropPosW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropPosW",
+          "line": 1262
+        },
+        {
+          "kind": "def",
+          "name": "evoDropNegW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropNegW",
+          "line": 1268
+        },
+        {
+          "kind": "def",
+          "name": "evoCareW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareW",
+          "line": 1274
+        },
+        {
+          "kind": "def",
+          "name": "evoDropOneWay",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropOneWay",
+          "line": 1281
+        },
+        {
+          "kind": "def",
+          "name": "evoCareOneWay",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareOneWay",
+          "line": 1285
+        },
+        {
+          "kind": "theorem",
+          "name": "evoDropOneWay_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoDropOneWay_increasingInOwn",
+          "line": 1288
+        },
+        {
+          "kind": "theorem",
+          "name": "evoCareOneWay_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evoCareOneWay_increasingInOwn",
+          "line": 1340
+        },
+        {
+          "kind": "theorem",
+          "name": "evo_oneWay_identical_survivors",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.evo_oneWay_identical_survivors",
+          "line": 1352
+        },
+        {
+          "kind": "def",
+          "name": "PolicyCareUnentailed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.PolicyCareUnentailed",
+          "line": 1408
+        },
+        {
+          "kind": "theorem",
+          "name": "coupling_evolution_parametric_independence",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_parametric_independence",
+          "line": 1421
+        },
+        {
+          "kind": "theorem",
+          "name": "coupling_evolution_unrestricted_unentailed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_unrestricted_unentailed",
+          "line": 1443
+        },
+        {
+          "kind": "theorem",
+          "name": "coupling_evolution_boundary_separations",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.EndogenousCouplingEvolution.coupling_evolution_boundary_separations",
+          "line": 1458
+        }
+      ],
+      "declaration_counts": {
+        "def": 44,
+        "inductive": 1,
+        "structure": 6,
+        "theorem": 33
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "185b498e302ed03295eef2a27f5e67fb8517e083e2c6020c2dd5dd143acafa44": {
       "byte_size": 37171,
       "line_count": 729,
@@ -139998,6 +140623,224 @@
       },
       "print_axioms_commands": 0
     },
+    "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767": {
+      "byte_size": 27691,
+      "line_count": 554,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket",
+        "Becoming.Weightings"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "iterPolicy",
+          "qualified_name_hint": "ProtoValenceGenesis.iterPolicy",
+          "line": 46
+        },
+        {
+          "kind": "structure",
+          "name": "DelayedCliffEnv",
+          "qualified_name_hint": "ProtoValenceGenesis.DelayedCliffEnv",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "memoryless_reflex_crashes_at_delayed_cliff",
+          "qualified_name_hint": "ProtoValenceGenesis.memoryless_reflex_crashes_at_delayed_cliff",
+          "line": 77
+        },
+        {
+          "kind": "inductive",
+          "name": "CliffAct",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffAct",
+          "line": 102
+        },
+        {
+          "kind": "structure",
+          "name": "CliffState",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffState",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "cliffViable",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffViable",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "coupledEnvStep",
+          "qualified_name_hint": "ProtoValenceGenesis.coupledEnvStep",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "concreteDelayedCliffEnv",
+          "qualified_name_hint": "ProtoValenceGenesis.concreteDelayedCliffEnv",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_memoryless_reserve_policy_crashes",
+          "qualified_name_hint": "ProtoValenceGenesis.concrete_memoryless_reserve_policy_crashes",
+          "line": 162
+        },
+        {
+          "kind": "structure",
+          "name": "L4State",
+          "qualified_name_hint": "ProtoValenceGenesis.L4State",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "l4ChooseAct",
+          "qualified_name_hint": "ProtoValenceGenesis.l4ChooseAct",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "l4StepWith",
+          "qualified_name_hint": "ProtoValenceGenesis.l4StepWith",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "l4CoupledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.l4CoupledProcess",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "l4CoupledInvariant",
+          "qualified_name_hint": "ProtoValenceGenesis.l4CoupledInvariant",
+          "line": 203
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_coupled_certificate",
+          "qualified_name_hint": "ProtoValenceGenesis.l4_coupled_certificate",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "anticipatory_tension_rescues_delayed_cliff",
+          "qualified_name_hint": "ProtoValenceGenesis.anticipatory_tension_rescues_delayed_cliff",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "KernelSafe",
+          "qualified_name_hint": "ProtoValenceGenesis.KernelSafe",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "ViabilityPullbackOrder",
+          "qualified_name_hint": "ProtoValenceGenesis.ViabilityPullbackOrder",
+          "line": 267
+        },
+        {
+          "kind": "structure",
+          "name": "StrictPartialOrder",
+          "qualified_name_hint": "ProtoValenceGenesis.StrictPartialOrder",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "viability_pullback_induces_strict_partial_order",
+          "qualified_name_hint": "ProtoValenceGenesis.viability_pullback_induces_strict_partial_order",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "cliffContinuationProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffContinuationProcess",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "cliff_fixed_trace_eq",
+          "qualified_name_hint": "ProtoValenceGenesis.cliff_fixed_trace_eq",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "cliff_pullback_separation",
+          "qualified_name_hint": "ProtoValenceGenesis.cliff_pullback_separation",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "blanketed_branch_differentiation_from_agent_through_sensory",
+          "qualified_name_hint": "ProtoValenceGenesis.blanketed_branch_differentiation_from_agent_through_sensory",
+          "line": 388
+        },
+        {
+          "kind": "structure",
+          "name": "CliffBranchExt",
+          "qualified_name_hint": "ProtoValenceGenesis.CliffBranchExt",
+          "line": 411
+        },
+        {
+          "kind": "def",
+          "name": "branchNextExternal",
+          "qualified_name_hint": "ProtoValenceGenesis.branchNextExternal",
+          "line": 418
+        },
+        {
+          "kind": "def",
+          "name": "branchNextSensory",
+          "qualified_name_hint": "ProtoValenceGenesis.branchNextSensory",
+          "line": 436
+        },
+        {
+          "kind": "def",
+          "name": "mkInternalBlanketedAgent",
+          "qualified_name_hint": "ProtoValenceGenesis.mkInternalBlanketedAgent",
+          "line": 440
+        },
+        {
+          "kind": "def",
+          "name": "calmBranchStart",
+          "qualified_name_hint": "ProtoValenceGenesis.calmBranchStart",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "cliffBranchStart",
+          "qualified_name_hint": "ProtoValenceGenesis.cliffBranchStart",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "persistent_l4_survivor_must_differentiate_precursor_internally",
+          "qualified_name_hint": "ProtoValenceGenesis.persistent_l4_survivor_must_differentiate_precursor_internally",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "explicit_blanketed_l4_survivor_witness",
+          "qualified_name_hint": "ProtoValenceGenesis.explicit_blanketed_l4_survivor_witness",
+          "line": 510
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 1,
+        "structure": 5,
+        "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "21fe112d1a0908421dda387e1ba18b75228a4d85a8021ed4d19f3a40739b1b2a": {
       "byte_size": 2067,
       "line_count": 48,
@@ -159619,6 +160462,177 @@
         "unsafe": []
       },
       "print_axioms_commands": 20
+    },
+    "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2": {
+      "byte_size": 23315,
+      "line_count": 449,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "ProtoValenceGenesis.AnticipatoryPullback"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "hijackEnvStep",
+          "qualified_name_hint": "ProtoValenceGenesis.hijackEnvStep",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "hijack_preserves_sensory_cue_channel",
+          "qualified_name_hint": "ProtoValenceGenesis.hijack_preserves_sensory_cue_channel",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "l4HijackProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.l4HijackProcess",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "l4_hijack_reserve_drain",
+          "qualified_name_hint": "ProtoValenceGenesis.l4_hijack_reserve_drain",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "proto_valence_same_policy_hijacked_under_cue_decoupling",
+          "qualified_name_hint": "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling",
+          "line": 114
+        },
+        {
+          "kind": "def",
+          "name": "mkCueBlanketed",
+          "qualified_name_hint": "ProtoValenceGenesis.mkCueBlanketed",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "blind_cue_reroute_hijack_orbit",
+          "qualified_name_hint": "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "delayed_cliff_proxy_duality_tradeoff",
+          "qualified_name_hint": "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_true_of_le",
+          "qualified_name_hint": "ProtoValenceGenesis.ble_true_of_le",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_false_of_lt",
+          "qualified_name_hint": "ProtoValenceGenesis.ble_false_of_lt",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "onsetCueStream",
+          "qualified_name_hint": "ProtoValenceGenesis.onsetCueStream",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "l4TracePrefix",
+          "qualified_name_hint": "ProtoValenceGenesis.l4TracePrefix",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "EternalCoupledValence",
+          "qualified_name_hint": "ProtoValenceGenesis.EternalCoupledValence",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "calm_prefix_constant",
+          "qualified_name_hint": "ProtoValenceGenesis.calm_prefix_constant",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "prefix_eq_of_pointwise",
+          "qualified_name_hint": "ProtoValenceGenesis.prefix_eq_of_pointwise",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "onsetCueStream_ge",
+          "qualified_name_hint": "ProtoValenceGenesis.onsetCueStream_ge",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "hijack_post_onset_collapse",
+          "qualified_name_hint": "ProtoValenceGenesis.hijack_post_onset_collapse",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_calm_prefix_never_certifies_coupled_valence",
+          "qualified_name_hint": "ProtoValenceGenesis.finite_calm_prefix_never_certifies_coupled_valence",
+          "line": 357
+        },
+        {
+          "kind": "inductive",
+          "name": "CareStance",
+          "qualified_name_hint": "ProtoValenceGenesis.CareStance",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "NormativeCare",
+          "qualified_name_hint": "ProtoValenceGenesis.NormativeCare",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "AutopoieticDynamics",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticDynamics",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "AutopoieticPersistenceLaw",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticPersistenceLaw",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_persistence_not_entails_normative_care",
+          "qualified_name_hint": "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
+          "line": 423
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_identical_orbits_opposite_care",
+          "qualified_name_hint": "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
+          "line": 438
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "27fff38ed633794876c46cbf2f32a4a0e7f2391c12c1402219ed33401896d274": {
       "byte_size": 209,
@@ -342135,6 +343149,378 @@
       },
       "print_axioms_commands": 0
     },
+    "6520dac4df70d02e7a470d1c66b7f4ecc6eae8cc614fdb996c80e4e6234ea4a8": {
+      "byte_size": 58331,
+      "line_count": 1051,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Weightings",
+        "Becoming.Boundaries",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "FrontierB.RevealedPreferenceCore",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "natSubSelf",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.natSubSelf",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "ltPredOfSuccLt",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.ltPredOfSuccLt",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "subLtSubRightOfLe",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.subLtSubRightOfLe",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "fourAddSubTwo",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.fourAddSubTwo",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesAlong_prepend",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.reachesAlong_prepend",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesAlong_to_withinClosure",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.reachesAlong_to_withinClosure",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesAlong_converse_iff_withinClosure",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.reachesAlong_converse_iff_withinClosure",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "olgSupportRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgSupportRel",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "olgDependRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgDependRel",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "allHandoffsBelow",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.allHandoffsBelow",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "allHandoffsBelow_true_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.allHandoffsBelow_true_iff",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "olgScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgScope",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_olg_of_all",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.reaches_olg_of_all",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "all_of_reaches_olg",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.all_of_reaches_olg",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "olgScope_iff_reaches",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgScope_iff_reaches",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "genRange",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.genRange",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_genRange_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.mem_genRange_iff",
+          "line": 236
+        },
+        {
+          "kind": "structure",
+          "name": "OverlapHandoffCoupling",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.OverlapHandoffCoupling",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "olgChainCoupling",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgChainCoupling",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_late_viability_depends_on_successor",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_late_viability_depends_on_successor",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "olgRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgRenew",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "olgFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgFormation",
+          "line": 335
+        },
+        {
+          "kind": "theorem",
+          "name": "olgFormation_orbit_one",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgFormation_orbit_one",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "olgFormation_reciprocally_coupled",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgFormation_reciprocally_coupled",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "olgRenew_ge_two_of_active",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgRenew_ge_two_of_active",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_transitive_scope_lifts_past_own_end",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_transitive_scope_lifts_past_own_end",
+          "line": 464
+        },
+        {
+          "kind": "theorem",
+          "name": "no_reach_past_terminal",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.no_reach_past_terminal",
+          "line": 515
+        },
+        {
+          "kind": "theorem",
+          "name": "olgScope_false_past_terminal",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgScope_false_past_terminal",
+          "line": 525
+        },
+        {
+          "kind": "theorem",
+          "name": "olgFormation_zero_return_outside",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgFormation_zero_return_outside",
+          "line": 536
+        },
+        {
+          "kind": "theorem",
+          "name": "terminal_generation_cutoff_wall",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.terminal_generation_cutoff_wall",
+          "line": 581
+        },
+        {
+          "kind": "def",
+          "name": "CruxAllEffectsCount",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.CruxAllEffectsCount",
+          "line": 608
+        },
+        {
+          "kind": "def",
+          "name": "StepOfInvariance",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.StepOfInvariance",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "crux_iff_stepOfInvariance_at_standpoint",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.crux_iff_stepOfInvariance_at_standpoint",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_crux_biconditional",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_crux_biconditional",
+          "line": 635
+        },
+        {
+          "kind": "def",
+          "name": "clearingDependRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.clearingDependRel",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "clearing_and_olg_crux_biconditional",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.clearing_and_olg_crux_biconditional",
+          "line": 665
+        },
+        {
+          "kind": "def",
+          "name": "olgCutoff1",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgCutoff1",
+          "line": 699
+        },
+        {
+          "kind": "def",
+          "name": "olgTerminalCoupling",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgTerminalCoupling",
+          "line": 702
+        },
+        {
+          "kind": "def",
+          "name": "olgTerminalFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgTerminalFormation",
+          "line": 706
+        },
+        {
+          "kind": "def",
+          "name": "olgClosedCourse",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgClosedCourse",
+          "line": 710
+        },
+        {
+          "kind": "def",
+          "name": "olgPostTerminalCourse",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgPostTerminalCourse",
+          "line": 714
+        },
+        {
+          "kind": "def",
+          "name": "olgDropPosW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgDropPosW",
+          "line": 717
+        },
+        {
+          "kind": "def",
+          "name": "olgDropNegW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgDropNegW",
+          "line": 720
+        },
+        {
+          "kind": "def",
+          "name": "olgCareW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgCareW",
+          "line": 723
+        },
+        {
+          "kind": "def",
+          "name": "olgDropPostTerminal",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgDropPostTerminal",
+          "line": 728
+        },
+        {
+          "kind": "def",
+          "name": "olgCountPostTerminal",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgCountPostTerminal",
+          "line": 734
+        },
+        {
+          "kind": "theorem",
+          "name": "olgDropPostTerminal_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgDropPostTerminal_increasingInOwn",
+          "line": 737
+        },
+        {
+          "kind": "theorem",
+          "name": "olgCountPostTerminal_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgCountPostTerminal_increasingInOwn",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_dynamically_identical_survivors_opposite_post_terminal_stance",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_dynamically_identical_survivors_opposite_post_terminal_stance",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_crux_two_sided_independence",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_crux_two_sided_independence",
+          "line": 847
+        },
+        {
+          "kind": "theorem",
+          "name": "crux_all_effects_iff_step_of_invariance",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.crux_all_effects_iff_step_of_invariance",
+          "line": 924
+        },
+        {
+          "kind": "def",
+          "name": "olgPrefix",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgPrefix",
+          "line": 979
+        },
+        {
+          "kind": "def",
+          "name": "unendingOlgTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.unendingOlgTrace",
+          "line": 984
+        },
+        {
+          "kind": "def",
+          "name": "cutoffOlgTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.cutoffOlgTrace",
+          "line": 988
+        },
+        {
+          "kind": "theorem",
+          "name": "olgPrefix_agree_before",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olgPrefix_agree_before",
+          "line": 990
+        },
+        {
+          "kind": "def",
+          "name": "UnendingOlgHandoff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.UnendingOlgHandoff",
+          "line": 1004
+        },
+        {
+          "kind": "theorem",
+          "name": "olg_crux_finite_prefix_wall",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_crux_finite_prefix_wall",
+          "line": 1016
+        }
+      ],
+      "declaration_counts": {
+        "def": 25,
+        "structure": 1,
+        "theorem": 31
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "65277e195e74f162f9c4fa18426b1affd0447ff50fc5e28cbe7dffd874331039": {
       "byte_size": 73173,
       "line_count": 1130,
@@ -498875,6 +500261,341 @@
       },
       "print_axioms_commands": 0
     },
+    "97e5f380df98c65c61d03e73eaef939e171f156fdd637d1bebe67abae22a3bc0": {
+      "byte_size": 65291,
+      "line_count": 1157,
+      "imports": [
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ProbabilityCore.DonskerVaradhan",
+        "ProbabilityCore.ClassicalRecovery",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ScopeOrderFormation.EndogenousOrder",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "falseExoCollapse",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.falseExoCollapse",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "falseEndoLock",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.falseEndoLock",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "totalIdError",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.totalIdError",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "push_bool_true_add_false",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.push_bool_true_add_false",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_dpi_pinsker_error_floor",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.kl_dpi_pinsker_error_floor",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "kl_dpi_order_formation_error_lower_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.kl_dpi_order_formation_error_lower_bound",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "expectedStop_le_horizon",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.expectedStop_le_horizon",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "adaptive_seq_order_formation_error_lower_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.adaptive_seq_order_formation_error_lower_bound",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "llrStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.llrStep",
+          "line": 366
+        },
+        {
+          "kind": "def",
+          "name": "llrState",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.llrState",
+          "line": 371
+        },
+        {
+          "kind": "structure",
+          "name": "SprtUpdaterState",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.SprtUpdaterState",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "initSprtUpdater",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.initSprtUpdater",
+          "line": 381
+        },
+        {
+          "kind": "def",
+          "name": "stepSprtUpdater",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.stepSprtUpdater",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "runSprtUpdater",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater",
+          "line": 392
+        },
+        {
+          "kind": "def",
+          "name": "activeOrderPolicy",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.activeOrderPolicy",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "runSprtUpdater_llr",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater_llr",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "runSprtUpdater_switched_iff_crossed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater_switched_iff_crossed",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_llrState_eq_bernoulliEProcess",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.exp_llrState_eq_bernoulliEProcess",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "sprt_typeI_false_switch_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.sprt_typeI_false_switch_bound",
+          "line": 460
+        },
+        {
+          "kind": "def",
+          "name": "bhattCoeff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff",
+          "line": 485
+        },
+        {
+          "kind": "def",
+          "name": "bhattSep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattSep",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "bhattCoeff_pos",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff_pos",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "bhattCoeff_lt_one",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff_lt_one",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "bhattSep_pos",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattSep_pos",
+          "line": 528
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_neg_half_llrStep",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.exp_neg_half_llrStep",
+          "line": 533
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_root_ratio_local",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.weighted_root_ratio_local",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "revChernoffWealth",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.revChernoffWealth",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "revChernoffWealth_isNonnegSupermartingale",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.revChernoffWealth_isNonnegSupermartingale",
+          "line": 573
+        },
+        {
+          "kind": "theorem",
+          "name": "treeExp_le_of_length",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.treeExp_le_of_length",
+          "line": 645
+        },
+        {
+          "kind": "theorem",
+          "name": "sprt_typeII_missed_switch_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.sprt_typeII_missed_switch_bound",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_headroom_survives_before_breach",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.reserve_headroom_survives_before_breach",
+          "line": 743
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_sprt_self_concern_emergence",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_sprt_self_concern_emergence",
+          "line": 783
+        },
+        {
+          "kind": "def",
+          "name": "exoTwoStepPrior",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.exoTwoStepPrior",
+          "line": 847
+        },
+        {
+          "kind": "def",
+          "name": "endoTwoStepLaw58",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58",
+          "line": 851
+        },
+        {
+          "kind": "def",
+          "name": "conjunctiveTwoStepRule",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.conjunctiveTwoStepRule",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "exoTwoStepPrior_isFullSupportPrior",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.exoTwoStepPrior_isFullSupportPrior",
+          "line": 858
+        },
+        {
+          "kind": "theorem",
+          "name": "endoTwoStepLaw58_isSimplexDist",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58_isSimplexDist",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "endoTwoStepLaw58_klDiv_le_half",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58_klDiv_le_half",
+          "line": 878
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_noise_wall_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.subthreshold_noise_wall_witness",
+          "line": 910
+        },
+        {
+          "kind": "structure",
+          "name": "StochasticOrderConfig",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.StochasticOrderConfig",
+          "line": 956
+        },
+        {
+          "kind": "def",
+          "name": "StochasticThresholdHolds",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.StochasticThresholdHolds",
+          "line": 969
+        },
+        {
+          "kind": "def",
+          "name": "superThresholdWitness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.superThresholdWitness",
+          "line": 980
+        },
+        {
+          "kind": "theorem",
+          "name": "superThresholdWitness_holds",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.superThresholdWitness_holds",
+          "line": 991
+        },
+        {
+          "kind": "def",
+          "name": "clearingCareDwellerWeights",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDwellerWeights",
+          "line": 1019
+        },
+        {
+          "kind": "def",
+          "name": "clearingDropDweller",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingDropDweller",
+          "line": 1026
+        },
+        {
+          "kind": "def",
+          "name": "clearingCareDweller",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller",
+          "line": 1031
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingCareDweller_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller_increasingInOwn",
+          "line": 1037
+        },
+        {
+          "kind": "theorem",
+          "name": "clearingCareDweller_prefers_dweller",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller_prefers_dweller",
+          "line": 1046
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_prefix_noncertification",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_prefix_noncertification",
+          "line": 1057
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_dynamics_evaluative_independence",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_dynamics_evaluative_independence",
+          "line": 1096
+        },
+        {
+          "kind": "theorem",
+          "name": "stochastic_threshold_boundary_separations",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_threshold_boundary_separations",
+          "line": 1141
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "structure": 2,
+        "theorem": 29
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "97e9848e9e92e98cf955d71edf0b42f18ba12be16233e1d0367a1052cf3fc966": {
       "byte_size": 474,
       "line_count": 21,
@@ -654811,6 +656532,265 @@
       },
       "print_axioms_commands": 0
     },
+    "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32": {
+      "byte_size": 27334,
+      "line_count": 541,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TwoChannelState",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelState",
+          "line": 53
+        },
+        {
+          "kind": "structure",
+          "name": "TwoChannelFloor",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelFloor",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "TwoChannelViable",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelViable",
+          "line": 63
+        },
+        {
+          "kind": "structure",
+          "name": "ChannelSystem",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelSystem",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "Survives",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.Survives",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "ChannelDominates",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.ChannelDominates",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_irrefl",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_irrefl",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_asymm",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_asymm",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "channelDominates_trans",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.channelDominates_trans",
+          "line": 99
+        },
+        {
+          "kind": "inductive",
+          "name": "TwoChannelAct",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.TwoChannelAct",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "twoChannelSys",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.twoChannelSys",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "waterShortCtx",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.waterShortCtx",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "energyShortCtx",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.energyShortCtx",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "drinkWater_crossed",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.drinkWater_crossed",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "eatFood_crossed",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.eatFood_crossed",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_pullback_strictly_partial",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_pullback_strictly_partial",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_shortage_refutes_total_and_utility",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.crossed_shortage_refutes_total_and_utility",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_refutes_scalar_utility",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_refutes_scalar_utility",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "pairViableFromDepleted",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pairViableFromDepleted",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "conjunctive_viability_monotone_aggregator_collapse",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.conjunctive_viability_monotone_aggregator_collapse",
+          "line": 234
+        },
+        {
+          "kind": "structure",
+          "name": "BudgetModel",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.BudgetModel",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "budgetProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budgetProcess",
+          "line": 264
+        },
+        {
+          "kind": "theorem",
+          "name": "reach_budgetProcess_iterMap",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.reach_budgetProcess_iterMap",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "budget_step_drops",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budget_step_drops",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "budget_run_horizon_bound",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.budget_run_horizon_bound",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "full_deliberation_starves_own_reserve",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.full_deliberation_starves_own_reserve",
+          "line": 334
+        },
+        {
+          "kind": "structure",
+          "name": "SpotState",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.SpotState",
+          "line": 365
+        },
+        {
+          "kind": "inductive",
+          "name": "SpotAct",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.SpotAct",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "spotViable",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotViable",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "nextHorizon",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.nextHorizon",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "spotStep",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotStep",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "spotControlledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotControlledProcess",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "spotInit",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotInit",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "reflexRouter",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.reflexRouter",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "pvRouter",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "spotCert",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotCert",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "pvRouter_preserves_spotCert",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.pvRouter_preserves_spotCert",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "spotFullBudgetModel",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.spotFullBudgetModel",
+          "line": 468
+        },
+        {
+          "kind": "theorem",
+          "name": "compressed_proto_valence_metabolic_sweet_spot",
+          "qualified_name_hint": "ProtoValenceGenesis.MultiChannelAndBudget.compressed_proto_valence_metabolic_sweet_spot",
+          "line": 493
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "inductive": 2,
+        "structure": 5,
+        "theorem": 15
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "cb923eb389a2ee2531e4ab2d515704e3caee11b57af9de02d3d8799e23b6783c": {
       "byte_size": 15579,
       "line_count": 316,
@@ -657001,6 +658981,234 @@
         "unsafe": []
       },
       "print_axioms_commands": 3
+    },
+    "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94": {
+      "byte_size": 19492,
+      "line_count": 389,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.Blanket"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MetabolicSystem",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.MetabolicSystem",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "passiveStep",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passiveStep",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "passiveProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passiveProcess",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "closedLoopStep",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.closedLoopStep",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "controlledProcess",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.controlledProcess",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "PassiveViable",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.PassiveViable",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "HasActionBranchAt",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranchAt",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "HasActionBranch",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.HasActionBranch",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "MetabolicallyClosed",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.MetabolicallyClosed",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "DecoupledTarget",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.DecoupledTarget",
+          "line": 94
+        },
+        {
+          "kind": "structure",
+          "name": "AutopoieticControl",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.AutopoieticControl",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "decoupled_refutes_closed",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.decoupled_refutes_closed",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "passive_trace_in_controlled_if_agree",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.passive_trace_in_controlled_if_agree",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_non_passive_forces_divergence",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.kernel_non_passive_forces_divergence",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "stoneSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stoneSys",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "stoneInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stoneInit",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "stone_passive_viable_not_autopoietic",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.stone_passive_viable_not_autopoietic",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "flameSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flameSys",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "flameInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flameInit",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "flame_dissipative_no_branch_not_autopoietic",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.flame_dissipative_no_branch_not_autopoietic",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "thermBlanket",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "thermBlanketInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanketInit",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_step_init",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_step_init",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_course_eq",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_eq",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "thermBlanket_course_holds",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBlanket_course_holds",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "thermostatSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermostatSys",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "thermBrokenState",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermBrokenState",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "thermostat_holds_target_yet_decoupled",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.thermostat_holds_target_yet_decoupled",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "reflexSys",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexSys",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "reflexCtrl",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexCtrl",
+          "line": 320
+        },
+        {
+          "kind": "def",
+          "name": "reflexInit",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflexInit",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "reflex_step_preserves_viable",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.reflex_step_preserves_viable",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_reflex_witness_strictly_separates_L0_L1_L2",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_reflex_witness_strictly_separates_L0_L1_L2",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "autopoietic_control_requires_active_choice_and_self_coupling",
+          "qualified_name_hint": "ProtoValenceGenesis.AutopoieticLadder.autopoietic_control_requires_active_choice_and_self_coupling",
+          "line": 376
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "structure": 2,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "cc17b1bafb66a0fddc63a9f0e69b68f0b3643d1ae15bf947b8bcde55dd2583b5": {
       "byte_size": 63140,
@@ -679983,6 +682191,25 @@
         "inductive": 1,
         "theorem": 13
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac": {
+      "byte_size": 2816,
+      "line_count": 36,
+      "imports": [
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.StochasticOrderThreshold",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -822395,6 +824622,42 @@
         "inductive": 1,
         "structure": 5,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c": {
+      "byte_size": 9834,
+      "line_count": 167,
+      "imports": [
+        "ProtoValenceGenesis.AutopoieticLadder",
+        "ProtoValenceGenesis.MultiChannelAndBudget",
+        "ProtoValenceGenesis.AnticipatoryPullback",
+        "ProtoValenceGenesis.ValenceAlienationDuality"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "UnifiedStaircaseWitness",
+          "qualified_name_hint": "ProtoValenceGenesis.UnifiedStaircaseWitness",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "proto_valence_genesis_unified_staircase",
+          "qualified_name_hint": "ProtoValenceGenesis.proto_valence_genesis_unified_staircase",
+          "line": 138
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 1
       },
       "textual_markers": {
         "sorry": [],

@@ -1638,6 +1638,34 @@
       "receipt": "cfp9-discrete-gauge-gravity/cfp9-discrete-gauge-gravity-verification.json",
       "checker": "cfp9-discrete-gauge-gravity/check_cfp9_discrete_gauge_gravity.py",
       "tamper_test": "cfp9-discrete-gauge-gravity/test_cfp9_discrete_gauge_gravity_tampers.py"
+    },
+    {
+      "module": "Item12ScopePhaseBoundary",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "endogenous-scope-phase-boundary-coupling-evolution-stochastic-kl-dpi-sprt-threshold-and-overlapping-generations-crux",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+      "receipt": "item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "checker": "item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+      "tamper_test": "item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py"
+    },
+    {
+      "module": "ProtoValenceGenesis",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-autopoietic-ladder-multi-channel-anti-scalarity-anticipatory-pullback-and-valence-alienation-duality",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "proto-valence-genesis/ProtoValenceGenesis.lean",
+      "receipt": "proto-valence-genesis/proto-valence-genesis-verification.json",
+      "checker": "proto-valence-genesis/check_proto_valence_genesis.py",
+      "tamper_test": "proto-valence-genesis/test_proto_valence_genesis_tampers.py"
     }
   ]
 }

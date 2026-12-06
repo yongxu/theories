@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "row": "IT12",
+  "lab": "item12-scope-phase-boundary-lab",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "seeds": {
+    "dev_first": 1001,
+    "dev_last": 1020,
+    "heldout_first": 79101,
+    "heldout_last": 79180,
+    "n_per_arm": 80
+  },
+  "file_sha256": {
+    "PROTOCOL.md": "d495850944d56698265d8d2dc459908c5c196eca7079b046e9a04c16631f5e36",
+    "sim.py": "b97ba385f289e6ecc30946f008b321b8abe3a20ff660d47acbb5ec4e1c9ec823",
+    "run_lab.py": "b52aeaadf8d2bffb561d4c3a6b4fc5ef698afa630b5ce6b82cd549644c2fde7f",
+    "test_lab.py": "1daefaad37bef563bbd6f4f2dbac1518c28433f5ea88aeadda9a837e41308dac"
+  },
+  "pre_registered_criteria": [
+    {
+      "id": "C1_p1_null_type1_control",
+      "statement": "`P1_0_null_coupled_baseline` keeps `VilleEProcess` false-alarm rate `<= 0.125` and ruin collapse `<= 0.05`."
+    },
+    {
+      "id": "C2_p1_reciprocal_lock_vs_wall_it12_1",
+      "statement": "`P1_1_reciprocal_lock_above_threshold` maintains wide-scope reciprocal lock (`IncreasingInOwn`) on `>= 0.90` of seeds with collapse `<= 0.05`, whereas `P1_2_wall_it12_1_decoupling_trap` (`c_sever < c_sustain`) severs external coupling on `>= 0.90` of seeds and breaches `ruin_floor` on `>= 0.85` of seeds despite `VilleEProcess` alarms (`>= 0.85`), collapsing strictly more than `P1_1` (`sign test p < 0.01`)."
+    },
+    {
+      "id": "C3_p1_hysteresis_irreversible_wall",
+      "statement": "`P1_3_hysteresis_irreversible_wall` remains trapped in contracted myopic scope on `>= 0.90` of seeds (`<= 0.05` restorations), strictly failing recovery vs `P1_1` (`sign test p < 0.01`)."
+    },
+    {
+      "id": "C4_p2_exogenous_null_control",
+      "statement": "`P2_0_exogenous_noise_null` keeps both SPRT and `VilleEProcess` false endogenous-lock alarms `<= 0.10`."
+    },
+    {
+      "id": "C5_p2_wall_it12_2_subthreshold_vs_sprt_emergence",
+      "statement": "`P2_1_wall_it12_2_subthreshold` (`T_headroom * KL < log(1/delta)`) suffers total error `>= 0.45` across both SPRT and matched Neyman-Pearson oracle, whereas `P2_2_suprathreshold_sprt_emergence` (`T_headroom * KL >> log(1/delta)`) switches to `IncreasingInOwn` pre-breach on `>= 0.90` of seeds with total error `<= 0.05` (`<= delta`, beating `P2_1` at `sign test p < 1e-6`)."
+    },
+    {
+      "id": "C6_p2_coarse_dpi_degradation",
+      "statement": "`P2_3_coarse_quantized_dpi_loss` exhibits `KL_coarse < KL_fine` (`100%`) and total error `>= 0.45`, strictly worse than `P2_2` (`sign test p < 1e-6`)."
+    },
+    {
+      "id": "C7_p3_olg_transitive_lift_vs_wall_it12_3_cutoff",
+      "statement": "`P3_0_olg_unbounded_handoff` preserves downstream generations `1..6` past generation `0`'s lifespan (`tau = 4`) on `>= 0.95` of seeds; `P3_1_wall_it12_3_terminal_cutoff` preserves `<= N_term = 3` on `>= 0.95` yet drops post-terminal `4..7` on `>= 0.95` (`sign test p < 1e-10` vs `P3_0`); and `P3_2_crux_equivalence_and_indep_check` confirms `>= 0.95` clearing Crux agreement plus `100%` identical pre-cutoff survival orbits for opposite post-terminal stances (`独 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`)."
+    }
+  ]
+}
