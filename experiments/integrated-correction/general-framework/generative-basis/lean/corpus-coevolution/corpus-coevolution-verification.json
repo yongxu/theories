@@ -1,0 +1,441 @@
+{
+  "axioms": [],
+  "counts": {
+    "def": 21,
+    "theorem": 68,
+    "type": 7
+  },
+  "file_sha256": {
+    "CorpusCoevolution.lean": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+    "CorpusCoevolution/Boundaries.lean": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+    "CorpusCoevolution/RenewalAndCollapse.lean": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
+    "CorpusCoevolution/Threshold.lean": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
+    "check_corpus_coevolution.py": "b119d1d961e152163aa1cbb294ce1a10daffbecd78d05b31c0cf13f248a1a274"
+  },
+  "mathlib": false,
+  "modules": {
+    "CorpusCoevolution": {
+      "authored": {},
+      "counts": {
+        "def": 0,
+        "theorem": 0,
+        "type": 0
+      },
+      "file": "CorpusCoevolution.lean",
+      "imports": [
+        "CorpusCoevolution.Threshold",
+        "CorpusCoevolution.RenewalAndCollapse",
+        "CorpusCoevolution.Boundaries"
+      ],
+      "sha256": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+      "union_axioms": []
+    },
+    "CorpusCoevolution.Boundaries": {
+      "authored": {
+        "CorpusCoevolution.Boundaries.CoevConfigHolds": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.CoevSoundMonitor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.LocusInvariant": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.UnrestrictedNorm": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.agrees_on_prefix_indist": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.boundedRivalNorm": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.coev_holds_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.coevolution_dynamics_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.finite_gen_prefix_undecided": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.inhabited_coev_config_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.norm_offer_never_gains_anchor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.promoteLocus": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Boundaries.receipt_verified_promotion_preserves_consistency": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Boundaries.unverified_candidate_stays_isolated": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "counts": {
+        "def": 6,
+        "theorem": 8,
+        "type": 4
+      },
+      "file": "CorpusCoevolution/Boundaries.lean",
+      "imports": [
+        "CorpusCoevolution.RenewalAndCollapse"
+      ],
+      "sha256": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+      "union_axioms": []
+    },
+    "CorpusCoevolution.RenewalAndCollapse": {
+      "authored": {
+        "CorpusCoevolution.RenewalAndCollapse.GenFiberSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.PoolSample.isGenuineCounterexample": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.babel_overcoinage_breaches_reserve": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.grounded_residual_births_concept": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.multi_gen_fiber_split_persists": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.nat_eq_or_lt_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.nat_le_zero_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.pure_synthetic_support_monotone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.pure_synthetic_tail_extinct": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.receiptGatedReserve": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.renewalRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.renewalStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.surpriseLoopReserve": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.surprise_loop_le_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.ungrounded_generations_drain_reserve": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.uniformLoopReserve": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.uniform_loop_exact": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.untaggedReadout": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.untagged_detector_incomplete_or_unsound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.untagged_pool_provenance_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.RenewalAndCollapse.unverified_surprise_amplifies_noise_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "counts": {
+        "def": 8,
+        "theorem": 13,
+        "type": 2
+      },
+      "file": "CorpusCoevolution/RenewalAndCollapse.lean",
+      "imports": [
+        "CorpusCoevolution.Threshold"
+      ],
+      "sha256": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
+      "union_axioms": []
+    },
+    "CorpusCoevolution.Threshold": {
+      "authored": {
+        "CorpusCoevolution.Threshold.MeetsCriticalBandwidth": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.SublinearDriftStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.TightDriftStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.add_sub_mul_identity": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.crit25_meets_bandwidth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.critParams25": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.either_breach_or_growth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.exactCrit25Error": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.exactCrit25_stays_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.exactCrit25_sublinear": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.exactSubcrit20Error": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.exactSubcrit20_tight": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_le_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_le_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_lt_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_add_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_ble_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_blt_sound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_le_antisymm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_le_of_add_le_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_le_of_mul_le_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_le_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_le_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_lt_of_le_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_lt_of_lt_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_lt_or_ge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_le_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_le_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_mul_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_not_lt_of_ge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_pred_le_pred": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_sub_add_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_sub_eq_zero_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_sub_le_sub_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_sub_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_sub_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_succ_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_succ_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_zero_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.nat_zero_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.passive_mixing_unsolvable_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.static_archive_stagnates_under_drift": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.step_cone_algebra": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.subcrit20_below_bandwidth": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.subcrit20_breaches_within_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.subcritParams20": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.Threshold.subcritical_drift_breaches_cone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.subcritical_step_strict_increase": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.Threshold.tracking_cone_preserved": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "counts": {
+        "def": 7,
+        "theorem": 47,
+        "type": 1
+      },
+      "file": "CorpusCoevolution/Threshold.lean",
+      "imports": [],
+      "sha256": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
+      "union_axioms": []
+    }
+  },
+  "package": "CorpusCoevolution",
+  "row": "WM4",
+  "scope": "CorpusCoevolution (Row WM4, 0-axiom Init-only L1-L3 constructive package): formalizes multi-generation Corpus <-> Model co-evolution across three modules: (1) CorpusCoevolution.Threshold (integer-rational non-stationary bandwidth criterion tracking_cone_preserved vs subcritical_drift_breaches_cone, static_archive_stagnates_under_drift, and passive_mixing_unsolvable_wall); (2) CorpusCoevolution.RenewalAndCollapse (pure synthetic support monotonicity and multi-generation FiberSplit persistence, untagged_pool_provenance_split vs grounded_residual_births_concept, unverified_surprise_amplifies_noise_wall, and babel_overcoinage_breaches_reserve); (3) CorpusCoevolution.Boundaries (OPEN_LOCUS stratum isolation via unverified_candidate_stays_isolated, norm_offer_never_gains_anchor, receipt_verified_promotion_preserves_consistency, finite_gen_prefix_undecided, and coevolution_dynamics_eval_indep). Not proved and outside this package (Rule 2 limitations): continuous measure-space convergence rates, non-convex neural multi-generation fine-tuning dynamics, oracle-free semantic checking, real natural-language diachronic drift corpora, eternal certification from finite logs, and derivation of normative commitments from dynamical laws.",
+  "status": "passed",
+  "tampers_checked": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T212619.346154Z",
+  "zero_axiom_core": true
+}
