@@ -26,6 +26,36 @@ class CredentialTests(unittest.TestCase):
             self.assertNotIn(live, repr(result))
             self.assertNotIn(revoked, repr(result))
 
+    def test_base_scans_only_changed_and_added_tracked_files(self):
+        old_leak = 'gh' + 'p_' + 'B2' * 18
+        new_leak = 'gh' + 'p_' + 'C3' * 18
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'old.md').write_text(f'legacy {old_leak}\n')
+            subprocess.run(['git', 'init', '-q', '-b', 'main'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.name', 'Test'], cwd=root, check=True)
+            subprocess.run(['git', 'config', 'user.email', 't@t.invalid'], cwd=root, check=True)
+            subprocess.run(['git', 'add', 'old.md'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-q', '-m', 'base'], cwd=root, check=True)
+
+            # No changes since main -> 0 files scanned, 0 findings
+            clean = research.secrets(root, allowlist=[], base='main')
+            self.assertEqual(clean['files_scanned'], 0)
+            self.assertEqual(clean['findings'], [])
+
+            # Branch adds clean.md and later a leak in added.md; old.md stays untouched
+            subprocess.run(['git', 'checkout', '-q', '-b', 'feature'], cwd=root, check=True)
+            (root / 'clean.md').write_text('no secrets here\n')
+            (root / 'added.md').write_text(f'new {new_leak}\n')
+            subprocess.run(['git', 'add', 'clean.md', 'added.md'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-q', '-m', 'feature'], cwd=root, check=True)
+
+            inc = research.secrets(root, allowlist=[], base='main')
+            self.assertEqual(inc['files_scanned'], 2)
+            self.assertEqual([(f['kind'], f['path'], f['line']) for f in inc['findings']], [('github', 'added.md', 1)])
+            full = research.secrets(root, allowlist=[])
+            self.assertEqual(len(full['findings']), 2)
+
     def test_every_kind_is_recognised(self):
         samples = {
             'openrouter': 'sk-or-v1-' + '0f' * 32, 'anthropic': 'sk-ant-' + 'api03-' + 'x' * 30,

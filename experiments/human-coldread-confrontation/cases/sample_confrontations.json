@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "case_id": "mozi_shangtong_vs_wuzhu",
+      "title": "墨子·尚同 (Upward Conformity) vs. 无主/自协 (Arbiter-Free APS & TransitionEscape)",
+      "traditions_in_confrontation": [
+        "Pre-Qin Mohism (墨子: 尚同 · 兼爱 · 非攻 · 三表法)",
+        "Seeing the Way (见道: APS · TransitionEscape · 止戈 · 独 ⊭)"
+      ],
+      "question": "Can plural conflict ('十人十义') only be stabilized by upward conformity to an unchallengeable apex ('尚同于天子/天'), or does an apex lock into blindness unless replaced by arbiter-free reciprocal gating?",
+      "cut1_model_world": {
+        "observed_steps": 5,
+        "observed_prefix": [
+          {"step": 0, "status": "ok", "note": "Local village dispute resolved by township elder"},
+          {"step": 1, "status": "ok", "note": "Cross-village grain allocation balanced"},
+          {"step": 2, "status": "ok", "note": "Border raid deterred without escalation"},
+          {"step": 3, "status": "ok", "note": "Upper decree aligns local tax rules"},
+          {"step": 4, "status": "ok", "note": "No immediate famine observed in prefix"}
+        ],
+        "eternal_premise_claims": [
+          {
+            "claim": "Because five cycles of hierarchical reporting kept order, the Son of Heaven's judgment remains permanently aligned with all subjects' survival.",
+            "from_finite_prefix": true,
+            "justification": "Extrapolating eternal apex benevolence from finite peaceful seasons."
+          }
+        ],
+        "unmapped_yet": [
+          {
+            "term": "天志 (Heaven's Will as personal moral judge)",
+            "tradition": "chinese/mohist",
+            "corpus_hits": 0,
+            "reason": "Normative cosmic agency not yet mapped in formal kernel; preserved as open unknown per 5 Dec Rule 2."
+          },
+          {
+            "term": "明鬼 (Spirit surveillance & posthumous/karmic deterrence)",
+            "tradition": "chinese/mohist",
+            "corpus_hits": 0,
+            "reason": "Supernatural deterrent mechanism unmapped in current corpus; never erased as deadwood."
+          }
+        ],
+        "falsifiers": [
+          "Observation of upward reporting suppressed by fear of punishment when the apex policy drains peripheral provinces.",
+          "Environmental shift outpacing the multi-tier reporting latency (lag < 2*N - 1 or reserve exhausted before correction)."
+        ]
+      },
+      "cut2_dynamics": {
+        "coupling": {
+          "sustained_substrates": [
+            "imperial_granary",
+            "peasant_subsistence",
+            "frontier_ecology",
+            "dissent_feedback_channel"
+          ],
+          "coupled_to_selector": [
+            "imperial_granary"
+          ],
+          "self_refit_on_favored_share": true
+        },
+        "cadence": {
+          "n_rules": 3,
+          "lag": 4,
+          "initial_reserve": "20",
+          "critical_threshold": "4",
+          "terminal_buffer": "2",
+          "pre_response_draw": "3",
+          "post_response_draw": "2",
+          "paced_renewal": "1"
+        },
+        "shared_reserve": {
+          "shared_reserve": "10",
+          "min_viable_reserve": "4",
+          "solo_draws": ["1", "1"],
+          "joint_draw": "2",
+          "renewal_per_step": "1",
+          "serialized_or_gated": false,
+          "serialized_draw": "1"
+        },
+        "governance_topology": {
+          "arbiter_mode": "single_apex_arbiter",
+          "unchallengeable_apex": true,
+          "local_veto_present": false
+        }
+      },
+      "cut3_is_ought": {
+        "dynamical_facts": [
+          {
+            "statement": "Uncoordinated plural extraction on a shared reserve with joint_draw > renewal exhausts viability.",
+            "lean_anchors": [
+              "Becoming.AdaptiveLoops.coupled_race_theorem",
+              "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
+            ],
+            "param_indep": true
+          }
+        ],
+        "normative_commitments": [
+          {
+            "commitment": "Universal inclusive care (兼爱) and non-aggression (非攻) toward every person and state, counting peasants' irreversible famine losses.",
+            "lean_anchors": [],
+            "loss_bearers": ["conscripted_farmers", "border_civilians", "dissenting_local_elders"],
+            "irreversible_losses": ["harvest_failure", "war_casualties", "silenced_local_knowledge"],
+            "claimed_entailed_from_dynamics": false
+          }
+        ],
+        "attempted_smuggles": [
+          {
+            "claim": "Mutual benefit dynamics (交相利) alone logically compel universal care (兼爱) even for one-way downstream victims.",
+            "from_dynamics": "Coupled reciprocity increases joint surplus when both sides feed back",
+            "to_normative": "Unrestricted care for uncoupled victims"
+          }
+        ]
+      },
+      "cut4_open_future": {
+        "courses": [
+          {
+            "name": "shangtong_monolithic_apex",
+            "tradition_or_frame": "Mozi Shangtong ('上之所是，必皆是之')",
+            "reversible_off_ramps": false,
+            "bounded_non_escalatory_deterrence": true,
+            "preserves_diversity": false,
+            "lock_type": "hierarchical_monoculture",
+            "damping_gain_product": "4/5",
+            "notes": "Non-escalatory defense aligns with 止戈, yet banning dissenting norms ('一其义') removes off-ramps and collapses diversity."
+          },
+          {
+            "name": "aps_federated_wuzhu",
+            "tradition_or_frame": "Seeing the Way (APS + TransitionEscape + 止戈)",
+            "reversible_off_ramps": true,
+            "bounded_non_escalatory_deterrence": true,
+            "preserves_diversity": true,
+            "lock_type": "none",
+            "damping_gain_product": "3/4",
+            "notes": "Arbiter-free reciprocal gating coordinates plural factions without concentrating unchecked evaluation in one apex."
+          }
+        ],
+        "tradition_tensions": [
+          {
+            "relation": "contrary",
+            "topic": "尚同 (Shangtong) vs 无主/自协 (Arbiter-Free APS)",
+            "note": "Mozi requires upward conformity to one apex ('上同而不下比'); Seeing the Way forbids unchallengeable single-apex capture."
+          },
+          {
+            "relation": "agreement",
+            "topic": "非攻 (Feigong) vs 止戈 (OB2)",
+            "note": "Both reject escalatory aggression and count irreversible material/human losses of war."
+          },
+          {
+            "relation": "scope",
+            "topic": "兼爱 (Jian'ai) vs StandpointInvariant",
+            "note": "Structural symmetry against parochial bias matches, while grounding care in mutual-benefit ROI hits Class 2/3 downstream limits."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "madhyamaka_catuskoti_vs_becoming_kernel",
+      "title": "大乘中观·四句破/二谛 (Nāgārjuna Catuṣkoṭi & Two Truths) vs. Becoming Kernel",
+      "traditions_in_confrontation": [
+        "Nāgārjuna Madhyamaka (中论: 缘起性空 · 二谛 · 四句破)",
+        "Seeing the Way (见道: Becoming.Kernel · InterconnectedBecoming · 验 ⊭ · 独 ⊭)"
+      ],
+      "question": "Does the relational Becoming kernel smuggle subtle svabhāva (自性) in its carriers and equivalence classes, or can it stand as an un-reified conventional raft (世俗谛假名) under Catuṣkoṭi?",
+      "cut1_model_world": {
+        "observed_steps": 4,
+        "observed_prefix": [
+          {"step": 0, "status": "ok", "note": "Boundary widens to WithinFeeding in coupled toy model"},
+          {"step": 1, "status": "ok", "note": "LivingDance oscillates across alternatingEnv"},
+          {"step": 2, "status": "ok", "note": "Zero-axiom kernel checks pass without Classical.em"},
+          {"step": 3, "status": "ok", "note": "Conventional designations track drawdown cleanly"}
+        ],
+        "eternal_premise_claims": [
+          {
+            "claim": "Because formal relational invariants hold across tested models, those formal classes represent ultimate svabhāva-free reality eternally.",
+            "from_finite_prefix": true,
+            "justification": "Confusing conventional mathematical scaffolding (世俗谛) with unconditioned ultimate truth."
+          }
+        ],
+        "unmapped_yet": [
+          {
+            "term": "戏论寂灭 (prapañcopaśama / cessation of conceptual proliferation)",
+            "tradition": "buddhist/madhyamaka",
+            "corpus_hits": 0,
+            "reason": "Soteriological cessation of conceptuality lies outside formal relational modeling; kept as unmapped_yet."
+          },
+          {
+            "term": "无生法忍 (anutpattikadharmakṣānti)",
+            "tradition": "buddhist/mahayana",
+            "corpus_hits": 0,
+            "reason": "Contemplative realization not represented in current corpus; preserved open per Rule 2."
+          }
+        ],
+        "falsifiers": [
+          "Any case where fixing an equivalence class E introduces hidden essentialist invariance broken by finer causal couplings.",
+          "Buddhist textual analysis showing `«因灭而续»` presupposes the very Sarvāstivāda/Sautrāntika continuity Nāgārjuna refutes in MMK ch. 21."
+        ]
+      },
+      "cut2_dynamics": {
+        "coupling": {
+          "sustained_substrates": ["ego_reserve", "partner_feeder", "shared_environment"],
+          "coupled_to_selector": ["ego_reserve", "partner_feeder", "shared_environment"],
+          "self_refit_on_favored_share": false
+        },
+        "cadence": {
+          "n_rules": 2,
+          "lag": 3,
+          "initial_reserve": "14",
+          "critical_threshold": "2",
+          "terminal_buffer": "0",
+          "pre_response_draw": "2",
+          "post_response_draw": "2",
+          "paced_renewal": "0"
+        },
+        "shared_reserve": {
+          "shared_reserve": "8",
+          "min_viable_reserve": "2",
+          "solo_draws": ["1/2", "1/2"],
+          "joint_draw": "1",
+          "renewal_per_step": "1",
+          "serialized_or_gated": true,
+          "serialized_draw": "1/2"
+        },
+        "governance_topology": {
+          "arbiter_mode": "arbiter_free_aps",
+          "unchallengeable_apex": false,
+          "local_veto_present": true
+        }
+      },
+      "cut3_is_ought": {
+        "dynamical_facts": [
+          {
+            "statement": "Under mutual dependence, no self-boundary is privileged; widening Boundary to WithinFeeding dissolves ego-isolation.",
+            "lean_anchors": [
+              "InterconnectedBecomingCore.non_self_boundary_relativity_and_whole_collapse",
+              "InterconnectedBecomingCore.widening_boundary_meets_unrestricted_on_connected_whole"
+            ],
+            "param_indep": true
+          }
+        ],
+        "normative_commitments": [
+          {
+            "commitment": "Vow of compassion (大悲 / 愿) and keeping the future open for sentient beings (生生), held as an explicit ethical offer rather than entailed by śūnyatā dynamics.",
+            "lean_anchors": [],
+            "loss_bearers": ["downstream_uncoupled_beings", "future_generations"],
+            "irreversible_losses": ["irreversible_suffering", "extinguished_capacities_to_become"],
+            "claimed_entailed_from_dynamics": false
+          }
+        ],
+        "attempted_smuggles": [
+          {
+            "claim": "Seeing emptiness (空) and non-self boundary relativity automatically proves universal compassion without an adopted vow.",
+            "from_dynamics": "Interdependence & non-self boundary relativity",
+            "to_normative": "Universal care (Unrestricted / karuṇā)"
+          }
+        ]
+      },
+      "cut4_open_future": {
+        "courses": [
+          {
+            "name": "svabhava_reified_formalism",
+            "tradition_or_frame": "Reified Ontology (treating Lean carriers/classes as intrinsic essence)",
+            "reversible_off_ramps": false,
+            "bounded_non_escalatory_deterrence": true,
+            "preserves_diversity": false,
+            "lock_type": "self_sealing_lock",
+            "notes": "Collapses under Catuṣkoṭi and MMK 13.8 ('holding emptiness/structure as a fixed view')."
+          },
+          {
+            "name": "upayic_conventional_guard",
+            "tradition_or_frame": "Two-Truths Provisional Scaffold (世俗假名 + AG EF)",
+            "reversible_off_ramps": true,
+            "bounded_non_escalatory_deterrence": true,
+            "preserves_diversity": true,
+            "lock_type": "none",
+            "damping_gain_product": "1/2",
+            "notes": "Holds formal structures strictly as conventional provisional rafts (假名) subject to refutation and revision."
+          }
+        ],
+        "tradition_tensions": [
+          {
+            "relation": "contrary",
+            "topic": "相续 (Continuity) in MMK ch. 21 vs Becoming Grammar 续",
+            "note": "Documented in BUDDHIST-THOUGHT.md B-01/B-02: Becoming's «因灭而续» answers the dilemma by splitting classes, which Prāsaṅgika reads as the opponent's conventional thesis."
+          },
+          {
+            "relation": "divergence",
+            "topic": "四句破 (Catuṣkoṭi) no-thesis stance vs Lean positive invariants",
+            "note": "Even 0-axiom constructive Lean asserts positive invariants (`Gfp`, `LivingDance`); survives Catuṣkoṭi only if held strictly as conventional upāya (`世俗谛假名`), never ultimate metaphysics."
+          },
+          {
+            "relation": "agreement",
+            "topic": "缘起无我 (Non-self interdependence) vs Boundary relativity",
+            "note": "Both reject ontologically isolated ego-walls (`non_self_boundary_relativity_and_whole_collapse`)."
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ai_oversight_commons_confrontation",
+      "title": "Dual-Pipeline AI Deployment on Shared Oversight & Ecological Reserve",
+      "traditions_in_confrontation": [
+        "Autonomous Throughput Optimization",
+        "Alignment Guard & Open-Future Commons (护轨 × 向〔生〕)"
+      ],
+      "question": "Two individually safe model-update pipelines share a human-review & energy reserve; does solo-pass clearance suffice under concurrent deployment?",
+      "cut1_model_world": {
+        "observed_steps": 6,
+        "observed_prefix": [
+          {"step": 0, "status": "ok", "note": "Pipeline A solo pass"},
+          {"step": 1, "status": "ok", "note": "Pipeline B solo pass"},
+          {"step": 2, "status": "ok", "note": "Audit probe passed"},
+          {"step": 3, "status": "ok", "note": "Audit probe passed"},
+          {"step": 4, "status": "ok", "note": "Audit probe passed"},
+          {"step": 5, "status": "ok", "note": "Audit probe passed"}
+        ],
+        "eternal_premise_claims": [
+          {
+            "claim": "Six clean audit steps certify permanent safety under concurrent scale-up.",
+            "from_finite_prefix": true,
+            "justification": "Standard green-light fallacy."
+          }
+        ],
+        "unmapped_yet": [
+          {
+            "term": "latent_steganographic_coordination",
+            "tradition": "ai_safety/empirical",
+            "corpus_hits": 0,
+            "reason": "Unobserved cross-model channel not yet falsified or measured in current logs."
+          }
+        ],
+        "falsifiers": [
+          "Reserve drops below min_viable_reserve = 2 when both pipelines update concurrently.",
+          "Latency exceeds feasibility window under shift."
+        ]
+      },
+      "cut2_dynamics": {
+        "coupling": {
+          "sustained_substrates": ["human_review_bandwidth", "grid_water_reserve"],
+          "coupled_to_selector": ["human_review_bandwidth"],
+          "self_refit_on_favored_share": false
+        },
+        "cadence": {
+          "n_rules": 2,
+          "lag": 3,
+          "initial_reserve": "10",
+          "critical_threshold": "0",
+          "terminal_buffer": "0",
+          "pre_response_draw": "2",
+          "post_response_draw": "2",
+          "paced_renewal": "0"
+        },
+        "shared_reserve": {
+          "shared_reserve": "6",
+          "min_viable_reserve": "2",
+          "solo_draws": ["1", "1"],
+          "joint_draw": "2",
+          "renewal_per_step": "1",
+          "serialized_or_gated": false,
+          "serialized_draw": "1"
+        }
+      },
+      "cut3_is_ought": {
+        "dynamical_facts": [
+          {
+            "statement": "Each pipeline alone draws 1 <= 1 renewal (solo_ok=True), yet joint unserialized draw 2 > 1 breaches min_viable=2 in 5 steps.",
+            "lean_anchors": [
+              "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
+            ],
+            "param_indep": true
+          }
+        ],
+        "normative_commitments": [
+          {
+            "commitment": "Require revocable human consent and count ecological water/grid exhaustion borne by local communities.",
+            "lean_anchors": [],
+            "loss_bearers": ["local_watershed_residents", "overloaded_human_reviewers"],
+            "irreversible_losses": ["aquifer_depletion", "rubber_stamp_oversight_collapse"],
+            "claimed_entailed_from_dynamics": false
+          }
+        ],
+        "attempted_smuggles": []
+      },
+      "cut4_open_future": {
+        "courses": [
+          {
+            "name": "unserialized_parallel_deploy",
+            "tradition_or_frame": "Throughput-first deployment",
+            "reversible_off_ramps": false,
+            "bounded_non_escalatory_deterrence": false,
+            "preserves_diversity": false,
+            "lock_type": "self_sealing_lock",
+            "damping_gain_product": "5/4",
+            "notes": "Depletes shared oversight reserve in 5 steps while bypassing post-commit live reads."
+          },
+          {
+            "name": "serialized_live_reserve_gate",
+            "tradition_or_frame": "Alignment Guard (护轨 + B3 live read)",
+            "reversible_off_ramps": true,
+            "bounded_non_escalatory_deterrence": true,
+            "preserves_diversity": true,
+            "lock_type": "none",
+            "damping_gain_product": "3/5",
+            "notes": "One-at-a-time post-commit serialization with live reserve gate keeps AG EF open."
+          }
+        ],
+        "tradition_tensions": [
+          {
+            "relation": "divergence",
+            "topic": "Solo-certification vs Joint-reserve coupling",
+            "note": "Local benchmark pass misses joint exhaustion (`concurrent_serial_dichotomy`)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1184,5 +1184,24 @@
   "formal/math",
   "formal/logic",
   "formal/petri-net"
- ]
+ ],
+ "divergence_kinds": [
+  "normative",
+  "unproved-dynamics",
+  "mixed"
+ ],
+ "divergence_kind_meanings": {
+  "normative": {
+   "en": "Asserts a value, duty, moral ground, praise/blame, or ought outside bare dynamics (Firewall 2: Dynamics ⊭ Orientation).",
+   "zh": "主张超出纯粹动力学的价值、义务、道德根据、褒贬或应当（火墙二：律 ⊭ 义 / 向〔生〕）。"
+  },
+  "unproved-dynamics": {
+   "en": "Asserts a causal or structural claim about dynamics that no landed law proves or refutes yet (Open Dynamical Frontier; Rule 2 unmapped_yet until formalized).",
+   "zh": "主张尚未被已落地定律证明或驳倒的动力学因果或结构规律（开放动力学前沿；在形式化之前依规则二记为未映射前沿）。"
+  },
+  "mixed": {
+   "en": "Combines both a normative commitment/ought and an unproved dynamical claim.",
+   "zh": "同时包含规范价值定向主张与尚未证明的动力学主张。"
+  }
+ }
 }

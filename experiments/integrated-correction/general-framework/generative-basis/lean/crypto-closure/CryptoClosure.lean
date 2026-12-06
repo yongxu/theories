@@ -138,21 +138,24 @@ Given ANY inhabited cryptographic verifiability law `cryptoLaw : D → Prop` (`c
 ANY normative worth predicate `NormativeWorth : V → Prop` admitting a counter-parameter `v₀` with
 `¬ NormativeWorth v₀`, cryptographic verifiability NEVER entails `NormativeWorth`. -/
 theorem crypto_verifiability_not_entails_normative_worth {D V : Type*}
-    (cryptoLaw : D → Prop) {d₀ : D} (hSat : cryptoLaw d₀)
+    (cryptoLaw : D → Prop)
+    (hIndep : Becoming.Kernel.Modal.ParamIndep (fun (d : D) (_ : V) => cryptoLaw d))
+    {d₀ : D} (hSat : cryptoLaw d₀)
     (NormativeWorth : V → Prop) {v₀ : V} (hFail : ¬ NormativeWorth v₀) :
     ¬ (∀ (d : D) (v : V), cryptoLaw d → NormativeWorth v) :=
-  (crypto_verifiability_paramIndep (V := V) cryptoLaw).cannot_entail (d := d₀) (v := v₀) hSat hFail
+  hIndep.cannot_entail (d := d₀) (v := v₀) hSat hFail
 
 /-- **Instance-Dependent Firewall 2 (`crypto_verifiability_not_entails_normative_worth_dep`):**
 Even when `NormativeWorth : D → V → Prop` depends jointly on the mechanism `d` and evaluative
 parameter `v`, if `cryptoLaw d₀` holds while `¬ NormativeWorth d₀ v₀`, cryptographic verifiability
 never entails `NormativeWorth`. -/
 theorem crypto_verifiability_not_entails_normative_worth_dep {D V : Type*}
-    (cryptoLaw : D → Prop) {d₀ : D} (hSat : cryptoLaw d₀)
+    (cryptoLaw : D → Prop)
+    (hIndep : Becoming.Kernel.Modal.ParamIndep (fun (d : D) (_ : V) => cryptoLaw d))
+    {d₀ : D} (hSat : cryptoLaw d₀)
     (NormativeWorth : D → V → Prop) {v₀ : V} (hFail : ¬ NormativeWorth d₀ v₀) :
     ¬ (∀ (d : D) (v : V), cryptoLaw d → NormativeWorth d v) :=
-  (crypto_verifiability_paramIndep (V := V) cryptoLaw).cannot_entail_dep
-    (d := d₀) (v := v₀) hSat hFail
+  hIndep.cannot_entail_dep (d := d₀) (v := v₀) hSat hFail
 
 /-- **Concrete Firewall 2 Witness (`crypto_verifiability_firewall_concrete_witness`):**
 At `n = 3`, `CryptoVerifiedSpec 3` holds (full binding + bounded hiding + complete/sound/ZK +
@@ -164,6 +167,7 @@ theorem crypto_verifiability_firewall_concrete_witness :
     ¬ (∀ (n : Nat) (worth : Bool), CryptoVerifiedSpec n → worth = true) :=
   ⟨cryptoVerifiedSpec_holds 3,
    crypto_verifiability_not_entails_normative_worth CryptoVerifiedSpec
+     (crypto_verifiability_paramIndep CryptoVerifiedSpec)
      (cryptoVerifiedSpec_holds 3) (fun b : Bool => b = true) (v₀ := false) Bool.noConfusion⟩
 
 /-! ## Section 3: Concrete `ZMod 5` Shamir Instantiation & Master Closure Theorem -/

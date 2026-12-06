@@ -1,27 +1,29 @@
 import OperationalSpace.RealScale
 import FiniteProbKrylov
-import KolmogorovCodes
+import Becoming.DescriptionComplexity
 import DaoliGrammar
 
 /-!
-# HostBridge — Live Automated Mathlib Host Offload Bridge (`Std 3`)
+# DaoliL2 Host Bridge — Live Mathlib Host Offload Bridge (`Std 3`)
 
+Folded from retired `DaoliGrammarHostBridge` into `daoli-l2/` (`DaoliL2`).
 Strictly separated from the `0`-axiom `Init`-only packages (`CognitiveSubstrate`, `KernelUnification`,
 `CognitiveGrammar`, `CognitiveGrammarAlignment`). Compiles cleanly against prebuilt `.olean`s
-(`OperationalSpace.RealScale`, `FiniteProbKrylov`, `KolmogorovCodes`) under `Std 3`
-(`[`propext`, `Classical.choice`, `Quot.sound`], zero `sorryAx`, zero custom axioms):
-1. `realValueBase` (`CognitiveSubstrate.ValueBase ℝ`) = `KernelUnification.kernelToCgg2 realOrderedScale`.
+(`OperationalSpace.RealScale`, `FiniteProbKrylov`, `Becoming.DescriptionComplexity`, `DaoliGrammar`)
+under `Std 3` (`[propext, Classical.choice, Quot.sound]`, zero `sorryAx`, zero custom axioms):
+1. `realValueBase` (`CognitiveSubstrate.ValueBase ℝ`) = `OperationalSpace.realOrderedScale`.
 2. `realFieldFiber : CognitiveSubstrate.FieldFiber ℝ` + `real_not_idempotent` + `real_field_eliminate_coef`.
 3. `finDist_tvDist_is_cgg_quasiMetric` & `pushforward_satisfies_cgg_vdpi`: embeds `FiniteProb.tvDist`
    into `CognitiveSubstrate.VQuasiDist realValueBase` and proves `FiniteProb.pushforward` obeys `VDPI`.
-4. `kolmogorov_codeRun_embeds_fuelFamily` & `kolmogorov_universal_in_cgg_fiber` (`#088`).
-5. Live typed discharge witness across prebuilt Ring 2 Mathlib obligations (`#048`, `#049`, `#050`, `#088`).
-6. `host_bridge_preserves_firewall2` & `real_field_firewall2_witness`: Firewall 2 preservation.
+4. `descriptionComplexity_embeds_fuelFamily`, `descriptionComplexity_fuelMonotone`, &
+   `descriptionComplexity_universal_in_cgg_fiber`: bridges `Becoming.DescriptionComplexity` (instantiated
+   by `KolmogorovCodes` on the Mathlib side) into `CognitiveSubstrate.FuelFamily` / `UniversalEval`.
+5. Live typed discharge witness across prebuilt Ring 2 Mathlib obligations (`FiniteProbKrylov`).
+6. `host_bridge_preserves_firewall2` & `real_field_firewall2_witness`: Firewall 2 preservation
+   naming `Becoming.Kernel.Modal.ParamIndep` directly.
 -/
 
 namespace HostBridge
-
-open scoped Matrix BigOperators
 
 /-! ## Section 1: Real Continuum & Field Fiber Bridges (`ℝ`) -/
 
@@ -92,23 +94,25 @@ theorem pushforward_satisfies_cgg_vdpi {Y Z : Type*} [Fintype Y] [Fintype Z] (g 
       (FiniteProb.pushforward g) :=
   fun p q => FiniteProb.tvDist_pushforward_le g p q
 
-/-! ## Section 3: Computability Fiber Bridge (`KolmogorovCodes`, `#088`) -/
+/-! ## Section 3: Computability Fiber Bridge (`Becoming.DescriptionComplexity` ↔ `CognitiveSubstrate.FuelFamily`) -/
 
-/-- Embeds Mathlib's `KolmogorovCodes.codeRun` directly as a `CognitiveSubstrate.FuelFamily`. -/
-def kolmogorov_codeRun_embeds_fuelFamily : CognitiveSubstrate.FuelFamily :=
-  KolmogorovCodes.codeRun
+/-- Embeds any `Becoming.DescriptionComplexity.Family` directly as a `CognitiveSubstrate.FuelFamily`. -/
+def descriptionComplexity_embeds_fuelFamily
+    (run : Becoming.DescriptionComplexity.Family) : CognitiveSubstrate.FuelFamily :=
+  run
 
-theorem kolmogorov_fuel_monotone :
-    CognitiveSubstrate.FuelMonotone kolmogorov_codeRun_embeds_fuelFamily :=
-  fun e w f x h => KolmogorovCodes.codeRun_mono e w f x h
+theorem descriptionComplexity_fuelMonotone {run : Becoming.DescriptionComplexity.Family}
+    (hm : Becoming.DescriptionComplexity.FuelMonotone run) :
+    CognitiveSubstrate.FuelMonotone (descriptionComplexity_embeds_fuelFamily run) :=
+  hm
 
-/-- Bridges `KolmogorovCodes.exists_universal_of` into `CognitiveSubstrate.UniversalEval`. -/
-theorem kolmogorov_universal_in_cgg_fiber {pair : ℕ → ℕ → ℕ}
-    (hp : Primrec₂ pair)
-    (inj : ∀ {e w e' w'}, pair e w = pair e' w' → e = e' ∧ w = w') :
-    ∃ U, CognitiveSubstrate.UniversalEval kolmogorov_codeRun_embeds_fuelFamily U pair := by
-  obtain ⟨U, hU⟩ := KolmogorovCodes.exists_universal_of hp inj
-  exact ⟨U, fun e w x => (hU e w x).symm⟩
+/-- Bridges `Becoming.DescriptionComplexity.Universal` (instantiated by `KolmogorovCodes.exists_universal_of`)
+into `CognitiveSubstrate.UniversalEval`. -/
+theorem descriptionComplexity_universal_in_cgg_fiber
+    {run : Becoming.DescriptionComplexity.Family} {U : ℕ} {pair : ℕ → ℕ → ℕ}
+    (hU : Becoming.DescriptionComplexity.Universal run U pair) :
+    CognitiveSubstrate.UniversalEval (descriptionComplexity_embeds_fuelFamily run) U pair :=
+  fun e w x => (hU e w x).symm
 
 /-! ## Section 4: Live Host Discharge Bundles Covering Prebuilt Ring 2 Mathlib Targets -/
 
@@ -128,11 +132,11 @@ theorem discharge_finite_prob_krylov {Y Z S Act : Type*} [Fintype Y] [Fintype Z]
 /-! ## Section 5: Firewall 2 Preservation Across Host Offload (`ParamIndep`) -/
 
 /-- Any Mathlib `Std 3` analytic/operator law `law : D → V → Prop` that is parameter-independent
-across normative orientations `V` still satisfies `Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep`
-and NEVER entails Stratum-3 normative commitments. -/
+across normative orientations `V` (`Becoming.Kernel.Modal.ParamIndep law`) satisfies
+`Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep` and NEVER entails Stratum-3 normative commitments. -/
 theorem host_bridge_preserves_firewall2 {D : Type*} {V : Type*}
     (law target : D → V → Prop)
-    (hInd : ∀ d v v', law d v → law d v')
+    (hInd : Becoming.Kernel.Modal.ParamIndep law)
     {d : D} {v v₀ : V} (hSat : law d v) (hFail : ¬ target d v₀) :
     ¬ (∀ d' v', law d' v' → target d' v') :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep

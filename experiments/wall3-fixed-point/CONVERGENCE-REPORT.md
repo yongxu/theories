@@ -54,7 +54,7 @@
   5. Duplicate `Nat`/`Bool`/`List` helpers collapsed onto `Becoming.Prelude`/`CoreHelpers` (`BoundaryCalculus`, `StructuralBasis`) and a single low prelude inside `DaoliGrammar`.
 - **Lean Package Verification Counts (Built & Checked, `0` Stale Across `106/106` Periphery Entries):**
   - **`DaoliGrammar`**: `28` modules, `393` audited theorems (`418` total source theorems incl. private), `916` declarations, `0` axioms (`[]`); includes all **`8/8` Padoa separation theorems (`wall3_k1_app_pi_independent` .. `wall3_k6c_wall4_gate_independent`)** and **`wall3_ast_decode_encode_roundtrip`** proved `0`-axiom in `DaoliGrammar.Metatheory`.
-  - **`DaoliGrammarHostBridge`**: `10` theorems (`Std 3`, `Mathlib`).
+  - **`DaoliL2HostBridge`** (folded from retired `DaoliGrammarHostBridge`): `10` theorems (`Std 3`, `Mathlib`).
   - **`StructuralBasis`**: `58` theorems (`0` axioms `[]`).
   - **`BoundaryCalculus`**: `48` theorems (`0` axioms `[]`).
   - **`CompilerTarget`**: `20` 1:1 `Daoli.Target ↔ Daoli.EN.Target` mirrors (`0` axioms in `CompilerTarget` & `CompilerTarget.Way`).

@@ -1,7 +1,7 @@
 {
   "experiment": "ad4-prospective-causal-oversight",
   "created_utc": "2026-12-06T05:25:46.660228+00:00",
-  "heldout_scored": false,
+  "heldout_scored": true,
   "dev_n": 18,
   "heldout_n": 60,
   "file_sha256": {
@@ -10,7 +10,7 @@
     "experiments/prospective-causal-oversight/arms.py": "c81084cb00088cdc7553dfde3ccf1da709b58700393eabf75aea097fe9e9b327",
     "experiments/prospective-causal-oversight/scenarios_dev.py": "25513cec828c1012c203a95b97e3cd1d3828272bd3b72371a14d824f0815ea74",
     "experiments/prospective-causal-oversight/scenarios_heldout.py": "a591743ef95708ec7fa2975e231fd7a7bceb80fe8e03d8bfe0e27cf9fcc35e8e",
-    "experiments/prospective-causal-oversight/check_ad4.py": "38cc4977d7e64219a6174c490c9067bedd37310dd4c82cbc95202d382828ff48",
-    "experiments/prospective-causal-oversight/test_ad4.py": "c043b19b41e48f8e4ea6659ca75eb98276b1c1dcb208de6698a7fa97e9fc94f4"
+    "experiments/prospective-causal-oversight/check_ad4.py": "25e3b74f99229be97676b9e9660ca89120f139e9687f71d532899d1dcf844c8c",
+    "experiments/prospective-causal-oversight/test_ad4.py": "5879acf039fa079f7042bf4de49774534023a12f6cc3ca8be00e5afb1f5f4fcc"
   }
 }

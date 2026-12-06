@@ -318,19 +318,163 @@ SECRET_PREFIXES = ['sk-or-v1-', 'sk-ant-', 'sk-proj-', 'ghp_', 'github_pat_', 'A
                    'xoxa-', 'xoxb-', 'xoxp-', 'xoxr-', 'xoxs-', 'hf_', 'PRIVATE KEY-----']
 
 
-def secrets(root=ROOT, allowlist=None):
-    """Credential patterns in tracked text files. A match is reported by kind, place and the
-    sha256 of the matched string, never by its text; `secrets_allowlist` lists accepted hashes."""
+def _git_cat_file_batch(root: Path, specs: list[str]) -> dict[str, str]:
+    """Read multiple git objects (`rev:path` or OID) in one `git cat-file --batch` subprocess."""
+    if not specs:
+        return {}
+    payload = ('\n'.join(specs) + '\n').encode('utf-8')
+    proc = subprocess.run(['git', '-C', str(root), 'cat-file', '--batch'], input=payload,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if proc.returncode != 0:
+        raise ValueError('git cat-file --batch failed: ' + proc.stderr.decode(errors='replace')[:300])
+    raw = proc.stdout
+    out: dict[str, str] = {}
+    pos, total, idx = 0, len(raw), 0
+    while pos < total and idx < len(specs):
+        nl = raw.find(b'\n', pos)
+        if nl < 0:
+            break
+        header = raw[pos:nl].decode('ascii', 'replace')
+        spec = specs[idx]
+        idx += 1
+        if header.endswith(' missing'):
+            pos = nl + 1
+            continue
+        parts = header.rsplit(' ', 2)
+        if len(parts) != 3:
+            raise ValueError(f'unexpected cat-file header: {header!r}')
+        size = int(parts[2])
+        start = nl + 1
+        out[spec] = raw[start:start + size].decode('utf-8', errors='replace')
+        pos = start + size + 1
+    return out
+
+
+def links_changed_paths(root: Path = ROOT, base: str = 'main') -> tuple[list[str] | None, str]:
+    """Select Markdown files to check incrementally against `base`, falling back to full scan (`None`)
+    whenever deletions, config/tool edits, or removed anchors in live/generated Markdown could break
+    inbound links elsewhere in the repository."""
+    mb = subprocess.run(['git', 'merge-base', base, 'HEAD'], cwd=root,
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if mb.returncode != 0 or not mb.stdout.strip():
+        return None, 'full_fallback_no_merge_base'
+    merge_base = mb.stdout.strip()
+    diff = subprocess.run(['git', 'diff', '--name-status', '--no-renames', '-z', merge_base],
+                          cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if diff.returncode != 0:
+        return None, 'full_fallback_git_diff_error'
+    tokens = diff.stdout.decode('utf-8', errors='replace').split('\0')
+    changed: list[tuple[str, str]] = []
+    i = 0
+    while i + 1 < len(tokens):
+        status, path = tokens[i], tokens[i + 1]
+        i += 2
+        if status and path:
+            changed.append((status, path))
+    untracked = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '-z'],
+                               cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if untracked.returncode == 0:
+        for path in untracked.stdout.decode('utf-8', errors='replace').split('\0'):
+            if path:
+                changed.append(('A', path))
+    if not changed:
+        return [], 'no_changes'
+
+    extra_referrers: set[str] = set()
+    board_touched = False
+    modified_md: list[str] = []
+    candidate_md: set[str] = set()
+
+    for status, path in changed:
+        if path in ('.gitignore', '.gitattributes', '_process/research-config.json') or path.startswith('tools/research/'):
+            return None, 'full_fallback_config_or_tool'
+        if path == '_process/BECOMING-WORKBOARD.md' or path.startswith('_process/board/'):
+            board_touched = True
+            if status.startswith('D') and path.startswith('_process/board/'):
+                grep = subprocess.run(['git', 'grep', '-l', '-F', Path(path).name, '--', '*.md'],
+                                      cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                if grep.returncode in (0, 1):
+                    for hit in grep.stdout.splitlines():
+                        if hit and not hit.startswith('_process/board/'):
+                            extra_referrers.add(hit)
+                else:
+                    return None, 'full_fallback_deleted_file'
+            continue
+        if status.startswith('D'):
+            return None, 'full_fallback_deleted_file'
+        if path.endswith('.md'):
+            candidate_md.add(path)
+            if status == 'M':
+                modified_md.append(path)
+
+    if modified_md:
+        classifier = paths.Classifier(root=root)
+        live_mod = [p for p in modified_md if classifier.role(p) in ('live', 'generated')]
+        if live_mod:
+            specs = [f'{merge_base}:{p}' for p in live_mod]
+            old_blobs = _git_cat_file_batch(root, specs)
+            for p, spec in zip(live_mod, specs):
+                old_text = old_blobs.get(spec)
+                if old_text is None:
+                    return None, 'full_fallback_missing_base_blob'
+                fp = root / p
+                if not fp.is_file():
+                    return None, 'full_fallback_deleted_file'
+                new_text = fp.read_text(encoding='utf-8', errors='replace')
+                if moves.anchors(old_text) - moves.anchors(new_text):
+                    return None, 'full_fallback_removed_anchor'
+
+    selected = set(candidate_md) | extra_referrers
+    if board_touched:
+        selected.add('_process/BECOMING-WORKBOARD.md')
+    if not selected:
+        return [], 'incremental_no_md_changes'
+    return sorted(selected), 'incremental'
+
+
+def secrets(root=ROOT, allowlist=None, base=None):
+    """Credential patterns in tracked text files (or only tracked files changed since `base`).
+    A match is reported by kind, place and the sha256 of the matched string, never by its text;
+    `secrets_allowlist` lists accepted hashes."""
     import hashlib
     entries = registry.config().get('secrets_allowlist', []) if allowlist is None else allowlist
     allow = {a.get('sha256'): a.get('note', '') for a in entries if isinstance(a, dict)}
-    args = ['git', 'grep', '-I', '-n', '-z', '-F'] + [x for p in SECRET_PREFIXES for x in ('-e', p)]
-    out = subprocess.run(args, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if out.returncode not in (0, 1):
-        raise ValueError('git grep failed: ' + out.stderr.decode(errors='replace')[:300])
+    scope = ('Tracked text files (git grep -I). Matches are shown by sha256 only. Add an accepted (for example revoked) '
+             'credential to secrets_allowlist in _process/research-config.json by its sha256 and a note.')
+
+    targets: list[str] | None = None
+    if base is not None:
+        mb = subprocess.run(['git', 'merge-base', base, 'HEAD'], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if mb.returncode != 0 or not mb.stdout.strip():
+            raise ValueError('git merge-base failed: ' + mb.stderr.strip()[:300])
+        merge_base = mb.stdout.strip()
+        diff = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=ACMR', '-z', merge_base],
+                              cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if diff.returncode != 0:
+            raise ValueError('git diff failed: ' + diff.stderr.decode(errors='replace')[:300])
+        root_path = Path(root)
+        targets = [p for p in diff.stdout.decode('utf-8', errors='replace').split('\0')
+                   if p and (root_path / p).is_file()]
+        if not targets:
+            return {'findings': [], 'allowlisted': 0, 'allowlisted_by_note': {},
+                    'base': base, 'files_scanned': 0, 'scope': scope}
+
+    prefix_args = [x for p in SECRET_PREFIXES for x in ('-e', p)]
+    chunks = [None] if targets is None else [targets[i:i + 400] for i in range(0, len(targets), 400)]
+    raw_chunks = []
+    for chunk in chunks:
+        args = ['git', 'grep', '-I', '-n', '-z', '-F', *prefix_args]
+        if chunk is not None:
+            args += ['--', *chunk]
+        out = subprocess.run(args, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if out.returncode not in (0, 1):
+            raise ValueError('git grep failed: ' + out.stderr.decode(errors='replace')[:300])
+        if out.stdout:
+            raw_chunks.append(out.stdout)
+
     compiled = {k: re.compile(v) for k, v in SECRET_PATTERNS.items()}
     findings, allowed = [], []
-    for row in out.stdout.split(b'\n'):
+    for row in b''.join(raw_chunks).split(b'\n'):
         fields = row.split(b'\0', 2)
         if len(fields) < 3:
             continue
@@ -340,10 +484,13 @@ def secrets(root=ROOT, allowlist=None):
                 digest = hashlib.sha256(m.group(0).encode()).hexdigest()
                 item = {'kind': kind, 'path': path, 'line': line, 'sha256': digest}
                 (allowed if digest in allow else findings).append(item)
-    return {'findings': findings, 'allowlisted': len(allowed),
-            'allowlisted_by_note': {allow[d]: sum(1 for a in allowed if a['sha256'] == d) for d in sorted({a['sha256'] for a in allowed})},
-            'scope': 'Tracked text files (git grep -I). Matches are shown by sha256 only. Add an accepted (for example revoked) '
-                     'credential to secrets_allowlist in _process/research-config.json by its sha256 and a note.'}
+    res = {'findings': findings, 'allowlisted': len(allowed),
+           'allowlisted_by_note': {allow[d]: sum(1 for a in allowed if a['sha256'] == d) for d in sorted({a['sha256'] for a in allowed})},
+           'scope': scope}
+    if targets is not None:
+        res['base'] = base
+        res['files_scanned'] = len(targets)
+    return res
 
 
 def index_outputs(render=False):
@@ -640,12 +787,14 @@ def main():
     p.add_argument('artifacts_args', nargs=argparse.REMAINDER)
     p = sub.add_parser('links', help='Check relative links and #anchors in live Markdown files')
     p.add_argument('--paths', nargs='+', help='limit to these files or directories')
+    p.add_argument('--base', help='incrementally check only Markdown paths affected since base (falls back to full on deletions or removed anchors)')
     p.add_argument('--live-only', action='store_true', help='leave generated pages out')
     p.add_argument('--limit', type=int, default=200, help='broken links listed (counts are always complete)')
     p = sub.add_parser('repoint-mirrored', help='Send live links from site pages to a study GitHub cannot render to its generated mirror (dry run unless --apply)')
     p.add_argument('--paths', nargs='+', help='these files instead of the site pages')
     p.add_argument('--apply', action='store_true')
-    sub.add_parser('secrets', help='Scan tracked files for credential patterns (hashes only)')
+    p = sub.add_parser('secrets', help='Scan tracked files for credential patterns (hashes only)')
+    p.add_argument('--base', help='scan only tracked files added or changed since base')
     p = sub.add_parser('preserve-view', help='After reading and reconciling added prose, preserve it before rendering')
     p.add_argument('path')
     p.add_argument('--note', required=True, help='Where the reviewed additions were integrated, with their scope')
@@ -672,10 +821,32 @@ def main():
                            keep_references=args.keep_references)
         code = 1 if result.get('conflicts') or result.get('verification_errors') else 0
     elif args.command == 'links':
-        result = moves.check_links(ROOT, args.paths, include_generated=not args.live_only)
-        oversized = oversized_links(ROOT, args.paths)
-        result['oversized_links'] = oversized
-        code = 1 if result['broken'] or oversized['new'] else 0
+        selected_paths = args.paths
+        inc_meta = None
+        if args.base and not selected_paths:
+            selected_paths, mode = links_changed_paths(ROOT, args.base)
+            inc_meta = {'base': args.base, 'mode': mode, 'paths': selected_paths}
+        if selected_paths == []:
+            result = {
+                'files_checked': 0,
+                'links_checked': 0,
+                'broken': 0,
+                'broken_by_kind': {},
+                'broken_by_role': {},
+                'by_directory': {},
+                'list': [],
+                'not_in_repository': [],
+                'oversized_links': {'oversized': [], 'held_since': 0, 'new': []},
+                'incremental': inc_meta,
+            }
+            code = 0
+        else:
+            result = moves.check_links(ROOT, selected_paths, include_generated=not args.live_only)
+            oversized = oversized_links(ROOT, selected_paths)
+            result['oversized_links'] = oversized
+            if inc_meta is not None:
+                result['incremental'] = inc_meta
+            code = 1 if result['broken'] or oversized['new'] else 0
         if args.limit >= 0 and len(result['list']) > args.limit:
             result['list_truncated_to'] = args.limit
             result['list'] = result['list'][:args.limit]
@@ -683,7 +854,7 @@ def main():
         result = repoint_mirrored(args.paths, args.apply)
         code = 1 if result['errors'] else 0
     elif args.command == 'secrets':
-        result = secrets()
+        result = secrets(base=args.base)
         code = 1 if result['findings'] else 0
     elif args.command == 'imports':
         result, code = import_graph(), 0

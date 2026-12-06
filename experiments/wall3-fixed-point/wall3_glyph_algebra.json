@@ -4754,8 +4754,8 @@
         "exclusion_reason": "Wall 3 External (host_lean_only / Mathlib / Std 3 / Lean meta / model metatheory)"
       },
       {
-        "module": "DaoliGrammarHostBridge",
-        "package": "DaoliGrammarHostBridge",
+        "module": "DaoliL2HostBridge",
+        "package": "DaoliL2",
         "exclusion_reason": "Wall 3 External (host_lean_only / Mathlib / Std 3 / Lean meta / model metatheory)"
       }
     ],

@@ -861,5 +861,76 @@ class RegisterSchemaValidation(unittest.TestCase):
         self.assertNotIn('## Laws that are its cases', norm_page)
 
 
+class TestDivergenceSplit(unittest.TestCase):
+    def _setup_store(self, root):
+        rec = Path(root, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True, exist_ok=True)
+        (rec / 'law-x.json').write_text(json.dumps({
+            'id': 'law-x', 'title': {'en': 'Law X'}, 'statement': {'en': 'X holds.'}, 'status': 'recorded-checked'
+        }), encoding='utf-8')
+        p1 = Path(root, 'theories', 'becoming', 'results', 'wisdom', 'passes', 'r-test-a')
+        jsonl(p1 / 'sayings.jsonl', [
+            saying('s-chinese-n1', '知足不辱'),
+            saying('s-chinese-n2', '生生之谓易'),
+            saying('s-chinese-n3', '道可道'),
+        ])
+        jsonl(p1 / 'links.jsonl', [
+            {'saying': 's-chinese-n1', 'wisdom': 'law-x', 'relation': 'divergence',
+             'divergence_kind': 'normative', 'part': 'p1', 'note': 'norm note', 'read_by': 'r', 'checked': True},
+            {'saying': 's-chinese-n2', 'wisdom': 'law-x', 'relation': 'divergence',
+             'part': 'p2', 'note': 'dyn note', 'read_by': 'r', 'checked': True},
+            {'saying': 's-chinese-n3', 'wisdom': 'law-x', 'relation': 'scope',
+             'part': 'p3', 'note': 'scope note', 'read_by': 'r', 'checked': True},
+        ])
+        return p1
+
+    def test_valid_inline_and_sidecar_divergence_kind_and_frontier_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            p1 = self._setup_store(d)
+            dk = Path(d, 'theories', 'becoming', 'results', 'wisdom', 'divergence_kinds')
+            jsonl(dk / 'split.jsonl', [{
+                'saying': 's-chinese-n2', 'wisdom': 'law-x',
+                'divergence_kind': 'unproved-dynamics', 'owner': 'SS1', 'reason': 'unmodeled dynamics',
+            }])
+            rep = wisdom.Report()
+            rows_by = wisdom.check_folders([str(p1)], [], REG, d, rep)
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            self.addCleanup(conn.close)
+            store_dir = Path(d, 'theories', 'becoming', 'results', 'wisdom')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, checks={},
+                                div_kinds=wisdom.load_divergence_kinds(str(store_dir), REG))
+            rows = conn.execute(
+                "SELECT saying, divergence_kind FROM wisdom_link WHERE relation='divergence' ORDER BY saying"
+            ).fetchall()
+            self.assertEqual(rows, [('s-chinese-n1', 'normative'), ('s-chinese-n2', 'unproved-dynamics')])
+            front = wisdom.frontier_page(conn)
+            self.assertIn('### Divergence split:', front)
+            self.assertIn('| `normative` |', front)
+            self.assertIn('| `unproved-dynamics` |', front)
+            self.assertIn('## Open dynamical frontier (`unproved-dynamics` divergences)', front)
+            self.assertIn('`s-chinese-n2` → [law-x](law-x.md)', front)
+
+    def test_rejects_invalid_divergence_kind_and_non_divergence_target(self):
+        with tempfile.TemporaryDirectory() as d:
+            p1 = self._setup_store(d)
+            jsonl(p1 / 'links.jsonl', [
+                {'saying': 's-chinese-n1', 'wisdom': 'law-x', 'relation': 'divergence',
+                 'divergence_kind': 'bogus-kind', 'part': 'p1', 'note': 'n', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n3', 'wisdom': 'law-x', 'relation': 'scope',
+                 'divergence_kind': 'normative', 'part': 'p3', 'note': 'n', 'read_by': 'r', 'checked': True},
+            ])
+            dk = Path(d, 'theories', 'becoming', 'results', 'wisdom', 'divergence_kinds')
+            jsonl(dk / 'bad.jsonl', [{
+                'saying': 's-chinese-n3', 'wisdom': 'law-x',
+                'divergence_kind': 'normative', 'owner': 'SS1', 'reason': 'targets scope link',
+            }])
+            rep = wisdom.Report()
+            wisdom.check_folders([str(p1)], [], REG, d, rep)
+            self.assertTrue(any('bogus-kind' in e for e in rep.errors), rep.errors)
+            self.assertTrue(any('only allowed on divergence links' in e for e in rep.errors), rep.errors)
+            self.assertTrue(any('does not match any relation=="divergence"' in e for e in rep.errors), rep.errors)
+
+
 if __name__ == '__main__':
     unittest.main()
