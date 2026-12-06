@@ -7,6 +7,15 @@
 ---
 
 <!-- BEGIN GENERATED PAPER CATALOG -->
+## 零、推荐核心入口（4 篇旗舰论文）
+
+| 编号 | 论文题目 | 入门定位 | 本地入口 |
+|---|---|---|---|
+| **Paper 3** | *Knowing and Valuing From Within: A Machine-Checked Account of Embedded Modeling, Self-Reinforcing Capture, and Open Evaluation* | 全栈主干（内嵌建模、自盲捕获与双防火墙综合） | [knowing-from-within/paper3-knowing-and-valuing-from-within.md](knowing-from-within/paper3-knowing-and-valuing-from-within.md) |
+| **Paper 15** | *Alignment as Open-Interface Viability: A Machine-Checked Theory of Coupled Oversight, Cognitive Provenance, and Five Hard Open Walls* | 对齐总答卷（开放接口存续与五大未解硬墙） | [compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md](compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md) |
+| **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
+| **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
+
 ## 一、论文总目录（Papers 1–21）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |

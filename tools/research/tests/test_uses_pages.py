@@ -570,7 +570,7 @@ class StatedTimes(unittest.TestCase):
         uses = page(USES)
         examples = page(EXAMPLES)
         one = page(ONE_PAGE)
-        cmap = page(THEORY + 'topics/CANONICAL-MAP.md')
+        cmap = page(THEORY + 'history/CANONICAL-MAP-2026-12-07.md')
         self.assertEqual(self.stated_digits(uses, r'\*Reading time: (\d+)–(\d+) minutes for this whole page'), span(navigation.reading_time(uses)))
         wtm = section(uses, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
         wtm_span = span(navigation.reading_time(wtm))

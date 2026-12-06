@@ -20,10 +20,10 @@
    "english_commit": "724ee5e015"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-12-06",
-   "english": "d0e602d90a10f929405c4a5d7f1db5df998ca1b92c09a4934ee9cf8b21b8b767",
-   "chinese": "4e0db8b94716c9cfa326c3fb754da078d37422d3f52c0dfaf8ae1eec4776f85f",
-   "english_commit": "5bd97f3837"
+   "revised": "2026-12-07",
+   "english": "8210a0b64c5bba70c7a43fd82105c5acbdebc2847efa3294fe1e199908e35a11",
+   "chinese": "f9d871b37ef0653528d7dbb8105d9bba094dcd68c26d3b7ec55f34c43e611c5e",
+   "english_commit": "c66ec4d5d0"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-12-05",
@@ -50,10 +50,10 @@
    "english_commit": "c5e5822d59"
   },
   "theories/becoming/topics/CANONICAL-MAP.zh.md": {
-   "revised": "2026-12-06",
-   "english": "131e4d61cd4d27ab253e62479676e98ce15d1a42abe3e979b250ca7c8747e2e0",
-   "chinese": "44bc9b277667f8df5986a70ac9cb5fbc285117a4ebfba1eb9fcc3e8f97bee09b",
-   "english_commit": "724ee5e015"
+   "revised": "2026-12-07",
+   "english": "cd681dff4497fe49e8679d52aced6909b4b5e29526a2200f2b0490f0b4ba9c55",
+   "chinese": "dd7b606a2441d4c975f098bf1764f7f3e7278ca3b64d97f49ca39c1ba466fb5d",
+   "english_commit": "c66ec4d5d0"
   },
   "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md": {
    "revised": "2026-12-04",
@@ -92,10 +92,10 @@
    "english_commit": "75b0863008"
   },
   "theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md": {
-   "revised": "2026-11-29",
-   "english": "ac7c334490fa3075a809e90419a90116facff08ddf4ca2f1e60639f9eb19e1fd",
-   "chinese": "57cd663a7999160e2b9d11466b0e151ded9aa1219274ee5cd672bd612f8e198c",
-   "english_commit": "0f11b3bbb"
+   "revised": "2026-12-07",
+   "english": "1b5b8fe899e1d64387d8d3cfaf4c00d0459da9570e2c34c69105fa94fb8ad864",
+   "chinese": "ea64376f2017c8f475645698d43bf1264477395da6d461d8096183e111afdd12",
+   "english_commit": "c66ec4d5d0"
   },
   "theories/becoming/topics/USES-EXAMPLES.zh.md": {
    "revised": "2026-11-29",

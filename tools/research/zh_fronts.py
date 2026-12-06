@@ -393,7 +393,7 @@ SCORED_ZH = (('failed', '未通过', '冻结的判定未通过。'),
              ('not-rejected', '未被拒绝', '在冻结的阈值上，数据没有拒绝论题；这不等于得到支持。'),
              ('passed', '通过', '每一项冻结的判定都通过。'),
              ('registered-rule', '由登记的规则判定', '由分析之前登记的规则判定，没有预测方向。'))
-OVERVIEW_ZH = 'theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md'  # its theses table names each thesis in Chinese
+OVERVIEW_ZH = 'theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md'  # its theses table names each thesis in Chinese
 OPENING_ZH = 'theories/becoming/topics/OPENING.zh.md'  # timed on the landing page by {{time:opening-zh}}, its notes apart
 
 

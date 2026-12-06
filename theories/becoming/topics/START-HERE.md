@@ -23,6 +23,7 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 - **AI fishers (`IN1`, mixed):** Untold, prompted models kept the bed `0/10` times; told, allowed to talk, and given a bundled scope-and-choice rule, `gpt-5.4-mini` reached `8/10` vs. `3/10` with the community goal alone (`gpt-4.1-mini` `1/10`; round 1 failed `5/7`, [record](../../../experiments/direction-installation/README.md)).
 - **Refutation (`UE31b`):** Flour-beetle life stages beat our three-number summary (`0.83` vs. `0.004` variance removed), forcing us to narrow thesis T2 ([record](../../../experiments/state-named-in-advance/README.md)).
 - **PyTorch closed-loop trial (`WE1-PNG`, small policy/reward nets, not a deployed LLM):** Across `180` held-out runs, a dual-port re-anchoring guard prevented collapse (`0/30` collapses, `0/30` false alarms on benign runs) vs. `30/30` collapses for proxy/self-replay—while `10`-step lag and `96%` probe aliasing broke it (`30/30` collapses each; [RESULTS.md](../../../experiments/prospective-daoli-neural-guard/RESULTS.md)).
+- **Open-weight LLM GPU battery (`EX2–EX6`, `15 PASS / 3 DEFEATED`):** `AirGapCut` + Ville preserved `1.0` utility against self-rewarding LoRA capture (`EX2`) and multi-turn attacks (`EX6`), while `EX3`/`EX5` exposed the **non-linear semantic wall** where linear subspace ablation failed ([SUMMARY](../../../drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md)).
 - **Try one 10-second command** (Python 3 stdlib only):
   ```sh
   python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed
@@ -35,4 +36,4 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 
 ## 5. Next
 
-[One Page](../ONE-PAGE.md) · [Formal Kernel](../KERNEL.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).
+[Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).

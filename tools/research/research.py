@@ -21,6 +21,7 @@ from tools.research import tests_page  # the tests, failures first (RW)
 from tools.research import atlas_index  # the map's index and what does not join (AA, the next phase)
 from tools.research import map_sheet  # the map: what happens, drawn on one sheet, paths told and tests laid on it (RW)
 from tools.research import the_map  # the laws and tests behind the map, on one web of roles and ties (RW)
+from tools.research import core_layers  # pure-topological Becoming core layering & KERNEL-INDEX
 
 
 @contextmanager
@@ -65,6 +66,7 @@ def input_snapshot():
     paths.update(zh_fronts.inputs())  # the Chinese landing page's template and the pages it times
     paths.update(mirror.inputs())  # the studies GitHub cannot render, mirrored a section to a page
     paths.update(wisdom_ir.inputs())  # wisdom-ir.json + tests.json compiling WISDOM-KERNEL / DAOLI-ROSETTA / BREAKAGE-ATLAS
+    paths.update(core_layers.inputs())  # becoming-verification + periphery-manifest for KERNEL-INDEX / core-layers.json
     paths.update(navigation.render_inputs())  # the chapters RESULTS.md groups by and OPEN-QUESTIONS.md quotes, and the one page RESULTS.md quotes
     for directory in config['record_directories']:
         for path in (ROOT / directory).glob('*.json'):
@@ -600,6 +602,7 @@ def check_or_render(render=False, base=None, ids=None, strict_fresh=False):
     ir_pages, ir_errors = wisdom_ir.render()
     outputs.update(ir_pages)
     errors += ir_errors
+    outputs.update(core_layers.render())
     index_pages, index_errors, reading_drift = index_outputs(render or strict_fresh)
     stale_indexes = []
     errors += index_errors
