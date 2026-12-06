@@ -11,6 +11,54 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 7
 
+<a id="module-981810f65861"></a>
+
+<details>
+<summary>CoreWitnesses.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean`
+
+Imports: `MultiLevelCodes.CoreTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MultiLevelCodes.Core.shared_code_lockin_preserves_redundancy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L31) | 31 |
+| [MultiLevelCodes.Core.overcoarse_imposition_loses_and_needs_outside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L52) | 52 |
+| [MultiLevelCodes.Core.overcoarse_imposition_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L78) | 78 |
+| [MultiLevelCodes.Core.state3_toNat_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L108) | 108 |
+| [MultiLevelCodes.Core.eqState3_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L153) | 153 |
+| [MultiLevelCodes.Core.aligned_full_revelation_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L166) | 166 |
+| [MultiLevelCodes.Core.natDiff_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L174) | 174 |
+| [MultiLevelCodes.Core.natDiff_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L178) | 178 |
+| [MultiLevelCodes.Core.natDiff_two_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L183) | 183 |
+| [MultiLevelCodes.Core.sq_lt_succ_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L189) | 189 |
+| [MultiLevelCodes.Core.distSq_one_lt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L197) | 197 |
+| [MultiLevelCodes.Core.distSq_two_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L204) | 204 |
+| [MultiLevelCodes.Core.distSq_two_lt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L215) | 215 |
+| [MultiLevelCodes.Core.fiberLoss3_singleton_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L218) | 218 |
+| [MultiLevelCodes.Core.misaligned_breaks_full_revelation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L268) | 268 |
+| [MultiLevelCodes.Core.large_bias_forces_babbling_only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L290) | 290 |
+| [MultiLevelCodes.Core.private_probe_restores_honest_resolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L482) | 482 |
+| [MultiLevelCodes.Core.living_symbol_system_cannot_seal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L504) | 504 |
+| [MultiLevelCodes.Core.symbol_optimality_never_entails_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L526) | 526 |
+| [MultiLevelCodes.Core.decoupling_never_entails_community_worth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L535) | 535 |
+
+Definitions and types:
+
+- `inductive` [MultiLevelCodes.Core.RedundantForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L23) (L23)
+- `inductive` [MultiLevelCodes.Core.State3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L98) (L98)
+- `def` [MultiLevelCodes.Core.State3.toNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L103) (L103)
+- `def` [MultiLevelCodes.Core.natDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L120) (L120)
+- `def` [MultiLevelCodes.Core.distSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L123) (L123)
+- `def` [MultiLevelCodes.Core.fiberLoss3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L127) (L127)
+- `def` [MultiLevelCodes.Core.ReceiverBR3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L134) (L134)
+- `def` [MultiLevelCodes.Core.SenderIC3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L139) (L139)
+- `def` [MultiLevelCodes.Core.eqState3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes/CoreWitnesses.lean#L142) (L142)
+
+</details>
+
 <a id="module-f219d779c5e6"></a>
 
 <details>
@@ -2713,7 +2761,7 @@ Definitions and types:
 <details>
 <summary>ContinuousDissipative.lean — 3 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean`
 
@@ -2732,7 +2780,7 @@ Imports: `Mathlib.Analysis.ODE.Gronwall`, `Mathlib.Tactic`
 <details>
 <summary>DPIAsDissipation.lean — 17 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean`
 
@@ -2843,7 +2891,7 @@ Definitions and types:
 <details>
 <summary>RealScale.lean — 2 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean`
 
@@ -2897,7 +2945,7 @@ Definitions and types:
 <details>
 <summary>WillemsDissipative.lean — 74 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean) · [Theory](../../daoli/BREAKAGE-ATLAS.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean`
 
@@ -4647,57 +4695,6 @@ Definitions and types:
 Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-87acdfc8e2c2"></a>
-
-<details>
-<summary>CausalCore.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L71) | 71 |
-| [ProbabilityClosure.CausalCore.relHelpSparse_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L124) | 124 |
-| [ProbabilityClosure.CausalCore.relConfounded_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L132) | 132 |
-| [ProbabilityClosure.CausalCore.rel_twins_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L141) | 141 |
-| [ProbabilityClosure.CausalCore.relHelpSparse_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L145) | 145 |
-| [ProbabilityClosure.CausalCore.relConfounded_not_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L148) | 148 |
-| [ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L157) | 157 |
-| [ProbabilityClosure.CausalCore.relWideAgree_refines_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L172) | 172 |
-| [ProbabilityClosure.CausalCore.doHelpsEverywhere_closed_wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L176) | 176 |
-| [ProbabilityClosure.CausalCore.rel_backdoor_widening_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L190) | 190 |
-| [ProbabilityClosure.CausalCore.delayedConfoundStream_prefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L226) | 226 |
-| [ProbabilityClosure.CausalCore.delayedConfoundStream_not_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L232) | 232 |
-| [ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L251) | 251 |
-| [ProbabilityClosure.CausalCore.prob_closure_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L269) | 269 |
-| [ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L279) | 279 |
-
-Definitions and types:
-
-- `structure` [ProbabilityClosure.CausalCore.RelSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L44) (L44)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.passiveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L50) (L50)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.doStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L56) (L56)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.toCausalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L62) (L62)
-- `def` [ProbabilityClosure.CausalCore.ObsRealized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L78) (L78)
-- `def` [ProbabilityClosure.CausalCore.RelObsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L82) (L82)
-- `def` [ProbabilityClosure.CausalCore.DoHelpsEverywhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L87) (L87)
-- `def` [ProbabilityClosure.CausalCore.DoHarmsSomewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L92) (L92)
-- `def` [ProbabilityClosure.CausalCore.relHelpModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L98) (L98)
-- `def` [ProbabilityClosure.CausalCore.relHelpSparseModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L108) (L108)
-- `def` [ProbabilityClosure.CausalCore.relConfoundedModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L120) (L120)
-- `def` [ProbabilityClosure.CausalCore.RelWideAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L169) (L169)
-- `abbrev` [ProbabilityClosure.CausalCore.RelSCMStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L206) (L206)
-- `def` [ProbabilityClosure.CausalCore.PrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L209) (L209)
-- `def` [ProbabilityClosure.CausalCore.EternallyHelpful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L213) (L213)
-- `def` [ProbabilityClosure.CausalCore.alwaysHelpfulStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L217) (L217)
-- `def` [ProbabilityClosure.CausalCore.delayedConfoundStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L221) (L221)
 
 </details>
 

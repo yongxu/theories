@@ -3569,6 +3569,21 @@
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md"
       ]
     },
+    "experiments/bipolar-open-tower-continuous-trial/README.md": {
+      "title": "`BOT2` Boundary Trial (`试界场`): Continuous & Quantum Bipolar Open-System Lift (`BipolarOpenTowerContinuous`)",
+      "local_links": [
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md"
+      ]
+    },
     "experiments/bipolar-open-tower-trial/README.md": {
       "title": "`BOT1` Boundary Trial (`试界场`): Bipolar Open-System Tower (`BipolarOpenTower`)",
       "local_links": [
@@ -7695,6 +7710,9 @@
         "experiments/guarded-alignment-runtime/guarded_alignment/proposal_audit.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AdaptiveLoops.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
@@ -7754,6 +7772,7 @@
         "experiments/real-pipeline-audit/learned-receiver/score.py",
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/README.md",
+        "papers/alignment-limits-and-co-alignment/paper-en.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -7765,6 +7784,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
@@ -7805,6 +7825,9 @@
         "experiments/guarded-alignment-runtime/README.md",
         "experiments/guarded-alignment-runtime/guarded_alignment/examples.py",
         "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/BoundaryAndPerspectiveTraps.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AdaptiveLoops.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
@@ -7850,7 +7873,9 @@
         "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
         "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
         "experiments/real-pipeline-audit/learned-receiver/score.py",
+        "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
+        "papers/alignment-limits-and-co-alignment/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -7863,6 +7888,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/BOUNDARY-CALCULUS-AND-WORDS.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
@@ -12767,6 +12793,58 @@
         "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md"
       ]
     },
+    "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md": {
+      "title": "Continuous & Quantum Bipolar Open-System Lift (`BipolarOpenTowerContinuous`, Row `BOT2`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/bipolar-open-tower-continuous-trial/README.md",
+        "experiments/bipolar-open-tower-continuous-trial/RESULTS.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-bot2-continuous-lift-directive.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md"
+      ]
+    },
+    "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md": {
+      "title": "连续与量子双极开放系统抬升（`BipolarOpenTowerContinuous`，条目 `BOT2`）",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/bipolar-open-tower-continuous-trial/README.md",
+        "experiments/bipolar-open-tower-continuous-trial/RESULTS.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/ContinuousDissipative.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+        "sources/15-codex-theory-conversations/2026-12-07-bot2-continuous-lift-directive.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
+        "theories/becoming/topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md"
+      ]
+    },
     "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md": {
       "title": "Bipolar Open-System Tower (`BipolarOpenTower`, Row `BOT1`)",
       "local_links": [
@@ -13630,6 +13708,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CAUSAL-FLOW-PHYSICS.md",
@@ -13684,6 +13763,7 @@
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
         "theories/becoming/topics/BEYOND-COPENHAGEN-FOUNDATIONS.zh.md",
+        "theories/becoming/topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
