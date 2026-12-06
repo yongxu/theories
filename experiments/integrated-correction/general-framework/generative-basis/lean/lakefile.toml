@@ -699,3 +699,13 @@ roots = ["CorpusCoevolution"]
 name = "UnificationFrontiers"
 srcDir = "unification-frontiers"
 roots = ["UnificationFrontiers"]
+
+[[lean_lib]]
+name = "NeuroExecutiveAllostasis"
+srcDir = "neuro-executive-allostasis"
+roots = ["NeuroExecutiveAllostasis"]
+
+[[lean_lib]]
+name = "DiscoveryAndPhaseOperators"
+srcDir = "discovery-and-phase-operators"
+roots = ["DiscoveryAndPhaseOperators"]

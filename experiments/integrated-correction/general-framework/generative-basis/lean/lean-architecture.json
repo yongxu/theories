@@ -285,7 +285,9 @@
         "LivingLanguageDynamics",
         "NeuroBoundaryBridges",
         "CorpusCoevolution",
-        "UnificationFrontiers"
+        "UnificationFrontiers",
+        "NeuroExecutiveAllostasis",
+        "DiscoveryAndPhaseOperators"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -362,7 +364,9 @@
         "LivingLanguageDynamics",
         "NeuroBoundaryBridges",
         "CorpusCoevolution",
-        "UnificationFrontiers"
+        "UnificationFrontiers",
+        "NeuroExecutiveAllostasis",
+        "DiscoveryAndPhaseOperators"
       ],
       "compat_alias_modules": []
     }
