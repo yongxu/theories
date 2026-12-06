@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "script": "experiments/tc0-whitebox-capp-lab/anti_choprs_parity_barrier_lab.py",
+    "python_O_safe": true,
+    "deterministic": true,
+    "uses_normal_approximations": false,
+    "runtime_sec": 2.9669
+  },
+  "theorem_a4a_nonlinear_exact_obstruction": {
+    "nordstrom_robinson_16": {
+      "N": 16,
+      "codewords": 256,
+      "exact_min_distance_d": 6,
+      "exact_dual_distance_d_perp": 6,
+      "t_wise_uniformity": 5,
+      "xor_pairs_outside_code": 21504,
+      "xor_pairs_inside_code": 11136,
+      "is_provably_nonlinear": true,
+      "fourier_subsets_weight_1_to_5_checked": 6884,
+      "max_abs_fourier_weight_1_to_5": 0,
+      "nonzero_fourier_weight_6_count": 448,
+      "macwilliams_dual_A6_energy": 112.0,
+      "deg5_poly_advantage": 0.0,
+      "adaptive_depth5_dt_advantage": 0.0,
+      "maj16_advantage": 0.039597,
+      "random_20_ltfs_mean_advantage": 0.014336,
+      "random_20_ltfs_max_advantage": 0.042725,
+      "adversarial_5local_bayes_acc": 0.5,
+      "global_membership_balanced_acc": 0.998047
+    },
+    "even_vs_odd_parity_maj_decay": [
+      {
+        "N_prime": 8,
+        "t_wise_uniformity": 7,
+        "exact_maj_advantage": 0.273438,
+        "asymptotic_sqrt_2_over_pi_N": 0.282095
+      },
+      {
+        "N_prime": 12,
+        "t_wise_uniformity": 11,
+        "exact_maj_advantage": 0.225586,
+        "asymptotic_sqrt_2_over_pi_N": 0.230329
+      },
+      {
+        "N_prime": 16,
+        "t_wise_uniformity": 15,
+        "exact_maj_advantage": 0.196381,
+        "asymptotic_sqrt_2_over_pi_N": 0.199471
+      },
+      {
+        "N_prime": 20,
+        "t_wise_uniformity": 19,
+        "exact_maj_advantage": 0.176197,
+        "asymptotic_sqrt_2_over_pi_N": 0.178412
+      },
+      {
+        "N_prime": 24,
+        "t_wise_uniformity": 23,
+        "exact_maj_advantage": 0.16118,
+        "asymptotic_sqrt_2_over_pi_N": 0.162868
+      }
+    ],
+    "pnp2_theorem_a3_syndrome_computation_refinement": {
+      "code": "Perm_RM(2,5)_[32,16,8]",
+      "syndrome_bits": 16,
+      "syndrome_computation_ac0_2_depth": 1,
+      "syndrome_computation_ac0_2_parity_gates": 16,
+      "syndrome_computation_tc0_depth": 2,
+      "syndrome_computation_tc0_threshold_gates_upper_bound": 528,
+      "membership_decision_note": "Applies strictly to linear syndrome computation y |-> H_mask * y (depth-1 AC^0[2] <= depth-2 TC^0 via XOR = sum_{k=1}^w (-1)^{k+1} 1[sum y_i >= k]), NOT to deciding GapMCSP membership H_mask * y in H(Y), which carries the full complexity of MCSP (outside AC^0[p] per Golovnev et al., ICALP 2019)."
+    }
+  },
+  "theorem_a4b_parity_free_approx_escapes": {
+    "noisy_repetition_tc0_1": {
+      "scheme": "Noisy-Repetition MAJ (Depth-1 TC^0 bit-recovery, ZERO parities)",
+      "N": 8,
+      "t_blind_window": 8,
+      "target_delta": 0.1,
+      "eta_bias": 0.017678,
+      "exact_adversarial_t_window_tv": 0.077243,
+      "hellinger_tv_upper_bound": 0.099782,
+      "R_copies_per_bit_exact_hoeffding": 8121,
+      "encoded_len_N_prime": 64968,
+      "blowup_factor_N_prime_over_N": 8121,
+      "hoeffding_per_bit_err_bound": 0.006247,
+      "hoeffding_8bit_union_err_bound": 0.049977,
+      "exact_binomial_single_bit_maj_acc": 0.999282,
+      "exact_binomial_single_bit_maj_advantage": 0.998563,
+      "exact_binomial_full_8bit_recovery_prob": 0.994268,
+      "concrete_tribes_witness_advantage_same_bits": 0.194991,
+      "simulated_64_yes_exact_recovery_rate": 1.0,
+      "simulated_64_no_lookup_rejection_rate": 1.0,
+      "uses_parity_gates_in_recovery": false,
+      "recovery_circuit_class": "Depth-1 TC^0 (unweighted MAJ_R); GapMCSP decision is external lookup"
+    },
+    "planted_tribe_ac0_3_t8": {
+      "scheme": "Planted-Tribe (Depth-3 AC^0 AND_r o OR_m o AND_w bit-recovery)",
+      "N": 16,
+      "t_blind_window": 8,
+      "target_delta": 0.05,
+      "m_tribes_per_block": 160,
+      "w_tribe_width": 9,
+      "w_le_t_dnf_bound_applicable": false,
+      "r_and_repetitions": 10,
+      "encoded_len_N_prime": 230400,
+      "blowup_factor_N_prime_over_N": 14400,
+      "proved_coupling_tv_upper_bound": 0.05,
+      "exact_adv_window_tv_single_tribe": 0.006226,
+      "exact_adv_window_tv_t_distinct_tribes": 0.006836,
+      "single_block_fp_prob": 0.268608,
+      "analytic_full_tt_error_upper_bound": 3.128e-05,
+      "per_1bit_completeness": 1.0,
+      "yes_exact_full_tt_recovery_rate": 1.0,
+      "post_recovery_lookup_balanced_acc": 1.0,
+      "uses_parity_gates_in_recovery": false,
+      "uses_threshold_gates_in_recovery": false,
+      "recovery_circuit_class": "Depth-3 AC^0 (AND_r o OR_m o AND_w); GapMCSP decision is external lookup"
+    },
+    "planted_tribe_ac0_3_t16_w_le_t": {
+      "scheme": "Planted-Tribe (Depth-3 AC^0 AND_r o OR_m o AND_w bit-recovery)",
+      "N": 16,
+      "t_blind_window": 16,
+      "target_delta": 0.05,
+      "m_tribes_per_block": 320,
+      "w_tribe_width": 10,
+      "w_le_t_dnf_bound_applicable": true,
+      "r_and_repetitions": 10,
+      "encoded_len_N_prime": 512000,
+      "blowup_factor_N_prime_over_N": 32000,
+      "proved_coupling_tv_upper_bound": 0.05,
+      "exact_adv_window_tv_single_tribe": 0.003122,
+      "exact_adv_window_tv_t_distinct_tribes": 0.00491,
+      "single_block_fp_prob": 0.268496,
+      "analytic_full_tt_error_upper_bound": 3.115e-05,
+      "per_1bit_completeness": 1.0,
+      "yes_exact_full_tt_recovery_rate": 1.0,
+      "post_recovery_lookup_balanced_acc": 1.0,
+      "uses_parity_gates_in_recovery": false,
+      "uses_threshold_gates_in_recovery": false,
+      "recovery_circuit_class": "Depth-3 AC^0 (AND_r o OR_m o AND_w); GapMCSP decision is external lookup"
+    }
+  },
+  "theorem_a4c_rate_blowup_and_padding_wall": {
+    "linear_fraction_window_kill": {
+      "fraction_t_over_N_prime": 0.5,
+      "planted_tribe_1bit_adv_tv_exact": 0.427607,
+      "noisy_maj_1bit_adv_tv_exact_binomial": 0.975797,
+      "verdict": "BOTH_APPROXIMATE_SCHEMES_KILLED_AT_CONSTANT_RATE_WINDOW"
+    },
+    "dnf_grouping_lower_bound_table": [
+      {
+        "t_window": 16,
+        "M_terms": 320,
+        "width_w": 10,
+        "N_prime_1bit": 3200,
+        "union_bound_mass_mu_U": 0.3125,
+        "gamma_over_mu_U": 0.6875,
+        "proved_dnf_delta_lower_bound": 0.002148,
+        "planted_tribe_tv_upper_bound": 0.05,
+        "tightness_ratio_ub_over_lb": 23.27
+      },
+      {
+        "t_window": 16,
+        "M_terms": 256,
+        "width_w": 10,
+        "N_prime_1bit": 2560,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.00293,
+        "planted_tribe_tv_upper_bound": 0.0625,
+        "tightness_ratio_ub_over_lb": 21.33
+      },
+      {
+        "t_window": 16,
+        "M_terms": 1024,
+        "width_w": 12,
+        "N_prime_1bit": 12288,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.000732,
+        "planted_tribe_tv_upper_bound": 0.015625,
+        "tightness_ratio_ub_over_lb": 21.33
+      },
+      {
+        "t_window": 32,
+        "M_terms": 256,
+        "width_w": 10,
+        "N_prime_1bit": 2560,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.008721,
+        "planted_tribe_tv_upper_bound": 0.125,
+        "tightness_ratio_ub_over_lb": 14.33
+      },
+      {
+        "t_window": 32,
+        "M_terms": 1024,
+        "width_w": 12,
+        "N_prime_1bit": 12288,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.001465,
+        "planted_tribe_tv_upper_bound": 0.03125,
+        "tightness_ratio_ub_over_lb": 21.33
+      },
+      {
+        "t_window": 64,
+        "M_terms": 1024,
+        "width_w": 12,
+        "N_prime_1bit": 12288,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.003659,
+        "planted_tribe_tv_upper_bound": 0.0625,
+        "tightness_ratio_ub_over_lb": 17.08
+      },
+      {
+        "t_window": 64,
+        "M_terms": 4096,
+        "width_w": 14,
+        "N_prime_1bit": 57344,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.000732,
+        "planted_tribe_tv_upper_bound": 0.015625,
+        "tightness_ratio_ub_over_lb": 21.33
+      },
+      {
+        "t_window": 128,
+        "M_terms": 1024,
+        "width_w": 12,
+        "N_prime_1bit": 12288,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.007282,
+        "planted_tribe_tv_upper_bound": 0.125,
+        "tightness_ratio_ub_over_lb": 17.17
+      },
+      {
+        "t_window": 128,
+        "M_terms": 4096,
+        "width_w": 14,
+        "N_prime_1bit": 57344,
+        "union_bound_mass_mu_U": 0.25,
+        "gamma_over_mu_U": 0.75,
+        "proved_dnf_delta_lower_bound": 0.001645,
+        "planted_tribe_tv_upper_bound": 0.03125,
+        "tightness_ratio_ub_over_lb": 19.0
+      }
+    ],
+    "conditional_padding_collapse_ledger": [
+      {
+        "orig_target_exp": 1.05,
+        "choprs_window_alpha": 0.02,
+        "tv_tol_beta": 0.01,
+        "gv_linear_rate1_effective_exp": 1.05,
+        "planted_tribe_effective_exp": 1.0194,
+        "planted_tribe_collapses_below_linear": false,
+        "noisy_maj_effective_exp": 1.0096,
+        "noisy_maj_collapses_below_linear": false,
+        "collapse_condition": "collapses iff alpha + beta > eps_mag (PT) or alpha + 2*beta > eps_mag (NR)"
+      },
+      {
+        "orig_target_exp": 1.05,
+        "choprs_window_alpha": 0.1,
+        "tv_tol_beta": 0.05,
+        "gv_linear_rate1_effective_exp": 1.05,
+        "planted_tribe_effective_exp": 0.913,
+        "planted_tribe_collapses_below_linear": true,
+        "noisy_maj_effective_exp": 0.875,
+        "noisy_maj_collapses_below_linear": true,
+        "collapse_condition": "collapses iff alpha + beta > eps_mag (PT) or alpha + 2*beta > eps_mag (NR)"
+      },
+      {
+        "orig_target_exp": 1.05,
+        "choprs_window_alpha": 0.2,
+        "tv_tol_beta": 0.1,
+        "gv_linear_rate1_effective_exp": 1.05,
+        "planted_tribe_effective_exp": 0.8077,
+        "planted_tribe_collapses_below_linear": true,
+        "noisy_maj_effective_exp": 0.75,
+        "noisy_maj_collapses_below_linear": true,
+        "collapse_condition": "collapses iff alpha + beta > eps_mag (PT) or alpha + 2*beta > eps_mag (NR)"
+      },
+      {
+        "orig_target_exp": 1.05,
+        "choprs_window_alpha": 0.25,
+        "tv_tol_beta": 0.25,
+        "gv_linear_rate1_effective_exp": 1.05,
+        "planted_tribe_effective_exp": 0.7,
+        "planted_tribe_collapses_below_linear": true,
+        "noisy_maj_effective_exp": 0.6,
+        "noisy_maj_collapses_below_linear": true,
+        "collapse_condition": "collapses iff alpha + beta > eps_mag (PT) or alpha + 2*beta > eps_mag (NR)"
+      }
+    ]
+  }
+}
