@@ -1,0 +1,1150 @@
+{
+  "status": "passed",
+  "target": "ContinuousConceptEmergence",
+  "row": "CCE1",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T174601.529569Z",
+  "python_optimize": true,
+  "scope": "Row CCE1 (Wave B1, ContinuousConceptEmergence): L1 0-axiom Init-only StageBoundaryCore (abstract HistorySplitBridge & ContinuousSignalMonitor interfaces, order-widening separation, Firewall 1 NEVER_CERTIFIED_BY_FINITE_LOGS, Firewall 2 Becoming.EvaluativeIndependence); L2 Mathlib Std-3 NonlinearSpectralBridge (Stage-0 1st-order blindness, 2nd-order Stein rank-2 orthogonal-invariant eigengap, W_DEGREE3_HIGHER_ORDER wall, R_BENIGN_NUISANCE cone separation, and W_SUBTHRESHOLD_SNR DEFEATED Ville birth vs. survival wall); L2 Mathlib Std-3 PassThroughBoundary (weight-decay shrinkage, operational pass-through dichotomy, anchor-lock exact retention, W_SUBCADENCE_SHIFT wall, and H2 DEFEATED transient-vs-terminal Pareto separation).",
+  "source_paths": {
+    "ContinuousConceptEmergence.StageBoundaryCore": "continuous-concept-emergence/ContinuousConceptEmergence/StageBoundaryCore.lean",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge": "continuous-concept-emergence/ContinuousConceptEmergence/NonlinearSpectralBridge.lean",
+    "ContinuousConceptEmergence.PassThroughBoundary": "continuous-concept-emergence/ContinuousConceptEmergence/PassThroughBoundary.lean",
+    "ContinuousConceptEmergence": "continuous-concept-emergence/ContinuousConceptEmergence.lean"
+  },
+  "source_sha256": {
+    "ContinuousConceptEmergence.StageBoundaryCore": "a0a52c05684624d585cefd6593c00802110918ceba9b7455b248bc54bce7223f",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge": "e87fd837a520eb3d1893fab0ad89e1ced2b3ec68b1c377411d072089026b5759",
+    "ContinuousConceptEmergence.PassThroughBoundary": "f4dc11fcbf445e1ac005a7ce4206f48a1ca84af8219ba2de8940b1848ec34006",
+    "ContinuousConceptEmergence": "eebbbe05d00b7e17f5d53901852ce1c554a652a98f6d0aa2eb0850cde9b8c169"
+  },
+  "l1_zero_axiom_modules": [
+    "ContinuousConceptEmergence.StageBoundaryCore"
+  ],
+  "l2_mathlib_modules": [
+    "ContinuousConceptEmergence.NonlinearSpectralBridge",
+    "ContinuousConceptEmergence.PassThroughBoundary"
+  ],
+  "l1_axioms": [],
+  "l2_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "totals": {
+    "modules": 4,
+    "declarations": 82,
+    "theorems": 38,
+    "kernel_constants": 217
+  },
+  "required_declarations": [
+    "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge",
+    "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor",
+    "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_refines_raw",
+    "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_cons_refines",
+    "ContinuousConceptEmergence.StageBoundaryCore.splitting_suffix_refutes_raw_closed_cert",
+    "ContinuousConceptEmergence.StageBoundaryCore.historySplit_separates_hidden_bit",
+    "ContinuousConceptEmergence.StageBoundaryCore.order_widening_separates_blind_summary",
+    "ContinuousConceptEmergence.StageBoundaryCore.finite_prefix_never_certifies_eternal_emergence",
+    "ContinuousConceptEmergence.StageBoundaryCore.delayed_collapse_never_certified_by_finite_logs",
+    "ContinuousConceptEmergence.StageBoundaryCore.transient_vs_terminal_pareto_incomparable",
+    "ContinuousConceptEmergence.StageBoundaryCore.continuous_emergence_evaluative_independence",
+    "ContinuousConceptEmergence.StageBoundaryCore.transient_terminal_preference_not_entailed",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar_eq_zero_of_odd",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.even_interaction_first_order_blind",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinear_first_order_blind",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.odd_interaction_second_order_stein_blind",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.cubic_second_order_stein_blind",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusMinus_orthonormal",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_eq_bilinear_symm",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept_recovers_bilinear",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.frobSqNorm_steinRank2Op",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_spectral_eigengap",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_orthogonal_invariant",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3_stage0_separation_and_degree3_wall",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.ville_null_false_birth_ceiling",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.subthreshold_birth_does_not_entail_survival",
+    "ContinuousConceptEmergence.NonlinearSpectralBridge.w_subthreshold_snr_birth_without_survival_witness",
+    "ContinuousConceptEmergence.PassThroughBoundary.weight_decay_passthrough_shrinkage",
+    "ContinuousConceptEmergence.PassThroughBoundary.passthrough_floor_vs_severing_dichotomy",
+    "ContinuousConceptEmergence.PassThroughBoundary.anchor_lock_exact_retention",
+    "ContinuousConceptEmergence.PassThroughBoundary.subcadence_emergence_wall",
+    "ContinuousConceptEmergence.PassThroughBoundary.pareto_incomparable_scalarization_reversal",
+    "ContinuousConceptEmergence.PassThroughBoundary.tc1_stage1_h2_honest_defeat_separation",
+    "ContinuousConceptEmergence.PassThroughBoundary.passthrough_tradeoff_evaluative_independence"
+  ],
+  "modules": [
+    {
+      "module": "ContinuousConceptEmergence.StageBoundaryCore",
+      "layer": "L1-Init-0-axiom",
+      "kernel_checked": true,
+      "declarations": 25,
+      "theorems": 10,
+      "axiom_dependencies": {
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.obsAfter": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.DistinguishingSuffix": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.listConsHeadEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.listConsTailEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.prodEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_refines_raw": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_cons_refines": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.splitting_suffix_refutes_raw_closed_cert": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.xorSplitBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.historySplit_separates_hidden_bit": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.order_widening_separates_blind_summary": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.MonitorSoundBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.finite_prefix_never_certifies_eternal_emergence": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.delayed_collapse_never_certified_by_finite_logs": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.WeaklyDominates": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm0Score": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm3Score": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.transient_vs_terminal_pareto_incomparable": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.continuous_emergence_evaluative_independence": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.transient_terminal_preference_not_entailed": []
+      }
+    },
+    {
+      "module": "ContinuousConceptEmergence.NonlinearSpectralBridge",
+      "layer": "L2-Mathlib",
+      "kernel_checked": true,
+      "declarations": 43,
+      "theorems": 21,
+      "axiom_dependencies": {
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.firstOrderMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.secondOrderStein": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar_eq_zero_of_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.even_interaction_first_order_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction_even": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinear_first_order_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.odd_interaction_second_order_stein_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubic_second_order_stein_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusOf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wMinusOf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matTranspose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.IsOrthogonal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.one_div_sqrt_two_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusMinus_orthonormal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_eq_bilinear_symm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept_recovers_bilinear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matVec_steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.frobSqNorm_steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_spectral_eigengap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul_steinRank2Op_matTranspose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_orthogonal_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool_not": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.coneHeadroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.order2BirthTriggers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3_stage0_separation_and_degree3_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.headroomAfterBirth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.ville_null_false_birth_ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.subthreshold_birth_does_not_entail_survival": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.w_subthreshold_snr_birth_without_survival_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "ContinuousConceptEmergence.PassThroughBoundary",
+      "layer": "L2-Mathlib",
+      "kernel_checked": true,
+      "declarations": 14,
+      "theorems": 7,
+      "axiom_dependencies": {
+        "ContinuousConceptEmergence.PassThroughBoundary.decayedChannelNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.weight_decay_passthrough_shrinkage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.passthrough_floor_vs_severing_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.AnchorLockedPhase2": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.anchor_lock_exact_retention": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.subcadence_emergence_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.linearScalarization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.pareto_incomparable_scalarization_reversal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm0Perf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm3Perf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1_stage1_h2_honest_defeat_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.passthrough_tradeoff_evaluative_independence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "ContinuousConceptEmergence",
+      "layer": "root",
+      "kernel_checked": true,
+      "declarations": 0,
+      "theorems": 0,
+      "axiom_dependencies": {}
+    }
+  ],
+  "per_module_environment_audit": {
+    "ContinuousConceptEmergence.StageBoundaryCore": {
+      "module_constants": 70,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 0,
+      "axioms": [],
+      "constant_axioms": {
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore._sizeOf_inst": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.ctorIdx": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.mk._flat_ctor": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.splitting_suffix_refutes_raw_closed_cert": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge._sizeOf_inst": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.rec": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor._sizeOf_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.WeaklyDominates": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore._sizeOf_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.noConfusionType": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.terminalJoint": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix.match_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.mk": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.finite_prefix_never_certifies_eternal_emergence": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.xorSplitBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.mk._flat_ctor": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix._sunfold": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.casesOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.obsAfter": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.listConsHeadEq.match_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.recOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.transient_terminal_preference_not_entailed": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.mk": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.continuous_emergence_evaluative_independence": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.MonitorSoundBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_refines_raw": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.transient_vs_terminal_pareto_incomparable": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor._sizeOf_inst": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix._unsafe_rec": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.prodEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix._f": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.births": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.ctorIdx": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.recOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.mk.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm0Score": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.obs": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.historySplit_separates_hidden_bit": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.prodEq.match_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.recOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.listConsTailEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.ctorIdx": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.casesOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge._sizeOf_1": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.rec": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.transientMin": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.rec": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.noConfusionType": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.inducedCoord_cons_refines": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.tc1Arm3Score": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.delayed_collapse_never_certified_by_finite_logs": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.mk.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.step": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.order_widening_separates_blind_summary": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.casesOn": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.listConsHeadEq": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.ContinuousSignalMonitor.refuter": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.noConfusionType": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.HistorySplitBridge.mk": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.DistinguishingSuffix": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.mk._flat_ctor": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.TransientTerminalScore.mk.noConfusion": [],
+        "ContinuousConceptEmergence.StageBoundaryCore.runSuffix": []
+      }
+    },
+    "ContinuousConceptEmergence.NonlinearSpectralBridge": {
+      "module_constants": 97,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 4,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant_axioms": {
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction_even": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_spectral_eigengap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.coneHeadroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.secondOrderStein": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.sample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.weight_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.weight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.sample_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_1": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wMinusOf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.ContinuousConceptEmergence.NonlinearSpectralBridge.0.ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.match_1.eq_2": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.ContinuousConceptEmergence.NonlinearSpectralBridge.0.ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.match_1.eq_3": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul_steinRank2Op_matTranspose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matVec_steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_4": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusOf._proof_1": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.weight_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_orthogonal_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.ville_null_false_birth_ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matTranspose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.order2BirthTriggers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.headroomAfterBirth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubic_second_order_stein_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar_eq_zero_of_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.cubicInteraction_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.odd_interaction_second_order_stein_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.IsOrthogonal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op_eq_bilinear_symm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.subthreshold_birth_does_not_entail_survival": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool_not": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.one_div_sqrt_two_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.steinRank2Op.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matTranspose.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusOf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.ContinuousConceptEmergence.NonlinearSpectralBridge.0.ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.match_1.eq_1": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.signBool": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.frobSqNorm_steinRank2Op._simp_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3_stage0_separation_and_degree3_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.even_interaction_first_order_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.matRow.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PassThrough.frobSqNorm.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul_steinRank2Op_matTranspose._simp_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.quadConcept_recovers_bilinear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.match_1": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE2.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinearInteraction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matMul.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.frobSqNorm_steinRank2Op": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.secondOrderStein.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.wPlusMinus_orthonormal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.inv_invol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.firstOrderMean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.basisE0.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.expectScalar.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.firstOrderMean.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.matVec_steinRank2Op._simp_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.w_subthreshold_snr_birth_without_survival_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.ContinuousConceptEmergence.NonlinearSpectralBridge.0.ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Sample.match_1.splitter": [],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.bilinear_first_order_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.rademacher3Law._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.NonlinearSpectralBridge.SymmetricLaw.weight_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ContinuousConceptEmergence.PassThroughBoundary": {
+      "module_constants": 50,
+      "source_private_declarations": 0,
+      "compiler_private_constants": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant_axioms": {
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1_stage1_h2_honest_defeat_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.linearScalarization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.minRetention": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.recOn": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj._sizeOf_inst": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm3Perf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.passthrough_tradeoff_evaluative_independence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.weight_decay_passthrough_shrinkage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.ctorIdx": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.AnchorLockedPhase2": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.pareto_incomparable_scalarization_reversal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk.sizeOf_spec": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.noConfusionType": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm0Perf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk.inj": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm0Perf._proof_2": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.casesOn": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.terminalJoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm0Perf._proof_1": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk.noConfusion": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.decayedChannelNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.dormantState": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.subcadence_emergence_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.anchor_lock_exact_retention": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk._flat_ctor": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.noConfusion": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm3Perf._proof_1": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.tc1Arm3Perf._proof_2": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.passthrough_floor_vs_severing_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.mk.injEq": [
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.rec": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj._sizeOf_1": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj.conceptState": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.SplitResidualTraj": [],
+        "ContinuousConceptEmergence.PassThroughBoundary.DualPhasePerformance.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "ContinuousConceptEmergence": {
+      "module_constants": 0,
+      "axioms": [],
+      "constant_axioms": {}
+    }
+  }
+}
