@@ -21,8 +21,8 @@ LEAN_DIR = PKG_DIR.parent
 RECEIPT_PATH = PKG_DIR / "world-model-language-verification.json"
 
 SCOPE = (
-    "WorldModelLanguage (Rows WM1-WM2-WM6, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
-    "formalizes the World <-> Neural <-> Language map across seven modules: "
+    "WorldModelLanguage (Rows WM1-WM2-WM6-WM8, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
+    "formalizes the World <-> Neural <-> Language map across ten authored modules plus root barrel: "
     "(1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging "
     "vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, "
     "multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, "
@@ -45,11 +45,27 @@ SCOPE = (
     "(6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, "
     "ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with "
     "tight_compression_slack_witness); "
-    "(7) WorldModelLanguage.KernelFolding (12 explicit proof-term folds onto Becoming.Kernel.*, "
-    "Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability). "
+    "(7) WorldModelLanguage.PerformativeCoadaptation (discrete RRM contraction vs oscillation "
+    "via rrm_contraction_converges_to_ps / rrm_supercritical_oscillates, performative stability "
+    "vs optimality substrate drain perf_stable_zero_emp_risk_drains_substrate, coupled multi-agent "
+    "instability and grounded residual damping rescue, plus performative_prefix_undecided and "
+    "performative_dynamics_eval_indep); "
+    "(8) WorldModelLanguage.AttentionRoutingICL (discrete simplex self-attention Dobrushin spread "
+    "contraction & iterated_pure_attention_rank_collapse -> rank_collapse_induces_closed_blindness, "
+    "residual pass-through anti-collapse, ICL context dilution & zero-weight hijack vs "
+    "grounded_hard_routing_rescues_icl, plus icl_finite_context_undecided and "
+    "attention_icl_eval_indep); "
+    "(9) WorldModelLanguage.IncentiveGroundedSignaling (Spence single-crossing separation "
+    "spence_separating_iff vs uniform_burden_refutes_separation, universal finite-list "
+    "groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate "
+    "truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and "
+    "signaling_dynamics_eval_indep); "
+    "(10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, "
+    "Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, "
+    "and Becoming.MultiScaleViability). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure spaces, "
-    "infinite-dimensional activation embeddings, empirical SGD/RLHF training trajectories or "
-    "transformer grokking curves on real neural networks, circuit depth lower bounds beyond "
+    "infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories "
+    "or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond "
     "degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop "
     "certification from finite logs, and derivation of normative commitments from dynamical laws."
 )
@@ -61,6 +77,9 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
     ("WorldModelLanguage.CoLanguage", PKG_DIR / "WorldModelLanguage" / "CoLanguage.lean"),
     ("WorldModelLanguage.NonlinearDecomposition", PKG_DIR / "WorldModelLanguage" / "NonlinearDecomposition.lean"),
     ("WorldModelLanguage.CompressionSlackMinimax", PKG_DIR / "WorldModelLanguage" / "CompressionSlackMinimax.lean"),
+    ("WorldModelLanguage.PerformativeCoadaptation", PKG_DIR / "WorldModelLanguage" / "PerformativeCoadaptation.lean"),
+    ("WorldModelLanguage.AttentionRoutingICL", PKG_DIR / "WorldModelLanguage" / "AttentionRoutingICL.lean"),
+    ("WorldModelLanguage.IncentiveGroundedSignaling", PKG_DIR / "WorldModelLanguage" / "IncentiveGroundedSignaling.lean"),
     ("WorldModelLanguage.KernelFolding", PKG_DIR / "WorldModelLanguage" / "KernelFolding.lean"),
     ("WorldModelLanguage", PKG_DIR / "WorldModelLanguage.lean"),
 ]
@@ -69,8 +88,12 @@ ALLOWED_IMPORTS = {
     "Init",
     "Becoming.Kernel.Modal",
     "Becoming.Kernel.Diagonal",
+    "Becoming.Kernel.DissipativeOpen",
     "Becoming.Kernel.FiniteCounting",
+    "Becoming.FinitePrefixFirewall",
     "Becoming.EvaluativeIndependence",
+    "Becoming.ReflexivePrediction",
+    "Becoming.Viability",
     "Becoming.HandoffOptionEntry",
     "Becoming.MultiScaleViability",
     "WorldModelLanguage.MetaPolarity",
@@ -79,6 +102,9 @@ ALLOWED_IMPORTS = {
     "WorldModelLanguage.CoLanguage",
     "WorldModelLanguage.NonlinearDecomposition",
     "WorldModelLanguage.CompressionSlackMinimax",
+    "WorldModelLanguage.PerformativeCoadaptation",
+    "WorldModelLanguage.AttentionRoutingICL",
+    "WorldModelLanguage.IncentiveGroundedSignaling",
     "WorldModelLanguage.KernelFolding",
 }
 
@@ -418,6 +444,21 @@ def run_tamper_controls(lean_bin: pathlib.Path) -> dict[str, str]:
             "WorldModelLanguage.KernelFolding",
             "\ntheorem wml_folding_tamper_broken : 1 = 2 := rfl\n",
         ),
+        (
+            "tamper_performative_broken_proof_rejected",
+            "WorldModelLanguage.PerformativeCoadaptation",
+            "\ntheorem wml_performative_tamper_broken : 1 = 2 := rfl\n",
+        ),
+        (
+            "tamper_attention_icl_broken_proof_rejected",
+            "WorldModelLanguage.AttentionRoutingICL",
+            "\ntheorem wml_attention_icl_tamper_broken : 1 = 2 := rfl\n",
+        ),
+        (
+            "tamper_signaling_broken_proof_rejected",
+            "WorldModelLanguage.IncentiveGroundedSignaling",
+            "\ntheorem wml_signaling_tamper_broken : 1 = 2 := rfl\n",
+        ),
     ]
 
     for test_key, target_mod, injection in tamper_cases:
@@ -438,7 +479,10 @@ def run_tamper_controls(lean_bin: pathlib.Path) -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-write", action="store_true", help="Do not write JSON receipt.")
+    parser.add_argument("--write", action="store_true", help="Write JSON receipt (default).")
+    parser.add_argument("--check-only", action="store_true", help="Verify existing receipt without writing.")
     parser.add_argument("--no-tampers", action="store_true", help="Skip tamper suite.")
+    parser.add_argument("--with-tampers", action="store_true", help="Run tamper suite (default).")
     args = parser.parse_args()
 
     toolchain = read_toolchain()
@@ -450,9 +494,30 @@ def main() -> int:
         "compile_warning_as_error": "passed",
         "zero_axiom_audit": "passed",
     }
-    tampers_checked = not args.no_tampers
+    tampers_checked = True if args.with_tampers else (not args.no_tampers)
     if tampers_checked:
         tests.update(run_tamper_controls(lean_bin))
+
+    if args.check_only:
+        if not RECEIPT_PATH.exists():
+            raise AssertionError(f"--check-only requires existing receipt {RECEIPT_PATH}")
+        committed = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+        if committed.get("status") != "passed":
+            raise AssertionError("Committed receipt status != passed")
+        if committed.get("scope") != SCOPE:
+            raise AssertionError("Committed receipt scope differs from checker SCOPE")
+        if committed.get("counts") != total_counts:
+            raise AssertionError("Committed receipt counts differ from live counts")
+        if committed.get("modules") != mod_reports:
+            raise AssertionError("Committed receipt modules differ from live kernel audit")
+        if tampers_checked and not committed.get("tampers_checked"):
+            raise AssertionError("Committed receipt tampers_checked != True")
+        print(
+            f"WorldModelLanguage check-only OK: 0 axioms, {total_counts['theorem']} theorems, "
+            f"{total_counts['def']} defs, {total_counts['type']} types, "
+            f"tampers_checked={tampers_checked}"
+        )
+        return 0
 
     receipt: dict[str, Any] = {
         "allowed_axioms": [],
@@ -467,7 +532,7 @@ def main() -> int:
         "counts": total_counts,
         "modules": mod_reports,
         "package": "WorldModelLanguage",
-        "row": "WM1-WM2-WM6",
+        "row": "WM1-WM2-WM6-WM8",
         "schema_version": 3,
         "scope": SCOPE,
         "source_paths": {
@@ -484,7 +549,7 @@ def main() -> int:
         "zero_axiom_modules": [mod_name for mod_name, _ in MODULE_SPECS],
     }
 
-    if not args.no_write:
+    if args.write or not args.no_write:
         RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
     print(

@@ -212,7 +212,7 @@
 }
 
 函 rtBytesSet() -> Vec {
-  返 rtCode(rtLocals(0,126), "get@0 get@1 j@1 call@9 wrap get@2 wrap st8@0 get@0");
+  返 rtCode(rtLocals(0,126), "get@0 gg@4 extend lt64 if trap end get@0 get@1 j@1 call@9 wrap get@2 wrap st8@0 get@0");
 }
 
 函 rtBytesU32Le() -> Vec {
@@ -220,7 +220,7 @@
 }
 
 函 rtBytesPutU32Le() -> Vec {
-  返 rtCode(rtLocals(0,126), "get@0 get@1 j@4 call@9 wrap get@2 wrap st@0 get@0");
+  返 rtCode(rtLocals(0,126), "get@0 gg@4 extend lt64 if trap end get@0 get@1 j@4 call@9 wrap get@2 wrap st@0 get@0");
 }
 
 函 rtBytesFromBuffer() -> Vec {

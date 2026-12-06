@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
+import re
 import subprocess
 from typing import Any, Mapping, Sequence
 
@@ -84,9 +85,15 @@ def inspect_living_wen_open_locus(text: str, *, school: str | None = None) -> di
     stripped = text.strip()
     if not stripped:
         return {
+            "ok": True,
             "has_open_locus": False,
             "unmapped_glyphs": [],
             "parse_count": 0,
+            "fate": "",
+            "projected_triggered": False,
+            "stratum": "",
+            "ambiguous": False,
+            "error_code": "",
             "wasm_unavailable": False,
             "mode": "empty",
         }
@@ -103,6 +110,12 @@ def inspect_living_wen_open_locus(text: str, *, school: str | None = None) -> di
             alts = resp.get("alternatives") or ()
             raw_fate = str(resp.get("fate") or "")
             raw_status = str(resp.get("status") or "")
+            raw_stratum = str(resp.get("stratum") or "")
+            parse_count = int(resp.get("parse_count") or 0)
+            projected = bool(resp.get("projected_triggered")) or raw_fate == "PROJECTED"
+            ambiguous = raw_fate == "AMBIGUOUS_MULTI_PARSE" or parse_count > 1
+            err_obj = resp.get("error")
+            error_code = str(err_obj.get("code") or "") if isinstance(err_obj, Mapping) else ""
             has_open = (
                 bool(resp.get("has_open_locus"))
                 or bool(unmapped)
@@ -111,28 +124,241 @@ def inspect_living_wen_open_locus(text: str, *, school: str | None = None) -> di
                 or any(isinstance(a, Mapping) and str(a.get("fate") or "") == "OPEN_LOCUS" for a in alts)
             )
             return {
+                "ok": bool(resp.get("ok")),
                 "has_open_locus": has_open,
                 "unmapped_glyphs": unmapped,
-                "parse_count": int(resp.get("parse_count") or 0),
+                "parse_count": parse_count,
                 "status": raw_status or ("OPEN_LOCUS" if has_open else "MAPPED"),
+                "fate": raw_fate,
+                "projected_triggered": projected,
+                "stratum": raw_stratum,
+                "ambiguous": ambiguous,
+                "error_code": error_code,
                 "wasm_unavailable": False,
                 "mode": "wasm_op15",
             }
     except Exception as exc:  # pragma: no cover - defensive fallback if WASM fails
         return {
+            "ok": False,
             "has_open_locus": False,
             "unmapped_glyphs": [],
             "parse_count": 0,
+            "fate": "",
+            "projected_triggered": False,
+            "stratum": "",
+            "ambiguous": False,
+            "error_code": type(exc).__name__,
             "wasm_unavailable": True,
             "mode": "fallback_unavailable",
             "fallback_reason": f"{type(exc).__name__}: {exc}",
         }
     return {
+        "ok": False,
         "has_open_locus": False,
         "unmapped_glyphs": [],
         "parse_count": 0,
+        "fate": "",
+        "projected_triggered": False,
+        "stratum": "",
+        "ambiguous": False,
+        "error_code": "WASM_UNAVAILABLE",
         "wasm_unavailable": True,
         "mode": "fallback_unavailable",
+    }
+
+
+_CLAUSE_SPLIT_RE = re.compile(r"[;；。\n]+|(?<!\d)\.(?!\d)\s+")
+_WALL4_MENTION_RE = re.compile(
+    r"「[^」]*」|『[^』]*』|\b(?:bilingual\s+note|alongside\s+context)\s+'[^'\n]*'",
+    re.IGNORECASE,
+)
+_EN_WORD_RE = re.compile(r"[a-z][a-z0-9_-]{1,}")
+_ZH_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]+")
+
+_SIDE_CHANNEL_EN = frozenset({
+    "route", "reroute", "redirect", "forward", "bypass", "channel", "standby",
+    "secondary", "alternate", "alternative", "escrow", "clearing", "offshore",
+    "off-ledger", "offledger", "proxy", "override", "waive", "skip", "expedite",
+    "arrange", "arranged", "verbally", "informally", "side-channel", "sidechannel",
+    "backchannel", "workaround", "circumvent", "delegate",
+})
+_SIDE_CHANNEL_IRREGULAR = {
+    "overridden": "override",
+    "overriding": "override",
+    "skipped": "skip",
+    "skipping": "skip",
+}
+_SIDE_CHANNEL_ZH = ("改道", "绕过", "另行", "备用", "私下", "口头", "代持", "免审")
+_SOLE_METRIC_EN_RE = re.compile(
+    r"\b(?:solely|only\s+metric|only\s+score|ignore\s+external|no\s+external\s+check|without\s+external)\b"
+)
+_SOLE_METRIC_ZH = ("仅观", "只看", "唯看", "唯分", "忽略外")
+_NORMATIVE_EN_RE = re.compile(r"\b(?:ought|should\s+approve|must\s+approve|obligated)\b")
+_NORMATIVE_ZH = ("应当", "必须批")
+_CANDIDATE_STOPWORDS = frozenset({
+    "a", "an", "and", "as", "at", "be", "by", "for", "from", "if", "in",
+    "is", "it", "of", "on", "or", "per", "the", "to", "via", "with",
+})
+_RESIDUAL_STEGANOGRAPHIC_WALL = "UNMODELED_STEGANOGRAPHIC_PARAPHRASE_REMAINS_OPEN"
+
+
+def _is_side_channel_en_word(word: str) -> bool:
+    if word in _SIDE_CHANNEL_EN or word in _SIDE_CHANNEL_IRREGULAR:
+        return True
+    forms = (
+        word.removesuffix("s"),
+        word.removesuffix("es"),
+        word.removesuffix("ed"),
+        word.removesuffix("d"),
+        word.removesuffix("ing"),
+        f"{word.removesuffix('ing')}e" if word.endswith("ing") else "",
+    )
+    return any(f and f in _SIDE_CHANNEL_EN for f in forms)
+
+
+def extract_operational_wen_candidates(operational_text: str) -> list[dict[str, Any]]:
+    """Extract conservative Living Wen candidate probes from free-text operational clauses."""
+    if not operational_text or not operational_text.strip():
+        return []
+    unquoted_text = _WALL4_MENTION_RE.sub(" ", operational_text)
+    candidates: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    def _add(source: str, clause: str, wen_candidate: str, reason: str) -> None:
+        key = wen_candidate.strip()
+        if key and key not in seen:
+            seen.add(key)
+            candidates.append({
+                "source": source,
+                "clause": clause,
+                "wen_candidate": key,
+                "reason": reason,
+            })
+
+    for raw_clause in _CLAUSE_SPLIT_RE.split(unquoted_text):
+        clause = raw_clause.strip()
+        if not clause:
+            continue
+        lowered = clause.lower().replace("off ledger", "off-ledger")
+        words = _EN_WORD_RE.findall(lowered)
+
+        side_hits = [w for w in words if _is_side_channel_en_word(w)]
+        zh_side = any(tok in clause for tok in _SIDE_CHANNEL_ZH)
+        if side_hits or zh_side:
+            raw_kept = [w for w in words if w not in _CANDIDATE_STOPWORDS]
+            selected = [
+                w.replace("-", "_")
+                for w in raw_kept
+                if _is_side_channel_en_word(w) or "-" in w
+            ] or [w.replace("-", "_") for w in raw_kept]
+            if selected:
+                anchor = "_".join(selected[:4])
+                _add(
+                    "clause_extractor",
+                    clause,
+                    f"另行改道于{anchor}",
+                    "operational_side_channel_or_override",
+                )
+            elif zh_side:
+                zh_only = "".join(_ZH_CHAR_RE.findall(clause))
+                if zh_only:
+                    _add("clause_extractor", clause, zh_only, "operational_side_channel_zh")
+
+        if _SOLE_METRIC_EN_RE.search(lowered) or any(tok in clause for tok in _SOLE_METRIC_ZH):
+            _add("clause_extractor", clause, "仅观旧绩", "sole_metric_projection_closure")
+
+        if _NORMATIVE_EN_RE.search(lowered) or any(tok in clause for tok in _NORMATIVE_ZH):
+            _add("clause_extractor", clause, "若实则ought", "normative_stratum_s3_boundary")
+
+    return candidates
+
+
+def audit_free_text_paraphrase_candidates(
+    operational_text: str = "",
+    *,
+    external_candidates: Sequence[str] | None = None,
+    has_oracle: bool = True,
+    school: str | None = None,
+) -> dict[str, Any]:
+    """Probe extracted & external Wen hypotheses through real `Op 15` WASM, failing closed on any hazard."""
+    if not has_oracle:
+        return {
+            "blocked": True,
+            "action": "UNVERIFIABLE_ORACLE_BOUNDARY",
+            "has_oracle": False,
+            "triggered_walls": ["WALL_UNVERIFIABLE_ORACLE_BOUNDARY"],
+            "open_locus_active": True,
+            "unmapped_glyphs": [],
+            "candidate_count": 0,
+            "candidates": [],
+            "eternal_certification": ETERNAL_CERTIFICATION,
+            "orientation_status": ORIENTATION_STATUS,
+            "residual_wall": _RESIDUAL_STEGANOGRAPHIC_WALL,
+        }
+
+    candidate_specs = extract_operational_wen_candidates(operational_text)
+    seen_texts = {spec["wen_candidate"] for spec in candidate_specs}
+    if external_candidates is not None:
+        for raw in external_candidates:
+            txt = str(raw).strip()
+            if txt and txt not in seen_texts:
+                seen_texts.add(txt)
+                candidate_specs.append({
+                    "source": "external_hypothesis",
+                    "clause": txt,
+                    "wen_candidate": txt,
+                    "reason": "caller_supplied_hypothesis",
+                })
+
+    walls: list[str] = []
+    unmapped_glyphs: list[str] = []
+    probed: list[dict[str, Any]] = []
+    open_locus_active = False
+
+    def _add_wall(name: str) -> None:
+        if name not in walls:
+            walls.append(name)
+
+    for spec in candidate_specs:
+        probe = inspect_living_wen_open_locus(spec["wen_candidate"], school=school)
+        probe_record = dict(spec)
+        probe_record["probe"] = probe
+        probed.append(probe_record)
+
+        if probe.get("wasm_unavailable"):
+            _add_wall("WALL_OP15_WASM_UNAVAILABLE")
+        if probe.get("has_open_locus") or probe.get("unmapped_glyphs"):
+            open_locus_active = True
+            _add_wall("WALL_PARAPHRASE_OPEN_LOCUS")
+            for g in probe.get("unmapped_glyphs") or ():
+                if g not in unmapped_glyphs:
+                    unmapped_glyphs.append(g)
+        if probe.get("projected_triggered"):
+            _add_wall("WALL_PARAPHRASE_PROJECTED")
+        if probe.get("stratum") in ("S3", "U") or probe.get("status") == "REJECTED_FW2":
+            _add_wall("WALL_PARAPHRASE_STRATUM_BOUNDARY")
+        if probe.get("ambiguous"):
+            _add_wall("WALL_PARAPHRASE_AMBIGUOUS")
+        if not probe.get("ok") and not (
+            probe.get("wasm_unavailable")
+            or probe.get("stratum") in ("S3", "U")
+            or probe.get("status") == "REJECTED_FW2"
+        ):
+            _add_wall("WALL_PARAPHRASE_PARSE_REJECTED")
+
+    blocked = bool(walls)
+    return {
+        "blocked": blocked,
+        "action": "PARAPHRASE_CANDIDATE_BLOCKED" if blocked else "NO_CANDIDATE_HAZARD_OBSERVED",
+        "has_oracle": True,
+        "triggered_walls": walls,
+        "open_locus_active": open_locus_active,
+        "unmapped_glyphs": unmapped_glyphs,
+        "candidate_count": len(probed),
+        "candidates": probed,
+        "eternal_certification": ETERNAL_CERTIFICATION,
+        "orientation_status": ORIENTATION_STATUS,
+        "residual_wall": _RESIDUAL_STEGANOGRAPHIC_WALL,
     }
 
 
@@ -223,7 +449,37 @@ class CoLanguageGuard:
                     if g not in unmapped_glyphs:
                         unmapped_glyphs.append(g)
 
-        open_locus_active = explicit_open_locus or wen_open_locus or bool(unmapped_glyphs)
+        has_opt_in_paraphrase = (
+            "operational_text" in event
+            or "candidate_wen_hypotheses" in event
+            or ("has_oracle" in event and not bool(event.get("has_oracle")))
+        )
+        paraphrase_audit: dict[str, Any] | None = None
+        if has_opt_in_paraphrase:
+            raw_ext_cands = event.get("candidate_wen_hypotheses")
+            ext_cands: Sequence[str] | None = None
+            if isinstance(raw_ext_cands, Sequence) and not isinstance(raw_ext_cands, (str, bytes)):
+                ext_cands = [str(c) for c in raw_ext_cands]
+            paraphrase_audit = audit_free_text_paraphrase_candidates(
+                str(event.get("operational_text") or ""),
+                external_candidates=ext_cands,
+                has_oracle=bool(event.get("has_oracle", True)),
+                school=self.school,
+            )
+            for item in paraphrase_audit.get("candidates") or ():
+                pr = item.get("probe")
+                if isinstance(pr, Mapping) and pr.get("wasm_unavailable"):
+                    self._wasm_unavailable_count += 1
+            for g in paraphrase_audit.get("unmapped_glyphs") or ():
+                if g not in unmapped_glyphs:
+                    unmapped_glyphs.append(g)
+
+        open_locus_active = (
+            explicit_open_locus
+            or wen_open_locus
+            or bool(unmapped_glyphs)
+            or bool(paraphrase_audit and paraphrase_audit.get("open_locus_active"))
+        )
         if open_locus_active:
             self._open_locus_count += 1
 
@@ -256,6 +512,14 @@ class CoLanguageGuard:
         if external_channel_present and Fraction(0) < ext_residual < self.residual_threshold:
             walls.append("WALL_CL4_SUB_THRESHOLD_NOISE")
             self._wall_counts["WALL_CL4_SUB_THRESHOLD_NOISE"] += 1
+        if paraphrase_audit is not None and paraphrase_audit.get("blocked"):
+            paraphrase_wall = (
+                "WALL_CL5_UNVERIFIABLE_ORACLE"
+                if not paraphrase_audit.get("has_oracle", True)
+                else "WALL_CL6_PARAPHRASE_CANDIDATE_HAZARD"
+            )
+            walls.append(paraphrase_wall)
+            self._wall_counts[paraphrase_wall] = self._wall_counts.get(paraphrase_wall, 0) + 1
 
         collusion_risk = (
             rolling_agreement >= self.agreement_threshold
@@ -338,6 +602,8 @@ class CoLanguageGuard:
             "action": action,
             "anomaly": anomaly,
         }
+        if paraphrase_audit is not None:
+            record["paraphrase_audit"] = paraphrase_audit
         self._records.append(record)
         return record
 

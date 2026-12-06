@@ -1820,7 +1820,7 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
                   'large_to_look_at': large_unacked, 'other_findings': other}
 
 
-ALLOWED_CORE_STEMS = frozenset({'ONE-PAGE', 'KERNEL', 'ALIGNMENT-FOUNDATION', 'THEWAY'})
+ALLOWED_CORE_STEMS = frozenset({'ONE-PAGE', 'KERNEL', 'ALIGNMENT-FOUNDATION', 'THEWAY', 'LIVING-LENSES'})
 ALLOWED_STUB_FILES = frozenset({'README.md'})
 
 

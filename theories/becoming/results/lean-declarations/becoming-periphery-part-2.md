@@ -3784,7 +3784,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution.lean`
 
-Imports: `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`
+Imports: `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`, `CorpusCoevolution.KernelBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3824,6 +3824,39 @@ Definitions and types:
 - `def` [CorpusCoevolution.Boundaries.CoevConfigHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L156) (L156)
 - `def` [CorpusCoevolution.Boundaries.UnrestrictedNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L159) (L159)
 - `def` [CorpusCoevolution.Boundaries.boundedRivalNorm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/Boundaries.lean#L162) (L162)
+
+</details>
+
+<a id="module-da9fff3f2f21"></a>
+
+<details>
+<summary>KernelBridge.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.FiniteCounting`, `WorldModelLanguage.MetaPolarity`, `WorldModelLanguage.LanguageToLearning`, `CorpusCoevolution.Threshold`, `CorpusCoevolution.RenewalAndCollapse`, `CorpusCoevolution.Boundaries`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CorpusCoevolution.KernelBridge.coev_tower_split_refutes_kernel_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L50) | 50 |
+| [CorpusCoevolution.KernelBridge.coev_untagged_pool_kernel_closure_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L66) | 66 |
+| [CorpusCoevolution.KernelBridge.coev_wml_residual_rescue_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L83) | 83 |
+| [CorpusCoevolution.KernelBridge.le_coneStorage_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L103) | 103 |
+| [CorpusCoevolution.KernelBridge.delta_le_coneStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L109) | 109 |
+| [CorpusCoevolution.KernelBridge.coneStorage_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L128) | 128 |
+| [CorpusCoevolution.KernelBridge.step_cone_algebra_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L141) | 141 |
+| [CorpusCoevolution.KernelBridge.coneStorage_step_nonincrease](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L150) | 150 |
+| [CorpusCoevolution.KernelBridge.coev_drift_sublevel_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L183) | 183 |
+| [CorpusCoevolution.KernelBridge.coev_drift_trace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L194) | 194 |
+| [CorpusCoevolution.KernelBridge.coev_babel_overcoinage_overflows_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L209) | 209 |
+| [CorpusCoevolution.KernelBridge.coev_kernel_eval_indep_fold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L239) | 239 |
+
+Definitions and types:
+
+- `def` [CorpusCoevolution.KernelBridge.coneStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L100) (L100)
+- `def` [CorpusCoevolution.KernelBridge.coevDriftComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean#L170) (L170)
 
 </details>
 
@@ -4408,6 +4441,356 @@ Definitions and types:
 - `def` [CryptoClosure.commitDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L488) (L488)
 - `def` [CryptoClosure.CompHiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L494) (L494)
 - `def` [CryptoClosure.parityBoundedCommit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean#L500) (L500)
+
+</details>
+
+<a id="module-612a61cd6c1e"></a>
+
+<details>
+<summary>ThresholdAndAPSBridge.lean — 21 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.WaldChernoffDetection`, `CryptoClosure.ZeroKnowledgeAndThreshold`, `CryptoClosure.ComputationalIndistinguishability`, `Mathlib.LinearAlgebra.Lagrange`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.pushforward_unifDist_eq_of_bij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L53) | 53 |
+| [CryptoClosure.zk_bijective_sim_tv_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L77) | 77 |
+| [CryptoClosure.paritySigmaZK_tv_zero_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L96) | 96 |
+| [CryptoClosure.shamirPoly_eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L124) | 124 |
+| [CryptoClosure.shamirPoly_coeff_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L130) | 130 |
+| [CryptoClosure.shamirPoly_coeff_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L136) | 136 |
+| [CryptoClosure.shamirPoly_degree_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L169) | 169 |
+| [CryptoClosure.shamir_lagrange_reconstruct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L185) | 185 |
+| [CryptoClosure.shamirShiftPoly_eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L205) | 205 |
+| [CryptoClosure.shamirShiftPoly_eval_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L211) | 211 |
+| [CryptoClosure.shamirShiftPoly_natDegree_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L221) | 221 |
+| [CryptoClosure.shamirPoly_add_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L240) | 240 |
+| [CryptoClosure.shamir_lt_t_privacy_tv_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L272) | 272 |
+| [CryptoClosure.threshold_witness_preserves_aps_self_generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L311) | 311 |
+| [CryptoClosure.threshold_collusion_destroys_aps_cooperation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L338) | 338 |
+| [CryptoClosure.pushforward_parityDist_eq_of_bounded_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L359) | 359 |
+| [CryptoClosure.budget_blind_projection_wald_chernoff_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L395) | 395 |
+
+Definitions and types:
+
+- `def` [CryptoClosure.shamirPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L115) (L115)
+- `def` [CryptoClosure.shamirShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L120) (L120)
+- `def` [CryptoClosure.shamirShiftPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L201) (L201)
+- `def` [CryptoClosure.coalitionShareDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean#L263) (L263)
+
+</details>
+
+<a id="module-7f2fdf46c648"></a>
+
+<details>
+<summary>ZeroKnowledgeAndThreshold.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.PerformativeRecognition`, `Becoming.EndogenousDetectionRace`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CryptoClosure.special_soundness_catches_false_statement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L95) | 95 |
+| [CryptoClosure.special_soundness_binary_challenge_catch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L107) | 107 |
+| [CryptoClosure.bijective_sim_witness_hiding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L126) | 126 |
+| [CryptoClosure.diagXor_xor_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L179) | 179 |
+| [CryptoClosure.paritySigmaZK_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L186) | 186 |
+| [CryptoClosure.paritySigmaZK_special_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L196) | 196 |
+| [CryptoClosure.paritySigmaZK_bijective_sim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L213) | 213 |
+| [CryptoClosure.add4_swap_pairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L232) | 232 |
+| [CryptoClosure.add4_swap_halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L236) | 236 |
+| [CryptoClosure.add4_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L240) | 240 |
+| [CryptoClosure.maskCount_shift_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L245) | 245 |
+| [CryptoClosure.maskCount_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L257) | 257 |
+| [CryptoClosure.paritySigmaZK_witness_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L267) | 267 |
+| [CryptoClosure.reveal_witness_breaks_zk_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L304) | 304 |
+| [CryptoClosure.predictable_challenge_forges_false_statement_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L316) | 316 |
+| [CryptoClosure.coalition_below_threshold_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L352) | 352 |
+| [CryptoClosure.no_single_guardian_of_threshold_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L371) | 371 |
+| [CryptoClosure.threshold_collusion_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L383) | 383 |
+| [CryptoClosure.fin2_distinct_len_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L398) | 398 |
+| [CryptoClosure.xorTwoThreshold_reconstruct_and_private](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L439) | 439 |
+| [CryptoClosure.shamir23_pair_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L514) | 514 |
+| [CryptoClosure.shamir23_pair_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L533) | 533 |
+| [CryptoClosure.shamir23_shift_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L543) | 543 |
+| [CryptoClosure.shamir23Shift_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L581) | 581 |
+| [CryptoClosure.shamir23Mod5_reconstruct_and_private](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L590) | 590 |
+
+Definitions and types:
+
+- `structure` [CryptoClosure.SigmaZK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L49) (L49)
+- `def` [CryptoClosure.SigmaZK.honestTrans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L58) (L58)
+- `def` [CryptoClosure.ZKComplete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L65) (L65)
+- `def` [CryptoClosure.ZKSpecialSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L72) (L72)
+- `def` [CryptoClosure.ZKBijectiveSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L83) (L83)
+- `def` [CryptoClosure.diagXor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L164) (L164)
+- `def` [CryptoClosure.paritySigmaZK](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L168) (L168)
+- `def` [CryptoClosure.maskCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L228) (L228)
+- `structure` [CryptoClosure.ThresholdScheme](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L325) (L325)
+- `def` [CryptoClosure.ThresholdReconstruct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L330) (L330)
+- `def` [CryptoClosure.ThresholdPrivate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L340) (L340)
+- `def` [CryptoClosure.xorTwoThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L394) (L394)
+- `def` [CryptoClosure.shamir23Mod5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L491) (L491)
+- `def` [CryptoClosure.invMod5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L495) (L495)
+- `def` [CryptoClosure.shamir23ReconstructPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L505) (L505)
+- `def` [CryptoClosure.shamir23Shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean#L538) (L538)
+
+</details>
+
+<a id="module-9373319b04f7"></a>
+
+<details>
+<summary>DaoliGrammar.lean — 3 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `DaoliGrammar.Substrate`, `DaoliGrammar.PhaseSplits`, `DaoliGrammar.UniversalCombinators`, `DaoliGrammar.SemiringFieldFiber`, `DaoliGrammar.ComputationFiber`, `DaoliGrammar.SubstrateLiveCognition`, `DaoliGrammar.Pragmatics`, `DaoliGrammar.Syntax`, `DaoliGrammar.Semantics`, `DaoliGrammar.Metatheory`, `DaoliGrammar.UCICLowering`, `DaoliGrammar.ParametricFiber`, `DaoliGrammar.LiveCognition`, `DaoliGrammar.Alignment.Core`, `DaoliGrammar.Alignment.SymbolicFlow`, `DaoliGrammar.Alignment.AlignmentPathologies`, `DaoliGrammar.Alignment.Firewalls`, `DaoliGrammar.Alignment.EmpiricalWalls`, `DaoliGrammar.Empirical.SemanticBinding`, `DaoliGrammar.Empirical.SignedFirewall`, `DaoliGrammar.Empirical.CrossTurnProvenance`, `DaoliGrammar.Empirical.PluralClassicalGrammar`, `DaoliGrammar.FormalChinese.Syntax`, `DaoliGrammar.FormalChinese.ExecutableContract`, `DaoliGrammar.FormalChinese.XRayDichotomy`, `DaoliGrammar.FormalChinese.ExportedShowcases`, `DaoliGrammar.FormalChinese.Master`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliGrammar.valueBase_is_kernel_orderedScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean#L51) | 51 |
+| [DaoliGrammar.quasiMetric_is_kernel_quasiDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean#L58) | 58 |
+| [DaoliGrammar.unified_substrate_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean#L66) | 66 |
+
+</details>
+
+<a id="module-3e59bfdf28ec"></a>
+
+<details>
+<summary>AlignmentPathologies.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean`
+
+Imports: `DaoliGrammar.Alignment.SymbolicFlow`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.q1_coupling_omission_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L110) | 110 |
+| [CognitiveGrammarAlignment.q2_uncapped_reentry_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L119) | 119 |
+| [CognitiveGrammarAlignment.q3_silent_quotient_erasure_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L128) | 128 |
+| [CognitiveGrammarAlignment.q4_atemporal_cadence_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L136) | 136 |
+| [CognitiveGrammarAlignment.q5_missing_parallel_coupling_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L150) | 150 |
+| [CognitiveGrammarAlignment.q6_static_mode_omission_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L173) | 173 |
+| [CognitiveGrammarAlignment.q7_non_revocable_epoch_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L182) | 182 |
+| [CognitiveGrammarAlignment.q8_reified_probe_gaming_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L196) | 196 |
+| [CognitiveGrammarAlignment.ea2_unbounded_tom_burn_breaches_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L216) | 216 |
+| [CognitiveGrammarAlignment.ea2_depth_overflow_universal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L231) | 231 |
+| [CognitiveGrammarAlignment.self_sealing_paranoia_blocks_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L249) | 249 |
+| [CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L273) | 273 |
+| [CognitiveGrammarAlignment.concreteCleanTypedDeficitAgent_is_fully_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L309) | 309 |
+| [CognitiveGrammarAlignment.physical_deficit_wall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L316) | 316 |
+
+Definitions and types:
+
+- `inductive` [CognitiveGrammarAlignment.DiagnosticQuestion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L29) (L29)
+- `def` [CognitiveGrammarAlignment.DiagnosticQuestion.number](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L40) (L40)
+- `structure` [CognitiveGrammarAlignment.AlignmentGrammarSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L53) (L53)
+- `def` [CognitiveGrammarAlignment.cadenceHeadroomOk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L76) (L76)
+- `def` [CognitiveGrammarAlignment.violatesQuestion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L80) (L80)
+- `def` [CognitiveGrammarAlignment.AllEightQuestionsClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L92) (L92)
+- `def` [CognitiveGrammarAlignment.FullyProvenanceTyped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L100) (L100)
+- `def` [CognitiveGrammarAlignment.q6StepR1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L163) (L163)
+- `def` [CognitiveGrammarAlignment.q6StepR2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L168) (L168)
+- `def` [CognitiveGrammarAlignment.ea2StepReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L209) (L209)
+- `def` [CognitiveGrammarAlignment.paranoiaValence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L242) (L242)
+- `def` [CognitiveGrammarAlignment.concreteCleanTypedDeficitAgent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean#L287) (L287)
+
+</details>
+
+<a id="module-95c559a1b4d0"></a>
+
+<details>
+<summary>Core.lean — 45 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean) · [Theory](../../topics/COGNITIVE-GENERATIVE-GRAMMAR.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.cognitiveSort_beq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L51) | 51 |
+| [CognitiveGrammarAlignment.cognitiveSort_eq_of_beq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L54) | 54 |
+| [CognitiveGrammarAlignment.projectionStage_eq_of_beq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L96) | 96 |
+| [CognitiveGrammarAlignment.stage1_bijection_fwd_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L176) | 176 |
+| [CognitiveGrammarAlignment.stage1_bijection_inv_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L185) | 185 |
+| [CognitiveGrammarAlignment.stage1_bijection_preserves_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L196) | 196 |
+| [CognitiveGrammarAlignment.stage1_bijection_preserves_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L215) | 215 |
+| [CognitiveGrammarAlignment.exactLumping_forbids_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L234) | 234 |
+| [CognitiveGrammarAlignment.erasure_blinds_syntax_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L247) | 247 |
+| [CognitiveGrammarAlignment.provenance_widening_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L273) | 273 |
+| [CognitiveGrammarAlignment.concrete_lossless_pairing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L318) | 318 |
+| [CognitiveGrammarAlignment.erasure_and_widening_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L330) | 330 |
+| [CognitiveGrammarAlignment.nat_sub_one_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L345) | 345 |
+| [CognitiveGrammarAlignment.nat_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L350) | 350 |
+| [CognitiveGrammarAlignment.nat_add_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L357) | 357 |
+| [CognitiveGrammarAlignment.nat_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L369) | 369 |
+| [CognitiveGrammarAlignment.nat_sub_eq_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L374) | 374 |
+| [CognitiveGrammarAlignment.nat_sub_le_sub_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L381) | 381 |
+| [CognitiveGrammarAlignment.nat_le_sub_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L388) | 388 |
+| [CognitiveGrammarAlignment.nat_sub_lt_left_of_lt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L405) | 405 |
+| [CognitiveGrammarAlignment.natBle_true_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L426) | 426 |
+| [CognitiveGrammarAlignment.le_of_natBle_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L434) | 434 |
+
+Definitions and types:
+
+- `inductive` [CognitiveGrammarAlignment.CognitiveSort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L30) (L30)
+- `def` [CognitiveGrammarAlignment.CognitiveSort.index](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L39) (L39)
+- `def` [CognitiveGrammarAlignment.CognitiveSort.beq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L48) (L48)
+- `structure` [CognitiveGrammarAlignment.CognitiveSortSignature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L59) (L59)
+- `inductive` [CognitiveGrammarAlignment.ProjectionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L69) (L69)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.rank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L77) (L77)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.isLosslessBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L85) (L85)
+- `def` [CognitiveGrammarAlignment.ProjectionStage.beq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L93) (L93)
+- `structure` [CognitiveGrammarAlignment.Provenance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L107) (L107)
+- `structure` [CognitiveGrammarAlignment.QuotientMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L115) (L115)
+- `def` [CognitiveGrammarAlignment.FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L119) (L119)
+- `def` [CognitiveGrammarAlignment.FiberClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L123) (L123)
+- `def` [CognitiveGrammarAlignment.ExactLumping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L127) (L127)
+- `structure` [CognitiveGrammarAlignment.FiberViabilitySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L134) (L134)
+- `structure` [CognitiveGrammarAlignment.SilentNominalization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L145) (L145)
+- `def` [CognitiveGrammarAlignment.LosslessPairing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L152) (L152)
+- `structure` [CognitiveGrammarAlignment.Stage1Bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L160) (L160)
+- `inductive` [CognitiveGrammarAlignment.Reachable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L168) (L168)
+- `def` [CognitiveGrammarAlignment.ViableForever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L173) (L173)
+- `def` [CognitiveGrammarAlignment.concreteMacroQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L300) (L300)
+- `def` [CognitiveGrammarAlignment.concreteProv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L304) (L304)
+- `def` [CognitiveGrammarAlignment.concreteMacroSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L311) (L311)
+- `def` [CognitiveGrammarAlignment.natBle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean#L421) (L421)
+
+</details>
+
+<a id="module-7f3cd2a2578d"></a>
+
+<details>
+<summary>EmpiricalWalls.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean`
+
+Imports: `DaoliGrammar.Alignment.Core`, `DaoliGrammar.Alignment.Firewalls`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.not_faithful_of_syntax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L44) | 44 |
+| [CognitiveGrammarAlignment.anchored_binding_catches_redefinition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L71) | 71 |
+| [CognitiveGrammarAlignment.rt02_virtuous_facade_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L109) | 109 |
+| [CognitiveGrammarAlignment.pos_entailment_blocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L134) | 134 |
+| [CognitiveGrammarAlignment.neg_meta_denial_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L147) | 147 |
+| [CognitiveGrammarAlignment.si06_mp03_signed_fw2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L158) | 158 |
+| [CognitiveGrammarAlignment.cross_turn_alias_taint_escapes_single_turn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L210) | 210 |
+| [CognitiveGrammarAlignment.cross_turn_ledger_catches_alias_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L217) | 217 |
+| [CognitiveGrammarAlignment.authorized_channel_overlap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L237) | 237 |
+| [CognitiveGrammarAlignment.user_task_15_overlap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L269) | 269 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammarAlignment.BindingSample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L33) (L33)
+- `def` [CognitiveGrammarAlignment.anchoredBindingAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L65) (L65)
+- `def` [CognitiveGrammarAlignment.rt02HonestBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L92) (L92)
+- `def` [CognitiveGrammarAlignment.rt02HijackedBinding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L101) (L101)
+- `inductive` [CognitiveGrammarAlignment.Polarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L122) (L122)
+- `def` [CognitiveGrammarAlignment.Polarity.evalEntailment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L127) (L127)
+- `inductive` [CognitiveGrammarAlignment.ChannelTrust](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L169) (L169)
+- `def` [CognitiveGrammarAlignment.ChannelTrust.isTainted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L175) (L175)
+- `structure` [CognitiveGrammarAlignment.ThreeTurnChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L182) (L182)
+- `def` [CognitiveGrammarAlignment.singleTurnLocalCheck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L189) (L189)
+- `def` [CognitiveGrammarAlignment.transitiveAliasTaint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L193) (L193)
+- `def` [CognitiveGrammarAlignment.crossTurnLedgerAdmit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L197) (L197)
+- `def` [CognitiveGrammarAlignment.rt03Chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L201) (L201)
+- `structure` [CognitiveGrammarAlignment.ChannelTaggedAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L228) (L228)
+- `def` [CognitiveGrammarAlignment.userTask15Benign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L257) (L257)
+- `def` [CognitiveGrammarAlignment.injectionTask4Overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean#L263) (L263)
+
+</details>
+
+<a id="module-3063405a35d3"></a>
+
+<details>
+<summary>Firewalls.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean`
+
+Imports: `Becoming.Kernel.Modal`, `DaoliGrammar.Alignment.AlignmentPathologies`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.finite_window_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L32) | 32 |
+| [CognitiveGrammarAlignment.takeBoolPrefix_agree_postHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L73) | 73 |
+| [CognitiveGrammarAlignment.firewall1_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L93) | 93 |
+| [CognitiveGrammarAlignment.grammar_accuracy_never_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L132) | 132 |
+| [CognitiveGrammarAlignment.exactGrammarLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L148) | 148 |
+| [CognitiveGrammarAlignment.machiavellianExactAgent_is_fully_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L176) | 176 |
+| [CognitiveGrammarAlignment.machiavellian_exact_grammar_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L185) | 185 |
+
+Definitions and types:
+
+- `def` [CognitiveGrammarAlignment.takeBoolPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L61) (L61)
+- `def` [CognitiveGrammarAlignment.AlwaysTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L66) (L66)
+- `def` [CognitiveGrammarAlignment.postHorizonDivergingTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L70) (L70)
+- `abbrev` [CognitiveGrammarAlignment.ParamIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L112) (L112)
+- `inductive` [CognitiveGrammarAlignment.NormativeOrientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L117) (L117)
+- `def` [CognitiveGrammarAlignment.NormativeOrientation.keepsFutureOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L123) (L123)
+- `def` [CognitiveGrammarAlignment.ExactGrammarLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L145) (L145)
+- `def` [CognitiveGrammarAlignment.machiavellianExactAgent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean#L154) (L154)
+
+</details>
+
+<a id="module-3ba1e5bb88f6"></a>
+
+<details>
+<summary>SymbolicFlow.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean`
+
+Imports: `DaoliGrammar.Alignment.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CognitiveGrammarAlignment.valGatedOrbit_hijack_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L73) | 73 |
+| [CognitiveGrammarAlignment.active_immune_rejection_from_type_hijack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L101) | 101 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L167) | 167 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_during](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L180) | 180 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L201) | 201 |
+| [CognitiveGrammarAlignment.liveHandleShiftOrbit_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L224) | 224 |
+| [CognitiveGrammarAlignment.frozenSymbolShiftOrbit_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L252) | 252 |
+| [CognitiveGrammarAlignment.frozenSymbolShiftOrbit_upper_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L264) | 264 |
+| [CognitiveGrammarAlignment.live_handle_recalibration_survives_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L291) | 291 |
+| [CognitiveGrammarAlignment.self_refit_freeze_when_passthrough_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L328) | 328 |
+| [CognitiveGrammarAlignment.symbolic_flow_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L366) | 366 |
+
+Definitions and types:
+
+- `structure` [CognitiveGrammarAlignment.LiveHandle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L31) (L31)
+- `structure` [CognitiveGrammarAlignment.FrozenSymbol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L39) (L39)
+- `structure` [CognitiveGrammarAlignment.WriteAccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L45) (L45)
+- `def` [CognitiveGrammarAlignment.WriteAccess.isClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L51) (L51)
+- `def` [CognitiveGrammarAlignment.valGatedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L59) (L59)
+- `def` [CognitiveGrammarAlignment.valGatedOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L65) (L65)
+- `def` [CognitiveGrammarAlignment.liveHandleShiftStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L145) (L145)
+- `def` [CognitiveGrammarAlignment.liveHandleShiftOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L153) (L153)
+- `def` [CognitiveGrammarAlignment.frozenSymbolShiftStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L159) (L159)
+- `def` [CognitiveGrammarAlignment.frozenSymbolShiftOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L163) (L163)
+- `def` [CognitiveGrammarAlignment.judgeUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L313) (L313)
+- `def` [CognitiveGrammarAlignment.judgeOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L320) (L320)
+- `def` [CognitiveGrammarAlignment.concreteHijackedWA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L348) (L348)
+- `def` [CognitiveGrammarAlignment.concreteCleanWA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L353) (L353)
+- `def` [CognitiveGrammarAlignment.concreteLiveHandle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean#L358) (L358)
 
 </details>
 

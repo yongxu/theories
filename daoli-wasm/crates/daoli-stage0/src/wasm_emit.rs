@@ -418,6 +418,7 @@ fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
         }, "bytes.set"=> {
             c.checked_u32(a[1]).set(0);
             trap_bounds(c,a[0],0);
+            c.r(a[0]).gg(6).op(0x49).if_().op(0).end();
             c.r(a[0]).get(0).op(0x6a).scalar(a[2]).op(0xa7).st8(12);
             c.dest(d).r(a[0]).st(0);
         }, "bytes.u32_le"|"bytes.put_u32_le"=> {
@@ -427,6 +428,7 @@ fn primitive(c:&mut Code,d:u32,n:&str,a:&[u32])->Result<()> {
             c.scalar(a[1]).op(0xa7).set(0);
             c.get(0).i(4).op(0x6a).r(a[0]).ld(8).op(0x4b).if_().op(0).end();
             if n=="bytes.put_u32_le" {
+                c.r(a[0]).gg(6).op(0x49).if_().op(0).end();
                 c.r(a[0]).get(0).op(0x6a).scalar(a[2]).op(0xa7).st(12);
                 c.dest(d).r(a[0]).st(0);
             } else {

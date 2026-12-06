@@ -136,6 +136,23 @@ class TestNeuralCognitiveDynamicsTampers(unittest.TestCase):
         self.assertFalse(checker.is_compiler_helper("NeuralCognitiveDynamics.foo._proof_1", "theorem", True, False))
         self.assertTrue(checker.is_compiler_helper("NeuralCognitiveDynamics.DualState.mk.injEq", "theorem", False, True))
 
+    def test_11_world_model_bridge_registered_and_missing_rejected(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn("NeuralCognitiveDynamics.WorldModelBridge", mods)
+        self.assertEqual(mods["NeuralCognitiveDynamics.WorldModelBridge"]["layer"], "L2")
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingBridge.lean"
+            p.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*int_aliasing_embeds_to_real_blindness_wall"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingBridge",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"ok", "int_aliasing_embeds_to_real_blindness_wall"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

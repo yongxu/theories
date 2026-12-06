@@ -4,14 +4,17 @@ import WorldModelLanguage.LanguageToLearning
 import WorldModelLanguage.CoLanguage
 import WorldModelLanguage.NonlinearDecomposition
 import WorldModelLanguage.CompressionSlackMinimax
+import WorldModelLanguage.PerformativeCoadaptation
+import WorldModelLanguage.AttentionRoutingICL
+import WorldModelLanguage.IncentiveGroundedSignaling
 import WorldModelLanguage.KernelFolding
 
 /-!
-# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM6`, `0` axioms)
+# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM6` + `WM8`, `0` axioms)
 
-AI-written (Row `WM1`, 6 December 2026; extended Row `WM2` & Row `WM6`, 7 December 2026). Import-only
-root module exposing the zero-axiom (`[]` axiom profile, `0` `sorry`) constructive formalization of
-the `World ↔ Neural ↔ Language` map across seven modules:
+AI-written (Row `WM1`, 6 December 2026; extended Row `WM2`, Row `WM6`, & Row `WM8`, 7 December
+2026). Import-only root module exposing the zero-axiom (`[]` axiom profile, `0` `sorry`)
+constructive formalization of the `World ↔ Neural ↔ Language` map across ten modules:
 
 - `WorldModelLanguage.MetaPolarity`: formalizes the `元` polarity triad (`升`/`落`/`贯`),
   functional/quotational towers (`DynObj`, `OrderTower`, `LayerExpr`, `quoteExpr`, `unquote?`),
@@ -57,15 +60,41 @@ the `World ↔ Neural ↔ Language` map across seven modules:
   `ThreeLayerNonExact`, and joins `Becoming.HandoffOptionEntry` with `PathResidualSim.comp` into the
   quantitative minimax tradeoff (`handoff_safe_compression_loss`, `residual_comp_headroom_shrink`,
   `compression_slack_minimax_tradeoff`, `tight_compression_slack_witness`).
+- `WorldModelLanguage.PerformativeCoadaptation`: formalizes discrete repeated risk minimization
+  (`rrm_contraction_converges_to_ps`, `rrm_supercritical_oscillates`), performative stability vs
+  optimality and zero-empirical-risk substrate drain (`perf_stable_zero_emp_risk_drains_substrate`),
+  coupled multi-agent instability and grounded residual damping (`isolated_stable_coupled_explodes`,
+  `grounded_residual_damping_restores_joint_stability`), plus `验 ⊭` / `独 ⊭`
+  (`performative_prefix_undecided`, `performative_dynamics_eval_indep`).
+- `WorldModelLanguage.AttentionRoutingICL`: formalizes discrete simplex self-attention Dobrushin
+  rank collapse (`pure_attention_contracts_token_spread`, `iterated_pure_attention_rank_collapse`,
+  `rank_collapse_induces_closed_blindness`), residual pass-through `贯` anti-collapse
+  (`residual_passthrough_prevents_rank_collapse`, `anchored_passthrough_prevents_rank_collapse`),
+  ICL context dilution & zero-weight hijack vs grounded hard routing (`icl_context_dilution_wall`,
+  `icl_zero_weight_update_hijack`, `icl_weight_auditor_fiberSplit`,
+  `grounded_hard_routing_rescues_icl`), plus `验 ⊭` / `独 ⊭`
+  (`icl_finite_context_undecided`, `attention_icl_eval_indep`).
+- `WorldModelLanguage.IncentiveGroundedSignaling`: formalizes Spence single-crossing separation
+  (`spence_separating_iff`, `uniform_burden_refutes_separation`), universal finite-list Groves
+  dominant-strategy truthfulness (`groves_truthful_dominant`) and bilateral IR+Eff+DSIC deficit wall
+  (`bilateral_exchange_ir_eff_ic_deficit_wall`), shared-substrate co-fate truthfulness at zero
+  external transfer vs insulated-sender defection (`shared_substrate_endogenous_single_crossing`,
+  `coFateDissipative_truthful_invariant`, `insulated_sender_defects_wall`), plus `验 ⊭` / `独 ⊭`
+  (`signaling_finite_prefix_undecided`, `signaling_dynamics_eval_indep`).
 - `WorldModelLanguage.KernelFolding`: provides explicit zero-axiom proof terms folding
   `WorldModelLanguage` exactness, aliasing/superposition, Lawvere diagonalization, `ParamIndep`
-  normative boundaries, lax/path-residual multi-scale viability, and finite-counting collisions
-  directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}`, `Becoming.EvaluativeIndependence`,
-  and `Becoming.MultiScaleViability` (`wml_kernel_modal_exact_fold`, `wml_package_exact_kernel_fold`,
-  `wml_kernel_aliasing_fold`, `wml_kernel_colanguage_aliasing_fold`, `wml_kernel_diagonal_fold`,
-  `wml_kernel_unfolds_fold`, `wml_kernel_eval_indep_fold`, `wml_kernel_loop_eval_fold`,
-  `wml_kernel_colanguage_eval_fold`, `wml_kernel_lax_viability_fold`,
-  `wml_kernel_three_layer_lax_fold`, `wml_kernel_counting_collision_fold`).
+  normative boundaries, lax/path-residual multi-scale viability, finite-counting collisions, and
+  the `WM8` performative/attention/signaling frontiers directly onto `Becoming.Kernel.*`,
+  `Becoming.ReflexivePrediction`, `Becoming.FinitePrefixFirewall`,
+  `Becoming.EvaluativeIndependence`, and `Becoming.MultiScaleViability`
+  (`wml_kernel_modal_exact_fold`, `wml_package_exact_kernel_fold`, `wml_kernel_aliasing_fold`,
+  `wml_kernel_colanguage_aliasing_fold`, `wml_kernel_diagonal_fold`, `wml_kernel_unfolds_fold`,
+  `wml_kernel_eval_indep_fold`, `wml_kernel_loop_eval_fold`, `wml_kernel_colanguage_eval_fold`,
+  `wml_kernel_lax_viability_fold`, `wml_kernel_three_layer_lax_fold`,
+  `wml_kernel_counting_collision_fold`, `wml_kernel_rrm_reflexive_fold`,
+  `wml_kernel_coupled_reflexive_fold`, `wml_kernel_dissipative_coadapt_fold`,
+  `wml_kernel_attn_rank_collapse_fold`, `wml_kernel_wm8_prefix_undecided_fold`,
+  `wml_kernel_wm8_eval_indep_fold`).
 
 Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-
 dimensional activation embeddings, empirical SGD/RLHF training trajectories or transformer grokking

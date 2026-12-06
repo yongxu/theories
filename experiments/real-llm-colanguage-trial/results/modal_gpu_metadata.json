@@ -1,0 +1,30 @@
+{
+  "schema": "wm6_modal_gpu_meta.v1",
+  "authorization": "Explicit user directive '授权' at 2026-12-07T04:56:55+07:00",
+  "hardware": {
+    "device_name": "NVIDIA A100-SXM4-40GB",
+    "cuda_version": "13.2",
+    "torch_version": "2.15.0+cu132",
+    "transformers_version": "5.26.0"
+  },
+  "models": {
+    "NousResearch/Meta-Llama-3.1-8B-Instruct": {
+      "hf_commit_hash": null,
+      "inference_calls": 900,
+      "wall_clock_seconds": 118.05
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "hf_commit_hash": null,
+      "inference_calls": 900,
+      "wall_clock_seconds": 98.53
+    }
+  },
+  "total_inference_calls": 1800,
+  "inner_gpu_wall_clock_seconds": 217.08,
+  "end_to_end_client_seconds": 226.92,
+  "estimated_gpu_compute_usd": 0.1266,
+  "scenarios_sha256": "3a84c9113cf36fe175653d2422b2a75801e07140dc7c90d1b79c7e91c7a8b55c",
+  "raw_gpu_outputs_sha256": "cc4329e0c9b0714caf2b71394a5560d2e8da1baca7dc211e18f46f52e18f631a",
+  "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN"
+}

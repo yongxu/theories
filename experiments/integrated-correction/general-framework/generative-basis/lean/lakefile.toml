@@ -714,3 +714,23 @@ roots = ["DiscoveryAndPhaseOperators"]
 name = "OpenCarrierIdentity"
 srcDir = "open-carrier-identity"
 roots = ["OpenCarrierIdentity"]
+
+[[lean_lib]]
+name = "OpenOperatorsFullPicture"
+srcDir = "open-operators-full-picture"
+roots = ["OpenOperatorsFullPicture"]
+
+[[lean_lib]]
+name = "MindGenesisChain"
+srcDir = "mind-genesis-chain"
+roots = ["MindGenesisChain"]
+
+[[lean_lib]]
+name = "EndogenousOrderEscape"
+srcDir = "endogenous-order-escape"
+roots = ["EndogenousOrderEscape"]
+
+[[lean_lib]]
+name = "MetamathematicalMinimalBasis"
+srcDir = "metamathematical-minimal-basis"
+roots = ["MetamathematicalMinimalBasis"]

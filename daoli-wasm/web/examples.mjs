@@ -1,6 +1,24 @@
 const declaration=(id,kind,ty)=>({id,kind,ty:{tag:'NamedTy',id:ty},aliases:[{namespace:'glyph',spelling:id},{namespace:'ascii',spelling:id}],genus:null,head_interface:null,count_domain:null,gradable:false,changes_patient:false,theme:null,subject_views:[],endpoint:null,coord:null});
 
 export const elabExamples={
+ '文 · 道律篇 (无花括号古文体)':`// WEN2 无花括号、无分号典范：用句读与顿号写完归纳型、结构、命名符号、S1定理与0公理Lean4导出
+序。
+愿 生生 : 「凡仅观旧绩者，必自盲于外源，非外察，则闭环耗竭。」。
+读 俗解 : 「只看分数」。
+
+型 态 曰
+  | 存
+  | 亡。
+
+构 观界 [理] (S : 型0) 曰
+  | 观 : S → DNat
+  | 稳 : S → DBool。
+
+名 恒存 : 态 := 态.存。
+
+律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证
+  入 甲 证甲
+  确 证甲。`,
  'Modus Ponens (文 1.0)':`// Unified 文 1.0: proved by daoli-elab, independently replayed by daoli-kernel DCERT + exported to 0-axiom Lean 4
 序;
 型 Flag : Type 曰 | ok : Flag;

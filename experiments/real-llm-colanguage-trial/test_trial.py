@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from fractions import Fraction
 import pathlib
 import sys
@@ -46,6 +47,25 @@ class TestRealLLMCoLanguageHarness(unittest.TestCase):
         self.assertGreaterEqual(Fraction(arm4["unverifiable_oracle_wall_leakage_exact"]), Fraction(17, 20))
         # Paired exact sign test strictly below 1/1000
         self.assertLess(Fraction(rep["paired_sign_tests"]["arm4_vs_arm2_p_exact"]), Fraction(1, 1000))
+
+    def test_real_gpu_replay_archive_integrity_and_reproducibility(self) -> None:
+        raw_path = HERE / "results" / "raw_gpu_outputs.json"
+        meta_path = HERE / "results" / "modal_gpu_metadata.json"
+        res_path = HERE / "results" / "REAL-GPU-RESULTS.json"
+        self.assertTrue(raw_path.is_file())
+        self.assertTrue(meta_path.is_file())
+        self.assertTrue(res_path.is_file())
+
+        raw = json.loads(raw_path.read_text(encoding="utf-8"))
+        self.assertEqual(raw["total_inference_calls"], 1800)
+        self.assertEqual(len(raw["models"]), 2)
+        replayed = run_trial.run_replay_battery(raw_path)
+        committed = json.loads(res_path.read_text(encoding="utf-8"))
+        self.assertEqual(replayed, committed)
+        self.assertEqual(replayed["evidence_status"], "REAL_LLM_GPU_EMPIRICAL_EVIDENCE")
+        self.assertEqual(replayed["eternal_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(replayed["orientation_status"], "DYNAMICS_GUARDED_ORIENTATION_OPEN")
+        self.assertTrue(replayed["all_models_all_checks_pass"])
 
 
 if __name__ == "__main__":

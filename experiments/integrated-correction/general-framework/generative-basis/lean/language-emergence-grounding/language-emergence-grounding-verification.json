@@ -6,20 +6,22 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T210556.593131Z",
+  "utc": "20261206T222443.456328Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3`) across three zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); and (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall. Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) across four zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and (D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, `gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` (`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "LanguageEmergenceGrounding.CompositionalBottleneck": "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
     "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
     "LanguageEmergenceGrounding.DeterministicGroundingBridge": "language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+    "LanguageEmergenceGrounding.KernelBridge": "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
     "LanguageEmergenceGrounding": "language-emergence-grounding/LanguageEmergenceGrounding.lean"
   },
   "source_sha256": {
     "LanguageEmergenceGrounding.CompositionalBottleneck": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096",
     "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce",
     "LanguageEmergenceGrounding.DeterministicGroundingBridge": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065",
-    "LanguageEmergenceGrounding": "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8"
+    "LanguageEmergenceGrounding.KernelBridge": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a",
+    "LanguageEmergenceGrounding": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc"
   },
   "modules": [
     {
@@ -2861,9 +2863,218 @@
       }
     },
     {
+      "module": "LanguageEmergenceGrounding.KernelBridge",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+      "sha256": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Init",
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "transitive_import_count": 602,
+      "total_env_constants": 33,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 13,
+      "compiler_helper_count": 4,
+      "authored_theorems": {
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.code_eq": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.no_exact_summary": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.pair_ne": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.refutes_closed_cert": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.fiber_split": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.refutes_guard": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold": [],
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold": []
+      },
+      "authored_defs": {
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.casesOn": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.recOn": [],
+        "LanguageEmergenceGrounding.KernelBridge.MultiGenSupportLaw": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.casesOn": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.mk._flat_ctor": [],
+        "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.recOn": [],
+        "LanguageEmergenceGrounding.KernelBridge.contractTapeState": [],
+        "LanguageEmergenceGrounding.KernelBridge.genRenewalProc": [],
+        "LanguageEmergenceGrounding.KernelBridge.genSupportBand": [],
+        "LanguageEmergenceGrounding.KernelBridge.oracleSummary": []
+      },
+      "declarations": [
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.code_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.no_exact_summary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.pair_ne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.refutes_closed_cert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.refutes_guard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.AliasingKernelObstruction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.MultiGenSupportLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.OracleSplitObstruction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.contractTapeState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.genRenewalProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.genSupportBand",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LanguageEmergenceGrounding.KernelBridge.oracleSummary",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "LanguageEmergenceGrounding",
       "file": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
-      "sha256": "3c6e0c3c4af0de7e489161980ba8dacad8516dfb9cff5a7947cc12013ba4bbb8",
+      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
@@ -2872,9 +3083,10 @@
         "Init",
         "LanguageEmergenceGrounding.CompositionalBottleneck",
         "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.KernelBridge",
         "LanguageEmergenceGrounding.MultiGenCorpusRenewal"
       ],
-      "transitive_import_count": 593,
+      "transitive_import_count": 603,
       "total_env_constants": 18,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 4,
@@ -2985,6 +3197,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 138,
-  "total_authored_declarations": 470
+  "total_authored_theorems": 154,
+  "total_authored_declarations": 499
 }

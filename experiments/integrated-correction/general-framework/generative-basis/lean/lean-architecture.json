@@ -288,7 +288,11 @@
         "UnificationFrontiers",
         "NeuroExecutiveAllostasis",
         "DiscoveryAndPhaseOperators",
-        "OpenCarrierIdentity"
+        "OpenCarrierIdentity",
+        "OpenOperatorsFullPicture",
+        "MindGenesisChain",
+        "EndogenousOrderEscape",
+        "MetamathematicalMinimalBasis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -368,7 +372,11 @@
         "UnificationFrontiers",
         "NeuroExecutiveAllostasis",
         "DiscoveryAndPhaseOperators",
-        "OpenCarrierIdentity"
+        "OpenCarrierIdentity",
+        "OpenOperatorsFullPicture",
+        "MindGenesisChain",
+        "EndogenousOrderEscape",
+        "MetamathematicalMinimalBasis"
       ],
       "compat_alias_modules": []
     }

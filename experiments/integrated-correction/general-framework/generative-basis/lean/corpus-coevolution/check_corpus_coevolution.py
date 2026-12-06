@@ -18,11 +18,12 @@ from typing import Any
 
 PKG_DIR = pathlib.Path(__file__).resolve().parent
 LEAN_DIR = PKG_DIR.parent
+REPO_ROOT = LEAN_DIR.parent.parent.parent.parent
 RECEIPT_PATH = PKG_DIR / "corpus-coevolution-verification.json"
 
 SCOPE = (
-    "CorpusCoevolution (Row WM4, 0-axiom Init-only L1-L3 constructive package): "
-    "formalizes multi-generation Corpus <-> Model co-evolution across three modules: "
+    "CorpusCoevolution (Row WM4/WM7, 0-axiom Init-only L1-L3 constructive package): "
+    "formalizes multi-generation Corpus <-> Model co-evolution across four modules: "
     "(1) CorpusCoevolution.Threshold (integer-rational non-stationary bandwidth criterion "
     "tracking_cone_preserved vs subcritical_drift_breaches_cone, static_archive_stagnates_under_drift, "
     "and passive_mixing_unsolvable_wall); "
@@ -32,7 +33,10 @@ SCOPE = (
     "(3) CorpusCoevolution.Boundaries (OPEN_LOCUS stratum isolation via "
     "unverified_candidate_stays_isolated, norm_offer_never_gains_anchor, "
     "receipt_verified_promotion_preserves_consistency, finite_gen_prefix_undecided, and "
-    "coevolution_dynamics_eval_indep). "
+    "coevolution_dynamics_eval_indep); "
+    "(4) CorpusCoevolution.KernelBridge (0-axiom proof-term bridges to Becoming.Kernel.Modal, "
+    "Becoming.Kernel.DissipativeOpen, Becoming.Kernel.FiniteCounting, and "
+    "WorldModelLanguage.LanguageToLearning). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure-space convergence "
     "rates, non-convex neural multi-generation fine-tuning dynamics, oracle-free semantic checking, "
     "real natural-language diachronic drift corpora, eternal certification from finite logs, and "
@@ -43,15 +47,28 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
     ("CorpusCoevolution.Threshold", PKG_DIR / "CorpusCoevolution" / "Threshold.lean"),
     ("CorpusCoevolution.RenewalAndCollapse", PKG_DIR / "CorpusCoevolution" / "RenewalAndCollapse.lean"),
     ("CorpusCoevolution.Boundaries", PKG_DIR / "CorpusCoevolution" / "Boundaries.lean"),
+    ("CorpusCoevolution.KernelBridge", PKG_DIR / "CorpusCoevolution" / "KernelBridge.lean"),
     ("CorpusCoevolution", PKG_DIR / "CorpusCoevolution.lean"),
 ]
 
 ALLOWED_IMPORTS = {
     "Init",
+    "Becoming.Kernel.Modal",
+    "Becoming.Kernel.DissipativeOpen",
+    "Becoming.Kernel.FiniteCounting",
+    "WorldModelLanguage.MetaPolarity",
+    "WorldModelLanguage.LanguageToLearning",
     "CorpusCoevolution.Threshold",
     "CorpusCoevolution.RenewalAndCollapse",
     "CorpusCoevolution.Boundaries",
+    "CorpusCoevolution.KernelBridge",
 }
+
+WML_DEP_MODULES: list[tuple[str, pathlib.Path]] = [
+    ("WorldModelLanguage.MetaPolarity", LEAN_DIR / "world-model-language" / "WorldModelLanguage" / "MetaPolarity.lean"),
+    ("WorldModelLanguage.NeuralToLanguage", LEAN_DIR / "world-model-language" / "WorldModelLanguage" / "NeuralToLanguage.lean"),
+    ("WorldModelLanguage.LanguageToLearning", LEAN_DIR / "world-model-language" / "WorldModelLanguage" / "LanguageToLearning.lean"),
+]
 
 MARKET_WORDS = (
     "budget",
@@ -219,17 +236,83 @@ def static_hygiene_scan(mod_name: str, text: str) -> None:
                 raise AssertionError(f"{mod_name}: forbidden market token {mw!r} in decl {full_name}")
 
 
+def resolve_becoming_olean_dir() -> pathlib.Path:
+    """Locate prebuilt `Becoming` `.olean` directory via local build or git-common-dir."""
+    local_dir = LEAN_DIR / ".lake" / "build" / "lib" / "lean"
+    if (local_dir / "Becoming" / "Kernel" / "Modal.olean").exists():
+        return local_dir
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        git_common = pathlib.Path(proc.stdout.strip())
+        if not git_common.is_absolute():
+            git_common = (REPO_ROOT / git_common).resolve()
+        main_root = git_common.parent
+        main_dir = (
+            main_root
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / ".lake"
+            / "build"
+            / "lib"
+            / "lean"
+        )
+        if (main_dir / "Becoming" / "Kernel" / "Modal.olean").exists():
+            return main_dir
+    raise AssertionError(
+        "Missing prebuilt Becoming.Kernel .olean files; run `lake build Becoming.Kernel.Modal` first."
+    )
+
+
+def compile_wml_deps(
+    lean_bin: pathlib.Path,
+    tmp_path: pathlib.Path,
+    env: dict[str, str],
+) -> None:
+    """Precompile read-only WorldModelLanguage dependencies into `tmp_path` without counting them."""
+    for mod_name, src_orig in WML_DEP_MODULES:
+        text = src_orig.read_text(encoding="utf-8")
+        rel_parts = mod_name.split(".")
+        src_path = tmp_path.joinpath(*rel_parts[:-1], rel_parts[-1] + ".lean")
+        olean_path = tmp_path.joinpath(*rel_parts[:-1], rel_parts[-1] + ".olean")
+        src_path.parent.mkdir(parents=True, exist_ok=True)
+        src_path.write_text(text, encoding="utf-8")
+        res = subprocess.run(
+            [str(lean_bin), "-DwarningAsError=true", "-o", str(olean_path), str(src_path)],
+            cwd=str(tmp_path),
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            raise AssertionError(
+                f"{mod_name}: dependency compilation failed (rc={res.returncode}):\n"
+                f"{res.stdout}\n{res.stderr}"
+            )
+
+
 def compile_and_audit(
     lean_bin: pathlib.Path,
     module_texts: dict[str, str],
 ) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
     """Compile all modules into a temporary directory and run zero-axiom audits."""
+    becoming_olean_dir = resolve_becoming_olean_dir()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = pathlib.Path(tmp)
         env = {
-            "LEAN_PATH": str(tmp_path),
+            "LEAN_PATH": os.pathsep.join([str(tmp_path), str(becoming_olean_dir)]),
+            "LEAN_NUM_THREADS": "1",
             "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         }
+        compile_wml_deps(lean_bin, tmp_path, env)
         mod_reports: dict[str, dict[str, Any]] = {}
         total_counts = {"def": 0, "theorem": 0, "type": 0}
 

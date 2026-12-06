@@ -1,0 +1,824 @@
+{
+  "schema_version": 3,
+  "package": "EndogenousOrderEscape",
+  "bridge_module": "EndogenousOrderEscape",
+  "row": "EVCG1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261206T222638.322333Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `EndogenousOrderEscape` (`Row EVCG1`) across three zero-axiom `Init` + `Becoming.*` L1 submodules (`EmergentVetoGenesis` proving `VetoGuardedOrder` emerges strictly from absorbing-ruin multiplicative continuation plus multi-channel updates, contrasted with additive proxy capture and delayed-ruin horizon blindness; `WallTrapEscapeDynamics` proving three bare-dynamics escapes from `WALL_IT12_1` — horizon-backed bridge, pipelined micro-reflux, and local-feeder shock insurance — paired with insufficient-headroom, cold-start, and correlated-shock walls; `UnifiedGenesisBridge` uniting emergent `VetoGuardedOrder` with wide-coupled shock survival while preserving `独 ⊭` `ParamIndep`) plus import-only root barrel `EndogenousOrderEscape.lean`. Limitations: holds inside explicit discrete `Init` + `Becoming.*` transition models without continuous SGD convergence or empirical dataset claims (Rule 2); delayed ruin past horizon `T` stays prefix-indistinguishable (`验 ⊭`); endogenous veto and wide coupling never entail counting uncoupled one-way bearers (`独 ⊭`).",
+  "source_paths": {
+    "EndogenousOrderEscape.EmergentVetoGenesis": "endogenous-order-escape/EndogenousOrderEscape/EmergentVetoGenesis.lean",
+    "EndogenousOrderEscape.WallTrapEscapeDynamics": "endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
+    "EndogenousOrderEscape.UnifiedGenesisBridge": "endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
+    "EndogenousOrderEscape": "endogenous-order-escape/EndogenousOrderEscape.lean"
+  },
+  "source_sha256": {
+    "EndogenousOrderEscape.EmergentVetoGenesis": "eac119e569dbd7eded515bd8a156854ff096830eafa79fe499ea8578445320fe",
+    "EndogenousOrderEscape.WallTrapEscapeDynamics": "86a3da2b7180a6fe52ffe9210ca5894def75b3bd2bd02573ab689518bee25116",
+    "EndogenousOrderEscape.UnifiedGenesisBridge": "9c2164145fbd68b30bd191faa841c9b446a90728f740e2af4cc89a9a2b8e447d",
+    "EndogenousOrderEscape": "59504deaf5a4578a9792a6a26e1460c1ef67a59c3654014fcfb2f0db958a7b85"
+  },
+  "modules": [
+    {
+      "module": "EndogenousOrderEscape.EmergentVetoGenesis",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/EmergentVetoGenesis.lean",
+      "sha256": "eac119e569dbd7eded515bd8a156854ff096830eafa79fe499ea8578445320fe",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 606,
+      "total_env_constants": 64,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 33,
+      "compiler_helper_count": 15,
+      "authored_theorems": {
+        "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove_strict": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_pos_iff_viable": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_zero_iff_not_viable": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix_eq_of_agree": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState._sizeOf_1": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState._sizeOf_inst": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.casesOn": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.chanA": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.chanB": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.floor": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.mk._flat_ctor": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.mk.noConfusion": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.noConfusion": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.proxy": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.recOn": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.reserve": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareVetoLaw": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.InducedDynOrder": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.VetoGuardedOrder": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.additiveScore": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.bareViable": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.foreverViableBare": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.goodBareTrace": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.instDecidableEqBareState": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.instDecidableEqBareState.decEq": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.instReprBareState": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.instReprBareState.repr": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.ruinSample": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.safeSample": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.survWeight": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._f": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._sunfold": [],
+        "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove_strict",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_pos_iff_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight_zero_iff_not_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.chanA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.chanB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.proxy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.BareVetoLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.InducedDynOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.VetoGuardedOrder",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.additiveScore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.bareViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.foreverViableBare",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.goodBareTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.instDecidableEqBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.instDecidableEqBareState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.instReprBareState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.instReprBareState.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.paretoAbove",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.ruinSample",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.safeSample",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.survWeight",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.EmergentVetoGenesis.takePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.EmergentVetoGenesis.BareState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EndogenousOrderEscape.WallTrapEscapeDynamics",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean",
+      "sha256": "86a3da2b7180a6fe52ffe9210ca5894def75b3bd2bd02573ab689518bee25116",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 606,
+      "total_env_constants": 76,
+      "authored_theorem_count": 24,
+      "authored_def_and_type_count": 35,
+      "compiler_helper_count": 17,
+      "authored_theorems": {
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.c_le_surplus": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.full_beats_sustain": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.local_viable": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.sever_lt_sustain": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sever_le_sustain": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_lt_sub_of_cross": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix_eq_of_agree": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_eval_indep": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_prefix_undecided": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.EscapeDynamicsLaw": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams._sizeOf_1": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams._sizeOf_inst": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.bFull": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.bWithin": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.cSever": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.cSustain": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.casesOn": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.floor": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.initRes": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.localSurplus": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.mk._flat_ctor": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.mk.noConfusion": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.noConfusion": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.recOn": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.concreteEscapeModel": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.foreverCoupled": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.goodCoupledTrace": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes1": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes2": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.keepResPipelined1": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.lateSeverTrace": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure._f": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockCoupled": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockSevered": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes1": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes2": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure._f": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure._f": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure._f": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._f": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._sunfold": [],
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.c_le_surplus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.full_beats_sustain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.local_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.sever_lt_sustain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sever_le_sustain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_lt_sub_of_cross",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_eval_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_prefix_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.EscapeDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.bFull",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.bWithin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.cSever",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.cSustain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.initRes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.localSurplus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.concreteEscapeModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.foreverCoupled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.goodCoupledTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.keepResPipelined1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.lateSeverTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockCoupled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.postShockSevered",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.severRes2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_add_cancel_pure._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_self_pure._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.sub_le_sub_left_pure._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.WallTrapEscapeDynamics.takePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "EndogenousOrderEscape.UnifiedGenesisBridge",
+      "file": "endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean",
+      "sha256": "9c2164145fbd68b30bd191faa841c9b446a90728f740e2af4cc89a9a2b8e447d",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.WallTrapEscapeDynamics",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 608,
+      "total_env_constants": 5,
+      "authored_theorem_count": 3,
+      "authored_def_and_type_count": 2,
+      "compiler_helper_count": 0,
+      "authored_theorems": {
+        "EndogenousOrderEscape.UnifiedGenesisBridge.coupled_shock_and_multiplicative_ruin_selects_wide_veto_order": [],
+        "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_inhabited": [],
+        "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_not_entails_unrestricted": []
+      },
+      "authored_defs": {
+        "EndogenousOrderEscape.UnifiedGenesisBridge.UnifiedGenesisLaw": [],
+        "EndogenousOrderEscape.UnifiedGenesisBridge.postShockState": []
+      },
+      "declarations": [
+        {
+          "name": "EndogenousOrderEscape.UnifiedGenesisBridge.coupled_shock_and_multiplicative_ruin_selects_wide_veto_order",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.UnifiedGenesisBridge.unified_genesis_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.UnifiedGenesisBridge.UnifiedGenesisLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "EndogenousOrderEscape.UnifiedGenesisBridge.postShockState",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "EndogenousOrderEscape",
+      "file": "endogenous-order-escape/EndogenousOrderEscape.lean",
+      "sha256": "59504deaf5a4578a9792a6a26e1460c1ef67a59c3654014fcfb2f0db958a7b85",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
+      "header_imports": [
+        "EndogenousOrderEscape.EmergentVetoGenesis",
+        "EndogenousOrderEscape.UnifiedGenesisBridge",
+        "EndogenousOrderEscape.WallTrapEscapeDynamics",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 43,
+  "total_authored_declarations": 113
+}

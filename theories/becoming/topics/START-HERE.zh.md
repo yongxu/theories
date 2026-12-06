@@ -36,4 +36,4 @@
 
 ## 5. 下一步
 
-[形式数学核（15–20 分钟主干）](../KERNEL.zh.md) · [内核模块总索引](../results/KERNEL-INDEX.md) · [对齐护轨基础](../ALIGNMENT-FOUNDATION.zh.md) · [八字动力学矩阵与四律（4×2）](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。
+[经纬活镜总览（四柱主干 + 情境工具箱）](../LIVING-LENSES.zh.md) · [形式数学核（15–20 分钟主干）](../KERNEL.zh.md) · [内核模块总索引](../results/KERNEL-INDEX.md) · [对齐护轨基础](../ALIGNMENT-FOUNDATION.zh.md) · [八字动力学矩阵与四律（4×2）](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。

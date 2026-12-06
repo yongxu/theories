@@ -11,10 +11,11 @@
 ## 当下重心
 
 已走过早期的横向摸索，眼下只抓四件事：
-1. **做减法、向深处统一**：用更少、更本质的母结构吸收旧结果，不堆平行分支。
+1. **做减法、向深处统一**：用更少、更本质的母结构吸收旧结果，不堆平行分支（经轴收束为 **一动 → 四柱：观与盲 · 存与耗 · 合与阻 · 展与开**，纬轴收束为 **开放情境活棱镜**，见 [`LIVING-LENSES.zh.md`](../theories/becoming/LIVING-LENSES.zh.md)）。
 2. **推至完整边界**：不满足于泛泛的免责声明，把能证的与不能证的都刻到真极限。
 3. **直面真实系统**：在真实模型、闭环与语言情境里检验，留存所有败绩（[`TESTS.md`](../TESTS.md)）。
 4. **收口地图，保持敞开**：补齐缺口，但不被已有地图束缚下一步走向。
+5. **反膨胀三问准入与零重造原语纪律**：新建模块前须明确答出*(a) 削尖四柱之一*、*(b) 带来不可约载体与真实辨认眼*、或*(c) 以非自造真实反例推翻既有前提*（三者皆非则直接向下拉回 [`Becoming.Kernel.*`](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) 或并入既有活棱镜）；严禁在扩展域重造 `FiberSplit` / `ParamIndep` / `FinitePrefix`（受 `test_living_lenses.py` 棘轮门控）。
 
 实时进展、计数与具体路线见 [看板](BECOMING-WORKBOARD.md)、[`FRONTIER-PLAN.md`](FRONTIER-PLAN.md) 与 [`README.zh.md`](../README.zh.md)。
 

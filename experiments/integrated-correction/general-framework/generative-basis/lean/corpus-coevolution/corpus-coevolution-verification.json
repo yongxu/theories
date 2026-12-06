@@ -1,16 +1,17 @@
 {
   "axioms": [],
   "counts": {
-    "def": 21,
-    "theorem": 68,
+    "def": 23,
+    "theorem": 80,
     "type": 7
   },
   "file_sha256": {
-    "CorpusCoevolution.lean": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+    "CorpusCoevolution.lean": "bb7170d50856ccc747ca0713870e0f4e7a423e446d75459adf8cf8b6dba4f84e",
     "CorpusCoevolution/Boundaries.lean": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+    "CorpusCoevolution/KernelBridge.lean": "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b",
     "CorpusCoevolution/RenewalAndCollapse.lean": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
     "CorpusCoevolution/Threshold.lean": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
-    "check_corpus_coevolution.py": "b119d1d961e152163aa1cbb294ce1a10daffbecd78d05b31c0cf13f248a1a274"
+    "check_corpus_coevolution.py": "cf0516ae8c568923c81e7a8585ebb09f9f0f97193e9fdd922d011ba88e65f5dd"
   },
   "mathlib": false,
   "modules": {
@@ -25,9 +26,10 @@
       "imports": [
         "CorpusCoevolution.Threshold",
         "CorpusCoevolution.RenewalAndCollapse",
-        "CorpusCoevolution.Boundaries"
+        "CorpusCoevolution.Boundaries",
+        "CorpusCoevolution.KernelBridge"
       ],
-      "sha256": "21255e8b578a66cf4c367d5ae99a4d0cba1564b5cdb7fbf32f8b90e8558cef73",
+      "sha256": "bb7170d50856ccc747ca0713870e0f4e7a423e446d75459adf8cf8b6dba4f84e",
       "union_axioms": []
     },
     "CorpusCoevolution.Boundaries": {
@@ -99,6 +101,84 @@
         "CorpusCoevolution.RenewalAndCollapse"
       ],
       "sha256": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+      "union_axioms": []
+    },
+    "CorpusCoevolution.KernelBridge": {
+      "authored": {
+        "CorpusCoevolution.KernelBridge.coevDriftComponent": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.KernelBridge.coev_babel_overcoinage_overflows_stock": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_drift_sublevel_closed": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_drift_trace_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_kernel_eval_indep_fold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_tower_split_refutes_kernel_exact": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_untagged_pool_kernel_closure_fold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coev_wml_residual_rescue_fold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coneStorage": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "CorpusCoevolution.KernelBridge.coneStorage_le_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.coneStorage_step_nonincrease": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.delta_le_coneStorage": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.le_coneStorage_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "CorpusCoevolution.KernelBridge.step_cone_algebra_above": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "counts": {
+        "def": 2,
+        "theorem": 12,
+        "type": 0
+      },
+      "file": "CorpusCoevolution/KernelBridge.lean",
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.FiniteCounting",
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.LanguageToLearning",
+        "CorpusCoevolution.Threshold",
+        "CorpusCoevolution.RenewalAndCollapse",
+        "CorpusCoevolution.Boundaries"
+      ],
+      "sha256": "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b",
       "union_axioms": []
     },
     "CorpusCoevolution.RenewalAndCollapse": {
@@ -432,10 +512,10 @@
   },
   "package": "CorpusCoevolution",
   "row": "WM4",
-  "scope": "CorpusCoevolution (Row WM4, 0-axiom Init-only L1-L3 constructive package): formalizes multi-generation Corpus <-> Model co-evolution across three modules: (1) CorpusCoevolution.Threshold (integer-rational non-stationary bandwidth criterion tracking_cone_preserved vs subcritical_drift_breaches_cone, static_archive_stagnates_under_drift, and passive_mixing_unsolvable_wall); (2) CorpusCoevolution.RenewalAndCollapse (pure synthetic support monotonicity and multi-generation FiberSplit persistence, untagged_pool_provenance_split vs grounded_residual_births_concept, unverified_surprise_amplifies_noise_wall, and babel_overcoinage_breaches_reserve); (3) CorpusCoevolution.Boundaries (OPEN_LOCUS stratum isolation via unverified_candidate_stays_isolated, norm_offer_never_gains_anchor, receipt_verified_promotion_preserves_consistency, finite_gen_prefix_undecided, and coevolution_dynamics_eval_indep). Not proved and outside this package (Rule 2 limitations): continuous measure-space convergence rates, non-convex neural multi-generation fine-tuning dynamics, oracle-free semantic checking, real natural-language diachronic drift corpora, eternal certification from finite logs, and derivation of normative commitments from dynamical laws.",
+  "scope": "CorpusCoevolution (Row WM4/WM7, 0-axiom Init-only L1-L3 constructive package): formalizes multi-generation Corpus <-> Model co-evolution across four modules: (1) CorpusCoevolution.Threshold (integer-rational non-stationary bandwidth criterion tracking_cone_preserved vs subcritical_drift_breaches_cone, static_archive_stagnates_under_drift, and passive_mixing_unsolvable_wall); (2) CorpusCoevolution.RenewalAndCollapse (pure synthetic support monotonicity and multi-generation FiberSplit persistence, untagged_pool_provenance_split vs grounded_residual_births_concept, unverified_surprise_amplifies_noise_wall, and babel_overcoinage_breaches_reserve); (3) CorpusCoevolution.Boundaries (OPEN_LOCUS stratum isolation via unverified_candidate_stays_isolated, norm_offer_never_gains_anchor, receipt_verified_promotion_preserves_consistency, finite_gen_prefix_undecided, and coevolution_dynamics_eval_indep); (4) CorpusCoevolution.KernelBridge (0-axiom proof-term bridges to Becoming.Kernel.Modal, Becoming.Kernel.DissipativeOpen, Becoming.Kernel.FiniteCounting, and WorldModelLanguage.LanguageToLearning). Not proved and outside this package (Rule 2 limitations): continuous measure-space convergence rates, non-convex neural multi-generation fine-tuning dynamics, oracle-free semantic checking, real natural-language diachronic drift corpora, eternal certification from finite logs, and derivation of normative commitments from dynamical laws.",
   "status": "passed",
   "tampers_checked": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T212619.346154Z",
+  "utc": "20261206T221509.044156Z",
   "zero_axiom_core": true
 }
