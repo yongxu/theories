@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 137,
+  "manifest_total_modules": 138,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 121,
+    "living-lens": 122,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 54,
+  "zero_fan_in_total": 55,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -532,14 +532,14 @@
       "id": "L-computation-complexity",
       "en": "Computation, Circuits & Combinatorial Barriers",
       "zh": "计算、电路与组合复杂度壁垒",
-      "module_count": 17,
-      "zero_axiom_count": 1,
+      "module_count": 18,
+      "zero_axiom_count": 2,
       "mathlib_count": 16,
       "verified_pillar_coverage": {
-        "P1": 14,
+        "P1": 15,
         "P2": 14,
         "P3": 11,
-        "P4": 12
+        "P4": 13
       },
       "modules": [
         "CatClosure",
@@ -553,6 +553,7 @@
         "KolmogorovCodes",
         "KolmogorovHalting",
         "KolmogorovPairing",
+        "MetamathematicalMinimalBasis",
         "OverlapGapGluing",
         "PnPFrontierBridge",
         "ProbabilityClosure",
@@ -4065,6 +4066,26 @@
       "transitive_pillars": [
         "P1",
         "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "MetamathematicalMinimalBasis",
+      "source": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P4"
       ],
       "periphery_deps": []
     }

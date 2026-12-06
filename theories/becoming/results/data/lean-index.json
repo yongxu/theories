@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3125,
-    "distinct_byte_contents": 2745,
+    "lean_paths": 3129,
+    "distinct_byte_contents": 2749,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1931
+      "working-source": 1935
     },
-    "working_named_theorem_lemma_occurrences": 54645,
-    "working_explicit_named_declaration_occurrences": 85082,
+    "working_named_theorem_lemma_occurrences": 54761,
+    "working_explicit_named_declaration_occurrences": 85305,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 653,
+      "becoming-periphery": 657,
       "becoming-ring": 19,
       "concern": 15,
       "core": 186,
@@ -24618,6 +24618,42 @@
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md",
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
+      "sha256": "421a5c08d326777dc0fc0fcd4080b2300121bc4c4efee57be4b92fcc8fa09eb2",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean",
+      "sha256": "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/KernelMinimalIndependence.lean",
+      "sha256": "248c1ab1dd7639c5b26b309074229b248844ec4a9f666e30fb73e4632eb62022",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean",
+      "sha256": "bead3dd6d52b5ab390abf2e5dcf3e9119e2356f4d036a123825d42710d38163d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -151512,6 +151548,439 @@
       },
       "print_axioms_commands": 0
     },
+    "248c1ab1dd7639c5b26b309074229b248844ec4a9f666e30fb73e4632eb62022": {
+      "byte_size": 24238,
+      "line_count": 569,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "xorBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "oddOverCount",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.oddOverCount",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "cyclePolarity",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.cyclePolarity",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "CycleConsistent",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.CycleConsistent",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_self",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_self",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_false",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_false",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_telescope",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_telescope",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_cross",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_cross",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_returns",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_returns",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "xorBool_eq_of_false",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.xorBool_eq_of_false",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOverCount_congr",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.oddOverCount_congr",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "oddOverCount_telescope",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.oddOverCount_telescope",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "walkCycle",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.walkCycle",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCycle_meets_prefix",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.walkCycle_meets_prefix",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "walkCycle_meets_close",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.walkCycle_meets_close",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "cycle_gluing_iff_even",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.cycle_gluing_iff_even",
+          "line": 156
+        },
+        {
+          "kind": "structure",
+          "name": "KernelPillarModel",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.KernelPillarModel",
+          "line": 173
+        },
+        {
+          "kind": "def",
+          "name": "PillarModalClosure",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarModalClosure",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "PillarDissipativeBalance",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarDissipativeBalance",
+          "line": 206
+        },
+        {
+          "kind": "def",
+          "name": "PillarTurnaroundDeadline",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarTurnaroundDeadline",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "PillarGluingConsistency",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarGluingConsistency",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "PillarOpenDiagonal",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarOpenDiagonal",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "PillarFinitePrefixNonCert",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarFinitePrefixNonCert",
+          "line": 223
+        },
+        {
+          "kind": "def",
+          "name": "PillarEvaluativeIndep",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.PillarEvaluativeIndep",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "pillar4_iff_even_cycle",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.pillar4_iff_even_cycle",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "pillar5_never_returns",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.pillar5_never_returns",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "pillar6_refutes_sound_monitor",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.pillar6_refutes_sound_monitor",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "pillar7_cannot_entail_normative",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.pillar7_cannot_entail_normative",
+          "line": 264
+        },
+        {
+          "kind": "structure",
+          "name": "AllSevenPillarsHold",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.AllSevenPillarsHold",
+          "line": 271
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP1",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP1",
+          "line": 281
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP2",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP2",
+          "line": 291
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP3",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP3",
+          "line": 301
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP4",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP4",
+          "line": 311
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP5",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP5",
+          "line": 321
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP6",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP6",
+          "line": 331
+        },
+        {
+          "kind": "structure",
+          "name": "MissingOnlyP7",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.MissingOnlyP7",
+          "line": 341
+        },
+        {
+          "kind": "def",
+          "name": "model_all_holds",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P1",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P1",
+          "line": 384
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P2",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P2",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P3",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P3",
+          "line": 392
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P4",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P4",
+          "line": 396
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P5",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P5",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P6",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P6",
+          "line": 404
+        },
+        {
+          "kind": "def",
+          "name": "model_missing_P7",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P7",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p1",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p1",
+          "line": 413
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p2",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p2",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p3",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p3",
+          "line": 419
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p4",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p4",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p5",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p5",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p6",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p6",
+          "line": 431
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_p7",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_p7",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "model_all_holds_satisfies_all",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_all_holds_satisfies_all",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P1_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P1_refutes",
+          "line": 451
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P2_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P2_refutes",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P3_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P3_refutes",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P4_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P4_refutes",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P5_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P5_refutes",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P6_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P6_refutes",
+          "line": 470
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P7_refutes",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P7_refutes",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P1_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P1_witness",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P2_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P2_witness",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P3_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P3_witness",
+          "line": 496
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P4_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P4_witness",
+          "line": 505
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P5_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P5_witness",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P6_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P6_witness",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "model_missing_P7_witness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.model_missing_P7_witness",
+          "line": 532
+        },
+        {
+          "kind": "structure",
+          "name": "StrictSevenPillarIndependence",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.StrictSevenPillarIndependence",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "kernel_seven_pillars_strictly_independent",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.KernelMinimalIndependence.kernel_seven_pillars_strictly_independent",
+          "line": 558
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "structure": 10,
+        "theorem": 38
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "249820368d060ca93f9b1499eb39131caea8e2148fff2f35ff832bfcd0fe62e6": {
       "byte_size": 12895,
       "line_count": 252,
@@ -235524,6 +235993,88 @@
       "declaration_counts": {
         "def": 8,
         "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "421a5c08d326777dc0fc0fcd4080b2300121bc4c4efee57be4b92fcc8fa09eb2": {
+      "byte_size": 11881,
+      "line_count": 195,
+      "imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall",
+        "MetamathematicalMinimalBasis.KernelMinimalIndependence",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration",
+        "MetamathematicalMinimalBasis.RelationalExpressibilityLimits"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MetamathematicalBasisMasterWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "metamathematical_basis_master_synthesis",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.metamathematical_basis_master_synthesis",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "reservePrefixAgree",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.reservePrefixAgree",
+          "line": 98
+        },
+        {
+          "kind": "structure",
+          "name": "ModelWorldBoundaryWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "metamathematical_basis_model_world_boundary",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.metamathematical_basis_model_world_boundary",
+          "line": 127
+        },
+        {
+          "kind": "structure",
+          "name": "EvaluativeBoundaryWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "metamathematical_basis_evaluative_boundary",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.metamathematical_basis_evaluative_boundary",
+          "line": 157
+        },
+        {
+          "kind": "structure",
+          "name": "CrossLayerBridgeWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.CrossLayerBridgeWitness",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "metamathematical_basis_cross_layer_bridge",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.metamathematical_basis_cross_layer_bridge",
+          "line": 184
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "structure": 4,
+        "theorem": 4
       },
       "textual_markers": {
         "sorry": [],
@@ -566582,6 +567133,322 @@
       },
       "print_axioms_commands": 0
     },
+    "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751": {
+      "byte_size": 24054,
+      "line_count": 486,
+      "imports": [
+        "Init"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "leBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "leBool_true_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_true_iff",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "leBool_false_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_false_iff",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_or_gt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.nat_le_or_gt",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_or_true",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_or_true",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_not_true_eq_false",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_true_eq_false",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_not_false_eq_true",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_false_eq_true",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_not_of_true",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_of_true",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_not_of_false",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_of_false",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "LPO",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.LPO",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "WLPO",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.WLPO",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "lpo_implies_wlpo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.lpo_implies_wlpo",
+          "line": 112
+        },
+        {
+          "kind": "structure",
+          "name": "ReserveRun",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ReserveRun",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "ViableAt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ViableAt",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "BreachedAt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.BreachedAt",
+          "line": 130
+        },
+        {
+          "kind": "def",
+          "name": "EternallyViable",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EternallyViable",
+          "line": 134
+        },
+        {
+          "kind": "def",
+          "name": "EventuallyBreaches",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EventuallyBreaches",
+          "line": 138
+        },
+        {
+          "kind": "def",
+          "name": "ViableUpTo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ViableUpTo",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "BreachedUpTo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.BreachedUpTo",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "MonotoneNonIncreasing",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneNonIncreasing",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "breachStepBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "breachStepBool_true_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool_true_iff",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "breachStepBool_false_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool_false_iff",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "latchTrue",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "latchTrue_monotone",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_monotone",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "latchTrue_witness_of_true",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_witness_of_true",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "latchTrue_of_true",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_of_true",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "latchTrue_false_all_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_false_all_iff",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "monotoneRunOf",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "monotoneRunOf_monotone",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_monotone",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "monotoneRunOf_eternal_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_eternal_iff",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "monotoneRunOf_breach_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_breach_iff",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "EternalViabilityDichotomy",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EternalViabilityDichotomy",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "MonotoneFloorBreachDichotomy",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneFloorBreachDichotomy",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "NonEternalRefutationDichotomy",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.NonEternalRefutationDichotomy",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "MonotoneNonEternalRefutationDichotomy",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneNonEternalRefutationDichotomy",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "eternal_viability_dichotomy_iff_lpo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.eternal_viability_dichotomy_iff_lpo",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_floor_breach_dichotomy_iff_lpo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_floor_breach_dichotomy_iff_lpo",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "non_eternal_refutation_dichotomy_iff_wlpo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.non_eternal_refutation_dichotomy_iff_wlpo",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "monotone_non_eternal_refutation_dichotomy_iff_wlpo",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_non_eternal_refutation_dichotomy_iff_wlpo",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "viableUpToBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "viableUpToBool_true_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_true_iff",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "viableUpToBool_false_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_false_iff",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "viableUpToBool_spec",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_spec",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_horizon_first_breach_decidable",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bounded_horizon_first_breach_decidable",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_horizon_viability_decidable_without_oracle",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bounded_horizon_viability_decidable_without_oracle",
+          "line": 417
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_prefix_cannot_certify_eternal_viability",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.finite_prefix_cannot_certify_eternal_viability",
+          "line": 426
+        },
+        {
+          "kind": "structure",
+          "name": "OraclePhaseBoundaryWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.OraclePhaseBoundaryWitness",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "oracle_phase_boundary_calibration",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.oracle_phase_boundary_calibration",
+          "line": 476
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "structure": 2,
+        "theorem": 29
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "ab8066cda7ecf574d3d31eb83eb8ebf0a003fca4b53ad03ea3ab26437b709689": {
       "byte_size": 12840,
       "line_count": 304,
@@ -632996,6 +633863,613 @@
       ],
       "declaration_counts": {
         "def": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "bead3dd6d52b5ab390abf2e5dcf3e9119e2356f4d036a123825d42710d38163d": {
+      "byte_size": 58988,
+      "line_count": 1159,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RelIso",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelIso",
+          "line": 65
+        },
+        {
+          "kind": "structure",
+          "name": "RelAuto",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "RelAuto.toIso",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto.toIso",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "RelAuto.symm",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelAuto.symm",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "OrbitAgree",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OrbitAgree",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "AutoInvariantPred",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AutoInvariantPred",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "AutoInvariantReading",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AutoInvariantReading",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "RelIsoRespects",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelIsoRespects",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_orbitAgree_iff_autoInvariantPred",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.closed_orbitAgree_iff_autoInvariantPred",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "relIso_respects_autoInvariant",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relIso_respects_autoInvariant",
+          "line": 134
+        },
+        {
+          "kind": "structure",
+          "name": "OrbitInseparability",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OrbitInseparability",
+          "line": 142
+        },
+        {
+          "kind": "theorem",
+          "name": "automorphism_invariant_pred_cannot_separate_orbit",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.automorphism_invariant_pred_cannot_separate_orbit",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "autoInvariant_summary_cannot_decode_orbit_split",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.autoInvariant_summary_cannot_decode_orbit_split",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "twoSiteRel",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteRel",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "twoSiteRel_not_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteRel_not_iff",
+          "line": 184
+        },
+        {
+          "kind": "def",
+          "name": "twoSiteSwap",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteSwap",
+          "line": 191
+        },
+        {
+          "kind": "def",
+          "name": "twoSiteHiddenCount",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteHiddenCount",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "twoSiteHiddenCountSwapped",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.twoSiteHiddenCountSwapped",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "relIso_reading_cannot_recover_orbit_split",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relIso_reading_cannot_recover_orbit_split",
+          "line": 214
+        },
+        {
+          "kind": "structure",
+          "name": "UncoupledQuantityUnreadableWitness",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.UncoupledQuantityUnreadableWitness",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "uncoupled_quantity_unreadable_from_relations",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.uncoupled_quantity_unreadable_from_relations",
+          "line": 241
+        },
+        {
+          "kind": "structure",
+          "name": "LawvereTarskiObstruction",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.LawvereTarskiObstruction",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "lawvere_diagonal_no_surjective_truth_pred",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.lawvere_diagonal_no_surjective_truth_pred",
+          "line": 275
+        },
+        {
+          "kind": "structure",
+          "name": "OpenSyntaxUnfoldingObstruction",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.OpenSyntaxUnfoldingObstruction",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_relational_syntax_undefinability",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fixed_relational_syntax_undefinability",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "propUnfolding",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_bool_eq_true_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.neg_bool_eq_true_iff",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "propUnfolding_unfolds",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding_unfolds",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "propUnfolding_obstruction",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.propUnfolding_obstruction",
+          "line": 352
+        },
+        {
+          "kind": "inductive",
+          "name": "RelFormula",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula",
+          "line": 359
+        },
+        {
+          "kind": "def",
+          "name": "extendEnv",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.extendEnv",
+          "line": 370
+        },
+        {
+          "kind": "def",
+          "name": "RelFormula.eval",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula.eval",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "RelFormula.freeVarsLt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.RelFormula.freeVarsLt",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "relFormula_eval_congr_lt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relFormula_eval_congr_lt",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "relFormula_auto_invariant",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.relFormula_auto_invariant",
+          "line": 441
+        },
+        {
+          "kind": "def",
+          "name": "pairEnv",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pairEnv",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "swap_automorphism_forbids_pair_formula_separation",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.swap_automorphism_forbids_pair_formula_separation",
+          "line": 511
+        },
+        {
+          "kind": "structure",
+          "name": "TwoNodeSymmObstruction",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.TwoNodeSymmObstruction",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "symmetric_two_node_cannot_interpret_ordered_pair",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.symmetric_two_node_cannot_interpret_ordered_pair",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "natEqb",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb",
+          "line": 568
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_refl",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_refl",
+          "line": 575
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_eq",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_eq",
+          "line": 580
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.natEqb_iff",
+          "line": 587
+        },
+        {
+          "kind": "def",
+          "name": "pow2",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pow2",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "pow2_pos",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.pow2_pos",
+          "line": 596
+        },
+        {
+          "kind": "def",
+          "name": "finList",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finList",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_list_map",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_list_map",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_append_left",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_append_left",
+          "line": 615
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_append_right",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_append_right",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_finList",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_finList",
+          "line": 625
+        },
+        {
+          "kind": "def",
+          "name": "isOddNat",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat",
+          "line": 632
+        },
+        {
+          "kind": "def",
+          "name": "halfNat",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat",
+          "line": 638
+        },
+        {
+          "kind": "def",
+          "name": "bitAt",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bitAt",
+          "line": 644
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_succ",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.two_mul_succ",
+          "line": 649
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat_two_mul",
+          "line": 658
+        },
+        {
+          "kind": "theorem",
+          "name": "isOddNat_one_add_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isOddNat_one_add_two_mul",
+          "line": 664
+        },
+        {
+          "kind": "theorem",
+          "name": "halfNat_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat_two_mul",
+          "line": 672
+        },
+        {
+          "kind": "theorem",
+          "name": "halfNat_one_add_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.halfNat_one_add_two_mul",
+          "line": 678
+        },
+        {
+          "kind": "def",
+          "name": "maskOf",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.maskOf",
+          "line": 686
+        },
+        {
+          "kind": "theorem",
+          "name": "one_add_two_mul_lt_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.one_add_two_mul_lt_two_mul",
+          "line": 692
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_add_two_mul_lt_two_mul",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.zero_add_two_mul_lt_two_mul",
+          "line": 702
+        },
+        {
+          "kind": "theorem",
+          "name": "maskOf_lt_pow2",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.maskOf_lt_pow2",
+          "line": 710
+        },
+        {
+          "kind": "theorem",
+          "name": "bitAt_maskOf",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bitAt_maskOf",
+          "line": 727
+        },
+        {
+          "kind": "inductive",
+          "name": "AnchorVertex",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchorVertex",
+          "line": 763
+        },
+        {
+          "kind": "def",
+          "name": "anchorOutFromAnchor",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromAnchor",
+          "line": 772
+        },
+        {
+          "kind": "def",
+          "name": "anchorOutFromPair",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPair",
+          "line": 781
+        },
+        {
+          "kind": "def",
+          "name": "anchorOutFromPairFst",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPairFst",
+          "line": 790
+        },
+        {
+          "kind": "def",
+          "name": "anchorOutFromPairSnd",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromPairSnd",
+          "line": 799
+        },
+        {
+          "kind": "def",
+          "name": "anchorOutFromComp",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorOutFromComp",
+          "line": 808
+        },
+        {
+          "kind": "def",
+          "name": "anchorEdgeBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorEdgeBool",
+          "line": 818
+        },
+        {
+          "kind": "def",
+          "name": "anchorEdge",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorEdge",
+          "line": 827
+        },
+        {
+          "kind": "def",
+          "name": "finPairs",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finPairs",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_flatMap",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_flatMap",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_finPairs",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_finPairs",
+          "line": 841
+        },
+        {
+          "kind": "def",
+          "name": "anchorVertices",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorVertices",
+          "line": 846
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_anchorVertices",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.mem_anchorVertices",
+          "line": 855
+        },
+        {
+          "kind": "structure",
+          "name": "FiniteRelGraph",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.FiniteRelGraph",
+          "line": 873
+        },
+        {
+          "kind": "def",
+          "name": "anchorGraph",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph",
+          "line": 882
+        },
+        {
+          "kind": "def",
+          "name": "fAnchor",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fAnchor",
+          "line": 891
+        },
+        {
+          "kind": "def",
+          "name": "fPairFst",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fPairFst",
+          "line": 897
+        },
+        {
+          "kind": "def",
+          "name": "fPairSnd",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fPairSnd",
+          "line": 907
+        },
+        {
+          "kind": "def",
+          "name": "fCompMem",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fCompMem",
+          "line": 916
+        },
+        {
+          "kind": "def",
+          "name": "isAnchorBool",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.isAnchorBool",
+          "line": 923
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorGraph_fAnchor_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fAnchor_iff",
+          "line": 932
+        },
+        {
+          "kind": "theorem",
+          "name": "fin_beq_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.fin_beq_iff",
+          "line": 942
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_eq_true_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.bool_and_eq_true_iff",
+          "line": 947
+        },
+        {
+          "kind": "def",
+          "name": "baseProj",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.baseProj",
+          "line": 954
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorVertex_base_inj",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorVertex_base_inj",
+          "line": 963
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorGraph_fPairFst_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fPairFst_iff",
+          "line": 968
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorGraph_fPairSnd_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fPairSnd_iff",
+          "line": 991
+        },
+        {
+          "kind": "theorem",
+          "name": "anchorGraph_fCompMem_iff",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_fCompMem_iff",
+          "line": 1014
+        },
+        {
+          "kind": "structure",
+          "name": "AnchoredFragmentSpec",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchoredFragmentSpec",
+          "line": 1032
+        },
+        {
+          "kind": "def",
+          "name": "anchorGraph_satisfies_spec",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchorGraph_satisfies_spec",
+          "line": 1053
+        },
+        {
+          "kind": "structure",
+          "name": "AnchoredFragmentConsequences",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.AnchoredFragmentConsequences",
+          "line": 1075
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_spec_consequences",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.anchored_spec_consequences",
+          "line": 1086
+        },
+        {
+          "kind": "structure",
+          "name": "FiniteRelFragmentCharacterization",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.FiniteRelFragmentCharacterization",
+          "line": 1127
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_rel_fragment_pairing_and_bounded_comprehension",
+          "qualified_name_hint": "MetamathematicalMinimalBasis.RelationalExpressibilityLimits.finite_rel_fragment_pairing_and_bounded_comprehension",
+          "line": 1150
+        }
+      ],
+      "declaration_counts": {
+        "def": 39,
+        "inductive": 2,
+        "structure": 11,
+        "theorem": 45
       },
       "textual_markers": {
         "sorry": [],

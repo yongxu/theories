@@ -449,6 +449,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "DualGluing",
             "ProbabilityClosure",
             "CatClosure",
+            "MetamathematicalMinimalBasis",
         ],
         "razor": {
             "native_predicament_en": "Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?",
