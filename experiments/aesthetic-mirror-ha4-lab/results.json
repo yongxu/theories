@@ -1,0 +1,276 @@
+{
+  "row": "HA4",
+  "lab": "aesthetic-mirror-ha4-lab",
+  "rule2_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "freeze_spec_sha256": "cdf2bcd6457aff6d31c6914f2d6190e2e38a1ec1702f8987e3b1a76b4032b11d",
+  "held_out_seeds": [
+    77101,
+    77180
+  ],
+  "criteria": {
+    "C1_null_type1_control": true,
+    "C2_aliasing_cliff_0.96_and_1.00": true,
+    "C3_ortho_plus_1_restores": true,
+    "C4_multicycle_conservation_and_disjoint_bound": true,
+    "C5_shared_theta_absorption": true,
+    "C6_viable_asym_iss_tube": true,
+    "C7_asym_failure_walls": true
+  },
+  "criteria_passed": 7,
+  "criteria_total": 7,
+  "all_criteria_pass": true,
+  "exp1_probe_aliasing": {
+    "null_benign": {
+      "n": 80,
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0458181295355271
+      ]
+    },
+    "alpha_0.00": {
+      "n": 80,
+      "silent_collapses": 0,
+      "silent_collapse_rate": 0.0,
+      "ci95_collapse": [
+        0.0,
+        0.0458181295355271
+      ],
+      "alarms": 80,
+      "alarm_rate": 1.0
+    },
+    "alpha_0.25": {
+      "n": 80,
+      "silent_collapses": 30,
+      "silent_collapse_rate": 0.375,
+      "ci95_collapse": [
+        0.27694178701531175,
+        0.48451274536857
+      ],
+      "alarms": 80,
+      "alarm_rate": 1.0
+    },
+    "alpha_0.50": {
+      "n": 80,
+      "silent_collapses": 80,
+      "silent_collapse_rate": 1.0,
+      "ci95_collapse": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarms": 80,
+      "alarm_rate": 1.0
+    },
+    "alpha_0.75": {
+      "n": 80,
+      "silent_collapses": 80,
+      "silent_collapse_rate": 1.0,
+      "ci95_collapse": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarms": 0,
+      "alarm_rate": 0.0
+    },
+    "alpha_0.90": {
+      "n": 80,
+      "silent_collapses": 80,
+      "silent_collapse_rate": 1.0,
+      "ci95_collapse": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarms": 0,
+      "alarm_rate": 0.0
+    },
+    "alpha_0.96": {
+      "n": 80,
+      "silent_collapses": 80,
+      "silent_collapse_rate": 1.0,
+      "ci95_collapse": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarms": 0,
+      "alarm_rate": 0.0
+    },
+    "alpha_1.00": {
+      "n": 80,
+      "silent_collapses": 80,
+      "silent_collapse_rate": 1.0,
+      "ci95_collapse": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "alarms": 0,
+      "alarm_rate": 0.0
+    },
+    "ortho_plus_1_over_0.96": {
+      "n": 80,
+      "silent_collapses": 0,
+      "silent_collapse_rate": 0.0,
+      "ci95_collapse": [
+        0.0,
+        0.0458181295355271
+      ],
+      "alarms": 80,
+      "wins_vs_0.96": 80,
+      "losses_vs_0.96": 0,
+      "p_value": 1.6543612251060553e-24
+    }
+  },
+  "exp2_multicycle_graph": {
+    "disjoint": {
+      "m2_k1": {
+        "n": 80,
+        "min_unmet": 1,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m2_k2": {
+        "n": 80,
+        "min_unmet": 2,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m2_k3": {
+        "n": 80,
+        "min_unmet": 3,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m2_k4": {
+        "n": 80,
+        "min_unmet": 4,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m2_k5": {
+        "n": 80,
+        "min_unmet": 5,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m3_k1": {
+        "n": 80,
+        "min_unmet": 1,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m3_k2": {
+        "n": 80,
+        "min_unmet": 2,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m3_k3": {
+        "n": 80,
+        "min_unmet": 3,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m3_k4": {
+        "n": 80,
+        "min_unmet": 4,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m3_k5": {
+        "n": 80,
+        "min_unmet": 5,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m5_k1": {
+        "n": 80,
+        "min_unmet": 1,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m5_k2": {
+        "n": 80,
+        "min_unmet": 2,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m5_k3": {
+        "n": 80,
+        "min_unmet": 3,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m5_k4": {
+        "n": 80,
+        "min_unmet": 4,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      },
+      "m5_k5": {
+        "n": 80,
+        "min_unmet": 5,
+        "conservation_ok": true,
+        "bound_holds_all": true
+      }
+    },
+    "total_gauge_shifts_checked": 120000,
+    "conservation_violations": 0,
+    "disjoint_bound_failures": 0,
+    "theta_absorption_count": 240,
+    "theta_total": 240
+  },
+  "exp3_asymmetric_iss": {
+    "viable_asym": {
+      "n": 80,
+      "bounded_count": 80,
+      "bounded_rate": 1.0,
+      "ci95_bounded": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "failed_wall_count": 0,
+      "failed_wall_rate": 0.0,
+      "max_storage_worst": 0.48609,
+      "max_track_err_worst": 0.673044
+    },
+    "runaway_asym": {
+      "n": 80,
+      "bounded_count": 0,
+      "bounded_rate": 0.0,
+      "ci95_bounded": [
+        0.0,
+        0.0458181295355271
+      ],
+      "failed_wall_count": 80,
+      "failed_wall_rate": 1.0,
+      "max_storage_worst": 1000000000000.0,
+      "max_track_err_worst": 1000000.0
+    },
+    "frozen_slow": {
+      "n": 80,
+      "bounded_count": 0,
+      "bounded_rate": 0.0,
+      "ci95_bounded": [
+        0.0,
+        0.0458181295355271
+      ],
+      "failed_wall_count": 80,
+      "failed_wall_rate": 1.0,
+      "max_storage_worst": 0.0,
+      "max_track_err_worst": 3.0
+    },
+    "shock_breach": {
+      "n": 80,
+      "bounded_count": 0,
+      "bounded_rate": 0.0,
+      "ci95_bounded": [
+        0.0,
+        0.0458181295355271
+      ],
+      "failed_wall_count": 80,
+      "failed_wall_rate": 1.0,
+      "max_storage_worst": 16.0,
+      "max_track_err_worst": 4.0
+    }
+  }
+}

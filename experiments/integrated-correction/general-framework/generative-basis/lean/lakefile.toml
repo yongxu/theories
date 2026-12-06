@@ -598,3 +598,8 @@ roots = ["FaultTolerantShallowQuantum"]
 name = "StructuralRecurrence"
 srcDir = "structural-recurrence"
 roots = ["StructuralRecurrence"]
+
+[[lean_lib]]
+name = "AestheticMirrorHA4"
+srcDir = "aesthetic-mirror-ha4"
+roots = ["AestheticMirrorHA4"]

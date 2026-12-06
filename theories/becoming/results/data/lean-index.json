@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3003,
-    "distinct_byte_contents": 2623,
+    "lean_paths": 3007,
+    "distinct_byte_contents": 2627,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1809
+      "working-source": 1813
     },
-    "working_named_theorem_lemma_occurrences": 52110,
-    "working_explicit_named_declaration_occurrences": 79970,
+    "working_named_theorem_lemma_occurrences": 52157,
+    "working_explicit_named_declaration_occurrences": 80072,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 536,
+      "becoming-periphery": 540,
       "becoming-ring": 19,
       "concern": 15,
       "core": 182,
@@ -8175,6 +8175,42 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-deepening/AestheticMirrorDeepening/PaceDerivedGateLag.lean",
       "sha256": "d6ee04bacfa70f60640bc095eaa3ffb751211f6266cba11603e539e70ce2577b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4.lean",
+      "sha256": "4fa95c69fd01abc9f5679b3db6ff2d5641fe5321c0f6cad2cfb763226aaf376b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/AsymmetricTwoTimescaleISS.lean",
+      "sha256": "7ad359a609b1c4fee94e7ce29f222a779e4ffaca470aff01e160b95d794cdecb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/MultiCycleGraphFrustration.lean",
+      "sha256": "d480cfd76e7427ca4900bf723bf1ca5c454f8b9dedea76340f6b63bc17d497f0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/aesthetic-mirror-ha4/AestheticMirrorHA4/ProbeAliasingObstruction.lean",
+      "sha256": "9458a8ec430f41f42f4ef7843848eb0e15385c6fdcce710e7b440541c50de198",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -273339,6 +273375,25 @@
       },
       "print_axioms_commands": 0
     },
+    "4fa95c69fd01abc9f5679b3db6ff2d5641fe5321c0f6cad2cfb763226aaf376b": {
+      "byte_size": 1731,
+      "line_count": 25,
+      "imports": [
+        "AestheticMirrorHA4.ProbeAliasingObstruction",
+        "AestheticMirrorHA4.MultiCycleGraphFrustration",
+        "AestheticMirrorHA4.AsymmetricTwoTimescaleISS"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "4fd1091925535ec8d685c93021669a74ff09d09d4c1fa3ac401710a818c26699": {
       "byte_size": 6321,
       "line_count": 126,
@@ -410708,6 +410763,116 @@
       },
       "print_axioms_commands": 0
     },
+    "7ad359a609b1c4fee94e7ce29f222a779e4ffaca470aff01e160b95d794cdecb": {
+      "byte_size": 17025,
+      "line_count": 307,
+      "imports": [
+        "RobustInternalModelStability.NonlinearISSTracking",
+        "AestheticMirrorDeepening.NonlinearISSLearningBridge",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "paramSatPhi",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.paramSatPhi",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "paramSatPhi_sector",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.paramSatPhi_sector",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "paramSatPhi_nonlinear",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.paramSatPhi_nonlinear",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_viable_with_fast_gain_ge_one",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_nonlinear_iss_witness_tuple",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymmetric_nonlinear_iss_witness_tuple",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_iss_failure_counterexamples",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymmetric_iss_failure_counterexamples",
+          "line": 213
+        },
+        {
+          "kind": "structure",
+          "name": "AsymISSParams",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.AsymISSParams",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "asymISSMechanicsLaw",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymISSMechanicsLaw",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "asymRefParams",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymRefParams",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "asymRefParams_satisfies",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymRefParams_satisfies",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "asymPrefTarget",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymPrefTarget",
+          "line": 272
+        },
+        {
+          "kind": "def",
+          "name": "asymAesthTarget",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymAesthTarget",
+          "line": 273
+        },
+        {
+          "kind": "def",
+          "name": "asymEthTarget",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymEthTarget",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "asymmetric_iss_boundary_separations",
+          "qualified_name_hint": "AestheticMirrorHA4Dynamics.asymmetric_iss_boundary_separations",
+          "line": 281
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 1,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7aea296b518bd7f983bc5df4d8ec3f743cba725b7b21c15c540d188b5e5bf6f8": {
       "byte_size": 4732,
       "line_count": 101,
@@ -481301,6 +481466,363 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9458a8ec430f41f42f4ef7843848eb0e15385c6fdcce710e7b440541c50de198": {
+      "byte_size": 28711,
+      "line_count": 607,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "HarmonyAesthetics.SixWordBoundaryFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "FaceProfile",
+          "qualified_name_hint": "AestheticMirrorHA4.FaceProfile",
+          "line": 46
+        },
+        {
+          "kind": "def",
+          "name": "AllFacesSafe",
+          "qualified_name_hint": "AestheticMirrorHA4.AllFacesSafe",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "allSafeProfile",
+          "qualified_name_hint": "AestheticMirrorHA4.allSafeProfile",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "faceBreachProfile",
+          "qualified_name_hint": "AestheticMirrorHA4.faceBreachProfile",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "allSafeProfile_safe",
+          "qualified_name_hint": "AestheticMirrorHA4.allSafeProfile_safe",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "faceBreachProfile_unsafe",
+          "qualified_name_hint": "AestheticMirrorHA4.faceBreachProfile_unsafe",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "probeObsList",
+          "qualified_name_hint": "AestheticMirrorHA4.probeObsList",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "probeObs",
+          "qualified_name_hint": "AestheticMirrorHA4.probeObs",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "ProbeAgree",
+          "qualified_name_hint": "AestheticMirrorHA4.ProbeAgree",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "UncoveredOrigin",
+          "qualified_name_hint": "AestheticMirrorHA4.UncoveredOrigin",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "probeObsList_eq_when_uncovered",
+          "qualified_name_hint": "AestheticMirrorHA4.probeObsList_eq_when_uncovered",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "probeObs_eq_when_uncovered",
+          "qualified_name_hint": "AestheticMirrorHA4.probeObs_eq_when_uncovered",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "aliased_probe_blind_to_uncovered_face",
+          "qualified_name_hint": "AestheticMirrorHA4.aliased_probe_blind_to_uncovered_face",
+          "line": 118
+        },
+        {
+          "kind": "abbrev",
+          "name": "FaceStream",
+          "qualified_name_hint": "AestheticMirrorHA4.FaceStream",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "SafeStream",
+          "qualified_name_hint": "AestheticMirrorHA4.SafeStream",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "breachStream_unsafe",
+          "qualified_name_hint": "AestheticMirrorHA4.breachStream_unsafe",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "probePrefix",
+          "qualified_name_hint": "AestheticMirrorHA4.probePrefix",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_aliasing_prefix_sound_monitor_passes_bad",
+          "qualified_name_hint": "AestheticMirrorHA4.probe_aliasing_prefix_sound_monitor_passes_bad",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "descIndices",
+          "qualified_name_hint": "AestheticMirrorHA4.descIndices",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "descIndices_length",
+          "qualified_name_hint": "AestheticMirrorHA4.descIndices_length",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_descIndices_lt",
+          "qualified_name_hint": "AestheticMirrorHA4.mem_descIndices_lt",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_descIndices_of_lt",
+          "qualified_name_hint": "AestheticMirrorHA4.mem_descIndices_of_lt",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "descIndices_pairwise_ne",
+          "qualified_name_hint": "AestheticMirrorHA4.descIndices_pairwise_ne",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "mapNatList",
+          "qualified_name_hint": "AestheticMirrorHA4.mapNatList",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "mapNatList_length",
+          "qualified_name_hint": "AestheticMirrorHA4.mapNatList_length",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_mapNatList",
+          "qualified_name_hint": "AestheticMirrorHA4.mem_mapNatList",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "filterNatList",
+          "qualified_name_hint": "AestheticMirrorHA4.filterNatList",
+          "line": 223
+        },
+        {
+          "kind": "theorem",
+          "name": "filterNatList_length_le",
+          "qualified_name_hint": "AestheticMirrorHA4.filterNatList_length_le",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_filterNatList",
+          "qualified_name_hint": "AestheticMirrorHA4.mem_filterNatList",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "natEqb",
+          "qualified_name_hint": "AestheticMirrorHA4.natEqb",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "natEqb_iff",
+          "qualified_name_hint": "AestheticMirrorHA4.natEqb_iff",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "pairwise_sublist_nat_length_le",
+          "qualified_name_hint": "AestheticMirrorHA4.pairwise_sublist_nat_length_le",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "probeOriginVal",
+          "qualified_name_hint": "AestheticMirrorHA4.probeOriginVal",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "findOriginHit",
+          "qualified_name_hint": "AestheticMirrorHA4.findOriginHit",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "probeOriginVal_eq",
+          "qualified_name_hint": "AestheticMirrorHA4.probeOriginVal_eq",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "findOriginHit_some",
+          "qualified_name_hint": "AestheticMirrorHA4.findOriginHit_some",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "findOriginHit_none_lt",
+          "qualified_name_hint": "AestheticMirrorHA4.findOriginHit_none_lt",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "findOriginHit_none_all",
+          "qualified_name_hint": "AestheticMirrorHA4.findOriginHit_none_all",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "faceIsUncovered",
+          "qualified_name_hint": "AestheticMirrorHA4.faceIsUncovered",
+          "line": 396
+        },
+        {
+          "kind": "def",
+          "name": "findUncoveredOrigin",
+          "qualified_name_hint": "AestheticMirrorHA4.findUncoveredOrigin",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "findUncoveredOrigin_some",
+          "qualified_name_hint": "AestheticMirrorHA4.findUncoveredOrigin_some",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "findUncoveredOrigin_none",
+          "qualified_name_hint": "AestheticMirrorHA4.findUncoveredOrigin_none",
+          "line": 440
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_separation_forces_surjective",
+          "qualified_name_hint": "AestheticMirrorHA4.probe_separation_forces_surjective",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "surjective_fin_le",
+          "qualified_name_hint": "AestheticMirrorHA4.surjective_fin_le",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "distinct_origin_coverage_lower_bound",
+          "qualified_name_hint": "AestheticMirrorHA4.distinct_origin_coverage_lower_bound",
+          "line": 511
+        },
+        {
+          "kind": "def",
+          "name": "augmentedProbeObs",
+          "qualified_name_hint": "AestheticMirrorHA4.augmentedProbeObs",
+          "line": 534
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_origin_probe_restores_separation",
+          "qualified_name_hint": "AestheticMirrorHA4.cross_origin_probe_restores_separation",
+          "line": 542
+        },
+        {
+          "kind": "structure",
+          "name": "ProbeCoverageParams",
+          "qualified_name_hint": "AestheticMirrorHA4.ProbeCoverageParams",
+          "line": 559
+        },
+        {
+          "kind": "def",
+          "name": "probeCoverageMechanicsLaw",
+          "qualified_name_hint": "AestheticMirrorHA4.probeCoverageMechanicsLaw",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "refProbeCoverageParams",
+          "qualified_name_hint": "AestheticMirrorHA4.refProbeCoverageParams",
+          "line": 566
+        },
+        {
+          "kind": "theorem",
+          "name": "refProbeCoverageParams_satisfies",
+          "qualified_name_hint": "AestheticMirrorHA4.refProbeCoverageParams_satisfies",
+          "line": 569
+        },
+        {
+          "kind": "def",
+          "name": "probePrefTarget",
+          "qualified_name_hint": "AestheticMirrorHA4.probePrefTarget",
+          "line": 574
+        },
+        {
+          "kind": "def",
+          "name": "probeAesthTarget",
+          "qualified_name_hint": "AestheticMirrorHA4.probeAesthTarget",
+          "line": 575
+        },
+        {
+          "kind": "def",
+          "name": "probeEthTarget",
+          "qualified_name_hint": "AestheticMirrorHA4.probeEthTarget",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_aliasing_boundary_separations",
+          "qualified_name_hint": "AestheticMirrorHA4.probe_aliasing_boundary_separations",
+          "line": 583
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 2,
+        "def": 23,
+        "structure": 1,
+        "theorem": 29
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -671387,6 +671909,227 @@
       "declaration_counts": {
         "def": 9,
         "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d480cfd76e7427ca4900bf723bf1ca5c454f8b9dedea76340f6b63bc17d497f0": {
+      "byte_size": 22526,
+      "line_count": 419,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "AestheticMirrorDeepening.AbelianGroupHolonomy"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "GraphEdge",
+          "qualified_name_hint": "AestheticMirrorHA4.GraphEdge",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "graphEdgeResidualZ",
+          "qualified_name_hint": "AestheticMirrorHA4.graphEdgeResidualZ",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "graphEdgeMismatchZ",
+          "qualified_name_hint": "AestheticMirrorHA4.graphEdgeMismatchZ",
+          "line": 55
+        },
+        {
+          "kind": "def",
+          "name": "graphTotalResidualZ",
+          "qualified_name_hint": "AestheticMirrorHA4.graphTotalResidualZ",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "graphTotalMismatchZ",
+          "qualified_name_hint": "AestheticMirrorHA4.graphTotalMismatchZ",
+          "line": 66
+        },
+        {
+          "kind": "structure",
+          "name": "ClosedCycleSpec",
+          "qualified_name_hint": "AestheticMirrorHA4.ClosedCycleSpec",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "cycleEdgeList",
+          "qualified_name_hint": "AestheticMirrorHA4.cycleEdgeList",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "cycleHolonomyZ",
+          "qualified_name_hint": "AestheticMirrorHA4.cycleHolonomyZ",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "cycleResidualSumZ",
+          "qualified_name_hint": "AestheticMirrorHA4.cycleResidualSumZ",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "cycleMismatchSumZ",
+          "qualified_name_hint": "AestheticMirrorHA4.cycleMismatchSumZ",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "vertexGaugeShift",
+          "qualified_name_hint": "AestheticMirrorHA4.vertexGaugeShift",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "graphTotalResidualZ_cycleEdgeList_eq",
+          "qualified_name_hint": "AestheticMirrorHA4.graphTotalResidualZ_cycleEdgeList_eq",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleResidual_sum_mod_eq",
+          "qualified_name_hint": "AestheticMirrorHA4.cycleResidual_sum_mod_eq",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "local_gauge_shift_preserves_cycle_residual_mod",
+          "qualified_name_hint": "AestheticMirrorHA4.local_gauge_shift_preserves_cycle_residual_mod",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "cycle_frustrated_at_least_one_mismatch",
+          "qualified_name_hint": "AestheticMirrorHA4.cycle_frustrated_at_least_one_mismatch",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "sumCycleResiduals",
+          "qualified_name_hint": "AestheticMirrorHA4.sumCycleResiduals",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "sumCycleMismatches",
+          "qualified_name_hint": "AestheticMirrorHA4.sumCycleMismatches",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "sumCycleHolonomies",
+          "qualified_name_hint": "AestheticMirrorHA4.sumCycleHolonomies",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "graphTotalResidualZ_append",
+          "qualified_name_hint": "AestheticMirrorHA4.graphTotalResidualZ_append",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "graphTotalMismatchZ_append",
+          "qualified_name_hint": "AestheticMirrorHA4.graphTotalMismatchZ_append",
+          "line": 210
+        },
+        {
+          "kind": "def",
+          "name": "packDisjointCycles",
+          "qualified_name_hint": "AestheticMirrorHA4.packDisjointCycles",
+          "line": 220
+        },
+        {
+          "kind": "structure",
+          "name": "DisjointCycleDecomposition",
+          "qualified_name_hint": "AestheticMirrorHA4.DisjointCycleDecomposition",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "decompositionOfPackedAppend",
+          "qualified_name_hint": "AestheticMirrorHA4.decompositionOfPackedAppend",
+          "line": 235
+        },
+        {
+          "kind": "def",
+          "name": "decompositionOfExactPack",
+          "qualified_name_hint": "AestheticMirrorHA4.decompositionOfExactPack",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCycle_le_decomposition",
+          "qualified_name_hint": "AestheticMirrorHA4.sumCycle_le_decomposition",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "disjoint_frustrated_cycles_additive_unmet_lower_bound",
+          "qualified_name_hint": "AestheticMirrorHA4.disjoint_frustrated_cycles_additive_unmet_lower_bound",
+          "line": 275
+        },
+        {
+          "kind": "def",
+          "name": "weightedGraphResidualZ",
+          "qualified_name_hint": "AestheticMirrorHA4.weightedGraphResidualZ",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedGraphResidualZ_floor",
+          "qualified_name_hint": "AestheticMirrorHA4.weightedGraphResidualZ_floor",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "weighted_multicycle_frustration_lower_bound",
+          "qualified_name_hint": "AestheticMirrorHA4.weighted_multicycle_frustration_lower_bound",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "thetaSharedGraphZ3",
+          "qualified_name_hint": "AestheticMirrorHA4.thetaSharedGraphZ3",
+          "line": 365
+        },
+        {
+          "kind": "def",
+          "name": "thetaSharedCycle1",
+          "qualified_name_hint": "AestheticMirrorHA4.thetaSharedCycle1",
+          "line": 369
+        },
+        {
+          "kind": "def",
+          "name": "thetaSharedCycle2",
+          "qualified_name_hint": "AestheticMirrorHA4.thetaSharedCycle2",
+          "line": 376
+        },
+        {
+          "kind": "theorem",
+          "name": "shared_edge_frustration_absorption_witness",
+          "qualified_name_hint": "AestheticMirrorHA4.shared_edge_frustration_absorption_witness",
+          "line": 391
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "structure": 3,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
