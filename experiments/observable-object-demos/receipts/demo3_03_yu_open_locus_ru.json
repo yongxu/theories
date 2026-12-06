@@ -1,0 +1,887 @@
+{
+  "base_obs_schema": "daoli-obs-v1",
+  "dcert_receipt": null,
+  "lean_anchors": [],
+  "obs_envelopes": [
+    {
+      "diagnostics": {
+        "normative_offer": false,
+        "step_index": 0,
+        "summary": "Step 0 (观): UNDECIDED",
+        "verb": "观",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "0/1",
+        "headroom": "1/1",
+        "mass_outside_floor": "0/1",
+        "reserve_after": "1/1",
+        "reserve_before": "1/1"
+      },
+      "lean_anchors": [],
+      "op14_payload": {
+        "claim_non_disturbance": false,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "observer",
+            "kind": "entity"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "0/1",
+              "reserve": "1/1"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "entity"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S1",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [],
+          "observed_locus": "observer",
+          "preconditions_hold": true,
+          "verb": "观"
+        },
+        "unmapped_slots": [
+          "如",
+          "定"
+        ]
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S1",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "observer",
+            "kind": "entity"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "0/1",
+              "reserve": "1/1"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "entity"
+          }
+        ],
+        "missing_observations": [
+          {
+            "kind": "unmapped_yet",
+            "slots": [
+              "如",
+              "定"
+            ]
+          }
+        ],
+        "state_id": "yu_s1",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "observer",
+                "system"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_0_观",
+            "support_delta": [],
+            "target_locus": "observer",
+            "verb": "观"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "1/1",
+            "channel": "reserve",
+            "depleted": false,
+            "flow_rate": "1/1",
+            "sink_locus": "system",
+            "source_locus": "source"
+          }
+        ]
+      },
+      "verdict": "UNDECIDED"
+    },
+    {
+      "diagnostics": {
+        "normative_offer": false,
+        "step_index": 1,
+        "summary": "Step 1 (未): UNDECIDED",
+        "verb": "未",
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX"
+      },
+      "exact_rat_metrics": {
+        "floor": "0/1",
+        "headroom": "1/1",
+        "mass_outside_floor": "0/1",
+        "reserve_after": "1/1",
+        "reserve_before": "1/1"
+      },
+      "lean_anchors": [],
+      "op14_payload": {
+        "claim_non_disturbance": false,
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "export_lean": false,
+        "lean_anchors": [],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "observer",
+            "kind": "entity"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "0/1",
+              "reserve": "1/1"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "entity"
+          }
+        ],
+        "schema_version": "cgg-wall3-v1",
+        "stratum": "S1",
+        "theorem_targets": [
+          "thm_unfolding_step",
+          "thm_uncoupled_invariance",
+          "thm_conditional_non_disturbance",
+          "thm_open_future_or_capture"
+        ],
+        "trajectory": {
+          "captured_basin": [],
+          "initial": "q0",
+          "nodes": [
+            "q0",
+            "q1"
+          ],
+          "transitions": [
+            [
+              "q0",
+              "q1"
+            ],
+            [
+              "q1",
+              "q0"
+            ]
+          ],
+          "viable_nodes": [
+            "q0",
+            "q1"
+          ]
+        },
+        "unfolding_step": {
+          "causal_edges": [],
+          "coupled_loci": [],
+          "expected_step_admissible": true,
+          "mutated_loci": [],
+          "observed_locus": "observer",
+          "preconditions_hold": true,
+          "verb": "未"
+        },
+        "unmapped_slots": [
+          "如",
+          "定"
+        ]
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "schema": "daoli-obs-v1",
+      "source_module": "object_lineage",
+      "stratum": "S1",
+      "unfolding_state": {
+        "couplings": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "loci": [
+          {
+            "allowed": [],
+            "attrs": {},
+            "blocked": [],
+            "id": "observer",
+            "kind": "entity"
+          },
+          {
+            "allowed": [],
+            "attrs": {
+              "floor": "0/1",
+              "reserve": "1/1"
+            },
+            "blocked": [],
+            "id": "system",
+            "kind": "entity"
+          }
+        ],
+        "missing_observations": [
+          {
+            "kind": "unmapped_yet",
+            "slots": [
+              "如",
+              "定"
+            ]
+          }
+        ],
+        "state_id": "yu_s2",
+        "step_relation": [
+          {
+            "actor_locus": "agent",
+            "couplings_activated": [
+              [
+                "observer",
+                "system"
+              ]
+            ],
+            "outcome_status": "APPLIED",
+            "preconditions_checked": [],
+            "step_id": "step_1_未",
+            "support_delta": [],
+            "target_locus": "observer",
+            "verb": "未"
+          }
+        ],
+        "support_flows": [
+          {
+            "capacity": "1/1",
+            "channel": "reserve",
+            "depleted": false,
+            "flow_rate": "1/1",
+            "sink_locus": "system",
+            "source_locus": "source"
+          }
+        ]
+      },
+      "verdict": "UNDECIDED"
+    }
+  ],
+  "observable_object": {
+    "couplings": [
+      {
+        "disturbance": [],
+        "fiber_map": [
+          [
+            "surface",
+            "观系统，未定"
+          ]
+        ],
+        "is_classical": true,
+        "observed": "system",
+        "observer": "observer"
+      }
+    ],
+    "domain": "yu_prose_op15",
+    "isolated_readings": [],
+    "loci": [
+      {
+        "allowed_transitions": [],
+        "attrs": {},
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "entity",
+        "lean_anchors": [],
+        "locus_id": "observer",
+        "unmapped_yet": false
+      },
+      {
+        "allowed_transitions": [],
+        "attrs": {
+          "floor": "0/1",
+          "reserve": "1/1"
+        },
+        "blocked_transitions": [],
+        "epistemic_stratum": "S1",
+        "kind": "entity",
+        "lean_anchors": [],
+        "locus_id": "system",
+        "unmapped_yet": false
+      }
+    ],
+    "normative_offers": [],
+    "object_id": "yu_obj:demo3_03_yu_open_locus_ru",
+    "observation_family": [
+      {
+        "lean_anchors": [],
+        "obs_id": "yu_surface",
+        "observed_locus": "system",
+        "observer_locus": "observer",
+        "projected_keys": [
+          "surface"
+        ],
+        "quotient_map_id": "pi_yu_op15",
+        "stratum": "S1"
+      }
+    ],
+    "open_boundary_marker": "界外: 依然未知",
+    "stratum": "S1",
+    "support_channels": [
+      {
+        "capacity": "1/1",
+        "channel": "reserve",
+        "floor": "0/1",
+        "initial_reserve": "1/1",
+        "sink_locus": "system",
+        "source_locus": "source"
+      }
+    ],
+    "unmapped_slots": [
+      "如",
+      "定"
+    ]
+  },
+  "op14_multi_step_receipt": {
+    "engine": "daoli-cgg-wasm op 14",
+    "error_codes": [],
+    "kernel_verified": false,
+    "lean_anchors": [],
+    "ok": true,
+    "op15_summary": {
+      "blindness_obligations": [],
+      "clause_structure": "AND(OBSERVE(观), NOT(未: UNMAPPED_YET(定)))",
+      "fate": "OPEN_LOCUS",
+      "natural_zh": "观系统，未定",
+      "parse_count": 2,
+      "quotient_blindness_witnessed": false,
+      "status": "UNDECIDED_UNMAPPED_YET",
+      "unmapped_glyphs": [
+        "如",
+        "定"
+      ]
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "python_spec": {
+      "claim_non_disturbance": false,
+      "couplings": [
+        {
+          "disturbance": [],
+          "fiber_map": [
+            [
+              "surface",
+              "观系统，未定"
+            ]
+          ],
+          "observed": "system",
+          "observer": "observer"
+        }
+      ],
+      "export_lean": false,
+      "lean_anchors": [],
+      "loci": [
+        {
+          "allowed": [],
+          "attrs": {},
+          "blocked": [],
+          "id": "observer",
+          "kind": "entity"
+        },
+        {
+          "allowed": [],
+          "attrs": {
+            "floor": "0/1",
+            "reserve": "1/1"
+          },
+          "blocked": [],
+          "id": "system",
+          "kind": "entity"
+        }
+      ],
+      "schema_version": "cgg-wall3-v1",
+      "steps": [
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": false,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "surface",
+                  "观系统，未定"
+                ]
+              ],
+              "observed": "system",
+              "observer": "observer"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "0/1",
+          "mutated_loci": [],
+          "observed_locus": "observer",
+          "preconditions_hold": true,
+          "reserve_after": "1/1",
+          "reserve_before": "1/1",
+          "step_index": 0,
+          "verb": "观"
+        },
+        {
+          "causal_edges": [],
+          "claim_non_disturbance": false,
+          "coupled_loci": [],
+          "couplings": [
+            {
+              "disturbance": [],
+              "fiber_map": [
+                [
+                  "surface",
+                  "观系统，未定"
+                ]
+              ],
+              "observed": "system",
+              "observer": "observer"
+            }
+          ],
+          "expected_step_admissible": true,
+          "floor": "0/1",
+          "mutated_loci": [],
+          "observed_locus": "observer",
+          "preconditions_hold": true,
+          "reserve_after": "1/1",
+          "reserve_before": "1/1",
+          "step_index": 1,
+          "verb": "未"
+        }
+      ],
+      "stratum": "S1",
+      "theorem_targets": [
+        "thm_unfolding_step",
+        "thm_uncoupled_invariance",
+        "thm_conditional_non_disturbance",
+        "thm_open_future_or_capture"
+      ],
+      "trajectory": {
+        "captured_basin": [],
+        "initial": "q0",
+        "nodes": [
+          "q0",
+          "q1"
+        ],
+        "transitions": [
+          [
+            "q0",
+            "q1"
+          ],
+          [
+            "q1",
+            "q0"
+          ]
+        ],
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "unfolding_step": {
+        "causal_edges": [],
+        "coupled_loci": [],
+        "expected_step_admissible": true,
+        "mutated_loci": [],
+        "observed_locus": "observer",
+        "preconditions_hold": true,
+        "verb": "未"
+      },
+      "unmapped_slots": [
+        "如",
+        "定"
+      ]
+    },
+    "role_retraction": "23->11->8",
+    "rule2": "依然未知: unmapped slots are kept as open unknowns; the kernel is not asked to certify them",
+    "schema_version": "cgg-wall3-v1",
+    "status": "UNDECIDED_UNMAPPED_YET",
+    "stratum": "S1",
+    "theorem_targets": [
+      "thm_unfolding_step",
+      "thm_uncoupled_invariance",
+      "thm_conditional_non_disturbance",
+      "thm_open_future_or_capture"
+    ],
+    "unmapped_slots": [
+      "如",
+      "定"
+    ]
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "schema": "daoli-trace-v1",
+  "source_mode": "yu_op15",
+  "steps": [
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "依然未知",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": true,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [
+          "如",
+          "定"
+        ],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": false,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "mutated_loci": [],
+        "observed_locus": "observer",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "OPEN_LOCUS",
+        "fiber_action": "OPEN_LOCUS",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "surface"
+            ],
+            "before_fiber": [
+              "surface"
+            ],
+            "blindness_witness": null,
+            "item_id": "yu_surface",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "0/1",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "yu_s0",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "undecided",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": true,
+        "chi_inv_admissible": false,
+        "chi_tag": "NOT_APPLICABLE",
+        "fiber_cardinality_after": 1,
+        "fiber_cardinality_before": 1,
+        "seam_witness": null
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 0,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "0/1",
+        "headroom": "1/1",
+        "inflow": "0/1",
+        "net_delta": "0/1",
+        "outflow": "0/1",
+        "reserve_after": "1/1",
+        "reserve_before": "1/1"
+      },
+      "taint": {
+        "has_unmapped_yet": true,
+        "lean_anchors": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S1",
+        "var_taints": {
+          "如": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "如",
+            "stratum": "S1",
+            "unmapped_yet": true
+          },
+          "定": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "定",
+            "stratum": "S1",
+            "unmapped_yet": true
+          },
+          "系统": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "系统",
+            "stratum": "S1",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "yu_s1",
+      "verb": "观"
+    },
+    {
+      "boundary_and_monitor": {
+        "added_observables": [],
+        "attribution": "ATTRIBUTION_CONSISTENT_NOT_ETERNAL",
+        "boundary_marker": "界外: 依然未知",
+        "crossing_step": null,
+        "epistemic_status": "依然未知",
+        "equal_image_opposite_outcomes": null,
+        "has_open_locus": true,
+        "ker_pi_model_collision": false,
+        "offending_observable": null,
+        "stop_verbal_refinement": false,
+        "unmapped_slots": [
+          "如",
+          "定"
+        ],
+        "ville_crossed": false,
+        "wall_tag": "WALL_FIREWALL1_FINITE_PREFIX",
+        "wealth_rat": null,
+        "widening_action": "NONE",
+        "widening_demand": null
+      },
+      "coupling": {
+        "backaction_witness": null,
+        "causal_edges": [],
+        "claim_non_disturbance": false,
+        "conditional_non_disturbance_ok": true,
+        "coupled_loci": [],
+        "couplings_active": [
+          {
+            "disturbance": [],
+            "fiber_map": [
+              [
+                "surface",
+                "观系统，未定"
+              ]
+            ],
+            "is_classical": true,
+            "observed": "system",
+            "observer": "observer"
+          }
+        ],
+        "mutated_loci": [],
+        "observed_locus": "observer",
+        "uncoupled_invariance_ok": true
+      },
+      "fiber": {
+        "fate": "OPEN_LOCUS",
+        "fiber_action": "OPEN_LOCUS",
+        "loss_ledger": [
+          {
+            "after_fiber": [
+              "surface"
+            ],
+            "before_fiber": [
+              "surface"
+            ],
+            "blindness_witness": null,
+            "item_id": "yu_surface",
+            "note": "",
+            "status": "KEPT"
+          }
+        ],
+        "mass_outside_floor_rat": "0/1",
+        "quotient_blindness_witnessed": false
+      },
+      "from_state": "yu_s1",
+      "open_future": {
+        "ag_ef_viable": true,
+        "branch": "undecided",
+        "captured_basin": [],
+        "revocable_handoff": true,
+        "self_sealing_detected": false,
+        "viable_nodes": [
+          "q0",
+          "q1"
+        ]
+      },
+      "oplax_seam": {
+        "beck_chevalley_holds": true,
+        "chi_inv_admissible": false,
+        "chi_tag": "NOT_APPLICABLE",
+        "fiber_cardinality_after": 1,
+        "fiber_cardinality_before": 1,
+        "seam_witness": null
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "step_index": 1,
+      "support_flow": {
+        "channel_deltas": {},
+        "depleted": false,
+        "floor": "0/1",
+        "headroom": "1/1",
+        "inflow": "0/1",
+        "net_delta": "0/1",
+        "outflow": "0/1",
+        "reserve_after": "1/1",
+        "reserve_before": "1/1"
+      },
+      "taint": {
+        "has_unmapped_yet": true,
+        "lean_anchors": [],
+        "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "step_stratum": "S1",
+        "var_taints": {
+          "如": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "如",
+            "stratum": "S1",
+            "unmapped_yet": true
+          },
+          "定": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "定",
+            "stratum": "S1",
+            "unmapped_yet": true
+          },
+          "系统": {
+            "eff_vars": [],
+            "lean_anchors": [],
+            "offers": [],
+            "source_span": "系统",
+            "stratum": "S1",
+            "unmapped_yet": false
+          }
+        }
+      },
+      "to_state": "yu_s2",
+      "verb": "未"
+    }
+  ],
+  "stratum": "S1",
+  "summary": {
+    "any_backaction": false,
+    "any_blindness_witnessed": false,
+    "any_capture": false,
+    "any_ker_model_collision": false,
+    "final_headroom_rat": "1/1",
+    "final_reserve_rat": "1/1",
+    "has_open_locus": true,
+    "max_stratum": "S1",
+    "total_steps": 2,
+    "widening_events": 0
+  },
+  "trace_id": "demo3_03_yu_open_locus_ru",
+  "verdict": "UNDECIDED"
+}
