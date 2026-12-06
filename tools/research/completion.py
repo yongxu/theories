@@ -1001,8 +1001,8 @@ def render_report(result: dict) -> str:
             fams = acct.get('independent_atom_families', [])
             defs = acct.get('definitional_and_single_application_lemmas', [])
             fam_decls = [d for fam in fams for d in fam.get('declarations', [])]
-            none_set = {d for _, d in none}
-            covered_none = sum(1 for _, d in none if d in set(fam_decls) | set(defs))
+            acct_set = set(fam_decls) | set(defs)
+            covered_none = sum(1 for _, d in none if d in acct_set)
             out += ['', f'Explicit accounting outside the 5 shared laws (`{len(fams)}` independent domain atom families = `{len(fam_decls)}` decls; definitional / single-application lemmas = `{len(defs)}` decls; `{covered_none}/{len(none)}` non-shared-law entries classified, `{total - len(none) + covered_none}/{total}` total central rows accounted):', '']
             for fam in fams:
                 out.append(f'- **{fam["name"]}** (`{len(fam["declarations"])}`): ' + ', '.join('`' + d.removeprefix('Becoming.') + '`' for d in fam['declarations']) + f' — {fam["reason"]}.')
