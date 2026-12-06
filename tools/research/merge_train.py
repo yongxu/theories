@@ -33,6 +33,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 DEFAULT_HOT_WORKTREE_REL = '.claude/worktrees/hc-train-auto'
 PY = (sys.executable, '-B', '-O')
+HOTSPOT_GENERATED = frozenset({
+    'sources/README.md',
+    '_process/DIRECTIVE-INDEX.md',
+    '_process/architecture/generated-manifest.json',
+    'papers/CATALOG.json',
+    'papers/README.md',
+    'theories/becoming/chapters/README.md',
+    '_process/research/README.md',
+})
 
 
 def _git(*args: str, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
@@ -166,6 +175,17 @@ def _headroom_info() -> dict:
         return {'short': [], 'error': str(exc)}
 
 
+def _recommended_lean_slots(room: dict) -> int:
+    """Advise 2 concurrent `-j 1` leaf Lean slots only under healthy swap/disk headroom."""
+    if room.get('short'):
+        return 0
+    swap = room.get('swap_used_gb')
+    disk = room.get('free_disk_gb')
+    if swap is not None and swap < 14.0 and disk is not None and disk >= 30.0:
+        return 2
+    return 1
+
+
 def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> dict:
     source = main_checkout(here)
     common = git_common_dir(source)
@@ -177,6 +197,7 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
     pending = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['pending'])]
     deferred = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['deferred'])]
     landed = [{'file': p.name, **t} for p, t in _read_tickets(qdirs['landed'])]
+    room = _headroom_info()
     return {
         'main': str(source),
         'main_sha': main_sha[:12],
@@ -184,7 +205,9 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
         'hot_worktree': str(hot_path),
         'hot_worktree_exists': hot_path.is_dir(),
         'board_queue': _board_head_info(source),
-        'headroom': _headroom_info(),
+        'headroom': room,
+        'lean_slots_recommended': _recommended_lean_slots(room),
+        'lean_slots_policy': 'dual_leaf_below_14gb_swap_30gb_disk_else_solo_j1',
         'pending_count': len(pending),
         'pending': pending,
         'deferred_count': len(deferred),
@@ -410,6 +433,9 @@ def run_train(
         merged: list[dict] = []
         already_landed: list[dict] = []
         deferred_conflicts: list[dict] = []
+        hotspot_conflicts_resolved: list[str] = []
+        needs_index_refresh = False
+        needs_full_render = False
 
         for c in resolved:
             anc = subprocess.run(
@@ -430,7 +456,17 @@ def run_train(
 
             mproc = _git('merge', '--no-ff', '--no-edit', c['sha'], cwd=hot, check=False)
             if mproc.returncode != 0:
-                conflicts = _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines()
+                conflicts = [p for p in _git('diff', '--name-only', '--diff-filter=U', cwd=hot, check=False).stdout.splitlines() if p]
+                if conflicts and set(conflicts).issubset(HOTSPOT_GENERATED):
+                    _git('checkout', '--ours', '--', *conflicts, cwd=hot)
+                    _git('add', '--', *conflicts, cwd=hot)
+                    _git('commit', '--no-edit', cwd=hot)
+                    hotspot_conflicts_resolved.extend(conflicts)
+                    needs_index_refresh = True
+                    if '_process/architecture/generated-manifest.json' in conflicts:
+                        needs_full_render = True
+                    merged.append(c)
+                    continue
                 _git('merge', '--abort', cwd=hot, check=False)
                 info = {
                     'branch': c['branch'],
@@ -530,7 +566,24 @@ def run_train(
                     }
                 _commit_if_dirty(hot, f'{tid}: update papers/CATALOG.json and papers/README.md')
 
-        if auto_render and 'render' in step_names:
+        if needs_index_refresh or any(
+            p.startswith(('sources/', '_process/research/', 'theories/becoming/chapters/'))
+            for p in changed
+        ):
+            res_tool = hot / 'tools/research/research.py'
+            if res_tool.is_file():
+                iproc = _run_cmd([*PY, str(res_tool), 'render', '--indexes'], hot)
+                if iproc.returncode != 0:
+                    return 1, {
+                        'train_id': tid,
+                        'status': 'render_indexes_failed',
+                        'stderr': iproc.stderr[-1500:],
+                        'stdout': iproc.stdout[-1500:],
+                        'elapsed_seconds': round(time.monotonic() - t0, 2),
+                    }
+                _commit_if_dirty(hot, f'{tid}: refresh directory indexes')
+
+        if auto_render and ('render' in step_names or needs_full_render):
             res_tool = hot / 'tools/research/research.py'
             if res_tool.is_file():
                 rproc = _run_cmd([*PY, str(res_tool), 'render'], hot)
@@ -588,6 +641,7 @@ def run_train(
                         'merged': [{'branch': c['branch'], 'sha': c['sha'][:12], 'row': c['row']} for c in merged],
                         'already_landed': [c['branch'] for c in already_landed],
                         'deferred_conflicts': deferred_conflicts,
+                        'hotspot_conflicts_resolved': sorted(set(hotspot_conflicts_resolved)),
                         'verify_logs': verify_logs,
                         'salvage_ref': salvage,
                         'gate_summary': {

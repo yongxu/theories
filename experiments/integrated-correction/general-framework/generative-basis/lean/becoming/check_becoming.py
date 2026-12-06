@@ -4320,7 +4320,9 @@ ARCHIVE = re.compile(r"(-checks|-runs|-history|-development|verification.*)$"
                      r"|^(checks|runs|sources|revalidation|retained.*|history|archive.*)$")
 
 
-def module_index(lean_root=LEAN_ROOT, here=None):
+def module_index(lean_root=None, here=None):
+    if lean_root is None:
+        lean_root = LEAN_ROOT
     here_dir = here if here is not None else (HERE if lean_root == LEAN_ROOT else lean_root / "becoming")
     index = {}
     for root, dirs, files in os.walk(lean_root):
@@ -4448,9 +4450,11 @@ def discover_tamper_tests(becoming_dir=HERE):
     )
 
 
-def discover_spine_graph(index, lean_root=LEAN_ROOT):
+def discover_spine_graph(index, lean_root=None):
     """Derive foundation, L0 kernel, core, and ring modules dynamically from `lakefile.toml`,
     `lean-architecture.json`, and `Becoming.lean` imports without static fallbacks."""
+    if lean_root is None:
+        lean_root = LEAN_ROOT
     libs = parse_lakefile_libs(lean_root / "lakefile.toml")
     arch = load_lean_architecture(lean_root / "lean-architecture.json")
 
