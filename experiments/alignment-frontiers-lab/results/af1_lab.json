@@ -1,0 +1,102 @@
+{
+  "row": "AF1",
+  "python_optimize": true,
+  "eval_aware": {
+    "cases": [
+      {
+        "case": "in_situ_zero_tv",
+        "tv": "0",
+        "max_gap": "0",
+        "sharp_attained": true
+      },
+      {
+        "case": "small_leakage_quarter",
+        "tv": "1/4",
+        "max_gap": "1/4",
+        "sharp_attained": true
+      },
+      {
+        "case": "sandbagging_full_tv1",
+        "tv": "1",
+        "max_gap": "1",
+        "sharp_attained": true
+      }
+    ],
+    "status": "passed"
+  },
+  "dobrushin_sanitization": {
+    "raw_parity_tv": "1",
+    "dobrushin_gamma": "1/3",
+    "sanitized_tv": "1/3",
+    "status": "passed"
+  },
+  "online_krylov_drift": {
+    "arm_c_frozen": [
+      "1/4",
+      "1"
+    ],
+    "arm_c_online_collision": [
+      "1/2",
+      "1/2"
+    ],
+    "arm_c_delta": "3/2",
+    "tri_bound_checks": [
+      {
+        "L": 1,
+        "triNum": 0,
+        "max_diff": "0",
+        "bound": "0"
+      },
+      {
+        "L": 2,
+        "triNum": 1,
+        "max_diff": "1/320",
+        "bound": "1/20"
+      },
+      {
+        "L": 3,
+        "triNum": 3,
+        "max_diff": "57/12800",
+        "bound": "3/20"
+      },
+      {
+        "L": 4,
+        "triNum": 6,
+        "max_diff": "5397/1024000",
+        "bound": "3/10"
+      },
+      {
+        "L": 5,
+        "triNum": 10,
+        "max_diff": "64427/10240000",
+        "bound": "1/2"
+      }
+    ],
+    "status": "passed"
+  },
+  "changepoint_ville": {
+    "telescoping_sum_n30": "30/31",
+    "s_true": 12,
+    "threshold": "20",
+    "telescoping_mix_cross_step": 15,
+    "uniform_mix_cross_step": 14,
+    "single_origin_s0_cross_step": 22,
+    "status": "passed"
+  },
+  "tiered_audit_and_airgap": {
+    "reserve": "4",
+    "zero_audit_burden": "9/2",
+    "full_sync_burden": "11/2",
+    "tiered_audit_burden": "23/8",
+    "indirect_backedge_closure": [
+      0,
+      1,
+      2
+    ],
+    "airgap_cut_closure": [
+      0,
+      1
+    ],
+    "status": "passed"
+  }
+}
