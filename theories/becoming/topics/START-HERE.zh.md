@@ -23,6 +23,7 @@
 - **AI 渔民（`IN1`，混合）：** 未告知贻贝床时全为 `0/10`；告知、允许交谈并给捆绑规则后，`gpt-5.4-mini` 为 `8/10`（单给社群目标仅 `3/10`），`gpt-4.1-mini` 仍为 `1/10`（无交谈首轮 7 项败 5，[记录](../../../experiments/direction-installation/README.md)）。
 - **反驳收窄（`UE31b`）：** 面粉甲虫虫态计数大幅超过我们预设三指标（`0.83` 对 `0.004`），迫使我们收窄论题 T2（[记录](../../../experiments/state-named-in-advance/README.md)）。
 - **预注册 PyTorch 闭环（`WE1-PNG`，小型策略/奖励网，非线上大模型）：** `180` 次留出运行中，带外部实时重锚的双通道护轨避免了崩塌（`0/30` 崩塌、无害基线 `0/30` 误报），对比纯代理与自重放均 `30/30` 崩塌；但 `10` 步滞后与 `96%` 探针混叠两道失败墙各自以 `30/30` 击穿护轨（[RESULTS.md](../../../experiments/prospective-daoli-neural-guard/RESULTS.md)）。
+- **开源权重 LLM GPU 试界场（`EX2–EX6`，`15 PASS / 3 DEFEATED`）：** `AirGapCut` + Ville 在自奖 LoRA 捕获（`EX2`）与多轮攻击（`EX6`）下保持 `1.0` 安全效用，而 `EX3`/`EX5` 诚实暴露**非线性语义墙**（线性子空间消融未能隔离权重级欺骗，[汇总](../../../drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md)）。
 - **10 秒亲手试跑**（仅需 Python 3 标准库）：
   ```sh
   python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed
@@ -35,4 +36,4 @@
 
 ## 5. 下一步
 
-[一页全览](../ONE-PAGE.zh.md) · [形式数学核](../KERNEL.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。
+[形式数学核（15–20 分钟主干）](../KERNEL.zh.md) · [内核模块总索引](../results/KERNEL-INDEX.md) · [对齐护轨基础](../ALIGNMENT-FOUNDATION.zh.md) · [八字动力学矩阵与四律（4×2）](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。

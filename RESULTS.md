@@ -5,7 +5,24 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/topics/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/topics/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-798 registered results: 767 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+799 registered results: 768 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+
+<a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
+## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
+
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`0`)** · **Tier 1 Core Counterexamples & Pillars (`0`)** · **Tier 2 Leaf Corollaries & Domain Instances (`799`)** (total `799`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+
+### Tier 0 — Core Mother Laws (0)
+
+| ID | Result | In-Degree | Status |
+|---|---|---:|---|
+
+### Tier 1 — Core Counterexamples & Constructive Pillars (0)
+
+| ID | Result | In-Degree | Counterexamples |
+|---|---|---:|---:|
+
+*Tier 2 holds `799` derived corollaries and domain instances indexed by chapter below.*
 
 ## Start here
 
@@ -23,7 +40,7 @@ Every evaluation is with respect to something that formed, and no theorem here p
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (132).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (133).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -865,6 +882,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `stabilization-from-witnessed-bounds` | [Stabilization from witnessed lower bounds](theories/becoming/results/records/stabilization-from-witnessed-bounds.md) | theorem | recorded-checked | [Enriched.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
 | `statistical-learning-bounds-and-bandit-blindness` | [VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias](theories/becoming/results/records/statistical-learning-bounds-and-bandit-blindness.md) | theorem | recorded-checked | [StatisticalLearningBounds.lean](experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) |
 | `structural-basis-erlangen-and-minimal-generators` | [Zero-axiom non-domain structural basis: minimal generators, Erlangen G0-G5 hierarchy, and three-tier boundary](theories/becoming/results/records/structural-basis-erlangen-and-minimal-generators.md) | theorem | recorded-checked | [StructuralBasis.lean](experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean) |
+| `structural-recurrence-and-dynamical-nexus-laws` | [Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, and the four structural laws of the 4x2 dynamical matrix](theories/becoming/results/records/structural-recurrence-and-dynamical-nexus-laws.md) | theorem | recorded-checked | [StructuralRecurrence.lean](experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) |
 | `symbolic-flow-and-live-duality` | [Live duality, trust-coupled symbolic flow, active immune rejection, and tripartite residual pass-through](theories/becoming/results/records/symbolic-flow-and-live-duality.md) | theorem | recorded-checked | [SymbolicFlow.lean](experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) |
 | `the-sign-of-a-loop-bounds-a-rings-return` | [A ring answers itself through its loop](theories/becoming/results/records/the-sign-of-a-loop-bounds-a-rings-return.md) | theorem | recorded-checked | [RingTurns.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RingTurns.lean) |
 | `transformative-viability-order` | [Viability-preserving transformative continuation order separating evolution from widening and churn](theories/becoming/results/records/transformative-viability-order.md) | theorem | recorded-checked | [TransformativeViability.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean) |

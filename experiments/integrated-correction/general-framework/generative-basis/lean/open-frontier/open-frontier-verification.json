@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "utc": "20261206T093406.172233Z",
+  "utc": "20261206T163745.897537Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L1-L3-constructive",
@@ -8,7 +8,7 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 16,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261206T093406.172233Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261206T163745.897537Z",
   "bridge_module": "OpenFrontier",
   "compile_order": [
     "GenerativeCore",
@@ -1035,13 +1035,13 @@
     "ProbabilityCore.FiniteProbKrylov": "819dbe7e3924cfa497d5ad81952d63d6b7117cad6ec9f11ebcac85bfd52467a6",
     "AlignmentReals": "f09da1e172b18545cebb5535a136563b2ec4501b4c70777168e747f62a246f97",
     "Becoming.OplaxHistoryBridges": "a59e4b7c81f8c8a58f8630c8f7f3d3681ea372a164d37166286c235d58da0c72",
-    "ObservationalChannels.ObservationalFidelity": "448715ef255d250597d6438e0dcaccaec44bd831e1d84e20a8cfda37596d83bc",
+    "ObservationalChannels.ObservationalFidelity": "f3175793e106f2fe54ebd146dcc3f0dd192a1fb5071d15e24c7dfbffc8b0241f",
     "ConstructiveSynthesis.VilleSupermartingale": "61a52b1ff514baf42d2f34585ef17ce5dfb0930221bcc2a9a5aff6e4c16d6bbb",
     "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
     "ProbabilityCore.DonskerVaradhan": "ae54c71ab3d66ff97759e53f1b53b2de735661d2d2377adbd9a57981f15c017c",
     "FreeEnergyReals": "4298106eb6f836ff5c8ef9453b5ea2655e931373aa84943789b0d6a83c76fa89",
-    "ConstructiveSynthesis.WaldChernoffDetectionTheory": "89b1830478e67aa1f8a06b09baf74bd0d01c1c053be5ea4f69d00d20abbffcfb",
-    "ConstructiveSynthesis.WaldChernoffDetectionWitnesses": "a762fbb247b18d92b7c9e4fbc3d746ff9d758ee1a71f16f1bd2f88a705429e51",
+    "ConstructiveSynthesis.WaldChernoffDetectionTheory": "33096c5681ecef7235c4cc12630623381ac6864d7f712564b45c87496a42cbf7",
+    "ConstructiveSynthesis.WaldChernoffDetectionWitnesses": "7f5ab15b012559bccfec2bf27aead6475bd1726bed5b90abb0243155052bf59f",
     "ConstructiveSynthesis.WaldChernoffDetection": "02b1f7be9b2e2ebf7e6dfed2eafb647438b7a4b2f7d615e48e1891d4b78c5fc5",
     "OperationalSpace.Base": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
     "OperationalSpace.Classicality": "942ad378665ca6b7762769fb0f7c9c0ec32047161147a59df33912994cfb04f1",
@@ -1097,16 +1097,16 @@
   "checker_sha256": {
     "check_open_frontier.py": "f632a949663b7d2d9bb08a61ac4de14783b3fa1a29c9544cfcfe44e634263a5f",
     "module_checker.py": "4fd91393f6b2a61e34112513a3a69efc838209acbbbf69156354b1677115b65c",
-    "check_becoming.py": "3c088ece88e689379e282536862a790157eba4c0ffe86eaf53f97cac7a2c0eec",
+    "check_becoming.py": "08fa831d9490c6d23d4c7cffad11cdf79f9558f098349ecaca815d794000505e",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
   "runner_sha256": "e2a1dfd9d856367d25bc4062d4a0e9cc848f63d9cd6bacf975cc120b18359cf0",
   "source_commit": {
-    "main": "cadde94693190754b726136fbc5b1e2ae9306319",
+    "main": "545164dfade6fd8d3815fa3f84022ceede95dbc8",
     "copied": [
-      "Becoming.DivisionAcrossConditions.lean",
-      "Becoming.GaleNetwork.lean",
-      "check_becoming.py"
+      "ConstructiveSynthesis.WaldChernoffDetectionTheory.lean",
+      "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.lean",
+      "ObservationalChannels.ObservationalFidelity.lean"
     ]
   },
   "scope": "OpenFrontier (Rows OF1-OF6, 6-track L1/L2 exploration of DIRECTION.md): ConcernMorphogenesis & EvolvingCertificatesCore (0-axiom Init + Becoming.* L1), plus L2 tracks EvolvingCertificates, NonMarkovRobustness, BasinSelectionFirewall, InfiniteDimAndRecovery, AsymmetricZhige, and Synthesis (standard Mathlib axioms; zero project-L3). Outside the formalism: empirical correspondence, finite-sample model fit, and physical correspondence (Rule 2 failure/wall boundaries remain external to the proof kernel).",
@@ -1117,87 +1117,21 @@
       "version.log",
       "Becoming.PassThroughDiscovery.log",
       "OpenFrontier.ConcernMorphogenesis.log",
-      "ScaleIrreducibility.CoreTheory.log",
-      "ScaleIrreducibility.CoreCatalytic.log",
-      "ScaleIrreducibility.CoreWitnesses.log",
-      "ScaleIrreducibility.Core.log",
-      "OpenOntology.CoreTheory.log",
-      "OpenOntology.CoreBridges.log",
-      "OpenOntology.CoreWitnesses.log",
-      "OpenOntology.Core.log",
-      "Becoming.Withholding.log",
-      "Becoming.RecordExtension.log",
-      "Becoming.EventualWideningInstances.log",
-      "Becoming.Wholes.log",
-      "Becoming.PatternPassing.log",
-      "Becoming.MapInstances.log",
-      "Becoming.Remainder.log",
-      "Becoming.Closing.log",
-      "Becoming.Runaway.log",
-      "Becoming.Thresholds.log",
-      "Becoming.KeepingWidening.log",
-      "Becoming.HeldPossible.log",
-      "Becoming.WideningOnTheMap.log",
-      "Becoming.TransformativeViability.log",
-      "Becoming.StockFlowCore.log",
-      "Becoming.GrammarCourse.log",
-      "Becoming.GrammarCrossing.log",
-      "Becoming.GrammarPath.log",
-      "Becoming.GrammarRegularity.log",
-      "Becoming.GuardedStep.log",
-      "Becoming.GrammarScope.log",
-      "Becoming.FiniteCycles.log",
-      "Becoming.Centers.log",
-      "Becoming.Frequency.log",
-      "Becoming.MutualDependence.log",
-      "Becoming.FlowCenters.log",
-      "Becoming.OwnClass.log",
-      "Becoming.SampledSelection.log",
-      "Becoming.DeadlineCore.log",
-      "Becoming.BeyondCoupling.log",
-      "Becoming.PersistingChoices.log",
-      "Becoming.ConditionInTime.log",
-      "Becoming.ReadOffInTime.log",
-      "Becoming.TurningInTime.log",
-      "Becoming.WayUnderARule.log",
-      "Becoming.ReadingsPersist.log",
-      "Becoming.LineOnAStock.log",
-      "Becoming.StockFlowBridge.log",
-      "Becoming.ScopeDynamics.log",
-      "Becoming.GrammarCases.log",
-      "Becoming.Lifting.log",
-      "Becoming.PremiseWitnesses.log",
-      "Becoming.RoutesToC.log",
-      "Becoming.EndogenousOrder.log",
-      "Becoming.RelSpanWitnesses.log",
-      "Becoming.DoubleKernel.log",
-      "Becoming.EndogenousEmergence.log",
-      "Becoming.DownstreamConcernAndMediatedReturn.log",
-      "OpenConcern.CoreTheory.log",
-      "OpenConcern.CoreWitnesses.log",
-      "OpenConcern.Core.log",
-      "ConstructiveSynthesis.WaldChernoffDetection.log",
       "OpenFrontier.NonMarkovRobustnessTheory.log",
       "OpenFrontier.NonMarkovRobustnessWitnesses.log",
       "OpenFrontier.NonMarkovRobustness.log",
-      "ScaleIrreducibility.ContinuousMargin.log",
-      "Becoming.LumpedSeeking.log",
-      "ExpectedFreeEnergyReals.log",
-      "GenerativeViability.ContinuousFEPBridge.log",
-      "OpenOntology.ContinuousCondensationTheory.log",
-      "OpenOntology.ContinuousCondensationWitnesses.log",
-      "OpenOntology.ContinuousCondensation.log",
-      "OpenConcern.ReplicatorThresholdsTheory.log",
-      "OpenConcern.ReplicatorThresholdsWitnesses.log",
-      "OpenConcern.ReplicatorThresholds.log",
       "OpenFrontier.BasinSelectionFirewallTheory.log",
       "OpenFrontier.BasinSelectionFirewallWitnesses.log",
       "OpenFrontier.BasinSelectionFirewall.log",
-      "ProbabilityCore.ClassicalRecovery.log",
+      "OperationalSpace.InfiniteDim.log",
       "OpenFrontier.InfiniteDimAndRecovery.log",
       "OpenFrontier.AsymmetricZhige.log",
       "OpenFrontier.Synthesis.log",
       "OpenFrontier.log",
+      "OpenFrontier_NonMarkovRobustnessTheoryAxiomAudit.log",
+      "OpenFrontier_NonMarkovRobustnessTheorySignatures.log",
+      "OpenFrontier_NonMarkovRobustnessWitnessesAxiomAudit.log",
+      "OpenFrontier_NonMarkovRobustnessWitnessesSignatures.log",
       "OpenFrontier_BasinSelectionFirewallTheoryAxiomAudit.log",
       "OpenFrontier_BasinSelectionFirewallTheorySignatures.log",
       "OpenFrontier_BasinSelectionFirewallWitnessesAxiomAudit.log",
@@ -1206,6 +1140,9 @@
       "OpenFrontier_AsymmetricZhigeSignatures.log",
       "OpenFrontier_SynthesisAxiomAudit.log",
       "OpenFrontier_SynthesisSignatures.log",
+      "OpenFrontier_NonMarkovRobustnessTheoryEnvAudit.log",
+      "OpenFrontier_NonMarkovRobustnessWitnessesEnvAudit.log",
+      "OpenFrontier_NonMarkovRobustnessEnvAudit.log",
       "OpenFrontier_BasinSelectionFirewallTheoryEnvAudit.log",
       "OpenFrontier_BasinSelectionFirewallWitnessesEnvAudit.log",
       "OpenFrontier_BasinSelectionFirewallEnvAudit.log",
@@ -1215,372 +1152,372 @@
     ],
     "reused": {
       "GenerativeCore.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Prelude.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Integers.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.IntegerOrder.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Acceptance.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Keeping.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.CommonResponseWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.ControlKernel.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.GuardHorizon.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.World.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Metaethics.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Inquiry.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.EvaluativeIndependence.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Significance.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Extension.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ValuationFrames.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Correspondence.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Descent.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Standpoints.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Interdependence.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Feedback.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.BoundedSignificance.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Boundaries.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.SelectionTerm.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Reproduction.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SelectionLevels.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.GroupEnding.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.LegacyPrelude.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Weightings.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.GrammarMapWitnesses.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Sampling.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.MultiScaleViability.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.OpenComposition.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "OpenFrontier.EvolvingCertificatesCoreTheory.log": {
         "utc": "20261205T030741.792141Z",
@@ -1595,516 +1532,752 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T030741.792141Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "OperationalSpace.WillemsDissipative.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T154533.917388Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261206T154533.917388Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Diagonal.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.RelSpan.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.OplaxHistory.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "Becoming.PolyCompositionCore.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.OpenEndedComposition.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T155701.301874Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/universal-kernel-checks/20261206T155701.301874Z"
       },
       "Becoming.StrainWorldCore.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.LevelsRelated.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Testing.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Response.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Counterfactual.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Selection.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.FinitePrefixFirewall.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Learning.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Readout.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ProjectedLaws.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.CausalAbstraction.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.DownstreamFirewall.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T155701.301874Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/universal-kernel-checks/20261206T155701.301874Z"
       },
       "Becoming.CausalConeDownstream.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T155701.301874Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/universal-kernel-checks/20261206T155701.301874Z"
       },
       "Becoming.StrainWorldConeBridge.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Ideals.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.RuleCapture.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Description.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Identification.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LumpingCore.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ClosedCapture.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Pace.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Joining.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Granularity.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.JointKeeping.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.WayStepCore.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.PacedStock.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.EndogenousDetectionRace.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.EndogenousHeadroomDP.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.ShownOrder.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Weighted.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ConditionalWeights.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Blanket.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Narrowing.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ReadingLoop.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.RevisionRoutes.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.RevisionPlans.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.HeldForReading.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.Undecided.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.PremiseRecognition.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.HandoffOptionEntry.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "Becoming.PulseSiteCapDiscovery.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.DynamicSiteCapDiscovery.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Stock.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Revision.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.OpenedCorrection.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.CoreTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.CoreComposition.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.CoreWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.Core.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Openness.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Resolution.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Entropy.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SelectionReach.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.DrawnBeyond.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Lexical.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Frontier.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Optimum.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+      },
+      "ScaleIrreducibility.CoreTheory.log": {
+        "utc": "20261206T160926.136506Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261206T160926.136506Z"
+      },
+      "ScaleIrreducibility.CoreCatalytic.log": {
+        "utc": "20261206T160926.136506Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261206T160926.136506Z"
+      },
+      "ScaleIrreducibility.CoreWitnesses.log": {
+        "utc": "20261206T160926.136506Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261206T160926.136506Z"
+      },
+      "ScaleIrreducibility.Core.log": {
+        "utc": "20261206T160926.136506Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261206T160926.136506Z"
+      },
+      "OpenOntology.CoreTheory.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenOntology.CoreBridges.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenOntology.CoreWitnesses.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenOntology.Core.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "Becoming.Withholding.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.Identity.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Persistence.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ContinuedClasses.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.EventualWidening.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Horizon.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.HistoryLanguages.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.HistoryIdeals.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Verification.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+      },
+      "Becoming.RecordExtension.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.EventualWideningInstances.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.Imbalance.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.OpeningCarrier.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Novelty.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Gain.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "Becoming.Wholes.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.PatternPassing.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.MapInstances.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.TimedResponse.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Propagation.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Loops.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154533.917388Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261206T154533.917388Z"
+      },
+      "Becoming.Remainder.log": {
+        "utc": "20261206T154533.917388Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261206T154533.917388Z"
+      },
+      "Becoming.Closing.log": {
+        "utc": "20261206T154533.917388Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261206T154533.917388Z"
+      },
+      "Becoming.Runaway.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.Thresholds.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.KeepingWidening.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.Distinguishing.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Parting.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Onward.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LawAlongRun.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Bundles.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.ReachableRanges.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Gated.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Junctures.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+      },
+      "Becoming.HeldPossible.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.WideningOnTheMap.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.TransformativeViability.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.RuleShaping.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.PoolFromCourse.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SelectionGap.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SelectionPoolCore.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SelectionPool.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Learnable.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LimitVerification.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LearnableRuns.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.LearningRuns.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Commuting.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.JointPlans.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Exclusion.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Regulation.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Composition.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+      },
+      "Becoming.StockFlowCore.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.Assurance.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Countdown.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Retrodiction.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Copying.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.CrossSituational.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.Courses.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.IdentificationRuns.log": {
-        "utc": "20261205T172003.335450Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172003.335450Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "Becoming.GrammarCourse.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.GrammarCrossing.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.GrammarPath.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.GrammarRegularity.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.GuardedStep.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.GrammarScope.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.FiniteCycles.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.Centers.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.Frequency.log": {
+        "utc": "20261206T154533.917388Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261206T154533.917388Z"
+      },
+      "Becoming.MutualDependence.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.FlowCenters.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.OwnClass.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.SampledSelection.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.DeadlineCore.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.BeyondCoupling.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.PersistingChoices.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.ConditionInTime.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.ReadOffInTime.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.TurningInTime.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.WayUnderARule.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.ReadingsPersist.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.LineOnAStock.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.StockFlowBridge.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.ScopeDynamics.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.ContingentPlans.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Actuation.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.TreeSearch.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Transactions.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.Reconfiguration.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.PolyComposition.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+      },
+      "Becoming.GrammarCases.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.Lifting.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.PremiseWitnesses.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.RoutesToC.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.EndogenousOrder.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.RelSpanWitnesses.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.DoubleKernel.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.EndogenousEmergence.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "Becoming.DownstreamConcernAndMediatedReturn.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "Becoming.SharedCodes.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.FrontierWorlds.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.NonPossessiveSupportTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.NonPossessiveSupportWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.NonPossessiveSupport.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "OpenConcern.CoreTheory.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "OpenConcern.CoreWitnesses.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "OpenConcern.Core.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
       "OpenConcern.NetworkHandoffs.log": {
         "utc": "20261205T111828.605418Z",
@@ -2119,192 +2292,236 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T114356.614710Z"
       },
       "ProbabilityCore.FiniteProbKrylov.log": {
-        "utc": "20261205T123658.287762Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-host-bridge-checks/20261205T123658.287762Z"
+        "utc": "20261206T135418.750201Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
       },
       "AlignmentReals.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T135530.534716Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
       },
       "ObservationalChannels.ObservationalFidelity.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "ConstructiveSynthesis.VilleSupermartingale.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "Becoming.FreeEnergyCounting.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "ProbabilityCore.DonskerVaradhan.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "FreeEnergyReals.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
+      },
+      "ConstructiveSynthesis.WaldChernoffDetection.log": {
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "OperationalSpace.Base.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "OperationalSpace.Classicality.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "OperationalSpace.SimplexBase.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "RealDynamics.OperationalDichotomy.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "RealDynamics.FrobeniusResidual.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTrackingTheory.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.NonStationarySGDTracking.log": {
-        "utc": "20261205T180628.119686Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261205T180628.119686Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.APSSelfGenerationTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.APSSelfGeneration.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "Becoming.ListFootprints.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "Becoming.Continuity.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "Becoming.GaleNetwork.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "Becoming.DivisionAcrossConditions.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "Becoming.RelativePosition.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "OverlappingBoundaries.Core.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "Becoming.PinwheelTwoThree.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.ReadingSchedule.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "Becoming.ChoiceCountCapture.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.ReserveCoupledReadingTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.ReserveCoupledReadingWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.ReserveCoupledReading.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.HoldBeforeSteeringTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.HoldBeforeSteeringOrdered.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.HoldBeforeSteeringWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "GenerativeViability.HoldBeforeSteering.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
       },
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T161656.649703Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/constructive-synthesis-checks/20261206T161656.649703Z"
       },
       "OverlappingBoundaries.StoppingConflictCore.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "OverlappingBoundaries.DynamicsAndRegimes.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "OverlappingBoundaries.StoppingConflictDynamics.log": {
-        "utc": "20261206T092943.219413Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T092943.219413Z"
+        "utc": "20261206T163113.258174Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/overlapping-boundaries-checks/20261206T163113.258174Z"
       },
       "OperationalSpace.ContinuousDissipative.log": {
-        "utc": "20261205T172249.960417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261205T172249.960417Z"
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
       },
-      "OperationalSpace.InfiniteDim.log": {
-        "utc": "20261205T192331.912873Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261205T192331.912873Z"
+      "ScaleIrreducibility.ContinuousMargin.log": {
+        "utc": "20261206T160926.136506Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261206T160926.136506Z"
+      },
+      "Becoming.LumpedSeeking.log": {
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "ExpectedFreeEnergyReals.log": {
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "GenerativeViability.ContinuousFEPBridge.log": {
+        "utc": "20261206T160402.401982Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/generative-viability-checks/20261206T160402.401982Z"
+      },
+      "OpenOntology.ContinuousCondensationTheory.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenOntology.ContinuousCondensationWitnesses.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenOntology.ContinuousCondensation.log": {
+        "utc": "20261206T161219.142001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261206T161219.142001Z"
+      },
+      "OpenConcern.ReplicatorThresholdsTheory.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "OpenConcern.ReplicatorThresholdsWitnesses.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "OpenConcern.ReplicatorThresholds.log": {
+        "utc": "20261206T162152.542077Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261206T162152.542077Z"
+      },
+      "ProbabilityCore.ClassicalRecovery.log": {
+        "utc": "20261206T154246.335194Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T154246.335194Z"
       },
       "ResourceSpectrum.AsymptoticSpectrum.log": {
         "utc": "20261205T073341.690485Z",
@@ -2346,22 +2563,6 @@
         "utc": "20261205T114356.614710Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T114356.614710Z"
       },
-      "OpenFrontier_NonMarkovRobustnessTheoryAxiomAudit.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessTheorySignatures.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessWitnessesAxiomAudit.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessWitnessesSignatures.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
       "OpenFrontier_ConcernMorphogenesisEnvAudit.log": {
         "utc": "20261205T030741.792141Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T030741.792141Z"
@@ -2381,18 +2582,6 @@
       "OpenFrontier_EvolvingCertificatesEnvAudit.log": {
         "utc": "20261205T114356.614710Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T114356.614710Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessTheoryEnvAudit.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessWitnessesEnvAudit.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
-      },
-      "OpenFrontier_NonMarkovRobustnessEnvAudit.log": {
-        "utc": "20261205T080611.040417Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/open-frontier-checks/20261205T080611.040417Z"
       },
       "OpenFrontier_InfiniteDimAndRecoveryEnvAudit.log": {
         "utc": "20261205T030741.792141Z",
@@ -2690,14 +2879,14 @@
       "ProbabilityCore.FiniteProbKrylov.log": "5676772f8030566d15ad226038afad73d8ba87bec6b690a1fffa2c90643b75ad",
       "AlignmentReals.log": "9d4b49b0ae642d37cb5dd9d24b00c88634c423e1a2f122ed32e0a39e8e2c3f22",
       "Becoming.OplaxHistoryBridges.log": "ba7d876796a060c910761e72a19f529febaabe8c63e51992c14c0caa9884a7ec",
-      "ObservationalChannels.ObservationalFidelity.log": "a83e7a9656b0f3874864d89c34c4de887fa072f7f860ab6b65318704b43ee91e",
-      "ConstructiveSynthesis.VilleSupermartingale.log": "641348190fdeeb9e2f51db1b033dc739d9f5a7b5ca62e162a252c95f90aedeb9",
+      "ObservationalChannels.ObservationalFidelity.log": "65a8603472a4f145fec62411887d9a23284c6e261f5db80fbbebea99d350d68d",
+      "ConstructiveSynthesis.VilleSupermartingale.log": "2d9184147ae8cdb2f1ac791dd0aba9e181cc114931a1b973377e7cc2ac990fd0",
       "Becoming.FreeEnergyCounting.log": "28e2c9dbef012c7ebe65b37e40e9ea7e8484d894bda20441a96976f07529f8b6",
       "ProbabilityCore.DonskerVaradhan.log": "769da4cc5cce839e668990b8ac6cf4ae91138d822727649ca4657d6b8af2be97",
       "FreeEnergyReals.log": "0de094db5a892f753556ac428e501433771ba983fefb6ea600c2a7385fdb3318",
-      "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": "c8bdbc92b296ffe05b4062ffaf0b5c6823ed1dbc3404c6c22e52fe61dbd8964a",
-      "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": "4be320d19c792525ca2a706e386c24d0a7d2d73cd139130fc4f894621454d1f3",
-      "ConstructiveSynthesis.WaldChernoffDetection.log": "33685ad519bf26b2026f994fb4a498baadc420bf55f72d89b78a509f686709b7",
+      "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": "b7b4e85aa80574e08a2f38c79ceb4223a51fdcc2892dd71cf3eb4c38db95312a",
+      "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": "daccc120641738063b2b69709e6f34f9093af5fccb1e7190b908f3b9168619df",
+      "ConstructiveSynthesis.WaldChernoffDetection.log": "5bd15a9b31d8311503d6f23b9bdb547c04aa3c35d34df2c606f3efd0f74e66fb",
       "OperationalSpace.Base.log": "8809f64533cd67c7807fc1dd2e841109b2fd35e054d53ec572cea587fad310cd",
       "OperationalSpace.Classicality.log": "a215105dc7d7490972657c883e0d03baa736b81fb3ffd425c8c5efd3e059d9e5",
       "OperationalSpace.SimplexBase.log": "3201253fb552de10174a3d119c5bc442bfc062607b261bab5e40cd1804b9d5d3",
@@ -2706,12 +2895,12 @@
       "ConstructiveSynthesis.NonStationarySGDTrackingTheory.log": "e0a66452cf247af04180e4ee92b6c451ee0e215fef2e54e3f7543e1408e1ef5a",
       "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses.log": "1aa47a7d473c4660ba53d255955a2d5135ad7429e3890ac09bfad8310890d612",
       "ConstructiveSynthesis.NonStationarySGDTracking.log": "e225dc118074525f58a6432662a1223b468e0ae9fc98159b11de239a74359a13",
-      "OpenFrontier.NonMarkovRobustnessTheory.log": "99fa769ec906b62996c76eb87d2d1a82fe17c792a465a241413adca8715bdf40",
-      "OpenFrontier.NonMarkovRobustnessWitnesses.log": "c9ee9055b4c9f5a7bfa822493888a7e015bb82188b2b04b6084cb7a17a2f8d90",
-      "OpenFrontier.NonMarkovRobustness.log": "29bbcf9a44e95e6df8009bebb72d5b96fcc6969b0faeb417009e7faabdc64693",
-      "ConstructiveSynthesis.APSSelfGenerationTheory.log": "00cd0917cdceaf18274e2726f8721779bf3010644ecd0f6fc20ff40259a2232a",
-      "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": "f6e8971841b37f443663762c20910a2b44a5e2079e2c33c70ca7d9d8f0a9ce02",
-      "ConstructiveSynthesis.APSSelfGeneration.log": "fd2a1fc511878b00710ae6aa6268120b5e7f6fdf24a32e2232da1d903adb6629",
+      "OpenFrontier.NonMarkovRobustnessTheory.log": "42b2f6736e5287e45a114e537cc919810484911048dc28a66382529163a0b128",
+      "OpenFrontier.NonMarkovRobustnessWitnesses.log": "9cd875beed3b9545e12017e48e4aac2d926b968104b8f2fb42b6cc7a982005cf",
+      "OpenFrontier.NonMarkovRobustness.log": "f15f48a602544559909598999978aaa55c1edabf885f30e98df0c697f5b75099",
+      "ConstructiveSynthesis.APSSelfGenerationTheory.log": "8573cc3eda5a0a52bae860f15abdba8da2b03dcba3bd2fa740894cb4bb379dca",
+      "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": "bc3f7b0ce6ca321ea23a7b2d3ec9090d3f1835542c79e21a584f21e777b3e095",
+      "ConstructiveSynthesis.APSSelfGeneration.log": "c0034a1667efc0d8ed499b4c09e82ef6749b80c30bc86eb1811e4c738621c464",
       "Becoming.ListFootprints.log": "412750642876abf67cd40f20bc5722092a03007227f490c24381f318393e0a8d",
       "Becoming.Continuity.log": "fd8c5ff443d2b6317cc086d37453b4d7d6238c29936280c59b99d13942e95d74",
       "Becoming.GaleNetwork.log": "001e0dea68fc5b08d13e40618acab78ec3a99a3adf18b2f0ddbdd0f0ba62ecb1",
@@ -2734,30 +2923,30 @@
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": "40a9fad55243f12cd7229e139d54ce0642fb0e7bab355b64184f1522f0861eaf",
       "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "67aa612dad28ed44dee7cf4338693540855e49d19e78e37e18190186c3a00649",
       "OverlappingBoundaries.StoppingConflictCore.log": "2a6e53ce1c1e6beb90533257be905845c9389ff691c3db0dda69d924bde66dbb",
-      "OverlappingBoundaries.DynamicsAndRegimes.log": "5b307339cacce30b14816ab287b0dfcc7f18215cf9103e9d8bb53daaa823a4a4",
-      "OverlappingBoundaries.StoppingConflictDynamics.log": "e7aa877230cd1c51bbd9d867fe11fd31bef30457d3b06d090b14f08ca5d58598",
+      "OverlappingBoundaries.DynamicsAndRegimes.log": "d7049a393874540ecafbcd85f8a4b7f4a865df062265191307a62c9f37ed2a82",
+      "OverlappingBoundaries.StoppingConflictDynamics.log": "ae9ff253acec26a30c6024b5095b72ba521f70b8a01944e66b1c19ab71bdfd32",
       "OperationalSpace.ContinuousDissipative.log": "55016528ed7c2510662a30e20e190146e72207ab9b8a32fd095d21ebc3d3cbc6",
-      "ScaleIrreducibility.ContinuousMargin.log": "74e02812e56e7c501e52ca8633947097aabab0a93b7e3f13e934aa6b43116db5",
+      "ScaleIrreducibility.ContinuousMargin.log": "485abf7200cd0e9fada64bfeb40331092387dfb86282e6d8f7f5ae9d6a35bc5c",
       "Becoming.LumpedSeeking.log": "0394ac484fc3484a69c3b6d33883a3731f18e27c7a34a8f7e2d86ef8e2c9337f",
       "ExpectedFreeEnergyReals.log": "35efaf04b6f10954ba22e268022471b80cbe2b5dd6aec5648dd1cf5601f2bfea",
-      "GenerativeViability.ContinuousFEPBridge.log": "3d3385b1415ce0ad7e4469877dc2acb743e7d22e71cc86c33fff6d1ebcf8c7a2",
-      "OpenOntology.ContinuousCondensationTheory.log": "24a32c1abb5c6376e159026421ec94b7d87434f06e783c391c4f9a8f473c3205",
-      "OpenOntology.ContinuousCondensationWitnesses.log": "03d6dace7c238f4eb12ff021c00694137a1b5c56a40db3a73cbbba85575dc158",
-      "OpenOntology.ContinuousCondensation.log": "5aae3efbfb4ec90391c1a6ccd88f2a30be5984f885cdf385aaf37366eb952a6d",
-      "OpenConcern.ReplicatorThresholdsTheory.log": "c686a1cb4652b7f30c8c421041b7bca50132e1efc5813ebfbad637c72be1e984",
-      "OpenConcern.ReplicatorThresholdsWitnesses.log": "c7943a222a959a25b622a6870ec03c77a4fbc0dd33b2179f4be1d09a738e4317",
-      "OpenConcern.ReplicatorThresholds.log": "a4360894c70b6207d79ec12484c0f624d54389cc5c8ab19939930efaffdc49d5",
-      "OpenFrontier.BasinSelectionFirewallTheory.log": "31d8ff1c5d37ef86d5683b8c88f302e75a8a85130136e2477c8fc97eb63d9761",
-      "OpenFrontier.BasinSelectionFirewallWitnesses.log": "f78053330ee533ae07974d0bd3019059f9c4b10d469e65a7743f313de5e8ef2b",
-      "OpenFrontier.BasinSelectionFirewall.log": "b1d87b2f78e6a7b348e06223dde277c2af535d5c76ba38278ebb76aaa1899d9a",
+      "GenerativeViability.ContinuousFEPBridge.log": "cdef206a97d37eb4d34f2bb548c8dce3319b45819bcbd5a7adabaa2d74d3a77c",
+      "OpenOntology.ContinuousCondensationTheory.log": "c1b3b59d4ca42e65e6aaa849285402b6e178ec2e5689cfb367f5e0777d7ee554",
+      "OpenOntology.ContinuousCondensationWitnesses.log": "fcc9df3549e1c3c1772da28353e774ccca9b31f2e2f427a6c944ac18b03dcb20",
+      "OpenOntology.ContinuousCondensation.log": "d4fd16f0e7a190a754f635d54fcd35b4ac4f672a7920e26638fde7b07723fb8c",
+      "OpenConcern.ReplicatorThresholdsTheory.log": "9a78f927270a67782b1e671965232b80a5b8e05e6800f7f6faf196921cb278cd",
+      "OpenConcern.ReplicatorThresholdsWitnesses.log": "9f81989a6bf55eb274311a71c4a8848e6794e9590f5195a97cf171259096a907",
+      "OpenConcern.ReplicatorThresholds.log": "39294f0814af5133b08032e81329a25166e9c46e1504f1dcd1fe7ffd12869f99",
+      "OpenFrontier.BasinSelectionFirewallTheory.log": "1fc697a08a8ea9e322e2076e39ac86aa33cd778c901453c5faf5a3dd4501152e",
+      "OpenFrontier.BasinSelectionFirewallWitnesses.log": "619fc97f3f16fdfd5bd80bb72f7f6416d8b4368a10e591be48cdfb14aed5a037",
+      "OpenFrontier.BasinSelectionFirewall.log": "7154f8a51e3dec6bf1f931c0b84f8c1b3f8fc62844b39842e80bba7abf7a7840",
       "OperationalSpace.InfiniteDim.log": "d2dcd701080a9c9af23469c561189ea2c5589ca8cf2d6d643b71a7f6223ebd1c",
       "ProbabilityCore.ClassicalRecovery.log": "6b2d0858f7865e74ba6f94a59a579a112beb0f4d2d5d725a5d0ccb05929498bb",
       "OpenFrontier.InfiniteDimAndRecovery.log": "2ad09b9710abca86bb5212b7c61d8010335308fa9f80c8d33b780669dbbf5c4c",
       "ResourceSpectrum.AsymptoticSpectrum.log": "f951b962af489864e9c2d71f7d1e2c6e29033c388b70ea4ec64a26c57b4504c4",
       "ResourceSpectrum.SharedObservationGeometry.log": "1e44b4620709bbf51f54a09cb7a51eb4e21c3ca55e245a171707b82602f3416d",
-      "OpenFrontier.AsymmetricZhige.log": "8c39b7569677ac6696f812d136e6225f2f7f1ecb77b16996105bbd654e5e5870",
-      "OpenFrontier.Synthesis.log": "1b4804831eac271d698f5e569818c2d44077e247414e1a4fa5d55b3139ce8ec2",
-      "OpenFrontier.log": "ce18f44dfdda834a35b13384229f110c8552fc6d7edb1e1599dadb54fed96d93",
+      "OpenFrontier.AsymmetricZhige.log": "5a25a7c9f3c5296fcc8b47fb80355a6a9287f853e679c39d941bf1f76310a2e5",
+      "OpenFrontier.Synthesis.log": "5f0a1a796f93d64131a5acbf1c1018f3d27f5a0c725eb56d04669d1429c50141",
+      "OpenFrontier.log": "b0088b361de5a2bde64909a5f200a4855ab6948fd3a8fe4a02f28e2558395bbf",
       "OpenFrontier_ConcernMorphogenesisAxiomAudit.log": "d54874248a8616db137b91f763db16d1dde032fe65998b679c9d1f22c8e6cfa0",
       "OpenFrontier_ConcernMorphogenesisSignatures.log": "5f69a8c4cc90ecb148774925e1d0fe1eebc8706cf7597d2a7321d204c82dc0ac",
       "OpenFrontier_EvolvingCertificatesCoreTheoryAxiomAudit.log": "22aa98abfffe263a824ee4f5076adb0b61e92cdf5857a2fad9f13b952dc7ff86",
@@ -2766,135 +2955,72 @@
       "OpenFrontier_EvolvingCertificatesCoreWitnessesSignatures.log": "6a1109239c1ad14242646ffb4fb5a2bf06e9e53d9d7e4fb858e4dcfa85ec3a6f",
       "OpenFrontier_EvolvingCertificatesAxiomAudit.log": "a0413bb605f7f710d6ebe1e4c72ad43b46eaf2e57c6148321cabc7e072288968",
       "OpenFrontier_EvolvingCertificatesSignatures.log": "ef0650f5f13f297fd329adc09c5a013a63af0a672dcdeab760da249eaad7a962",
-      "OpenFrontier_NonMarkovRobustnessTheoryAxiomAudit.log": "10daa485ffd22babf83399500c117899157e39a6326601d48df815d3ac8c1a02",
-      "OpenFrontier_NonMarkovRobustnessTheorySignatures.log": "98db85c31efc27fcf0e1fbd118225354a7afd8dca5a6d0b6aad1ac299c87e572",
-      "OpenFrontier_NonMarkovRobustnessWitnessesAxiomAudit.log": "b6e0d4c0292040873954c05923b5d9b6dbe872fbeb32728b76e90e4a56d58ff4",
-      "OpenFrontier_NonMarkovRobustnessWitnessesSignatures.log": "3c66fa3a5786878dee9decf8d8ac5bee4ff225ba13cffc2c4b568b6178b913d1",
-      "OpenFrontier_BasinSelectionFirewallTheoryAxiomAudit.log": "d55ad2e21ea9cb0db1c7f474d6c956578c09fa0c5673b50a3cd441724b347b53",
-      "OpenFrontier_BasinSelectionFirewallTheorySignatures.log": "d0095e32bf51603738f1c885affe9b7edbb707808296f9017a4907bf9d8a98d4",
-      "OpenFrontier_BasinSelectionFirewallWitnessesAxiomAudit.log": "665295f9336177b27bf7848bcfe51ee0a8244c29b747ff0b6ac496aeaeba4299",
-      "OpenFrontier_BasinSelectionFirewallWitnessesSignatures.log": "fbe4098c5ec53dd1e279dbf9c1923bc9caac748f87b14da1f1d3d1ff85c3258c",
-      "OpenFrontier_AsymmetricZhigeAxiomAudit.log": "141f684d592e0e72315078454fe36d92168cf78037b1f50d33fee14ccab32e72",
-      "OpenFrontier_AsymmetricZhigeSignatures.log": "50d4b0ee88eb7e6c8ef5c2b97679697482be485fb7f7dd69a4c9102e76ffebf6",
-      "OpenFrontier_SynthesisAxiomAudit.log": "68d950203e03936f1a6da64c9172daefa7d0695d54332910a7745cec8ce95594",
-      "OpenFrontier_SynthesisSignatures.log": "ff2b594ea4ceb850209409196d7a3be281e153b2096f33a05f967ece6760a380",
+      "OpenFrontier_NonMarkovRobustnessTheoryAxiomAudit.log": "770bfa7e1a26441e02a2eb06ea459cd7c90e7f2d2540466fe0e2dfca82c6edda",
+      "OpenFrontier_NonMarkovRobustnessTheorySignatures.log": "df356e27377ea65c9a1d58d1cbabba7ff51719d96e5bcf48391659d308566e28",
+      "OpenFrontier_NonMarkovRobustnessWitnessesAxiomAudit.log": "bdc89dd70750b975c9eb5d3658c8aca0962de3e91f85bd6b55f2972192547576",
+      "OpenFrontier_NonMarkovRobustnessWitnessesSignatures.log": "d4bb426a338bdbc81e18e40981a8f5bd0a7e4437b92204c157cd665df1659ff2",
+      "OpenFrontier_BasinSelectionFirewallTheoryAxiomAudit.log": "37e3a0bbdd4431b64b6507e938bff74c29df14af0e5d81c37f55e327b5494d25",
+      "OpenFrontier_BasinSelectionFirewallTheorySignatures.log": "361a25eb66e7185182c926124073a9757f89a63b57f130a9334f18e4147dfe6d",
+      "OpenFrontier_BasinSelectionFirewallWitnessesAxiomAudit.log": "4e118e8699ce333efeb30f3750fb7d6d44e5fb2c7bd298f4b6d9c65b3b0342a0",
+      "OpenFrontier_BasinSelectionFirewallWitnessesSignatures.log": "402087af605f024733791f8c4d7b951cfab06064c733fe6e8ccba0a5e71587a2",
+      "OpenFrontier_AsymmetricZhigeAxiomAudit.log": "4215172fc3e441f895b45814b1ec9c9667a096d91e7cd79665969a4e3396817e",
+      "OpenFrontier_AsymmetricZhigeSignatures.log": "5380bd153703e1ddc8d77b46043d7b99064ece67ff299be12e40e5e0e757fbdd",
+      "OpenFrontier_SynthesisAxiomAudit.log": "7833b32b04ee2eaa4018b2836499182bad58a5c8a9fa64d3dff17a0bea5d4e75",
+      "OpenFrontier_SynthesisSignatures.log": "9d309a058ee3f050fb2e102db89eed0c872d259b9eb0b595a17cad1e205c7625",
       "OpenFrontier_ConcernMorphogenesisEnvAudit.log": "d1521e624aeed15a16badd25ffcf42f2f3fb1581a24dadcdc84db44e382e0b58",
       "OpenFrontier_EvolvingCertificatesCoreTheoryEnvAudit.log": "d577bdce5ebf0aff0f1e8eb638a20e849057c5103165c9548112fa048eadad3f",
       "OpenFrontier_EvolvingCertificatesCoreWitnessesEnvAudit.log": "02aa6db872227f19540ccfb0ca004d6b1eb286234659c2c5c709591b0b46d043",
       "OpenFrontier_EvolvingCertificatesCoreEnvAudit.log": "cc946ced2fa7c8ea9b8f7b5d0ffafedb042436d620f5b3709fe7989b21b4f075",
       "OpenFrontier_EvolvingCertificatesEnvAudit.log": "8333b2914226a7b31e850696e3817503e2fd1632dcd1539b79b079c454c5a80e",
-      "OpenFrontier_NonMarkovRobustnessTheoryEnvAudit.log": "8814f3b7a064497f50f271045039eb1fce5fcc2c786e6a80313146c7ae7d5414",
-      "OpenFrontier_NonMarkovRobustnessWitnessesEnvAudit.log": "47355ebb789199c45a12168d2759e3c71f6d7419ad3e47dac6f0c98ab8583a91",
-      "OpenFrontier_NonMarkovRobustnessEnvAudit.log": "01c8dbf15e2dcb30d592c304d32cb3665f646c0d20da25ccfa723e7a66f2f5b8",
-      "OpenFrontier_BasinSelectionFirewallTheoryEnvAudit.log": "cce8881b0e47430e845e5ca80cc8968d2d6372d841be4be04ca4ee2dba494317",
-      "OpenFrontier_BasinSelectionFirewallWitnessesEnvAudit.log": "2c64c3f102de9d5f83cd80b00d7e6c46174db14f2bb3b6a67f5302cd3d5c6918",
-      "OpenFrontier_BasinSelectionFirewallEnvAudit.log": "0cc748ca2268cf151c71e88f367296691e2535cc6d257d730362bf8533029bae",
+      "OpenFrontier_NonMarkovRobustnessTheoryEnvAudit.log": "2b6a809882be6bff71a330b7c18ac9ef8f620f6fe46cc693529b43fb1e3e2cbc",
+      "OpenFrontier_NonMarkovRobustnessWitnessesEnvAudit.log": "d48de90eda3f9f5578406ac7ed95d5ecb146d3890dbfe3f170a0f0b7241b03f8",
+      "OpenFrontier_NonMarkovRobustnessEnvAudit.log": "615a5900dd2bce7228bbc25e2c53df76dbd8e333261f3960608a03f209ea9a45",
+      "OpenFrontier_BasinSelectionFirewallTheoryEnvAudit.log": "7b180d8f05684862848ca8aa6fedde8486b8e9fb55dedb8a4b32115ff0803ab0",
+      "OpenFrontier_BasinSelectionFirewallWitnessesEnvAudit.log": "d6e8514d221e4a9bfe80a8e8daf90757bc9cb4a4188f2974b5da460964026ab2",
+      "OpenFrontier_BasinSelectionFirewallEnvAudit.log": "e4226afeaf718888ddda05cfcc18b357184f6f3c95858ad33e20224a3881445f",
       "OpenFrontier_InfiniteDimAndRecoveryEnvAudit.log": "12fece676fab2ad14edbce97f18fe4e9cccb273705fab461777ef5c3fe11753b",
-      "OpenFrontier_AsymmetricZhigeEnvAudit.log": "5e81f2fc3ef0bad345c2a99eba65a7b553185fced471e4a5bc2580005308f3b6",
-      "OpenFrontier_SynthesisEnvAudit.log": "6ae9f6dcdff3f78c0f36366a46916720de99e0585a7157217edbe949ba8cc740",
-      "OpenFrontierEnvAudit.log": "de5817938924c8bcc174a7788caf7fc4e6b3e2575b831d93f2c4e03d76d8c44f"
+      "OpenFrontier_AsymmetricZhigeEnvAudit.log": "b644de7e70a2ffd3409d4dd2b2a894244bd9a0a304c0bec6460418968cb573c3",
+      "OpenFrontier_SynthesisEnvAudit.log": "22f9e60b8a64bae5c306fab8eab355a7a97e5881cd8ba34161a396fe4e2c8d71",
+      "OpenFrontierEnvAudit.log": "a22c2e7415d749ea1e1034d5c19f12b22d5caa695528461afe204e223a7d1440"
     },
     "seconds": {
-      "version.log": 0.05,
-      "Becoming.PassThroughDiscovery.log": 0.494,
-      "OpenFrontier.ConcernMorphogenesis.log": 0.605,
-      "ScaleIrreducibility.CoreTheory.log": 0.957,
-      "ScaleIrreducibility.CoreCatalytic.log": 0.563,
-      "ScaleIrreducibility.CoreWitnesses.log": 0.369,
-      "ScaleIrreducibility.Core.log": 0.299,
-      "OpenOntology.CoreTheory.log": 0.921,
-      "OpenOntology.CoreBridges.log": 0.765,
-      "OpenOntology.CoreWitnesses.log": 0.379,
-      "OpenOntology.Core.log": 0.785,
-      "Becoming.Withholding.log": 0.543,
-      "Becoming.RecordExtension.log": 0.26,
-      "Becoming.EventualWideningInstances.log": 0.581,
-      "Becoming.Wholes.log": 1.529,
-      "Becoming.PatternPassing.log": 0.566,
-      "Becoming.MapInstances.log": 0.842,
-      "Becoming.Remainder.log": 2.028,
-      "Becoming.Closing.log": 0.615,
-      "Becoming.Runaway.log": 0.382,
-      "Becoming.Thresholds.log": 0.591,
-      "Becoming.KeepingWidening.log": 2.154,
-      "Becoming.HeldPossible.log": 1.295,
-      "Becoming.WideningOnTheMap.log": 0.535,
-      "Becoming.TransformativeViability.log": 0.673,
-      "Becoming.StockFlowCore.log": 0.384,
-      "Becoming.GrammarCourse.log": 0.39,
-      "Becoming.GrammarCrossing.log": 0.27,
-      "Becoming.GrammarPath.log": 1.12,
-      "Becoming.GrammarRegularity.log": 0.395,
-      "Becoming.GuardedStep.log": 0.354,
-      "Becoming.GrammarScope.log": 0.54,
-      "Becoming.FiniteCycles.log": 0.425,
-      "Becoming.Centers.log": 0.33,
-      "Becoming.Frequency.log": 0.958,
-      "Becoming.MutualDependence.log": 0.418,
-      "Becoming.FlowCenters.log": 0.425,
-      "Becoming.OwnClass.log": 0.996,
-      "Becoming.SampledSelection.log": 0.509,
-      "Becoming.DeadlineCore.log": 0.39,
-      "Becoming.BeyondCoupling.log": 0.45,
-      "Becoming.PersistingChoices.log": 0.674,
-      "Becoming.ConditionInTime.log": 0.584,
-      "Becoming.ReadOffInTime.log": 1.254,
-      "Becoming.TurningInTime.log": 1.746,
-      "Becoming.WayUnderARule.log": 1.303,
-      "Becoming.ReadingsPersist.log": 1.584,
-      "Becoming.LineOnAStock.log": 3.367,
-      "Becoming.StockFlowBridge.log": 0.578,
-      "Becoming.ScopeDynamics.log": 5.005,
-      "Becoming.GrammarCases.log": 0.719,
-      "Becoming.Lifting.log": 0.422,
-      "Becoming.PremiseWitnesses.log": 0.5,
-      "Becoming.RoutesToC.log": 0.668,
-      "Becoming.EndogenousOrder.log": 3.309,
-      "Becoming.RelSpanWitnesses.log": 0.448,
-      "Becoming.DoubleKernel.log": 5.333,
-      "Becoming.EndogenousEmergence.log": 1.444,
-      "Becoming.DownstreamConcernAndMediatedReturn.log": 1.44,
-      "OpenConcern.CoreTheory.log": 1.311,
-      "OpenConcern.CoreWitnesses.log": 1.136,
-      "OpenConcern.Core.log": 1.106,
-      "ConstructiveSynthesis.WaldChernoffDetection.log": 9.66,
-      "OpenFrontier.NonMarkovRobustnessTheory.log": 5.358,
-      "OpenFrontier.NonMarkovRobustnessWitnesses.log": 6.148,
-      "OpenFrontier.NonMarkovRobustness.log": 3.888,
-      "ScaleIrreducibility.ContinuousMargin.log": 12.001,
-      "Becoming.LumpedSeeking.log": 0.45,
-      "ExpectedFreeEnergyReals.log": 22.496,
-      "GenerativeViability.ContinuousFEPBridge.log": 7.665,
-      "OpenOntology.ContinuousCondensationTheory.log": 14.594,
-      "OpenOntology.ContinuousCondensationWitnesses.log": 19.089,
-      "OpenOntology.ContinuousCondensation.log": 12.11,
-      "OpenConcern.ReplicatorThresholdsTheory.log": 9.283,
-      "OpenConcern.ReplicatorThresholdsWitnesses.log": 15.112,
-      "OpenConcern.ReplicatorThresholds.log": 4.231,
-      "OpenFrontier.BasinSelectionFirewallTheory.log": 8.596,
-      "OpenFrontier.BasinSelectionFirewallWitnesses.log": 4.555,
-      "OpenFrontier.BasinSelectionFirewall.log": 3.981,
-      "ProbabilityCore.ClassicalRecovery.log": 5.467,
-      "OpenFrontier.InfiniteDimAndRecovery.log": 3.026,
-      "OpenFrontier.AsymmetricZhige.log": 5.459,
-      "OpenFrontier.Synthesis.log": 3.579,
-      "OpenFrontier.log": 3.063,
-      "OpenFrontier_BasinSelectionFirewallTheoryAxiomAudit.log": 3.009,
-      "OpenFrontier_BasinSelectionFirewallTheorySignatures.log": 3.236,
-      "OpenFrontier_BasinSelectionFirewallWitnessesAxiomAudit.log": 3.577,
-      "OpenFrontier_BasinSelectionFirewallWitnessesSignatures.log": 3.858,
-      "OpenFrontier_AsymmetricZhigeAxiomAudit.log": 3.904,
-      "OpenFrontier_AsymmetricZhigeSignatures.log": 3.13,
-      "OpenFrontier_SynthesisAxiomAudit.log": 3.597,
-      "OpenFrontier_SynthesisSignatures.log": 3.121,
-      "OpenFrontier_BasinSelectionFirewallTheoryEnvAudit.log": 3.572,
-      "OpenFrontier_BasinSelectionFirewallWitnessesEnvAudit.log": 4.446,
-      "OpenFrontier_BasinSelectionFirewallEnvAudit.log": 3.812,
-      "OpenFrontier_AsymmetricZhigeEnvAudit.log": 5.001,
-      "OpenFrontier_SynthesisEnvAudit.log": 3.712,
-      "OpenFrontierEnvAudit.log": 3.845
+      "version.log": 0.053,
+      "Becoming.PassThroughDiscovery.log": 0.409,
+      "OpenFrontier.ConcernMorphogenesis.log": 0.567,
+      "OpenFrontier.NonMarkovRobustnessTheory.log": 18.173,
+      "OpenFrontier.NonMarkovRobustnessWitnesses.log": 4.609,
+      "OpenFrontier.NonMarkovRobustness.log": 2.921,
+      "OpenFrontier.BasinSelectionFirewallTheory.log": 7.47,
+      "OpenFrontier.BasinSelectionFirewallWitnesses.log": 4.203,
+      "OpenFrontier.BasinSelectionFirewall.log": 3.151,
+      "OperationalSpace.InfiniteDim.log": 8.551,
+      "OpenFrontier.InfiniteDimAndRecovery.log": 2.745,
+      "OpenFrontier.AsymmetricZhige.log": 4.073,
+      "OpenFrontier.Synthesis.log": 3.759,
+      "OpenFrontier.log": 3.234,
+      "OpenFrontier_NonMarkovRobustnessTheoryAxiomAudit.log": 2.928,
+      "OpenFrontier_NonMarkovRobustnessTheorySignatures.log": 3.234,
+      "OpenFrontier_NonMarkovRobustnessWitnessesAxiomAudit.log": 3.503,
+      "OpenFrontier_NonMarkovRobustnessWitnessesSignatures.log": 3.128,
+      "OpenFrontier_BasinSelectionFirewallTheoryAxiomAudit.log": 3.74,
+      "OpenFrontier_BasinSelectionFirewallTheorySignatures.log": 3.033,
+      "OpenFrontier_BasinSelectionFirewallWitnessesAxiomAudit.log": 2.924,
+      "OpenFrontier_BasinSelectionFirewallWitnessesSignatures.log": 2.885,
+      "OpenFrontier_AsymmetricZhigeAxiomAudit.log": 2.916,
+      "OpenFrontier_AsymmetricZhigeSignatures.log": 2.882,
+      "OpenFrontier_SynthesisAxiomAudit.log": 2.976,
+      "OpenFrontier_SynthesisSignatures.log": 2.936,
+      "OpenFrontier_NonMarkovRobustnessTheoryEnvAudit.log": 3.299,
+      "OpenFrontier_NonMarkovRobustnessWitnessesEnvAudit.log": 3.951,
+      "OpenFrontier_NonMarkovRobustnessEnvAudit.log": 3.477,
+      "OpenFrontier_BasinSelectionFirewallTheoryEnvAudit.log": 3.802,
+      "OpenFrontier_BasinSelectionFirewallWitnessesEnvAudit.log": 3.438,
+      "OpenFrontier_BasinSelectionFirewallEnvAudit.log": 3.29,
+      "OpenFrontier_AsymmetricZhigeEnvAudit.log": 3.36,
+      "OpenFrontier_SynthesisEnvAudit.log": 3.524,
+      "OpenFrontierEnvAudit.log": 3.477
     },
-    "wall_seconds": 294.049
+    "wall_seconds": 133.764
   },
   "inherited_receipts": {
     "GenerativeCore": [
@@ -10870,8 +10996,6 @@
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "ObservationalChannels.ObservationalFidelity": [
-      "frontier-b/frontier-b-verification.json",
-      "info-theory-closure/info-theory-closure-verification.json",
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/dephasing-verification.json",
@@ -10889,8 +11013,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json"
+      "representation/perron-primitive-verification.json"
     ],
     "ConstructiveSynthesis.VilleSupermartingale": [
       "constructive-synthesis/constructive-synthesis-verification.json",
@@ -10944,12 +11067,10 @@
     ],
     "ConstructiveSynthesis.WaldChernoffDetectionTheory": [
       "constructive-synthesis/constructive-synthesis-verification.json",
-      "frontier-b/frontier-b-verification.json",
       "pass-through/pass-through-verification.json"
     ],
     "ConstructiveSynthesis.WaldChernoffDetectionWitnesses": [
       "constructive-synthesis/constructive-synthesis-verification.json",
-      "frontier-b/frontier-b-verification.json",
       "pass-through/pass-through-verification.json"
     ],
     "ConstructiveSynthesis.WaldChernoffDetection": [
@@ -11073,16 +11194,22 @@
     ],
     "Becoming.Continuity": [
       "becoming/becoming-verification.json",
+      "frontier-b/frontier-b-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json"
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.GaleNetwork": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.DivisionAcrossConditions": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.RelativePosition": [
       "becoming/becoming-verification.json",
@@ -13320,7 +13447,6 @@
     "Becoming.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Distinguishing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.DivisionAcrossConditions.lean": "85dafccb29cfeb0702bc734d69c60a4155c53c18cf41a18855a487fa81ce40e5",
     "Becoming.DivisionAcrossConditions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.DoubleKernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.DownstreamConcernAndMediatedReturn.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13353,7 +13479,6 @@
     "Becoming.Frontier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FrontierWorlds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Gain.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.GaleNetwork.lean": "9968836d7da06d637573be8e4036ec55fc2e2af05324612ba7815a3d57b4ca55",
     "Becoming.GaleNetwork.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Gated.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13551,7 +13676,9 @@
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.VilleSupermartingale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.WaldChernoffDetection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.WaldChernoffDetectionTheory.lean": "33096c5681ecef7235c4cc12630623381ac6864d7f712564b45c87496a42cbf7",
     "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.lean": "7f5ab15b012559bccfec2bf27aead6475bd1726bed5b90abb0243155052bf59f",
     "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ExpectedFreeEnergyReals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "FreeEnergyReals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13572,6 +13699,7 @@
     "GenerativeViability.ReserveCoupledReadingTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeViability.ReserveCoupledReadingWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InquirySufficiency.log": "34c3b77a268784c2e82a9b368559c1a5ac2ee7c1f32f776b6d03110dbeb4ddf0",
+    "ObservationalChannels.ObservationalFidelity.lean": "f3175793e106f2fe54ebd146dcc3f0dd192a1fb5071d15e24c7dfbffc8b0241f",
     "ObservationalChannels.ObservationalFidelity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenConcern.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenConcern.CoreTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13697,7 +13825,6 @@
     "ScaleIrreducibility.CoreCatalytic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.CoreTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.CoreWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "3c088ece88e689379e282536862a790157eba4c0ffe86eaf53f97cac7a2c0eec",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

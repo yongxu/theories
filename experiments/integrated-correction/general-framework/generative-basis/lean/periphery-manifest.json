@@ -1738,6 +1738,20 @@
       "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
     },
     {
+      "module": "WorldModelLanguage",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "meta-polarity-neural-to-language-condensation-and-grounded-closed-loop-learning",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "world-model-language/WorldModelLanguage.lean",
+      "receipt": "world-model-language/world-model-language-verification.json",
+      "checker": "world-model-language/check_world_model_language.py",
+      "tamper_test": "world-model-language/test_world_model_language_tampers.py"
+    },
+    {
       "module": "AestheticMirrorHA4",
       "region": "knowing",
       "layer": "bridges-domain",
@@ -1764,6 +1778,34 @@
       "receipt": "tier1-unified-spine/tier1-unified-spine-verification.json",
       "checker": "tier1-unified-spine/check_tier1_unified_spine.py",
       "tamper_test": "tier1-unified-spine/test_tier1_unified_spine_tampers.py"
+    },
+    {
+      "module": "InstitutionalDynamics",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "exit-vs-voice-feedback-and-generational-rate-race-institutional-dynamics",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "institutional-dynamics/InstitutionalDynamics.lean",
+      "receipt": "institutional-dynamics/institutional-dynamics-verification.json",
+      "checker": "institutional-dynamics/check_institutional_dynamics.py",
+      "tamper_test": "institutional-dynamics/test_institutional_dynamics_tampers.py"
+    },
+    {
+      "module": "ContinuousConceptEmergence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "continuous-concept-emergence-nonlinear-spectral-and-passthrough-boundary-bridge",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "continuous-concept-emergence/ContinuousConceptEmergence.lean",
+      "receipt": "continuous-concept-emergence/continuous-concept-emergence-verification.json",
+      "checker": "continuous-concept-emergence/check_continuous_concept_emergence.py",
+      "tamper_test": "continuous-concept-emergence/test_continuous_concept_emergence_tampers.py"
     }
   ]
 }

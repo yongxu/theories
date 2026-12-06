@@ -11,16 +11,16 @@
     "test_complexity_barriers_tampers.py": "c7b5a02043d827866019576a29d1c0dd2b3c5d80a0dc31b8ea56775e3c6f3ec7"
   },
   "counts": {
-    "def": 382,
-    "theorem": 376,
+    "def": 383,
+    "theorem": 375,
     "type": 29
   },
   "frozen": {
     "diff_main_tip": [],
     "diff_merge_base": [],
-    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
-    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
-    "merge_base": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
+    "head": "36ecb569de55ecc496d2d3d64360f32038f8b9a7",
+    "main": "f165a6c052138bd76aeea15f716214f711d40987",
+    "merge_base": "2d9131ba7e22c7295528aba9469cb660e0274f11",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -326,10 +326,8 @@
           "kind": "theorem"
         },
         "ComplexityBarriers.Gaussian.distinct_of_nodup": {
-          "axioms": [
-            "propext"
-          ],
-          "kind": "theorem"
+          "axioms": [],
+          "kind": "def"
         },
         "ComplexityBarriers.Gaussian.free_column": {
           "axioms": [],
@@ -1324,8 +1322,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 92,
-      "authored_theorem_count": 89,
+      "authored_def_count": 93,
+      "authored_theorem_count": 88,
       "authored_type_count": 4,
       "expected_theorems": [
         "ComplexityBarriers.zeroValid_sat_trivial",
@@ -1357,6 +1355,7 @@
         "Becoming.FieldElimination",
         "Becoming.Gluing",
         "Becoming.StandpointReports",
+        "Becoming.Exclusion",
         "Mathlib.Data.Fin.VecNotation",
         "Mathlib.Data.Fintype.Card",
         "Mathlib.Data.List.FinRange",
@@ -2683,7 +2682,7 @@
           "kind": "def"
         }
       },
-      "sha256": "1675d1db16935708c02eb7c666975bae0f412075f9f0a35a3bdac637d93c2619",
+      "sha256": "721e912909c932469b55a32942024e22921b8518a96b51a09fc7a6859cf5d9da",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15748,7 +15747,7 @@
   },
   "source_sha256": {
     "ComplexityBarriers": "c0124a908a0970e6e46d92505df6329b5d9ed265b413ec42302c3e717e4e946c",
-    "ComplexityBarriers.PolymorphismAndReductions": "1675d1db16935708c02eb7c666975bae0f412075f9f0a35a3bdac637d93c2619",
+    "ComplexityBarriers.PolymorphismAndReductions": "721e912909c932469b55a32942024e22921b8518a96b51a09fc7a6859cf5d9da",
     "ComplexityBarriers.ProjectionVsComputation": "9ad453f4ca8a2ab4afc5853e979a4c00f4d1c91633e5f1fc5a17dc9b4df6d393",
     "ComplexityBarriers.ProofComplexityPHP": "0e986a7a3dbb91e28d4a7a97426ded97497be993fa7fd5b9c6c885a919491f60",
     "ComplexityBarriers.TimeHierarchyAndBGS": "ef3d9050d71c9df2d28b717c21bef5e0b6d22121d21664412548efdeac7d5690"
@@ -15789,5 +15788,5 @@
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "trust_boundary": "Local repository verification harness for reviewed source. Read-only source snapshots and a temporary build directory do not provide an OS sandbox against arbitrary untrusted Lean compiler plugins.",
-  "utc": "20261205T013347Z"
+  "utc": "20261206T165957Z"
 }

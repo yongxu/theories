@@ -609,3 +609,18 @@ roots = ["AestheticMirrorHA4"]
 name = "Tier1UnifiedSpine"
 srcDir = "tier1-unified-spine"
 roots = ["Tier1UnifiedSpine"]
+
+[[lean_lib]]
+name = "InstitutionalDynamics"
+srcDir = "institutional-dynamics"
+roots = ["InstitutionalDynamics"]
+
+[[lean_lib]]
+name = "ContinuousConceptEmergence"
+srcDir = "continuous-concept-emergence"
+roots = ["ContinuousConceptEmergence"]
+
+[[lean_lib]]
+name = "WorldModelLanguage"
+srcDir = "world-model-language"
+roots = ["WorldModelLanguage"]

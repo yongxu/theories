@@ -130,7 +130,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/global-tables-verification.json",
       "role": "receipt",
-      "sha256": "ecdbd22003f0541a8546d632a32c5666284dc99d6f5999a4ad0428a2c70b7259"
+      "sha256": "cf50a8f75e1ede68a4ee247a2a84a8d4715427479fa543ebc2082e36deb3b55e"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/global-tables-2026-12-01/README.md",
@@ -161,7 +161,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [

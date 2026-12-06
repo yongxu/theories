@@ -369,7 +369,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
       "role": "receipt",
-      "sha256": "33d20f6a45f30d759e95878939059d0e308e69c395187d9771be34f1a40108e3"
+      "sha256": "b6301747c1e73e6cfc0ebc071d18881676573390c8e583724513246b1e43fd58"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",
@@ -512,7 +512,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "5ac058f55f77e699d7d8d759be8fad724d5404b868e8ca60d4267864840d41c0"
+      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
     }
   ],
   "proof_bindings": [
