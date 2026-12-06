@@ -28,7 +28,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         """epistemicMu0 ⟂ₘ epistemicMu1""",
         """exact pbr_continuous_vs_single_copy_epistemic_wall.1.1""",
         """have h := pbr_general_angle_measure_mutuallySingular 1 one_pos (le_refl 1)
-  exact h.2.2.2 ℝ epistemicZModel""",
+  exact h.2.2.2.2 ℝ epistemicZModel""",
         r"type mismatch",
     ),
     "real_local_tomo_exact_bypass": (

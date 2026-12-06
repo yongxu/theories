@@ -209,7 +209,7 @@ theorem real_local_tomography_coarsen_and_complex_selection
 /-! ## Section 3: Relativistic `MicrocausalityNet` Spacelike No-Signaling as a `WindowOrder` Invariant -/
 
 /-- Local expectation-value observation window attached to causal region `R` of `MicrocausalityNet`. -/
-def regionExpWindow {Reg n : Type} [Fintype n] [DecidableEq n]
+noncomputable def regionExpWindow {Reg n : Type} [Fintype n] [DecidableEq n]
     (net : MicrocausalityNet Reg n) (R : Reg) (σ : DensityState n) :
     { B : Matrix n n ℂ // B ∈ net.alg R } → ℂ :=
   fun B => (σ.mat * B.val).trace

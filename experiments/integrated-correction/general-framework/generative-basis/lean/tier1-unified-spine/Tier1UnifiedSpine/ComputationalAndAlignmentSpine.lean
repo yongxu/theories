@@ -164,7 +164,7 @@ structure WhiteBoxTC0AndWilliamsWitness : Prop where
       tc0SparseBottomOps concreteTC0SparseBottomSpec n < 2 ^ n
   wall1bDichotomy :
     ∀ (n s1Sparse s1General B L k : Nat),
-      64 ≤ n → 4 ≤ k → k ^ 3 ≤ n → 1 ≤ B → 2 ≤ L → L ≤ n / 8 →
+      4 ≤ k → k ^ 3 ≤ n → 1 ≤ B → 2 ≤ L → L ≤ n / 8 →
       2 * B ≤ 2 ^ L → s1Sparse ≤ 2 ^ L → L * s1Sparse ≤ n / 4 → n + 1 ≤ s1General →
       qmitmOps n s1Sparse B ≤ 2 ^ (n - k) ∧
       qmitmOps n s1Sparse B < 2 ^ n ∧
@@ -192,7 +192,6 @@ theorem whitebox_tc0_williams_wall1b_holds : WhiteBoxTC0AndWilliamsWitness where
       (concreteTC0SparseBottomSpec.binOf n)
       (concreteTC0SparseBottomSpec.logWidthOf n)
       (concreteTC0SparseBottomSpec.savingOf n)
-      (Nat.le_trans concreteTC0SparseBottomSpec.n0_ge_64 hn)
       (concreteTC0SparseBottomSpec.saving_ge_4 n hn)
       (concreteTC0SparseBottomSpec.saving_cube_le n hn)
       (concreteTC0SparseBottomSpec.logWidth_ge_2 n hn)
