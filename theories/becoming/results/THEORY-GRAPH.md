@@ -6,9 +6,9 @@
 
 [中文（各章一览）](THEORY-GRAPH.zh.md) · 101–131 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 36–47 minutes.
 
-One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3811 nodes, 9371 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
+One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3812 nodes, 9375 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
 
-> **Evidence for graph edges.** 0 of 3,811 nodes here are atlas entities (dynamics, exits, transitions, tests, premises or correspondences live in `atlas.json` and meet this graph through records and chapter-section anchors). The 1,938 `formal-reuse` edges come from record metadata. Matching declarations against the Lean proof-uses print gives `confirmed_direct`: 1,370, `confirmed_reverse_only`: 69, `unconfirmed_direct`: 340, `no_theorem_data`: 159. The print records direct constant references without unfolding definitions. A reverse-only witness supports the opposite direction; no direct match is not a disproof. `no_theorem_data` means at least one record has no declaration in the print.
+> **Evidence for graph edges.** 0 of 3,812 nodes here are atlas entities (dynamics, exits, transitions, tests, premises or correspondences live in `atlas.json` and meet this graph through records and chapter-section anchors). The 1,938 `formal-reuse` edges come from record metadata. Matching declarations against the Lean proof-uses print gives `confirmed_direct`: 1,370, `confirmed_reverse_only`: 69, `unconfirmed_direct`: 340, `no_theorem_data`: 159. The print records direct constant references without unfolding definitions. A reverse-only witness supports the opposite direction; no direct match is not a disproof. `no_theorem_data` means at least one record has no declaration in the print.
 
 Two pictures, the dynamics first: [the terrain](atlas/TERRAIN.md) shows the dynamics of [the atlas](atlas/ATLAS.md) and the exits recorded between their families, drawn by `tools/research/atlas.py` from the atlas's entries alone, an arrow a count of exits, not a route; the picture under [the chapters at a glance](#the-spine) shows the chapters and their recorded uses of one another.
 
@@ -102,6 +102,7 @@ A region's results are the records whose home section is in its chapter, so the 
 | Significance and alignment | 0 | 118 | 81 | 0 |
 | Method and the formal core | 0 | 26 | 29 | 0 |
 | To retire | 0 | 7 | 0 | 0 |
+| Not yet assigned | 0 | 0 | 1 | 0 |
 
 <a id="the-spine-what-it-shows-and-does-not-show"></a>
 
@@ -1133,6 +1134,11 @@ Results (7):
 - [Revision comes to drawing everything](records/revision-comes-to-drawing-everything.md) (superseded) ·
 
 
+## Not yet assigned
+
+Modules (1, 0 stated on the grammar): `GaleNetwork`
+
+
 ## Not yet on the root
 
-476 of 608 core modules do not yet state their theorems on the grammar (they neither are a grammar module nor import one); lifting them, as the continuation family was lifted, is the restructure's remaining formal work. A result marked · is not yet stated by a section of a live chapter.
+477 of 609 core modules do not yet state their theorems on the grammar (they neither are a grammar module nor import one); lifting them, as the continuation family was lifted, is the restructure's remaining formal work. A result marked · is not yet stated by a section of a live chapter.
