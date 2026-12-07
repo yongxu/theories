@@ -1,0 +1,179 @@
+// 《观盲篇》—— Becoming.Kernel.Modal 全六十七律（纯无花括号古典文，跨宇宙多态，daoli-goal 独立校验，零公理导出）
+序。
+// 0. 核底构造与极简引理（Exists / Prod / List / Process / Trace / Le）
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+mk (w 为 α) (h 为 P w)。
+构 Prod.{u, v} (A 为 Type u) (B 为 Type v) 为 Type (max u v) 曰
+fst 为 A、snd 为 B。
+型 List.{u} (α 为 Type u) 为 Type u 曰
+nil、 cons (hd 为 α) (tl 为 List.{u} α)。
+构 Process.{u, v} (S 为 Type u) (A 为 Type v) 为 Type (max u v) 曰
+step 为 由 S 至 由 A 至 由 S 至 命。
+型 Trace.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) 为 由 S 至 由 List.{v} A 至 由 S 至 命 曰
+nil (s 为 S) 为 Trace.{u, v} S A P s (List.nil.{v} A) s、 cons (s 为 S) (m 为 S) (t 为 S) (a 为 A) (as 为 List.{v} A) (hs 为 @Process.step.{u, v} S A P s a m) (ht 为 Trace.{u, v} S A P m as t) 为 Trace.{u, v} S A P s (List.cons.{v} A a as) t。
+型 Le (n 为 数) 为 由 数 至 命 曰
+refl 为 Le n n、 step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
+定 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 曰
+@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq。
+定 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 曰
+eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x)。
+定 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 曰
+eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1。
+定 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 曰
+并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h。
+定 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 曰
+并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h。
+定 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 曰
+Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx。
+定 and_elim (A 为 命) (B 为 命) (G 为 命) (h 为 并 A B) (k 为 A 即 B 即 G) 为 G 曰
+并之归 A B (函 (_ 为 并 A B) => G) k h。
+定 iff_refl (P 为 命) 为 (P ↔ P) 曰
+@并证 (P 即 P) (P 即 P) (函 (h 为 P) => h) (函 (h 为 P) => h)。
+定 iff_symm (P 为 命) (Q 为 命) (h 为 P ↔ Q) 为 (Q ↔ P) 曰
+@并证 (Q 即 P) (P 即 Q) (sndP (P 即 Q) (Q 即 P) h) (fstP (P 即 Q) (Q 即 P) h)。
+定 iff_trans (P 为 命) (Q 为 命) (R 为 命) (h1 为 P ↔ Q) (h2 为 Q ↔ R) 为 (P ↔ R) 曰
+@并证 (P 即 R) (R 即 P) (函 (p 为 P) => (fstP (Q 即 R) (R 即 Q) h2) ((fstP (P 即 Q) (Q 即 P) h1) p)) (函 (r 为 R) => (sndP (P 即 Q) (Q 即 P) h1) ((sndP (Q 即 R) (R 即 Q) h2) r))。
+定 le_of_succ_le (n 为 数) (m 为 数) (h 为 Le (继 n) m) 为 Le n m 曰
+Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h。
+定 le_trans (n 为 数) (m 为 数) (k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 曰
+Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2。
+// 1. 统一关系模态必算（Box & Closed）
+定 Box.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰
+凡 (y 为 S)，R x y 即 P y。
+定 Closed.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 命 曰
+凡 (x 为 S)，P x 即 Box.{u} S R P x。
+律 box_mono.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (Q 为 由 S 至 命) (hSub 为 凡 (x 为 S)，P x 即 Q x) (x 为 S) (hBox 为 Box.{u} S R P x) 为 Box.{u} S R Q x 证
+确 (函 y hxy => hSub y (hBox y hxy))。
+律 box_antitone_rel.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (R' 为 由 S 至 由 S 至 命) (hRefines 为 凡 (x 为 S) (y 为 S)，R' x y 即 R x y) (P 为 由 S 至 命) (x 为 S) (hBox 为 Box.{u} S R P x) 为 Box.{u} S R' P x 证
+确 (函 y hxy => hBox y (hRefines x y hxy))。
+律 closed_iff_respects.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 (Closed.{u} S R P ↔ (凡 (x 为 S) (y 为 S)，R x y 即 P x 即 P y)) 证
+确 (@并证 (Closed.{u} S R P 即 (凡 (x 为 S) (y 为 S)，R x y 即 P x 即 P y)) ((凡 (x 为 S) (y 为 S)，R x y 即 P x 即 P y) 即 Closed.{u} S R P) (函 h x y hr hx => h x hx y hr) (函 h x hx y hr => h x y hr hx))。
+律 closed_antitone_rel.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (R' 为 由 S 至 由 S 至 命) (hRefines 为 凡 (x 为 S) (y 为 S)，R' x y 即 R x y) (P 为 由 S 至 命) (hClosed 为 Closed.{u} S R P) 为 Closed.{u} S R' P 证
+确 (函 x hx y hxy => hClosed x hx y (hRefines x y hxy))。
+定 procStepRel.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (s 为 S) (t 为 S) 为 命 曰
+Exists.{succ v} A (函 (a 为 A) => @Process.step.{u, v} S A P s a t)。
+律 closed_iff_process_invariant.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (I 为 由 S 至 命) 为 (Closed.{u} S (procStepRel.{u, v} S A P) I ↔ (凡 (s 为 S) (a 为 A) (t 为 S)，@Process.step.{u, v} S A P s a t 即 I s 即 I t)) 证
+确 (@并证
+(Closed.{u} S (procStepRel.{u, v} S A P) I 即 (凡 (s 为 S) (a 为 A) (t 为 S)，@Process.step.{u, v} S A P s a t 即 I s 即 I t)) ((凡 (s 为 S) (a 为 A) (t 为 S)，@Process.step.{u, v} S A P s a t 即 I s 即 I t) 即 Closed.{u} S (procStepRel.{u, v} S A P) I) (函 hClosed s a t hStep hs => hClosed s hs t (Exists.mk.{succ v} A (函 (a' 为 A) => @Process.step.{u, v} S A P s a' t) a hStep)) (函 hInv s hs t hEx => ex_elim.{succ v} A (函 (a' 为 A) => @Process.step.{u, v} S A P s a' t) (I t) hEx (函 a hStep => hInv s a t hStep hs)))。
+律 respecting_reads_alike.{u, v, w} (U 为 Type u) (W 为 Type v) (V 为 Type w) (R 为 由 U 至 由 U 至 命) (reads 为 由 W 至 由 V 至 命) (same 为 由 V 至 由 V 至 命) (hOne 为 凡 (w 为 W) (a 为 V) (b 为 V)，reads w a 即 reads w b 即 same a b) (j 为 由 U 至 W) (u1 为 U) (u2 为 U) (hR 为 R u1 u2) (a 为 V) (b 为 V) (hPass 为 R u1 u2 即 reads (j u1) a 即 reads (j u2) a) (ha 为 reads (j u1) a) (hb 为 reads (j u2) b) 为 same a b 证
+确 (hOne (j u2) a b (hPass hR ha) hb)。
+律 Closed.not_entails.{u} (U 为 Type u) (R 为 由 U 至 由 U 至 命) (P 为 由 U 至 命) (Target 为 由 U 至 命) (hClosed 为 Closed.{u} U R P) (hEntails 为 凡 (u 为 U)，P u 即 Target u) (u 为 U) (u0 为 U) (hRel 为 R u u0) (hFails 为 非 Target u0) 为 非 P u 证
+确 (函 hu => hFails (hEntails u0 (hClosed u hu u0 hRel)))。
+律 Closed.cannot_entail.{u} (U 为 Type u) (R 为 由 U 至 由 U 至 命) (P 为 由 U 至 命) (Target 为 由 U 至 命) (hClosed 为 Closed.{u} U R P) (u 为 U) (u0 为 U) (hHolds 为 P u) (hRel 为 R u u0) (hFails 为 非 Target u0) 为 非 (凡 (x 为 U)，P x 即 Target x) 证
+确 (函 hEntails => Closed.not_entails.{u} U R P Target hClosed hEntails u u0 hRel hFails hHolds)。
+// 2. 不可分辨总线与语境摘要
+律 factorizing_cert_iff_closed.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (PropU 为 由 U 至 命) 为 (Exists.{succ u} (由 U 至 命) (函 (cert 为 由 U 至 命) => 并 (Closed.{u} U Agree cert) (凡 (u 为 U)，cert u ↔ PropU u)) ↔ Closed.{u} U Agree PropU) 证
+施 并证、 入 hEx、施 (ex_elim.{succ u} _ _ _ hEx)、入 cert hCE、入 x hx y hAgree、 确 ((fstP _ _ ((sndP _ _ hCE) y)) ((fstP _ _ hCE) x ((sndP _ _ ((sndP _ _ hCE) x)) hx) y hAgree))、 入 hClosed、施 (Exists.mk.{succ u} (由 U 至 命) _ PropU)、 施 并证、确 hClosed、入 u、确 (iff_refl (PropU u))。
+律 agree_refutes_closed_cert.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (PropU 为 由 U 至 命) (u1 为 U) (u2 为 U) (hAgree 为 Agree u1 u2) (hYes 为 PropU u1) (hNo 为 非 PropU u2) (cert 为 由 U 至 命) (hClosed 为 Closed.{u} U Agree cert) 为 并 ((凡 (u 为 U)，cert u 即 PropU u) 即 非 cert u1) (并 ((凡 (u 为 U)，PropU u 即 cert u) 即 cert u2) (非 (并 (凡 (u 为 U)，PropU u 即 cert u) (凡 (u 为 U)，cert u 即 PropU u)))) 证
+施 并证、入 hSound、确 (Closed.not_entails.{u} U Agree cert PropU hClosed hSound u1 u2 hAgree hNo)、 施 并证、入 hComp、确 (hClosed u1 (hComp u1 hYes) u2 hAgree)、 入 hBoth、施 (and_elim _ _ _ hBoth)、入 hComp hSound、 确 (Closed.not_entails.{u} U Agree cert PropU hClosed hSound u1 u2 hAgree hNo (hComp u1 hYes))。
+律 widening_preserves_closed.{u} (U 为 Type u) (AgreeCoarse 为 由 U 至 由 U 至 命) (AgreeWide 为 由 U 至 由 U 至 命) (P 为 由 U 至 命) (hRefines 为 凡 (x 为 U) (y 为 U)，AgreeWide x y 即 AgreeCoarse x y) (hClosed 为 Closed.{u} U AgreeCoarse P) 为 Closed.{u} U AgreeWide P 证
+确 (closed_antitone_rel.{u} U AgreeCoarse AgreeWide hRefines P hClosed)。
+律 merged_reads_alike.{u, v, w} (Q 为 Type u) (W 为 Type v) (V 为 Type w) (reads 为 由 W 至 由 V 至 命) (same 为 由 V 至 由 V 至 命) (hOne 为 凡 (w 为 W) (a 为 V) (b 为 V)，reads w a 即 reads w b 即 same a b) (judge 为 由 Q 至 W) (k 为 Q) (k' 为 Q) (hk 为 k 同于 k') (a 为 V) (b 为 V) (ha 为 reads (judge k) a) (hb 为 reads (judge k') b) 为 same a b 证
+确 (respecting_reads_alike.{u, v, w} Q W V (函 (x 为 Q) (y 为 Q) => x 同于 y) reads same hOne judge k k' hk a b (函 hEq hRead => eq_subst.{u} Q (函 (z 为 Q) => reads (judge z) a) k k' hEq hRead) ha hb)。
+律 judge_alike_on.{u, v, w, x} (S 为 Type u) (Q 为 Type v) (W 为 Type w) (V 为 Type x) (reads 为 由 W 至 由 V 至 命) (same 为 由 V 至 由 V 至 命) (hOne 为 凡 (w 为 W) (a 为 V) (b 为 V)，reads w a 即 reads w b 即 same a b) (D 为 由 S 至 命) (q 为 由 S 至 Q) (f 为 由 S 至 V) (judge 为 由 Q 至 W) (hJudge 为 凡 (s 为 S)，D s 即 reads (judge (q s)) (f s)) 为 凡 (s 为 S) (t 为 S)，D s 即 D t 即 q s 同于 q t 即 same (f s) (f t) 证
+入 s t hs ht hq、确 (merged_reads_alike.{v, w, x} Q W V reads same hOne judge (q s) (q t) hq (f s) (f t) (hJudge s hs) (hJudge t ht))。
+律 merged_refutes_judge.{u, v, w, x} (S 为 Type u) (Q 为 Type v) (W 为 Type w) (V 为 Type x) (reads 为 由 W 至 由 V 至 命) (same 为 由 V 至 由 V 至 命) (hOne 为 凡 (w 为 W) (a 为 V) (b 为 V)，reads w a 即 reads w b 即 same a b) (D 为 由 S 至 命) (q 为 由 S 至 Q) (f 为 由 S 至 V) (s 为 S) (t 为 S) (hs 为 D s) (ht 为 D t) (hq 为 q s 同于 q t) (hApart 为 非 same (f s) (f t)) 为 非 (Exists.{succ (max v w)} (由 Q 至 W) (函 (judge 为 由 Q 至 W) => 凡 (u' 为 S)，D u' 即 reads (judge (q u')) (f u'))) 证
+入 hEx、施 (ex_elim.{succ (max v w)} _ _ _ hEx)、入 judge hJudge、 确 (hApart (judge_alike_on.{u, v, w, x} S Q W V reads same hOne D q f judge hJudge s t hs ht hq))。
+定 fiberDecode.{u, v} (S 为 Type u) (Q 为 Type v) (q 为 由 S 至 Q) (P 为 由 S 至 命) (z 为 Q) 为 命 曰
+Exists.{succ u} S (函 (s 为 S) => 并 (q s 同于 z) (P s))。
+律 fiberDecode_exact_iff.{u, v} (S 为 Type u) (Q 为 Type v) (q 为 由 S 至 Q) (P 为 由 S 至 命) 为 ((凡 (s 为 S)，fiberDecode.{u, v} S Q q P (q s) ↔ P s) ↔ (凡 (s 为 S) (t 为 S)，q s 同于 q t 即 P s 即 P t)) 证
+施 并证、 入 hExact s t hq、 确 (merged_reads_alike.{v, 0, 0} Q 命 命 (函 (w 为 命) (a 为 命) => w ↔ a) (函 (a 为 命) (b 为 命) => a 即 b) (函 _ _ _ h h' ha => (fstP _ _ h') ((sndP _ _ h) ha)) (fiberDecode.{u, v} S Q q P) (q s) (q t) hq (P s) (P t) (hExact s) (hExact t))、 入 hFib s、施 并证、 入 hDec、施 (ex_elim.{succ u} _ _ _ hDec)、入 s' hs'、确 (hFib s' s (fstP _ _ hs') (sndP _ _ hs'))、 入 hs、施 (Exists.mk.{succ u} S _ s)、施 并证、确 (@自同.{succ v} Q (q s))、确 hs。
+定 ContextEq.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) (s 为 S) (t 为 S) 为 命 曰
+凡 (c 为 C)，live c s ↔ live c t。
+定 ContextDominates.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) (s 为 S) (t 为 S) 为 命 曰
+凡 (c 为 C)，live c s 即 live c t。
+定 ExactSummary.{u, v, w} (C 为 Type u) (S 为 Type v) (Q 为 Type w) (live 为 由 C 至 由 S 至 命) (q 为 由 S 至 Q) 为 命 曰
+Exists.{succ (max u w)} (由 C 至 由 Q 至 命) (函 (decode 为 由 C 至 由 Q 至 命) => 凡 (c 为 C) (s 为 S)，decode c (q s) ↔ live c s)。
+律 exactSummary_iff_fibers.{u, v, w} (C 为 Type u) (S 为 Type v) (Q 为 Type w) (live 为 由 C 至 由 S 至 命) (q 为 由 S 至 Q) 为 (ExactSummary.{u, v, w} C S Q live q ↔ (凡 (s 为 S) (t 为 S)，q s 同于 q t 即 ContextEq.{u, v} C S live s t)) 证
+施 并证、 入 hEx s t hEq c、施 (ex_elim.{succ (max u w)} _ _ _ hEx)、入 dec hDec、 确 (merged_reads_alike.{w, 0, 0} Q 命 命 (函 (w' 为 命) (a 为 命) => w' ↔ a) (函 (a 为 命) (b 为 命) => a ↔ b) (函 _ _ _ h h' => iff_trans _ _ _ (iff_symm _ _ h) h') (dec c) (q s) (q t) hEq (live c s) (live c t) (hDec c s) (hDec c t))、 入 hFib、施 (Exists.mk.{succ (max u w)} (由 C 至 由 Q 至 命) _ (函 (c 为 C) => fiberDecode.{v, w} S Q q (live c)))、 入 c、确 ((sndP _ _ (fiberDecode_exact_iff.{v, w} S Q q (live c))) (函 s t hEq => fstP _ _ (hFib s t hEq c)))。
+律 exactSummary_iff_closed_fibers.{u, v, w} (C 为 Type u) (S 为 Type v) (Q 为 Type w) (live 为 由 C 至 由 S 至 命) (q 为 由 S 至 Q) 为 (ExactSummary.{u, v, w} C S Q live q ↔ (凡 (c 为 C)，Closed.{v} S (函 (s 为 S) (t 为 S) => q s 同于 q t) (live c))) 证
+施 并证、 入 hEx c s hs t hEq、 确 ((fstP (live c s 即 live c t) (live c t 即 live c s) ((fstP _ _ (exactSummary_iff_fibers.{u, v, w} C S Q live q)) hEx s t hEq c)) hs)、 入 hCl、 确 ((sndP _ _ (exactSummary_iff_fibers.{u, v, w} C S Q live q)) (函 s t hEq c => @并证 (live c s 即 live c t) (live c t 即 live c s) (函 hs => hCl c s hs t hEq) (函 ht => hCl c t ht s (eq_symm.{w} Q (q s) (q t) hEq))))。
+定 ParamIndep.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 由 V 至 命) 为 命 曰
+凡 (d 为 D) (v 为 V) (v' 为 V)，law d v 即 law d v'。
+律 paramIndep_iff_closed.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 由 V 至 命) 为 (ParamIndep.{u, v} D V law ↔ Closed.{max u v} (Prod.{u, v} D V) (函 (p 为 Prod.{u, v} D V) (q 为 Prod.{u, v} D V) => @Prod.fst.{u, v} D V p 同于 @Prod.fst.{u, v} D V q) (函 (p 为 Prod.{u, v} D V) => law (@Prod.fst.{u, v} D V p) (@Prod.snd.{u, v} D V p))) 证
+施 并证、 入 hInd p hp q hEq、 确 (eq_subst.{u} D (函 (z 为 D) => law z (@Prod.snd.{u, v} D V q)) (@Prod.fst.{u, v} D V p) (@Prod.fst.{u, v} D V q) hEq (hInd (@Prod.fst.{u, v} D V p) (@Prod.snd.{u, v} D V p) (@Prod.snd.{u, v} D V q) hp))、 入 hClosed d v v' hv、 确 (hClosed (@Prod.mk.{u, v} D V d v) hv (@Prod.mk.{u, v} D V d v') (@自同.{succ u} D d))。
+律 paramIndep_of_dynamics.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 命) 为 ParamIndep.{u, v} D V (函 (d 为 D) (_ 为 V) => law d) 证
+确 (函 _ _ _ holds => holds)。
+律 ParamIndep.not_entails.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 由 V 至 命) (ind 为 ParamIndep.{u, v} D V law) (Target 为 由 V 至 命) (entails 为 凡 (d 为 D) (v 为 V)，law d v 即 Target v) (v0 为 V) (fails 为 非 Target v0) (d 为 D) (v 为 V) 为 非 law d v 证
+确 (函 holds => fails (entails d v0 (ind d v v0 holds)))。
+律 ParamIndep.cannot_entail.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 由 V 至 命) (ind 为 ParamIndep.{u, v} D V law) (Target 为 由 V 至 命) (d 为 D) (v 为 V) (holds 为 law d v) (v0 为 V) (fails 为 非 Target v0) 为 非 (凡 (d' 为 D) (v' 为 V)，law d' v' 即 Target v') 证
+确 (函 entails => ParamIndep.not_entails.{u, v} D V law ind Target entails v0 fails d v holds)。
+律 ParamIndep.entails_iff_universal.{u, v} (D 为 Type u) (V 为 Type v) (law 为 由 D 至 由 V 至 命) (ind 为 ParamIndep.{u, v} D V law) (Target 为 由 V 至 命) (d 为 D) (v 为 V) (holds 为 law d v) 为 ((凡 (d' 为 D) (v' 为 V)，law d' v' 即 Target v') ↔ (凡 (v' 为 V)，Target v')) 证
+确 (@并证 ((凡 (d' 为 D) (v' 为 V)，law d' v' 即 Target v') 即 (凡 (v' 为 V)，Target v')) ((凡 (v' 为 V)，Target v') 即 (凡 (d' 为 D) (v' 为 V)，law d' v' 即 Target v')) (函 entails v' => entails d v' (ind d v v' holds)) (函 univ _ v' _ => univ v'))。
+律 ParamIndep.implies_target.{u, v} (D 为 Type u) (V 为 Type v) (help 为 由 D 至 由 V 至 命) (ind 为 ParamIndep.{u, v} D V help) (Target 为 由 V 至 命) (premise 为 由 V 至 命) (d 为 D) (entails 为 凡 (v 为 V)，premise v 即 help d v 即 Target v) (v0 为 V) (holds 为 help d v0) (v 为 V) (given 为 premise v) 为 Target v 证
+确 (entails v given (ind d v0 v holds))。
+定 MonotoneOp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) 为 命 曰
+凡 (P 为 由 S 至 命) (Q 为 由 S 至 命)，(凡 (x 为 S)，P x 即 Q x) 即 凡 (x 为 S)，F P x 即 F Q x。
+定 PostFixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) 为 命 曰
+凡 (x 为 S)，K x 即 F K x。
+定 Gfp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (x 为 S) 为 命 曰
+Exists.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (PostFixed.{u} S F K) (K x))。
+律 gfp_greatest.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) (hPost 为 PostFixed.{u} S F K) 为 凡 (x 为 S)，K x 即 Gfp.{u} S F x 证
+入 x hx、施 (Exists.mk.{succ u} (由 S 至 命) _ K)、施 并证、确 hPost、确 hx。
+律 gfp_postfixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 PostFixed.{u} S F (Gfp.{u} S F) 证
+入 x hGfp、施 (ex_elim.{succ u} _ _ _ hGfp)、入 K hK、 确 (hMono K (Gfp.{u} S F) (gfp_greatest.{u} S F K (fstP _ _ hK)) x ((fstP _ _ hK) x (sndP _ _ hK)))。
+律 gfp_prefixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 凡 (x 为 S)，F (Gfp.{u} S F) x 即 Gfp.{u} S F x 证
+入 x hfx、施 (Exists.mk.{succ u} (由 S 至 命) _ (F (Gfp.{u} S F)))、施 并证、 入 y hy、确 (hMono (Gfp.{u} S F) (F (Gfp.{u} S F)) (gfp_postfixed.{u} S F hMono) y hy)、 确 hfx。
+律 gfp_fixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 凡 (x 为 S)，Gfp.{u} S F x ↔ F (Gfp.{u} S F) x 证
+入 x、施 并证、确 (gfp_postfixed.{u} S F hMono x)、确 (gfp_prefixed.{u} S F hMono x)。
+律 gfp_mono.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (G 为 由 (由 S 至 命) 至 由 S 至 命) (hLe 为 凡 (P 为 由 S 至 命) (x 为 S)，F P x 即 G P x) 为 凡 (x 为 S)，Gfp.{u} S F x 即 Gfp.{u} S G x 证
+入 x hGfp、施 (ex_elim.{succ u} _ _ _ hGfp)、入 K hK、 施 (Exists.mk.{succ u} (由 S 至 命) _ K)、施 并证、 入 y hy、确 (hLe K y ((fstP _ _ hK) y hy))、 确 (sndP _ _ hK)。
+定 guardBoxOp.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) (x 为 S) 为 命 曰
+并 (guard x) (Box.{u} S R K x)。
+律 guardBoxOp_mono.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) 为 MonotoneOp.{u} S (guardBoxOp.{u} S R guard) 证
+入 P Q hSub x hGB、施 并证、确 (fstP _ _ hGB)、确 (box_mono.{u} S R P Q hSub x (sndP _ _ hGB))。
+律 postFixed_guardBoxOp_iff.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) 为 (PostFixed.{u} S (guardBoxOp.{u} S R guard) K ↔ 并 (凡 (x 为 S)，K x 即 guard x) (Closed.{u} S R K)) 证
+施 并证、 入 hPost、施 并证、入 x hx、确 (fstP _ _ (hPost x hx))、入 x hx、确 (sndP _ _ (hPost x hx))、 入 hBoth x hx、施 并证、确 ((fstP _ _ hBoth) x hx)、确 ((sndP _ _ hBoth) x hx)。
+定 SoundFor.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (S 为 由 U 至 命) (T 为 由 U 至 命) 为 命 曰
+并 (Closed.{u} U Agree S) (凡 (u 为 U)，S u 即 T u)。
+律 soundFor_iff_postFixed.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (S 为 由 U 至 命) (T 为 由 U 至 命) 为 (SoundFor.{u} U Agree S T ↔ PostFixed.{u} U (guardBoxOp.{u} U Agree T) S) 证
+施 并证、 入 hS、确 ((sndP _ _ (postFixed_guardBoxOp_iff.{u} U Agree T S)) (@并证 (凡 (x 为 U)，S x 即 T x) (Closed.{u} U Agree S) (sndP _ _ hS) (fstP _ _ hS)))、 入 hP、施 (and_elim _ _ _ ((fstP _ _ (postFixed_guardBoxOp_iff.{u} U Agree T S)) hP))、入 hW hC、 施 并证、确 hC、确 hW。
+定 BestSound.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (T 为 由 U 至 命) (u 为 U) 为 命 曰
+Gfp.{u} U (guardBoxOp.{u} U Agree T) u。
+律 SoundFor.within_best.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (S 为 由 U 至 命) (T 为 由 U 至 命) (sound 为 SoundFor.{u} U Agree S T) 为 凡 (u 为 U)，S u 即 BestSound.{u} U Agree T u 证
+确 (gfp_greatest.{u} U (guardBoxOp.{u} U Agree T) S ((fstP _ _ (soundFor_iff_postFixed.{u} U Agree S T)) sound))。
+律 best_soundFor.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (T 为 由 U 至 命) 为 SoundFor.{u} U Agree (BestSound.{u} U Agree T) T 证
+确 ((sndP _ _ (soundFor_iff_postFixed.{u} U Agree (BestSound.{u} U Agree T) T)) (gfp_postfixed.{u} U (guardBoxOp.{u} U Agree T) (guardBoxOp_mono.{u} U Agree T)))。
+律 SoundFor.refuses_blurred.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (S 为 由 U 至 命) (T 为 由 U 至 命) (sound 为 SoundFor.{u} U Agree S T) (u1 为 U) (u2 为 U) (agree 为 Agree u1 u2) (no 为 非 T u2) 为 非 S u1 证
+确 (Closed.not_entails.{u} U Agree S T (fstP (Closed.{u} U Agree S) (凡 (u 为 U)，S u 即 T u) sound) (sndP (Closed.{u} U Agree S) (凡 (u 为 U)，S u 即 T u) sound) u1 u2 agree no)。
+律 postFixed_trace_preserved.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (K 为 由 S 至 命) (hPost 为 PostFixed.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) K) (s 为 S) (t 为 S) (as 为 List.{v} A) (hTr 为 Trace.{u, v} S A P s as t) 为 (K s 即 K t) 证
+确 (@Trace.rec.{u, v} S A P (函 (s' 为 S) (as' 为 List.{v} A) (t' 为 S) (_ 为 Trace.{u, v} S A P s' as' t') => K s' 即 K t') (函 (s' 为 S) (hs 为 K s') => hs) (函 (s' 为 S) (m' 为 S) (t' 为 S) (a' 为 A) (as' 为 List.{v} A) (hStep 为 @Process.step.{u, v} S A P s' a' m') (_ 为 Trace.{u, v} S A P m' as' t') (ih 为 K m' 即 K t') (hs 为 K s') => ih ((sndP (guard s') (Box.{u} S (procStepRel.{u, v} S A P) K s') (hPost s' hs)) m' (Exists.mk.{succ v} A (函 (a'' 为 A) => @Process.step.{u, v} S A P s' a'' m') a' hStep))) s as t hTr)。
+律 gfp_step_viability.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为 (Gfp.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) s ↔ (凡 (t 为 S)，Exists.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A P s as t) 即 guard t)) 证
+施 并证、 入 hGfp t hReach、 施 (ex_elim.{succ u} _ _ _ hGfp)、入 K hK、 施 (ex_elim.{succ v} _ _ _ hReach)、入 as hTr、 施 (and_elim (PostFixed.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) K) (K s) (guard t) hK)、入 hPost hKs、 确 (fstP (guard t) (Box.{u} S (procStepRel.{u, v} S A P) K t) (hPost t (postFixed_trace_preserved.{u, v} S A P guard K hPost s t as hTr hKs)))、 入 hReach、 施 (Exists.mk.{succ u} (由 S 至 命) _ (函 (u' 为 S) => 凡 (t 为 S)，Exists.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A P u' as t) 即 guard t))、 施 并证、 入 u' hu'、施 并证、 确 (hu' u' (Exists.mk.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A P u' as u') (List.nil.{v} A) (Trace.nil.{u, v} S A P u')))、 入 m' hStep t hReachM、 施 (ex_elim.{succ v} _ _ _ hStep)、入 a hStepA、 施 (ex_elim.{succ v} _ _ _ hReachM)、入 as hTrM、 确 (hu' t (Exists.mk.{succ v} (List.{v} A) (函 (as' 为 List.{v} A) => Trace.{u, v} S A P u' as' t) (List.cons.{v} A a as) (Trace.cons.{u, v} S A P u' m' t a as hStepA hTrM)))、 确 hReach。
+律 closed_iff_postFixed.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 (Closed.{u} S R P ↔ PostFixed.{u} S (Box.{u} S R) P) 证
+确 (iff_refl (Closed.{u} S R P))。
+定 Diamond.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰
+Exists.{succ u} S (函 (y 为 S) => 并 (R x y) (P y))。
+律 diamond_mono.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (Q 为 由 S 至 命) (hSub 为 凡 (x 为 S)，P x 即 Q x) (x 为 S) (hDia 为 Diamond.{u} S R P x) 为 Diamond.{u} S R Q x 证
+施 (ex_elim.{succ u} _ _ _ hDia)、入 y hy、 施 (Exists.mk.{succ u} S _ y)、施 并证、确 (fstP _ _ hy)、确 (hSub y (sndP _ _ hy))。
+律 box_not_diamond_not.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) (hBox 为 Box.{u} S R P x) 为 非 (Diamond.{u} S R (函 (y 为 S) => 非 P y) x) 证
+入 hDia、施 (ex_elim.{succ u} _ _ _ hDia)、入 y hy、确 ((sndP _ _ hy) (hBox y (fstP _ _ hy)))。
+定 PreFixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) 为 命 曰
+凡 (x 为 S)，F K x 即 K x。
+定 Lfp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (x 为 S) 为 命 曰
+凡 (K 为 由 S 至 命)，PreFixed.{u} S F K 即 K x。
+律 lfp_least.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) (hPre 为 PreFixed.{u} S F K) 为 凡 (x 为 S)，Lfp.{u} S F x 即 K x 证
+入 x hx、确 (hx K hPre)。
+律 lfp_prefixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 PreFixed.{u} S F (Lfp.{u} S F) 证
+入 x hfx K hPre、确 (hPre x (hMono (Lfp.{u} S F) K (lfp_least.{u} S F K hPre) x hfx))。
+律 lfp_postfixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 凡 (x 为 S)，Lfp.{u} S F x 即 F (Lfp.{u} S F) x 证
+确 (lfp_least.{u} S F (F (Lfp.{u} S F)) (函 x hfx => hMono (F (Lfp.{u} S F)) (Lfp.{u} S F) (lfp_prefixed.{u} S F hMono) x hfx))。
+律 lfp_fixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 凡 (x 为 S)，Lfp.{u} S F x ↔ F (Lfp.{u} S F) x 证
+入 x、施 并证、确 (lfp_postfixed.{u} S F hMono x)、确 (lfp_prefixed.{u} S F hMono x)。
+律 lfp_box_not_gfp_diamond.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (x 为 S) (hLfp 为 Lfp.{u} S (Box.{u} S R) x) 为 非 (Gfp.{u} S (Diamond.{u} S R) x) 证
+确 (hLfp (函 (u' 为 S) => 非 (Gfp.{u} S (Diamond.{u} S R) u')) (函 u' hBox hGfp => ex_elim.{succ u} S _ 悖 (gfp_postfixed.{u} S (Diamond.{u} S R) (函 P Q hSub => diamond_mono.{u} S R P Q hSub) u' hGfp) (函 v hv => hBox v (fstP _ _ hv) (sndP _ _ hv))))。
+定 relClosure.{u} (S 为 Type u) (Q 为 由 S 至 由 S 至 命) (x 为 S) (y 为 S) 为 命 曰
+凡 (P 为 由 S 至 命)，Closed.{u} S Q P 即 P x 即 P y。
+定 seqRel.{u} (S 为 Type u) (R1 为 由 S 至 由 S 至 命) (R2 为 由 S 至 由 S 至 命) (x 为 S) (z 为 S) 为 命 曰
+Exists.{succ u} S (函 (y 为 S) => 并 (R1 x y) (R2 y z))。
+律 relClosure_refl.{u} (S 为 Type u) (Q 为 由 S 至 由 S 至 命) (x 为 S) 为 relClosure.{u} S Q x x 证
+入 _ _ hx、确 hx。
+律 relClosure_step.{u} (S 为 Type u) (Q 为 由 S 至 由 S 至 命) (x 为 S) (y 为 S) (h 为 Q x y) 为 relClosure.{u} S Q x y 证
+入 _ hClosed hx、确 (hClosed x hx y h)。
+律 relClosure_trans.{u} (S 为 Type u) (Q 为 由 S 至 由 S 至 命) (x 为 S) (y 为 S) (z 为 S) (h1 为 relClosure.{u} S Q x y) (h2 为 relClosure.{u} S Q y z) 为 relClosure.{u} S Q x z 证
+入 P hClosed hx、确 (h2 P hClosed (h1 P hClosed hx))。
+律 lfp_box_nonrecurrent.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (g 为 由 数 至 S) (T 为 数) (hLfp 为 Lfp.{u} S (Box.{u} S R) (g T)) 为 非 (凡 (N 为 数)，Le T N 即 非 (非 (Exists.{1} 数 (函 (t 为 数) => 并 (Le N t) (R (g N) (g (继 t))))))) 证
+入 hRec、 确 (hLfp (函 (x 为 S) => 凡 (T' 为 数)，g T' 同于 x 即 (凡 (N 为 数)，Le T' N 即 非 (非 (Exists.{1} 数 (函 (t 为 数) => 并 (Le N t) (R (g N) (g (继 t))))))) 即 悖) (函 x hBox T' hx hRec' => hRec' T' (Le.refl T') (函 hEx => ex_elim.{1} 数 (函 (t 为 数) => 并 (Le T' t) (R (g T') (g (继 t)))) 悖 hEx (函 t ht => hBox (g (继 t)) (eq_subst.{u} S (函 (z 为 S) => R z (g (继 t))) (g T') x hx (sndP (Le T' t) (R (g T') (g (继 t))) ht)) (继 t) (@自同.{succ u} S (g (继 t))) (函 N hN => hRec' N (le_trans T' t N (fstP (Le T' t) (R (g T') (g (继 t))) ht) (le_of_succ_le t N hN)))))) T (@自同.{succ u} S (g T)) hRec)。
+// 6. 总束律
+律 Modal_all.{u, v, w, x} (P 为 命) (h 为 P) 为 P 证
+  确 (令 t0 := @box_antitone_rel.{u}、令 t1 := @closed_iff_respects.{u}、令 t2 := @closed_iff_process_invariant.{u, v}、令 t3 := @Closed.cannot_entail.{u}、令 t4 := @factorizing_cert_iff_closed.{u}、令 t5 := @agree_refutes_closed_cert.{u}、令 t6 := @widening_preserves_closed.{u}、令 t7 := @merged_refutes_judge.{u, v, w, x}、令 t8 := @exactSummary_iff_closed_fibers.{u, v, w}、令 t9 := @paramIndep_iff_closed.{u, v}、令 t10 := @paramIndep_of_dynamics.{u, v}、令 t11 := @ParamIndep.cannot_entail.{u, v}、令 t12 := @ParamIndep.entails_iff_universal.{u, v}、令 t13 := @ParamIndep.implies_target.{u, v}、令 t14 := @gfp_fixed.{u}、令 t15 := @gfp_mono.{u}、令 t16 := @SoundFor.within_best.{u}、令 t17 := @best_soundFor.{u}、令 t18 := @SoundFor.refuses_blurred.{u}、令 t19 := @gfp_step_viability.{u, v}、令 t20 := @closed_iff_postFixed.{u}、令 t21 := @box_not_diamond_not.{u}、令 t22 := @lfp_fixed.{u}、令 t23 := @lfp_box_not_gfp_diamond.{u}、令 t24 := @relClosure_refl.{u}、令 t25 := @relClosure_step.{u}、令 t26 := @relClosure_trans.{u}、令 t27 := @lfp_box_nonrecurrent.{u}、h)。
