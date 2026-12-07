@@ -1,6 +1,6 @@
 import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples, traceExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
-import { buildInteractiveOverlayEntry, materializeOverlayToWen } from './worker.mjs';
+import { buildInteractiveOverlayEntry, materializeOverlayToWen, materializeOverlayToClassicalElab } from './worker.mjs';
 
 const $ = (s) => document.querySelector(s);
 const source = $('#source');
@@ -58,7 +58,7 @@ const descriptions = {
 
 let worker;
 let nextId = 0;
-let active = 'elab';
+let active = null;
 let last = null;
 let pending = 0;
 let timer;
@@ -190,6 +190,10 @@ function materializeCggEntriesToEditor(entriesToMaterialize) {
     source.value = missing.length ? `${missing.join('\n')}\n${source.value}` : source.value;
   }
   const materializedGlyphs = new Set(built.map((e) => e.glyph));
+  const classicalElabSnippet = materializeOverlayToClassicalElab(built);
+  if (classicalElabSnippet && typeof window !== 'undefined') {
+    window.__daoliLastMaterializedClassicalElab = classicalElabSnippet;
+  }
   cggOverlayEntries = cggOverlayEntries.filter((e) => !materializedGlyphs.has(e.glyph));
   cggDisambiguationPin = null;
   syncCggInteractiveControls();
@@ -356,7 +360,7 @@ function syncCompiler() {
 function select(tab) {
   clearTimeout(debounce);
   if (pending) stop();
-  drafts.set(active, source.value);
+  if (active) drafts.set(active, source.value);
   active = tab;
   last = null;
   document.querySelectorAll('[role=tab]').forEach((b) => {

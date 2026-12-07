@@ -70,7 +70,55 @@ const SURFACE_ENTRIES = [
 // module import (`引 A;`, M5.3) outside any `{ ... }` block, and the `intro` tactic inside one.
 const IMPORT_ENTRY = ['引', '导入', 'import'];
 
+const WEN3_PRELUDE_ALIASES = new Map([
+  ['然否', 'DBool'],
+  ['否', 'bfalse'],
+  ['然', 'btrue'],
+  ['数', 'DNat'],
+  ['零', 'zero'],
+  ['继', 'DNat.succ'],
+  ['加', 'dadd'],
+  ['反', 'bnot'],
+  ['兼', 'band'],
+  ['同', 'DEq'],
+  ['自同', 'refl'],
+  ['悖', 'DFalse'],
+  ['固', 'DTrue'],
+  ['固然', 'trivial'],
+  ['并', 'DAnd'],
+  ['并证', 'conj'],
+  ['择', 'DOr'],
+  ['左择', 'inl'],
+  ['右择', 'inr'],
+  ['否命', 'Not'],
+]);
+
+const WEN3_DOTTED_ALIASES = new Map([
+  ['然否.否', 'DBool.bfalse'],
+  ['然否.然', 'DBool.btrue'],
+  ['然否.归', 'DBool.rec'],
+  ['数.零', 'DNat.zero'],
+  ['数.继', 'DNat.succ'],
+  ['数.归', 'DNat.rec'],
+  ['同.自同', 'DEq.refl'],
+  ['同.归', 'DEq.rec'],
+  ['悖.归', 'DFalse.rec'],
+  ['固.证', 'DTrue.intro'],
+  ['固.归', 'DTrue.rec'],
+  ['并.证', 'DAnd.conj'],
+  ['并.归', 'DAnd.rec'],
+  ['择.左', 'DOr.inl'],
+  ['择.右', 'DOr.inr'],
+  ['择.归', 'DOr.rec'],
+]);
+
+const WEN3_MODIFIERS = new Set(['偏', '透明', '不透明', 'partial', 'transparent', 'opaque']);
+const isHanCharCode = (c) =>
+  (c >= 0x3400 && c <= 0x9fff) || (c >= 0x20000 && c <= 0x2a6df);
+
 export function projectUnifiedSurface(source, target) {
+  if (typeof source !== 'string') return '';
+  if (!['wen', 'zh', 'ascii'].includes(target)) return source;
   const col = target === 'wen' ? 0 : target === 'zh' ? 1 : 2;
   const wordMap = new Map();
   for (const row of SURFACE_ENTRIES) {
@@ -83,24 +131,60 @@ export function projectUnifiedSurface(source, target) {
   for (const src of IMPORT_ENTRY.slice(1)) {
     if (src !== importDst) wordMap.set(src, importDst);
   }
+  if (target !== 'wen') {
+    wordMap.set('名', target === 'zh' ? '定义' : 'def');
+    wordMap.set('术', target === 'zh' ? '定义' : 'def');
+    wordMap.set('入', target === 'zh' ? '引入' : 'intro');
+    wordMap.set('凡', target === 'zh' ? '凡' : 'forall');
+    if (target === 'ascii') {
+      wordMap.set('为', ':');
+      wordMap.set('至', '->');
+      wordMap.set('即', '->');
+      wordMap.set('偏定', 'partial def');
+      wordMap.set('偏术', 'partial def');
+    }
+  }
   let depth = 0;
+  let expectDeclHead = true;
+  let inProof = false;
   const symMap = target === 'ascii'
-    ? new Map([['→', '->'], ['⊩', '|-'], ['∀', 'forall'], ['∃', 'exists'], ['λ', 'lam']])
+    ? new Map([['→', '->'], ['⊩', '|-'], ['∀', 'forall'], ['∃', 'exists'], ['λ', 'lam'], ['即且仅即', '<->'], ['同于', '=']])
     : new Map([['->', '→'], ['|-', '⊩'], ['forall', '∀'], ['exists', '∃'], ['lam', 'λ']]);
+  const fullWidthAscii = new Map([
+    ['（', '('], ['）', ')'], ['｛', '{'], ['｝', '}'],
+    ['［', '['], ['］', ']'], ['；', ';'], ['：', ':'],
+    ['，', ','], ['、', '; '], ['。', ';'],
+  ]);
 
   let out = '';
   let i = 0;
   const n = source.length;
   while (i < n) {
     const ch = source[i];
-    if (ch === '"') {
+    if (ch === '"' || ch === '\'') {
+      const q = ch;
       const start = i++;
       while (i < n) {
         if (source[i] === '\\' && i + 1 < n) i += 2;
-        else if (source[i] === '"') { i++; break; }
+        else if (source[i] === q) { i++; break; }
         else i++;
       }
       out += source.slice(start, i);
+      expectDeclHead = false;
+      continue;
+    }
+    if (ch === '「' || ch === '『') {
+      const open = ch;
+      const close = ch === '「' ? '」' : '』';
+      let quoteDepth = 1;
+      const start = i++;
+      while (i < n && quoteDepth > 0) {
+        const c = source[i++];
+        if (c === open) quoteDepth++;
+        else if (c === close) quoteDepth--;
+      }
+      out += source.slice(start, i);
+      expectDeclHead = false;
       continue;
     }
     if ((ch === '/' && source[i + 1] === '/') || (ch === '-' && source[i + 1] === '-') || ch === '#') {
@@ -119,31 +203,111 @@ export function projectUnifiedSurface(source, target) {
       out += source.slice(start, i);
       continue;
     }
-    if (ch === '{') depth++;
-    else if (ch === '}') depth = Math.max(0, depth - 1);
+    if (ch === '{') {
+      depth++;
+      expectDeclHead = false;
+    } else if (ch === '}') {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) {
+        expectDeclHead = true;
+        inProof = false;
+      }
+    } else if ((ch === ';' || ch === '。') && depth === 0) {
+      expectDeclHead = true;
+      inProof = false;
+    }
+    const four = source.slice(i, i + 4);
     const two = source.slice(i, i + 2);
-    if (symMap.has(two)) { out += symMap.get(two); i += 2; continue; }
-    if (symMap.has(ch)) { out += symMap.get(ch); i += 1; continue; }
+    if (symMap.has(four)) {
+      out += symMap.get(four);
+      i += 4;
+      expectDeclHead = false;
+      continue;
+    }
+    if (symMap.has(two)) {
+      out += symMap.get(two);
+      i += 2;
+      expectDeclHead = false;
+      continue;
+    }
+    if (symMap.has(ch)) {
+      out += symMap.get(ch);
+      i += 1;
+      expectDeclHead = false;
+      continue;
+    }
+    if (target === 'ascii' && fullWidthAscii.has(ch)) {
+      out += fullWidthAscii.get(ch);
+      i += 1;
+      if (ch === '。' || ch === '；') {
+        expectDeclHead = true;
+        inProof = false;
+      } else if (ch !== '、') {
+        expectDeclHead = false;
+      }
+      continue;
+    }
     const code = ch.charCodeAt(0);
     if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122) || ch === '_') {
+      const prevChar = i > 0 ? source[i - 1] : '';
       const start = i++;
       while (i < n && /[A-Za-z0-9_]/.test(source[i])) i++;
       const w = source.slice(start, i);
-      out += symMap.get(w) ?? wordMap.get(w) ?? w;
+      out += prevChar === '.' ? w : (symMap.get(w) ?? wordMap.get(w) ?? w);
+      if (w === 'by') inProof = true;
+      if (!WEN3_MODIFIERS.has(w)) expectDeclHead = false;
       continue;
     }
-    if (code >= 0x3400 && code <= 0x9fff) {
+    if (isHanCharCode(code)) {
+      const prevChar = i > 0 ? source[i - 1] : '';
       const start = i++;
-      while (i < n) {
-        const c = source.charCodeAt(i);
-        if (c >= 0x3400 && c <= 0x9fff) i++;
-        else break;
-      }
+      while (i < n && isHanCharCode(source.charCodeAt(i))) i++;
       const w = source.slice(start, i);
-      out += w === '引' && depth === 0 ? importDst : (wordMap.get(w) ?? w);
+      if (target === 'ascii' && i < n && source[i] === '.') {
+        let j = i + 1;
+        while (j < n && isHanCharCode(source.charCodeAt(j))) j++;
+        const dotted = `${w}.${source.slice(i + 1, j)}`;
+        if (WEN3_DOTTED_ALIASES.has(dotted) && prevChar !== '之') {
+          out += WEN3_DOTTED_ALIASES.get(dotted);
+          i = j;
+          expectDeclHead = false;
+          continue;
+        }
+      }
+      if (target === 'ascii' && w === '由' && prevChar !== '.' && prevChar !== '之' && source[i] !== '之') {
+        if (source[i] === ' ') i++;
+        continue;
+      }
+      if (w === '证' || w === '以证') inProof = true;
+      let mapped;
+      if (target === 'wen') {
+        mapped = w === '引' && depth === 0 ? importDst : (wordMap.get(w) ?? w);
+      } else if (w === '引') {
+        mapped = (depth === 0 && !inProof) ? importDst : (wordMap.get('引') ?? w);
+      } else if (w === '型') {
+        mapped = expectDeclHead
+          ? (target === 'ascii' ? 'inductive' : '归纳')
+          : (target === 'ascii' ? 'Type' : '型');
+      } else if (w === '函') {
+        mapped = expectDeclHead
+          ? (target === 'ascii' ? 'fn' : '定义')
+          : (target === 'ascii' ? 'fun' : '函');
+      } else if (target === 'ascii' && WEN3_PRELUDE_ALIASES.has(w) && prevChar !== '.' && prevChar !== '之' && source[i] !== '之') {
+        mapped = WEN3_PRELUDE_ALIASES.get(w);
+      } else {
+        mapped = wordMap.get(w) ?? w;
+      }
+      out += mapped;
+      if (!WEN3_MODIFIERS.has(w)) expectDeclHead = false;
       continue;
     }
     out += ch;
+    if (ch === ';') {
+      expectDeclHead = depth === 0;
+      if (depth === 0) inProof = false;
+    } else if (!/\s/.test(ch)) {
+      expectDeclHead = false;
+    }
     i++;
   }
   return out;
@@ -386,6 +550,25 @@ export function materializeOverlayToWen(entries) {
     }
     const rhs = entry.stratum === 'S3' ? '愿' : (WEN_RHS_BY_CATEGORY[entry.category] ?? '物');
     lines.push(`[${tags.join(' ')}] ${entry.glyph}者，${rhs}也。`);
+  }
+  return lines.join('\n');
+}
+
+export function materializeOverlayToClassicalElab(entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return '';
+  const lines = [];
+  for (const raw of entries) {
+    const entry = buildInteractiveOverlayEntry({
+      ...raw,
+      provenance: raw?.provenance ?? 'interactive_overlay',
+    });
+    if (entry.stratum === 'S3') {
+      lines.push(`愿 ${entry.glyph} 曰 「${entry.glyph}者，愿也。」。`);
+    } else if (entry.stratum === 'U') {
+      lines.push(`读 ${entry.glyph} 曰 「${entry.glyph}者，读也。」。`);
+    } else {
+      lines.push(`域 ${entry.glyph}。`);
+    }
   }
   return lines.join('\n');
 }
@@ -1690,7 +1873,18 @@ export async function createHandler(readBytes = null, options = {}) {
           strictExports: distName !== 'wen-stage2',
         };
       }
-    : fetchModuleBytes;
+    : async ({ module }) => {
+        const distName = DIST_MODULE_NAME[module] ?? module;
+        const resp = await fetch(new URL(`./dist/${distName}.wasm`, import.meta.url));
+        if (!resp.ok) {
+          throw new Error(`Missing ${distName}.wasm (HTTP ${resp.status})`);
+        }
+        return {
+          bytes: new Uint8Array(await resp.arrayBuffer()),
+          cacheKey: `fetch:${distName}`,
+          strictExports: distName !== 'wen-stage2',
+        };
+      };
 
   const host = createDaoliHost({ loadModule });
   const getModuleInvoker = async (name) => {
