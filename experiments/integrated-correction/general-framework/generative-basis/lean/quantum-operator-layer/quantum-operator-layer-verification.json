@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "utc": "20261207T004106.147170Z",
+  "utc": "20261207T024951.924479Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L3-operator",
@@ -8,7 +8,7 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 11,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T024951.924479Z",
   "bridge_module": "QuantumOperatorLayer",
   "compile_order": [
     "QuantumOperatorLayer.QuantumOperatorBase",
@@ -510,7 +510,7 @@
     "Becoming.Capture": "95eb0059f6d4e69cbe4d803a5300488ffc584126dd66eb6282ce0245972fee0d",
     "Becoming.Branching": "0f8ef260bc3919fb9468207af73f6128fa71dd88454848d4a8c22ec8059500e8",
     "Becoming.Diagonal": "fa69845b19acb515713a85e09a258157c9f6ec7296a7e442b95ad7c5e297f221",
-    "Becoming.Context": "5c9abd8e7826e62410c02e25f3c2f329415875898d183373e8328d172db28758",
+    "Becoming.Context": "a5bbf6e9d65affa7b4fb254b6621fee7694f17e6bd143461a6070409f5f40c22",
     "Becoming.LevelsRelated": "379d8f0e7f908ece2c4d6bd8a5289dbd73938cfb2bb480716ced50a7aea9bbba",
     "Becoming.Admission": "8353141c372581724c3370927c5cd9ddfed892120cc2a8874053ca83f81f3115",
     "Becoming.Regions": "a82ca6d62d75b05443152ea54fbaac5b636aef88321bd2e8c35ae030cf12df0c",
@@ -530,7 +530,7 @@
     "Becoming.Identification": "6a0230aa9a82d36f00d2ade955d98d50b0c43f86daee99ac90c272e27277d6d2",
     "Becoming.PaceCore": "d0a052675e9bd7dc03fdfc33c3351419400f4f20bda1692da6e574a5c61ebbb2",
     "Becoming.Pace": "18d623afd39805511a484bcec464ee88cea352d931135a82b390cc545d13bcc2",
-    "Becoming.Premises": "52d6f776af632644641e01b34bc1e35a64f4c6e37cdf3415fe1d086751ae1728",
+    "Becoming.Premises": "9627543888df2278087e1d55e8d0215c24e8258d94e6c9d59dd099432aacb1db",
     "Becoming.GrammarMapWitnesses": "174c52281e0a56d7f9c0cc01825e85a49171bee35ef5651334225c8922eb24d7",
     "Becoming.Sampling": "b44132cbc26238c96fe3ed85e111edec9a8743183b7a87b71275c83439012899",
     "Becoming.Histories": "8c23a374071dcca7da22894475ddc902dcf8e89fdd5a936e5cfee6a79d49f8e9",
@@ -670,26 +670,10 @@
   },
   "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
   "source_commit": {
-    "main": "42f0a31c39ebbefa0e7b283e5874b0cd50b79333",
+    "main": "d15a3439f0eedd09b2757381d8d40342d29bb972",
     "copied": [
-      "Becoming.Amounts.lean",
-      "Becoming.ClosedCapture.lean",
-      "Becoming.Evolution.lean",
-      "Becoming.Experiment.lean",
-      "Becoming.Flow.lean",
-      "Becoming.Frame.lean",
-      "Becoming.GrammarLaws.lean",
-      "Becoming.Kernel.DissipativeOpen.lean",
-      "Becoming.Kernel.FiniteCounting.lean",
-      "Becoming.Kernel.Modal.lean",
-      "Becoming.Labelled.lean",
-      "Becoming.Laws.lean",
-      "Becoming.Optimum.lean",
-      "Becoming.PacedStock.lean",
-      "Becoming.Reproduction.lean",
-      "Becoming.Significance.lean",
-      "Becoming.Testing.lean",
-      "Becoming.Viability.lean"
+      "Becoming.Context.lean",
+      "Becoming.Premises.lean"
     ]
   },
   "scope": "On QuantumOperatorLayer (QuantumOperatorBase, PartialTrace, IncompatibleObservables, SubalgebraBoundary, BellBlindness, PetzRecovery, QuantumCommutativeBridge, EvaluativeFirewallBridge, PureMarginalFactorization, CommutingBroadcast, QuantumL3, QuantumCone, and root QuantumOperatorLayer): finite-dimensional non-commutative Type I operator algebras, CPTP traceDist DPI, Pauli non-existence & Luders non-disturbance, Type I commutant/center subalgebra widening, Bell CHSH > 2 separation, Barnum-Knill Petz recovery & chi2 DPI, commutative Bayes/TV bridge, mixed-state no-broadcasting, and Firewall 2 (standard axioms). Outside the formalism: infinite-dim & lab correspondence.",
@@ -706,10 +690,6 @@
       "Becoming.Metaethics.log",
       "Becoming.EvaluativeIndependence.log",
       "Becoming.Significance.log",
-      "OperationalSpace.Base.log",
-      "OperationalSpace.Classicality.log",
-      "OperationalSpace.SimplexBase.log",
-      "ProbabilityCore.ClassicalRecovery.log",
       "QuantumOperatorLayer.PetzRecovery.log",
       "QuantumOperatorLayer.QuantumCommutativeBridge.log",
       "QuantumOperatorLayer.EvaluativeFirewallBridge.log",
@@ -726,17 +706,13 @@
       "Becoming.HandoffOptionEntry.log",
       "ObservationalChannels.ClassicalL2.log",
       "QuantumOperatorLayer.QuantumL3.log",
-      "OperationalSpace.Cones.GeneratedCones.log",
-      "OperationalSpace.Cones.FinitelyGeneratedCones.log",
-      "OperationalSpace.Cones.DualClosed.log",
-      "OperationalSpace.Cones.ClosedCones.log",
       "QuantumOperatorLayer.QuantumCone.log",
       "QuantumOperatorLayer.DiagonalImage.log",
       "QuantumOperatorLayer.SharpCompatibility.log",
       "QuantumOperatorLayer.PauliCompatibility.log",
       "QuantumOperatorLayer.ClassicalFamilies.log",
-      "Becoming.Dephasing.log",
       "QuantumOperatorLayer.Dephasing.log",
+      "Becoming.Quantum.log",
       "QuantumOperatorLayer.ContextJoin.log",
       "QuantumOperatorLayer.GlobalTables.log",
       "QuantumOperatorLayer.log",
@@ -795,692 +771,724 @@
     ],
     "reused": {
       "ProbabilityCore.FiniteProbKrylov.log": {
-        "utc": "20261206T223136.053261Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261206T223136.053261Z"
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
       },
       "Becoming.Prelude.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.World.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261207T002759.002006Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/free-energy-reals-checks/20261207T002759.002006Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Diagonal.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.LevelsRelated.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Interdependence.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Feedback.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Testing.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Selection.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.FinitePrefixFirewall.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.LegacyPrelude.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Learning.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Description.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Identification.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Pace.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024241.124463Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261207T024241.124463Z"
       },
       "Becoming.GrammarMapWitnesses.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Sampling.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Joining.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Granularity.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Keeping.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.JointKeeping.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261207T003313.735373Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261207T003313.735373Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261207T003313.735373Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261207T003313.735373Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261207T003313.735373Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261207T003313.735373Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261207T003313.735373Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261207T003313.735373Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.WayStepCore.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.MultiScaleViability.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.PacedStock.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Weighted.log": {
-        "utc": "20261207T002919.788124Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261207T002919.788124Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261207T002919.788124Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261207T002919.788124Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.ConditionalWeights.log": {
-        "utc": "20261207T002919.788124Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261207T002919.788124Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Blanket.log": {
-        "utc": "20261207T003221.521856Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T003221.521856Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       },
       "Becoming.Inquiry.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Narrowing.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ShownOrder.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ReadingLoop.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Ideals.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.RuleCapture.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LumpingCore.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ClosedCapture.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.SelectionTerm.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Integers.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Reproduction.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.SelectionLevels.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.RuleShaping.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.PoolFromCourse.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "Becoming.Response.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Counterfactual.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.SelectionGap.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.SelectionPoolCore.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.SelectionPool.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Openness.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024241.124463Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261207T024241.124463Z"
       },
       "Becoming.Resolution.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024241.124463Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261207T024241.124463Z"
       },
       "Becoming.Entropy.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024241.124463Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261207T024241.124463Z"
       },
       "Becoming.SelectionReach.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.DrawnBeyond.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Lexical.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Frontier.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Optimum.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.CoupledDrawers.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "Becoming.Horizon.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Distinguishing.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Parting.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Onward.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LawAlongRun.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Extension.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Bundles.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Identity.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Persistence.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ContinuedClasses.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.EventualWidening.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ReachableRanges.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.TimedResponse.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Undecided.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Junctures.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Learnable.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.HistoryLanguages.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.HistoryIdeals.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Verification.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LimitVerification.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LearnableRuns.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.LearningRuns.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Commuting.log": {
-        "utc": "20261207T003051.941180Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T003051.941180Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.JointPlans.log": {
-        "utc": "20261206T223451.496657Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T223451.496657Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Exclusion.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Propagation.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Regulation.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.SetPointOptimum.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "Becoming.FreeEnergyGuarantees.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "Becoming.Composition.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.OpenComposition.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.AdaptiveLoops.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "AlignmentReals.log": {
-        "utc": "20261207T002527.580402Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T002527.580402Z"
+        "utc": "20261207T023819.204394Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261207T023819.204394Z"
       },
       "Becoming.RelSpan.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.OplaxHistory.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.Readout.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ProjectedLaws.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.CausalAbstraction.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.PolyCompositionCore.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.ContingentPlans.log": {
-        "utc": "20261206T223451.496657Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T223451.496657Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Actuation.log": {
-        "utc": "20261206T223451.496657Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T223451.496657Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.TreeSearch.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.FaultEnvelopes.log": {
-        "utc": "20261206T223451.496657Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261206T223451.496657Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Transactions.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T014946.037902Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261207T014946.037902Z"
       },
       "Becoming.Reconfiguration.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.PolyComposition.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "Becoming.OplaxHistoryBridges.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "ObservationalChannels.ObservationalFidelity.log": {
-        "utc": "20261207T003429.311689Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T003429.311689Z"
+        "utc": "20261207T024326.801528Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261207T024326.801528Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261206T223136.053261Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261206T223136.053261Z"
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
+      },
+      "OperationalSpace.Base.log": {
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
+      },
+      "OperationalSpace.Classicality.log": {
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
+      },
+      "OperationalSpace.SimplexBase.log": {
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
       },
       "ProbabilityCore.DonskerVaradhan.log": {
-        "utc": "20261206T223136.053261Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261206T223136.053261Z"
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
+      },
+      "ProbabilityCore.ClassicalRecovery.log": {
+        "utc": "20261207T014718.387001Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261207T014718.387001Z"
       },
       "OperationalSpace.Cones.PairwiseTables.log": {
         "utc": "20261206T205922.962166Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261206T205922.962166Z"
       },
+      "OperationalSpace.Cones.GeneratedCones.log": {
+        "utc": "20261207T004106.147170Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z"
+      },
       "OperationalSpace.Cones.FiniteSeparation.log": {
         "utc": "20261206T205922.962166Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261206T205922.962166Z"
       },
-      "Becoming.Quantum.log": {
-        "utc": "20261206T205922.962166Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261206T205922.962166Z"
+      "OperationalSpace.Cones.FinitelyGeneratedCones.log": {
+        "utc": "20261207T004106.147170Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z"
+      },
+      "OperationalSpace.Cones.DualClosed.log": {
+        "utc": "20261207T004106.147170Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z"
+      },
+      "OperationalSpace.Cones.ClosedCones.log": {
+        "utc": "20261207T004106.147170Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z"
+      },
+      "Becoming.Dephasing.log": {
+        "utc": "20261207T004106.147170Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-operator-layer-checks/20261207T004106.147170Z"
       },
       "QuantumOperatorLayer_QuantumOperatorBaseAxiomAudit.log": {
         "utc": "20261206T205922.962166Z",
@@ -1553,7 +1561,7 @@
       "Becoming.Capture.log": "42dc38bc5ecec4f703c1cb5654a7189d6b57333b55b9d4190590a76e10ffe238",
       "Becoming.Branching.log": "61674bcb4fc915a62ef1c60d2f3e2e6d3e6693ea59db8be8e9e1220d4f2d5215",
       "Becoming.Diagonal.log": "87a7e1ed1c46dd2eca6d61e40d906c2942205a8c882d9ea71d62a036abc94559",
-      "Becoming.Context.log": "83e2e74d2dbc4107f1f29e9cb4cc0ccabd37feeebc4e05d457d038b4f79f4ec1",
+      "Becoming.Context.log": "8077ee4beaf92b9b7f3e2502d98ba3545a23c4dcb706253d9e251ef7b6c3a7e9",
       "Becoming.LevelsRelated.log": "d5f753e525a520562a457f0f89cf58152a593a5d6b7fcc9f1c697cc5fe9974ef",
       "Becoming.Admission.log": "6b141f51f69303c8064b1ebe5cd1b3a2dd4a0fad68eb18c1e2d69b310d01ec6b",
       "Becoming.Regions.log": "30b74839e9f74550e31b1cc7e7d8e0b54cf4d0215b20f591722105af62c850cd",
@@ -1567,15 +1575,15 @@
       "Becoming.FinitePrefixFirewall.log": "27a31f59f706c873bc74bfc394d7acc6317355b5048359f9ff7e02585ff81679",
       "Becoming.LegacyPrelude.log": "58194e99ca239f20db7c024a92931de0f6d3277fc7dae01201a60083735778a9",
       "Becoming.Learning.log": "8d277f52d36a6e28bff9e2ec8ec4ee57ea12005ef7ec82b0179121280bab4823",
-      "Becoming.Description.log": "6699f99ab299b2ebd181575f905286205caa480f51759d2625013d46ea957ef2",
+      "Becoming.Description.log": "91a09a6172a650a0846dc9b97b1bba9663af033c58d513020810cefbb7b03b96",
       "Becoming.Decidedness.log": "f075ba1fe9fcbee186f17a6273a00610fb84b569d30ae42696cb326e25b70340",
       "Becoming.Refinement.log": "65f3863c176d323c5c4bf1ab311d10e6a6e5d9ce5a84a3a8c376eaa72d415d75",
-      "Becoming.Identification.log": "4165232dd3e76e8511e28c6b1ef4a2ec2883c178e71eaadaff3c4edc9652afd5",
+      "Becoming.Identification.log": "b5718fb54eb3f81c1b9ce0eaf1af609bbf61f03168ca90a14c105fe6274b2721",
       "Becoming.PaceCore.log": "92bbf5d98c077aed0c9462243cf401605eaca654e0df7b6d40479001f803599c",
-      "Becoming.Pace.log": "eb6c0b5c21570630c384718560122ec68e5067b90245d64aab172b97f31d9b16",
-      "Becoming.Premises.log": "cd83fefcbc39d645e69907abfcd50fc31554c7a2c3671318c5a8dd4ae902b5f5",
+      "Becoming.Pace.log": "1cfb137c244209124bd36b623398ac5a393adcf6c82903875fc97b36dd3e8e6c",
+      "Becoming.Premises.log": "04bf60b2358705eeacebc7f00c72005706b0b0f111ac8a89a3956b1e9eb1535b",
       "Becoming.GrammarMapWitnesses.log": "54a9297f98749782474e31eb44feb450797fcbd782af7485e2f4336352cf9670",
-      "Becoming.Sampling.log": "f71a771b04a6e015b72e68ab6559f1a43b6e9b19d3d7a161fc07f0a79fb5ee44",
+      "Becoming.Sampling.log": "17e799871da6012ce45346ec2062ad6d2877de21e5856f7d08410dc21afca828",
       "Becoming.Histories.log": "f15f830fef6b8e6135269867b1fff5b0f456d81b2f675acfcc8928703193e8d4",
       "Becoming.Likeness.log": "cebf4e4039d52d8b9d730b638d3f85892fafc8611d5b82dcf208af7d34c28ab0",
       "Becoming.Joining.log": "a3804b7ec480cbccb468af1ceb961dff192f44d3d46fdf086b3db36268eff1c6",
@@ -1595,44 +1603,44 @@
       "Becoming.BandRest.log": "3bbcf6439827c4e1a34a11cd83a2868231d15ac1c9d3fecf753f20aaffae2288",
       "Becoming.RegimeMargin.log": "03ebb6b910c21a142557125cd3f263109240c36ef154d9396e930fe3643d1e44",
       "Becoming.WayStepCore.log": "07e19321e8d14a1b5beef5e3aa6ba958c1dec688f7f269c603af9009f290e687",
-      "Becoming.MultiScaleViability.log": "f69b99469daade3f5210cc19c00025177bb68cd5275d733925357e99845850ea",
-      "Becoming.PacedStock.log": "b2cfbb50ff936849d7be734a3ffbd631dcbaf9d8be5bf4a5d99947800fd55665",
+      "Becoming.MultiScaleViability.log": "5b173e90bf214c34b36a9c460222bf165c2e9760a01023328b9828b5f3698704",
+      "Becoming.PacedStock.log": "6ce0f5f8018157c60e577d0c465336e1decc7a583a362c4972fd1f1722a28016",
       "Becoming.Weighted.log": "e0809998c4a6c0bf6e949706149fd980b0994c36138b73a8d74f9bf4ea0a4b86",
       "Becoming.Typicality.log": "731a906e2ef169ad2d06d90fe88ccf87c1391f947c5c3bd9cd3ef90434bfaa0f",
       "Becoming.ConditionalWeights.log": "103aec44daf6d79a1c1b22c99319c0f23b520ef9fbc73743ed73f081c59ffd88",
-      "Becoming.Blanket.log": "7b0ffda4ba0c3282fd767913d486f880b4d9c4623a65d7811400d57889d653b3",
+      "Becoming.Blanket.log": "dfd62d232ac80821ecc52dbf7bde040a799021f6f822b9cf67eb52aaaa0dca73",
       "Becoming.Inquiry.log": "2ad0ffb746203c5ea639e31f7fa6da4277ccf77f9811a7dbdd06599e789e493e",
       "Becoming.Narrowing.log": "f62ca2005d56054180767925f2d931570bc446e3f1b51fdd206bf36818035b4c",
       "Becoming.ShownOrder.log": "c756e077685542808daa86995028aa8377ff094d249c64e149dce43d03d9604c",
-      "Becoming.ReadingLoop.log": "e927a55dc16966faf5f4cbd9b5bd8ecb58ebf72e6a0dba386ab900da443e2b2d",
+      "Becoming.ReadingLoop.log": "26c941b6fbfcc8bb1d8da5456a7a300aef3d728a2ecd699290345175c9c51943",
       "Becoming.Ideals.log": "d547141ed303274a1a3ac39ba649ef933639b00290c8fc5e9830d9d5919caeae",
       "Becoming.RuleCapture.log": "239e6df619d932c038a5b0c2d137dba28d0d970503078a597720ae0c2755e396",
-      "Becoming.LumpingCore.log": "ca4fc8d9f9372a4955ad3e306a544256cd5686a1c8ff8d4e4c5caa6bf26ceac4",
-      "Becoming.ClosedCapture.log": "856add10d2dada5e97718fdbb4c265a3e874001d105936a4204ec051d209eefa",
+      "Becoming.LumpingCore.log": "f80340e804877bb66016b603982691d47d9590864262679207e85c3011172050",
+      "Becoming.ClosedCapture.log": "7c3d8a9af7776da325243ae52c96c553617d785fbdd38dd259c06b873d46b464",
       "Becoming.SelectionTerm.log": "fac28cfd636254209ee4dd89ee0c095abf65994243912a19684a11c86b2f8094",
       "Becoming.Integers.log": "3cf0ec867699998d420cf369848d41aa3e29dcc2be7be56a3c07763a449efe65",
       "Becoming.Reproduction.log": "5a19072f810bb5d7332a3df8467650b2b40b7646bf72b948f25a1fdc2ed41c59",
       "Becoming.SelectionLevels.log": "8024f1c6ecad3df6b0054ab9c5fe1d76a01fb5f575843b14c796d1095d021f0a",
       "Becoming.RuleShaping.log": "5bc2c97350ab508743b685ba3fa73baea6068ab102ce86b3de6f08469ecb6507",
-      "Becoming.PoolFromCourse.log": "41dab5d8dd6c7572147ff5839dbf1a539b30e392a7f6fdf1bcd5cc018e56d069",
+      "Becoming.PoolFromCourse.log": "c3a86c6f9405bd264e23221fa0ea6e5714e7d21181d69ca9ed1e9636dac82766",
       "Becoming.Response.log": "b6e5d09ec0f1fff2456b29c870b0d748a49fb8e1d53963172a599699417aeb53",
       "Becoming.Counterfactual.log": "8191957cd3b2660f3c1a450efce08c3b75d472f925df085e624f9b0c70d94a8c",
       "Becoming.SelectionGap.log": "3dfcb7bd4ffff5bf448ba7bdd47733d7e64ee387af685998917454fbe6de64fd",
       "Becoming.SelectionPoolCore.log": "42ed3c70ab050037045b4df2f928a0c0266d8e023f0b287be5a0be45f859df90",
       "Becoming.SelectionPool.log": "cdbd79a41bf159479cb7cbc951deb3a0e6be5386ca5589184d331efc2bbd3059",
-      "Becoming.Openness.log": "2cbb3fe3dc2b12f7ee0dc4a1eabe6e9fe7f5248bccf281a68b4a42ec1ab75eb9",
-      "Becoming.Resolution.log": "253814fff9ba42470157970c0f78719619fa121f20eb0c8f3e0aa1bfac4e12ea",
-      "Becoming.Entropy.log": "bbc09f55f09544bcb07b49aac2fb860cdefbfbea404471b14b78fc7281b27636",
-      "Becoming.SelectionReach.log": "b29a0690d6cb7594b218e108f0bcf9ed406aed0303451c3c85ff79378075b1df",
-      "Becoming.DrawnBeyond.log": "68cb2c072419c4adaeecb4f6dcd55592f236e5097aa46f724475e0048109db1a",
+      "Becoming.Openness.log": "b92dd025a7b56fa384d8d8f0d0719be50528ed25d125e4eb5cbe3ec24f619888",
+      "Becoming.Resolution.log": "3b6962c43b01b6a9d9d7325afb6ac8ece2a981d16514e932c7a057282e80b5b3",
+      "Becoming.Entropy.log": "19af4ebec881e803b854df8bccc5aced1134ac7b14239af0ea43c992bf738c2e",
+      "Becoming.SelectionReach.log": "c8e219a1b442e64475e450bfdb7d94118a5a8dd87855d80bf86fff9c773799a7",
+      "Becoming.DrawnBeyond.log": "0c21acf1efaf8cec659427abe11dc7a03aca0e71c4d1a4f450cd1d76b80804d7",
       "Becoming.Lexical.log": "c59c42cac092c8d6010eb52a0334d716f78603af633b36e606776afdca6db1a6",
       "Becoming.Frontier.log": "c685aeba718dc4b97ec1d058f9fa62ee5b9db5d6c9e6dd9723b9f9bf00392c60",
-      "Becoming.Optimum.log": "1e95379a1e38ffabba81030f389a28b488dc900e47cbc7479c1c6351d08b09a3",
-      "Becoming.CoupledDrawers.log": "2cd6d6e520bdd6acae2148840a41e38df3ca7ca017ce6c2987d8b58b94878d85",
+      "Becoming.Optimum.log": "062515836d63bc1b1c0acd90e285237f49812b3e78148141a273502d3ff8bde2",
+      "Becoming.CoupledDrawers.log": "10ef5dc96e289c61d9488aea0d51d664c7c5ef34d1ee497745e0d480931ecb6a",
       "Becoming.Horizon.log": "6e2159764ccd11ec68349524d238b4cf83c2cf2690269f5c5fa73a0219781ac6",
-      "Becoming.Distinguishing.log": "39dd664bfa8ae860bb50b1082c830073dee9975c4b6081e2499f6c4820626923",
-      "Becoming.Parting.log": "97623406d540c72a2bd559ddbed4982532e2923589747622517d20deb1a61079",
-      "Becoming.Onward.log": "5e93f56d7f093d4c7c6604376ead9d8d8e99f1308ec07c8a96ec7fcfe57a2fd2",
+      "Becoming.Distinguishing.log": "9af1133d7b86c558ad45600916ee4aa44c06829d5495283c91a2e784283823ed",
+      "Becoming.Parting.log": "8324875f6fa1cf5363bfdb5a88cf9d0365d4bff32be1cc237ba5eec0b77befa3",
+      "Becoming.Onward.log": "7e64ca6f81a563cfc26db84b81aa8b1fe215a9eb4e83759a6454a234e70c52f5",
       "Becoming.LawAlongRun.log": "ff07fbe1078d0f943ae21d504ea463f5d2bd799eb44012d5a772e3c44ed4c30b",
       "Becoming.Extension.log": "f763dc7da1cb4c4dad94de7100618998fcb26b33a99c92f9decabcd7c1838a2f",
       "Becoming.Bundles.log": "e47e99dcdb333837e298a932144581da85199b7664e14610f0b4d59a3b67a933",
@@ -1640,46 +1648,46 @@
       "Becoming.Persistence.log": "fcbfe217bff1856997862e651979669ef7cf343638225e44c25f1afee5deb785",
       "Becoming.ContinuedClasses.log": "a1ddc3e002c519c91d7c8273babf013bf15f0ea27de4b7e81ec81882e0a18450",
       "Becoming.EventualWidening.log": "daf855359a9a54f0f59580c478cf415556e02245362a43f87d9cfd78e1119022",
-      "Becoming.ReachableRanges.log": "4489a2a27e5a4dd2c10f99bae2f02fc68f770d10c53a38c86d86166b197cdf68",
+      "Becoming.ReachableRanges.log": "519ccb94b5a50c946de23dcd5699830d44a6dbf901c1d36dc72e3f54c7d35a7b",
       "Becoming.TimedResponse.log": "c25de95ec03793687627863137e3f7966f5d46a4893e898ebcb471d3f1cc7703",
       "Becoming.Undecided.log": "062f114e32a93f5eeb4648dced804820eb5517d4b820b2a789037d2267909dc6",
-      "Becoming.Junctures.log": "2fe965d12366f60ca27aadfe1704969e60819c27bd776107892d2f37292ae56e",
-      "Becoming.Learnable.log": "afe868798be5f016a2f5d9484ebedd2f09fc2be98a0ff7a02906d77620391780",
+      "Becoming.Junctures.log": "cf9fb32b564340a0c90b66df6ccca90a30069f491625dd6718fdc73d66ca3b4d",
+      "Becoming.Learnable.log": "88a1269007d7601a672151ca143077509c5229aaa881a9b811117ed09d84b340",
       "Becoming.HistoryLanguages.log": "6f1e62cddb2acb4f3196f2edfc11dd2e6d2fe5e5655b4b71dc4d75e5e0c5142b",
       "Becoming.HistoryIdeals.log": "b64ec379b6d08e4eceefe6cd94a9cffcaa55af4df5a7b774b556a1859b10fb58",
       "Becoming.Verification.log": "e47fe9429e4d4ca10eab5d37c5bca9441f95abb9cba136e2783280803b5a1e60",
       "Becoming.LimitVerification.log": "ff5058bbe3c68a48596b844fa3880d15d661d9976a240e7c8ccee7a29c7452cc",
-      "Becoming.LearnableRuns.log": "9a4f0bc1a85b46e371dba9fe8226be02d5d0d5bd2c5ffd7b628204ad566ccb59",
-      "Becoming.LearningRuns.log": "72105d19c18b8e59705be9642d1b9b14a388a8ec4d355534b92118c6e146918b",
-      "Becoming.Commuting.log": "7662140611c183df6f2ba2bffbc823b117e9158824b4578f5bf29ff645c28a78",
+      "Becoming.LearnableRuns.log": "3a2c3bd1ec7050321a52d3efe0149af1cb9388f8713053960b636d844deb0c22",
+      "Becoming.LearningRuns.log": "dd038ddcd4e43c78d2e6629030b49600df275b636844b2695b938eae52e83a73",
+      "Becoming.Commuting.log": "5a88352424cdd79758a04b3a2d1b8825705f8a5701c39c84d9bf70ec1093277c",
       "Becoming.JointPlans.log": "f4a12013d6e663e38a75bb5d572559ee6e4a550cafa98794cb8dfe71e8a9cd44",
       "Becoming.Exclusion.log": "428879cbc10dd7e92b83ddf65e9ed6255005cdf1e5db86ba498e5b45d2999ab6",
       "Becoming.Propagation.log": "b3fd20276688e303d854616d4d834eb6bd5d77f9f0f4e4f1ec106149d8fabee1",
       "Becoming.Regulation.log": "848cf38eed0f640a90f504156d1e49ca1c6045d97676a53ae4e4f9579894a8d8",
-      "Becoming.SetPointOptimum.log": "9c70eb6742ed81c06044fbadd94f024892996b6b7a4a733c94f882ed3c9fb490",
-      "Becoming.FreeEnergyGuarantees.log": "fc857b1c525598df8ed2552392dcc98bab4fdd5a4f6248cef9ad8f66133be8aa",
+      "Becoming.SetPointOptimum.log": "5c1d4c9ec653aec4fdcc438e22b04970e787a49f1660116b21702de0dd47af7a",
+      "Becoming.FreeEnergyGuarantees.log": "045e5b87d9338cf1a09cad4e0028d5e9ea9cfdb8671f2d1109633469327ea9a9",
       "Becoming.Composition.log": "13c4e9098c011519c06acba7138d4ec2c762ac57c5e93071e04b77e8bb2376a2",
-      "Becoming.OpenComposition.log": "6c8224780b9ae502e200bcb87b2618186bfaa5dee3d319aaa58e3458eedd78f5",
-      "Becoming.AdaptiveLoops.log": "d9ed2f144601f1e4b51511e1b7c2f2dbc4974c3354f0a76775468c8394c64df7",
-      "AlignmentReals.log": "4b919a3f4104c0204791469c6dd4b391663433a97a9960204ffa923f91de7499",
+      "Becoming.OpenComposition.log": "de721a9d1b56abbfd8a304b988eb1a4421e2b4753d4e048c910ded2e1ce095f5",
+      "Becoming.AdaptiveLoops.log": "8bd2a51ea8dd786ed7976302b2bbb24c8158916a58c0e8f1f3f5175288289f09",
+      "AlignmentReals.log": "63a0347e75a67cf40a0865edfd591563de61cd5adaa34f6a2d5dd6519a181af0",
       "Becoming.RelSpan.log": "d7c72e695c5739a3a4a3c7e9edd73b88a3885d73f118e6306d0be2ed87883c90",
       "Becoming.OplaxHistory.log": "5c0aa59f293cfd537732ca5a6b52ac734491f869d077ee58301568e6e0b30475",
       "Becoming.Readout.log": "3f71294ddbe0c273f9636a5bf9d7ffb0cf54daa64da7c45ddacd61e9a40ec7b7",
       "Becoming.ProjectedLaws.log": "37edea86edef9006d14a6d1a450a92131cdac0d6896a403d2b60fa65121a0db4",
-      "Becoming.CausalAbstraction.log": "5341e70909ee49620945aa5d824b7d0a89633c1ea18f4cca6ed495d4d2dad49e",
-      "Becoming.PolyCompositionCore.log": "40c22904fd8547e99ef4e980c49ca2ec0813c349d9c50da6771187c85644aeba",
+      "Becoming.CausalAbstraction.log": "6696ef8cdcd87c18f7ef103d2e0794e55b7a4e5f11cb94a793e4b8563d778f03",
+      "Becoming.PolyCompositionCore.log": "2c42355cff50d3e670199a66fe61772758bcddeb76b03e86dbb0fa4548b1df02",
       "Becoming.ContingentPlans.log": "d3fd31ec4ad998b558fbe7639c604d77392fbf1e73bedef8f42a943262216254",
       "Becoming.Actuation.log": "51ebf33a11388b6d42c76b6489cf7399c1407088574e56a2e6cd31133a49b4d3",
       "Becoming.TreeSearch.log": "60ed4d10525127f05a9d8505386a6975789924edf5460e1662904c34df82a50a",
       "Becoming.FaultEnvelopes.log": "077736a8c7e43d804d2d048e50c729eded345639f07cf9345efbddb9bf76dd4b",
       "Becoming.Transactions.log": "d12d63754796e52c5225d5d34d63995212f26011cf7c36b86fd44a4b4e993bb7",
-      "Becoming.Reconfiguration.log": "5603a7c6d72b0638a84af98f9ed6e0785b90c4c9509b6962b3b134dd1e96e4b9",
-      "Becoming.PolyComposition.log": "b1a5286d782957a8d2f83d4e266b11d9991d574dd01633b391d609f529c11876",
-      "Becoming.OplaxHistoryBridges.log": "0c83cda8b4743f9341360e173c31e0be01497b80193ae4e44557d864f04c930b",
-      "ObservationalChannels.ObservationalFidelity.log": "b31623f3e3fd4db1e68be814841c5efdaf407e393104af10b8478cbb652b50a5",
-      "QuantumOperatorLayer.IncompatibleObservables.log": "20a2935a63e696fc860bed674e2d945cee082dc0187bdd53e91ef2d39ca05676",
-      "QuantumOperatorLayer.SubalgebraBoundary.log": "a7e02384e687de084dac20824522898a03e9b0e12a4fe29c6409f7d09c8100f7",
-      "QuantumOperatorLayer.BellBlindness.log": "654c3d7091e67e452b88fa63a05ca68768fcd44e545411ee4b4637f638c22362",
+      "Becoming.Reconfiguration.log": "18093ca7b75536458c3811cc2f1acff4cbeec511065c9623f438807308da8725",
+      "Becoming.PolyComposition.log": "1f10d665b86c4df4db90c97f5c3dae801cb70a231151f41bce1dea8ff7179374",
+      "Becoming.OplaxHistoryBridges.log": "02a108455fffaf31469711b02ead03e41677b05679a453511754b1132822772a",
+      "ObservationalChannels.ObservationalFidelity.log": "b0eb89aa2bff2e0272cd3277aba7c9f6c61b68a552efa3a378776ea5142e8333",
+      "QuantumOperatorLayer.IncompatibleObservables.log": "7cd76545de073b05488d5afd63cf657bd3e85865c4e24becd15a5254aceb9d53",
+      "QuantumOperatorLayer.SubalgebraBoundary.log": "f5ed022360f914aff9c0c51674e8e8ec93aed975ca372a853da8f44faab5313d",
+      "QuantumOperatorLayer.BellBlindness.log": "a508a57b2c5e2149eec32e66418ac4ec0241f1c024e3fd24b082581be7d427fb",
       "Becoming.Metaethics.log": "659c0f4aa1c4dfbe0bb35949fbfed0bb861d6e01b4d96d391c78a4d067202e47",
       "Becoming.EvaluativeIndependence.log": "898a3bed95634e869ea2a70fc0c231fa80e8b9e49e099e2b0953e92a0913a7a5",
       "Becoming.Significance.log": "9a88129e13e1e32f237f51a8e8df5c8b3663c19c94015d09f97188aa9e03ff9f",
@@ -1689,196 +1697,188 @@
       "OperationalSpace.SimplexBase.log": "6ccfaa157da315a2a27558fae863a94e4f3ebabc99d5c99122dac31fb96ef4df",
       "ProbabilityCore.DonskerVaradhan.log": "769da4cc5cce839e668990b8ac6cf4ae91138d822727649ca4657d6b8af2be97",
       "ProbabilityCore.ClassicalRecovery.log": "f1b774a69eced1eb56bf28288291c4617c003899d5c797e9a6b19a147409da7b",
-      "QuantumOperatorLayer.PetzRecovery.log": "476276560366ff01c6005823d9d655a3a350d48f1b9bcbbf674a258d570f1315",
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log": "f216f787517b9c2827507af006e8188c242f0f11fedea8487929520f2699720d",
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "5cc58ad1135f9648609f571216596d9059a88c679c44a321a57448597de39a12",
-      "QuantumOperatorLayer.PureMarginalFactorization.log": "65dec28ae8d6da7c1db95335d209a45960627fc85ecfd76229a347460a60d7bb",
-      "QuantumOperatorLayer.CommutingBroadcast.log": "2a65963875fd098bcec503cbe1dc27ea31d3438137f788fbcfa05411d3925c71",
+      "QuantumOperatorLayer.PetzRecovery.log": "3e449b51d81014ee7435df62e67380457737d39862dd98c9f952868f370939d4",
+      "QuantumOperatorLayer.QuantumCommutativeBridge.log": "3bb8d83b45d498f681808de397418a48f45c83143c8fe1fc9e253ae15bebf7c3",
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "28a84f8f0e4769ae2944b3cdf2c560996b8bf32ab5edd48e3aa6dedb97bbffec",
+      "QuantumOperatorLayer.PureMarginalFactorization.log": "c6f3de7b218c8e6c9eefdff73801a9316af136850b6898b8276e0d04e0f28546",
+      "QuantumOperatorLayer.CommutingBroadcast.log": "2e10de120775ccf8fcd18144520401dc939886731513898ef757622e7b848373",
       "Becoming.RevisionRoutes.log": "bb692c1eb30424567e8cc03b4c490fe7d8edcb0e293c57e5a3e0fab4fc78b4ac",
       "Becoming.RevisionPlans.log": "430e72e64ff8f2da81c1711fa8e812c4ceb286b4a1a59754d5b5cbd207d4b895",
-      "Becoming.HeldForReading.log": "d7c0d97c593526528666ca27e55f97d243fba8c8eeb9270eeea72d621e0d1d2d",
+      "Becoming.HeldForReading.log": "a31c8292ff1eb61423102d60142896d775d7595eeeec8231e6637cfbf181190f",
       "Becoming.ValuationFrames.log": "701c59df55320d1d2b2ce60a136cdae5e2d426109faaf8c9a14333ab7190f800",
       "Becoming.Correspondence.log": "478cb84e0135ca28f59234eb4ba10a2b29bbaec4eca72b7cda1c7313e559ea8c",
       "Becoming.Descent.log": "af5367ecc895143509f06e9cdbdcf25c6457d3692cb5b8dcd2d083b4275d618b",
       "Becoming.Standpoints.log": "55d6f69ad1fc9a099ed7e68fe08ee1ad4db247bc0f3a6f35c465991897d344c2",
-      "Becoming.PremiseRecognition.log": "819cefa1ad4df2327a0087572cbba86e153ce684c7c322414be60bde35cc9f1e",
-      "Becoming.HandoffOptionEntry.log": "249a7c598e44b881084fcddb4c5575dca17cbca51d1af17282c2148569186c8a",
-      "ObservationalChannels.ClassicalL2.log": "f3c757571210c4b17a6e837a652f786040dab2697804d707acd35e8e9683402b",
-      "QuantumOperatorLayer.QuantumL3.log": "3d0eb74ca830e4c3fc0614d63bbb012d7b76021bb6aafaa2e8eda75221135c29",
+      "Becoming.PremiseRecognition.log": "07c434a691f659cba769dcbdfeb8756059474095a80cef1e24c8cf5be87af0b5",
+      "Becoming.HandoffOptionEntry.log": "10156a3e7d929014bda11947b7abf40ef640b78eea5cfc5136e5a0ee67349e3a",
+      "ObservationalChannels.ClassicalL2.log": "95874d628ee8ec7aa666db6cba3e777c1fe27d9b4cc868ed2aebac7c0b7b5b16",
+      "QuantumOperatorLayer.QuantumL3.log": "6f3ac2e21f9fed14090fb1530fe9457b02d701ddb8bc1432611fc32284f374c9",
       "OperationalSpace.Cones.PairwiseTables.log": "0cf6c128e8efa966cf58dfa74a8cb30d6fe34acc402aa905ca9f74ac7b46b49d",
       "OperationalSpace.Cones.GeneratedCones.log": "2920b16422641d9558ad17655a64e6c63d1dcabea4bcbf05251a2ffadcf61c35",
       "OperationalSpace.Cones.FiniteSeparation.log": "e0c8234e8b2af1c1f00f777c2bbda9f9c0d293f122f1b19ea52d20620fa793d0",
       "OperationalSpace.Cones.FinitelyGeneratedCones.log": "6e2ca82c4121d962159a545982cf6f6128852b27bf254b87a8023d8f081eaa6a",
       "OperationalSpace.Cones.DualClosed.log": "74a262bc41b02c865899070a5ad763def9ef7b42cbfa368c25abb689341c7011",
       "OperationalSpace.Cones.ClosedCones.log": "d8e78f2395200ba62449caa42e71bc9df75590a24ef75b074de72079ddd22e7f",
-      "QuantumOperatorLayer.QuantumCone.log": "8a8aab1dc5c91122dded6f7a4d31ac06ae864659fb2c8b7db410c0a0f0e5c42e",
-      "QuantumOperatorLayer.DiagonalImage.log": "0ea4859e24389c343d8a3a47ba0f7a04a8ad75981946d6c8018502beecbfb38c",
-      "QuantumOperatorLayer.SharpCompatibility.log": "234c64b3ec7bdcaa916140729b13308ebba3f9c0fc20378439249308d20e0740",
-      "QuantumOperatorLayer.PauliCompatibility.log": "dbded05b91c2a452e9382ccdb60d9b2a8258f84b11a4f63f4f043d17823759e6",
-      "QuantumOperatorLayer.ClassicalFamilies.log": "f8b285a081db95aaf6d771d4c40f6196ebe95b0c786a72bccf8087a947fbef2c",
+      "QuantumOperatorLayer.QuantumCone.log": "07a112b0915093c12d77a0beb87b6edc903b9ec4fe73aef593f20c6b5f9f6698",
+      "QuantumOperatorLayer.DiagonalImage.log": "619389832987359df48b0801508106f81b42a8befafb441ece6fe3a54d86f359",
+      "QuantumOperatorLayer.SharpCompatibility.log": "91429db74a62b59e9466c5e02f387e817d146f1cddbf70f9ebb1f264decbe823",
+      "QuantumOperatorLayer.PauliCompatibility.log": "e2d13c04f0ee9dfaeae632d8e9d6f906d431265e96cc86242cd5f4ca9eb2ee8f",
+      "QuantumOperatorLayer.ClassicalFamilies.log": "51243c107a67e83171a475f0c062fee110390d03e95fed59f4d9f3238dca7f0b",
       "Becoming.Dephasing.log": "e23f26027ae65b873ea7188ed3c6a85a58a9e2461a24d0be513f4672b2c20ff8",
-      "QuantumOperatorLayer.Dephasing.log": "9ecfb3d729290072379bbb77acf31609abd3d3843636fb990d25643537909cdd",
-      "Becoming.Quantum.log": "5a82a683e3e135da6d0faa1910ef42c0c3c82fbd381efa82ec58deef83ca8689",
-      "QuantumOperatorLayer.ContextJoin.log": "180ef3c454d9414ab065f37fb917adaabbfeee7a4c52827f4fe223f1e484ca2b",
-      "QuantumOperatorLayer.GlobalTables.log": "2a6ea3eb8799eef1e712fa7f2e0995f87a364a337db08ac6bbf685f6fb805632",
-      "QuantumOperatorLayer.log": "fdc120006c74c956eb4c84cdb3aea6ca156f098c7c060ad784f320cd6fd57d91",
+      "QuantumOperatorLayer.Dephasing.log": "5eeee493703360a640a4b81292850cdbc51ffbac80f6edabe5bf75d795139443",
+      "Becoming.Quantum.log": "b0f7bb3db49784a19d20945c89491c3a226796318ae4ef5b00c1644d1e83f995",
+      "QuantumOperatorLayer.ContextJoin.log": "1a19f99e62a7361953f1c414083210c075dee37927de8b9e5fa0146ffb9682ab",
+      "QuantumOperatorLayer.GlobalTables.log": "7648890d2094f4263265882db39c2eb869822f78d80f90b2f695532ea3639654",
+      "QuantumOperatorLayer.log": "7f1cf31c31a92753b50f217e172f55090d108450f64fbea68f69fcd7c08ab955",
       "QuantumOperatorLayer_QuantumOperatorBaseAxiomAudit.log": "eca392f097a80b2ad61ec3b922d9623309862d0247d37e3decbd263590797d1a",
       "QuantumOperatorLayer_QuantumOperatorBaseSignatures.log": "74f9da70867d553c9a81a3f309b5e65e19a8385b985b6132f2b2d0ae6cdcb58b",
       "QuantumOperatorLayer_PartialTraceAxiomAudit.log": "2cfaa12cca043f77b3c7f888ba33c838c950f5427f42f93d3959d9398901433e",
       "QuantumOperatorLayer_PartialTraceSignatures.log": "0e619f033856b116fd2108b2ceb1fb00efe1eea694b90896440428b52d3d46fa",
-      "QuantumOperatorLayer_IncompatibleObservablesAxiomAudit.log": "f364ac702630a042010f98e05abdf6632ea7637b1d0ee7a4573a4388b2b4520f",
-      "QuantumOperatorLayer_IncompatibleObservablesSignatures.log": "021eb5d70da17c158c1e00b2fce697c3f185376a2bf38d0fc553e296603bb8d7",
-      "QuantumOperatorLayer_SubalgebraBoundaryAxiomAudit.log": "cf36ddac05acc78e5468eef0c9ec806a874eebfaf431120c2bdb362bdbc7f744",
-      "QuantumOperatorLayer_SubalgebraBoundarySignatures.log": "ceab652233b847d61c3c7084b87c5a8e336ab44e651d2481fb40ca85b2157b15",
-      "QuantumOperatorLayer_BellBlindnessAxiomAudit.log": "a0e87908e3c5be319051189835a0dcf54f5d1fb1761d8b7dac86ccf8fe6f7a3a",
-      "QuantumOperatorLayer_BellBlindnessSignatures.log": "f623170f02ec3f3e594f336da60e662769ac8b72b34c6a0b191c2ca5f3944ac2",
-      "QuantumOperatorLayer_PetzRecoveryAxiomAudit.log": "8cc58a4a3f4e151103ae893749bd7ff865f0f0932ab0d33126f6cdb31fcb1dff",
-      "QuantumOperatorLayer_PetzRecoverySignatures.log": "8fa700bffe2606bd868a6196c0a2ed3268b079142eaedce2be4c88a14145700a",
-      "QuantumOperatorLayer_QuantumCommutativeBridgeAxiomAudit.log": "d88158890a3fc06805ed5917ff3a6d9b1bb996d036156c83a0605bc5f4e7f699",
-      "QuantumOperatorLayer_QuantumCommutativeBridgeSignatures.log": "7137ba8886bccc2fa1d96ac8b7233df31f97010c29e5e218a86e9f640f39e285",
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeAxiomAudit.log": "9c7bd965d6a1de7310994809cfae0446a832602c9608210b286a396311a2420f",
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeSignatures.log": "6b204a49cd27369a5e44e6cceb0dd98c1670539489c983405c9398ae2d4abf74",
-      "QuantumOperatorLayer_PureMarginalFactorizationAxiomAudit.log": "e0f34d79feabdae898a38860f9136a62fcf752c729797f74a03986261a0ba3f3",
-      "QuantumOperatorLayer_PureMarginalFactorizationSignatures.log": "53e9b8669c91bd6f52f95624512d05871e1e9bde47d6ebcef263b7a690cf9a1c",
-      "QuantumOperatorLayer_CommutingBroadcastAxiomAudit.log": "ded033f7a3adfb3040e41804e8bf32b263181074b0dd3469b90a5e7b10e36a01",
-      "QuantumOperatorLayer_CommutingBroadcastSignatures.log": "bfd50cabcabaff72a1cf616418780af13575696ee7173f9e78384e4b6f01379b",
-      "QuantumOperatorLayer_QuantumL3AxiomAudit.log": "963458d00eb9d9c1d21e4c0472ec27d295b38ce829233a1ecb65ea1577b9a851",
-      "QuantumOperatorLayer_QuantumL3Signatures.log": "d3028d2baa4965156a60ed16b29f61f835eee49432b3f86245f358d6d318ba29",
-      "QuantumOperatorLayer_QuantumConeAxiomAudit.log": "c20310ff8a18b3b53ecca9c3cddcdd934d79c7649ca927a8b1d82400b4dda940",
-      "QuantumOperatorLayer_QuantumConeSignatures.log": "ed1b16471183401688a7dc5c3a39b47db80fad3a913e3d57881ba747d6e92354",
-      "QuantumOperatorLayer_DiagonalImageAxiomAudit.log": "12c20cfc52d2142beeafd7adfc2b77c3f9e3d92c49f9dd9473589631f0864a43",
-      "QuantumOperatorLayer_DiagonalImageSignatures.log": "b5f7fb578d834b7e7b353cc8dcedb623cb28afc745c0698dc1f81a7de203e976",
-      "QuantumOperatorLayer_SharpCompatibilityAxiomAudit.log": "f9e0460bbaf613e346a2383ffea6f0a6937b079df0142d7d956a45c311e6d3b9",
-      "QuantumOperatorLayer_SharpCompatibilitySignatures.log": "513fca31c87111c0cb7116b29c903bf3acb86841e6c01894af9fe0dc17a9d59c",
-      "QuantumOperatorLayer_PauliCompatibilityAxiomAudit.log": "fa1a31f9692f72ee6b64e8013990f8bd4657c5ab07dd01dd4ab5059ba1d4c2de",
-      "QuantumOperatorLayer_PauliCompatibilitySignatures.log": "25158f3f9b1795bfb11b3b436f20dcdc51a61a885b4b286d9863ca603b47c34a",
-      "QuantumOperatorLayer_ClassicalFamiliesAxiomAudit.log": "6bf790ac6a6b161c6e6170e15511b841d3e61ded15024c512583a08b152faaff",
-      "QuantumOperatorLayer_ClassicalFamiliesSignatures.log": "b89014e5469284ad05e421a6fbdb107d7ab0d2bae2954bc243b76fcf61d8205a",
-      "QuantumOperatorLayer_DephasingAxiomAudit.log": "ccce691f3ebb878760e18665d403548852c10cf10291b5f7b1e1f7348b8de588",
-      "QuantumOperatorLayer_DephasingSignatures.log": "866fa59822b313f7fa7ff3ed8d876cc7bce6153fce96ef8069e7724550d6011a",
-      "QuantumOperatorLayer_ContextJoinAxiomAudit.log": "98d043c14c1b80dc0fc163e5d2d70208e84f2b59c0118e5466ed99078097df7e",
-      "QuantumOperatorLayer_ContextJoinSignatures.log": "5f1f8cdf0d4e9bbd2b4fb88fdf3574c075cfcbf402a06febf019b9defbe7e442",
-      "QuantumOperatorLayer_GlobalTablesAxiomAudit.log": "17be2aa346dbc58725629377ac0b8205588d3a6ebc5f90bb6c24b11e0ce6ce54",
-      "QuantumOperatorLayer_GlobalTablesSignatures.log": "fb9b29f33da75b4ecce8a31bbd226c8ae0b2ffc24c8a78528b5ca92b50d74f95",
+      "QuantumOperatorLayer_IncompatibleObservablesAxiomAudit.log": "b6f93d1dab6e63bd067a4e03c1c33f9a2b889044bdfbe83274b73fc7732125be",
+      "QuantumOperatorLayer_IncompatibleObservablesSignatures.log": "0b2a33df812eb69d9def24e8fa1be53090e53378707eef5b4a48575ba2586192",
+      "QuantumOperatorLayer_SubalgebraBoundaryAxiomAudit.log": "a1269cd377988f86bbe934721f679654699fab6a5590eda40f3fb7a44cedae71",
+      "QuantumOperatorLayer_SubalgebraBoundarySignatures.log": "d483bc7140392eb2a4a3d30b45e4f499a33a3ca9bd503616dcfbfc02debe5069",
+      "QuantumOperatorLayer_BellBlindnessAxiomAudit.log": "5cc64f03d33dedd8aaaf32432e0934f087d518489a9bc3157e5e4a51ec32d1a9",
+      "QuantumOperatorLayer_BellBlindnessSignatures.log": "febf3957d8ae5f16b337715c06dcbae6503a358a5f2eb530bc3a6ae871dbf244",
+      "QuantumOperatorLayer_PetzRecoveryAxiomAudit.log": "1b64178ed3d10c30223cfa6ca3e399e095933079b181a9a68760c737f99bac8c",
+      "QuantumOperatorLayer_PetzRecoverySignatures.log": "55018e88057130c85e7b2c2e5beec96ea4a3a786b4c43bf1f93655a497373207",
+      "QuantumOperatorLayer_QuantumCommutativeBridgeAxiomAudit.log": "f14f54a9391bc13aca53f2eea3a6039228c4b77bef66e8a558861e858d2af712",
+      "QuantumOperatorLayer_QuantumCommutativeBridgeSignatures.log": "cbb53c769dea0c74001f0089da15268a46225ba4e03729b7b2db233d6a8666c0",
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeAxiomAudit.log": "1f5201538fbdd3236ba03f27d0bc0fdc1d7869aa29be1785364e71ad737661a8",
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeSignatures.log": "b5bfd1542cfea54984a3ef8f68d900045234a482490a9681add3e01d2a94fbfe",
+      "QuantumOperatorLayer_PureMarginalFactorizationAxiomAudit.log": "7bb430e43c3673a9e59de84ac4567857b0b5eeadae775ec72783c9d9edd4d5ec",
+      "QuantumOperatorLayer_PureMarginalFactorizationSignatures.log": "f7ea3fce9559f574fd504ed986ccb766bf3dea598874c967d4d3f318fe9c44ca",
+      "QuantumOperatorLayer_CommutingBroadcastAxiomAudit.log": "2754a17b0b2fc35d53fd942201079dab4b2aab208d6e3a38a7da98c391759cc4",
+      "QuantumOperatorLayer_CommutingBroadcastSignatures.log": "14d7c82d49691758efd708ae31eb64a03150b24daaef40057ded58562d78dfe6",
+      "QuantumOperatorLayer_QuantumL3AxiomAudit.log": "e062803f55044ea7f00df9c277ea981e5548b1dda79e1b2f29ed5c13709e5e72",
+      "QuantumOperatorLayer_QuantumL3Signatures.log": "ab797669b6b30d39967b036a32927ecac1eddf9b6d7c3bf0b0405428317a3ea6",
+      "QuantumOperatorLayer_QuantumConeAxiomAudit.log": "8f402cdffcaf58bf5d75e8a50fc0f2b297737ec53340883537a3bd5714e91f61",
+      "QuantumOperatorLayer_QuantumConeSignatures.log": "398a8c4ad9cc7feccc3bfc5930b8f37789b5c0517ce8f8d92a172be8eb60f6f1",
+      "QuantumOperatorLayer_DiagonalImageAxiomAudit.log": "afc1cc63d237e7382069a11d75997e0c3c5185aaf6db23572973ce67413dc402",
+      "QuantumOperatorLayer_DiagonalImageSignatures.log": "c149f8be3c13d15c3805a267292dbd772b3e48b97bab47bef2d56cac0a3d3eae",
+      "QuantumOperatorLayer_SharpCompatibilityAxiomAudit.log": "9a685fc7ffcba70df0bb34cab645afaca6f2f0acf4c5556c7cb1a56bfacdeed9",
+      "QuantumOperatorLayer_SharpCompatibilitySignatures.log": "4cd539298393db0f5af79e0e5fd06d60dc81f75d563561df885a068fb217ffd4",
+      "QuantumOperatorLayer_PauliCompatibilityAxiomAudit.log": "ad531ec6419e71694eb2177fc7a1661ef10665ea3a9412b7be02cc94c7f38afe",
+      "QuantumOperatorLayer_PauliCompatibilitySignatures.log": "a841af52e51517ba72121c059f5faf163f406f774c7598949a711b8f61cb4558",
+      "QuantumOperatorLayer_ClassicalFamiliesAxiomAudit.log": "2db212525d93cf06495f89fe7390bad57021971d8b5db4240369159e48966663",
+      "QuantumOperatorLayer_ClassicalFamiliesSignatures.log": "5b004044730e39cc9f4219a5d0b66103b5df849de860864f7a972acd2adb294e",
+      "QuantumOperatorLayer_DephasingAxiomAudit.log": "1aa4a860fa1eaabce4ebba70b520492f89d9fbdc3f4582598e6cc3bd62fc0782",
+      "QuantumOperatorLayer_DephasingSignatures.log": "983fb2cb0e777772341091620e2cd3f960d5c32069eb0d61fbd184d91d8eee2a",
+      "QuantumOperatorLayer_ContextJoinAxiomAudit.log": "df25947b1c64e624ffc98ebf7f3113eda14561d80a176d40923d3c1e4e29ed20",
+      "QuantumOperatorLayer_ContextJoinSignatures.log": "e3999f204b7fba97876ccdc63ac1a7db9c7253c3c7f28b6ca677aba966e01d2a",
+      "QuantumOperatorLayer_GlobalTablesAxiomAudit.log": "5252644e829d79f5089558e9b7f84c8237f343eb2415348835e87a6d4c8e0972",
+      "QuantumOperatorLayer_GlobalTablesSignatures.log": "f172f9e0688476a0dcafc693fad84c8598b2a1a5f04cbd8a3cf35a60f4f2a8ff",
       "QuantumOperatorLayer_QuantumOperatorBaseEnvAudit.log": "ea92961e376ba4cc9902c4b447576b59044505d045840975d42053578162163d",
       "QuantumOperatorLayer_PartialTraceEnvAudit.log": "e8256ffa02356b5ef99b124f2b8db2a97bd69c49403b75149bb748a7da64d6f9",
-      "QuantumOperatorLayer_IncompatibleObservablesEnvAudit.log": "4befccb64eb89c43c791137baf491d8c5503aaacefcf4fba1675cf743c6ffee7",
-      "QuantumOperatorLayer_SubalgebraBoundaryEnvAudit.log": "8f58fb0b822a260d9499368be218937015ffa191731ee2d161bffe25da47aea8",
-      "QuantumOperatorLayer_BellBlindnessEnvAudit.log": "a778c564b3376f03cf7517e8ef4bc31515866527b783348070842be6967a0a1a",
-      "QuantumOperatorLayer_PetzRecoveryEnvAudit.log": "e4230f5a091a392e33ac917f1e72a729ef9bd8a588e41c299bae779e59fc5d64",
-      "QuantumOperatorLayer_QuantumCommutativeBridgeEnvAudit.log": "83b182812dc5fcedbff96d0dbe73c1cac0275cd03392e4322ff09925ef1156b3",
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeEnvAudit.log": "610906f1a51c56b307860844ae620f1824f61a9fdae3a74527efd844518a30c4",
-      "QuantumOperatorLayer_PureMarginalFactorizationEnvAudit.log": "74a0b9afa45887b202493eb798668e69accbcaf72cc860418a8ee8a8800fc600",
-      "QuantumOperatorLayer_CommutingBroadcastEnvAudit.log": "5ea0d05887e3b24e8b07e5cd38142ca05892c378581a4331f0a9113ceb56d2e4",
-      "QuantumOperatorLayer_QuantumL3EnvAudit.log": "7da9b744ff32f3b2ada8bb584d2995c6326ce224c24e1ee60127b373d41cd9a7",
-      "QuantumOperatorLayer_QuantumConeEnvAudit.log": "de17f375ffae1a80194559373a6263ab958ea0a0fdc0b279d8536cbb86246c53",
-      "QuantumOperatorLayer_DiagonalImageEnvAudit.log": "7e9f35bf4bb668e62ce56f48214adf240e2eed0c7ea4559b5b3db24b73f6ae08",
-      "QuantumOperatorLayer_SharpCompatibilityEnvAudit.log": "e00b46f9555c09388115314ee97791205f529dc8b297dca7059bd4e33b4be2c3",
-      "QuantumOperatorLayer_PauliCompatibilityEnvAudit.log": "36a209431f58d6ec5f4e5ca895dd8f174157ebd50664484ff1f3cea4aabd6b1a",
-      "QuantumOperatorLayer_ClassicalFamiliesEnvAudit.log": "5eb7d53e49c1a1f58fe9c98bbaae4f0055ceb8ecce911401c6f68f66f4988570",
-      "QuantumOperatorLayer_DephasingEnvAudit.log": "6bb86f3eddf6ed0d53e0b05ecbe7db71d5ad8936d385fde5cf6818f9e99e646e",
-      "QuantumOperatorLayer_ContextJoinEnvAudit.log": "a0a92eb8d971dd3e973739826d0102043c5f325ea6ec533bb7a5cd12d6eab877",
-      "QuantumOperatorLayer_GlobalTablesEnvAudit.log": "fcbad3f76abd7fdcfdb71a791684bee618dc38fe11dcadd5c9412da34792d3db",
-      "QuantumOperatorLayerEnvAudit.log": "ada2b12ff627a12a4e9e427f6be020edc333817aa3ad0c4e0398325e9166fb5b"
+      "QuantumOperatorLayer_IncompatibleObservablesEnvAudit.log": "050514996b7d56434fc870de33ce221b04df3468334068468ae9101b09a8c017",
+      "QuantumOperatorLayer_SubalgebraBoundaryEnvAudit.log": "4de386b611ceaa19711705fc58e1159b4bc4f3b43792992b442e1d0d40aa3e83",
+      "QuantumOperatorLayer_BellBlindnessEnvAudit.log": "6143ba1f89efcf81fd4560317610182acf0d6676be8178c4e241c1ec989fc151",
+      "QuantumOperatorLayer_PetzRecoveryEnvAudit.log": "baa2876e7c4bbb4f5747595225c2cb5779f6c80fee1cfeb25b25a5f358d71efe",
+      "QuantumOperatorLayer_QuantumCommutativeBridgeEnvAudit.log": "d073f76f032398fb1ec7a3f5e8fd22d0b0b5cd173df60714b0b702164923668a",
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeEnvAudit.log": "4fce4e9be7e4eb85bff440f877b6bf0a8ad3dbe010d9917275129263bb966afa",
+      "QuantumOperatorLayer_PureMarginalFactorizationEnvAudit.log": "94b388e0d52566b96a79dfc87d19a201ec298c417fd1557844c35c47e3cc8c68",
+      "QuantumOperatorLayer_CommutingBroadcastEnvAudit.log": "37188bcabdd6ecdbe4a898cb8f00da57aaa1c87b31085aa8b91eda4260c3d6cf",
+      "QuantumOperatorLayer_QuantumL3EnvAudit.log": "783530bc9056f156fff23619713c92057d345277f5e53b3696d066f68771cc68",
+      "QuantumOperatorLayer_QuantumConeEnvAudit.log": "0bfe96d9ce734650d95916f7325bd30e5de3ed16f572e7d69f3d297358831209",
+      "QuantumOperatorLayer_DiagonalImageEnvAudit.log": "4cef9a20f5fcda2f8e2a1c239ad2abce06cbf0a43b68919a86a474c292f9009b",
+      "QuantumOperatorLayer_SharpCompatibilityEnvAudit.log": "b4a277f3c871269b96e68872c2b0d56d9026c6fad7e472d81b3156022fdebf94",
+      "QuantumOperatorLayer_PauliCompatibilityEnvAudit.log": "72a5f64d5a42d0a74b7f3519fa12dc037be69c30d2a38004da5e12742208eea2",
+      "QuantumOperatorLayer_ClassicalFamiliesEnvAudit.log": "5240ac0b6406a8f5c7c65b313dcbb725c4d3197fc5b1c756b4145fb71c573632",
+      "QuantumOperatorLayer_DephasingEnvAudit.log": "8b151f4d98f0ae479d2b8cbaa59ec52f13fc125ad48dfd27dece224b0275563e",
+      "QuantumOperatorLayer_ContextJoinEnvAudit.log": "d491ab57cf0813f0c9b6a379410c4447712a84296a083837d1edf29e752deddf",
+      "QuantumOperatorLayer_GlobalTablesEnvAudit.log": "e53d977ea21e4e69e20b12939142ac6fbc88cbc29858c8224b764c4972bd60d3",
+      "QuantumOperatorLayerEnvAudit.log": "ab7b016e6feb3903bd1aeae1f4751fb2b7db2a51131c104be20da9e5050deec5"
     },
     "seconds": {
-      "version.log": 0.269,
-      "QuantumOperatorLayer.QuantumOperatorBase.log": 4.495,
-      "QuantumOperatorLayer.PartialTrace.log": 3.345,
-      "QuantumOperatorLayer.IncompatibleObservables.log": 5.467,
-      "QuantumOperatorLayer.SubalgebraBoundary.log": 11.469,
-      "QuantumOperatorLayer.BellBlindness.log": 6.323,
-      "Becoming.Metaethics.log": 1.428,
-      "Becoming.EvaluativeIndependence.log": 0.598,
-      "Becoming.Significance.log": 0.379,
-      "OperationalSpace.Base.log": 16.917,
-      "OperationalSpace.Classicality.log": 4.215,
-      "OperationalSpace.SimplexBase.log": 2.901,
-      "ProbabilityCore.ClassicalRecovery.log": 3.819,
-      "QuantumOperatorLayer.PetzRecovery.log": 11.404,
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 3.439,
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 3.639,
-      "QuantumOperatorLayer.PureMarginalFactorization.log": 6.928,
-      "QuantumOperatorLayer.CommutingBroadcast.log": 16.985,
-      "Becoming.RevisionRoutes.log": 0.32,
-      "Becoming.RevisionPlans.log": 0.39,
-      "Becoming.HeldForReading.log": 0.693,
-      "Becoming.ValuationFrames.log": 0.345,
-      "Becoming.Correspondence.log": 0.448,
-      "Becoming.Descent.log": 0.407,
-      "Becoming.Standpoints.log": 0.339,
-      "Becoming.PremiseRecognition.log": 0.738,
-      "Becoming.HandoffOptionEntry.log": 0.826,
-      "ObservationalChannels.ClassicalL2.log": 3.961,
-      "QuantumOperatorLayer.QuantumL3.log": 6.941,
-      "OperationalSpace.Cones.GeneratedCones.log": 4.279,
-      "OperationalSpace.Cones.FinitelyGeneratedCones.log": 3.65,
-      "OperationalSpace.Cones.DualClosed.log": 3.689,
-      "OperationalSpace.Cones.ClosedCones.log": 3.982,
-      "QuantumOperatorLayer.QuantumCone.log": 4.08,
-      "QuantumOperatorLayer.DiagonalImage.log": 2.836,
-      "QuantumOperatorLayer.SharpCompatibility.log": 3.48,
-      "QuantumOperatorLayer.PauliCompatibility.log": 3.884,
-      "QuantumOperatorLayer.ClassicalFamilies.log": 3.412,
-      "Becoming.Dephasing.log": 0.436,
-      "QuantumOperatorLayer.Dephasing.log": 3.812,
-      "QuantumOperatorLayer.ContextJoin.log": 3.683,
-      "QuantumOperatorLayer.GlobalTables.log": 3.572,
-      "QuantumOperatorLayer.log": 2.687,
-      "QuantumOperatorLayer_IncompatibleObservablesAxiomAudit.log": 2.674,
-      "QuantumOperatorLayer_IncompatibleObservablesSignatures.log": 2.804,
-      "QuantumOperatorLayer_SubalgebraBoundaryAxiomAudit.log": 2.723,
-      "QuantumOperatorLayer_SubalgebraBoundarySignatures.log": 2.802,
-      "QuantumOperatorLayer_BellBlindnessAxiomAudit.log": 2.842,
-      "QuantumOperatorLayer_BellBlindnessSignatures.log": 2.896,
-      "QuantumOperatorLayer_PetzRecoveryAxiomAudit.log": 2.925,
-      "QuantumOperatorLayer_PetzRecoverySignatures.log": 3.004,
-      "QuantumOperatorLayer_QuantumCommutativeBridgeAxiomAudit.log": 2.876,
-      "QuantumOperatorLayer_QuantumCommutativeBridgeSignatures.log": 2.877,
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeAxiomAudit.log": 2.753,
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeSignatures.log": 2.954,
-      "QuantumOperatorLayer_PureMarginalFactorizationAxiomAudit.log": 2.858,
-      "QuantumOperatorLayer_PureMarginalFactorizationSignatures.log": 2.754,
-      "QuantumOperatorLayer_CommutingBroadcastAxiomAudit.log": 3.021,
-      "QuantumOperatorLayer_CommutingBroadcastSignatures.log": 3.137,
-      "QuantumOperatorLayer_QuantumL3AxiomAudit.log": 2.858,
-      "QuantumOperatorLayer_QuantumL3Signatures.log": 2.764,
-      "QuantumOperatorLayer_QuantumConeAxiomAudit.log": 2.786,
-      "QuantumOperatorLayer_QuantumConeSignatures.log": 2.727,
-      "QuantumOperatorLayer_DiagonalImageAxiomAudit.log": 2.624,
-      "QuantumOperatorLayer_DiagonalImageSignatures.log": 2.761,
-      "QuantumOperatorLayer_SharpCompatibilityAxiomAudit.log": 2.687,
-      "QuantumOperatorLayer_SharpCompatibilitySignatures.log": 2.687,
-      "QuantumOperatorLayer_PauliCompatibilityAxiomAudit.log": 2.666,
-      "QuantumOperatorLayer_PauliCompatibilitySignatures.log": 2.695,
-      "QuantumOperatorLayer_ClassicalFamiliesAxiomAudit.log": 2.708,
-      "QuantumOperatorLayer_ClassicalFamiliesSignatures.log": 2.723,
-      "QuantumOperatorLayer_DephasingAxiomAudit.log": 2.725,
-      "QuantumOperatorLayer_DephasingSignatures.log": 2.697,
-      "QuantumOperatorLayer_ContextJoinAxiomAudit.log": 2.698,
-      "QuantumOperatorLayer_ContextJoinSignatures.log": 2.821,
-      "QuantumOperatorLayer_GlobalTablesAxiomAudit.log": 2.655,
-      "QuantumOperatorLayer_GlobalTablesSignatures.log": 2.645,
-      "QuantumOperatorLayer_IncompatibleObservablesEnvAudit.log": 3.175,
-      "QuantumOperatorLayer_SubalgebraBoundaryEnvAudit.log": 3.134,
-      "QuantumOperatorLayer_BellBlindnessEnvAudit.log": 3.084,
-      "QuantumOperatorLayer_PetzRecoveryEnvAudit.log": 3.117,
-      "QuantumOperatorLayer_QuantumCommutativeBridgeEnvAudit.log": 3.086,
-      "QuantumOperatorLayer_EvaluativeFirewallBridgeEnvAudit.log": 3.065,
-      "QuantumOperatorLayer_PureMarginalFactorizationEnvAudit.log": 3.048,
-      "QuantumOperatorLayer_CommutingBroadcastEnvAudit.log": 3.092,
-      "QuantumOperatorLayer_QuantumL3EnvAudit.log": 3.036,
-      "QuantumOperatorLayer_QuantumConeEnvAudit.log": 3.152,
-      "QuantumOperatorLayer_DiagonalImageEnvAudit.log": 3.054,
-      "QuantumOperatorLayer_SharpCompatibilityEnvAudit.log": 3.053,
-      "QuantumOperatorLayer_PauliCompatibilityEnvAudit.log": 3.098,
-      "QuantumOperatorLayer_ClassicalFamiliesEnvAudit.log": 3.178,
-      "QuantumOperatorLayer_DephasingEnvAudit.log": 3.074,
-      "QuantumOperatorLayer_ContextJoinEnvAudit.log": 3.089,
-      "QuantumOperatorLayer_GlobalTablesEnvAudit.log": 3.086,
-      "QuantumOperatorLayerEnvAudit.log": 2.993
+      "version.log": 0.276,
+      "QuantumOperatorLayer.QuantumOperatorBase.log": 15.727,
+      "QuantumOperatorLayer.PartialTrace.log": 3.323,
+      "QuantumOperatorLayer.IncompatibleObservables.log": 5.118,
+      "QuantumOperatorLayer.SubalgebraBoundary.log": 10.765,
+      "QuantumOperatorLayer.BellBlindness.log": 6.188,
+      "Becoming.Metaethics.log": 0.98,
+      "Becoming.EvaluativeIndependence.log": 0.593,
+      "Becoming.Significance.log": 0.324,
+      "QuantumOperatorLayer.PetzRecovery.log": 11.603,
+      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 3.428,
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 3.901,
+      "QuantumOperatorLayer.PureMarginalFactorization.log": 6.134,
+      "QuantumOperatorLayer.CommutingBroadcast.log": 16.947,
+      "Becoming.RevisionRoutes.log": 0.323,
+      "Becoming.RevisionPlans.log": 0.406,
+      "Becoming.HeldForReading.log": 0.684,
+      "Becoming.ValuationFrames.log": 0.367,
+      "Becoming.Correspondence.log": 0.437,
+      "Becoming.Descent.log": 0.399,
+      "Becoming.Standpoints.log": 0.399,
+      "Becoming.PremiseRecognition.log": 0.678,
+      "Becoming.HandoffOptionEntry.log": 0.776,
+      "ObservationalChannels.ClassicalL2.log": 3.396,
+      "QuantumOperatorLayer.QuantumL3.log": 6.419,
+      "QuantumOperatorLayer.QuantumCone.log": 4.168,
+      "QuantumOperatorLayer.DiagonalImage.log": 2.831,
+      "QuantumOperatorLayer.SharpCompatibility.log": 3.419,
+      "QuantumOperatorLayer.PauliCompatibility.log": 3.802,
+      "QuantumOperatorLayer.ClassicalFamilies.log": 3.334,
+      "QuantumOperatorLayer.Dephasing.log": 3.774,
+      "Becoming.Quantum.log": 1.322,
+      "QuantumOperatorLayer.ContextJoin.log": 3.909,
+      "QuantumOperatorLayer.GlobalTables.log": 3.559,
+      "QuantumOperatorLayer.log": 2.632,
+      "QuantumOperatorLayer_IncompatibleObservablesAxiomAudit.log": 2.69,
+      "QuantumOperatorLayer_IncompatibleObservablesSignatures.log": 2.788,
+      "QuantumOperatorLayer_SubalgebraBoundaryAxiomAudit.log": 2.645,
+      "QuantumOperatorLayer_SubalgebraBoundarySignatures.log": 2.995,
+      "QuantumOperatorLayer_BellBlindnessAxiomAudit.log": 2.835,
+      "QuantumOperatorLayer_BellBlindnessSignatures.log": 2.811,
+      "QuantumOperatorLayer_PetzRecoveryAxiomAudit.log": 2.703,
+      "QuantumOperatorLayer_PetzRecoverySignatures.log": 2.821,
+      "QuantumOperatorLayer_QuantumCommutativeBridgeAxiomAudit.log": 2.702,
+      "QuantumOperatorLayer_QuantumCommutativeBridgeSignatures.log": 2.74,
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeAxiomAudit.log": 2.622,
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeSignatures.log": 2.744,
+      "QuantumOperatorLayer_PureMarginalFactorizationAxiomAudit.log": 2.801,
+      "QuantumOperatorLayer_PureMarginalFactorizationSignatures.log": 2.642,
+      "QuantumOperatorLayer_CommutingBroadcastAxiomAudit.log": 2.804,
+      "QuantumOperatorLayer_CommutingBroadcastSignatures.log": 2.881,
+      "QuantumOperatorLayer_QuantumL3AxiomAudit.log": 2.851,
+      "QuantumOperatorLayer_QuantumL3Signatures.log": 2.677,
+      "QuantumOperatorLayer_QuantumConeAxiomAudit.log": 2.784,
+      "QuantumOperatorLayer_QuantumConeSignatures.log": 2.76,
+      "QuantumOperatorLayer_DiagonalImageAxiomAudit.log": 2.651,
+      "QuantumOperatorLayer_DiagonalImageSignatures.log": 2.679,
+      "QuantumOperatorLayer_SharpCompatibilityAxiomAudit.log": 2.707,
+      "QuantumOperatorLayer_SharpCompatibilitySignatures.log": 2.743,
+      "QuantumOperatorLayer_PauliCompatibilityAxiomAudit.log": 2.714,
+      "QuantumOperatorLayer_PauliCompatibilitySignatures.log": 2.718,
+      "QuantumOperatorLayer_ClassicalFamiliesAxiomAudit.log": 2.718,
+      "QuantumOperatorLayer_ClassicalFamiliesSignatures.log": 2.699,
+      "QuantumOperatorLayer_DephasingAxiomAudit.log": 2.641,
+      "QuantumOperatorLayer_DephasingSignatures.log": 2.726,
+      "QuantumOperatorLayer_ContextJoinAxiomAudit.log": 2.686,
+      "QuantumOperatorLayer_ContextJoinSignatures.log": 2.968,
+      "QuantumOperatorLayer_GlobalTablesAxiomAudit.log": 2.716,
+      "QuantumOperatorLayer_GlobalTablesSignatures.log": 2.709,
+      "QuantumOperatorLayer_IncompatibleObservablesEnvAudit.log": 3.087,
+      "QuantumOperatorLayer_SubalgebraBoundaryEnvAudit.log": 3.145,
+      "QuantumOperatorLayer_BellBlindnessEnvAudit.log": 3.061,
+      "QuantumOperatorLayer_PetzRecoveryEnvAudit.log": 3.123,
+      "QuantumOperatorLayer_QuantumCommutativeBridgeEnvAudit.log": 3.142,
+      "QuantumOperatorLayer_EvaluativeFirewallBridgeEnvAudit.log": 3.028,
+      "QuantumOperatorLayer_PureMarginalFactorizationEnvAudit.log": 3.197,
+      "QuantumOperatorLayer_CommutingBroadcastEnvAudit.log": 3.133,
+      "QuantumOperatorLayer_QuantumL3EnvAudit.log": 3.056,
+      "QuantumOperatorLayer_QuantumConeEnvAudit.log": 3.139,
+      "QuantumOperatorLayer_DiagonalImageEnvAudit.log": 3.014,
+      "QuantumOperatorLayer_SharpCompatibilityEnvAudit.log": 3.09,
+      "QuantumOperatorLayer_PauliCompatibilityEnvAudit.log": 3.069,
+      "QuantumOperatorLayer_ClassicalFamiliesEnvAudit.log": 3.103,
+      "QuantumOperatorLayer_DephasingEnvAudit.log": 3.036,
+      "QuantumOperatorLayer_ContextJoinEnvAudit.log": 3.082,
+      "QuantumOperatorLayer_GlobalTablesEnvAudit.log": 3.029,
+      "QuantumOperatorLayerEnvAudit.log": 3.189
     },
-    "wall_seconds": 318.071
+    "wall_seconds": 282.112
   },
   "inherited_receipts": {
     "ProbabilityCore.FiniteProbKrylov": [
@@ -2526,11 +2526,17 @@
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
@@ -2540,6 +2546,7 @@
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
       "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
@@ -3583,28 +3590,16 @@
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
-      "frontier-b/frontier-b-verification.json",
-      "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
-      "info-theory-closure/info-theory-closure-verification.json",
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "universal-ethics/generative-capacity/correction-inquiry-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json"
     ],
     "Becoming.LevelsRelated": [
       "alignment-reals/alignment-reals-verification.json",
@@ -4227,29 +4222,16 @@
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
       "free-energy/cells-under-noise-verification.json",
-      "frontier-b/frontier-b-verification.json",
-      "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
-      "info-theory-closure/info-theory-closure-verification.json",
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
-      "universal-ethics/generative-capacity/correction-inquiry-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json"
     ],
     "Becoming.GrammarMapWitnesses": [
       "alignment-reals/alignment-reals-verification.json",
@@ -16625,7 +16607,6 @@
     "Becoming.Actuation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.AdaptiveLoops.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Admission.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Amounts.lean": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169",
     "Becoming.Amounts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Arising.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Attraction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16637,12 +16618,12 @@
     "Becoming.CausalAbstraction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Change.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Clearing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.ClosedCapture.lean": "9641a48baffd04f35ab676f5b1a7755f9793608e931d514c98e41a8a3636ff7b",
     "Becoming.ClosedCapture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CommonResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Commuting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Composition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ConditionalWeights.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Context.lean": "a5bbf6e9d65affa7b4fb254b6621fee7694f17e6bd143461a6070409f5f40c22",
     "Becoming.Context.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ContingentPlans.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Continuation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16664,23 +16645,18 @@
     "Becoming.Entropy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.EvaluativeIndependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.EventualWidening.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Evolution.lean": "b6abdb3e6c007e87a4d1c9555c80c22aca6aab09b161593d69fc1c72b5ae6db6",
     "Becoming.Evolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Exclusion.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Experiment.lean": "5801be4844c322e1f2b054b056c3166b64625ad96c9e2d02d34cd1e790dd6ffd",
     "Becoming.Experiment.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Extension.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FaultEnvelopes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Feedback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FinitePrefixFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Flow.lean": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Frame.lean": "aab138c6585eb43c26560b61c8dd16d9a69a3aea1fbfc5d523a41a9ef589d223",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FreeEnergyGuarantees.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frontier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.GrammarLaws.lean": "a97c429d7d5a74109dc2a38c055c3b7982271d5a061c073defca5861ca777adf",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMapWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16705,20 +16681,15 @@
     "Becoming.Junctures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Keeping.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.DissipativeOpen.lean": "d8a55b95dd8a1a3f1d1868aaf2f86d8610e814fe43c48f332bd8dd7659c50289",
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.FiniteCounting.lean": "23efcc4a184b810645c76d4316e9f337b6a012439575f308a7b194d1a5bb7dc6",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.Modal.lean": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.PredicateIteration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Labelled.lean": "e9b91104eb9b5faa52928c02124495302c3021af2b7dce0eda63956c93e35ca0",
     "Becoming.Labelled.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LastChange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Lasting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LawAlongRun.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Laws.lean": "911f5177f39b20e46ab7e28d60a6e9f4cd82b6ae73e0d3ea63c9063c08c212c0",
     "Becoming.Laws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Learnable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LearnableRuns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16740,11 +16711,9 @@
     "Becoming.Openness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OplaxHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OplaxHistoryBridges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Optimum.lean": "09d8f1d337c7e06e2ab782cd63a65bfa51557a974ce4eebfc6d5bc7154736399",
     "Becoming.Optimum.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Pace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PaceCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.PacedStock.lean": "45607b94be08ec705be2054e81daef05834c25a885da279405e20038b0d4504d",
     "Becoming.PacedStock.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Parting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Persistence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16754,6 +16723,7 @@
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PremiseRecognition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Premises.lean": "9627543888df2278087e1d55e8d0215c24e8258d94e6c9d59dd099432aacb1db",
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ProjectedLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Propagation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16769,7 +16739,6 @@
     "Becoming.Regulation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RelSpan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Renewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Reproduction.lean": "59f52781eb5c477cd05721ce6baffa652a06b18931ab0ae870d55cbaad9cd9aa",
     "Becoming.Reproduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Reserve.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Resolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16795,11 +16764,9 @@
     "Becoming.SetPointOptimum.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Settling.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ShownOrder.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Significance.lean": "014b16f0d01a4b72e842bdc2bc99741fbac35b34fdbf1abbee049ed2f8fd59c1",
     "Becoming.Significance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Space.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Standpoints.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Testing.lean": "9b54cd2d239367a1ade8bb944e74637ef372db614275547f5188edb4764c7794",
     "Becoming.Testing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.TimedResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Transactions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16809,7 +16776,6 @@
     "Becoming.Unfolding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ValuationFrames.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Verification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Viability.lean": "43e781bbf0740d36ddba6e3202f5a787617a917938486a354a061f14e652752c",
     "Becoming.Viability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.WayStepCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Weighted.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

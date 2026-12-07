@@ -88,30 +88,74 @@ def contextual (a : Answers n Q) : Contextual Unit (Fin n) Q Bool where
   within i q := (a i q).isSome = true
   shows _ i q := (a i q).getD false
 
-/-- One report reproduces all answers exactly when a context-free reading glues them. -/
-theorem one_reporting_iff_glues (a : Answers n Q) :
-    Reporting a 1 ↔ (contextual a).Glues () := by
-  let only : Fin 1 := ⟨0, by decide⟩
+/-- Finite Boolean answer conflict is `Contextual.Conflict` on `contextual a`. -/
+theorem conflict_iff_contextual (a : Answers n Q) (i j : Fin n) :
+    Conflict a i j ↔ (contextual a).Conflict () i j := by
+  constructor
+  · intro ⟨q, x, y, hx, hy, diff⟩
+    refine ⟨q, show (a i q).isSome = true by rw [hx]; rfl,
+      show (a j q).isSome = true by rw [hy]; rfl, ?_⟩
+    show (a i q).getD false ≠ (a j q).getD false
+    rw [hx, hy]
+    exact diff
+  · intro ⟨q, wi, wj, neq⟩
+    change (a i q).isSome = true at wi
+    change (a j q).isSome = true at wj
+    change (a i q).getD false ≠ (a j q).getD false at neq
+    cases hx : a i q with
+    | none => rw [hx] at wi; contradiction
+    | some x =>
+      cases hy : a j q with
+      | none => rw [hy] at wj; contradiction
+      | some y =>
+        refine ⟨q, x, y, hx, hy, ?_⟩
+        rw [hx, hy] at neq
+        exact neq
+
+/-- Finite proper colouring on `Conflict a` is `Contextual.Proper` on `contextual a`. -/
+theorem proper_iff_contextual (a : Answers n Q) (colour : Fin n → Fin k) :
+    Proper (Conflict a) colour ↔ (contextual a).Proper () colour :=
+  ⟨fun h i j hij => h i j ((conflict_iff_contextual a i j).mpr hij),
+   fun h i j hij => h i j ((conflict_iff_contextual a i j).mp hij)⟩
+
+/-- Finite `k`-report realization on `Answers n Q` is `Contextual.Reports (Fin k)` on
+`contextual a`. -/
+theorem reporting_iff_contextual_reports (a : Answers n Q) (k : Nat) :
+    Reporting a k ↔ (contextual a).Reports (Fin k) () := by
   constructor
   · intro ⟨colour, report, fits⟩
-    refine ⟨report only, ?_⟩
-    intro i q within_
-    change (a i q).isSome = true at within_
-    change (a i q).getD false = report only q
-    cases h : a i q with
-    | none => rw [h] at within_; contradiction
-    | some b =>
-      have fit := fits i q b h
-      have zero : colour i = only := Fin.eq_of_val_eq (Fin.val_eq_zero _)
-      rw [zero] at fit
-      exact fit.symm
-  · intro ⟨report, fits⟩
-    refine ⟨fun _ => only, fun _ => report, ?_⟩
-    intro i q b h
-    have within_ : (a i q).isSome = true := h ▸ rfl
-    have fit : (a i q).getD false = report q := fits i q within_
-    rw [h] at fit
-    exact fit.symm
+    refine ⟨colour, report, ?_⟩
+    intro i q wi
+    change (a i q).isSome = true at wi
+    change report (colour i) q = (a i q).getD false
+    cases hq : a i q with
+    | none => rw [hq] at wi; contradiction
+    | some b => exact fits i q b hq
+  · intro ⟨colour, report, fits⟩
+    refine ⟨colour, report, ?_⟩
+    intro i q b hq
+    have wi : (contextual a).within i q := by show (a i q).isSome = true; rw [hq]; rfl
+    have h := fits i q wi
+    change report (colour i) q = (a i q).getD false at h
+    rw [hq] at h
+    exact h
+
+private theorem reports_fin1_iff_unit (a : Answers n Q) :
+    (contextual a).Reports (Fin 1) () ↔ (contextual a).Reports Unit () := by
+  constructor
+  · intro ⟨colour, report, fits⟩
+    refine ⟨fun _ => (), fun _ => report ⟨0, Nat.zero_lt_one⟩, ?_⟩
+    intro i q wi
+    have h0 : colour i = ⟨0, Nat.zero_lt_one⟩ := Fin.eq_of_val_eq (Fin.val_eq_zero _)
+    exact h0 ▸ fits i q wi
+  · intro ⟨_, report, fits⟩
+    exact ⟨fun _ => ⟨0, Nat.zero_lt_one⟩, fun _ => report (), fits⟩
+
+/-- One report reproduces all answers exactly when a context-free reading glues them. -/
+theorem one_reporting_iff_glues (a : Answers n Q) :
+    Reporting a 1 ↔ (contextual a).Glues () :=
+  (reporting_iff_contextual_reports a 1).trans
+    ((reports_fin1_iff_unit a).trans ((contextual a).one_reports_iff_glues ()))
 
 /-- One report suffices exactly when the contexts agree wherever their domains overlap.
 Questions outside every domain are allowed. -/

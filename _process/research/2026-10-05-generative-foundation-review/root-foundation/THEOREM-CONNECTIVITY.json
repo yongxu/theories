@@ -1,11 +1,11 @@
 {
- "commit": "568263b31c56f9cdb1634642aeb45a7cea45615b",
+ "commit": "f82f48ae1170821e95cb5e3e0c4516e5845f5d50",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261207T001119.675887Z",
+ "core_receipt_at_commit": "20261207T023027.556951Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 613,
- "constants": 90688,
- "spine_theorems": 27943,
+ "constants": 90960,
+ "spine_theorems": 27983,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -26,21 +26,21 @@
   "Process reaches World family": false
  },
  "classes": {
-  "statement on both families": 1279,
+  "statement on both families": 1296,
   "statement on Process/Frame/Run/Trace": 5054,
-  "statement on World/Flow/Web": 5602,
+  "statement on World/Flow/Web": 5603,
   "statement on the base only through a law of its own module": 348,
   "proof through a base family": 416,
-  "used by a theorem on the base": 8018,
+  "used by a theorem on the base": 8021,
   "instance on the base recorded": 163,
-  "apart: own vocabulary": 6570,
+  "apart: own vocabulary": 6589,
   "apart: prelude-only statement": 493
  },
- "apart": 7063,
+ "apart": 7082,
  "apart_general_structure_by_design": 1473,
- "apart_otherwise": 5590,
+ "apart_otherwise": 5609,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 368,
+  "spine theorems that are pure forwarders": 369,
   "of them on the base": 129,
   "their targets, by class": {
    "statement on World/Flow/Web": 31,
@@ -83,15 +83,15 @@
   "Becoming.AdaptiveLoops": 1,
   "Becoming.ConleyResolution": 1
  },
- "apart_used_by_nothing": 2854,
- "apart_roots": 2871,
+ "apart_used_by_nothing": 2863,
+ "apart_roots": 2880,
  "apart_roots_by_category": {
   "model-witness": 939,
   "general-structure": 801,
   "support": 195,
   "calibration": 27,
   "restates": 14,
-  "logical-strength": 11
+  "logical-strength": 10
  },
  "apart_roots_unclassified": [
   "Becoming.AnsweredBreach.FamilyAnswers.of_answerer",
@@ -162,6 +162,11 @@
   "Becoming.ConleySplit.Fork3.counts",
   "Becoming.ConleySplit.Join3.strays",
   "Becoming.ConleySplit.entry_split_iff",
+  "Becoming.Contextual.Reports.proper",
+  "Becoming.Contextual.conflict_irrefl",
+  "Becoming.Contextual.conflict_symm",
+  "Becoming.Contextual.proper_unit_iff_agree",
+  "Becoming.Contextual.reports_of_proper_with_picker",
   "Becoming.Continuity.count_le_count",
   "Becoming.Correlation.Witness.premises_needed",
   "Becoming.Correlation.Witness.product_not_needed",
@@ -399,6 +404,9 @@
   "Becoming.Klein.noGlobal",
   "Becoming.Klein.no_selection_witness",
   "Becoming.Klein.pair_congr",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_lpo",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp_not_not",
   "Becoming.Law.split_iff_read_or_visible_step",
   "Becoming.Learning.index_unbounded",
   "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs",
@@ -597,7 +605,8 @@
   "Becoming.PassingOn.weaker_teacher_wall",
   "Becoming.PerfectStopping.keeps_one",
   "Becoming.PerfectStopping.profile_perfect",
-  "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from",
+  "Becoming.PinwheelTwoThree.mul_six_add_mod_three",
+  "Becoming.PinwheelTwoThree.mul_six_add_mod_two",
   "Becoming.PinwheelTwoThree.no_disjoint_periodic_two_three",
   "Becoming.PolyComposition.StrideBoundWitness.g240_step_ge",
   "Becoming.PolyComposition.StrideTwoWitness.drawFix_eq",
@@ -849,6 +858,7 @@
   "Becoming.StandpointReports.glues_iff_agree_of_answers",
   "Becoming.StandpointReports.pairwise_possible_without_joint",
   "Becoming.StandpointReports.pot_needs_two",
+  "Becoming.StandpointReports.proper_iff_contextual",
   "Becoming.StepsAhead.Alternating.ahead_without_end_within_twice",
   "Becoming.StepsAhead.Converging.ahead_every_step_within_twice",
   "Becoming.StepsAhead.NoOffspring.outgrown_after_one_step_ahead",
@@ -898,7 +908,6 @@
   "Becoming.TwoCycles.sixty_of_120_pairs_agree_in_parity",
   "Becoming.TwoCycles.skipping_one_tick_breaks_six_step_return",
   "Becoming.TwoCycles.skipping_one_tick_misses_first_window",
-  "Becoming.TwoCycles.two_three_hit_from",
   "Becoming.TwoCycles.zero_one_never_meet_260_365",
   "Becoming.UnitsOfSelection.Composes.balanced_iff_own",
   "Becoming.UnitsOfSelection.Composes.levels_at",
@@ -972,6 +981,7 @@
   "Becoming.unfoldExt_acyclic",
   "Becoming.unfoldExt_of_lt",
   "Becoming.unfoldExt_yan",
+  "Becoming.wlpoRule_iff_wlpo_and_choice",
   "Becoming.«延_iff_gfp»",
   "Becoming.«延尽不并_of_kernel»",
   "Becoming.«所闭之承最大»",
@@ -1029,6 +1039,7 @@
   "Becoming.Training.LocalSearch.improving",
   "Becoming.Training.comes_to_rest",
   "Becoming.Viability.iterMap_succ_apply",
+  "Becoming.WLPO.of_rule",
   "Becoming.Weighting.Restraint.wide_best_iff",
   "Becoming.total_le_mark",
   "Becoming.«共应当且仅当所闭之承遍»",
@@ -1043,8 +1054,8 @@
  "statements_on_both_by_module": {
   "Becoming.Counting": 172,
   "Becoming.OneStep": 73,
+  "Becoming.Premises": 63,
   "Becoming.InAmounts": 52,
-  "Becoming.Premises": 46,
   "Becoming.OverExchange": 45,
   "Becoming.Standing": 42,
   "Becoming.Space": 41,
@@ -1539,6 +1550,10 @@
    24,
    24
   ],
+  "Becoming.StandpointReports": [
+   24,
+   24
+  ],
   "Becoming.RootForms": [
    23,
    30
@@ -1574,10 +1589,6 @@
   "Becoming.ShownOrder": [
    21,
    28
-  ],
-  "Becoming.StandpointReports": [
-   21,
-   21
   ],
   "Becoming.SeekingOffSupport": [
    20,
@@ -1743,6 +1754,10 @@
    13,
    13
   ],
+  "Becoming.Tail": [
+   13,
+   57
+  ],
   "Becoming.Lexical": [
    13,
    45
@@ -1838,6 +1853,10 @@
   "Becoming.HexagramSequences": [
    11,
    96
+  ],
+  "Becoming.Context": [
+   10,
+   36
   ],
   "Becoming.UnseenOnAverage": [
    10,
@@ -2103,10 +2122,6 @@
    5,
    45
   ],
-  "Becoming.Tail": [
-   5,
-   49
-  ],
   "Becoming.OplaxHistory": [
    5,
    17
@@ -2314,10 +2329,6 @@
   "Becoming.MapInstances": [
    2,
    54
-  ],
-  "Becoming.Context": [
-   2,
-   25
   ],
   "Becoming.Attraction": [
    2,
@@ -2611,17 +2622,17 @@
  "rings": {
   "core": {
    "modules": 591,
-   "theorems": 26855,
-   "apart": 6705,
+   "theorems": 26895,
+   "apart": 6724,
    "classes": {
-    "statement on both families": 1265,
+    "statement on both families": 1282,
     "statement on Process/Frame/Run/Trace": 4785,
-    "statement on World/Flow/Web": 5577,
+    "statement on World/Flow/Web": 5578,
     "statement on the base only through a law of its own module": 302,
     "proof through a base family": 405,
-    "used by a theorem on the base": 7653,
+    "used by a theorem on the base": 7656,
     "instance on the base recorded": 163,
-    "apart: own vocabulary": 6230,
+    "apart: own vocabulary": 6249,
     "apart: prelude-only statement": 475
    }
   },
@@ -2659,7 +2670,7 @@
   }
  },
  "components": {
-  "count": 199,
+  "count": 200,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -2707,6 +2718,13 @@
    "Becoming.IntegerOrder.le_iff",
    "Becoming.IntegerOrder.lt_iff",
    "Becoming.IntegerOrder.nonneg_or_neg",
+   "Becoming.KripkeSeparation.kripke_not_lpo",
+   "Becoming.KripkeSeparation.kripke_not_mp",
+   "Becoming.KripkeSeparation.kripke_not_mp_not_not",
+   "Becoming.KripkeSeparation.kripke_wlpo",
+   "Becoming.KripkeSeparation.kripke_wlpo_not_implies_lpo",
+   "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp",
+   "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp_not_not",
    "Becoming.Learning.coupling_apart_of_state_apart",
    "Becoming.Learning.state_apart_of_acts_apart",
    "Becoming.LobDerivability.trust_without_necessitation",
@@ -5239,12 +5257,12 @@
   "Becoming.Kernel.FiniteCounting.sub_mul_nat": "apart: prelude-only statement",
   "Becoming.Kernel.FiniteCounting.coprime_phase_hit": "apart: own vocabulary",
   "Becoming.PinwheelTwoThree.no_two_three_collision": "used by a theorem on the base",
-  "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.add_six_mod_two": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.add_six_mod_three": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.mul_six_add_mod_two": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.mul_six_add_mod_three": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from": "apart: prelude-only statement",
+  "Becoming.PinwheelTwoThree.coprime_phase_hits_overlap": "apart: prelude-only statement",
   "Becoming.PinwheelTwoThree.no_disjoint_periodic_two_three": "apart: prelude-only statement",
   "Becoming.«亡者异当且仅当有后»": "apart: own vocabulary",
   "Becoming.«亡而息之例»": "apart: own vocabulary",
@@ -5742,6 +5760,17 @@
   "Becoming.DiagonalRuns.negation_returns": "statement on Process/Frame/Run/Trace",
   "Becoming.DiagonalRuns.frame_gap": "statement on Process/Frame/Run/Trace",
   "Becoming.Contextual.Glues.agree": "used by a theorem on the base",
+  "Becoming.Contextual.conflict_irrefl": "apart: own vocabulary",
+  "Becoming.Contextual.conflict_symm": "apart: own vocabulary",
+  "Becoming.Contextual.Consistent.proper": "apart: own vocabulary",
+  "Becoming.Contextual.Proper.consistent": "apart: own vocabulary",
+  "Becoming.Contextual.Reports.consistent": "apart: own vocabulary",
+  "Becoming.Contextual.Reports.proper": "apart: own vocabulary",
+  "Becoming.Contextual.reports_of_consistent_with_picker": "used by a theorem on the base",
+  "Becoming.Contextual.reports_of_proper_with_picker": "apart: own vocabulary",
+  "Becoming.Contextual.one_reports_iff_glues": "used by a theorem on the base",
+  "Becoming.Contextual.consistent_unit_iff_agree": "used by a theorem on the base",
+  "Becoming.Contextual.proper_unit_iff_agree": "apart: own vocabulary",
   "Becoming.Contextual.glues_iff_agree": "used by a theorem on the base",
   "Becoming.Contextual.not_glues": "used by a theorem on the base",
   "Becoming.glued_of_whole": "used by a theorem on the base",
@@ -9403,6 +9432,24 @@
   "Becoming.World.finiteHatch_binds_but_census": "statement on both families",
   "Becoming.World.hatch_ever": "statement on both families",
   "Becoming.World.hatch_idle": "statement on both families",
+  "Becoming.World.empty_enclosed": "statement on both families",
+  "Becoming.World.empty_premised": "statement on both families",
+  "Becoming.World.empty_holds": "statement on both families",
+  "Becoming.World.ScatterAt1.present_step": "statement on World/Flow/Web",
+  "Becoming.World.scatterAt1_enclosed_zero": "statement on both families",
+  "Becoming.World.scatterAt1_but": "statement on both families",
+  "Becoming.World.disjointUnion_enclosed": "statement on both families",
+  "Becoming.World.disjointUnion_dependent_iff": "statement on both families",
+  "Becoming.World.disjointUnion_balanced_iff": "statement on both families",
+  "Becoming.World.disjointUnion_acting_iff": "statement on both families",
+  "Becoming.World.disjointUnion_taking_iff": "statement on both families",
+  "Becoming.World.disjointUnion_embodied_iff": "statement on both families",
+  "Becoming.World.disjointUnion_counted_iff": "statement on both families",
+  "Becoming.World.disjointUnion_transmitting_iff": "statement on both families",
+  "Becoming.World.disjointUnion_dissipative_of": "statement on both families",
+  "Becoming.World.disjointUnion_not_dissipative_left": "statement on both families",
+  "Becoming.World.lossless_disjointUnion_not_dissipative": "statement on both families",
+  "Becoming.World.moore_complete_independence": "statement on both families",
   "Becoming.Strict.le_self": "used by a theorem on the base",
   "Becoming.Strict.lt": "used by a theorem on the base",
   "Becoming.Strict.comp": "used by a theorem on the base",
@@ -19232,6 +19279,14 @@
   "Becoming.TailRuns.vanishRule_iff_trueRule": "statement on Process/Frame/Run/Trace",
   "Becoming.TailRuns.vanish_decides": "statement on Process/Frame/Run/Trace",
   "Becoming.TailRuns.indicators_sum": "statement on Process/Frame/Run/Trace",
+  "Becoming.wlpoRule_iff_wlpo_and_choice": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_wlpo": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_not_lpo": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_not_mp": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_not_mp_not_not": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_lpo": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp": "apart: own vocabulary",
+  "Becoming.KripkeSeparation.kripke_wlpo_not_implies_mp_not_not": "apart: own vocabulary",
   "Becoming.Courses.run_history": "statement on Process/Frame/Run/Trace",
   "Becoming.Courses.run_admissible": "statement on Process/Frame/Run/Trace",
   "Becoming.Courses.lasts_of_courses": "statement on Process/Frame/Run/Trace",
@@ -27508,6 +27563,9 @@
   "Becoming.StandpointReports.colourReport_fits": "apart: own vocabulary",
   "Becoming.StandpointReports.reporting_iff_colourable": "apart: own vocabulary",
   "Becoming.StandpointReports.reporting_by_context": "apart: own vocabulary",
+  "Becoming.StandpointReports.conflict_iff_contextual": "apart: own vocabulary",
+  "Becoming.StandpointReports.proper_iff_contextual": "apart: own vocabulary",
+  "Becoming.StandpointReports.reporting_iff_contextual_reports": "apart: own vocabulary",
   "Becoming.StandpointReports.one_reporting_iff_glues": "apart: own vocabulary",
   "Becoming.StandpointReports.one_reporting_iff_agree": "apart: own vocabulary",
   "Becoming.StandpointReports.glues_iff_agree_of_answers": "apart: own vocabulary",

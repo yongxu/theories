@@ -692,6 +692,164 @@ theorem indicators_sum (falseRule : FalseRule) (vanishRule : VanishRule) {S A : 
 
 end TailRuns
 
+/-! ## Constructive Choice Calibration (`WLPO` Rule vs `WLPO` + `WLPOChoice`) & Finite Kripke Separation -/
+
+/-- Single-valued choice of Boolean decidability witnesses from pointwise `WLPO` existence. -/
+def WLPOChoice : Prop :=
+  (∀ s : Nat → Bool, ∃ b : Bool,
+      (b = true → ∀ n, s n = false) ∧ (b = false → ¬ ∀ n, s n = false)) →
+    ∃ f : (Nat → Bool) → Bool, ∀ s,
+      (f s = true → ∀ n, s n = false) ∧ (f s = false → ¬ ∀ n, s n = false)
+
+/-- Deciding `∀ n, s n = false` uniformly as a rule is equivalent to `WLPO` together with
+single-valued Boolean choice (`WLPOChoice`). Zero axioms (`[]`). -/
+theorem wlpoRule_iff_wlpo_and_choice :
+    Nonempty (∀ s : Nat → Bool, Decidable (∀ n, s n = false)) ↔ (WLPO ∧ WLPOChoice) := by
+  constructor
+  · intro ⟨dec⟩
+    refine ⟨WLPO.of_rule dec, ?_⟩
+    intro _hex
+    refine ⟨fun s => @decide (∀ n, s n = false) (dec s), fun s => ⟨?_, ?_⟩⟩
+    · intro yes
+      exact @of_decide_eq_true _ (dec s) yes
+    · intro no hAll
+      exact Bool.noConfusion (no.symm.trans (@decide_eq_true _ (dec s) hAll))
+  · intro ⟨wlpo, choice⟩
+    have hex : ∀ s : Nat → Bool, ∃ b : Bool,
+        (b = true → ∀ n, s n = false) ∧ (b = false → ¬ ∀ n, s n = false) := by
+      intro s
+      cases wlpo s with
+      | inl allF => exact ⟨true, fun _ => allF, fun h => Bool.noConfusion h⟩
+      | inr notAll => exact ⟨false, fun h => Bool.noConfusion h, fun _ => notAll⟩
+    obtain ⟨f, hf⟩ := choice hex
+    refine ⟨fun s => ?_⟩
+    cases hfs : f s with
+    | true => exact isTrue ((hf s).1 hfs)
+    | false => exact isFalse ((hf s).2 hfs)
+
+/-! **Rule-2 explicit scope:** A concrete, zero-axiom finite increasing-domain 2-world Kripke
+semantic model separating the Kripke forcing form of `WLPO` (`KripkeWLPO`) from the Kripke
+forcing forms of `LPO` (`KripkeLPO`) and both versions of Markov's Principle (`KripkeMP`,
+`KripkeMPNotNot`). Explicitly distinct from metamathematical unprovability over full `HA^ω`
+or fixed-domain `Nat → Bool`. -/
+namespace KripkeSeparation
+
+/-- Two Kripke worlds: base world `false` (`w₀`) and future extension `true` (`w₁`). -/
+abbrev KWorld : Type := Bool
+
+/-- Accessibility relation: `false ≤ false`, `false ≤ true`, `true ≤ true`. -/
+def Reach (w w' : KWorld) : Prop :=
+  w = true → w' = true
+
+/-- Increasing sequence index domains (`Unit` at `w₀`, `Bool` at `w₁`). -/
+def Dom : KWorld → Type
+  | false => Unit
+  | true => Bool
+
+/-- Monotonic transition map `embed : Dom w → Dom w'` along `Reach w w'`. -/
+def embed : {w w' : KWorld} → Reach w w' → Dom w → Dom w'
+  | false, false, _, x => x
+  | false, true, _, _ => false
+  | true, true, _, x => x
+  | true, false, h, _ => Bool.noConfusion (h rfl)
+
+/-- Monotone Boolean sequence across the two Kripke worlds. -/
+structure MonoSeq where
+  eval : (w : KWorld) → Dom w → Bool
+  compat : ∀ {w w'} (h : Reach w w') (x : Dom w), eval w' (embed h x) = eval w x
+
+/-- `w ⊩ ∀ n, s n = false`. -/
+def ForcesAllFalse (s : MonoSeq) (w : KWorld) : Prop :=
+  ∀ w', Reach w w' → ∀ x : Dom w', s.eval w' x = false
+
+/-- `w ⊩ ¬ ∀ n, s n = false`. -/
+def ForcesNotAllFalse (s : MonoSeq) (w : KWorld) : Prop :=
+  ∀ w', Reach w w' → ¬ ForcesAllFalse s w'
+
+/-- `w ⊩ ∃ n, s n = true`. -/
+def ForcesExistsTrue (s : MonoSeq) (w : KWorld) : Prop :=
+  ∃ x : Dom w, s.eval w x = true
+
+/-- `w ⊩ ¬¬ ∃ n, s n = true`. -/
+def ForcesNotNotExistsTrue (s : MonoSeq) (w : KWorld) : Prop :=
+  ∀ w', Reach w w' → ∃ w'', Reach w' w'' ∧ ForcesExistsTrue s w''
+
+def KripkeWLPO : Prop :=
+  ∀ (s : MonoSeq) (w : KWorld), ForcesAllFalse s w ∨ ForcesNotAllFalse s w
+
+def KripkeLPO : Prop :=
+  ∀ (s : MonoSeq) (w : KWorld), ForcesExistsTrue s w ∨ ForcesAllFalse s w
+
+def KripkeMP : Prop :=
+  ∀ (s : MonoSeq) (w : KWorld), ForcesNotAllFalse s w → ForcesExistsTrue s w
+
+def KripkeMPNotNot : Prop :=
+  ∀ (s : MonoSeq) (w : KWorld), ForcesNotNotExistsTrue s w → ForcesExistsTrue s w
+
+private theorem reach_true (w : KWorld) : Reach w true :=
+  fun _ => rfl
+
+/-- Countermodel sequence: `false` everywhere in `w₀` (`Unit`), and `true` at the fresh element
+`true : Dom true` in `w₁`. -/
+def lateTrue : MonoSeq where
+  eval
+    | false, _ => false
+    | true, x => x
+  compat {w w'} h x := match w, w', h, x with
+    | false, false, _, _ => rfl
+    | false, true, _, _ => rfl
+    | true, true, _, _ => rfl
+    | true, false, h, _ => Bool.noConfusion (h rfl)
+
+theorem kripke_wlpo : KripkeWLPO := by
+  intro s w
+  cases h0 : s.eval true false with
+  | true =>
+    refine .inr fun w' _ allF => Bool.noConfusion (h0.symm.trans (allF true (reach_true w') false))
+  | false =>
+    cases h1 : s.eval true true with
+    | true =>
+      refine .inr fun w' _ allF => Bool.noConfusion (h1.symm.trans (allF true (reach_true w') true))
+    | false =>
+      refine .inl fun w' _ x => ?_
+      cases w' with
+      | false =>
+        have hc := s.compat (w := false) (w' := true) (reach_true false) x
+        change s.eval true false = s.eval false x at hc
+        exact hc.symm.trans h0
+      | true =>
+        cases x with
+        | false => exact h0
+        | true => exact h1
+
+theorem kripke_not_lpo : ¬ KripkeLPO := fun lpo =>
+  match lpo lateTrue false with
+  | .inl ⟨_, hx⟩ => Bool.noConfusion hx
+  | .inr allF => Bool.noConfusion (allF true (reach_true false) true)
+
+theorem kripke_not_mp : ¬ KripkeMP := fun mp =>
+  have notAll : ForcesNotAllFalse lateTrue false :=
+    fun w' _ allF => Bool.noConfusion (allF true (reach_true w') true)
+  match mp lateTrue false notAll with
+  | ⟨_, hx⟩ => Bool.noConfusion hx
+
+theorem kripke_not_mp_not_not : ¬ KripkeMPNotNot := fun mpnn =>
+  have nn : ForcesNotNotExistsTrue lateTrue false :=
+    fun w' _ => ⟨true, reach_true w', ⟨true, rfl⟩⟩
+  match mpnn lateTrue false nn with
+  | ⟨_, hx⟩ => Bool.noConfusion hx
+
+theorem kripke_wlpo_not_implies_lpo : ¬ (KripkeWLPO → KripkeLPO) :=
+  fun h => kripke_not_lpo (h kripke_wlpo)
+
+theorem kripke_wlpo_not_implies_mp : ¬ (KripkeWLPO → KripkeMP) :=
+  fun h => kripke_not_mp (h kripke_wlpo)
+
+theorem kripke_wlpo_not_implies_mp_not_not : ¬ (KripkeWLPO → KripkeMPNotNot) :=
+  fun h => kripke_not_mp_not_not (h kripke_wlpo)
+
+end KripkeSeparation
+
 end Becoming
 
 end TailRuns
