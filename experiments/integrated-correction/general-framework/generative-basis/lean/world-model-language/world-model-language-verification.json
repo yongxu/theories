@@ -988,7 +988,7 @@
       "header_imports": [
         "Becoming.Kernel.Modal"
       ],
-      "sha256": "6255e70a3b5f3c324188958c1c534232dd282550395eb49812feb578d1ab169e",
+      "sha256": "69d74bec7788c2503cd7dd27d571973ca23ef6dde4825626464c30951937bbbf",
       "union_axioms": []
     },
     "WorldModelLanguage.NeuralToLanguage": {
@@ -4943,7 +4943,7 @@
     "WorldModelLanguage": "world-model-language/WorldModelLanguage.lean"
   },
   "source_sha256": {
-    "WorldModelLanguage.MetaPolarity": "6255e70a3b5f3c324188958c1c534232dd282550395eb49812feb578d1ab169e",
+    "WorldModelLanguage.MetaPolarity": "69d74bec7788c2503cd7dd27d571973ca23ef6dde4825626464c30951937bbbf",
     "WorldModelLanguage.NeuralToLanguage": "318e67415f6338fb12276eb010b268722a1d0b4417bfc9ac641c75bc0485da43",
     "WorldModelLanguage.LanguageToLearning": "5daa14e950a55b0086aed1ff20854badce5c7cd9ef5c512009a49164363bafdb",
     "WorldModelLanguage.CoLanguage": "7b9abbdde8535b9e54de90c104eedbe6a42fa7d3d15e672ca8422e44616b75e3",
@@ -4978,7 +4978,7 @@
     "tamper_parity_order_broken_proof_rejected": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T111532.164327Z",
+  "utc": "20261207T131226.542388Z",
   "zero_axiom_modules": [
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",

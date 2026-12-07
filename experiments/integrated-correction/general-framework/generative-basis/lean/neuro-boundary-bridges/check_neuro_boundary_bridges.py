@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `NeuroBoundaryBridges` (Row `NCD2`, 3 L1 0-axiom submodules + barrel).
+"""Hardened `-B -O`-safe verifier for `NeuroBoundaryBridges` (Rows `NCD2` + `NCD3`, 6 L1 0-axiom submodules + barrel).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -78,9 +78,6 @@ CORE_FORBIDDEN_IMPORTS = (
 )
 
 FROZEN_HOTSPOT_EXACT = frozenset({
-    "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
     "_process/FOUNDATION-FREEZE-v1.json",
     "papers/CATALOG.json",
     "sources/README.md",
@@ -93,20 +90,29 @@ FROZEN_HOTSPOT_PREFIXES = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `NeuroBoundaryBridges` (`Row NCD2`) across "
-    "three zero-axiom `Init` + `Becoming.*` L1 submodules (`DualTraceExtinction` for `NS-09` "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of unified `NeuroBoundaryBridges` (`Rows NCD2 + NCD3`) "
+    "across six zero-axiom `Init` + `Becoming.*` L1 submodules (`DualTraceExtinction` for `NS-09` "
     "context-gated extinction, ABA/ABC renewal, spontaneous recovery, LLM shallow-refusal "
     "jailbreak `FiberSplit`, and deep-rewrite/context-free guard repairs; `NeuromodulatorRouting` "
     "for `NS-08` multiplexed crosstalk refuting 1-to-1 dictionaries, sparse context-gated routing, "
     "phasic/tonic viability kernel, and Yu & Dayan unexpected-uncertainty NE reset dual walls; "
     "`FunctionalArchitectureBounds` for `NS-10` GNW threshold walls + local-coordination falsifier, "
     "HOT decoupling + unbounded-tower drain, IIT-like irreducible coupling cascade collapse vs "
-    "modular survival, and strict `独 ⊭` separation from `qualia`) plus import-only root barrel "
+    "modular survival, and strict `独 ⊭` separation from `qualia`; "
+    "`ComplementaryLearningReplay` in namespace `NeuroExecutiveAllostasis.ComplementaryLearningReplay` "
+    "for `NS-06` CLS interleaved anchored replay vs sequential overwrite, stale self-replay drift, "
+    "Rule 2 external-interleaved non-necessity falsifier, SHY downscale erasure, and `FiberSplit`; "
+    "`ExecutiveGatingEVC` in namespace `NeuroExecutiveAllostasis.ExecutiveGatingEVC` for `NS-05` "
+    "striatal PBWM gating, distractor/perseveration walls, and dACC EVC effort overcontrol drain; "
+    "`InteroceptiveAllostasis` in namespace `NeuroExecutiveAllostasis.InteroceptiveAllostasis` for "
+    "`NS-07` reactive lag vs predictive allostasis, McEwen chronic wear ratchet vs duty-cycled rest, "
+    "and hyper-anticipatory false-alarm drain) plus import-only root barrel "
     "`NeuroBoundaryBridges.lean`. Limitations & failure walls: theorems hold inside explicit "
     "discrete `Init` + `Becoming.*` models and do not establish empirical correspondence to human "
-    "SCR/pupillometry/EEG or live LLM checkpoints (Rule 2); finite passing logs never certify "
-    "eternal safety (`验 ⊭`, `Becoming.FinitePrefixFirewall`), and functional complexity never "
-    "entails phenomenal `qualia` or normative care (`独 ⊭`, `ParamIndep.cannot_entail`)."
+    "SCR/pupillometry/EEG, sleep spindles, PFC/BG recordings, HPA/endocrine assays, or live LLM "
+    "checkpoints (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`, "
+    "`Becoming.FinitePrefixFirewall`), and functional/executive optimality never entails phenomenal "
+    "`qualia` or normative care (`独 ⊭`, `ParamIndep.cannot_entail`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -188,6 +194,52 @@ MODULE_SPECS = [
             "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_profile_inhabited",
             "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_architecture_eval_indep",
             "NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_prefix_undecided",
+        }),
+    },
+    {
+        "mod": "NeuroBoundaryBridges.ComplementaryLearningReplay",
+        "rel": "neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.single_overwrite_destroys_old_schema",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_self_replay_drains_reserve",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchor_restores_cls_viability",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.shy_downscale_erases_fragile_schema",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_vs_overwrite_fiber_split",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_prefix_undecided",
+            "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_eval_indep",
+        }),
+    },
+    {
+        "mod": "NeuroBoundaryBridges.ExecutiveGatingEVC",
+        "rel": "neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_open_gate_corrupted_by_distractor",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_latched_gate_perseverates_on_shift",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_max_overcontrol_drains",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_calibrated_viable",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_reserve_fiber_split",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_prefix_undecided",
+            "NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_eval_indep",
+        }),
+    },
+    {
+        "mod": "NeuroBoundaryBridges.InteroceptiveAllostasis",
+        "rel": "neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactive_homeostasis_lags_and_breaches",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictive_allostasis_survives_spike",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.chronic_allostatic_load_exceeds_cap",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_anticipatory_false_alarms_drain",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_wear_fiber_split",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_prefix_undecided",
+            "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_eval_indep",
         }),
     },
     {
@@ -754,7 +806,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "NeuroBoundaryBridges",
         "bridge_module": "NeuroBoundaryBridges",
-        "row": "NCD2",
+        "row": "NCD2-NCD3",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

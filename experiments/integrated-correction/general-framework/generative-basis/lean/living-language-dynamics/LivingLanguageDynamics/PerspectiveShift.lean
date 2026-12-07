@@ -1,12 +1,14 @@
 import Init
 import Becoming.Kernel.Modal
-import OpenOperatorsFullPicture.FourInsightsGeneral
+import LivingLanguageDynamics.OpenAnalogyRu
+import LivingLanguageDynamics.FourInsightsGeneral
 
 /-!
 # Perspective-Shift Operators (`OpenOperatorsFullPicture.PerspectiveShift`)
 
-AI-written (Row `LD3`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.Modal`
-formalization of the perspective-shift Chinese operator cluster (**`我/己 · 汝/你 · 他/彼 · 主/客`**):
+AI-written (Row `LD3`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.Modal` formalization of the perspective-shift Chinese operator cluster
+(**`我/己 · 汝/你 · 他/彼 · 主/客`**):
 
 1. **`我/己` Single-Perspective Blindness (`self_only_readout_blind_to_thirdParty_scar`):**
    - Self-only readouts (`selfReserve`, `selfScar`) blind any closed certificate to externalized
@@ -27,6 +29,7 @@ formalization of the perspective-shift Chinese operator cluster (**`我/己 · �
 namespace OpenOperatorsFullPicture.PerspectiveShift
 
 open Becoming.Kernel.Modal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 open OpenOperatorsFullPicture.FourInsightsGeneral
 
 set_option genInjectivity false in
