@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 191 modules are listed on 2 parts of about equal size, the largest 406,797 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 192 modules are listed on 2 parts of about equal size, the largest 407,456 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 2](../lean-declarations/core-part-1.md) | 101, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 90, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 91, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -212,3 +212,4 @@ This group's 191 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-43dd6975e398"></a>[SocietalAllostasisDynamics.lean](../lean-declarations/core-part-2.md#module-43dd6975e398) | part 2 | 14 |
 | <a id="module-c5275c08c5a1"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-c5275c08c5a1) | part 2 | 0 |
 | <a id="module-d9edb1616f6e"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-d9edb1616f6e) | part 2 | 0 |
+| <a id="module-2f5b063b25d2"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-2f5b063b25d2) | part 2 | 0 |

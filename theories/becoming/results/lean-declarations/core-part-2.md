@@ -3569,5 +3569,20 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-2f5b063b25d2"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/HeadlineContracts.lean`
+
+Imports: `Wall2QuantumGravityNoGo`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Generative core and relational structure, all parts](../lean-declarations/core.md) · [part 1](../lean-declarations/core-part-1.md)
 
