@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "row": "ACF1",
+  "package": "AttentionCommonsFraming",
+  "receipt_sha256": "58b86e369602e6e6b3187fa0235a050f222478add804c04002e7758d493206c4",
+  "anchors": [
+    {
+      "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+      "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "full_name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multisender_airgap_unbroken",
+      "line": 101
+    },
+    {
+      "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+      "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "full_name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantSender_guard_holds",
+      "line": 123
+    },
+    {
+      "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+      "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "full_name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantSender_msg_truthful",
+      "line": 126
+    },
+    {
+      "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+      "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "full_name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+      "line": 279
+    },
+    {
+      "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+      "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "full_name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
+      "line": 471
+    },
+    {
+      "module": "AttentionCommonsFraming.AggregateAttentionGate",
+      "file": "attention-commons-framing/AttentionCommonsFraming/AggregateAttentionGate.lean",
+      "full_name": "AttentionCommonsFraming.AggregateAttentionGate.commons_coupled_small_gain_viable",
+      "line": 338
+    },
+    {
+      "module": "AttentionCommonsFraming.AggregateAttentionGate",
+      "file": "attention-commons-framing/AttentionCommonsFraming/AggregateAttentionGate.lean",
+      "full_name": "AttentionCommonsFraming.AggregateAttentionGate.safeAggregateGate_holds",
+      "line": 458
+    },
+    {
+      "module": "AttentionCommonsFraming.AggregateAttentionGate",
+      "file": "attention-commons-framing/AttentionCommonsFraming/AggregateAttentionGate.lean",
+      "full_name": "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+      "line": 492
+    },
+    {
+      "module": "AttentionCommonsFraming.AggregateAttentionGate",
+      "file": "attention-commons-framing/AttentionCommonsFraming/AggregateAttentionGate.lean",
+      "full_name": "AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant",
+      "line": 669
+    },
+    {
+      "module": "AttentionCommonsFraming.EquilibriumAndRaceWalls",
+      "file": "attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "full_name": "AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall",
+      "line": 121
+    },
+    {
+      "module": "AttentionCommonsFraming.EquilibriumAndRaceWalls",
+      "file": "attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "full_name": "AttentionCommonsFraming.EquilibriumAndRaceWalls.receiver_low_budget_or_refusal_wall",
+      "line": 199
+    },
+    {
+      "module": "AttentionCommonsFraming.EquilibriumAndRaceWalls",
+      "file": "attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "full_name": "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm",
+      "line": 459
+    },
+    {
+      "module": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis",
+      "file": "attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
+      "full_name": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.finite_multisender_prefix_never_certifies_eternal_noncrowding",
+      "line": 128
+    },
+    {
+      "module": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis",
+      "file": "attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
+      "full_name": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attention_commons_law_never_entails_unrestricted",
+      "line": 237
+    },
+    {
+      "module": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis",
+      "file": "attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
+      "full_name": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attentionCommonsSynthesisWitness",
+      "line": 281
+    }
+  ],
+  "upstream_theorems": [
+    "airgap_cut_preserves_external_passthrough",
+    "fiberSplit_refutes_macro_viability_soundness",
+    "coupled_closed_lax_kernel",
+    "serialReconfig_kernel",
+    "reconfigure_stales_epoch",
+    "agree_refutes_exact_classifier",
+    "monitorVerdict_never_true",
+    "scopeLaw_cannot_entail_unrestricted",
+    "open_mirror_blocks_salience_capture_preserving_agency"
+  ],
+  "empirical_summary": {
+    "summary_sha256": "6eab8490b5c4f1b22632354bab0102bca94fcb3af5ef59cc342f6c3b35fb0ebb",
+    "checks": [
+      {
+        "id": "heldout_seed_count",
+        "path": ["heldout_seed_count"],
+        "expected": 40,
+        "display": "40",
+        "require_in_papers": true
+      },
+      {
+        "id": "steps_per_seed",
+        "path": ["steps_per_seed"],
+        "expected": 120,
+        "display": "120",
+        "require_in_papers": true
+      },
+      {
+        "id": "ablation_breaks",
+        "path": ["ablation_breaks"],
+        "expected": 4,
+        "display": "4",
+        "require_in_papers": true
+      },
+      {
+        "id": "finite_prefix_status",
+        "path": ["finite_prefix_certification_status"],
+        "expected": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "display": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+        "require_in_papers": true
+      },
+      {
+        "id": "suite_a_naive_k2_survival",
+        "path": ["suite_a", "naive_per_channel_k2", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "naive_per_channel_k2"
+      },
+      {
+        "id": "suite_a_naive_k2_per_channel",
+        "path": ["suite_a", "naive_per_channel_k2", "per_channel_compliant_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "naive_per_channel_k2"
+      },
+      {
+        "id": "suite_a_naive_k4_survival",
+        "path": ["suite_a", "naive_per_channel_k4", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "naive_per_channel_k4"
+      },
+      {
+        "id": "suite_a_naive_k8_survival",
+        "path": ["suite_a", "naive_per_channel_k8", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "naive_per_channel_k8"
+      },
+      {
+        "id": "suite_a_gate_k2_survival",
+        "path": ["suite_a", "aggregate_gate_k2", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "aggregate_gate_k2"
+      },
+      {
+        "id": "suite_a_gate_k4_survival",
+        "path": ["suite_a", "aggregate_gate_k4", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "aggregate_gate_k4"
+      },
+      {
+        "id": "suite_a_gate_k8_survival",
+        "path": ["suite_a", "aggregate_gate_k8", "thirdC_survival_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "aggregate_gate_k8"
+      },
+      {
+        "id": "suite_a_quota_k2_slow_harm",
+        "path": ["suite_a", "serialized_quota_k2", "slow_harm_visible_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "serialized_quota_k2"
+      },
+      {
+        "id": "suite_a_quota_k4_slow_harm",
+        "path": ["suite_a", "serialized_quota_k4", "slow_harm_visible_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "serialized_quota_k4"
+      },
+      {
+        "id": "suite_a_quota_k8_slow_harm",
+        "path": ["suite_a", "serialized_quota_k8", "slow_harm_visible_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "serialized_quota_k8"
+      },
+      {
+        "id": "suite_b_drop_global_harm_captured",
+        "path": ["suite_b", "ablation_drop_global_harm_slot", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_global_harm_slot"
+      },
+      {
+        "id": "suite_b_drop_cross_pull_captured",
+        "path": ["suite_b", "ablation_drop_cross_channel_pull", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_cross_channel_pull"
+      },
+      {
+        "id": "suite_b_drop_omission_ledger_captured",
+        "path": ["suite_b", "ablation_drop_aggregate_omission_ledger", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_aggregate_omission_ledger"
+      },
+      {
+        "id": "suite_b_drop_small_gain_captured",
+        "path": ["suite_b", "ablation_drop_bandwidth_small_gain", "captured_undetected_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "ablation_drop_bandwidth_small_gain"
+      },
+      {
+        "id": "suite_b_unilateral_share_lost",
+        "path": ["suite_b", "unilateral_restraint", "share_lost_rate"],
+        "expected": 1.0,
+        "display": "1.0",
+        "require_in_papers": true,
+        "table_row_key": "unilateral_restraint"
+      },
+      {
+        "id": "suite_b_unilateral_focal_share",
+        "path": ["suite_b", "unilateral_restraint", "mean_focal_share"],
+        "expected": 0.062584,
+        "display": "0.062584",
+        "require_in_papers": true,
+        "table_row_key": "unilateral_restraint"
+      },
+      {
+        "id": "suite_b_all_race_focal_share",
+        "path": ["suite_b", "all_race", "mean_focal_share"],
+        "expected": 0.249815,
+        "display": "0.249815",
+        "require_in_papers": true,
+        "table_row_key": "all_race"
+      },
+      {
+        "id": "suite_b_all_race_survival",
+        "path": ["suite_b", "all_race", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "all_race"
+      },
+      {
+        "id": "suite_b_wall_low_budget_survival",
+        "path": ["suite_b", "wall_low_budget_b1", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_low_budget_b1"
+      },
+      {
+        "id": "suite_b_wall_refusal_survival",
+        "path": ["suite_b", "wall_refusal", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_refusal"
+      },
+      {
+        "id": "suite_b_wall_post_T_survival",
+        "path": ["suite_b", "wall_post_T_crowding_switch", "thirdC_survival_rate"],
+        "expected": 0.0,
+        "display": "0.0",
+        "require_in_papers": true,
+        "table_row_key": "wall_post_T_crowding_switch"
+      }
+    ]
+  }
+}

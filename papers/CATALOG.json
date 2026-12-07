@@ -410,6 +410,23 @@
       "manifest": "papers/mind-genesis-chain-and-persuasive-framing/citations.json",
       "verifier": "papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py",
       "notes": "MG1 MindGenesisChain strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 96 receipt-classified authored theorems / 401 authored decls, [] axioms, 12/12 tampers, receipt SHA-256 7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1) + 560-episode pre-registered pure-stdlib boundary lab (14 conditions x 40 held-out seeds x 120 steps, 8/8 hypotheses SUPPORTED, ablation_breaks=4, summary SHA-256 05e127fb5835c2c0c3445a1b1c361b0f1e9a824cc7b9f86c9012886a7481704c; NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    {
+      "id": "paper26",
+      "series_number": 26,
+      "title": "多发送方并发注意力公地悲剧与聚合敞镜门控：并发显著性挤出、竞争囚徒困境与双边界",
+      "language": "zh+en",
+      "row": "ACF1",
+      "status": "on_main",
+      "directory": "papers/attention-commons-and-concurrent-framing",
+      "manuscripts": [
+        "papers/attention-commons-and-concurrent-framing/paper-zh.md",
+        "papers/attention-commons-and-concurrent-framing/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/attention-commons-and-concurrent-framing/citations.json",
+      "verifier": "papers/attention-commons-and-concurrent-framing/verify_citations.py",
+      "notes": "ACF1 AttentionCommonsFraming strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 96 kernel-audited theorems / 361 kernel-audited decls, [] axioms, 13/13 tampers, receipt SHA-256 58b86e369602e6e6b3187fa0235a050f222478add804c04002e7758d493206c4) + 720-episode pre-registered pure-stdlib boundary lab (18 conditions x 40 held-out seeds x 120 steps, 8/8 hypotheses SUPPORTED, ablation_breaks=4, summary SHA-256 6eab8490b5c4f1b22632354bab0102bca94fcb3af5ef59cc342f6c3b35fb0ebb; NEVER_CERTIFIED_BY_FINITE_LOGS)."
     }
   ]
 }
