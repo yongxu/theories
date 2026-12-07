@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261206T225929.131719Z",
+  "utc": "20261207T015508.696159Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L1/L2-info-theory-closure",
   "package": "InfoTheoryClosure",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T225929.131719Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261207T015508.696159Z",
   "target_module": "InfoTheoryClosure",
   "bridge_module": "InfoTheoryClosure",
   "info_theory_closure_modules": [
@@ -475,7 +475,7 @@
     "Becoming.Typicality": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
     "Becoming.ConditionalWeights": "57804f64c04f6b10ff3783049800adcf91ef896d64157e684dfbf6dda812dbe6",
     "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
-    "Becoming.Amounts": "44f64bb325abe93aeab5f903c8f6f050ecc64caa84796ddb3bcfe1e29ad83894",
+    "Becoming.Amounts": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169",
     "Becoming.Renewal": "8dcc06f6a8b394bbd5abbc72f7086e6a8616fb2f2ee6b40e34bf815b3d529e45",
     "Becoming.Dependence": "6c522be9ffb1099e2cb1a97e9aa6fed196c6552f7c224b3c75fe965e6204ef80",
     "Becoming.Restoration": "1da0f5d666aed89645f7eab3206701c2e366470440693eda7728f478dc8fc114",
@@ -680,7 +680,7 @@
   },
   "runner_sha256": "71c590c94e6e9bebc6a1a1422efb8ea0926a367226502f4fe6fa58daaf356ba4",
   "source_commit": {
-    "main": "b6f554019a4f75bc44aa1f7f78d69bac059c3c93",
+    "main": "42f0a31c39ebbefa0e7b283e5874b0cd50b79333",
     "copied": [
       "Becoming.Amounts.lean",
       "Becoming.ClosedCapture.lean",
@@ -710,17 +710,15 @@
     "fresh": false,
     "ran": [
       "version.log",
+      "InfoTheoryClosure.FanoSlepianWolf.log",
       "InfoTheoryClosure.RateDistortionBridge.log",
       "InfoTheoryClosure.log",
-      "InfoTheoryClosureContextSideInfoAxiomAudit.log",
       "InfoTheoryClosureFanoSlepianWolfAxiomAudit.log",
       "InfoTheoryClosureRateDistortionBridgeAxiomAudit.log",
       "InfoTheoryClosureAxiomAudit.log",
-      "InfoTheoryClosureContextSideInfoSignatures.log",
       "InfoTheoryClosureFanoSlepianWolfSignatures.log",
       "InfoTheoryClosureRateDistortionBridgeSignatures.log",
       "InfoTheoryClosureSignatures.log",
-      "InfoTheoryClosureContextSideInfoEnvAudit.log",
       "InfoTheoryClosureFanoSlepianWolfEnvAudit.log",
       "InfoTheoryClosureRateDistortionBridgeEnvAudit.log",
       "InfoTheoryClosureEnvAudit.log"
@@ -730,47 +728,53 @@
         "utc": "20261206T224108.095280Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T224108.095280Z"
       },
-      "InfoTheoryClosure.FanoSlepianWolf.log": {
-        "utc": "20261206T224108.095280Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T224108.095280Z"
+      "InfoTheoryClosureContextSideInfoAxiomAudit.log": {
+        "utc": "20261206T225929.131719Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T225929.131719Z"
+      },
+      "InfoTheoryClosureContextSideInfoSignatures.log": {
+        "utc": "20261206T225929.131719Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T225929.131719Z"
+      },
+      "InfoTheoryClosureContextSideInfoEnvAudit.log": {
+        "utc": "20261206T225929.131719Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/info-theory-closure-checks/20261206T225929.131719Z"
       }
     },
     "keys": {
       "InfoTheoryClosure.ContextSideInfo.log": "c4165bf03f247df299f4f71f262ba70dd80a730ed0d15cccca17477e14c815d2",
-      "InfoTheoryClosure.FanoSlepianWolf.log": "5d9c6352c9de457f71f7fc5f96facd2135d12679e8cdd9773f20f871d752825f",
-      "InfoTheoryClosure.RateDistortionBridge.log": "6c4e148f001bf15d9fce69a90de8744f90e892068a0ca7763d9f97fce39ebbc4",
-      "InfoTheoryClosure.log": "0826e7374d523e8650f58504f3d6f5c5986cb655298a7f49f6b3ff4c999d76d8",
+      "InfoTheoryClosure.FanoSlepianWolf.log": "c32b60b7a1d128a3bf3803bd14485766a41d7f2be937ecc2d9414463d94cb797",
+      "InfoTheoryClosure.RateDistortionBridge.log": "db8a21b1ac5cb9e65a074ae2bcd2cd547aa898ae2ffe33e5491ba3e8e432773d",
+      "InfoTheoryClosure.log": "7eacfb306e4cb9c10ebd32e9eaa3fdfde5844d349174d6c322d341998502a980",
       "InfoTheoryClosureContextSideInfoAxiomAudit.log": "8ca9809d8cded07652edb8067179764b74d876ad03359c591c77c8f27e509000",
-      "InfoTheoryClosureFanoSlepianWolfAxiomAudit.log": "cf19c449348737206cb588b1e8c575f87a061c25838a6efde356e8937b326bca",
-      "InfoTheoryClosureRateDistortionBridgeAxiomAudit.log": "e1dd824cd2b1a5aa3d124457028aea6761b62c9f439364c290caa42929c3153c",
-      "InfoTheoryClosureAxiomAudit.log": "7612d54492e219813ab2f28c9eeaf9ce10604d565def44e4abde09995b3d6dd4",
+      "InfoTheoryClosureFanoSlepianWolfAxiomAudit.log": "19d7ef21fc6269876e645a2d67dc42626e4bf619d5df915a077b61c5f246593c",
+      "InfoTheoryClosureRateDistortionBridgeAxiomAudit.log": "afe3660a69a3a2e0290ea86cb94025b55af0244b3320d666a34c5f09ba0419df",
+      "InfoTheoryClosureAxiomAudit.log": "5558802d22098bcd75498494687d13373cb87298ddd86435239e6db4256c5ee8",
       "InfoTheoryClosureContextSideInfoSignatures.log": "19d01be990b8b47ffe7ec849df228fb58531528f20af292f225c7be6a91c4b1d",
-      "InfoTheoryClosureFanoSlepianWolfSignatures.log": "fb751be5df15d8022751ff49756476b7aa3e028109250d747587b9d46d11ce2d",
-      "InfoTheoryClosureRateDistortionBridgeSignatures.log": "942ed69017ca16f4ccdcf60a1c588b7ffda94b371e18373f2f038017d9bc6a45",
-      "InfoTheoryClosureSignatures.log": "4df004d2c228c426f165c27b5c23ff7440218a0c24780ce771270a8d672e696e",
+      "InfoTheoryClosureFanoSlepianWolfSignatures.log": "5f54d6e89f3546203f7d40a15c6a9989932d0a49ed91c7a68e01a7440f4217b1",
+      "InfoTheoryClosureRateDistortionBridgeSignatures.log": "d73fee59248e2db3db7ee4f4061b4a19597d64d45fa2669237db205bc4d803a9",
+      "InfoTheoryClosureSignatures.log": "4cb1c4d9cdc53f693f64668b9276bcb642c44c29f3742af914f3256acd5c29df",
       "InfoTheoryClosureContextSideInfoEnvAudit.log": "d2640ba6435681c4d5ac35c5255aaeafe8dafd76c4b996fdcb72a874dff8ce90",
-      "InfoTheoryClosureFanoSlepianWolfEnvAudit.log": "8cf30e37b457a10265b8c1444f0abff09e08bb9c13d42b50b06f927e1ca6bfe4",
-      "InfoTheoryClosureRateDistortionBridgeEnvAudit.log": "064f4cfb7ca126ef4e2169c864702e885256e02738f831caeaa23344a4946a6c",
-      "InfoTheoryClosureEnvAudit.log": "5000a581cf6a7f042d852a4517538a38188298bd09b2edab9e1a72a115410de8"
+      "InfoTheoryClosureFanoSlepianWolfEnvAudit.log": "d10d9a84a0d112faa73612f681862091c063f4c75c2a3cab3372fb250574a37e",
+      "InfoTheoryClosureRateDistortionBridgeEnvAudit.log": "9dc8f44a1f25ca3887f0fb9c8c637d9f8fda052c790f359fb44ce0ad108d03ca",
+      "InfoTheoryClosureEnvAudit.log": "e3434bd19e91579ef75075eb591edf46bdb478c0636c6e5cf9617e31a0b83ab3"
     },
     "seconds": {
-      "version.log": 0.05,
-      "InfoTheoryClosure.RateDistortionBridge.log": 14.167,
-      "InfoTheoryClosure.log": 7.416,
-      "InfoTheoryClosureContextSideInfoAxiomAudit.log": 0.34,
-      "InfoTheoryClosureFanoSlepianWolfAxiomAudit.log": 3.88,
-      "InfoTheoryClosureRateDistortionBridgeAxiomAudit.log": 3.911,
-      "InfoTheoryClosureAxiomAudit.log": 3.579,
-      "InfoTheoryClosureContextSideInfoSignatures.log": 0.395,
-      "InfoTheoryClosureFanoSlepianWolfSignatures.log": 4.772,
-      "InfoTheoryClosureRateDistortionBridgeSignatures.log": 3.464,
-      "InfoTheoryClosureSignatures.log": 3.723,
-      "InfoTheoryClosureContextSideInfoEnvAudit.log": 1.805,
-      "InfoTheoryClosureFanoSlepianWolfEnvAudit.log": 3.847,
-      "InfoTheoryClosureRateDistortionBridgeEnvAudit.log": 4.236,
-      "InfoTheoryClosureEnvAudit.log": 4.324
+      "version.log": 0.233,
+      "InfoTheoryClosure.FanoSlepianWolf.log": 7.979,
+      "InfoTheoryClosure.RateDistortionBridge.log": 3.804,
+      "InfoTheoryClosure.log": 2.614,
+      "InfoTheoryClosureFanoSlepianWolfAxiomAudit.log": 2.83,
+      "InfoTheoryClosureRateDistortionBridgeAxiomAudit.log": 2.666,
+      "InfoTheoryClosureAxiomAudit.log": 2.597,
+      "InfoTheoryClosureFanoSlepianWolfSignatures.log": 2.595,
+      "InfoTheoryClosureRateDistortionBridgeSignatures.log": 2.732,
+      "InfoTheoryClosureSignatures.log": 2.576,
+      "InfoTheoryClosureFanoSlepianWolfEnvAudit.log": 2.935,
+      "InfoTheoryClosureRateDistortionBridgeEnvAudit.log": 3.102,
+      "InfoTheoryClosureEnvAudit.log": 2.983
     },
-    "wall_seconds": 59.986
+    "wall_seconds": 39.72
   },
   "inherited_receipts": {
     "GenerativeCore": [
@@ -6742,7 +6746,7 @@
     }
   ],
   "artifact_sha256": {
-    "Becoming.Amounts.lean": "44f64bb325abe93aeab5f903c8f6f050ecc64caa84796ddb3bcfe1e29ad83894",
+    "Becoming.Amounts.lean": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169",
     "Becoming.ClosedCapture.lean": "9641a48baffd04f35ab676f5b1a7755f9793608e931d514c98e41a8a3636ff7b",
     "Becoming.EndogenousDetectionRace.lean": "bfe226233d7b55dbec5b2fd505408513af7701e79c035dafef44d60ab16220ac",
     "Becoming.Evolution.lean": "b6abdb3e6c007e87a4d1c9555c80c22aca6aab09b161593d69fc1c72b5ae6db6",
