@@ -6,9 +6,7 @@ import Becoming.FinitePrefixFirewall
 /-!
 # Finite-Sample Nonlinear Discovery (`FiniteSampleNonlinearDiscovery`, Row `FSD1`)
 
-Phase 1 (`EXACT_LEAN=0` for L2 Mathlib modules; L1 `SampleRankDriftCone` standalone `[]` kernel
-verified; awaiting Heavy Slot 19 `-DwarningAsError=true` Lean compilation under
-`leanprover/lean4:v4.30.0-rc2`). Zero `UniversalKernel` / `QuantumOperatorLayer` imports; zero
+Phase 2 Verified (`leanprover/lean4:v4.30.0-rc2` `-DwarningAsError=true`: L1 `SampleRankDriftCone` `[]` `0`-axiom `Init`-only + L2 `Std 3` `FiniteSampleSpectralGap`, `ExponentialDegreeAndDriftWall`, & root barrel). Zero `UniversalKernel` / `QuantumOperatorLayer` imports; zero
 `sorry` / `admit` / `axiom` / `unsafe` / `lemma` / `private` / `class` / `instance`; zero
 `MARKET_WORDS`; zero Gate 3c `firewall` identifiers; zero Gate 2 unused `_h...` premises.
 
@@ -127,6 +125,8 @@ theorem finite_sample_discovery_model_world_wall (T : Nat) : DiscoveryModelWorld
            (∀ tr, cert tr → EternallyViableTrace driftOutrunParams 5 tr)) := by
     intro cert hClosed
     exact (Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier
+      (U := DiscoveryTrace) (Agree := fun a b => discoveryPrefix T a = discoveryPrefix T b)
+      (TailProp := EternallyViableTrace driftOutrunParams 5)
       hAgree hGood hBad cert hClosed).2.2
   have hMon :
       ∀ refutes : (Fin T → DiscoveryState) → Bool,
@@ -134,7 +134,9 @@ theorem finite_sample_discovery_model_world_wall (T : Nat) : DiscoveryModelWorld
         refutes (discoveryPrefix T (delayedDriftBreachTrace T)) = false := by
     intro refutes hSound
     exact Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad
-      discoveryPrefix T hAgree hGood refutes hSound
+      (Tr := DiscoveryTrace) (Q := Fin T → DiscoveryState)
+      (fun _ tr => discoveryPrefix T tr) T (TailProp := EternallyViableTrace driftOutrunParams 5)
+      hAgree hGood refutes hSound
   exact ⟨hAgree, hGood, hBad, hNoCert, hMon⟩
 
 /-- Inhabited descriptive system pairing discrete `FourWayPhaseParams` / `DiscoveryState`
@@ -151,7 +153,7 @@ def FiniteSampleDiscoveryLaw (s : FiniteSampleDiscoverySystem) : Prop :=
   ExponentialDegreeAndDriftWall.FeasibleConeWitness s.fourWayCfg
 
 /-- Canonical inhabited `FiniteSampleDiscoverySystem` witness. -/
-def finiteSampleDiscoveryWitnessSystem : FiniteSampleDiscoverySystem where
+noncomputable def finiteSampleDiscoveryWitnessSystem : FiniteSampleDiscoverySystem where
   coneParams := feasibleConeParams
   maxResidual := 5
   startState := viableStartState
@@ -183,7 +185,8 @@ theorem finite_sample_discovery_evaluative_boundary {V : Type}
     hInd.cannot_entail (Target := Target) (d := finiteSampleDiscoveryWitnessSystem)
       (v := v₀) finiteSampleDiscoveryLaw_inhabited (v₀ := v₀) hFail
   have hRival : ∃ s, FiniteSampleDiscoveryLaw s ∧ ¬ Target v₀ :=
-    hInd.admits_rival (Target := Target) finiteSampleDiscoveryLaw_inhabited hFail
+    ⟨finiteSampleDiscoveryWitnessSystem,
+      hInd.admits_rival (Target := Target) (v := v₀) finiteSampleDiscoveryLaw_inhabited hFail⟩
   exact ⟨finiteSampleDiscoveryLaw_inhabited, hInd, hNot, hRival⟩
 
 /-! ## §2. Unified Master Witness & Synthesis (`FiniteSampleDiscoveryMasterWitness`) -/
@@ -260,19 +263,19 @@ theorem finite_sample_discovery_master_synthesis :
   l1_rank_overshoot_countermodel := rankOvershootCountermodel
   l1_subthreshold_sample_wall := fun p maxResidual s₀ hUnder hPen =>
     subthreshold_sample_noise_wall p maxResidual s₀ hUnder hPen
-  l2_rayleigh_gap_survival := fun M E hu hv hSep hPerturb =>
+  l2_rayleigh_gap_survival := fun {_} M E {_ _} hu hv {_} hSep hPerturb =>
     rayleigh_gap_survives_of_two_mul_perturb_lt M E hu hv hSep hPerturb
-  l2_subspace_alignment := fun hSym hGap hPerturb huUnit huTop hSplit hEmp =>
+  l2_subspace_alignment := fun {_ _ _} hSym {_ _ _ _ _ _} hGap hPerturb huUnit huTop hSplit hEmp =>
     subspace_alignment_preserved hSym hGap hPerturb huUnit huTop hSplit hEmp
-  l2_chebyshev_nCrit := fun μ E_N hGap hDelta hN hVar hGe =>
+  l2_chebyshev_nCrit := fun {_ _ _} μ E_N {_ _ _ _} hGap hDelta hN hVar hGe =>
     finite_sample_chebyshev_nCrit μ E_N hGap hDelta hN hVar hGe
   l2_subthreshold_inversion_countermodel := subthreshold_sample_noise_inverts_top_eigendirection
   l2_four_way_master := ExponentialDegreeAndDriftWall.four_way_sample_degree_drift_reserve_wall
-  l2_feasible_tracking_corridor := fun hμL hη hσ hMargin hRate hNpos hNcrit hDrift gradAt hcoco =>
+  l2_feasible_tracking_corridor := fun {_ _ _ _ _ _ _ _ _} hμL hη hσ hMargin hRate hNpos hNcrit hDrift gradAt hcoco =>
     ExponentialDegreeAndDriftWall.feasible_tracking_corridor_half_margin
       hμL hη hσ hMargin hRate hNpos hNcrit hDrift gradAt hcoco
   model_world_prefix_wall := finite_sample_discovery_model_world_wall
-  evaluative_boundary := fun Target v₀ hFail =>
+  evaluative_boundary := fun {_} Target v₀ hFail =>
     finite_sample_discovery_evaluative_boundary Target v₀ hFail
 
 end FiniteSampleNonlinearDiscovery

@@ -913,7 +913,7 @@ theorem wald_chernoff_pinsker_sample_floor {Act Obs : Type}
   exact le_trans (div_le_div_of_nonneg_right hPin hKLpos.le) hWC
 
 /-- Noisy hypercube label weight `(1/2 + δ)` when `sgn y = val`, `(1/2 - δ)` otherwise. -/
-def labelProb (y : Bool) (val δ : ℝ) : ℝ :=
+noncomputable def labelProb (y : Bool) (val δ : ℝ) : ℝ :=
   if sgn y = val then (1 / 2 : ℝ) + δ else (1 / 2 : ℝ) - δ
 
 /-- Joint distribution over `(Fin d → Bool) × Bool` for uniform hypercube features and noisy
@@ -999,10 +999,16 @@ theorem hypercube_pair_tvDist {d : ℕ} (hd : 1 ≤ d)
     have hDiff : ∀ y : Bool,
         |P.w (x, y) - Q.w (x, y)| = (2 * δ) / (2 : ℝ) ^ d := by
       intro y
+      have hSgnT : sgn true = 1 := rfl
+      have hSgnF : sgn false = -1 := rfl
       simp only [P, Q, hypercubeLabelDist, labelProb, hNeg]
       rcases chi_values Finset.univ x with hc | hc <;> cases y <;>
-        simp [sgn, hc, h1ne, hm1ne] <;>
-        first | exact hAbsPos | exact hAbsNeg
+        simp only [hSgnT, hSgnF, hc, neg_neg, ↓reduceIte] <;>
+        first
+        | (rw [if_neg h1ne]; exact hAbsPos)
+        | (rw [if_neg hm1ne]; exact hAbsNeg)
+        | (rw [if_neg h1ne]; exact hAbsNeg)
+        | (rw [if_neg hm1ne]; exact hAbsPos)
     rw [hDiff true, hDiff false]
     ring
   have hNe : x₀ ≠ toggle i₀ x₀ := (toggle_ne_self i₀ x₀).symm
@@ -1069,9 +1075,11 @@ theorem hypercube_pair_klDiv {d : ℕ} (hd : 1 ≤ d)
       ring
     have hSub1 : 1 - (1 / 2 + δ) = 1 / 2 - δ := by ring
     have hSub2 : 1 - (1 / 2 - δ) = 1 / 2 + δ := by ring
+    have hSgnT : sgn true = 1 := rfl
+    have hSgnF : sgn false = -1 := rfl
     simp only [P, Q, hypercubeLabelDist, labelProb, hNeg]
     rcases chi_values Finset.univ x with hc | hc <;>
-      simp [sgn, hc, h1ne, hm1ne, hLog1, hLog2, hSub1, hSub2] <;>
+      simp only [hSgnT, hSgnF, hc, h1ne, hm1ne, neg_neg, ↓reduceIte, hLog1, hLog2, hSub1, hSub2] <;>
       ring
   have hNe : x₀ ≠ toggle i₀ x₀ := (toggle_ne_self i₀ x₀).symm
   rw [sum_two_point_support x₀ (toggle i₀ x₀) hNe _ hPair]
@@ -1146,7 +1154,7 @@ theorem degree_d_hypercube_lecam_sample_floor {d : ℕ} (hd : 1 ≤ d)
     HypercubeLeCamFloorWitness d obs δ ε := by
   obtain ⟨x₀, i₀, hx₀, hTog⟩ := missing_pair_of_card_lt_half hd obs hCard
   have hFlip := undersampled_parity_consistent_sign_flip obs x₀ i₀ hx₀ hTog
-  let P := hypercubeLabelDist (chi Finset.univ) (chi_values Finset.univ) hδ0.le hδ1.le
+  let P := hypercubeLabelDist (chi (d := d) Finset.univ) (chi_values (d := d) Finset.univ) hδ0.le hδ1.le
   let Q := hypercubeLabelDist (flippedParity x₀ i₀) hFlip.bipolar_valued hδ0.le hδ1.le
   have hTV := hypercube_pair_tvDist hd obs x₀ i₀ hx₀ hTog hδ0.le hδ1.le
   have hKL := hypercube_pair_klDiv hd obs x₀ i₀ hx₀ hTog hδ0.le hδ1
@@ -1372,6 +1380,7 @@ theorem feasible_tracking_corridor_half_margin {d : ℕ}
     div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη) hσ) hMargin.le
   have hSqrtCrit : 4 * η * σ_est / gapMargin ≤ Real.sqrt (N : ℝ) := by
     have h1 := Real.sqrt_le_sqrt hNcrit
+    unfold nCrit at h1
     rwa [Real.sqrt_sq hRatioNN] at h1
   have hNoiseBound : η * (σ_est / Real.sqrt (N : ℝ)) ≤ gapMargin / 4 := by
     have hMul : 4 * η * σ_est ≤ Real.sqrt (N : ℝ) * gapMargin :=
@@ -1545,7 +1554,7 @@ structure FourWayFeasibleCone (cfg : FourWayConfig) : Prop where
   reserve_sustainable : cfg.probeDraw ≤ (cfg.inflow - cfg.maintDraw) * (cfg.k : ℝ)
 
 /-- Concrete inhabited configuration inside the feasible four-way cone. -/
-def feasible_cfg : FourWayConfig where
+noncomputable def feasible_cfg : FourWayConfig where
   N := 16
   d := 3
   k := 4
@@ -1598,7 +1607,7 @@ theorem feasible_four_way_cone_witness : FeasibleConeWitness feasible_cfg := by
   · exact cycleReserve_sustainable hCone.reserve_above_floor hCone.reserve_sustainable t
 
 /-- Sample-starvation configuration (`N = 5 < 2 ^ (4 - 1) = 8` and `N < nCrit = 16`). -/
-def sample_starvation_cfg : FourWayConfig where
+noncomputable def sample_starvation_cfg : FourWayConfig where
   N := 5
   d := 4
   k := 4
@@ -1639,7 +1648,7 @@ theorem sample_starvation_wall_witness : SampleStarvationWitness sample_starvati
       (by norm_num) (by norm_num) (by norm_num)
 
 /-- Degree-explosion configuration (`d = 6` pushes `2 ^ (6 - 1) = 32 > N = 16` and `L²` floor `64`). -/
-def degree_explosion_cfg : FourWayConfig where
+noncomputable def degree_explosion_cfg : FourWayConfig where
   N := 16
   d := 6
   k := 4
@@ -1689,7 +1698,7 @@ theorem degree_explosion_wall_witness : DegreeExplosionWitness degree_explosion_
     linarith
 
 /-- Drift-speed overflow configuration (`v = 2 / 5`, `k = 4`, `gapMargin = 1`, `v * k = 8 / 5 > 1`). -/
-def drift_overflow_cfg : FourWayConfig where
+noncomputable def drift_overflow_cfg : FourWayConfig where
   N := 16
   d := 3
   k := 4
@@ -1724,7 +1733,7 @@ theorem drift_speed_overflow_wall_witness : DriftOverflowWitness drift_overflow_
       (by norm_num [drift_overflow_cfg])
 
 /-- Reserve-squeeze configuration (`(2 - 1) * 1 = 1 < (1 / 2) * 3 = 3 / 2`): no cadence `k` works. -/
-def reserve_squeeze_cfg : FourWayConfig where
+noncomputable def reserve_squeeze_cfg : FourWayConfig where
   N := 16
   d := 3
   k := 2
@@ -1791,11 +1800,11 @@ wall vs. feasible `Becoming.Viability.Kernel` tracking corridor, the reserve-vs-
 squeeze boundary, and all five inhabited configuration witnesses. -/
 theorem four_way_sample_degree_drift_reserve_wall : FourWayBoundaryMasterWitness where
   general_pinsker_tv_kl := fun P Q hAC => two_mul_tvDist_le_sqrt_two_kl P Q hAC
-  general_hypercube_lecam_floor := fun hd obs hCard hδ0 hδ1 hε =>
+  general_hypercube_lecam_floor := fun {_} hd obs hCard {_ _} hδ0 hδ1 hε =>
     degree_d_hypercube_lecam_sample_floor hd obs hCard hδ0 hδ1 hε
-  general_drift_outrun := fun hv hMargin hOutrun =>
+  general_drift_outrun := fun {_ _ _} hv hMargin hOutrun =>
     drift_velocity_cadence_outruns_gap_margin hv hMargin hOutrun
-  general_reserve_squeeze := fun hv hMargin hNet hSqueeze =>
+  general_reserve_squeeze := fun {_ _ _ _ _ _ _} hv hMargin hNet hSqueeze =>
     probe_draw_vs_drift_squeeze_boundary hv hMargin hNet hSqueeze
   feasible_cone_inhabited := feasible_four_way_cone_witness
   sample_starvation_inhabited := sample_starvation_wall_witness

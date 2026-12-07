@@ -93,8 +93,7 @@ theorem matVec_smul_vec {d : ℕ} (M : Fin d → Fin d → ℝ) (c : ℝ) (x : F
 theorem quadForm_symm {d : ℕ} {M : Fin d → Fin d → ℝ} (hSym : IsSymmetricMat M)
     (x y : Fin d → ℝ) :
     quadForm M x y = quadForm M y x := by
-  unfold quadForm eucDot matVec matRow
-  simp only [Finset.mul_sum]
+  simp only [quadForm, eucDot, matVec, matRow, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
   rw [hSym i j]
@@ -122,7 +121,7 @@ theorem quadForm_smul_right {d : ℕ} (M : Fin d → Fin d → ℝ) (c : ℝ) (x
 
 theorem quadForm_matAdd {d : ℕ} (A B : Fin d → Fin d → ℝ) (x y : Fin d → ℝ) :
     quadForm (matAdd A B) x y = quadForm A x y + quadForm B x y := by
-  unfold quadForm matAdd eucDot matVec matRow
+  simp only [quadForm, matAdd, eucDot, matVec, matRow]
   have hTerm : ∀ i : Fin d,
       x i * ∑ j : Fin d, (A i j + B i j) * y j =
         x i * (∑ j : Fin d, A i j * y j) + x i * (∑ j : Fin d, B i j * y j) := fun i => by
@@ -282,7 +281,6 @@ theorem top_eigenvector_alignment_preserved {d : ℕ} {M E : Fin d → Fin d →
   have hDecomp : w = wSig + wPerp := by
     funext i
     simp [wPerp]
-    ring
   have hDotPerp : eucDot uTop wPerp = 0 := by
     unfold wPerp wSig
     rw [eucDot_sub_right, eucDot_smul_right]
@@ -414,7 +412,8 @@ theorem avg_uncorrelated_frobSqNorm_decay {N d : ℕ} {Ω : Type*} [Fintype Ω]
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
-    simp only [hEntry, ← Finset.mul_sum]
+    simp only [hEntry]
+    rw [Finset.sum_congr rfl fun a _ => by rw [← Finset.mul_sum], ← Finset.mul_sum]
     congr 1
     have hSwapAB : ∀ a : Fin d,
         (∑ b : Fin d, ∑ i : Fin N, ∑ j : Fin N, sampleErr i ω a b * sampleErr j ω a b) =
@@ -422,7 +421,7 @@ theorem avg_uncorrelated_frobSqNorm_decay {N d : ℕ} {Ω : Type*} [Fintype Ω]
       intro a
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
-    simp only [hSwapAB]
+    rw [Finset.sum_congr rfl fun a _ => hSwapAB a]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_comm
   have hExpectEq :
@@ -439,7 +438,8 @@ theorem avg_uncorrelated_frobSqNorm_decay {N d : ℕ} {Ω : Type*} [Fintype Ω]
       congr 1
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
-    simp only [hPull, ← Finset.mul_sum]
+    simp only [hPull]
+    rw [← Finset.mul_sum]
     congr 1
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -451,9 +451,12 @@ theorem avg_uncorrelated_frobSqNorm_decay {N d : ℕ} {Ω : Type*} [Fintype Ω]
       intro i
       rw [Finset.sum_eq_single i (fun j _ hj => hUncorr i j hj.symm)
         (fun hi => absurd (Finset.mem_univ i) hi)]
-      have hSame : pairExp i i = expectVal μ (fun ω => frobSqNorm (sampleErr i ω)) := by
-        unfold pairExp expectVal frobSqNorm matRow eucSqNorm eucDot
+      have hSame :
+          (expectVal μ fun ω => ∑ a : Fin d, ∑ b : Fin d, sampleErr i ω a b * sampleErr i ω a b) =
+            expectVal μ (fun ω => frobSqNorm (sampleErr i ω)) := by
+        unfold expectVal frobSqNorm matRow eucSqNorm eucDot
         rfl
+      change (expectVal μ fun ω => ∑ a : Fin d, ∑ b : Fin d, sampleErr i ω a b * sampleErr i ω a b) ≤ sigmaSq
       rw [hSame]
       exact hVar i
     calc
@@ -592,7 +595,7 @@ def popDiagOp2 : Fin 2 → Fin 2 → ℝ :=
   fun i j => if i.1 = 0 ∧ j.1 = 0 then 1 else 0
 
 /-- Subthreshold finite-sample perturbation `diag(-3/5, 4/5)` with exact unit Frobenius norm `1`. -/
-def noisePerturbOp2 : Fin 2 → Fin 2 → ℝ :=
+noncomputable def noisePerturbOp2 : Fin 2 → Fin 2 → ℝ :=
   fun i j =>
     if i.1 = 0 ∧ j.1 = 0 then -(3 / 5 : ℝ)
     else if i.1 = 1 ∧ j.1 = 1 then (4 / 5 : ℝ)
@@ -613,7 +616,7 @@ noncomputable def subthresholdTwoPointLaw : ObservationalFidelity.FinDist Bool w
     norm_num
 
 /-- Signed realization of `noisePerturbOp2` under `subthresholdTwoPointLaw`. -/
-def subthresholdSampleNoise (b : Bool) : Fin 2 → Fin 2 → ℝ :=
+noncomputable def subthresholdSampleNoise (b : Bool) : Fin 2 → Fin 2 → ℝ :=
   if b then noisePerturbOp2 else fun i j => -noisePerturbOp2 i j
 
 /-- Named Prop-witness certifying subthreshold sample count (`N = 1 < N_crit = 16`),
@@ -645,7 +648,7 @@ theorem subthreshold_sample_noise_inverts_top_eigendirection :
     intro i j
     fin_cases i <;> fin_cases j <;> simp [popDiagOp2]
   have hPop0 : rayleighForm popDiagOp2 basis2_0 = 1 := by
-    simp [rayleighForm, quadForm, eucDot, matVec, matRow, popDiagOp2, basis2_0, Fin.sum_univ_two]
+    simp [rayleighForm, quadForm, eucDot, matVec, matRow, popDiagOp2, basis2_0]
   have hPop1 : rayleighForm popDiagOp2 basis2_1 = 0 := by
     simp [rayleighForm, quadForm, eucDot, matVec, matRow, popDiagOp2, basis2_1, Fin.sum_univ_two]
   have hNCrit : (1 : ℝ) < nCrit 1 1 (1 / 4) := by
@@ -683,12 +686,11 @@ theorem subthreshold_sample_noise_inverts_top_eigendirection :
     norm_num
   have hEmp0 : rayleighForm (matAdd popDiagOp2 noisePerturbOp2) basis2_0 = (2 / 5 : ℝ) := by
     simp [rayleighForm, quadForm, eucDot, matVec, matRow, matAdd, popDiagOp2, noisePerturbOp2,
-      basis2_0, Fin.sum_univ_two]
+      basis2_0]
     norm_num
   have hEmp1 : rayleighForm (matAdd popDiagOp2 noisePerturbOp2) basis2_1 = (4 / 5 : ℝ) := by
     simp [rayleighForm, quadForm, eucDot, matVec, matRow, matAdd, popDiagOp2, noisePerturbOp2,
       basis2_1, Fin.sum_univ_two]
-    norm_num
   have hInverted :
       rayleighForm (matAdd popDiagOp2 noisePerturbOp2) basis2_0 <
         rayleighForm (matAdd popDiagOp2 noisePerturbOp2) basis2_1 := by
@@ -699,8 +701,7 @@ theorem subthreshold_sample_noise_inverts_top_eigendirection :
     funext i
     fin_cases i <;>
       simp [matVec, matRow, eucDot, matAdd, popDiagOp2, noisePerturbOp2, basis2_1,
-        Fin.sum_univ_two] <;>
-      norm_num
+        Fin.sum_univ_two]
   have hOrth01 : eucDot basis2_0 basis2_1 = 0 := by
     simp [eucDot, basis2_0, basis2_1, Fin.sum_univ_two]
   exact ⟨hPopSym, ⟨hPop0, hPop1⟩, hNCrit, hNoiseNorm, hBreach, hFailProb, hInverted,
