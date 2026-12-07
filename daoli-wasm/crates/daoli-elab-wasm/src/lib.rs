@@ -27,7 +27,7 @@ mod wasm_alloc {
     use core::cell::UnsafeCell;
     use core::ptr::null_mut;
 
-    const MAX_HEAP_BYTES: usize = 32 * 1024 * 1024;
+    const MAX_HEAP_BYTES: usize = 128 * 1024 * 1024;
     const PAGE_SIZE: usize = 65_536;
     const CLASSES: usize = MAX_HEAP_BYTES.trailing_zeros() as usize;
 

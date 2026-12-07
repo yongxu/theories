@@ -161,6 +161,7 @@ fn expr_uses_m53(e: &SExpr) -> bool {
         | SExpr::Iff(a, b)
         | SExpr::Asc(a, b) => expr_uses_m53(a) || expr_uses_m53(b),
         SExpr::Let { val, body, .. } => expr_uses_m53(val) || expr_uses_m53(body),
+        SExpr::AnonCtor(items) => items.iter().any(expr_uses_m53),
         SExpr::UnifyCheck { body, .. } => expr_uses_m53(body),
         _ => false,
     }

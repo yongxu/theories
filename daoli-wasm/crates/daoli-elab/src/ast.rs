@@ -121,6 +121,7 @@ pub enum SExpr {
     },
     NatLit(u32),
     Hole(Option<String>),
+    AnonCtor(Vec<SExpr>),
     Pi {
         binder: Box<SBinder>,
         latent_eff: Option<SEff>,
@@ -205,9 +206,10 @@ pub enum SDecl {
         fields: Vec<SBinder>,
         is_class: bool,
     },
-    /// `域 主 客。` / `域 (α 为 型) (r 为 α 即 α 即 命) 曰 { ... }` — contextual domain parameters
+    /// `域 主 客。` / `域.{u, v} (α 为 Type u) (r 为 α 即 α 即 命) 曰 { ... }` — contextual domain parameters
     /// (open or scoped block) auto-prepended to declarations that mention them.
     Domain {
+        level_params: Vec<String>,
         binders: Vec<SBinder>,
         body: Option<Vec<SDecl>>,
     },
