@@ -26,7 +26,7 @@
     (函 (hp 为 P) => Dec.isTrue Q (并之归 (P 即 Q) (Q 即 P) (函 (_ 为 并 (P 即 Q) (Q 即 P)) => P 即 Q) (函 (a 为 P 即 Q) (_ 为 Q 即 P) => a) h hp))
     d。
 
-律 exfalso (P 为 命) (h 为 悖) 为 P 证
+律 exfalso_thm (P 为 命) (h 为 悖) 为 P 证
   确 (悖之归 (函 (_ 为 悖) => P) h)。
 律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
   确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
@@ -73,7 +73,7 @@
 律 remove_mem.{u} (X 为 Type u) (l 为 List.{u} X) (x 为 X) (hmem 为 Mem.{u} X x l) 为
     Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X l) (凡 (y 为 X)，Mem.{u} X y l 即 择 (y 同于 x) (Mem.{u} X y l'))) 证
   确 (List.rec.{u, 0} X (函 (xs 为 List.{u} X) => Mem.{u} X x xs 即 Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X xs) (凡 (y 为 X)，Mem.{u} X y xs 即 择 (y 同于 x) (Mem.{u} X y l'))))
-    (函 hm => exfalso (Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X (List.nil.{u} X)) (凡 (y 为 X)，Mem.{u} X y (List.nil.{u} X) 即 择 (y 同于 x) (Mem.{u} X y l')))) (mem_nil_absurd.{u} X x hm))
+    (函 hm => exfalso_thm (Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X (List.nil.{u} X)) (凡 (y 为 X)，Mem.{u} X y (List.nil.{u} X) 即 择 (y 同于 x) (Mem.{u} X y l')))) (mem_nil_absurd.{u} X x hm))
     (函 (a 为 X) (t 为 List.{u} X) (ih 为 Mem.{u} X x t 即 Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X t) (凡 (y 为 X)，Mem.{u} X y t 即 择 (y 同于 x) (Mem.{u} X y l')))) (hm 为 Mem.{u} X x (List.cons.{u} X a t)) =>
       择之归 (x 同于 a) (Mem.{u} X x t)
         (函 (_ 为 择 (x 同于 a) (Mem.{u} X x t)) => Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y l'))))
@@ -102,7 +102,7 @@
 律 gather_listed.{u} (A 为 Type u) (D 为 由 A 至 命) (G 为 命) (members 为 List.{u} A) (each 为 凡 (a 为 A)，Mem.{u} A a members 即 (D a 即 G) 即 G) (finish 为 (凡 (a 为 A)，Mem.{u} A a members 即 D a) 即 G) 为
     G 证
   确 (List.rec.{u, 0} A (函 (xs 为 List.{u} A) => (凡 (a 为 A)，Mem.{u} A a xs 即 (D a 即 G) 即 G) 即 ((凡 (a 为 A)，Mem.{u} A a xs 即 D a) 即 G) 即 G)
-    (函 _ fin => fin (函 a hm => exfalso (D a) (mem_nil_absurd.{u} A a hm)))
+    (函 _ fin => fin (函 a hm => exfalso_thm (D a) (mem_nil_absurd.{u} A a hm)))
     (函 (a 为 A) (rest 为 List.{u} A) (ih 为 (凡 (b 为 A)，Mem.{u} A b rest 即 (D b 即 G) 即 G) 即 ((凡 (b 为 A)，Mem.{u} A b rest 即 D b) 即 G) 即 G) => 函 eac fin =>
       eac a (Mem.head.{u} A a rest) (函 head =>
         ih (函 b mem => eac b (Mem.tail.{u} A b a rest mem)) (函 tail =>
@@ -161,7 +161,7 @@
     iter.{u} S Φ V0 (继 n) y 证
   确 (数之归 (函 (k 为 数) => 凡 (l 为 List.{u} S)，length.{u} S l 同于 k 即 (凡 (z 为 S)，V0 z 即 择 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 k) z)) 即 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 iter.{u} S Φ V0 (继 k) w)
     (函 l l0 cov w kp => 择之归 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 零) w) (函 (_ 为 择 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 零) w)) => iter.{u} S Φ V0 (继 零) w)
-      (函 mem => exfalso _ (mem_length_zero_absurd.{u} S l l0 w mem))
+      (函 mem => exfalso_thm _ (mem_length_zero_absurd.{u} S l l0 w mem))
       (函 ok => ok)
       (cov w kp))
     (函 (k 为 数) (ih 为 凡 (l 为 List.{u} S)，length.{u} S l 同于 k 即 (凡 (z 为 S)，V0 z 即 择 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 k) z)) 即 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 iter.{u} S Φ V0 (继 k) w) => 函 l lSk cov w kp =>

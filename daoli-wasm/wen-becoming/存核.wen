@@ -28,7 +28,7 @@
   nil (s 为 S) 为 Trace.{u, v} S A P s (List.nil.{v} A) s、
   cons (s 为 S) (m 为 S) (t 为 S) (a 为 A) (as 为 List.{v} A) (hs 为 @Process.step.{u, v} S A P s a m) (ht 为 Trace.{u, v} S A P m as t) 为 Trace.{u, v} S A P s (List.cons.{v} A a as) t。
 
-律 exfalso (P 为 命) (h 为 悖) 为 P 证
+律 exfalso_thm (P 为 命) (h 为 悖) 为 P 证
   确 (悖之归 (函 (_ 为 悖) => P) h)。
 律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
   确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
@@ -185,7 +185,7 @@
     (函 (u0 为 S) =>
       @并证 (凡 (a 为 A)，Mem.{v} A a (List.nil.{v} A) 即 adm a) (u0 同于 u0)
         (函 (a 为 A) (hMem 为 Mem.{v} A a (List.nil.{v} A)) =>
-          exfalso (adm a) (Mem.rec.{v} A a (函 (xs' 为 List.{v} A) (_ 为 Mem.{v} A a xs') => isCons.{v} A xs') (函 (tl 为 List.{v} A) => 固然) (函 (hd 为 A) (tl 为 List.{v} A) (_ 为 Mem.{v} A a tl) (_ 为 isCons.{v} A tl) => 固然) (List.nil.{v} A) hMem))
+          exfalso_thm (adm a) (Mem.rec.{v} A a (函 (xs' 为 List.{v} A) (_ 为 Mem.{v} A a xs') => isCons.{v} A xs') (函 (tl 为 List.{v} A) => 固然) (函 (hd 为 A) (tl 为 List.{v} A) (_ 为 Mem.{v} A a tl) (_ 为 isCons.{v} A tl) => 固然) (List.nil.{v} A) hMem))
         (@自同.{succ u} S u0))
     (函 (u0 为 S) (m0 为 S) (v0 为 S) (a0 为 A) (xs0 为 List.{v} A) (hSt 为 @Process.step.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 a0 m0) (_ 为 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) m0 xs0 v0) (ih 为 并 (凡 (b 为 A)，Mem.{v} A b xs0 即 adm b) (foldl.{u, v} S A f m0 xs0 同于 v0)) =>
       @并证 (凡 (b 为 A)，Mem.{v} A b (List.cons.{v} A a0 xs0) 即 adm b) (foldl.{u, v} S A f (f u0 a0) xs0 同于 v0)
@@ -375,7 +375,7 @@
       @Trace.rec.{u, v} S A P
         (函 (u0 为 S) (ys0 为 List.{v} A) (v0 为 S) (_ 为 Trace.{u, v} S A P u0 ys0 v0) =>
           (ys0 同于 List.cons.{v} A a (append.{v} A xs as2)) 即 (v0 同于 t) 即 Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P u0 (List.cons.{v} A a xs) m) (Trace.{u, v} S A P m as2 t)))
-        (函 (u0 为 S) => 函 hNil _ => exfalso _ (eq_subst.{v} (List.{v} A) (isCons.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) (List.nil.{v} A) (eq_symm.{v} (List.{v} A) (List.nil.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) hNil) 固然))
+        (函 (u0 为 S) => 函 hNil _ => exfalso_thm _ (eq_subst.{v} (List.{v} A) (isCons.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) (List.nil.{v} A) (eq_symm.{v} (List.{v} A) (List.nil.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) hNil) 固然))
         (函 (u0 为 S) (m0 为 S) (v0 为 S) (a0 为 A) (ys0 为 List.{v} A) (hSt 为 @Process.step.{u, v} S A P u0 a0 m0) (hRest 为 Trace.{u, v} S A P m0 ys0 v0) (_ 为 _) => 函 hEq hV =>
           令 hA := eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => a0 同于 listHead.{v} A a l) (List.cons.{v} A a0 ys0) (List.cons.{v} A a (append.{v} A xs as2)) hEq (@自同.{succ v} A a0)、
           令 hTl := eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => ys0 同于 listTail.{v} A l) (List.cons.{v} A a0 ys0) (List.cons.{v} A a (append.{v} A xs as2)) hEq (@自同.{succ v} (List.{v} A) ys0)、

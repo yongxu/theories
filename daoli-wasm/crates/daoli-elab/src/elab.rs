@@ -2309,6 +2309,9 @@ impl<'a> ElabContext<'a> {
         let Some(meta) = self.state.decl_metas.get(&cid).cloned() else {
             return Ok(None);
         };
+        if !meta.binder_kinds.iter().any(|k| *k == BinderKind::Implicit) {
+            return Ok(None);
+        }
         let (mut cur_term, mut cur_ty, mut cur_eff) =
             self.instantiate_const_raw(cid, levels, effs)?;
         let mut bi = 0usize;
@@ -2895,6 +2898,7 @@ pub fn elaborate_module_ext(
     let last_decl = expanded.last().cloned();
 
     for decl in &expanded {
+        state.budget = KernelBudget::default();
         match decl {
             SDecl::Domain { .. } | SDecl::EndDomain => {}
             SDecl::Import { module: mname, .. } => {

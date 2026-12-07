@@ -8,7 +8,7 @@
 定 sumElim.{u, v, w} (α 为 Type u) (β 为 Type v) (γ 为 Sort w) (f 为 由 α 至 γ) (g 为 由 β 至 γ) (x 为 Sum.{u, v} α β) 为 γ 曰
   Sum.rec.{u, v, w} α β (函 (_ 为 Sum.{u, v} α β) => γ) f g x。
 
-律 exfalso (P 为 命) (h 为 悖) 为 P 证
+律 exfalso_thm (P 为 命) (h 为 悖) 为 P 证
   确 (悖之归 (函 (_ 为 悖) => P) h)。
 律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
   确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
@@ -121,7 +121,7 @@
     (函 _ _ => @自同.{1} 数 _)
     (函 (x 为 数) (ih 为 凡 (y 为 数)，Le x y 即 加 x (sub y x) 同于 y) (y 为 数) (hxy 为 Le (继 x) y) =>
       数之归 (函 (z 为 数) => Le (继 x) z 即 加 (继 x) (sub z (继 x)) 同于 z)
-        (函 h0 => exfalso _ (not_succ_le_zero x h0))
+        (函 h0 => exfalso_thm _ (not_succ_le_zero x h0))
         (函 (z 为 数) (_ 为 Le (继 x) z 即 加 (继 x) (sub z (继 x)) 同于 z) (hxz 为 Le (继 x) (继 z)) =>
           eq_subst.{0} 数 (函 (w 为 数) => 继 (加 x w) 同于 继 z)
             (sub z x) (pred (sub (继 z) x))
@@ -320,7 +320,7 @@
     Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k)) 证
   确 (择之归 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 N) (加 c (继 N))) (函 (_ 为 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 N) (加 c (继 N)))) => Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k)))
     (函 hFound => hFound)
-    (函 hG => exfalso _ (not_succ_le_self N (le_trans (继 N) (加 c (继 N)) N (le_add_left (继 N) c) (hBound (继 N) (加 c (继 N)) hG))))
+    (函 hG => exfalso_thm _ (not_succ_le_self N (le_trans (继 N) (加 c (继 N)) N (le_add_left (继 N) c) (hBound (继 N) (加 c (继 N)) hG))))
     (witnessed_rank_steady_or_grown G Steady N hBound hStep c hStart (继 N)))。
 
 // 律 22: monotone_chain_stabilizes_within
