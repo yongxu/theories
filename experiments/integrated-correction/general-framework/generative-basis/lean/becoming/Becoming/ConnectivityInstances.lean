@@ -66,9 +66,9 @@ theorem mass_records {n : Nat} {l : List (List Bool)} (listed : TypicalRuns.Reco
 /-- Any listing of `n`-step runs of free branching gives the same share as `Typicality.courses n`. -/
 theorem share_records {n : Nat} {l : List (List Bool)} (listed : TypicalRuns.Records n l)
     (w : List Bool → Nat) (e : List Bool → Bool) :
-    ConditionalWeights.share l w e = ConditionalWeights.share (Typicality.courses n) w e :=
-  congr (congrArg ConditionalWeights.Share.mk (mass_records listed w e))
-    (mass_records listed w (fun _ => true))
+    ConditionalWeights.share l w e = ConditionalWeights.share (Typicality.courses n) w e := by
+  dsimp [ConditionalWeights.share]
+  rw [mass_records listed w e, mass_records listed w (fun _ => true)]
 
 /-- A generational family realized as a base `Flow`: present members, amount taken, offspring given. -/
 def generationsFlow {α C : Type} (G : SelectionTerm.Generations α) : Flow α C :=
@@ -516,10 +516,10 @@ theorem drift_replacement_fixation_bounds (M a b k i : Nat)
 /-- Expected sampled count across `TypicalRuns.Records` of a `generationsFlow`. -/
 theorem drift_generations_expected_sampled {α : Type} (G : SelectionTerm.Generations α)
     {t q n : Nat} {l : List (List Bool)} (listed : TypicalRuns.Records n l)
-    (split : (generationsFlow (C := Unit) G).present (t + 1) |>.length = G.sum (t + 1) + q) :
-    (generationsFlow (C := Unit) G).present (t + 1) |>.length *
+    (split : ((generationsFlow (C := Unit) G).present (t + 1)).length = G.sum (t + 1) + q) :
+    ((generationsFlow (C := Unit) G).present (t + 1)).length *
         total l (fun w => Typicality.weight (G.sum (t + 1)) q w * Typicality.ones w) =
-      n * G.sum (t + 1) * ((generationsFlow (C := Unit) G).present (t + 1) |>.length) ^ n := by
+      n * G.sum (t + 1) * (((generationsFlow (C := Unit) G).present (t + 1)).length) ^ n := by
   rw [TypicalRuns.total_listing listed (TypicalRuns.courses_records n)]
   exact Drift.Generations.expected_sampled G split n
 
@@ -564,7 +564,8 @@ theorem shareMixing_forgets_iff (u v : RuleCapture.CarrierCounts) :
    fun h N =>
       match (ShareMixing.forgets_iff u v).mpr h N with
       | ⟨T, hT⟩ => ⟨T, fun rx ry g hg g' hg' => by
-          rw [Branching.law_run_state rx T, Branching.law_run_state ry T]
+          rw [Branching.law_run_state rx T, Branching.law_run_state ry T] at hg' ⊢
+          dsimp only [ShareMixing.course] at hT
           exact hT (rx.state 0) (ry.state 0) g hg g' hg'⟩⟩
 
 /-! ## Typicality-Run Counting Bridges (`TypicalRuns.Records`) -/
@@ -799,7 +800,7 @@ theorem cascadeError_heard_below_one (p q m : Nat) (hq : 0 < q) (h : q < p)
   exact CascadeError.heard_below_one p q m hq h
 
 /-- Constant scripted hearing reads only acts from member 2, instantiated along a `Run`. -/
-theorem cascadeError_scripted_fixed_member {W : Type u} (r : Run (everyStep W Unit)) :
+theorem cascadeError_scripted_fixed_member {W : Type} (r : Run (everyStep W Unit)) :
     (CascadeError.hearing (fun _ _ => true)).ReadsOnlyActsAlong 2 (r.state 0) :=
   CascadeError.scripted_fixed_member (r.state 0)
 
@@ -875,7 +876,8 @@ theorem pooledDraws_pooled_ahead (p q u d m : Nat) (pp : 0 < p) (qp : 0 < q) (up
           (m + 1 + 1) ^ T * SurvivingDraws.drawWeight (PooledDraws.lone u d) c)) ≤
       (C + r_bound.state 0 - r_bound.state 0) * ((p + q) ^ (m + 1 + 1)) ^ T :=
   match PooledDraws.pooled_ahead p q u d m pp qp up dp ne with
-  | ⟨C, hC⟩ => ⟨C, fun T => by rw [Nat.add_sub_cancel]; exact hC T⟩
+  | ⟨C, hC⟩ => ⟨C, fun T =>
+      (Becoming.Naturals.add_sub_cancel C (r_bound.state 0)).symm ▸ hC T⟩
 
 /-! ## Search, Internal Models, Pair Forgiveness, Reading Loops, and Shared Codes -/
 
@@ -888,13 +890,13 @@ theorem noFreeSearch_same_performance {K : Type} [DecidableEq K] (ks : List K)
     (hstep : ∀ f h, (stepRun f h).state m = NoFreeSearch.run f h m) :
     total (FreeMass.labelTables ks) (fun h => perf (((stepRun next h).state m).map Prod.snd)) =
       total (FreeMass.labelTables ks) (fun h => perf (((stepRun next' h).state m).map Prod.snd)) :=
-  have e₁ : (fun h => perf (((stepRun next h).state m).map Prod.snd)) =
-      (fun h => perf ((NoFreeSearch.run next h m).map Prod.snd)) :=
-    funext fun h => congrArg perf (congrArg (List.map Prod.snd) (hstep next h))
-  have e₂ : (fun h => perf (((stepRun next' h).state m).map Prod.snd)) =
-      (fun h => perf ((NoFreeSearch.run next' h m).map Prod.snd)) :=
-    funext fun h => congrArg perf (congrArg (List.map Prod.snd) (hstep next' h))
-  e₁ ▸ e₂ ▸ NoFreeSearch.same_performance ks next next' fresh fresh' le perf
+  (Becoming.total_congr
+    (fun h => congrArg perf (congrArg (List.map Prod.snd) (hstep next h)))
+    (FreeMass.labelTables ks)).trans
+    ((NoFreeSearch.same_performance ks next next' fresh fresh' le perf).trans
+      (Becoming.total_congr
+        (fun h => (congrArg perf (congrArg (List.map Prod.snd) (hstep next' h))).symm)
+        (FreeMass.labelTables ks)))
 
 /-- Held regulators agreeing at step 1 agree at all later steps of their `Law.run b.step` courses. -/
 theorem internalModel_held_blind {I S A E : Type} (b : Blanket.Blanketed I S A E)
@@ -950,7 +952,7 @@ theorem readingLoop_closed_of_keptBy {W M A O : Type}
     (P : Generative.Process (W × M) Unit)
     (hP : ∀ x y, P.step x () y ↔ ReadingLoop.joint world sense update act x y) :
     ClosedUnder (fun x y => ∃ a, P.step x a y) (ReadingLoop.Sound B) :=
-  fun _ _ ⟨_, hxy⟩ hsound => ReadingLoop.closed_of_keptBy kept act ((hP _ _).mp hxy) hsound
+  fun _ _ hsound ⟨_, hxy⟩ => ReadingLoop.closed_of_keptBy kept act _ _ hsound ((hP _ _).mp hxy)
 
 /-- Two blanketed `Law.run` courses connected by a step-preserving relation sense and act alike forever. -/
 theorem readingLoop_observed_alike {I₁ I₂ S A E : Type}
@@ -970,10 +972,10 @@ theorem readingLoop_fitting_closed {H S A E : Type} [DecidableEq S]
     (faithful : ∀ s a e, Q e → L.answer s a e = L.predict h s a) :
     ClosedUnder (fun x y => (Law.process L.law.step).step x () y)
       (fun x => L.Fitting h x ∧ Q x.external) :=
-  ReadingLoop.Loop.fitting_closed L stays faithful
+  fun _ _ within stepped => ReadingLoop.Loop.fitting_closed L stays faithful _ _ within stepped.symm
 
 /-- Coining a fresh symbol under broadcast updates reaches distinct meanings along a broadcast `Run`. -/
-theorem sharedCodes_coined_returns {I : Type u} {M : Type v} {F : Type w}
+theorem sharedCodes_coined_returns {I M F : Type}
     [DecidableEq I] [DecidableEq M] {all : List I} (every : ∀ i, i ∈ all)
     {c : M → F} {m m' : M} (ne : m' ≠ m) (o : I) {x : F} (fresh : x ≠ c m')
     (X : I → M → F) (j : I) (r : Run (everyStep (I → M → F) Unit))
@@ -984,7 +986,7 @@ theorem sharedCodes_coined_returns {I : Type u} {M : Type v} {F : Type w}
   exact SharedCodes.coined_returns every ne o fresh X j
 
 /-- Majority aggregation across agents picks an existing agent's code on a configuration `Run`. -/
-theorem sharedCodes_majority_held {I : Type u} {M : Type v} {F : Type w} [DecidableEq F]
+theorem sharedCodes_majority_held {I M F : Type} [DecidableEq F]
     (all : List I) (r : Run (everyStep (I → M → F) Unit)) (i : I) (m : M) :
     ∃ j, SharedCodes.majority all (r.state 0) i m = r.state 0 j m :=
   SharedCodes.majority_held all (r.state 0) i m
@@ -1000,7 +1002,7 @@ theorem treeWeb_code_count_once (n : Nat) {l : List (List Bool)}
 /-- Kept tree paths to any two vertices positively correlate along `TreeWeb` ensembles on a vertex-pair `Run`. -/
 theorem treeWeb_keptPaths_correlate (p q n : Nat)
     (r : Run (everyStep (TreeWeb.Vertex n × TreeWeb.Vertex n) Unit)) :
-    let M := Becoming.mass (TreeThreshold.confs n) (Typicality.weight p q)
+    let M := Becoming.mass (TreeThreshold.confs n) (TreeThreshold.weight p q)
     let A := fun t => TreeWeb.keptPathTo n t (r.state 0).1
     let B := fun t => TreeWeb.keptPathTo n t (r.state 0).2
     M A * M B ≤ M (fun t => A t && B t) * TreeThreshold.whole p q n ∧

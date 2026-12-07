@@ -865,6 +865,7 @@ theorem fiberSplit_refutes_closed_cert {S₁ : Type u} {S₂ : Type v}
     (cert : S₁ → Prop) (hClosed : Closed (fun x y => proj x = proj y) cert) :
     ¬ ((∀ s, P s → cert s) ∧ (∀ s, cert s → P s)) :=
   match hSplit with
-  | ⟨_, _, hEq, hx, hy⟩ => (agree_refutes_closed_cert hEq hx hy cert hClosed).2.2
+  | ⟨_, _, hEq, hx, hy⟩ =>
+    (@agree_refutes_closed_cert S₁ (fun x y => proj x = proj y) P _ _ hEq hx hy cert hClosed).2.2
 
 end Becoming.Kernel.Modal
