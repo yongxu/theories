@@ -34,15 +34,11 @@
   令 len = bytes.len(t);
   返 若(eq(len,0),t,若(lt(bytes.get(t,0),128),t,
     若(eq(len,3),
-      若(bytes.eq(t,"整"),"i64",
-      若(bytes.eq(t,"列"),"Vec",
       若(bytes.eq(t,"命"),"Prop",
-      若(bytes.eq(t,"型"),"Type",t)))),
+      若(bytes.eq(t,"型"),"Type",t)),
     若(eq(len,6),
-      若(bytes.eq(t,"小整"),"i32",
       若(bytes.eq(t,"然否"),"Bool",
-      若(bytes.eq(t,"字节"),"Bytes",
-      若(bytes.eq(t,"闭函"),"Closure",t)))),
+      若(bytes.eq(t,"字节"),"Bytes",t)),
     t))));
 }
 函 parseType(xs:Tokens,err:Bytes) -> Bytes {
@@ -118,10 +114,10 @@
 函 parseParam(xs:Tokens, err:Bytes,depth:i64) -> Params {
   令 name = parseName(xs,err);
   令 rest0 = parseTail(xs);
-  令 checkAsc = parseRequire(isAscribe(rest0),2,err);
-  令 typeTok = parseTail(rest0);
-  令 ty = parseType(typeTok,err);
-  令 rest = parseTail(typeTok);
+  令 typed = isAscribe(rest0);
+  令 typeTok = 若(typed,parseTail(rest0),NoTokens);
+  令 ty = 若(typed,parseType(typeTok,err),"");
+  令 rest = 若(typed,parseTail(typeTok),rest0);
   返 Param(name,ty,若(parseKind(rest),parseParams(parseListTail(rest,err),err,add(depth,1)),NoParams));
 }
 函 parseNames(xs:Tokens, err:Bytes,depth:i64) -> Names {

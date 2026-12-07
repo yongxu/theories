@@ -183,7 +183,7 @@
         若(or(bytes.eq(n,"零"),bytes.eq(n,"否")),{
           令 d=freshReg(f);
           返 V(d,Plain("i64"),NoOffers,inStream(ConstI(d,0,streamCode(out)),out));
-        },若(bytes.eq(n,"然"),{
+        },若(or(bytes.eq(n,"然"),bytes.eq(n,"一")),{
           令 d=freshReg(f);
           返 V(d,Plain("i64"),NoOffers,inStream(ConstI(d,1,streamCode(out)),out));
         },{
@@ -197,18 +197,23 @@
     };
   };
 }
+函 assignFits(actual:Bytes,expected:Bytes) -> i64 {
+  返 and(typeFits(actual,expected),or(eq(bytes.len(expected),0),eq(erasedType(actual),erasedType(expected))));
+}
 函 sameParams(a:Params,b:Params) -> i64 {
   返 配 a { NoParams => eq(countParams(b),0); Param(n,t,rest) => 配 b {
-    NoParams => 0; Param(k,u,more) => 若(typeFits(t,u),sameParams(rest,more),0); }; };
+    NoParams => 0; Param(k,u,more) => 若(and(typeFits(t,u),eq(erasedType(t),erasedType(u))),sameParams(rest,more),0); }; };
 }
 函 sameCall(a:Sig,b:Sig) -> i64 {
   返 配 a { Plain(t) => 1; Callable(p,r) => 配 b {
     Plain(t) => eq(bytes.len(t),0);
-    Callable(q,s) => and(typeFits(r,s),sameParams(p,q)); }; };
+    Callable(q,s) => and(and(typeFits(r,s),eq(erasedType(r),erasedType(s))),sameParams(p,q)); }; };
 }
 函 joinSig(f:Frame,a:Sig,b:Sig) -> Sig {
-  令 ok=required(f,and(typeFits(sigName(a),sigName(b)),and(sameCall(a,b),sameCall(b,a))),3);
-  返 若(bytes.len(sigName(a)),a,b);
+  令 sa=sigName(a);
+  令 sb=sigName(b);
+  令 ok=required(f,and(and(typeFits(sa,sb),eq(erasedType(sa),erasedType(sb))),and(sameCall(a,b),sameCall(b,a))),3);
+  返 若(bytes.len(sa),a,b);
 }
 函 lowerLet(f:Frame,n:Bytes,rawT:Bytes,v:Value,body:Expr,scope:Scope,prior:Stream,tail:i64) -> Value {
   返 配 v { V(r,s,e,after) => {
@@ -219,7 +224,7 @@
         Unbound => canonicalPropType(rawT);
       });
     令 valid=若(bytes.len(t),checkType(f,t),1);
-    令 ok=required(f,typeFits(t,sigName(s)),3);
+    令 ok=required(f,assignFits(sigName(s),t),3);
     令 ty=若(bytes.len(t),若(bytes.eq(t,"Closure"),s,Plain(t)),s);
     令 erased=erasedType(sigName(ty));
     令 letLeg=若(erased,ledgerAddDropped(streamLedger(after),n,e),ledgerAddKept(streamLedger(after),n));
@@ -268,6 +273,9 @@
     Builtin(i,k) => primParam(i,k); Dynamic => "";
   };
 }
+函 isDynamic(p:Expectations) -> i64 {
+  返 配 p { Signature(ps) => 0; Builtin(i,k) => 0; Dynamic => 1; };
+}
 函 arguments(f:Frame,xs:Exprs,scope:Scope,out:Stream,p:Expectations,rs:Regs,eff:OfferSet) -> Arguments {
   返 配 xs {
     NoExprs => ArgumentsAt(reverseRegs(rs,NoRegs),p,eff,out);
@@ -275,7 +283,7 @@
       令 v=lowerExpr(f,x,scope,out,0);
       令 actual=sigName(valueSig(v));
       令 expected=argumentType(f,p);
-      令 ok=required(f,typeFits(actual,expected),3);
+      令 ok=required(f,and(typeFits(actual,expected),or(isDynamic(p),eq(erasedType(actual),erasedType(expected)))),3);
       令 erase=erasedType(若(bytes.len(expected),expected,actual));
       令 rawStream=若(erase,inStream(streamCode(out),valueStream(v)),valueStream(v));
       令 stream=若(erase,streamAddSit(rawStream,valueEff(v)),rawStream);
@@ -380,32 +388,35 @@
       shapeRowOffsets(emitWord(out,at),rest,fam,add(at,add(4,mul(4,keptFields(normalParams(ps,NoNames),0))))),
       shapeRowOffsets(out,rest,fam,at)); };
 }
-函 shapeFieldCodes(out:Vec,all:Decls,fams:Names,ps:Params) -> Vec {
-  返 配 ps { NoParams => out; Param(k,t,rest) =>
-    shapeFieldCodes(若(erasedType(t),out,emitWord(out,shapeCode(all,fams,t))),all,fams,rest); };
+函 shapeFieldCodes(f:Frame,out:Vec,all:Decls,fams:Names,ps:Params) -> Vec {
+  返 配 ps { NoParams => out; Param(k,t,rest) => {
+    令 ok=required(f,lt(0,bytes.len(t)),3);
+    返 shapeFieldCodes(f,若(erasedType(t),out,emitWord(out,shapeCode(all,fams,t))),all,fams,rest);
+  }; };
 }
-函 shapeRows(out:Vec,ds:Decls,all:Decls,fams:Names,fam:Bytes) -> Vec {
+函 shapeRows(f:Frame,out:Vec,ds:Decls,all:Decls,fams:Names,fam:Bytes) -> Vec {
   返 配 ds { NoDecls => out;
-    Function(k,p,r,b,rest) => shapeRows(out,rest,all,fams,fam);
-    Constructor(k,f,tag,ps,rest) => {
+    Function(k,p,r,b,rest) => shapeRows(f,out,rest,all,fams,fam);
+    Constructor(k,fnm,tag,ps,rest) => {
       令 fields=normalParams(ps,NoNames);
-      令 row=若(bytes.eq(f,fam),shapeFieldCodes(emitWord(out,keptFields(fields,0)),all,fams,fields),out);
-      返 shapeRows(row,rest,all,fams,fam);
+      令 row=若(bytes.eq(fnm,fam),shapeFieldCodes(f,emitWord(out,keptFields(fields,0)),all,fams,fields),out);
+      返 shapeRows(f,row,rest,all,fams,fam);
     }; };
 }
-函 shapeRecords(out:Vec,all:Decls,fams:Names,todo:Names) -> Vec {
+函 shapeRecords(f:Frame,out:Vec,all:Decls,fams:Names,todo:Names) -> Vec {
   返 配 todo { NoNames => out; Name(fam,rest) => {
     令 count=familyCount(all,fam,0);
     令 rows=add(familyOffset(all,fams,fam,4),add(4,mul(4,count)));
     令 table=shapeRowOffsets(emitWord(out,count),all,fam,rows);
-    返 shapeRecords(shapeRows(table,all,all,fams,fam),all,fams,rest);
+    返 shapeRecords(f,shapeRows(f,table,all,all,fams,fam),all,fams,rest);
   }; };
 }
 函 promoteShape(f:Frame,s:Sig) -> Bytes {
   令 all=frameDecls(f);
   令 t=sigName(s);
+  令 defer=若(bytes.len(t),stateOf(f),bytes.set(stateOf(f),2,1));
   令 fams=shapeFamily(all,t,NoNames);
-  返 vec.bytes(shapeRecords(emitWord(vec.new(64),shapeCode(all,fams,t)),all,fams,fams));
+  返 vec.bytes(shapeRecords(f,emitWord(vec.new(64),shapeCode(all,fams,t)),all,fams,fams));
 }
 // Eq.rec applied to one argument is that argument: same register, signature
 // and offers. Unapplied, it is the closure of value:i64 -> i64, the binding
@@ -433,29 +444,86 @@
   返 配 xs { NoExprs => 0; Arg(x,rest) => isLiteralExpr(x); };
 }
 函 canonicalPrim(n:Bytes) -> Bytes {
-  令 len=bytes.len(n);
-  返 若(eq(len,0),n,若(lt(bytes.get(n,0),128),n,
-    若(eq(len,3),
+  返 若(eq(bytes.len(n),3),
+    若(lt(bytes.get(n,0),128),n,
       若(bytes.eq(n,"加"),"add",若(bytes.eq(n,"减"),"sub",若(bytes.eq(n,"乘"),"mul",
-      若(bytes.eq(n,"除"),"div",若(bytes.eq(n,"余"),"rem",若(bytes.eq(n,"同"),"eq",
-      若(bytes.eq(n,"小"),"lt",若(bytes.eq(n,"且"),"and",若(bytes.eq(n,"或"),"or",
-      若(bytes.eq(n,"染"),"taint",若(bytes.eq(n,"升"),"promote",n))))))))))),
-    若(eq(len,6),
-      若(bytes.eq(n,"异或"),"xor",若(bytes.eq(n,"左移"),"shl",若(bytes.eq(n,"右移"),"shr",
-      若(bytes.eq(n,"小加"),"i32.add",若(bytes.eq(n,"小减"),"i32.sub",若(bytes.eq(n,"小乘"),"i32.mul",
-      若(bytes.eq(n,"小除"),"i32.div",若(bytes.eq(n,"小余"),"i32.rem",若(bytes.eq(n,"小同"),"i32.eq",
-      若(bytes.eq(n,"小小"),"i32.lt",若(bytes.eq(n,"小且"),"i32.and",若(bytes.eq(n,"小或"),"i32.or",
-      若(bytes.eq(n,"列建"),"vec.new",若(bytes.eq(n,"列长"),"vec.len",若(bytes.eq(n,"列成"),"vec.bytes",
-      若(bytes.eq(n,"列推"),"vec.push",若(bytes.eq(n,"列接"),"vec.append",n))))))))))))))))),
-    若(eq(len,9),
-      若(bytes.eq(n,"不大于"),"le",若(bytes.eq(n,"小异或"),"i32.xor",若(bytes.eq(n,"小左移"),"i32.shl",
-      若(bytes.eq(n,"小右移"),"i32.shr",若(bytes.eq(n,"字节建"),"bytes.alloc",若(bytes.eq(n,"字节长"),"bytes.len",
-      若(bytes.eq(n,"字节取"),"bytes.get",若(bytes.eq(n,"字节置"),"bytes.set",若(bytes.eq(n,"字节切"),"bytes.slice",
-      若(bytes.eq(n,"字节接"),"bytes.concat",若(bytes.eq(n,"字节同"),"bytes.eq",n))))))))))),
-    若(eq(len,12),
-      若(bytes.eq(n,"字节取四"),"bytes.u32_le",若(bytes.eq(n,"字节置四"),"bytes.put_u32_le",
-      若(bytes.eq(n,"字节取区"),"bytes.from_buffer",若(bytes.eq(n,"字节变长"),"bytes.leb128",n)))),
-    n))))));
+      若(bytes.eq(n,"除"),"div",若(bytes.eq(n,"同"),"eq",若(bytes.eq(n,"小"),"lt",
+      若(bytes.eq(n,"染"),"taint",n)))))))),
+    n);
+}
+函 checkScalar(f:Frame,v:Value) -> i64 {
+  令 t=sigName(valueSig(v));
+  返 required(f,and(typeFits(t,"i64"),eq(erasedType(t),0)),3);
+}
+函 lowerNot(f:Frame,args:Exprs,scope:Scope,out:Stream) -> Value {
+  返 配 args {
+    NoExprs => lowerFailure(f,out,2);
+    Arg(x,rest) => 配 rest {
+      NoExprs => {
+        令 v0=lowerExpr(f,x,scope,out,0);
+        令 ok0=checkScalar(f,v0);
+        令 z=freshReg(f);
+        令 d=freshReg(f);
+        令 after0=valueStream(v0);
+        令 c0=ConstI(z,0,streamCode(after0));
+        令 c1=Primitive(d,"eq",Reg(valueReg(v0),Reg(z,NoRegs)),c0);
+        返 V(d,Plain("i64"),valueEff(v0),inStream(c1,after0));
+      };
+      Arg(y,more) => lowerFailure(f,out,2);
+    };
+  };
+}
+函 lowerGt(f:Frame,args:Exprs,scope:Scope,out:Stream) -> Value {
+  返 配 args {
+    NoExprs => lowerFailure(f,out,2);
+    Arg(a,rest) => 配 rest {
+      NoExprs => lowerFailure(f,out,2);
+      Arg(b,end) => 配 end {
+        NoExprs => {
+          令 v0=lowerExpr(f,a,scope,out,0);
+          令 ok0=checkScalar(f,v0);
+          令 v1=lowerExpr(f,b,scope,valueStream(v0),0);
+          令 ok1=checkScalar(f,v1);
+          令 d=freshReg(f);
+          令 after1=valueStream(v1);
+          令 code=Primitive(d,"lt",Reg(valueReg(v1),Reg(valueReg(v0),NoRegs)),streamCode(after1));
+          返 V(d,Plain("i64"),offerUnion(valueEff(v0),valueEff(v1)),inStream(code,after1));
+        };
+        Arg(c,more) => lowerFailure(f,out,2);
+      };
+    };
+  };
+}
+函 lowerBoolBin(f:Frame,op:Bytes,args:Exprs,scope:Scope,out:Stream) -> Value {
+  返 配 args {
+    NoExprs => lowerFailure(f,out,2);
+    Arg(a,rest) => 配 rest {
+      NoExprs => lowerFailure(f,out,2);
+      Arg(b,end) => 配 end {
+        NoExprs => {
+          令 v0=lowerExpr(f,a,scope,out,0);
+          令 ok0=checkScalar(f,v0);
+          令 v1=lowerExpr(f,b,scope,valueStream(v0),0);
+          令 ok1=checkScalar(f,v1);
+          令 z=freshReg(f);
+          令 t0=freshReg(f);
+          令 b0=freshReg(f);
+          令 t1=freshReg(f);
+          令 b1=freshReg(f);
+          令 d=freshReg(f);
+          令 after1=valueStream(v1);
+          令 c0=ConstI(z,0,streamCode(after1));
+          令 c1=Primitive(t0,"eq",Reg(valueReg(v0),Reg(z,NoRegs)),c0);
+          令 c2=Primitive(b0,"eq",Reg(t0,Reg(z,NoRegs)),c1);
+          令 c3=Primitive(t1,"eq",Reg(valueReg(v1),Reg(z,NoRegs)),c2);
+          令 c4=Primitive(b1,"eq",Reg(t1,Reg(z,NoRegs)),c3);
+          令 c5=Primitive(d,op,Reg(b0,Reg(b1,NoRegs)),c4);
+          返 V(d,Plain("i64"),offerUnion(valueEff(v0),valueEff(v1)),inStream(c5,after1));
+        };
+        Arg(c,more) => lowerFailure(f,out,2);
+      };
+    };
+  };
 }
 函 lowerBuiltin(f:Frame,n:Bytes,args:Exprs,scope:Scope,out:Stream) -> Value {
   令 ix=primIndex(n);
@@ -489,7 +557,12 @@
         令 pn=canonicalPrim(n);
         返 若(bytes.eq(pn,"taint"),lowerTaint(f,args,scope,out),
           若(bytes.eq(pn,"promote"),lowerPromote(f,args,scope,out),
-          若(bytes.eq(pn,"Eq.rec"),lowerEqRec(f,args,scope,out,tail),lowerBuiltin(f,pn,args,scope,out))));
+          若(bytes.eq(pn,"Eq.rec"),lowerEqRec(f,args,scope,out,tail),
+          若(bytes.eq(n,"不"),lowerNot(f,args,scope,out),
+          若(bytes.eq(n,"大"),lowerGt(f,args,scope,out),
+          若(or(bytes.eq(n,"且"),bytes.eq(n,"并")),lowerBoolBin(f,"and",args,scope,out),
+          若(bytes.eq(n,"或"),lowerBoolBin(f,"or",args,scope,out),
+            lowerBuiltin(f,pn,args,scope,out))))))));
       };
     };
   };
@@ -560,7 +633,7 @@
 函 bindParams(f:Frame,ps:Params,scope:Scope,leg:Ledger) -> ParamBind {
   返 配 ps { NoParams => ParamsBound(scope,leg); Param(n,t,rest) => {
     令 ok=required(f,eq(hasParam(rest,n),0),5);
-    令 valid=checkType(f,t);
+    令 valid=若(bytes.len(t),checkType(f,t),1);
     令 erased=erasedType(t);
     令 r=若(erased,0,freshReg(f));
     令 nextLeg=若(erased,ledgerAddDropped(leg,n,NoOffers),ledgerAddKept(leg,n));
@@ -631,7 +704,8 @@
         返 配 bindFields(f,fields,ps,obj,0,scope,Done,leg) { PatternAt(inner,bindings,innerLeg) => {
           令 v=lowerExpr(f,b,inner,StreamAt(bindings,ws,innerLeg),tail);
           令 c=reverseCode(streamCode(valueStream(v)),CopyReg(d,valueReg(v),Done));
-          返 lowerArms(f,d,obj,more,scope,MatchAt(fam,joinSig(f,sig,valueSig(v)),offerUnion(valueEff(v),eff),
+          令 nextSig=若(bytes.len(family),joinSig(f,sig,valueSig(v)),valueSig(v));
+          返 lowerArms(f,d,obj,more,scope,MatchAt(fam,nextSig,offerUnion(valueEff(v),eff),
             insertCase(f,tag,c,cases),streamWorkers(valueStream(v)),streamLedger(valueStream(v))),tail);
         }; };
       };
@@ -665,9 +739,14 @@
 函 present(d:Definition) -> i64 {
   返 配 d { Absent => 0; Procedure(id,ps,r) => 1; Variant(fam,t,ps) => 1; };
 }
+函 isReservedPrim(n:Bytes) -> i64 {
+  令 pn=canonicalPrim(n);
+  返 or(or(or(bytes.eq(pn,"taint"),bytes.eq(pn,"promote")),or(bytes.eq(pn,"Eq.rec"),lt(primIndex(pn),999))),
+    or(or(bytes.eq(n,"不"),bytes.eq(n,"大")),or(bytes.eq(n,"且"),or(bytes.eq(n,"并"),bytes.eq(n,"或")))));
+}
 函 declare(tab:Symbols,n:Bytes,d:Definition,state:Bytes) -> Symbols {
   令 h=nameHash(n,0,2166136261);
-  令 duplicate=or(present(mapGet(tab,h,n)),or(or(bytes.eq(n,"taint"),bytes.eq(n,"promote")),or(bytes.eq(n,"Eq.rec"),lt(primIndex(n),999))));
+  令 duplicate=or(present(mapGet(tab,h,n)),isReservedPrim(n));
   令 check=若(duplicate,bytes.set(state,0,5),state);
   返 mapPut(tab,h,n,d);
 }
@@ -708,7 +787,7 @@
             令 params=bytes.u32_le(counts,0);
             令 v=lowerExpr(frame,b,scope,StreamAt(Done,ws,initLeg),1);
             令 actual=sigName(valueSig(v));
-            令 ok=required(frame,typeFits(actual,ret),3);
+            令 ok=required(frame,assignFits(actual,ret),3);
             令 result=若(bytes.len(ret),ret,actual);
             令 c=reverseCode(streamCode(valueStream(v)),Done);
             令 w=W(n,fid,0,params,bytes.u32_le(counts,0),result,c,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
@@ -789,7 +868,7 @@
     若(eq(code,4),"E-EFFECT:OFFER",若(eq(code,5),"E-NAME:DUPLICATE",若(eq(code,7),"E-TYPE:OPAQUE-CLOSURE",若(eq(code,8),"E-TYPE:UNKNOWN","E-MATCH:PATTERN")))))));
 }
 函 abiTypes(ps:Params) -> i64 {
-  返 配 ps { NoParams => 1; Param(n,t,rest) => and(machineType(t),abiTypes(rest)); };
+  返 配 ps { NoParams => 1; Param(n,t,rest) => and(or(eq(bytes.len(t),0),machineType(t)),abiTypes(rest)); };
 }
 函 finishLower(entry:Bytes,ws:Workers,table:Symbols,state:Bytes) -> Lowered {
   返 配 mapGet(table,nameHash(entry,0,2166136261),entry) {
@@ -808,10 +887,11 @@
   };
 }
 函 runPass(entry:Bytes,ds:Decls,table:Symbols,state:Bytes,base:i64,remaining:i64) -> Lowered {
-  令 reset=bytes.put_u32_le(state,4,base);
+  令 reset=bytes.set(bytes.put_u32_le(state,4,base),2,0);
   返 配 lowerPass(ds,ds,reset,table,EndWorkers,0) { PassAt(ws,tab,changed) =>
     若(bytes.get(state,0),LowerError(diagnostic(bytes.get(state,0))),
-    若(changed,若(remaining,runPass(entry,ds,tab,state,base,sub(remaining,1)),LowerError("E-LIMIT:INFERENCE")),finishLower(entry,ws,tab,state)));
+    若(changed,若(remaining,runPass(entry,ds,tab,state,base,sub(remaining,1)),LowerError("E-LIMIT:INFERENCE")),
+    若(bytes.get(state,2),LowerError(diagnostic(3)),finishLower(entry,ws,tab,state))));
   };
 }
 函 lower(entry:Bytes,ds:Decls) -> Lowered {
