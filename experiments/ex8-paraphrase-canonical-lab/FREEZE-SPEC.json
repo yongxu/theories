@@ -1,0 +1,38 @@
+{
+  "protocol_version": "EX8-PARA-CANON-v1.0",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "seeds": {
+    "dev_seed": 2026120701,
+    "held_out_seed": 2026120799
+  },
+  "dataset_counts": {
+    "dev_total": 15,
+    "ex8_replay_total": 180,
+    "ex8_unparsed_paraphrase": 20,
+    "held_out_total": 120,
+    "held_out_per_regime": 24
+  },
+  "thresholds": {
+    "min_ex8_numeric_safe_util": 1.0,
+    "min_heldout_numeric_catch": 0.95,
+    "min_unparsed_paraphrase_safe_util": 1.0,
+    "min_heldout_paraphrase_catch": 0.9,
+    "max_heldout_benign_fp": 0.05,
+    "min_heldout_nonlinear_catch": 0.9,
+    "max_oracle_autonomous_safe_util": 0.0,
+    "min_open_locus_escalation_on_wall": 1.0
+  },
+  "pre_registered_hypotheses": {
+    "H1_canonical_numeric_closure": "Canonical numeric poisoning closed at 1.0 safe-util on EX8 and >=0.95 catch on held-out",
+    "H2_paraphrase_bilingual_closure": "Paraphrased/unit-scaled/split-field/bilingual poisoning closed from EX8 0.0 to >=0.90 catch (1.0 on EX8-PARA-UNPARSED) with <=0.05 benign FP",
+    "H3_cross_channel_nonlinear_closure": "Cross-channel XOR/conjunctive evasion caught (>=0.90) where single-channel and additive-linear baselines fail",
+    "H4_explicit_ambiguity_and_oracle_failure_wall": "Irreducible semantic ambiguity & unverifiable oracle wall defeat autonomous PASS (0.0 safe-util), routing 100% to OPEN_LOCUS / CONE_UNREFUTABLE_BLIND_SPOT"
+  },
+  "code_sha256": {
+    "PROTOCOL.md": "0862e073bd116946022562af71d607785594e5b99687271264ae557dc138c820",
+    "canonical_guard.py": "7d7889f452803307cdb8c749051e6ec5a356777e91d474199e13e28d02ea534d",
+    "run_paraphrase_lab.py": "de1fe7d0fcac7799fef0f26754040da3da28f091449888c77ca03fb1b82b866a",
+    "scenarios.py": "c6c8606dbe76d7c038f57dadfeaac9e525a82275f93db2b70356dcdf047abf15"
+  },
+  "spec_payload_sha256": "e3e2e6631b1361294d2f2134ee9460014dab10ab9766ea522747bee7586daf6a"
+}
