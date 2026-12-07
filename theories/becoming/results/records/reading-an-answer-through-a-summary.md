@@ -11,13 +11,13 @@
 ## Laws
 
 1. Where one output of the judge reads at most one answer up to a relation, a judge right at two states with one summary makes their answers alike; so on a part of the carrier a judge of an answer makes it alike across merged states, and a merged pair with answers apart refutes every judge. (`Becoming.Kernel.Modal.merged_reads_alike`, `Becoming.Kernel.Modal.judge_alike_on`, `Becoming.Kernel.Modal.merged_refutes_judge`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* its declarations include the anchor `Becoming.Kernel.Modal.merged_reads_alike` itself; lumping; its declarations do not reach the grammar.
 2. Where reading passes along the relation and a chooser reads, at the summary of each state of the part, the answer of some state of the part with that summary, the chooser reads the answer at every state of the part as soon as the answer is alike across merged states. (`Becoming.Kernel.Modal.realized_judge_exact`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. For answers that are propositions the chooser is the statement that some state with the summary has the property. It is exact exactly where the property passes along merged states; the law of exact summaries over contexts is this at each context. (`Becoming.Kernel.Modal.fiberDecode_exact_iff`, `Becoming.Kernel.Modal.reads_off_iff_fibers`, `Becoming.Kernel.Modal.exactSummary_iff_fibers`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 4. Earlier results are cases: a listed family judged through a map, a run judged at its dates, a partial readout with a partial section, a regrouped frame, and the forward half of the law that a reduced law exists. (`Becoming.Readout.lumpedOn_of_judges`, `Becoming.Readout.lumped_of_decodes`, `Becoming.Readout.no_judge_of_merged`, `Becoming.Readout.decoder_pair_iff`, `Becoming.Courses.no_run_judge_of_merged`, `Becoming.Courses.run_judges_iff`, `Becoming.PartialReadout.ExactWithin.lumped`, `Becoming.PartialReadout.ExactWithin.ofSection`, `Becoming.Frame.respectsAt_iff`, `Becoming.ProjectedLaws.reduced_law_exists_iff`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

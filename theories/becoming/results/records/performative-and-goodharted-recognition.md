@@ -17,7 +17,7 @@
 3. Over binary pair witnesses joined to EndogenousDetectionRace.exchange, every single-channel and redundant-pair auditor receives identical 50/50 marginals on honest and facade pairs and fails to separate them, while joint cross-checking separates all honest pairs from all facade pairs in one step. (`Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors`, `Becoming.PerformativeRecognition.split_facade_endogenous_detection_join`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. Over natural-number effort parameters with effortBase <= effortKeep and 0 < effortFake, the affine comparison effortKeep < effortBase + m * effortFake (read as honest continuation beating facade forging across m ports) holds iff m >= (effortKeep - effortBase) / effortFake + 1 (sharp at (10, 2, 3), m* = 3), while strategic anti-gaming thresholds still leave unrestricted ethical significance unentailed. (`Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff`, `Becoming.PerformativeRecognition.facade_effort_le_keep_of_le_threshold`, `Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3`, `Becoming.PerformativeRecognition.cfgWitness10_2_3_met`, `Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

@@ -17,7 +17,7 @@
 3. A context is a finite arrangement of partners joined on the left or right around a hole; it realizes what its course of joinings reaches from what fills the hole, and is possible for a fragment where it realizes something from it. Two fragments agree on contexts exactly where they pass the same tests of the joining's frame. (`Becoming.Joining.Context`, `Becoming.Joining.Context.Realizes`, `Becoming.Joining.Context.Possible`, `Becoming.Joining.ContextSame`, `Becoming.Joining.ContextSame.iff_sameTests`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. A presentation is exact where each configuration's code reads its answers, and reduced where configurations answering alike get one code; an exact reduced presentation gives two configurations one code exactly where they answer alike. (`Becoming.Presentations.Exact`, `Becoming.Presentations.Reduced`, `Becoming.Presentations.reduced_exact_kernel`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

@@ -15,7 +15,7 @@
 2. A room in balance and a room held by a thermostat share a core class of 'warm or not' while no window opens; with the window's opening in the net, the balanced room's cooling has no warm match from the held room, and the first stage tells them apart. (`Becoming.Room`, `Becoming.Room.closed`, `Becoming.Room.opened`, `Becoming.Room.warm`, `Becoming.Room.alike`, `Becoming.Room.same`, `Becoming.Room.same_alike`, `Becoming.Room.same_symm`, `Becoming.Room.same_constant`, `Becoming.«恒温与平衡»`)
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 3. The stages and the stages of inquiry are one relation at every stage. Each stage lies within the class and within the stage before, and for a symmetric class each is symmetric. So where the class is symmetric and being told apart at no stage is constant under the step, the core is exactly what no stage tells apart: what the first law gives one way holds both ways under that premise. (`Becoming.«层即诘»`, `Becoming.«诘之降»`, `Becoming.«层在类内»`, `Becoming.«层之对称»`, `Becoming.«每层不分而有常则核当且仅当每层不分»`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

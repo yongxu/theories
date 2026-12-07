@@ -17,7 +17,7 @@
 3. Where a description lifts a joining, every branching test of the joining's frame (truth, negation, conjunction, and that joining a named partner on the left or on the right can lead to where a test holds; no atomic claims), its partners read through the description, holds at a fragment's code in the joining read through the description exactly where the test holds at the fragment. (`Becoming.Joining.mapPartners`, `Becoming.Joining.holds_image_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. Under excluded middle as a named hypothesis, where each pair of fragments joins into listed fragments, a presentation whose codes read every branching test of the joining's frame exactly, and give one code to fragments passing the same branching tests, lifts the joining. (`Becoming.Joining.FiniteOutcomes`, `Becoming.Joining.FiniteOutcomes.lifts_of_exact`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

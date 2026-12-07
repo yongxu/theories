@@ -11,19 +11,19 @@
 ## Laws
 
 1. For any models, worlds and observations and any target on worlds, the target is read robustly (one decoder of observations, the same under every model, holds at the observation of each world under each model exactly where the target holds at that world) exactly where it agrees at any two worlds that any two models, one model twice included, send to one observation. It is the fiber law of exact summaries, on pairs of a model and a world. (`Becoming.RobustReading.RobustExact`, `Becoming.RobustReading.robustExact_iff_cross_fibers`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 2. A certificate of observations is sound for the target under every model exactly where it lies below the fiber box: every world any model sends to an observation it grants is inside the target. The box is itself sound, so an observation is withheld by every sound certificate exactly where the box fails there; an observation is granted by every certificate complete under every model (granting the observation of every world inside the target, under every model) exactly where some world a model sends there is inside. (`Becoming.RobustReading.sound_iff_below_fiberBox`, `Becoming.RobustReading.sound_withholds_iff`, `Becoming.RobustReading.complete_grants_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. Where one model sends a world inside the target, and the same or another model a world outside it, to one observation, every certificate sound under every model withholds that observation, every complete one grants it, and none is both complete and sound. It is the kernel's split refutation of closed certificates, agreement being the same observation. (`Becoming.RobustReading.two_sided_erases`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 4. Under two models of one bit, the observation being the world or its negation, each model alone reads the world being true exactly, no decoder reads it whichever model holds, and no certificate sound under both models, for the target or for its failure, grants any observation. (`Becoming.RobustReading.flipObs`, `Becoming.RobustReading.IsTrue`, `Becoming.RobustReading.each_model_exact_pool_erases`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure and lumping; its declarations do not reach the grammar.
 5. For the family a Boolean sequence discloses, one model reading the world as it is and the model n negating it where the sequence is true at n, the world being true is read robustly exactly where the sequence is false throughout. (`Becoming.RobustReading.coded`, `Becoming.RobustReading.robustExact_coded_iff`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 6. On the process of Boolean sequences, the reading that every move is false is refutable at finite stages exactly under Markov's principle, at this one process. Transported along the law above, so is robust reading of the family each run discloses. (`Becoming.Sequences.refutable_passes_iff_markov`, `Becoming.RobustReading.refutable_coded_iff_markov`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 7. At the family each run of Boolean sequences discloses, every run is approached at every horizon by an agreeing run over which the reading is not robust, and no finite stage verifies a robust reading. (`Becoming.RobustReading.adheres_not_coded_robust`, `Becoming.RobustReading.coded_not_verifiable`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

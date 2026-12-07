@@ -1060,7 +1060,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Labelled"
+     ],
      "modules_through": []
     }
    }
@@ -1636,7 +1638,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.GrammarLaws"
+     ],
      "modules_through": []
     }
    }
@@ -2273,7 +2277,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.RelativePosition"
+     ]
     }
    }
   },
@@ -2532,7 +2538,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Labelled"
+     ],
      "modules_through": []
     }
    }
@@ -3073,7 +3081,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.PacedStock"
+     ]
     }
    }
   },
@@ -4417,7 +4427,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Optimum"
+     ]
     }
    }
   },
@@ -5234,7 +5246,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.PacedStock"
+     ]
     }
    }
   },
@@ -8095,7 +8109,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Reproduction"
+     ],
      "modules_through": []
     }
    }
@@ -11611,7 +11627,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.RelativePosition"
+     ]
     }
    }
   },
@@ -13141,7 +13159,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -14125,7 +14145,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -14560,7 +14582,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -15058,7 +15082,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -15317,7 +15343,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -15947,7 +15975,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -16373,7 +16403,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -16928,7 +16960,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -17279,7 +17313,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -17858,7 +17894,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Optimum"
+     ]
     }
    }
   },
@@ -18759,8 +18797,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.RelativePosition"
+     ],
+     "modules_through": [
+      "Becoming.Significance"
+     ]
     }
    }
   },
@@ -19159,8 +19201,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.Flow"
+     ],
+     "modules_through": [
+      "Becoming.Amounts"
+     ]
     }
    }
   },
@@ -19926,7 +19972,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Optimum"
+     ]
     }
    }
   },
@@ -21081,7 +21129,11 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Frame",
+      "Becoming.PoolResponse",
+      "Becoming.Testing"
+     ],
      "modules_through": []
     }
    }
@@ -21825,7 +21877,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.DeadlineCore"
+     ],
      "modules_through": []
     }
    }
@@ -22298,7 +22352,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ClosedCapture"
+     ]
     }
    }
   },
@@ -22665,7 +22721,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.ClosedCapture"
+     ],
      "modules_through": []
     }
    }
@@ -23068,8 +23126,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.ClosedCapture"
+     ],
+     "modules_through": [
+      "Becoming.EndogenousDetectionRace"
+     ]
     }
    }
   },
@@ -24574,7 +24636,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ClosedCapture"
+     ]
     }
    }
   },
@@ -25537,7 +25601,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.ClosedCapture"
+     ],
      "modules_through": []
     }
    }
@@ -26010,7 +26076,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.SharedCodes"
+     ],
      "modules_through": []
     }
    }
@@ -29099,7 +29167,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Testing"
+     ],
      "modules_through": []
     }
    }
@@ -29401,7 +29471,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Viability"
+     ],
      "modules_through": []
     }
    }
@@ -31917,7 +31989,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Stock"
+     ],
      "modules_through": []
     }
    }
@@ -32126,7 +32200,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Experiment"
+     ],
      "modules_through": []
     }
    }
@@ -32686,7 +32762,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.SharedCodes"
+     ]
     }
    }
   },
@@ -33256,7 +33334,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Withholding"
+     ],
      "modules_through": []
     }
    }
@@ -37618,7 +37698,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Withholding"
+     ],
      "modules_through": []
     }
    }
@@ -38145,7 +38227,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Labelled"
+     ],
      "modules_through": []
     }
    }
@@ -39295,7 +39379,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Flow"
+     ],
      "modules_through": []
     }
    }
@@ -40830,7 +40916,10 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Amounts",
+      "Becoming.GrammarLaws"
+     ],
      "modules_through": []
     }
    }
@@ -42395,7 +42484,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Amounts",
+      "Becoming.Flow"
+     ]
     }
    }
   },
@@ -44150,7 +44242,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Flow"
+     ]
     }
    }
   },
@@ -45778,7 +45872,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Amounts"
+     ],
      "modules_through": []
     }
    }
@@ -46968,7 +47064,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Flow"
+     ],
      "modules_through": []
     }
    }
@@ -47807,7 +47905,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.SharedCodes"
+     ],
      "modules_through": []
     }
    }
@@ -50746,7 +50846,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -51882,7 +51984,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Stock"
+     ],
      "modules_through": []
     }
    }
@@ -52094,7 +52198,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Reproduction"
+     ],
      "modules_through": []
     }
    }
@@ -53084,8 +53190,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.Flow"
+     ],
+     "modules_through": [
+      "Becoming.Amounts"
+     ]
     }
    }
   },
@@ -53609,7 +53719,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Amounts"
+     ]
     }
    }
   },
@@ -54834,7 +54946,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Viability"
+     ],
      "modules_through": []
     }
    }
@@ -57087,7 +57201,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Optimum"
+     ],
      "modules_through": []
     }
    }
@@ -57342,7 +57458,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Evolution"
+     ],
      "modules_through": []
     }
    }
@@ -60320,8 +60438,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.Labelled"
+     ],
+     "modules_through": [
+      "Becoming.Flow"
+     ]
     }
    }
   },
@@ -61995,8 +62117,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.PacedStock"
+     ],
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -62252,7 +62378,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -62476,7 +62604,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -63139,7 +63269,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -63455,7 +63587,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Optimum",
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -63754,7 +63889,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Significance",
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -64008,7 +64146,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Significance"
+     ],
      "modules_through": []
     }
    }
@@ -64895,7 +65035,12 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ClosedCapture",
+      "Becoming.PacedStock",
+      "Becoming.Significance",
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -65361,7 +65506,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -65950,7 +66097,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -66385,7 +66534,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -67187,7 +67338,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -68307,7 +68460,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ClosedCapture",
+      "Becoming.PacedStock"
+     ]
     }
    }
   },
@@ -68996,7 +69152,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -70432,8 +70590,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.EndogenousDetectionRace"
+     ],
+     "modules_through": [
+      "Becoming.ClosedCapture"
+     ]
     }
    }
   },
@@ -70777,7 +70939,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -71845,7 +72009,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.EndogenousDetectionRace",
+      "Becoming.Significance"
+     ]
     }
    }
   },
@@ -72103,7 +72270,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.EndogenousDetectionRace"
+     ]
     }
    }
   },
@@ -72641,7 +72810,10 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Significance",
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -73001,7 +73173,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -75285,7 +75459,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -75564,7 +75740,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -75906,7 +76084,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Viability"
+     ]
     }
    }
   },
@@ -76288,7 +76468,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Frame"
+     ],
      "modules_through": []
     }
    }
@@ -76629,7 +76811,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Significance"
+     ]
     }
    }
   },
@@ -221911,11 +222095,40 @@
   "binds_receipt": false,
   "modules_behind": [
    "Becoming",
+   "Becoming.Amounts",
+   "Becoming.CatalyticDiagonal",
+   "Becoming.CatalyticOpenComposition",
+   "Becoming.ClosedCapture",
+   "Becoming.DeadlineCore",
    "Becoming.DeliveryThroughBranches",
    "Becoming.DivisionAcrossConditions",
+   "Becoming.EndogenousDetectionRace",
+   "Becoming.Evolution",
+   "Becoming.Experiment",
+   "Becoming.Flow",
+   "Becoming.Frame",
    "Becoming.GaleNetwork",
+   "Becoming.GrammarLaws",
+   "Becoming.Kernel.DissipativeOpen",
+   "Becoming.Kernel.FiniteCounting",
+   "Becoming.Kernel.Modal",
+   "Becoming.Labelled",
+   "Becoming.Laws",
    "Becoming.OneEndWhateverOrder",
-   "Becoming.OrderNormal"
+   "Becoming.Optimum",
+   "Becoming.OrderNormal",
+   "Becoming.PacedStock",
+   "Becoming.PoolResponse",
+   "Becoming.RelativePosition",
+   "Becoming.Remainder",
+   "Becoming.Reproduction",
+   "Becoming.SelectionHorizon",
+   "Becoming.SharedCodes",
+   "Becoming.Significance",
+   "Becoming.Stock",
+   "Becoming.Testing",
+   "Becoming.Viability",
+   "Becoming.Withholding"
   ]
  }
 }

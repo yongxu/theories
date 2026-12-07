@@ -11,11 +11,11 @@
 ## Laws
 
 1. The states held by a certificate whose policy reads through a relation and offers only allowed acts lie inside the control kernel. They grow as the reading grows finer, are the control kernel at the identity reading, and at the reading that holds everything alike are those kept by one act throughout. (`Becoming.ObservedControl.obsKernel_sub_ctrlKernel`, `Becoming.ObservedControl.obsKernel_mono`, `Becoming.ObservedControl.obsKernel_static_iff`, `Becoming.ObservedControl.obsKernel_one_iff`, `Becoming.ObservedControl.Offer.not_enough`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 2. In a five-state case a start is in the control kernel and in no observed certificate, since one step leads to either of two states held alike that need different acts; each of those two alone is observed, so the observed states are themselves the class of no observed certificate. (`Becoming.ObservedControl.Fork.strict`, `Becoming.ObservedControl.Fork.start_ctrl`, `Becoming.ObservedControl.Fork.start_not_observed`, `Becoming.ObservedControl.Fork.left_observed`, `Becoming.ObservedControl.Fork.right_observed`, `Becoming.ObservedControl.Fork.twins_apart`, `Becoming.ObservedControl.Fork.gfp_not_postFixed`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 3. With the policy fixed, an observed certificate is a class the closed loop takes into itself under the guard that an allowed act is offered; a state is observed exactly when some reading policy keeps that guard at every state reached. (`Becoming.ObservedControl.obsCert_iff_boxPostFixed`, `Becoming.ObservedControl.obsKernel_iff_policy_boxKernel`, `Becoming.ObservedControl.obsKernel_iff_closedLoop`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar's vocabulary only.
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar's vocabulary only.
 4. On the whole carrier a policy reading through the relation and offering only allowed acts, with the guard everywhere, is exactly a response common over the reading within the allowed acts. On a class it is one over the closure of the reading drawn back to the class, for some policy. (`Becoming.ObservedControl.obsCert_whole_iff_common`, `Becoming.ObservedControl.obsCert_whole_exists_iff`, `Becoming.ObservedControl.obsCert_iff_common`, `Becoming.ObservedControl.obsCert_of_rule`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 

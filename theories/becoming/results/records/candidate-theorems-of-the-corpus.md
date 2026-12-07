@@ -19,7 +19,7 @@
 4. Every condition strictly precedes its result exactly where the net has no cycle, and a cycle of 缘 is one co-present cluster. (`Becoming.«缘先果后当且仅当无环»`, `Becoming.«俱有»`)
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 5. The core is never separated at a finite stage; the converse fails in an infinitely branching net, and holds where the class read is symmetric and the relation of no separating stage is itself constant. (`Becoming.«核则不可致诘»`, `Becoming.«致诘不尽»`, `Becoming.«不可致诘而有常则混而为一»`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

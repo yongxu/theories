@@ -11,7 +11,9 @@
 ## Laws
 
 1. Operational residual dichotomy (RealDynamics.OperationalDichotomy, Std-3): proves base-norm upper and lower bounds for convex residual channels and bi-Lipschitz stacked residual layers, establishing uniform pass-through floors alongside explicit residual cancellation walls when opposing branches cancel (residualChannel_baseDist_upper, residualChannel_baseDist_lower, residualVec_bilipschitz_lower, residualVec_bilipschitz_upper, residualVecStack_lower_prod, residualVecStack_uniform_floor, residual_cancellation_wall). (`PassThrough.residualChannel_baseDist_upper`, `PassThrough.residualChannel_baseDist_lower`, `PassThrough.residualVec_bilipschitz_lower`, `PassThrough.residualVec_bilipschitz_upper`, `PassThrough.residualVecStack_lower_prod`, `PassThrough.residualVecStack_uniform_floor`, `PassThrough.residual_cancellation_wall`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 2. Euclidean geometry and Frobenius residual stacks (RealDynamics.FrobeniusResidual, Std-3): relates Euclidean Lp inner products and norms to explicit dot products, bounds Frobenius matrix norms against Euclidean vector expansions, and proves uniform pass-through floors for stacked nonlinear residual layers (toLp_inner_eq_eucDot, toLp_norm_sq_eq_eucSqNorm, sum_frobNorm_le_add_sqrt_mul_eucNorm, applyVecStack_nonlinLayersFrom, nonlinStack_passthrough_uniform_floor). (`PassThrough.toLp_inner_eq_eucDot`, `PassThrough.toLp_norm_sq_eq_eucSqNorm`, `PassThrough.sum_frobNorm_le_add_sqrt_mul_eucNorm`, `PassThrough.applyVecStack_nonlinLayersFrom`, `PassThrough.nonlinStack_passthrough_uniform_floor`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions

@@ -19,7 +19,7 @@
 4. Where having one code is passing the same branching tests, the description lifts the joining exactly where passing the same branching tests is a bisimulation of its frame. (`Becoming.Joining.lifts_iff_sameBranchingTests`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. With excluded middle as a hypothesis, where each pair of fragments joins into a listed set of fragments, a presentation reading the branching tests of the joining's frame exactly and giving fragments passing the same tests one code lifts the joining. (`Becoming.Joining.FiniteOutcomes`, `Becoming.Joining.FiniteOutcomes.lifts_of_exact`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

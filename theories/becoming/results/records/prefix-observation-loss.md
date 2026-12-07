@@ -21,7 +21,7 @@
 5. Read in blocks of the suffixes exposed where the course stands, finish and begin, the test that begin can lead to where finish cannot be taken holds at risky and fails at safe. (`Becoming.Midway.resumable`, `Becoming.Midway.resumption_recovers_loss`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. A description giving one code to configurations that pass the same tests of the prefix blocks has no reading of its codes that answers every branching test of the frame exactly. (`Becoming.Midway.reduced_prefix_cannot_extend`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

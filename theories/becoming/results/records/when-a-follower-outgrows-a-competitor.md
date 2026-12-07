@@ -15,7 +15,7 @@
 2. Under the encounter, enforcement and count premises below, bound the competitor's offspring per parent at its departures. The follower outgrows it by every factor iff departures occur arbitrarily late. With a bound instead on the follower at departures and a schedule marking exactly those departures, the competitor keeps a share iff the mark count on prefixes is bounded. (`Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur`, `Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. With three verdicts the middle kind outgrows the last while always missing the enforced verdict. With decidable act equality, agreement of counts for all offspring functions, courses, common starts and times holds iff acts agree everywhere. For Boolean verdicts and acts, inhabited situations and varying enactments, no certificate closed under that agreement is sound and complete for tracking a fixed reference. (`Becoming.ReadingsSelected.ThreeVerdicts.middle_outgrows_last`, `Becoming.ReadingsSelected.counted_alike_iff`, `Becoming.ReadingsSelected.no_count_certificate_of_tracking`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

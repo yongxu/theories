@@ -1462,14 +1462,14 @@ Imports: `Becoming.SelectionPool`, `Becoming.TimedResponse`, `Becoming.Decidedne
 | [Becoming.ExchangeLaw.acts_alike_all_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L205) | 205 |
 | [Becoming.ExchangeLaw.zero_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L218) | 218 |
 | [Becoming.ExchangeLaw.response_not_fixed_by_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L226) | 226 |
-| [Becoming.Flow.response_alike_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L249) | 249 |
-| [Becoming.Flow.act_unselected_by_acts_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L262) | 262 |
-| [Becoming.act_courses_response_alike_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L278) | 278 |
-| [Becoming.Flow.pool_within_response_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L329) | 329 |
-| [Becoming.Flow.pool_alike_beyond_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L342) | 342 |
-| [Becoming.TimedResponse.pool_alike_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L376) | 376 |
-| [Becoming.Clearing.separated_unresponded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L409) | 409 |
-| [Becoming.Loop.response_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L434) | 434 |
+| [Becoming.Flow.response_alike_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L256) | 256 |
+| [Becoming.Flow.act_unselected_by_acts_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L269) | 269 |
+| [Becoming.act_courses_response_alike_pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L285) | 285 |
+| [Becoming.Flow.pool_within_response_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L336) | 336 |
+| [Becoming.Flow.pool_alike_beyond_response](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L349) | 349 |
+| [Becoming.TimedResponse.pool_alike_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L383) | 383 |
+| [Becoming.Clearing.separated_unresponded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L416) | 416 |
+| [Becoming.Loop.response_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolResponse.lean#L441) | 441 |
 
 Definitions and types:
 

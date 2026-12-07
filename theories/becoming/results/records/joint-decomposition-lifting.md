@@ -17,7 +17,7 @@
 3. Through a description identifying exactly the jointly alike configurations the parts lift, with no premise; through one identifying exactly the configurations passing the same joint tests they lift where the pairs of parts each configuration holds together are compact for pairs of joint tests and every joint test holds wherever it cannot fail. (`Becoming.JointAlike`, `Becoming.IdentifiesJointAlike`, `Becoming.IdentifiesJointAlike.lifts`, `Becoming.SameJointTests`, `Becoming.JointFrame.JointCompact`, `Becoming.JointFrame.TestsStable`, `Becoming.liftsFromEach_of_sameJointTests`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. Under the same two conditions, through a code reading the joint tests exactly and giving configurations passing the same joint tests one code, the parts lift from every configuration it describes, and configurations given one code match parts into configurations given one code. (`Becoming.liftsFromEach_of_exact`, `Becoming.matchesParts_of_exact`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 5. Excluded middle makes every joint test stable; and that configurations passing the same joint tests match parts into such configurations, in every joint frame with one move and one claim whose pairs of parts are compact, holds exactly under excluded middle, every proposition decided. (`Becoming.JointFrame.TestsStable.of_em`, `Becoming.matchesParts_of_compact_iff_em`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 

@@ -25,9 +25,9 @@
 7. A first request increases the retained assessment by its rate. A second singleton request across a period boundary adds its rate if the names differ and adds zero if they agree. (`Becoming.NamesLostInATotal.retained_single_request`, `Becoming.NamesLostInATotal.retained_two_requests`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 8. For two distinct names of equal rate, first requesting either one gives the same carried total. No predicate of that total answers correctly for both histories whether the first name was requested. (`Becoming.NamesLostInATotal.total_cannot_decide_receipt`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 9. Let a and b be distinct names of equal positive rate. On the next request for a, any update using just the carried total and the requested name disagrees with the retained assessment on at least one of the two streams. One starts with a, the other with b, and both have a period boundary before the next request. (`Becoming.NamesLostInATotal.total_update_cannot_match_both`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 10. In a unit-rate stream starting at zero, five distinct liabilities are requested and two are requested in a second period. With an empty final period, the cleared assessment is seven and the retained assessment is five. (`Becoming.NamesLostInATotal.two_renewals_add_two`)
     - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 

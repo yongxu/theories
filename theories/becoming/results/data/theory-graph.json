@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3843,
   "formal_reuse_edges": 1997,
-  "total_edges": 9434,
+  "total_edges": 9443,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1370,
    "confirmed_reverse_only": 69,
@@ -10042,7 +10042,7 @@
    "type": "module",
    "name": "Becoming.GrammarLaws",
    "level": "L0",
-   "theorems": 233,
+   "theorems": 253,
    "region": "root",
    "base": "grammar",
    "on_grammar": true,
@@ -10053,7 +10053,7 @@
    "type": "module",
    "name": "Becoming.Kernel.Modal",
    "level": "",
-   "theorems": 59,
+   "theorems": 67,
    "region": "root",
    "base": "general",
    "on_grammar": false,
@@ -10064,7 +10064,7 @@
    "type": "module",
    "name": "Becoming.Kernel.DissipativeOpen",
    "level": "",
-   "theorems": 31,
+   "theorems": 32,
    "region": "root",
    "base": "general",
    "on_grammar": false,
@@ -10097,7 +10097,7 @@
    "type": "module",
    "name": "Becoming.Kernel.FiniteCounting",
    "level": "",
-   "theorems": 34,
+   "theorems": 43,
    "region": "root",
    "base": "general",
    "on_grammar": false,
@@ -10251,7 +10251,7 @@
    "type": "module",
    "name": "Becoming.Frame",
    "level": "L0",
-   "theorems": 51,
+   "theorems": 52,
    "region": "root",
    "base": "frame",
    "on_grammar": true,
@@ -10680,7 +10680,7 @@
    "type": "module",
    "name": "Becoming.Stock",
    "level": "L1",
-   "theorems": 48,
+   "theorems": 45,
    "region": "map",
    "base": "frame",
    "on_grammar": false,
@@ -11087,7 +11087,7 @@
    "type": "module",
    "name": "Becoming.Amounts",
    "level": "L1",
-   "theorems": 37,
+   "theorems": 41,
    "region": "map",
    "base": "general",
    "on_grammar": true,
@@ -12077,7 +12077,7 @@
    "type": "module",
    "name": "Becoming.ClosedCapture",
    "level": "L1",
-   "theorems": 72,
+   "theorems": 74,
    "region": "map",
    "base": "general",
    "on_grammar": false,
@@ -14970,7 +14970,7 @@
    "type": "module",
    "name": "Becoming.PacedStock",
    "level": "L2",
-   "theorems": 75,
+   "theorems": 76,
    "region": "map",
    "base": "general",
    "on_grammar": false,
@@ -15080,7 +15080,7 @@
    "type": "module",
    "name": "Becoming.SelectionHorizon",
    "level": "L2",
-   "theorems": 62,
+   "theorems": 64,
    "region": "life",
    "base": "general",
    "on_grammar": false,
@@ -15531,7 +15531,7 @@
    "type": "module",
    "name": "Becoming.EndogenousDetectionRace",
    "level": "L2",
-   "theorems": 154,
+   "theorems": 158,
    "region": "knowing",
    "base": "general",
    "on_grammar": false,
@@ -38437,6 +38437,16 @@
   },
   {
    "from": "module:Becoming.Amounts",
+   "to": "module:Becoming.Kernel.DissipativeOpen",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.Amounts",
+   "to": "module:Becoming.Kernel.Enriched",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.Amounts",
    "to": "module:Becoming.Prelude",
    "type": "imports"
   },
@@ -38983,6 +38993,11 @@
   {
    "from": "module:Becoming.Clearing",
    "to": "module:Becoming.Witnesses",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.ClosedCapture",
+   "to": "module:Becoming.Kernel.FiniteCounting",
    "type": "imports"
   },
   {
@@ -40643,6 +40658,26 @@
   {
    "from": "module:Becoming.GrammarLaws",
    "to": "module:Becoming.GrammarMap",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.GrammarLaws",
+   "to": "module:Becoming.Kernel.Diagonal",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.GrammarLaws",
+   "to": "module:Becoming.Kernel.DissipativeOpen",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.GrammarLaws",
+   "to": "module:Becoming.Kernel.Enriched",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.GrammarLaws",
+   "to": "module:Becoming.Kernel.FiniteCounting",
    "type": "imports"
   },
   {
@@ -44802,6 +44837,11 @@
   },
   {
    "from": "module:Becoming.SelectionHorizon",
+   "to": "module:Becoming.Kernel.FiniteCounting",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.SelectionHorizon",
    "to": "module:Becoming.OrderNormal",
    "type": "imports"
   },
@@ -48716,6 +48756,11 @@
     ]
    ],
    "proof_use_status": "confirmed_direct"
+  },
+  {
+   "from": "record:a-network-of-dissipative-parts-is-one-part",
+   "to": "module:Becoming.Amounts",
+   "type": "proved-in"
   },
   {
    "from": "record:a-network-of-dissipative-parts-is-one-part",

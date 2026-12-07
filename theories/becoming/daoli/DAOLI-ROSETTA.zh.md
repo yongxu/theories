@@ -33,19 +33,19 @@
 - **规则 2 否证前提：** 仅在现实选择者或监视器严格经由所声明商划分分解且满足 `Rising`、`Room` 与可达到 `Frontier` 时适用；若存在函数逼近泄漏使未读特征间接耦合（`EM1`），或硬约束消除腾挪余地，则笼统推论不成立。
 - **实测失败优先条带：** failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `EM1` (mixed): 对比 X1、X2、X4 未通过，X3、X5 通过；E1 未通过，E2、E3 通过。11 个条件中 3 个未通过，桥接假设 H3 在锁定一侧未通过。; `MQ1 (simulation)` (mixed): “盲取用”（取用的是测得耦合为零的条件）能预测精确最优化者会把哪些格子耗到其“需要”，但对达不到最优的学习者，这一预测未通过。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L97-L102)
+  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L133-L138)
     ```lean
     theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
     ```
-  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L86-L88)
+  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L122-L124)
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L258-L260)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L295-L297)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
-  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L126-L134)
+  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L162-L170)
     ```lean
     theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
     ```
@@ -68,7 +68,7 @@
 - **规则 2 否证前提：** 若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。
 - **实测失败优先条带：** failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。; `MQ7` (failed): 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。; `CG1` (mixed): 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是... ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L486-L500)
+  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L495-L509)
     ```lean
     theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤ D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
     ```
@@ -99,7 +99,7 @@
 - **规则 2 否证前提：** 假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。
 - **实测失败优先条带：** mixed=5 — `CAH` (mixed): 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保...; `CAHR` (mixed): 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。; `CG3 (round 2)` (mixed): 第二轮的阈值未通过：6 个条件中有 2 个未通过，对比 Z1 也未通过；早起点对比 Z3 通过，它把学习者自身行动超出更新的位置定在进程的开头。 ([TESTS.zh.md](../../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L511-L514)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L564-L567)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
@@ -165,7 +165,7 @@
     ```lean
     theorem gap_unsaid {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) : ¬ Says same ψ (gap f ψ)
     ```
-  - `Becoming.Kernel.FiniteCounting.indexed_stock_unheld` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean` L80-L85)
+  - `Becoming.Kernel.FiniteCounting.indexed_stock_unheld` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean` L83-L88)
     ```lean
     theorem indexed_stock_unheld {A : Type u} {B : Type v} {same : B → B → Prop} (hSymm : ∀ b b', same b b' → same b' b) (hTrans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (L : Nat) (r : Nat → A → B) (d : Nat → A → B) (hDiff : ∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) : ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x)
     ```
@@ -231,7 +231,7 @@
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
-  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L388-L397)
+  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L389-L398)
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```

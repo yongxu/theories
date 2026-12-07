@@ -161,6 +161,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-necessarily-drawn-is-not-returning](../../../chapters/02-MAP.md#r-necessarily-drawn-is-not-returning), [02-MAP.md#r-endpoint-loss-and-return](../../../chapters/02-MAP.md#r-endpoint-loss-and-return)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Labelled`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.
   - *Listed here and under another dynamic, by hand.* `Becoming.Branching.Juncture.possiblyDrawn`, also under [Every loss passes a juncture](#every-loss-passes-a-juncture); `Becoming.Branching.PossiblyDrawn.passes_juncture`, also under [Every loss passes a juncture](#every-loss-passes-a-juncture). A use with such a theorem at one end is not shown as a use between the two dynamics that list it.
@@ -244,6 +245,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [01-ROOT.md#r-not-going-out-of-a-region](../../../chapters/01-ROOT.md#r-not-going-out-of-a-region)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.GrammarLaws`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.«定则内至外之线有出步»`: in `Becoming.«所经必同»`, listed under [What a line must hold, and what a regularity takes in](h.md#what-a-regularity-takes-in).
@@ -339,6 +341,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-relational-renewal-classification](../../../chapters/02-MAP.md#r-relational-renewal-classification), [02-MAP.md#r-regulation-from-one-side-and-locally](../../../chapters/02-MAP.md#r-regulation-from-one-side-and-locally), [02-MAP.md#t1](../../../chapters/02-MAP.md#t1), [02-MAP.md#r-becoming-dependence-dynamics](../../../chapters/02-MAP.md#r-becoming-dependence-dynamics)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.RelativePosition`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.Flow.ends_below_at`: in `Becoming.Flow.outrun_ends`, listed under [The rest outruns the renewal](b.md#the-rest-outruns-the-renewal); in `Becoming.Flow.ends_at_race_end`, listed under [Position does not protect](b.md#position-does-not-protect).
@@ -382,6 +385,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-becoming-dependence-dynamics](../../../chapters/02-MAP.md#r-becoming-dependence-dynamics)
 - **Uses between proofs.** None found. A use Lean's printer did not follow would not show here, and a chain that ends at a theorem listed here is shown where it starts ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Labelled`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
 
 <a id="margin-of-a-regime"></a>
 ### The point of no return of a regime
@@ -433,6 +437,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-margin-of-a-regime](../../../chapters/02-MAP.md#r-margin-of-a-regime), [02-MAP.md#renewal](../../../chapters/02-MAP.md#renewal), [02-MAP.md#t1](../../../chapters/02-MAP.md#t1)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.PacedStock`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Reached through theorems no dynamic lists.* Each step is one proof using the next. The chain is of the proofs as written: the first theorem need not need the last.
     - `Becoming.RegimeMargin.ends_below` → `Becoming.RegimeMargin.Adjusted.ends_below` → `Becoming.RegimeMargin.Adjusted.orbit_bound` → `Becoming.Amounts.falls_by_stretch`, listed under [The least loss as a premise of rest](g.md#least-loss-rest).
@@ -520,6 +525,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** The level outside the marked levels: there it makes no difference to the way after a step, while the net still ends where it falls below the need.
 - **Sources.** [02-MAP.md#turning-in-time](../../../chapters/02-MAP.md#turning-in-time), [02-MAP.md#r-going-alike-up-to-the-nets-end](../../../chapters/02-MAP.md#r-going-alike-up-to-the-nets-end), [02-MAP.md#r-turning-in-time](../../../chapters/02-MAP.md#r-turning-in-time), [02-MAP.md#r-a-way-of-units](../../../chapters/02-MAP.md#r-a-way-of-units)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Optimum`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.RegimeMargin.ends_below`, in `Becoming.WayOfUnits.takes_nothing_ends`, listed under [The point of no return of a regime](#margin-of-a-regime).
     - `Becoming.LineOnAStock.unending_iff_holds`, in `Becoming.WayOfUnits.unending_iff_holds` (told above as a case); `Becoming.LineOnAStock.unending_taken_below`, in `Becoming.WayOfUnits.unending_taken_below`, listed under [A line on a stock: units that leave offspring on a renewed level (存量上的一条线：在更新的水位上留下后代的单元)](#a-line-on-a-stock).
@@ -586,6 +592,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** The level between the needs of a way: two levels that meet the same needs leave the same next way, so how much is left above the needs met makes no difference to the way after the step, while it still enters the level after it.
 - **Sources.** [NOTE.md#r-a-line-on-a-stock](../../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dj-a-line-on-a-stock/NOTE.md#r-a-line-on-a-stock)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.PacedStock`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Law.stepWhile_steps_iff`, in `Becoming.LineOnAStock.one_need_ends` and `Becoming.LineOnAStock.NothingTakenEnds.ending_differs`; `Becoming.Law.stepWhile_none_iff`, in `Becoming.LineOnAStock.one_need_ends` and `Becoming.LineOnAStock.NothingTakenEnds.ending_differs`; `Becoming.Law.stepWhile_unending_iff`, in `Becoming.LineOnAStock.way_ends`, `Becoming.LineOnAStock.unending_iff_holds`, `Becoming.LineOnAStock.unending_taken_below`, `Becoming.LineOnAStock.unending_of_fixed` and 3 more; `Becoming.TurningInTime.asItWas_way`, in `Becoming.LineOnAStock.way_while_met`; and 2 more in the data file, listed under [A line that ends where the net ends, or while the net goes on](#turning-in-time).
     - `Becoming.WayUnderARule.tested_or_ends`, in `Becoming.LineOnAStock.way_ends`; `Becoming.WayUnderARule.unending_iff_tested`, in `Becoming.LineOnAStock.unending_iff_holds`; `Becoming.WayUnderARule.way_one_rule`, in `Becoming.LineOnAStock.unending_iff_holds`, listed under [A way of units on a stock under a rule set again (依复定之律而在存上之群行)](c.md#a-way-of-units-under-a-rule-set-again).
@@ -982,6 +989,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [04-LIFE.md#r-ending-laws-as-regimes-on-a-lineage](../../../chapters/04-LIFE.md#r-ending-laws-as-regimes-on-a-lineage), [04-LIFE.md#r-what-bounds-offspring-numbers](../../../chapters/04-LIFE.md#r-what-bounds-offspring-numbers)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Reproduction`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Web.kind_every_branch_ends_of_gone`, in `Becoming.LineageRegimes.degeneration_of_family_excess` (told above as a case), listed under [Degeneration from a horizon (退化)](#degeneration-from-a-horizon).
     - `Becoming.«生成退化不并»`, in `Becoming.LineageRegimes.stock_forces_neither`, listed under [Generation, keeping and degeneration at two grains (生成、守、退化)](h.md#generation-and-degeneration-at-two-grains).
@@ -1448,6 +1456,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** 0-axiom L2 core through UnifiedDrawdown; requires EmbodiedConversion uptake floors and non-zero active-site admissibility; biological recognition remains outside Lean.
 - **Sources.** [derived-evolutionary-drawdown-and-transitions.md#laws--规律](../../records/derived-evolutionary-drawdown-and-transitions.md#laws--规律)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Viability`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.TurningInTime.kept_within`, in `Becoming.EvolutionaryDrawdown.derived_regime_exhausts_within`, listed under [A line that ends where the net ends, or while the net goes on](#turning-in-time).
     - `Becoming.LineOnAStock.way_ends`, in `Becoming.EvolutionaryDrawdown.derived_line_grows_and_ends`, listed under [A line on a stock: units that leave offspring on a renewed level (存量上的一条线：在更新的水位上留下后代的单元)](#a-line-on-a-stock).

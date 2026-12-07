@@ -15,7 +15,7 @@
 2. For the reverse implication, retention, finite covers of the possible and admission of every arising kind suffice if for every finite list a formation of a kind outside it arises somewhere. (`Becoming.Reaching.keepsWidening_of_arising_outside`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. In a run with decided activity and kind equality, a widening held possible, realization, and an exact duplicate-free census returning within one bound, at or after any cutoff a formation of a kind outside any given list arises. Its kind is impossible with the part held at the cutoff and possible at a later state unreachable by held moves from that cutoff. Ceasing recurs. (`Becoming.Run.renewal_of_held_opening`)
-   - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 4. If equal presence bits of a fixed finite list of kinds carry every later admission back on a tail, the possible cannot keep widening. With decided activity and kind equality and exact finite active lists, if equal sets of active kinds carry admissions back and the possible keeps widening, kinds outside every finite list arise arbitrarily late. (`Becoming.KindProfiles.not_keepsWidening_of_kind_profile`, `Becoming.KindProfiles.arising_outside_of_kind_profile`)
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 

@@ -19,7 +19,7 @@
 4. Take plans whose leaves are descriptions, a leaf read at a configuration where it is the configuration's description: each is realized at the description of each configuration exactly where it is realized there, exactly where configurations the description identifies match parts into ones it identifies; the direction from description to configuration alone gives matching parts. (`Becoming.JointPlan.plans_lift_iff`, `Becoming.JointPlan.matchesParts_of_lifts`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. In a joint frame, through a code that reads the joint tests exactly and gives configurations passing the same joint tests one code: where the pairs of parts each configuration holds together are compact for the joint tests, every joint test holds wherever it cannot fail, and the leaves are read correctly through the code, every plan is realized at the code of a configuration exactly where it is realized there. (`Becoming.JointPlan.realizes_code_iff`, `Becoming.JointFrame.JointCompact`, `Becoming.JointFrame.TestsStable`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

@@ -388,6 +388,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#r-giving-that-waits-on-giving](../../../chapters/05-COLLECTIVES.md#r-giving-that-waits-on-giving), [05-COLLECTIVES.md#r-a-pair-tolerates-only-within-a-window](../../../chapters/05-COLLECTIVES.md#r-a-pair-tolerates-only-within-a-window)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Withholding`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.WindowedWaiting.gives_unless_errs`, in `Becoming.WindowedWaiting.Pair.alternator_gives_odd_within`, listed under [A pair tolerates only within a window](e.md#a-pair-tolerates-only-within-a-window).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
@@ -465,6 +466,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [01-ROOT.md#r-recurrence-without-premise](../../../chapters/01-ROOT.md#r-recurrence-without-premise), [01-ROOT.md#r-where-a-move-is-formed](../../../chapters/01-ROOT.md#r-where-a-move-is-formed), [03-KNOWING.md#r-identification-where-bounded](../../../chapters/03-KNOWING.md#r-identification-where-bounded), [03-KNOWING.md#r-identification-where-runs-part](../../../chapters/03-KNOWING.md#r-identification-where-runs-part)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Labelled`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Learning.diagonal_not_lasso`, in `Becoming.Parting.free_unbounded`, listed under [Extrapolation by elimination](d.md#learning-by-refutation).
     - `Becoming.Branching.Returns.reachable`, in `Becoming.Law.returns_iff_keeps`, listed under [Returning where the course branches](#returning-where-the-course-branches).
@@ -667,6 +669,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-unceasing-generation-needs-renewal](../../../chapters/02-MAP.md#r-unceasing-generation-needs-renewal), [02-MAP.md#r-continued-change-needs-openness](../../../chapters/02-MAP.md#r-continued-change-needs-openness), [02-MAP.md#r-no-finite-part-bears-taking](../../../chapters/02-MAP.md#r-no-finite-part-bears-taking), [07-SIGNIFICANCE.md#r-eventual-widening](../../../chapters/07-SIGNIFICANCE.md#r-eventual-widening), [07-SIGNIFICANCE.md#r-what-keeping-widening-needs](../../../chapters/07-SIGNIFICANCE.md#r-what-keeping-widening-needs)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Flow`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Flow.not_keepsWidening_along_supportedPassing`, in `Becoming.KindRelay.not_keepsWidening_supportedPassing` (told above as a case), listed under [What keeping widening needs, and what carries it](g.md#what-keeping-widening-needs).
     - `Becoming.Web.Unceasing.activeRenewer_recurs`, in `Becoming.Oscillation.unceasing`, listed under [Unceasing arising needs renewal](g.md#unceasing-generation-needs-renewal).

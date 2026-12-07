@@ -21,7 +21,7 @@
 5. As configurations of one slot, a self-joining fragment and one that cannot join itself do not pass the same branching tests of the retained frame, and every description whose equal codes pass the same retained tests gives them different codes. (`Becoming.Joining.SelfJoinable`, `Becoming.Joining.retained_apart`, `Becoming.Joining.retained_codes_apart`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. The one fragment of the one-fragment joining joins itself and the traced passage of the process that moves once does not; the self-joining test of retained references holds at the one fragment and fails at the passage, and every code reading the retained tests exactly gives the idle start and the passage different codes. (`Becoming.Fragment.passageTrace`, `Becoming.Fragment.once_self_apart`, `Becoming.Fragment.once_retained_apart`, `Becoming.Fragment.once_codes_apart`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* lumping; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

@@ -67,6 +67,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [01-ROOT.md#r-shared-laws-on-the-grammar](../../../chapters/01-ROOT.md#r-shared-laws-on-the-grammar)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Amounts` and `Becoming.GrammarLaws`, and their lines were printed before those modules last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.«屡则或屡»`: in `Becoming.Amounts.rests_of_finite_reading`, listed under [The least loss as a premise of rest](#least-loss-rest).
@@ -275,6 +276,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [07-SIGNIFICANCE.md#r-what-keeping-widening-needs](../../../chapters/07-SIGNIFICANCE.md#r-what-keeping-widening-needs)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Amounts` and `Becoming.Flow`, printed before those modules last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.ClosedCycle.stock_one`, in `Becoming.ClosedCycle.bounded_while_opening`, listed under [A closed cycle sustains unceasing arising, without dissipation](f.md#closed-cycle-without-dissipation).
   - *Reached through theorems no dynamic lists.* Each step is one proof using the next. The chain is of the proofs as written: the first theorem need not need the last.
@@ -470,6 +472,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-continued-change-needs-openness](../../../chapters/02-MAP.md#r-continued-change-needs-openness), [01-ROOT.md#r-laws-of-one-step](../../../chapters/01-ROOT.md#r-laws-of-one-step), [01-ROOT.md#r-counting-under-enclosure](../../../chapters/01-ROOT.md#r-counting-under-enclosure)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Flow`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Cycle.closed_more`, in `Becoming.World.exchange_needs`, listed under [No finite part bears taking](b.md#no-finite-part-bears-taking).
     - `Becoming.World.InAmounts.rests_unrefuted_of_stops`, in `Becoming.World.rests_unrefuted` (told above as a case), listed under [Rest exactly where the total stops falling](#rest-exactly-where-falls-stop).
@@ -692,6 +695,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-least-loss-rest](../../../chapters/02-MAP.md#r-least-loss-rest), [02-MAP.md#r-rest-by-balance](../../../chapters/02-MAP.md#r-rest-by-balance), [02-MAP.md#r-rest-from-a-finite-reading](../../../chapters/02-MAP.md#r-rest-from-a-finite-reading)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Amounts`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.«屡则或屡»`, in `Becoming.Amounts.rests_of_finite_reading`, listed under [The grammar's law of rest: falls that end do not recur](#falls-that-end-do-not-recur).
     - `Becoming.Amounts.rests_unrefuted_of_finite_reading`, in `Becoming.Amounts.rests_of_finite_reading`, listed under [Rest exactly where the total stops falling](#rest-exactly-where-falls-stop).
@@ -864,6 +868,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-unceasing-generation-needs-renewal](../../../chapters/02-MAP.md#r-unceasing-generation-needs-renewal), [02-MAP.md#r-arising-needs-change](../../../chapters/02-MAP.md#r-arising-needs-change)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Flow`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.falls_not_recurring`, in `Becoming.Flow.uptake_needs_replenishment_from` and `Becoming.Web.dissipation_arising_not_recurring`, listed under [Renewal and consumption classify runs](h.md#becoming-renewal-reading).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
@@ -969,6 +974,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#r-a-code-formed-between-formations](../../../chapters/05-COLLECTIVES.md#r-a-code-formed-between-formations), [05-COLLECTIVES.md#r-synonyms-and-coined-forms](../../../chapters/05-COLLECTIVES.md#r-synonyms-and-coined-forms)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.SharedCodes`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.CrossSituational.narrows`, in `Becoming.SharedCodes.kept_bars`, listed under [Chosen encounters: records only narrow the candidates, and a wrong unique binding can meet the stopping rule](d.md#encounter-selection-and-revision).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.

@@ -19,9 +19,9 @@
 4. Under excluded middle as a named hypothesis, where each move from each configuration of both frames has listed outcomes, configurations passing the same branching tests are alike, so they are alike exactly where they pass the same branching tests; neither the moves, nor the claims, nor the configurations need be listed. (`Becoming.alike_of_sameBranchingTests_of_em`, `Becoming.alike_iff_sameBranchingTests_of_em`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. Without excluded middle, where the moves and claims are listed, the claims decided and each move's outcomes listed in both frames, the configurations possibly infinitely many, configurations are alike exactly where they pass the same branching tests, given that of two decided families, each holding at a step where it holds at the next and one of them holding at each step, one holds at every step. (`Becoming.EitherThroughout`, `Becoming.OutcomesListed`, `Becoming.OutcomesListed.alike_iff_sameBranchingTests`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 6. That configurations passing the same branching tests are alike, for every pair of frames with one move and no claims whose moves have listed outcomes, holds exactly where, of two decided families each holding at a step where it holds at the next and one of which holds at each step, one holds at every step. (`Becoming.alike_of_sameBranchingTests_outcomes_iff`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

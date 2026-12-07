@@ -21,7 +21,7 @@
 5. From zero, take one more unit exactly when feasible and its grade is higher. With a reachable strict peak, intake at each time is the smaller of the elapsed steps and the peak intake. (`Becoming.Measure.peak_stop`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. When two courses prescribe stops at intakes a < b and give equal readings at a, no Boolean decision on those readings stops exactly at the prescribed intake on both courses. (`Becoming.Measure.split_stop`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure; its declarations do not reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions

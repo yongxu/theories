@@ -17,7 +17,7 @@
 3. Both stocks balance on the course with unit refill. Under its release, refill and restart rules, if first depletion is at step n and initial capacity is M, the full starting state returns at every multiple of n + M. (`Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 4. On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero. (`Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.two_rest_stays`)
-   - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
