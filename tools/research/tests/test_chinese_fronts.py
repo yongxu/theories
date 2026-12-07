@@ -291,7 +291,7 @@ class LandingPageTests(unittest.TestCase):
             'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, text)
-        self.assertNotIn('LENSES.zh.md', text)
+        self.assertNotRegex(text, r'(?<![A-Za-z0-9-])LENSES\.zh\.md')
         self.assertEqual(text.count('义以英文版为准'), 1)
         self.assertNotIn('尚无独立的人工审查记录', text)
 

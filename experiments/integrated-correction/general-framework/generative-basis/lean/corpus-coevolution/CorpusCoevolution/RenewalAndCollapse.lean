@@ -32,9 +32,9 @@ theorem nat_le_zero_eq : ∀ {n : Nat}, n ≤ 0 → n = 0
   | 0, _ => rfl
 
 theorem nat_eq_or_lt_of_le {a b : Nat} (h : a ≤ b) : a = b ∨ a < b :=
-  match nat_lt_or_ge a b with
+  match Nat.lt_or_ge a b with
   | Or.inl hlt => Or.inr hlt
-  | Or.inr hge => Or.inl (nat_le_antisymm h hge)
+  | Or.inr hge => Or.inl (Nat.le_antisymm h hge)
 
 /-- Support monotonicity across ungrounded synthetic generations: once a concept drops out at
 generation `k`, it never returns in any later generation `m ≥ k`. -/
@@ -146,7 +146,7 @@ theorem ungrounded_generations_drain_reserve (v₀ r₀ : Nat) :
       (renewalRun (fun _ => false) { vocab := v₀, reserve := r₀, anomalyNamed := false } t).reserve = r₀ - t ∧
         (renewalRun (fun _ => false) { vocab := v₀, reserve := r₀, anomalyNamed := false } t).anomalyNamed = false by
     have hAt := h r₀
-    rw [nat_sub_self] at hAt
+    rw [Becoming.sub_eq_zero_of_le (Nat.le_refl r₀)] at hAt
     exact hAt
   intro t
   induction t with
@@ -157,7 +157,7 @@ theorem ungrounded_generations_drain_reserve (v₀ r₀ : Nat) :
     unfold renewalStep
     rw [ih.2]
     change (renewalRun (fun _ => false) _ t').reserve - 1 = r₀ - (t' + 1) ∧ false = false
-    rw [ih.1, nat_sub_sub]
+    rw [ih.1, Becoming.Naturals.sub_sub]
     exact ⟨rfl, rfl⟩
 
 /-- **Grounded residual concept birth (`grounded_residual_births_concept`):**
@@ -210,15 +210,15 @@ theorem surprise_loop_le_sub (r₀ noise n : Nat) :
     surpriseLoopReserve r₀ noise n ≤ r₀ - n * (1 + noise) := by
   induction n with
   | zero =>
-    rw [nat_zero_mul]
-    exact nat_le_refl r₀
+    rw [Nat.zero_mul]
+    exact Nat.le_refl r₀
   | succ n' ih =>
     have hDec : surpriseLoopReserve r₀ noise n' - (1 + noise) ≤ (r₀ - n' * (1 + noise)) - (1 + noise) :=
-      nat_sub_le_sub_right ih (1 + noise)
-    have hMul : (n' + 1) * (1 + noise) = n' * (1 + noise) + (1 + noise) := nat_succ_mul n' (1 + noise)
+      Nat.sub_le_sub_right ih (1 + noise)
+    have hMul : (n' + 1) * (1 + noise) = n' * (1 + noise) + (1 + noise) := Nat.succ_mul n' (1 + noise)
     change surpriseLoopReserve r₀ noise n' - (1 + noise) ≤ r₀ - (n' + 1) * (1 + noise)
     rw [hMul]
-    rw [← nat_sub_sub r₀ (n' * (1 + noise)) (1 + noise)]
+    rw [← Becoming.Naturals.sub_sub r₀ (n' * (1 + noise)) (1 + noise)]
     exact hDec
 
 theorem uniform_loop_exact (r₀ n : Nat) :
@@ -227,7 +227,7 @@ theorem uniform_loop_exact (r₀ n : Nat) :
   | zero => rfl
   | succ n' ih =>
     change uniformLoopReserve r₀ n' - 1 = r₀ - (n' + 1)
-    rw [ih, nat_sub_sub]
+    rw [ih, Becoming.Naturals.sub_sub]
 
 /-- **Unverified surprise amplification trap (`unverified_surprise_amplifies_noise_wall`):**
 with `noise ≥ 1` and `r₀ = 2 * k`, surprise amplification exhausts reserve by generation `k`
@@ -238,26 +238,26 @@ theorem unverified_surprise_amplifies_noise_wall (k noise : Nat) (hNoise : 1 ≤
       k ≤ uniformLoopReserve (2 * k) k ∧
       ∀ n : Nat, receiptGatedReserve (2 * k) n = 2 * k := by
   have hTwoLe : 2 * k ≤ k * (1 + noise) := by
-    have h1 : 2 ≤ 1 + noise := nat_add_le_add_left hNoise 1
+    have h1 : 2 ≤ 1 + noise := Nat.add_le_add_left hNoise 1
     calc
-      2 * k = k * 2 := nat_mul_comm 2 k
-      _ ≤ k * (1 + noise) := nat_mul_le_mul_left k h1
-  have hSubZero : 2 * k - k * (1 + noise) = 0 := nat_sub_eq_zero_of_le hTwoLe
+      2 * k = k * 2 := Nat.mul_comm 2 k
+      _ ≤ k * (1 + noise) := Nat.mul_le_mul_left k h1
+  have hSubZero : 2 * k - k * (1 + noise) = 0 := Becoming.sub_eq_zero_of_le hTwoLe
   have hSurpZero : surpriseLoopReserve (2 * k) noise k = 0 :=
     nat_le_zero_eq (by rw [← hSubZero]; exact surprise_loop_le_sub (2 * k) noise k)
   have hUnif : k ≤ uniformLoopReserve (2 * k) k := by
     rw [uniform_loop_exact]
     have h2 : 2 * k = k + k := by
       change (1 + 1) * k = k + k
-      rw [nat_succ_mul, nat_succ_mul, nat_zero_mul, nat_zero_add]
+      rw [Nat.succ_mul, Nat.succ_mul, Nat.zero_mul, Nat.zero_add]
     have hSub : (k + k) - k = k := by
-      have hC := nat_sub_add_cancel (Nat.le_add_left k k)
+      have hC := Becoming.Naturals.sub_add_cancel (Nat.le_add_left k k)
       have hAddSub : ((k + k) - k) + k = k + k := hC
-      have hLeft : (k + k) - k ≤ k := nat_le_of_add_le_add_right (by rw [hAddSub]; exact nat_le_refl (k + k))
-      have hRight : k ≤ (k + k) - k := nat_le_of_add_le_add_right (by rw [hAddSub]; exact nat_le_refl (k + k))
-      exact nat_le_antisymm hLeft hRight
+      have hLeft : (k + k) - k ≤ k := Becoming.le_of_add_le_add_right _ (by rw [hAddSub]; exact Nat.le_refl (k + k))
+      have hRight : k ≤ (k + k) - k := Becoming.le_of_add_le_add_right _ (by rw [hAddSub]; exact Nat.le_refl (k + k))
+      exact Nat.le_antisymm hLeft hRight
     rw [h2, hSub]
-    exact nat_le_refl k
+    exact Nat.le_refl k
   exact ⟨hSurpZero, hUnif, fun n => by cases n <;> rfl⟩
 
 /-- **Babel over-coinage wall (`babel_overcoinage_breaches_reserve`):**
@@ -269,9 +269,9 @@ theorem babel_overcoinage_breaches_reserve (floor upkeepPerWord reserveMax : Nat
   refine ⟨reserveMax + 1, ?_⟩
   have hMul : reserveMax + 1 ≤ (reserveMax + 1) * upkeepPerWord := by
     calc
-      reserveMax + 1 = (reserveMax + 1) * 1 := (nat_mul_one (reserveMax + 1)).symm
-      _ ≤ (reserveMax + 1) * upkeepPerWord := nat_mul_le_mul_left (reserveMax + 1) hUp
-  exact nat_lt_of_lt_of_le (Nat.lt_succ_self reserveMax)
-    (nat_le_trans hMul (Nat.le_add_left ((reserveMax + 1) * upkeepPerWord) floor))
+      reserveMax + 1 = (reserveMax + 1) * 1 := (Nat.mul_one (reserveMax + 1)).symm
+      _ ≤ (reserveMax + 1) * upkeepPerWord := Nat.mul_le_mul_left (reserveMax + 1) hUp
+  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self reserveMax)
+    (Nat.le_trans hMul (Nat.add_le_add_left (Nat.zero_le floor) ((reserveMax + 1) * upkeepPerWord) |> fun _ => Nat.le_add_left ((reserveMax + 1) * upkeepPerWord) floor))
 
 end CorpusCoevolution.RenewalAndCollapse

@@ -1,3 +1,5 @@
+import Becoming.Kernel.FiniteCounting
+
 /-!
 # BatchCoordination.BatchAmortization — Micro-Batch Amortization, Bottleneck Migration, and Sharded Deferred Views
 
@@ -28,104 +30,6 @@ or stage capacities on real distributed workloads; choice of `B_star` when conte
 
 namespace BatchCoordination
 
-/-! ## 0. Strictly `0`-Axiom `Nat` Arithmetic Helpers -/
-
-theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
-  induction a with
-  | zero => rw [Nat.zero_add, Nat.zero_mul, Nat.zero_add]
-  | succ k ih =>
-    rw [Nat.succ_add, Nat.succ_mul, ih, Nat.succ_mul, Nat.add_assoc, Nat.add_comm (b * c) c,
-      Nat.add_assoc]
-
-theorem nat_mul_add (a b c : Nat) : a * (b + c) = a * b + a * c := by
-  rw [Nat.mul_comm, nat_add_mul, Nat.mul_comm a b, Nat.mul_comm a c]
-
-theorem nat_mul_assoc (a b c : Nat) : a * b * c = a * (b * c) := by
-  induction c with
-  | zero => rw [Nat.mul_zero, Nat.mul_zero, Nat.mul_zero]
-  | succ k ih => rw [Nat.mul_succ, Nat.mul_succ, nat_mul_add, ih]
-
-theorem nat_add_sub_cancel (a b : Nat) : a + b - b = a := by
-  induction b with
-  | zero => rw [Nat.add_zero, Nat.sub_zero]
-  | succ k ih => rw [Nat.add_succ, Nat.succ_sub_succ, ih]
-
-theorem nat_min_eq_left {a b : Nat} (h : a ≤ b) : Nat.min a b = a := by
-  change (if a ≤ b then a else b) = a
-  rw [if_pos h]
-
-theorem nat_min_eq_right {a b : Nat} (h : b ≤ a) : Nat.min a b = b := by
-  change (if a ≤ b then a else b) = b
-  by_cases hab : a ≤ b
-  · rw [if_pos hab]; exact Nat.le_antisymm hab h
-  · rw [if_neg hab]
-
-theorem nat_min_le_left (a b : Nat) : Nat.min a b ≤ a := by
-  cases Nat.le_total a b with
-  | inl h => exact Eq.subst (motive := fun v => v ≤ a) (nat_min_eq_left h).symm (Nat.le_refl a)
-  | inr h => exact Eq.subst (motive := fun v => v ≤ a) (nat_min_eq_right h).symm h
-
-theorem nat_min_le_right (a b : Nat) : Nat.min a b ≤ b := by
-  cases Nat.le_total a b with
-  | inl h => exact Eq.subst (motive := fun v => v ≤ b) (nat_min_eq_left h).symm h
-  | inr h => exact Eq.subst (motive := fun v => v ≤ b) (nat_min_eq_right h).symm (Nat.le_refl b)
-
-theorem nat_sub_add_cancel {a b : Nat} (h : a ≤ b) : (b - a) + a = b := by
-  induction a generalizing b with
-  | zero => rw [Nat.sub_zero, Nat.add_zero]
-  | succ k ih =>
-    cases b with
-    | zero => cases Nat.not_lt_zero _ h
-    | succ m =>
-      rw [Nat.succ_sub_succ, Nat.add_succ]
-      exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
-
-theorem nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a := by
-  induction a generalizing b with
-  | zero =>
-    rw [Nat.sub_zero]
-    exact h
-  | succ k ih =>
-    cases b with
-    | zero => cases Nat.not_lt_zero _ h
-    | succ m =>
-      rw [Nat.succ_sub_succ]
-      exact ih (Nat.lt_of_succ_lt_succ h)
-
-theorem nat_mul_lt_mul_of_pos_right {a b c : Nat} (hab : a < b) (hc : 0 < c) :
-    a * c < b * c := by
-  induction c with
-  | zero => cases Nat.not_lt_zero _ hc
-  | succ k ih =>
-    cases k with
-    | zero =>
-      rw [Nat.mul_one, Nat.mul_one]
-      exact hab
-    | succ m =>
-      have hSub : a * (m + 1) < b * (m + 1) := ih (Nat.succ_pos m)
-      rw [Nat.mul_succ a (m + 1), Nat.mul_succ b (m + 1)]
-      exact Nat.add_lt_add hSub hab
-
-theorem nat_lt_of_mul_lt_mul_right {a b c : Nat} (h : a * c < b * c) : a < b := by
-  cases Nat.lt_or_ge a b with
-  | inl hlt => exact hlt
-  | inr hge =>
-    have hLe : b * c ≤ a * c := Nat.mul_le_mul_right c hge
-    exact False.elim (Nat.not_lt_of_ge hLe h)
-
-theorem nat_lt_of_add_lt_add_right {a b c : Nat} (h : a + c < b + c) : a < b := by
-  induction c with
-  | zero =>
-    rw [Nat.add_zero, Nat.add_zero] at h
-    exact h
-  | succ k ih =>
-    rw [Nat.add_succ, Nat.add_succ] at h
-    exact ih (Nat.lt_of_succ_lt_succ h)
-
-theorem nat_lt_of_add_lt_add_left {a b c : Nat} (h : c + a < c + b) : a < b := by
-  rw [Nat.add_comm c a, Nat.add_comm c b] at h
-  exact nat_lt_of_add_lt_add_right h
-
 /-! ## 1. Micro-Batch Amortization Viability Cone -/
 
 /-- Total coordination draw for a micro-batch of size `B`: fixed global synchronization overhead
@@ -146,11 +50,11 @@ def perItemWithinCap (G L c B cap : Nat) : Prop :=
 theorem totalDraw_mul_expand (G L c B1 B2 : Nat) :
     totalDraw G L c B1 * B2 = G * B2 + B1 * B2 * L + c * B1 * B2 * B1 := by
   unfold totalDraw
-  rw [nat_add_mul, nat_add_mul]
+  rw [Becoming.add_mul_split, Becoming.add_mul_split]
   have hMid : B1 * L * B2 = B1 * B2 * L := by
-    rw [nat_mul_assoc, Nat.mul_comm L B2, ← nat_mul_assoc]
+    rw [Becoming.mul_assoc_nat, Nat.mul_comm L B2, ← Becoming.mul_assoc_nat]
   have hQuad : c * B1 * B1 * B2 = c * B1 * B2 * B1 := by
-    rw [nat_mul_assoc (c * B1) B1 B2, Nat.mul_comm B1 B2, ← nat_mul_assoc]
+    rw [Becoming.mul_assoc_nat (c * B1) B1 B2, Nat.mul_comm B1 B2, ← Becoming.mul_assoc_nat]
   rw [hMid, hQuad]
 
 /-- Exact cancellation of the linear term `L` in cross-multiplied average draw comparisons. -/
@@ -170,9 +74,9 @@ theorem avgDrawLt_iff_quad (G L c B1 B2 : Nat) :
       (G * B1 + c * B1 * B2 * B2) + B2 * B1 * L := by
     rw [Nat.add_assoc, Nat.add_comm (B2 * B1 * L) (c * B1 * B2 * B2), ← Nat.add_assoc]
   have hC : c * B2 * B1 * B2 = c * B1 * B2 * B2 := by
-    rw [nat_mul_assoc c B2 B1, Nat.mul_comm B2 B1, ← nat_mul_assoc]
+    rw [Becoming.mul_assoc_nat c B2 B1, Nat.mul_comm B2 B1, ← Becoming.mul_assoc_nat]
   rw [hC, h1, h2]
-  exact ⟨fun h => nat_lt_of_add_lt_add_right h,
+  exact ⟨fun h => Nat.lt_of_add_lt_add_right h,
          fun h => Nat.add_lt_add_right h (B2 * B1 * L)⟩
 
 /-- **Singleton Cap Wall:** When global overhead `G` pushes `G + L + c` above the per-item cap
@@ -192,9 +96,9 @@ theorem oversized_batch_exceeds_cap_wall {G L c B cap : Nat}
     (hPos : 0 < B) (hOver : cap < L + c * B) :
     ¬ perItemWithinCap G L c B cap := by
   intro ⟨_, hLe⟩
-  have hMul : cap * B < (L + c * B) * B := nat_mul_lt_mul_of_pos_right hOver hPos
+  have hMul : cap * B < (L + c * B) * B := Nat.mul_lt_mul_of_pos_right hOver hPos
   have hEq : (L + c * B) * B = B * L + c * B * B := by
-    rw [nat_add_mul, Nat.mul_comm L B]
+    rw [Becoming.add_mul_split, Nat.mul_comm L B]
   have hSumLe : B * L + c * B * B ≤ totalDraw G L c B := by
     unfold totalDraw
     rw [Nat.add_assoc]
@@ -205,20 +109,20 @@ theorem oversized_batch_exceeds_cap_wall {G L c B cap : Nat}
 /-- Exact threshold for beating singleton batching (`1 < B`): `avgDrawLt G L c B 1 ↔ c * B < G`. -/
 theorem microbatch_beats_singleton_iff {G L c B : Nat} (hGt : 1 < B) :
     avgDrawLt G L c B 1 ↔ c * B < G := by
-  have hPosD : 0 < B - 1 := nat_sub_pos_of_lt hGt
+  have hPosD : 0 < B - 1 := (Becoming.CoreHelpers.positiveFloor Nat.zero_lt_one).mpr hGt
   have hSplit : 1 + (B - 1) = B := by
     rw [Nat.add_comm]
-    exact nat_sub_add_cancel (Nat.le_of_lt hGt)
+    exact Becoming.Naturals.sub_add_cancel (Nat.le_of_lt hGt)
   have hQuad := avgDrawLt_iff_quad G L c B 1
   have hReduce :
       (G * 1 + c * B * 1 * B < G * B + c * B * 1 * 1) ↔
         c * B * (B - 1) < G * (B - 1) := by
     rw [Nat.mul_one, Nat.mul_one, Nat.mul_one]
     have hGB : G * B = G + G * (B - 1) := by
-      conv => lhs; rw [← hSplit, nat_mul_add, Nat.mul_one]
+      conv => lhs; rw [← hSplit, Becoming.CoreHelpers.mul_add_nat, Nat.mul_one]
     have hCB : c * B * B = c * B + c * B * (B - 1) := by
       conv => lhs; arg 2; rw [← hSplit]
-      rw [nat_mul_add, Nat.mul_one]
+      rw [Becoming.CoreHelpers.mul_add_nat, Nat.mul_one]
     rw [hGB, hCB]
     have hLhs : G + (c * B + c * B * (B - 1)) = c * B * (B - 1) + (G + c * B) := by
       rw [← Nat.add_assoc, Nat.add_comm (G + c * B) (c * B * (B - 1))]
@@ -226,28 +130,30 @@ theorem microbatch_beats_singleton_iff {G L c B : Nat} (hGt : 1 < B) :
       rw [Nat.add_assoc, Nat.add_comm (G * (B - 1)) (c * B), ← Nat.add_assoc,
         Nat.add_comm (G + c * B) (G * (B - 1))]
     rw [hLhs, hRhs]
-    exact ⟨fun h => nat_lt_of_add_lt_add_right h,
+    exact ⟨fun h => Nat.lt_of_add_lt_add_right h,
            fun h => Nat.add_lt_add_right h (G + c * B)⟩
   have hDiv : (c * B * (B - 1) < G * (B - 1)) ↔ c * B < G :=
-    ⟨nat_lt_of_mul_lt_mul_right, fun h => nat_mul_lt_mul_of_pos_right h hPosD⟩
+    ⟨fun h => (Nat.lt_or_ge (c * B) G).elim id fun hge =>
+        False.elim (Nat.not_lt_of_ge (Nat.mul_le_mul_right (B - 1) hge) h),
+     fun h => Nat.mul_lt_mul_of_pos_right h hPosD⟩
   exact Iff.trans hQuad (Iff.trans hReduce hDiv)
 
 /-- Exact threshold for beating a larger batch (`B1 < B2`): `avgDrawLt G L c B1 B2 ↔ G < c * B1 * B2`. -/
 theorem microbatch_beats_larger_iff {G L c B1 B2 : Nat} (hLt : B1 < B2) :
     avgDrawLt G L c B1 B2 ↔ G < c * B1 * B2 := by
-  have hPosD : 0 < B2 - B1 := nat_sub_pos_of_lt hLt
+  have hPosD : 0 < B2 - B1 := (Becoming.CoreHelpers.positiveFloor Nat.zero_lt_one).mpr (Nat.add_comm B1 1 ▸ hLt)
   have hSplit : B1 + (B2 - B1) = B2 := by
     rw [Nat.add_comm]
-    exact nat_sub_add_cancel (Nat.le_of_lt hLt)
+    exact Becoming.Naturals.sub_add_cancel (Nat.le_of_lt hLt)
   have hQuad := avgDrawLt_iff_quad G L c B1 B2
   have hReduce :
       (G * B2 + c * B1 * B2 * B1 < G * B1 + c * B1 * B2 * B2) ↔
         G * (B2 - B1) < c * B1 * B2 * (B2 - B1) := by
     have hGB2 : G * B2 = G * B1 + G * (B2 - B1) := by
-      conv => lhs; rw [← hSplit, nat_mul_add]
+      conv => lhs; rw [← hSplit, Becoming.CoreHelpers.mul_add_nat]
     have hCB2 : c * B1 * B2 * B2 = c * B1 * B2 * B1 + c * B1 * B2 * (B2 - B1) := by
       conv => lhs; arg 2; rw [← hSplit]
-      rw [nat_mul_add]
+      rw [Becoming.CoreHelpers.mul_add_nat]
     rw [hGB2, hCB2]
     have hLhs : G * B1 + G * (B2 - B1) + c * B1 * B2 * B1 =
         (G * B1 + c * B1 * B2 * B1) + G * (B2 - B1) := by
@@ -256,10 +162,12 @@ theorem microbatch_beats_larger_iff {G L c B1 B2 : Nat} (hLt : B1 < B2) :
         (G * B1 + c * B1 * B2 * B1) + c * B1 * B2 * (B2 - B1) := by
       rw [← Nat.add_assoc]
     rw [hLhs, hRhs]
-    exact ⟨fun h => nat_lt_of_add_lt_add_left h,
+    exact ⟨fun h => Becoming.Naturals.lt_of_add_lt_add_left h,
            fun h => Nat.add_lt_add_left h (G * B1 + c * B1 * B2 * B1)⟩
   have hDiv : (G * (B2 - B1) < c * B1 * B2 * (B2 - B1)) ↔ G < c * B1 * B2 :=
-    ⟨nat_lt_of_mul_lt_mul_right, fun h => nat_mul_lt_mul_of_pos_right h hPosD⟩
+    ⟨fun h => (Nat.lt_or_ge G (c * B1 * B2)).elim id fun hge =>
+        False.elim (Nat.not_lt_of_ge (Nat.mul_le_mul_right (B2 - B1) hge) h),
+     fun h => Nat.mul_lt_mul_of_pos_right h hPosD⟩
   exact Iff.trans hQuad (Iff.trans hReduce hDiv)
 
 /-- **Micro-Batch Viability Cone Sandwich:** Any interior batch size `1 < B_star < B_hi` with
@@ -289,7 +197,7 @@ theorem microbatch_cap_cone_witness :
 def minCap : List Nat → Nat
   | [] => 0
   | [x] => x
-  | x :: y :: rest => Nat.min x (minCap (y :: rest))
+  | x :: y :: rest => Becoming.CoreHelpers.natMin x (minCap (y :: rest))
 
 /-- Indexed capacity lookup (`0` out of bounds). -/
 def getCap : List Nat → Nat → Nat
@@ -352,9 +260,9 @@ theorem minCap_le : ∀ (caps : List Nat) (j : Nat), j < caps.length → minCap 
   | [], _, hj => False.elim (Nat.not_lt_zero _ hj)
   | [x], 0, _ => Nat.le_refl x
   | [_], _ + 1, hj => False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hj))
-  | x :: y :: rest, 0, _ => nat_min_le_left x (minCap (y :: rest))
+  | x :: y :: rest, 0, _ => Becoming.CoreHelpers.natMin_le_left x (minCap (y :: rest))
   | x :: y :: rest, j + 1, hj =>
-    Nat.le_trans (nat_min_le_right x (minCap (y :: rest)))
+    Nat.le_trans (Becoming.CoreHelpers.natMin_le_right x (minCap (y :: rest)))
       (minCap_le (y :: rest) j (Nat.lt_of_succ_lt_succ hj))
 
 theorem exists_minCap : ∀ (caps : List Nat), caps ≠ [] →
@@ -366,9 +274,9 @@ theorem exists_minCap : ∀ (caps : List Nat), caps ≠ [] →
     | ⟨j, hj, hEq⟩ =>
       match Nat.le_total x (minCap (y :: rest)) with
       | .inl hle =>
-        ⟨0, Nat.zero_lt_succ _, (nat_min_eq_left hle).symm⟩
+        ⟨0, Nat.zero_lt_succ _, (Becoming.CoreHelpers.natMin_eq_left hle).symm⟩
       | .inr hge =>
-        ⟨j + 1, Nat.succ_lt_succ hj, hEq.trans (nat_min_eq_right hge).symm⟩
+        ⟨j + 1, Nat.succ_lt_succ hj, hEq.trans (Becoming.CoreHelpers.natMin_eq_right hge).symm⟩
 
 theorem eq_minCap_of_bounds {caps : List Nat} {m : Nat} (hNe : caps ≠ [])
     (hLower : ∀ j, j < caps.length → m ≤ getCap caps j)
@@ -501,15 +409,16 @@ theorem deferred_reduce_saves_global_draws {k G : Nat} (hk : 2 ≤ k) (hG : 0 < 
     0 < (k - 1) * G := by
   unfold eagerGlobalDraws deferredGlobalDraws
   have hk1 : 1 < k := Nat.lt_of_lt_of_le (by decide) hk
-  have hDiffPos : 0 < k - 1 := nat_sub_pos_of_lt hk1
+  have hDiffPos : 0 < k - 1 :=
+    (Becoming.CoreHelpers.positiveFloor Nat.zero_lt_one).mpr hk
   have hProdPos : 0 < (k - 1) * G := by
     rw [Nat.mul_comm]
     exact Nat.mul_pos hG hDiffPos
   have hSplit : k * G = (k - 1) * G + G := by
-    have hSub : (k - 1) + 1 = k := nat_sub_add_cancel (Nat.le_of_lt hk1)
-    conv => lhs; rw [← hSub, nat_add_mul, Nat.one_mul]
+    have hSub : (k - 1) + 1 = k := Becoming.Naturals.sub_add_cancel (Nat.le_of_lt hk1)
+    conv => lhs; rw [← hSub, Becoming.add_mul_split, Nat.one_mul]
   have hSubEq : k * G - G = (k - 1) * G := by
-    rw [hSplit, nat_add_sub_cancel]
+    rw [hSplit, Becoming.Naturals.add_sub_cancel]
   have hLt : G < k * G := by
     rw [hSplit]
     exact Nat.lt_add_of_pos_left hProdPos

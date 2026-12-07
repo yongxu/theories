@@ -94,23 +94,6 @@ theorem nat_le_of_mul_le_mul_pos_right {a b c : Nat} (hPos : 0 < c) (h : a * c �
     have hStrict : b * c < a * c := Nat.mul_lt_mul_of_pos_right hGt hPos
     exact False.elim (Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hStrict h))
 
-/-- Zero-axiom local helper for left multiplication monotonicity. -/
-theorem nat_mul_le_mul_left (c : Nat) {a b : Nat} (h : a ≤ b) : c * a ≤ c * b := by
-  rw [Nat.mul_comm c a, Nat.mul_comm c b]
-  exact Nat.mul_le_mul_right c h
-
-/-- Zero-axiom local left-distributivity helper via `nat_add_mul` and `Nat.mul_comm`. -/
-theorem nat_mul_add (a x y : Nat) : a * (x + y) = a * x + a * y := by
-  rw [Nat.mul_comm a (x + y), nat_add_mul, Nat.mul_comm x a, Nat.mul_comm y a]
-
-/-- Zero-axiom local associativity of `Nat` multiplication (`Nat.mul_assoc` pulls `propext`). -/
-theorem nat_mul_assoc (a b c : Nat) : (a * b) * c = a * (b * c) := by
-  induction c with
-  | zero => rfl
-  | succ c ih =>
-    change (a * b) * c + a * b = a * (b * c + b)
-    rw [ih, nat_mul_add]
-
 /-- Zero-axiom induction helper for `scale ^ t * M t ≤ (scale + delta) ^ t * M 0`. -/
 theorem bounded_gain_process_le_pow
     (scale delta : Nat)
@@ -126,15 +109,15 @@ theorem bounded_gain_process_le_pow
   | succ t ih =>
     change (scale ^ t * scale) * M (t + 1) ≤ ((scale + delta) ^ t * (scale + delta)) * M 0
     have h1 : (scale ^ t * scale) * M (t + 1) = scale ^ t * (scale * M (t + 1)) :=
-      nat_mul_assoc (scale ^ t) scale (M (t + 1))
+      Becoming.mul_assoc_nat (scale ^ t) scale (M (t + 1))
     have h2 : scale ^ t * (scale * M (t + 1)) ≤ scale ^ t * ((scale + delta) * M t) :=
-      nat_mul_le_mul_left (scale ^ t) (hStep t)
+      Nat.mul_le_mul_left (scale ^ t) (hStep t)
     have h3 : scale ^ t * ((scale + delta) * M t) = (scale + delta) * (scale ^ t * M t) := by
-      rw [← nat_mul_assoc, Nat.mul_comm (scale ^ t) (scale + delta), nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (scale ^ t) (scale + delta), Becoming.mul_assoc_nat]
     have h4 : (scale + delta) * (scale ^ t * M t) ≤ (scale + delta) * ((scale + delta) ^ t * M 0) :=
-      nat_mul_le_mul_left (scale + delta) ih
+      Nat.mul_le_mul_left (scale + delta) ih
     have h5 : (scale + delta) * ((scale + delta) ^ t * M 0) = ((scale + delta) ^ t * (scale + delta)) * M 0 := by
-      rw [← nat_mul_assoc, Nat.mul_comm (scale + delta) ((scale + delta) ^ t)]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (scale + delta) ((scale + delta) ^ t)]
     rw [h1]
     exact Nat.le_trans h2 (by rw [h3]; exact Nat.le_trans h4 (by rw [h5]; exact Nat.le_refl _))
 
@@ -152,10 +135,10 @@ theorem discrete_wald_chernoff_snr_sample_lower_bound
   | inl hLt => exact hLt
   | inr hCross =>
     have hScaledCross : scale ^ t * (K * M 0) ≤ scale ^ t * M t :=
-      nat_mul_le_mul_left (scale ^ t) hCross
+      Nat.mul_le_mul_left (scale ^ t) hCross
     have hPow := bounded_gain_process_le_pow scale delta M hStep t
     have hCombined : (scale ^ t * K) * M 0 ≤ (scale + delta) ^ t * M 0 := by
-      rw [nat_mul_assoc]
+      rw [Becoming.mul_assoc_nat]
       exact Nat.le_trans hScaledCross hPow
     have hRatio : scale ^ t * K ≤ (scale + delta) ^ t :=
       nat_le_of_mul_le_mul_pos_right hPosInit hCombined

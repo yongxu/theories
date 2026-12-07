@@ -1,3 +1,5 @@
+import Becoming.Kernel.FiniteCounting
+
 /-!
 # CognitiveGrammarAlignment.Core
 
@@ -341,82 +343,6 @@ theorem erasure_and_widening_concrete_witness :
    ⟨w.1, w.2.2⟩⟩
 
 /-! ## 6. Constructive `0`-Axiom `Nat` Helpers (Shared Without `propext`) -/
-
-theorem nat_sub_one_le (n : Nat) : n - 1 ≤ n := by
-  cases n with
-  | zero => exact Nat.le_refl 0
-  | succ k => exact Nat.le_succ k
-
-theorem nat_add_sub_cancel (a b : Nat) : (a + b) - b = a := by
-  induction b with
-  | zero => rfl
-  | succ k ih =>
-    rw [Nat.add_succ, Nat.succ_sub_succ]
-    exact ih
-
-theorem nat_add_sub_of_le {a b : Nat} (h : a ≤ b) : a + (b - a) = b := by
-  induction a generalizing b with
-  | zero =>
-    rw [Nat.zero_add]
-    rfl
-  | succ k ih =>
-    cases b with
-    | zero => cases Nat.not_succ_le_zero k h
-    | succ m =>
-      rw [Nat.succ_sub_succ, Nat.succ_add]
-      exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
-
-theorem nat_sub_sub (a b c : Nat) : (a - b) - c = a - (b + c) := by
-  induction c with
-  | zero => rfl
-  | succ k ih => exact congrArg (fun x => x - 1) ih
-
-theorem nat_sub_eq_zero_of_le {a b : Nat} (h : a ≤ b) : a - b = 0 := by
-  induction h with
-  | refl => exact Nat.sub_self a
-  | step _ ih =>
-    change (a - _) - 1 = 0
-    rw [ih]
-
-theorem nat_sub_le_sub_left {a b : Nat} (h : a ≤ b) (c : Nat) : c - b ≤ c - a := by
-  induction h with
-  | refl => exact Nat.le_refl _
-  | step _ ih =>
-    change (c - _) - 1 ≤ c - a
-    exact Nat.le_trans (nat_sub_one_le _) ih
-
-theorem nat_le_sub_of_add_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c - b := by
-  induction b generalizing a with
-  | zero => exact h
-  | succ k ih =>
-    have h1 : (a + 1) + k ≤ c := by
-      rw [Nat.add_right_comm]
-      exact h
-    have h2 : a + 1 ≤ c - k := ih h1
-    change a ≤ (c - k) - 1
-    cases hck : c - k with
-    | zero =>
-      rw [hck] at h2
-      cases Nat.not_succ_le_zero a h2
-    | succ m =>
-      rw [hck] at h2
-      exact Nat.le_of_succ_le_succ h2
-
-theorem nat_sub_lt_left_of_lt_add {a b c : Nat} (hGe : b ≤ a) (hLt : a < b + c) : a - b < c := by
-  induction b generalizing a with
-  | zero =>
-    rw [Nat.zero_add] at hLt
-    exact hLt
-  | succ k ih =>
-    cases a with
-    | zero => cases Nat.not_succ_le_zero k hGe
-    | succ m =>
-      have hGe' : k ≤ m := Nat.le_of_succ_le_succ hGe
-      have hLt' : m < k + c := by
-        rw [Nat.succ_add] at hLt
-        exact Nat.lt_of_succ_lt_succ hLt
-      rw [Nat.succ_sub_succ]
-      exact ih hGe' hLt'
 
 def natBle : Nat → Nat → Bool
   | 0, _ => true

@@ -2,15 +2,15 @@
   "axioms": [],
   "counts": {
     "def": 23,
-    "theorem": 80,
+    "theorem": 48,
     "type": 7
   },
   "file_sha256": {
     "CorpusCoevolution.lean": "bb7170d50856ccc747ca0713870e0f4e7a423e446d75459adf8cf8b6dba4f84e",
-    "CorpusCoevolution/Boundaries.lean": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
-    "CorpusCoevolution/KernelBridge.lean": "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b",
-    "CorpusCoevolution/RenewalAndCollapse.lean": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
-    "CorpusCoevolution/Threshold.lean": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
+    "CorpusCoevolution/Boundaries.lean": "c0bb505ff1724a730368b737f2576356e2a1f56aa4a704706eefd6dfad669f75",
+    "CorpusCoevolution/KernelBridge.lean": "17a2a95428427e34b984003b020b4c2f3eab1c59eca2997bf19ae94f9175445f",
+    "CorpusCoevolution/RenewalAndCollapse.lean": "6d0e669479c3777ac1e381ef6d66caf4a593a46086167f50e209600c7644cb58",
+    "CorpusCoevolution/Threshold.lean": "d14443bb711c693171a8965b5729488e622c1d99e7f7c8969342972d2a04b414",
     "check_corpus_coevolution.py": "cf0516ae8c568923c81e7a8585ebb09f9f0f97193e9fdd922d011ba88e65f5dd"
   },
   "mathlib": false,
@@ -100,7 +100,7 @@
       "imports": [
         "CorpusCoevolution.RenewalAndCollapse"
       ],
-      "sha256": "c745bdd1e53035b57f7eb1ccf2719a8c486acc693d65bff86e0160d772030137",
+      "sha256": "c0bb505ff1724a730368b737f2576356e2a1f56aa4a704706eefd6dfad669f75",
       "union_axioms": []
     },
     "CorpusCoevolution.KernelBridge": {
@@ -178,7 +178,7 @@
         "CorpusCoevolution.RenewalAndCollapse",
         "CorpusCoevolution.Boundaries"
       ],
-      "sha256": "05d884f4258fd8109f0b037ecca211ee868edaac15fa37d57a2536479038167b",
+      "sha256": "17a2a95428427e34b984003b020b4c2f3eab1c59eca2997bf19ae94f9175445f",
       "union_axioms": []
     },
     "CorpusCoevolution.RenewalAndCollapse": {
@@ -277,7 +277,7 @@
       "imports": [
         "CorpusCoevolution.Threshold"
       ],
-      "sha256": "bf7a45816b9a7caee80793f39e53c0ee2225dfa14547a8ea9bf623852a3ae454",
+      "sha256": "6d0e669479c3777ac1e381ef6d66caf4a593a46086167f50e209600c7644cb58",
       "union_axioms": []
     },
     "CorpusCoevolution.Threshold": {
@@ -330,135 +330,7 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "CorpusCoevolution.Threshold.nat_add_assoc": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_add_comm": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_add_le_add_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_add_le_add_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_add_lt_add_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_add_mul": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_ble_sound": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_blt_sound": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_le_antisymm": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_le_of_add_le_add_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "CorpusCoevolution.Threshold.nat_le_of_mul_le_mul_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_le_refl": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_le_trans": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_lt_of_le_of_lt": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_lt_of_lt_of_le": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_lt_or_ge": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_add": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_comm": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_le_mul_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_le_mul_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_one": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_mul_pos": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_not_lt_of_ge": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_pred_le_pred": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_sub_add_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_sub_eq_zero_of_le": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_sub_le_sub_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_sub_self": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_sub_sub": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_succ_add": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_succ_mul": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_zero_add": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "CorpusCoevolution.Threshold.nat_zero_mul": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -501,12 +373,14 @@
       },
       "counts": {
         "def": 7,
-        "theorem": 47,
+        "theorem": 15,
         "type": 1
       },
       "file": "CorpusCoevolution/Threshold.lean",
-      "imports": [],
-      "sha256": "362a72353e984e639c03a63935bba22053cad0a8ed4421b15b93e078509e751a",
+      "imports": [
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "sha256": "d14443bb711c693171a8965b5729488e622c1d99e7f7c8969342972d2a04b414",
       "union_axioms": []
     }
   },
@@ -516,6 +390,6 @@
   "status": "passed",
   "tampers_checked": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T112509.771970Z",
+  "utc": "20261207T221918.925288Z",
   "zero_axiom_core": true
 }

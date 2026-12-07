@@ -2088,6 +2088,20 @@
       "receipt": "lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
       "checker": "lorentzian-spacetime-gravity/check_lorentzian_spacetime_gravity.py",
       "tamper_test": "lorentzian-spacetime-gravity/test_lorentzian_spacetime_gravity_tampers.py"
+    },
+    {
+      "module": "ApproxHSMIAndFiniteCapacityQNEC",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "perturbative-curved-qfc-approx-hsmi-and-finite-capacity-qnec",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "receipt": "approx-hsmi-finite-capacity/approx-hsmi-finite-capacity-verification.json",
+      "checker": "approx-hsmi-finite-capacity/check_approx_hsmi_finite_capacity.py",
+      "tamper_test": "approx-hsmi-finite-capacity/test_approx_hsmi_finite_capacity_tampers.py"
     }
   ]
 }

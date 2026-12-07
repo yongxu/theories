@@ -21,11 +21,11 @@
     "test_living_language_dynamics_tampers.py": "a9bb33f7d4702c10d5156faf3f09689cc23aa3a0293d60d9706bdd3fb7e5836d"
   },
   "counts": {
-    "authored_decl": 261,
+    "authored_decl": 259,
     "def": 102,
-    "kernel_constant": 986,
+    "kernel_constant": 982,
     "module": 10,
-    "theorem": 124,
+    "theorem": 122,
     "type": 35
   },
   "init_only": true,
@@ -554,10 +554,6 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "DiscoveryAndPhaseOperators.DiscoveryLoop.nat_add_sub_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "DiscoveryAndPhaseOperators.DiscoveryLoop.premature_closure_refutes_sound_cert": {
           "axioms": [],
           "kind": "theorem"
@@ -596,7 +592,7 @@
         }
       },
       "authored_def_count": 13,
-      "authored_theorem_count": 18,
+      "authored_theorem_count": 17,
       "authored_type_count": 6,
       "file": "living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
       "header_imports": [
@@ -606,8 +602,8 @@
         "Becoming.Kernel.Diagonal",
         "LivingLanguageDynamics.OpenAnalogyRu"
       ],
-      "kernel_constant_count": 164,
-      "sha256": "aabf25888456fe004507cfbd3de3d07a0fab2cf1ae755f8f73ea295d8401b753",
+      "kernel_constant_count": 163,
+      "sha256": "b5ba548ffc0082f74605e736b2470f60130b46caf5e50065900859180cb9d749",
       "union_axioms": []
     },
     "LivingLanguageDynamics.FourInsightsGeneral": {
@@ -696,10 +692,6 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "OpenOperatorsFullPicture.FourInsightsGeneral.nat_lt_of_add_lt_add_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "OpenOperatorsFullPicture.FourInsightsGeneral.nat_sub_lt_of_pos_le": {
           "axioms": [],
           "kind": "theorem"
@@ -718,16 +710,17 @@
         }
       },
       "authored_def_count": 8,
-      "authored_theorem_count": 16,
+      "authored_theorem_count": 15,
       "authored_type_count": 2,
       "file": "living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
       "header_imports": [
         "Init",
         "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
         "LivingLanguageDynamics.OpenAnalogyRu"
       ],
-      "kernel_constant_count": 69,
-      "sha256": "5b10f873a8ab1885f18987f24b457690a4d28e55f147ded601d6189293f7b8c9",
+      "kernel_constant_count": 66,
+      "sha256": "a80d651859bdf33c85e3aebc0ca8247cff3445693a53431e3d9a79bfa98b9735",
       "union_axioms": []
     },
     "LivingLanguageDynamics.OpenAnalogyRu": {
@@ -1252,7 +1245,7 @@
     }
   },
   "package": "LivingLanguageDynamics",
-  "receipt_sha256": "74883c5990d8bb410f2288306dadf48847c101587e646db23548fc5a768f9607",
+  "receipt_sha256": "76a2b9e05dc59c75ffd62fd4b94eacc7691085e9565b65e4b8fc177868bbaecf",
   "required_headline_theorems": [
     "LivingLanguageDynamics.OpenAnalogyRu.verified_analogy_transfers_gfp",
     "LivingLanguageDynamics.OpenAnalogyRu.forced_k4_closure_breaks_transfer",
@@ -1358,8 +1351,8 @@
     "LivingLanguageDynamics.CoLexicalization": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
     "LivingLanguageDynamics.CoupledEngine": "b2c4bfbc632e70344723d76243ad2e6f6b262f7552c6de46895aa51ccba34f80",
     "LivingLanguageDynamics.DiachronicDrift": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
-    "LivingLanguageDynamics.DiscoveryLoop": "aabf25888456fe004507cfbd3de3d07a0fab2cf1ae755f8f73ea295d8401b753",
-    "LivingLanguageDynamics.FourInsightsGeneral": "5b10f873a8ab1885f18987f24b457690a4d28e55f147ded601d6189293f7b8c9",
+    "LivingLanguageDynamics.DiscoveryLoop": "b5ba548ffc0082f74605e736b2470f60130b46caf5e50065900859180cb9d749",
+    "LivingLanguageDynamics.FourInsightsGeneral": "a80d651859bdf33c85e3aebc0ca8247cff3445693a53431e3d9a79bfa98b9735",
     "LivingLanguageDynamics.OpenAnalogyRu": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86",
     "LivingLanguageDynamics.PerspectiveShift": "d446b7a41989ef27f6614e82d490a98e51123bfcdca2a8b6cdbff1da446abbc2",
     "LivingLanguageDynamics.PhaseArrow": "77b5d25b8bbd608e7089a354a8ddeb6a7f1848bfb5d7d8d0fb9fe82ba4549ec7",
@@ -1385,7 +1378,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T204816.606289Z",
+  "utc": "20261207T222901.380184Z",
   "zero_axiom_modules": [
     "LivingLanguageDynamics.OpenAnalogyRu",
     "LivingLanguageDynamics.DiachronicDrift",

@@ -918,7 +918,7 @@ Definitions and types:
 <details>
 <summary>AffectiveAttractorsCore.lean — 54 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Theory](../../topics/AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean`
 
@@ -1869,6 +1869,113 @@ Definitions and types:
 
 </details>
 
+<a id="module-d5d687e97b53"></a>
+
+<details>
+<summary>ApproxHSMIAndFiniteCapacityQNEC.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean`
+
+Imports: `ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC`, `ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityCoarseGraining`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L93) | 93 |
+| [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L141) | 141 |
+| [ApproxHSMIAndFiniteCapacityQNEC.joint_wall1_bypass_wall2_approach_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L153) | 153 |
+| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_4d_continuum_qft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L195) | 195 |
+| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_nonperturbative_strong_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L227) | 227 |
+| [ApproxHSMIAndFiniteCapacityQNEC.finite_window_error_check_cannot_certify_global_approx_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L254) | 254 |
+| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L286) | 286 |
+| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L296) | 296 |
+
+Definitions and types:
+
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L64) (L64)
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L78) (L78)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L105) (L105)
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L177) (L177)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.unproved4DContinuumQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L181) (L181)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWith4DContinuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L185) (L185)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L189) (L189)
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.StrongQGNonPerturbativeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L209) (L209)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.unprovedStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L213) (L213)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWithStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L217) (L217)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.StrongQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L221) (L221)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.boundedErrorForever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L244) (L244)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.errorPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L247) (L247)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L273) (L273)
+
+</details>
+
+<a id="module-4ae60114a3be"></a>
+
+<details>
+<summary>FiniteCapacityCoarseGraining.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean`
+
+Imports: `GravityAttractionBridge.QuantumFocusingAndQNEC`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_fixes_planck_area_and_newton_G](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L75) | 75 |
+| [ApproxHSMIAndFiniteCapacityQNEC.symm_second_diff_le_of_second_deriv_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L99) | 99 |
+| [ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_between_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L182) | 182 |
+| [ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_qnec_error_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L210) | 210 |
+| [ApproxHSMIAndFiniteCapacityQNEC.coarse_grained_dimensionless_error_shrinks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L240) | 240 |
+| [ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L261) | 261 |
+| [ApproxHSMIAndFiniteCapacityQNEC.sub_planck_aliasing_breaks_discrete_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L286) | 286 |
+
+Definitions and types:
+
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L49) (L49)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.windowG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L59) (L59)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.planckArea](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L62) (L62)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.coarseRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L65) (L65)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.discreteSecondDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L69) (L69)
+
+</details>
+
+<a id="module-927e8987f6cb"></a>
+
+<details>
+<summary>PerturbativeCurvedQFC.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean`
+
+Imports: `Wall2QuantumGravityNoGo.ShearHSMINoGo`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.HalfSidedModularInclusion`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L48) | 48 |
+| [ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD_eq_einstein_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L95) | 95 |
+| [ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD_add_cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L102) | 102 |
+| [ApproxHSMIAndFiniteCapacityQNEC.perturbative_curved_cut_realizes_approx_hsmi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L129) | 129 |
+| [ApproxHSMIAndFiniteCapacityQNEC.sub_expansion_shear_assists_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L139) | 139 |
+| [ApproxHSMIAndFiniteCapacityQNEC.small_curvature_neighborhood_preserves_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L156) | 156 |
+| [ApproxHSMIAndFiniteCapacityQNEC.perturbative_approx_hsmi_operator_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L168) | 168 |
+| [ApproxHSMIAndFiniteCapacityQNEC.flat_stationary_limit_recovers_exact_clpw_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L200) | 200 |
+| [ApproxHSMIAndFiniteCapacityQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L215) | 215 |
+
+Definitions and types:
+
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L45) (L45)
+- `structure` [ApproxHSMIAndFiniteCapacityQNEC.PerturbativeNullCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L60) (L60)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L83) (L83)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L86) (L86)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L89) (L89)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L92) (L92)
+- `def` [ApproxHSMIAndFiniteCapacityQNEC.toApproxHSMIData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L110) (L110)
+
+</details>
+
 <a id="module-e6f2727b3fbb"></a>
 
 <details>
@@ -1991,7 +2098,7 @@ Definitions and types:
 <a id="module-c8c3f7b6a910"></a>
 
 <details>
-<summary>ConcurrentSalienceCrowding.lean — 43 explicit declarations</summary>
+<summary>ConcurrentSalienceCrowding.lean — 42 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
@@ -2010,14 +2117,13 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OplaxHistory`,
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.take_replicate_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L178) | 178 |
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_harm_replicate_threat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L186) | 186 |
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_threat_replicate_threat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L191) | 191 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L196) | 196 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommons_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L218) | 218 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L279) | 279 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive_rx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L381) | 381 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L389) | 389 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_preserves_kernel_solo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L425) | 425 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacro_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L438) | 438 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L471) | 471 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommons_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L213) | 213 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L274) | 274 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive_rx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L376) | 376 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L384) | 384 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_preserves_kernel_solo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L420) | 420 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacro_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L433) | 433 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L466) | 466 |
 
 Definitions and types:
 
@@ -2032,21 +2138,21 @@ Definitions and types:
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.headFact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L144) (L144)
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L150) (L150)
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.concurrentMergeMsg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L155) (L155)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L202) (L202)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L206) (L206)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L209) (L209)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.LocalOpenMirrorParallelCollapseOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L245) (L245)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CommonsMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L364) (L364)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L368) (L368)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaiveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L371) (L371)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L374) (L374)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L394) (L394)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.allOpenMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L402) (L402)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelAuditObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L409) (L409)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L416) (L416)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L419) (L419)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L422) (L422)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelFiberSplitOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L456) (L456)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L197) (L197)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L201) (L201)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L204) (L204)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.LocalOpenMirrorParallelCollapseOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L240) (L240)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CommonsMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L359) (L359)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L363) (L363)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaiveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L366) (L366)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L369) (L369)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L389) (L389)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.allOpenMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L397) (L397)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelAuditObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L404) (L404)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L411) (L411)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L414) (L414)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L417) (L417)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelFiberSplitOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L451) (L451)
 
 </details>
 
@@ -2134,63 +2240,51 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <a id="module-b8987a4b8511"></a>
 
 <details>
-<summary>BatchAmortization.lean — 46 explicit declarations</summary>
+<summary>BatchAmortization.lean — 32 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean`
 
+Imports: `Becoming.Kernel.FiniteCounting`
+
 | Theorem or lemma | Line |
 |---|---:|
-| [BatchCoordination.nat_add_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L33) | 33 |
-| [BatchCoordination.nat_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L40) | 40 |
-| [BatchCoordination.nat_mul_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L43) | 43 |
-| [BatchCoordination.nat_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L48) | 48 |
-| [BatchCoordination.nat_min_eq_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L53) | 53 |
-| [BatchCoordination.nat_min_eq_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L57) | 57 |
-| [BatchCoordination.nat_min_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L63) | 63 |
-| [BatchCoordination.nat_min_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L68) | 68 |
-| [BatchCoordination.nat_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L73) | 73 |
-| [BatchCoordination.nat_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L83) | 83 |
-| [BatchCoordination.nat_mul_lt_mul_of_pos_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L95) | 95 |
-| [BatchCoordination.nat_lt_of_mul_lt_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L109) | 109 |
-| [BatchCoordination.nat_lt_of_add_lt_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L116) | 116 |
-| [BatchCoordination.nat_lt_of_add_lt_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L125) | 125 |
-| [BatchCoordination.totalDraw_mul_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L146) | 146 |
-| [BatchCoordination.avgDrawLt_iff_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L157) | 157 |
-| [BatchCoordination.singleton_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L180) | 180 |
-| [BatchCoordination.oversized_batch_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L191) | 191 |
-| [BatchCoordination.microbatch_beats_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L206) | 206 |
-| [BatchCoordination.microbatch_beats_larger_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L236) | 236 |
-| [BatchCoordination.microbatch_viability_cone_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L268) | 268 |
-| [BatchCoordination.microbatch_cap_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L277) | 277 |
-| [BatchCoordination.raiseAt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L306) | 306 |
-| [BatchCoordination.raiseAt_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L315) | 315 |
-| [BatchCoordination.getCap_raiseAt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L324) | 324 |
-| [BatchCoordination.getCap_raiseAt_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L333) | 333 |
-| [BatchCoordination.minCap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L351) | 351 |
-| [BatchCoordination.exists_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L360) | 360 |
-| [BatchCoordination.eq_minCap_of_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L373) | 373 |
-| [BatchCoordination.raise_non_bottleneck_preserves_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L388) | 388 |
-| [BatchCoordination.raise_unique_bottleneck_migrates_to_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L415) | 415 |
-| [BatchCoordination.disjoint_shard_updates_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L469) | 469 |
-| [BatchCoordination.deferred_reduce_eq_eager_reduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L485) | 485 |
-| [BatchCoordination.deferred_reduce_saves_global_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L498) | 498 |
+| [BatchCoordination.totalDraw_mul_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L50) | 50 |
+| [BatchCoordination.avgDrawLt_iff_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L61) | 61 |
+| [BatchCoordination.singleton_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L84) | 84 |
+| [BatchCoordination.oversized_batch_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L95) | 95 |
+| [BatchCoordination.microbatch_beats_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L110) | 110 |
+| [BatchCoordination.microbatch_beats_larger_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L142) | 142 |
+| [BatchCoordination.microbatch_viability_cone_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L176) | 176 |
+| [BatchCoordination.microbatch_cap_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L185) | 185 |
+| [BatchCoordination.raiseAt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L214) | 214 |
+| [BatchCoordination.raiseAt_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L223) | 223 |
+| [BatchCoordination.getCap_raiseAt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L232) | 232 |
+| [BatchCoordination.getCap_raiseAt_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L241) | 241 |
+| [BatchCoordination.minCap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L259) | 259 |
+| [BatchCoordination.exists_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L268) | 268 |
+| [BatchCoordination.eq_minCap_of_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L281) | 281 |
+| [BatchCoordination.raise_non_bottleneck_preserves_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L296) | 296 |
+| [BatchCoordination.raise_unique_bottleneck_migrates_to_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L323) | 323 |
+| [BatchCoordination.disjoint_shard_updates_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L377) | 377 |
+| [BatchCoordination.deferred_reduce_eq_eager_reduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L393) | 393 |
+| [BatchCoordination.deferred_reduce_saves_global_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L406) | 406 |
 
 Definitions and types:
 
-- `def` [BatchCoordination.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L133) (L133)
-- `def` [BatchCoordination.avgDrawLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L138) (L138)
-- `def` [BatchCoordination.perItemWithinCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L143) (L143)
-- `def` [BatchCoordination.minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L289) (L289)
-- `def` [BatchCoordination.getCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L295) (L295)
-- `def` [BatchCoordination.raiseAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L301) (L301)
-- `def` [BatchCoordination.writeShard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L437) (L437)
-- `def` [BatchCoordination.applyShardBatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L441) (L441)
-- `def` [BatchCoordination.eagerReduceFinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L448) (L448)
-- `def` [BatchCoordination.deferredReduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L457) (L457)
-- `def` [BatchCoordination.eagerGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L462) (L462)
-- `def` [BatchCoordination.deferredGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L465) (L465)
+- `def` [BatchCoordination.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L37) (L37)
+- `def` [BatchCoordination.avgDrawLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L42) (L42)
+- `def` [BatchCoordination.perItemWithinCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L47) (L47)
+- `def` [BatchCoordination.minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L197) (L197)
+- `def` [BatchCoordination.getCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L203) (L203)
+- `def` [BatchCoordination.raiseAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L209) (L209)
+- `def` [BatchCoordination.writeShard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L345) (L345)
+- `def` [BatchCoordination.applyShardBatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L349) (L349)
+- `def` [BatchCoordination.eagerReduceFinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L356) (L356)
+- `def` [BatchCoordination.deferredReduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L365) (L365)
+- `def` [BatchCoordination.eagerGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L370) (L370)
+- `def` [BatchCoordination.deferredGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L373) (L373)
 
 </details>
 
@@ -2300,7 +2394,7 @@ Definitions and types:
 <details>
 <summary>BecomingReals.lean — 38 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean`
 
@@ -3099,6 +3193,204 @@ Definitions and types:
 
 </details>
 
+<a id="module-419b901b0b32"></a>
+
+<details>
+<summary>CausalContinuumPreGeometry.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`, `Becoming.Significance`, `CausalContinuumPreGeometry.KleitmanRothschildSuppression`, `CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace`, `CausalContinuumPreGeometry.CoarseGrainingStability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalContinuumPreGeometry.causalContinuumPreGeometryLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean#L111) | 111 |
+| [CausalContinuumPreGeometry.cfp11a_finite_prefix_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean#L134) | 134 |
+| [CausalContinuumPreGeometry.cfp11a_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean#L155) | 155 |
+| [CausalContinuumPreGeometry.cfp11a_pregeometry_leaves_significance_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean#L167) | 167 |
+
+Definitions and types:
+
+- `structure` [CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean#L67) (L67)
+
+</details>
+
+<a id="module-cd190a19668c"></a>
+
+<details>
+<summary>CoarseGrainingStability.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CausalContinuumPreGeometry.KleitmanRothschildSuppression`, `CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalContinuumPreGeometry.causal_rg_induced_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L63) | 63 |
+| [CausalContinuumPreGeometry.causal_rg_preserves_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L78) | 78 |
+| [CausalContinuumPreGeometry.causal_rg_preserves_gfp_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L117) | 117 |
+| [CausalContinuumPreGeometry.diamondGrid2D_hasFourChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L167) | 167 |
+| [CausalContinuumPreGeometry.coarse_graining_kr_height_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L216) | 216 |
+| [CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L248) | 248 |
+| [CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L278) | 278 |
+
+Definitions and types:
+
+- `structure` [CausalContinuumPreGeometry.CausalRGMorphism](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L45) (L45)
+- `structure` [CausalContinuumPreGeometry.CoarseChainLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L54) (L54)
+- `def` [CausalContinuumPreGeometry.ForwardSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L101) (L101)
+- `def` [CausalContinuumPreGeometry.BackwardSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L106) (L106)
+- `def` [CausalContinuumPreGeometry.HasFourChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L160) (L160)
+- `def` [CausalContinuumPreGeometry.SizeOnlyAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L164) (L164)
+- `def` [CausalContinuumPreGeometry.rgFiberVolume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean#L271) (L271)
+
+</details>
+
+<a id="module-efa312cfd87c"></a>
+
+<details>
+<summary>DiscreteLorentzianLengthSpace.lean — 66 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalContinuumPreGeometry.isCausalChain_prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L56) | 56 |
+| [CausalContinuumPreGeometry.isCausalChain_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L66) | 66 |
+| [CausalContinuumPreGeometry.isCausalChain_mem_prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L73) | 73 |
+| [CausalContinuumPreGeometry.isCausalChain_mem_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L86) | 86 |
+| [CausalContinuumPreGeometry.isCausalChain_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L97) | 97 |
+| [CausalContinuumPreGeometry.isCausalChain_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L107) | 107 |
+| [CausalContinuumPreGeometry.natMax_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L134) | 134 |
+| [CausalContinuumPreGeometry.foldNatMax_attains_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L140) | 140 |
+| [CausalContinuumPreGeometry.foldNatMax_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L152) | 152 |
+| [CausalContinuumPreGeometry.chainIter_mono_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L160) | 160 |
+| [CausalContinuumPreGeometry.chainIter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L173) | 173 |
+| [CausalContinuumPreGeometry.chainIter_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L179) | 179 |
+| [CausalContinuumPreGeometry.chainIter_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L231) | 231 |
+| [CausalContinuumPreGeometry.longestChainTau_ge_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L256) | 256 |
+| [CausalContinuumPreGeometry.posetEvent_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L266) | 266 |
+| [CausalContinuumPreGeometry.listLengthAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L272) | 272 |
+| [CausalContinuumPreGeometry.mem_buildPosetEvents](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L338) | 338 |
+| [CausalContinuumPreGeometry.natDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L366) | 366 |
+| [CausalContinuumPreGeometry.natDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L370) | 370 |
+| [CausalContinuumPreGeometry.natDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L373) | 373 |
+| [CausalContinuumPreGeometry.natDist_eq_sub_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L387) | 387 |
+| [CausalContinuumPreGeometry.zigzag_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L401) | 401 |
+| [CausalContinuumPreGeometry.zigzag_rev_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L416) | 416 |
+| [CausalContinuumPreGeometry.zigzag_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L442) | 442 |
+| [CausalContinuumPreGeometry.natDist_le_pathNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L452) | 452 |
+| [CausalContinuumPreGeometry.memBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L469) | 469 |
+| [CausalContinuumPreGeometry.isDistinctBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L487) | 487 |
+| [CausalContinuumPreGeometry.splitAfterDup_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L513) | 513 |
+| [CausalContinuumPreGeometry.findDupStep_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L549) | 549 |
+| [CausalContinuumPreGeometry.zigzag_shortcut_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L571) | 571 |
+| [CausalContinuumPreGeometry.zigzag_shortcut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L593) | 593 |
+| [CausalContinuumPreGeometry.natMin_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L623) | 623 |
+| [CausalContinuumPreGeometry.natMin_foldr_le_init](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L629) | 629 |
+| [CausalContinuumPreGeometry.natMin_foldr_le_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L634) | 634 |
+| [CausalContinuumPreGeometry.natMin_foldr_attains_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L642) | 642 |
+| [CausalContinuumPreGeometry.nullDistDP_le_sentinel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L655) | 655 |
+| [CausalContinuumPreGeometry.nullDistDP_mono_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L665) | 665 |
+| [CausalContinuumPreGeometry.nullDistDP_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L670) | 670 |
+| [CausalContinuumPreGeometry.nullDistDP_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L677) | 677 |
+| [CausalContinuumPreGeometry.nullDistDP_le_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L746) | 746 |
+| [CausalContinuumPreGeometry.nullDist_le_of_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L788) | 788 |
+| [CausalContinuumPreGeometry.nullDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L797) | 797 |
+| [CausalContinuumPreGeometry.nullDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L802) | 802 |
+| [CausalContinuumPreGeometry.nullDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L823) | 823 |
+| [CausalContinuumPreGeometry.nullDist_causal_eq_time_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L846) | 846 |
+
+Definitions and types:
+
+- `structure` [CausalContinuumPreGeometry.DiscreteLorentzianSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L41) (L41)
+- `def` [CausalContinuumPreGeometry.IsCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L52) (L52)
+- `def` [CausalContinuumPreGeometry.chainStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L119) (L119)
+- `def` [CausalContinuumPreGeometry.chainIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L126) (L126)
+- `def` [CausalContinuumPreGeometry.longestChainTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L131) (L131)
+- `structure` [CausalContinuumPreGeometry.PosetEvent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L262) (L262)
+- `def` [CausalContinuumPreGeometry.causalPosetToLorentzian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L279) (L279)
+- `structure` [CausalContinuumPreGeometry.TimeFunc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L320) (L320)
+- `structure` [CausalContinuumPreGeometry.CausalMesh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L326) (L326)
+- `def` [CausalContinuumPreGeometry.buildPosetEvents](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L334) (L334)
+- `def` [CausalContinuumPreGeometry.causalPosetMesh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L350) (L350)
+- `def` [CausalContinuumPreGeometry.natDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L363) (L363)
+- `def` [CausalContinuumPreGeometry.ZigzagPath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L392) (L392)
+- `def` [CausalContinuumPreGeometry.pathNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L397) (L397)
+- `def` [CausalContinuumPreGeometry.memBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L465) (L465)
+- `def` [CausalContinuumPreGeometry.isDistinctBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L483) (L483)
+- `def` [CausalContinuumPreGeometry.splitAfterDup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L509) (L509)
+- `def` [CausalContinuumPreGeometry.findDupStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L543) (L543)
+- `def` [CausalContinuumPreGeometry.nullSentinel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L602) (L602)
+- `def` [CausalContinuumPreGeometry.nullDistDP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L606) (L606)
+- `def` [CausalContinuumPreGeometry.nullDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean#L620) (L620)
+
+</details>
+
+<a id="module-ecea3d4f3881"></a>
+
+<details>
+<summary>KleitmanRothschildSuppression.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Viability`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalContinuumPreGeometry.sumUpTo_mask_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L44) | 44 |
+| [CausalContinuumPreGeometry.one_le_sumUpTo_of_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L50) | 50 |
+| [CausalContinuumPreGeometry.sumUpTo_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L66) | 66 |
+| [CausalContinuumPreGeometry.sumUpTo_const_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L103) | 103 |
+| [CausalContinuumPreGeometry.sumUpTo_le_const_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L111) | 111 |
+| [CausalContinuumPreGeometry.sumUpTo_le_one_of_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L125) | 125 |
+| [CausalContinuumPreGeometry.sumUpTo_le_two_of_two_candidates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L150) | 150 |
+| [CausalContinuumPreGeometry.krLayer_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L244) | 244 |
+| [CausalContinuumPreGeometry.krPoset_height_le_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L291) | 291 |
+| [CausalContinuumPreGeometry.krLayer_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L304) | 304 |
+| [CausalContinuumPreGeometry.krLayer_one_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L308) | 308 |
+| [CausalContinuumPreGeometry.krLayer_two_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L315) | 315 |
+| [CausalContinuumPreGeometry.krPoset_alexandrov_zero_01](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L328) | 328 |
+| [CausalContinuumPreGeometry.krPoset_alexandrov_zero_12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L352) | 352 |
+| [CausalContinuumPreGeometry.krPoset_alexandrov_pos_02](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L375) | 375 |
+| [CausalContinuumPreGeometry.krPoset_link_for_bottom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L404) | 404 |
+| [CausalContinuumPreGeometry.krPoset_link_for_mid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L477) | 477 |
+| [CausalContinuumPreGeometry.krPoset_link_for_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L529) | 529 |
+| [CausalContinuumPreGeometry.krPoset_link_count_quadratic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L546) | 546 |
+| [CausalContinuumPreGeometry.krPoset_violates_area_law_cut_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L595) | 595 |
+| [CausalContinuumPreGeometry.grid_coord_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L690) | 690 |
+| [CausalContinuumPreGeometry.grid_mod_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L704) | 704 |
+| [CausalContinuumPreGeometry.grid_pair_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L714) | 714 |
+| [CausalContinuumPreGeometry.grid_witness_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L720) | 720 |
+| [CausalContinuumPreGeometry.diamondGrid2D_link_candidates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L757) | 757 |
+| [CausalContinuumPreGeometry.diamondGrid2D_link_count_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L820) | 820 |
+| [CausalContinuumPreGeometry.kr_vs_manifold_action_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L836) | 836 |
+| [CausalContinuumPreGeometry.areaLaw_regulated_kernel_contains_diamond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L867) | 867 |
+| [CausalContinuumPreGeometry.kr_excluded_from_area_law_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L882) | 882 |
+
+Definitions and types:
+
+- `def` [CausalContinuumPreGeometry.linkCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L40) (L40)
+- `def` [CausalContinuumPreGeometry.krLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L238) (L238)
+- `def` [CausalContinuumPreGeometry.krRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L254) (L254)
+- `def` [CausalContinuumPreGeometry.krPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L259) (L259)
+- `def` [CausalContinuumPreGeometry.gridRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L613) (L613)
+- `def` [CausalContinuumPreGeometry.diamondGrid2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L623) (L623)
+- `def` [CausalContinuumPreGeometry.AreaLawGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L858) (L858)
+- `def` [CausalContinuumPreGeometry.areaLawRegulatedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean#L862) (L862)
+
+</details>
+
 <a id="module-5d979104dad4"></a>
 
 <details>
@@ -3331,6 +3623,193 @@ Definitions and types:
 - `def` [CausalFlowPhysics.ket0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1186) (L1186)
 - `def` [CausalFlowPhysics.ket00State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1190) (L1190)
 - `def` [CausalFlowPhysics.swapU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics/InternalEntropyProduction.lean#L1273) (L1273)
+
+</details>
+
+<a id="module-4f0689b9ec60"></a>
+
+<details>
+<summary>CausalMetricEquivalence.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean`
+
+Imports: `CausalMetricEquivalence.CausalOrderToConformalMetric`, `CausalMetricEquivalence.GeodesicAndEquivalencePrinciple`, `CausalMetricEquivalence.CausalDimensionAndNoSignaling`, `Becoming.Significance`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.causalMetricEquivalenceLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L83) | 83 |
+| [CausalMetricEquivalence.causal_prefix_never_certifies_eternal_flatness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L100) | 100 |
+| [CausalMetricEquivalence.causal_metric_law_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L121) | 121 |
+| [CausalMetricEquivalence.causal_metric_unrestricted_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L132) | 132 |
+| [CausalMetricEquivalence.causal_metric_law_not_entails_privileged_labeling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L149) | 149 |
+
+Definitions and types:
+
+- `structure` [CausalMetricEquivalence.CausalMetricEquivalenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L56) (L56)
+
+</details>
+
+<a id="module-87a2f279df6f"></a>
+
+<details>
+<summary>CausalDimensionAndNoSignaling.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CausalMetricEquivalence.CausalOrderToConformalMetric`, `CausalMetricEquivalence.GeodesicAndEquivalencePrinciple`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.spacelike_no_causal_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L54) | 54 |
+| [CausalMetricEquivalence.spacelike_future_past_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L60) | 60 |
+| [CausalMetricEquivalence.spacelike_cannot_influence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L95) | 95 |
+| [CausalMetricEquivalence.causalIso_preserves_comparablePairsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L182) | 182 |
+| [CausalMetricEquivalence.causalIso_preserves_comparablePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L198) | 198 |
+| [CausalMetricEquivalence.bool_and_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L265) | 265 |
+| [CausalMetricEquivalence.bool_and_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L270) | 270 |
+| [CausalMetricEquivalence.dimension_comparable_pair_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L368) | 368 |
+| [CausalMetricEquivalence.dimension_split_1d_2d_3d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L381) | 381 |
+| [CausalMetricEquivalence.seqGrowthStep_pred_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L413) | 413 |
+| [CausalMetricEquivalence.seqGrowth_liftChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L432) | 432 |
+| [CausalMetricEquivalence.seqGrowth_restrictChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L450) | 450 |
+| [CausalMetricEquivalence.seqGrowthStep_preserves_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L458) | 458 |
+| [CausalMetricEquivalence.geodesic_persists_in_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L485) | 485 |
+| [CausalMetricEquivalence.isolated_growth_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L514) | 514 |
+| [CausalMetricEquivalence.seqGrowth_open_future_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L528) | 528 |
+
+Definitions and types:
+
+- `def` [CausalMetricEquivalence.Spacelike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L45) (L45)
+- `def` [CausalMetricEquivalence.causalFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L49) (L49)
+- `def` [CausalMetricEquivalence.LocalCausalRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L81) (L81)
+- `def` [CausalMetricEquivalence.applyLocalUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L85) (L85)
+- `def` [CausalMetricEquivalence.comparablePairsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L170) (L170)
+- `def` [CausalMetricEquivalence.comparablePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L174) (L174)
+- `def` [CausalMetricEquivalence.totalPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L178) (L178)
+- `def` [CausalMetricEquivalence.chain1DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L207) (L207)
+- `def` [CausalMetricEquivalence.chain1DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L211) (L211)
+- `def` [CausalMetricEquivalence.grid2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L260) (L260)
+- `def` [CausalMetricEquivalence.grid2DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L276) (L276)
+- `def` [CausalMetricEquivalence.cube3DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L312) (L312)
+- `def` [CausalMetricEquivalence.cube3DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L319) (L319)
+- `def` [CausalMetricEquivalence.seqGrowth_liftChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L424) (L424)
+- `def` [CausalMetricEquivalence.seqGrowth_restrictChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L438) (L438)
+- `def` [CausalMetricEquivalence.GeodesicTimeAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L478) (L478)
+- `def` [CausalMetricEquivalence.CausalOpenFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L506) (L506)
+- `def` [CausalMetricEquivalence.UnboundedGrowthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L510) (L510)
+
+</details>
+
+<a id="module-166f06cd3145"></a>
+
+<details>
+<summary>CausalOrderToConformalMetric.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.CausalChain.len_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L60) | 60 |
+| [CausalMetricEquivalence.CausalChain.prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L69) | 69 |
+| [CausalMetricEquivalence.CausalChain.vertices_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L85) | 85 |
+| [CausalMetricEquivalence.CausalChain.vertices_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L93) | 93 |
+| [CausalMetricEquivalence.CausalChain.head_prec_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L110) | 110 |
+| [CausalMetricEquivalence.CausalChain.vertices_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L144) | 144 |
+| [CausalMetricEquivalence.CausalChain.len_lt_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L180) | 180 |
+| [CausalMetricEquivalence.mapCausalChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L202) | 202 |
+| [CausalMetricEquivalence.unmapCausalChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L220) | 220 |
+| [CausalMetricEquivalence.natMax_eq_left_or_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L244) | 244 |
+| [CausalMetricEquivalence.exists_mem_eq_foldNatMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L251) | 251 |
+| [CausalMetricEquivalence.exists_chain_of_longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L267) | 267 |
+| [CausalMetricEquivalence.causalChain_len_le_longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L325) | 325 |
+| [CausalMetricEquivalence.causalChain_len_le_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L377) | 377 |
+| [CausalMetricEquivalence.exists_max_causalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L383) | 383 |
+| [CausalMetricEquivalence.properTime_eq_zero_of_not_prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L388) | 388 |
+| [CausalMetricEquivalence.properTime_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L402) | 402 |
+| [CausalMetricEquivalence.causalIso_preserves_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L413) | 413 |
+| [CausalMetricEquivalence.isCausalLink_iff_card_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L442) | 442 |
+| [CausalMetricEquivalence.causalIso_preserves_links](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L480) | 480 |
+| [CausalMetricEquivalence.thinDiamond_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L602) | 602 |
+| [CausalMetricEquivalence.wideDiamond_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L608) | 608 |
+| [CausalMetricEquivalence.order_alone_misses_conformal_volume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L618) | 618 |
+| [CausalMetricEquivalence.order_plus_volume_separates_conformal_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L641) | 641 |
+
+Definitions and types:
+
+- `inductive` [CausalMetricEquivalence.CausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L44) (L44)
+- `def` [CausalMetricEquivalence.CausalChain.len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L49) (L49)
+- `def` [CausalMetricEquivalence.CausalChain.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L54) (L54)
+- `def` [CausalMetricEquivalence.CausalChain.vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L80) (L80)
+- `def` [CausalMetricEquivalence.mapCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L190) (L190)
+- `def` [CausalMetricEquivalence.unmapCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L208) (L208)
+- `def` [CausalMetricEquivalence.longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L226) (L226)
+- `def` [CausalMetricEquivalence.properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L240) (L240)
+- `def` [CausalMetricEquivalence.IsCausalLink](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L438) (L438)
+- `def` [CausalMetricEquivalence.thinDiamondRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L503) (L503)
+- `def` [CausalMetricEquivalence.thinDiamondWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L511) (L511)
+- `def` [CausalMetricEquivalence.wideDiamondRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L542) (L542)
+- `def` [CausalMetricEquivalence.wideDiamondWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L552) (L552)
+- `def` [CausalMetricEquivalence.BoundaryOrderAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L590) (L590)
+- `def` [CausalMetricEquivalence.OrderAndVolumeAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L594) (L594)
+- `def` [CausalMetricEquivalence.UnitConformalVolume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L598) (L598)
+
+</details>
+
+<a id="module-29c659851284"></a>
+
+<details>
+<summary>GeodesicAndEquivalencePrinciple.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CausalMetricEquivalence.CausalOrderToConformalMetric`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.exists_inertial_geodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L48) | 48 |
+| [CausalMetricEquivalence.inertialGeodesic_maximizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L53) | 53 |
+| [CausalMetricEquivalence.causalIso_preserves_inertialGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L59) | 59 |
+| [CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L102) | 102 |
+| [CausalMetricEquivalence.neutral_inertial_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L158) | 158 |
+| [CausalMetricEquivalence.coupled_inertial_not_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L190) | 190 |
+| [CausalMetricEquivalence.species_coupled_force_breaks_wep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L231) | 231 |
+| [CausalMetricEquivalence.flat_vs_curved_curvature_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L335) | 335 |
+| [CausalMetricEquivalence.flat_curved_worldline_vs_tidal_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L364) | 364 |
+| [CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L383) | 383 |
+
+Definitions and types:
+
+- `def` [CausalMetricEquivalence.IsInertialGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L44) (L44)
+- `structure` [CausalMetricEquivalence.ParticleWorldline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L70) (L70)
+- `def` [CausalMetricEquivalence.freeProperTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L75) (L75)
+- `def` [CausalMetricEquivalence.IsFreeGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L80) (L80)
+- `def` [CausalMetricEquivalence.SameCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L85) (L85)
+- `def` [CausalMetricEquivalence.CarrierBlindObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L91) (L91)
+- `inductive` [CausalMetricEquivalence.ChargeSpecies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L123) (L123)
+- `def` [CausalMetricEquivalence.canonicalCharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L128) (L128)
+- `def` [CausalMetricEquivalence.thinInertialChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L133) (L133)
+- `def` [CausalMetricEquivalence.thinDirectChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L137) (L137)
+- `def` [CausalMetricEquivalence.thinFieldFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L142) (L142)
+- `def` [CausalMetricEquivalence.speciesCoupledAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L147) (L147)
+- `def` [CausalMetricEquivalence.IsCoupledOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L152) (L152)
+- `def` [CausalMetricEquivalence.flatDiamond2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L248) (L248)
+- `def` [CausalMetricEquivalence.flatDiamond2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L256) (L256)
+- `def` [CausalMetricEquivalence.curvedDiamond2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L292) (L292)
+- `def` [CausalMetricEquivalence.curvedDiamond2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L300) (L300)
+- `def` [CausalMetricEquivalence.SingleWorldlineAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L341) (L341)
+- `def` [CausalMetricEquivalence.PairedTidalAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L350) (L350)
+- `def` [CausalMetricEquivalence.IsZeroCurvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L356) (L356)
+- `def` [CausalMetricEquivalence.TidalUnlinkedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L360) (L360)
 
 </details>
 
@@ -4235,407 +4714,6 @@ Definitions and types:
 - `def` [CFP9AnalyticFrontiers.unifiedMotherConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L618) (L618)
 - `structure` [CFP9AnalyticFrontiers.UnifiedEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L654) (L654)
 - `def` [CFP9AnalyticFrontiers.unifiedMotherEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L771) (L771)
-
-</details>
-
-<a id="module-9d9264f42b77"></a>
-
-<details>
-<summary>CFP9DiscreteGaugeGravity.lean — 4 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean`
-
-Imports: `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CFP9DiscreteGaugeGravity.DiscreteGaugeGluing`, `CFP9DiscreteGaugeGravity.HolographicQEC`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.cfp9a_discrete_gravity_gauge_holography_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L77) | 77 |
-| [CFP9DiscreteGaugeGravity.cfp9a_finite_prefix_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L93) | 93 |
-| [CFP9DiscreteGaugeGravity.cfp9a_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L114) | 114 |
-
-Definitions and types:
-
-- `structure` [CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L55) (L55)
-
-</details>
-
-<a id="module-6423742d4143"></a>
-
-<details>
-<summary>DiscreteGaugeGluing.lean — 138 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `Becoming.Gluing`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.bool_and_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L59) | 59 |
-| [CFP9DiscreteGaugeGravity.bool_and_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L65) | 65 |
-| [CFP9DiscreteGaugeGravity.bool_false_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L69) | 69 |
-| [CFP9DiscreteGaugeGravity.oddOver_and_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L72) | 72 |
-| [CFP9DiscreteGaugeGravity.oddOver_bilinear_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L79) | 79 |
-| [CFP9DiscreteGaugeGravity.boundary_of_boundary_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L141) | 141 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.eq_inv_of_mul_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L178) | 178 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L187) | 187 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L190) | 190 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L193) | 193 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.conj_abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L205) | 205 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L214) | 214 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L219) | 219 |
-| [CFP9DiscreteGaugeGravity.z2GaugeGroup_abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L237) | 237 |
-| [CFP9DiscreteGaugeGravity.stepSrc_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L276) | 276 |
-| [CFP9DiscreteGaugeGravity.stepDst_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L281) | 281 |
-| [CFP9DiscreteGaugeGravity.stepTransport_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L293) | 293 |
-| [CFP9DiscreteGaugeGravity.stepTransport_gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L308) | 308 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L360) | 360 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L370) | 370 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L400) | 400 |
-| [CFP9DiscreteGaugeGravity.nonabelian_wilson_loop_conjugacy_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L454) | 454 |
-| [CFP9DiscreteGaugeGravity.nonabelian_wilson_class_observable_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L463) | 463 |
-| [CFP9DiscreteGaugeGravity.abelian_wilson_loop_gauge_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L476) | 476 |
-| [CFP9DiscreteGaugeGravity.discrete_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L500) | 500 |
-| [CFP9DiscreteGaugeGravity.cube_d1_d2_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L589) | 589 |
-| [CFP9DiscreteGaugeGravity.cube_d2_d3_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L594) | 594 |
-| [CFP9DiscreteGaugeGravity.holonomy_whisker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L660) | 660 |
-| [CFP9DiscreteGaugeGravity.pull_left_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L688) | 688 |
-| [CFP9DiscreteGaugeGravity.pull_left_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L692) | 692 |
-| [CFP9DiscreteGaugeGravity.pull_left_4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L697) | 697 |
-| [CFP9DiscreteGaugeGravity.pull_left_5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L702) | 702 |
-| [CFP9DiscreteGaugeGravity.holonomy_4_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L707) | 707 |
-| [CFP9DiscreteGaugeGravity.conj_face4_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L712) | 712 |
-| [CFP9DiscreteGaugeGravity.six_face_cube_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L723) | 723 |
-| [CFP9DiscreteGaugeGravity.cube_nonabelian_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L834) | 834 |
-| [CFP9DiscreteGaugeGravity.cube_abelian_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L878) | 878 |
-| [CFP9DiscreteGaugeGravity.gribov_obstruction_forbids_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L939) | 939 |
-| [CFP9DiscreteGaugeGravity.gribov_iff_parity_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L947) | 947 |
-| [CFP9DiscreteGaugeGravity.gribov_glues_iff_no_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L954) | 954 |
-| [CFP9DiscreteGaugeGravity.frustratedSites_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L994) | 994 |
-| [CFP9DiscreteGaugeGravity.frustratedPatches_cover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L999) | 999 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_unforced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1015) | 1015 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_every_patch_has_local_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1049) | 1049 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_contradicts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1057) | 1057 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_no_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1068) | 1068 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_gluing_cycle_link](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1081) | 1081 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessGood_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1130) | 1130 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed_not_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1133) | 1133 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow_not_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1137) | 1137 |
-| [CFP9DiscreteGaugeGravity.unanchored_scale_shift_blinds_observables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1147) | 1147 |
-| [CFP9DiscreteGaugeGravity.ir_only_scale_shift_blinds_observables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1161) | 1161 |
-| [CFP9DiscreteGaugeGravity.unanchored_scale_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1175) | 1175 |
-| [CFP9DiscreteGaugeGravity.scaleState_eq_of_bilateral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1181) | 1181 |
-| [CFP9DiscreteGaugeGravity.bilateral_refines_uvOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1192) | 1192 |
-| [CFP9DiscreteGaugeGravity.bilateral_refines_irOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1196) | 1196 |
-| [CFP9DiscreteGaugeGravity.bilateral_closed_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1200) | 1200 |
-| [CFP9DiscreteGaugeGravity.bilateral_scale_anchor_restores_uniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1224) | 1224 |
-| [CFP9DiscreteGaugeGravity.bilateral_readout_unique_on_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1254) | 1254 |
-
-Definitions and types:
-
-- `inductive` [CFP9DiscreteGaugeGravity.LatticeDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L93) (L93)
-- `def` [CFP9DiscreteGaugeGravity.LatticeDim.toNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L99) (L99)
-- `def` [CFP9DiscreteGaugeGravity.LatticeDim.has3Cells](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L105) (L105)
-- `structure` [CFP9DiscreteGaugeGravity.LatticeComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L112) (L112)
-- `def` [CFP9DiscreteGaugeGravity.boundary1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L127) (L127)
-- `def` [CFP9DiscreteGaugeGravity.boundary2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L131) (L131)
-- `def` [CFP9DiscreteGaugeGravity.boundary3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L135) (L135)
-- `structure` [CFP9DiscreteGaugeGravity.GaugeGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L158) (L158)
-- `def` [CFP9DiscreteGaugeGravity.GaugeGroup.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L171) (L171)
-- `def` [CFP9DiscreteGaugeGravity.GaugeGroup.Abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L175) (L175)
-- `def` [CFP9DiscreteGaugeGravity.z2GaugeGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L227) (L227)
-- `def` [CFP9DiscreteGaugeGravity.EdgeConn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L244) (L244)
-- `def` [CFP9DiscreteGaugeGravity.VertexGauge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L247) (L247)
-- `inductive` [CFP9DiscreteGaugeGravity.EdgeDir](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L250) (L250)
-- `def` [CFP9DiscreteGaugeGravity.EdgeDir.flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L254) (L254)
-- `structure` [CFP9DiscreteGaugeGravity.OrientedEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L259) (L259)
-- `def` [CFP9DiscreteGaugeGravity.OrientedEdge.rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L263) (L263)
-- `def` [CFP9DiscreteGaugeGravity.stepSrc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L266) (L266)
-- `def` [CFP9DiscreteGaugeGravity.stepDst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L271) (L271)
-- `def` [CFP9DiscreteGaugeGravity.stepTransport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L287) (L287)
-- `def` [CFP9DiscreteGaugeGravity.gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L303) (L303)
-- `inductive` [CFP9DiscreteGaugeGravity.LatticePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L332) (L332)
-- `def` [CFP9DiscreteGaugeGravity.pathAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L339) (L339)
-- `def` [CFP9DiscreteGaugeGravity.pathRev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L345) (L345)
-- `def` [CFP9DiscreteGaugeGravity.pathHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L354) (L354)
-- `def` [CFP9DiscreteGaugeGravity.wilsonLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L391) (L391)
-- `def` [CFP9DiscreteGaugeGravity.plaqFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L488) (L488)
-- `def` [CFP9DiscreteGaugeGravity.bianchiCellFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L493) (L493)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L509) (L509)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L512) (L512)
-- `inductive` [CFP9DiscreteGaugeGravity.CubePlaq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L517) (L517)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L520) (L520)
-- `def` [CFP9DiscreteGaugeGravity.cubeVerts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L523) (L523)
-- `def` [CFP9DiscreteGaugeGravity.cubeEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L526) (L526)
-- `def` [CFP9DiscreteGaugeGravity.cubePlaqs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L529) (L529)
-- `def` [CFP9DiscreteGaugeGravity.cubeCells](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L532) (L532)
-- `def` [CFP9DiscreteGaugeGravity.cubeVertIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L534) (L534)
-- `def` [CFP9DiscreteGaugeGravity.cubeVertEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L544) (L544)
-- `def` [CFP9DiscreteGaugeGravity.cubeSrc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L547) (L547)
-- `def` [CFP9DiscreteGaugeGravity.cubeDst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L552) (L552)
-- `def` [CFP9DiscreteGaugeGravity.cubeD1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L557) (L557)
-- `def` [CFP9DiscreteGaugeGravity.cubeD2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L560) (L560)
-- `def` [CFP9DiscreteGaugeGravity.cubeD3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L586) (L586)
-- `def` [CFP9DiscreteGaugeGravity.cubeComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L600) (L600)
-- `def` [CFP9DiscreteGaugeGravity.cubeIn4DComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L615) (L615)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFz0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L630) (L630)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFz1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L634) (L634)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFy0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L638) (L638)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFy1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L642) (L642)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFx0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L646) (L646)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFx1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L650) (L650)
-- `def` [CFP9DiscreteGaugeGravity.whiskerLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L655) (L655)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFz1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L679) (L679)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFy1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L682) (L682)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFx1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L685) (L685)
-- `structure` [CFP9DiscreteGaugeGravity.GaugePatchNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L909) (L909)
-- `def` [CFP9DiscreteGaugeGravity.GaugePatchNet.toParitySystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L918) (L918)
-- `def` [CFP9DiscreteGaugeGravity.HasLocalGaugeSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L923) (L923)
-- `def` [CFP9DiscreteGaugeGravity.HasGlobalGaugeSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L928) (L928)
-- `def` [CFP9DiscreteGaugeGravity.GribovObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L933) (L933)
-- `inductive` [CFP9DiscreteGaugeGravity.FrustratedCycleSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L964) (L964)
-- `inductive` [CFP9DiscreteGaugeGravity.FrustratedCyclePatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L969) (L969)
-- `def` [CFP9DiscreteGaugeGravity.frustratedSites](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L974) (L974)
-- `def` [CFP9DiscreteGaugeGravity.frustratedPatches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L976) (L976)
-- `def` [CFP9DiscreteGaugeGravity.frustratedInPatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L978) (L978)
-- `def` [CFP9DiscreteGaugeGravity.frustratedTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L989) (L989)
-- `def` [CFP9DiscreteGaugeGravity.frustratedZ2CycleNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1005) (L1005)
-- `structure` [CFP9DiscreteGaugeGravity.ScaleState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1091) (L1091)
-- `def` [CFP9DiscreteGaugeGravity.ScaleCoupledObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1099) (L1099)
-- `def` [CFP9DiscreteGaugeGravity.uvOnlySummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1103) (L1103)
-- `def` [CFP9DiscreteGaugeGravity.irOnlySummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1107) (L1107)
-- `def` [CFP9DiscreteGaugeGravity.bilateralAnchorSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1111) (L1111)
-- `def` [CFP9DiscreteGaugeGravity.uvOnlyScaleAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1115) (L1115)
-- `def` [CFP9DiscreteGaugeGravity.irOnlyScaleAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1119) (L1119)
-- `def` [CFP9DiscreteGaugeGravity.bilateralAnchorAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1123) (L1123)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessGood](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1126) (L1126)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1127) (L1127)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1128) (L1128)
-- `structure` [CFP9DiscreteGaugeGravity.BilateralAnchorSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1206) (L1206)
-
-</details>
-
-<a id="module-cfc6d45e6aed"></a>
-
-<details>
-<summary>DynamicCausalSets.lean — 80 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.birthPoset_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L221) | 221 |
-| [CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L261) | 261 |
-| [CFP9DiscreteGaugeGravity.past_cone_invariant_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L280) | 280 |
-| [CFP9DiscreteGaugeGravity.past_cone_invariant_under_future_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L293) | 293 |
-| [CFP9DiscreteGaugeGravity.causal_past_invariant_under_future_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L300) | 300 |
-| [CFP9DiscreteGaugeGravity.alexandrovIntervalBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L326) | 326 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L354) | 354 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_zero_of_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L375) | 375 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_toggle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L386) | 386 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_bij](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L435) | 435 |
-| [CFP9DiscreteGaugeGravity.CausalIso.reflects_rel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L543) | 543 |
-| [CFP9DiscreteGaugeGravity.alexandrov_interval_order_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L553) | 553 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L562) | 562 |
-| [CFP9DiscreteGaugeGravity.causalIso_size_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L567) | 567 |
-| [CFP9DiscreteGaugeGravity.alexandrovIntervalCard_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L577) | 577 |
-| [CFP9DiscreteGaugeGravity.intervalCountForX_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L600) | 600 |
-| [CFP9DiscreteGaugeGravity.intervalCount_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L651) | 651 |
-| [CFP9DiscreteGaugeGravity.alexandrov_curvature_order_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L662) | 662 |
-| [CFP9DiscreteGaugeGravity.beyond_horizon_invisible_to_local_observer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L705) | 705 |
-| [CFP9DiscreteGaugeGravity.spacelike_beyond_horizon_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L729) | 729 |
-| [CFP9DiscreteGaugeGravity.growthPrefix_eq_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L765) | 765 |
-| [CFP9DiscreteGaugeGravity.antichain_seqGrowthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L780) | 780 |
-| [CFP9DiscreteGaugeGravity.sumUpTo_const_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L793) | 793 |
-| [CFP9DiscreteGaugeGravity.antichainPoset_intervalCount_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L806) | 806 |
-| [CFP9DiscreteGaugeGravity.antichainPoset_curvature_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L815) | 815 |
-| [CFP9DiscreteGaugeGravity.antichainTrajectory_eternal_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L830) | 830 |
-| [CFP9DiscreteGaugeGravity.spike_seqGrowthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L918) | 918 |
-| [CFP9DiscreteGaugeGravity.fanPoset_alexandrovCard_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L987) | 987 |
-| [CFP9DiscreteGaugeGravity.fanPoset_intervalCount_succ_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1021) | 1021 |
-| [CFP9DiscreteGaugeGravity.fanPoset_linkCount_for_x](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1037) | 1037 |
-| [CFP9DiscreteGaugeGravity.fanPoset_linkCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1073) | 1073 |
-| [CFP9DiscreteGaugeGravity.spikeTrajectory_breaks_at_T_add_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1105) | 1105 |
-| [CFP9DiscreteGaugeGravity.causal_growth_prefix_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1140) | 1140 |
-| [CFP9DiscreteGaugeGravity.coupled_backreaction_step_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1231) | 1231 |
-| [CFP9DiscreteGaugeGravity.coupled_backreaction_preserves_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1264) | 1264 |
-| [CFP9DiscreteGaugeGravity.coupled_backreaction_run_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1277) | 1277 |
-| [CFP9DiscreteGaugeGravity.blind_fixed_background_breaks_under_backreaction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1296) | 1296 |
-| [CFP9DiscreteGaugeGravity.blind_fixed_background_general_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1308) | 1308 |
-
-Definitions and types:
-
-- `structure` [CFP9DiscreteGaugeGravity.CausalPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L56) (L56)
-- `def` [CFP9DiscreteGaugeGravity.CausalPoset.prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L65) (L65)
-- `def` [CFP9DiscreteGaugeGravity.pastCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L69) (L69)
-- `def` [CFP9DiscreteGaugeGravity.causalPast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L73) (L73)
-- `structure` [CFP9DiscreteGaugeGravity.SeqGrowthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L80) (L80)
-- `def` [CFP9DiscreteGaugeGravity.seqGrowthProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L88) (L88)
-- `def` [CFP9DiscreteGaugeGravity.birthRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L92) (L92)
-- `def` [CFP9DiscreteGaugeGravity.birthPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L103) (L103)
-- `def` [CFP9DiscreteGaugeGravity.alexandrovInterval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L318) (L318)
-- `def` [CFP9DiscreteGaugeGravity.alexandrovIntervalBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L322) (L322)
-- `def` [CFP9DiscreteGaugeGravity.sumUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L349) (L349)
-- `def` [CFP9DiscreteGaugeGravity.alexandrovIntervalCard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L515) (L515)
-- `def` [CFP9DiscreteGaugeGravity.intervalCountForX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L519) (L519)
-- `def` [CFP9DiscreteGaugeGravity.intervalCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L523) (L523)
-- `def` [CFP9DiscreteGaugeGravity.discreteCurvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L529) (L529)
-- `structure` [CFP9DiscreteGaugeGravity.CausalIso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L533) (L533)
-- `structure` [CFP9DiscreteGaugeGravity.CausalHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L677) (L677)
-- `def` [CFP9DiscreteGaugeGravity.CausalHorizon.visible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L682) (L682)
-- `structure` [CFP9DiscreteGaugeGravity.ObservedSpacetime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L686) (L686)
-- `def` [CFP9DiscreteGaugeGravity.ObservedSpacetime.globallyViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L691) (L691)
-- `def` [CFP9DiscreteGaugeGravity.HorizonAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L696) (L696)
-- `def` [CFP9DiscreteGaugeGravity.antichainPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L719) (L719)
-- `structure` [CFP9DiscreteGaugeGravity.GrowthTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L755) (L755)
-- `def` [CFP9DiscreteGaugeGravity.growthPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L760) (L760)
-- `def` [CFP9DiscreteGaugeGravity.EternalCurvatureViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L776) (L776)
-- `def` [CFP9DiscreteGaugeGravity.antichainTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L788) (L788)
-- `def` [CFP9DiscreteGaugeGravity.fanRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L834) (L834)
-- `def` [CFP9DiscreteGaugeGravity.fanPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L838) (L838)
-- `def` [CFP9DiscreteGaugeGravity.spikeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L912) (L912)
-- `def` [CFP9DiscreteGaugeGravity.spikeTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L982) (L982)
-- `structure` [CFP9DiscreteGaugeGravity.CoupledMatterGeom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1171) (L1171)
-- `def` [CFP9DiscreteGaugeGravity.CoupledViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1178) (L1178)
-- `inductive` [CFP9DiscreteGaugeGravity.BackreactionAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1184) (L1184)
-- `def` [CFP9DiscreteGaugeGravity.backreactionDrive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1189) (L1189)
-- `def` [CFP9DiscreteGaugeGravity.matterDriveGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1194) (L1194)
-- `def` [CFP9DiscreteGaugeGravity.isolatedBirthPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1199) (L1199)
-- `def` [CFP9DiscreteGaugeGravity.coupledBackreactionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1207) (L1207)
-- `def` [CFP9DiscreteGaugeGravity.frozenBackgroundStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1215) (L1215)
-- `def` [CFP9DiscreteGaugeGravity.coupledAdmissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1220) (L1220)
-- `def` [CFP9DiscreteGaugeGravity.coupledProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1226) (L1226)
-- `def` [CFP9DiscreteGaugeGravity.blindFixedBgController](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1284) (L1284)
-- `def` [CFP9DiscreteGaugeGravity.blindWitnessState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DynamicCausalSets.lean#L1288) (L1288)
-
-</details>
-
-<a id="module-89ae9581a8cd"></a>
-
-<details>
-<summary>HolographicQEC.lean — 103 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.gf2Add_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L68) | 68 |
-| [CFP9DiscreteGaugeGravity.gf2Add_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L71) | 71 |
-| [CFP9DiscreteGaugeGravity.gf2Add_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L74) | 74 |
-| [CFP9DiscreteGaugeGravity.gf2Add_zero_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L77) | 77 |
-| [CFP9DiscreteGaugeGravity.gf2Add_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L80) | 80 |
-| [CFP9DiscreteGaugeGravity.gf2Add_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L83) | 83 |
-| [CFP9DiscreteGaugeGravity.gf3Eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L106) | 106 |
-| [CFP9DiscreteGaugeGravity.gf3Add_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L146) | 146 |
-| [CFP9DiscreteGaugeGravity.gf3Add_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L149) | 149 |
-| [CFP9DiscreteGaugeGravity.gf3Add_zero_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L152) | 152 |
-| [CFP9DiscreteGaugeGravity.gf3Add_zero_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L155) | 155 |
-| [CFP9DiscreteGaugeGravity.gf3Add_neg_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L158) | 158 |
-| [CFP9DiscreteGaugeGravity.gf3Sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L161) | 161 |
-| [CFP9DiscreteGaugeGravity.gf3Mul_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L164) | 164 |
-| [CFP9DiscreteGaugeGravity.gf3Mul_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L167) | 167 |
-| [CFP9DiscreteGaugeGravity.gf3Mul_distrib_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L170) | 170 |
-| [CFP9DiscreteGaugeGravity.qutritEncode_in_codespace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L232) | 232 |
-| [CFP9DiscreteGaugeGravity.qutritGaugeShift_preserves_check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L236) | 236 |
-| [CFP9DiscreteGaugeGravity.wedge_left_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L252) | 252 |
-| [CFP9DiscreteGaugeGravity.wedge_gauge_left_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L256) | 256 |
-| [CFP9DiscreteGaugeGravity.wedge_bulk_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L260) | 260 |
-| [CFP9DiscreteGaugeGravity.qutritEncode_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L266) | 266 |
-| [CFP9DiscreteGaugeGravity.bulk_to_boundary_isometry_and_wedge_reconstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L285) | 285 |
-| [CFP9DiscreteGaugeGravity.singleSiteAgree_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L298) | 298 |
-| [CFP9DiscreteGaugeGravity.single_site_decoder_is_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L302) | 302 |
-| [CFP9DiscreteGaugeGravity.single_site_closed_cert_refuted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L307) | 307 |
-| [CFP9DiscreteGaugeGravity.single_site_cannot_reconstruct_bulk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L330) | 330 |
-| [CFP9DiscreteGaugeGravity.happyTileParity_glued](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L360) | 360 |
-| [CFP9DiscreteGaugeGravity.happyTileParity_flip_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L371) | 371 |
-| [CFP9DiscreteGaugeGravity.happyTileParity_flip_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L375) | 375 |
-| [CFP9DiscreteGaugeGravity.gf2_happy_parity_check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L403) | 403 |
-| [CFP9DiscreteGaugeGravity.isValidCut_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L437) | 437 |
-| [CFP9DiscreteGaugeGravity.foldNatMin_le_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L475) | 475 |
-| [CFP9DiscreteGaugeGravity.le_foldNatMin_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L488) | 488 |
-| [CFP9DiscreteGaugeGravity.pickMinCut_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L505) | 505 |
-| [CFP9DiscreteGaugeGravity.pickMinCut_capacity_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L517) | 517 |
-| [CFP9DiscreteGaugeGravity.ryu_takayanagi_general_upper_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L556) | 556 |
-| [CFP9DiscreteGaugeGravity.map_ne_nil_of_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L569) | 569 |
-| [CFP9DiscreteGaugeGravity.ryu_takayanagi_min_cut_formula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L577) | 577 |
-| [CFP9DiscreteGaugeGravity.sampleHoloGraph_ryu_takayanagi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L609) | 609 |
-| [CFP9DiscreteGaugeGravity.mul_div_le_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L641) | 641 |
-| [CFP9DiscreteGaugeGravity.self_lt_mul_of_div_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L650) | 650 |
-| [CFP9DiscreteGaugeGravity.page_before_tPage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L663) | 663 |
-| [CFP9DiscreteGaugeGravity.page_after_tPage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L669) | 669 |
-| [CFP9DiscreteGaugeGravity.pageEntropy_bounded_always](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L679) | 679 |
-| [CFP9DiscreteGaugeGravity.discrete_page_cut_switching](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L697) | 697 |
-| [CFP9DiscreteGaugeGravity.samplePageModel_switch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L718) | 718 |
-
-Definitions and types:
-
-- `abbrev` [CFP9DiscreteGaugeGravity.GF2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L50) (L50)
-- `def` [CFP9DiscreteGaugeGravity.gf2Zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L52) (L52)
-- `def` [CFP9DiscreteGaugeGravity.gf2One](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L54) (L54)
-- `def` [CFP9DiscreteGaugeGravity.gf2Add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L56) (L56)
-- `def` [CFP9DiscreteGaugeGravity.gf2Mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L62) (L62)
-- `inductive` [CFP9DiscreteGaugeGravity.GF3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L90) (L90)
-- `def` [CFP9DiscreteGaugeGravity.gf3Eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L95) (L95)
-- `def` [CFP9DiscreteGaugeGravity.gf3Add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L117) (L117)
-- `def` [CFP9DiscreteGaugeGravity.gf3Neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L128) (L128)
-- `def` [CFP9DiscreteGaugeGravity.gf3Sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L133) (L133)
-- `def` [CFP9DiscreteGaugeGravity.gf3Mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L135) (L135)
-- `structure` [CFP9DiscreteGaugeGravity.StabilizerCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L175) (L175)
-- `inductive` [CFP9DiscreteGaugeGravity.QutritSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L185) (L185)
-- `inductive` [CFP9DiscreteGaugeGravity.QutritPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L191) (L191)
-- `def` [CFP9DiscreteGaugeGravity.qutritEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L197) (L197)
-- `def` [CFP9DiscreteGaugeGravity.boundarySite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L201) (L201)
-- `def` [CFP9DiscreteGaugeGravity.boundaryPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L207) (L207)
-- `def` [CFP9DiscreteGaugeGravity.decodeWedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L213) (L213)
-- `def` [CFP9DiscreteGaugeGravity.decodeGauge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L219) (L219)
-- `def` [CFP9DiscreteGaugeGravity.qutritParityCheck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L225) (L225)
-- `def` [CFP9DiscreteGaugeGravity.qutritGaugeShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L229) (L229)
-- `def` [CFP9DiscreteGaugeGravity.qutritStabilizerCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L246) (L246)
-- `structure` [CFP9DiscreteGaugeGravity.WedgeIsometryAndReconstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L274) (L274)
-- `def` [CFP9DiscreteGaugeGravity.singleSiteAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L289) (L289)
-- `def` [CFP9DiscreteGaugeGravity.gaugeShiftForSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L293) (L293)
-- `structure` [CFP9DiscreteGaugeGravity.SingleSiteBlindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L321) (L321)
-- `def` [CFP9DiscreteGaugeGravity.happyTileParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L340) (L340)
-- `def` [CFP9DiscreteGaugeGravity.happyEncode4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L344) (L344)
-- `def` [CFP9DiscreteGaugeGravity.happyGaugeFlipLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L347) (L347)
-- `def` [CFP9DiscreteGaugeGravity.happyGaugeFlipRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L350) (L350)
-- `def` [CFP9DiscreteGaugeGravity.happyGlobalFlip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L353) (L353)
-- `def` [CFP9DiscreteGaugeGravity.happyGluedBoundaryParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L357) (L357)
-- `structure` [CFP9DiscreteGaugeGravity.HappyParityWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L380) (L380)
-- `structure` [CFP9DiscreteGaugeGravity.HoloEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L419) (L419)
-- `structure` [CFP9DiscreteGaugeGravity.HoloCutGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L426) (L426)
-- `def` [CFP9DiscreteGaugeGravity.isValidCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L434) (L434)
-- `def` [CFP9DiscreteGaugeGravity.edgeCrosses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L444) (L444)
-- `def` [CFP9DiscreteGaugeGravity.cutCapacity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L448) (L448)
-- `def` [CFP9DiscreteGaugeGravity.wedgeBulkEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L457) (L457)
-- `def` [CFP9DiscreteGaugeGravity.validCuts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L466) (L466)
-- `def` [CFP9DiscreteGaugeGravity.foldNatMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L470) (L470)
-- `def` [CFP9DiscreteGaugeGravity.pickMinCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L498) (L498)
-- `def` [CFP9DiscreteGaugeGravity.minCutWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L537) (L537)
-- `def` [CFP9DiscreteGaugeGravity.optWedgeCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L541) (L541)
-- `def` [CFP9DiscreteGaugeGravity.bulkWedgeEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L545) (L545)
-- `def` [CFP9DiscreteGaugeGravity.cutTotalEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L549) (L549)
-- `def` [CFP9DiscreteGaugeGravity.boundaryEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L553) (L553)
-- `def` [CFP9DiscreteGaugeGravity.sampleHoloGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L597) (L597)
-- `def` [CFP9DiscreteGaugeGravity.sampleSubregion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L607) (L607)
-- `structure` [CFP9DiscreteGaugeGravity.PageEvaporationModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L619) (L619)
-- `def` [CFP9DiscreteGaugeGravity.noIslandCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L629) (L629)
-- `def` [CFP9DiscreteGaugeGravity.pageEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L632) (L632)
-- `def` [CFP9DiscreteGaugeGravity.tPageEarly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L635) (L635)
-- `def` [CFP9DiscreteGaugeGravity.tPage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L638) (L638)
-- `structure` [CFP9DiscreteGaugeGravity.PageSwitchingLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L685) (L685)
-- `def` [CFP9DiscreteGaugeGravity.samplePageModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L708) (L708)
 
 </details>
 

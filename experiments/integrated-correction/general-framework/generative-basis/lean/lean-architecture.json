@@ -154,6 +154,7 @@
         "TypeIIIQNEC",
         "Wall2QuantumGravityNoGo",
         "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC",
         "LorentzianSpacetimeGravity"
       ],
       "mathlib": true,
@@ -203,6 +204,7 @@
         "TypeIIIQNEC",
         "Wall2QuantumGravityNoGo",
         "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC",
         "LorentzianSpacetimeGravity"
       ]
     },

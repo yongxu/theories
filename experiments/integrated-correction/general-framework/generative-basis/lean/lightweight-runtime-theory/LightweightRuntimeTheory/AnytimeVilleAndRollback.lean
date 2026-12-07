@@ -127,19 +127,19 @@ theorem rollback_viable_iff_margin_exceeds_lag
             rw [hCmp] at hT
             cases hT
         have hZero : reserve - (lag * hiddenDrain + switchCost) = 0 :=
-          nat_sub_eq_zero_of_le (Nat.le_of_lt hGt)
+          Becoming.sub_eq_zero_of_le (Nat.le_of_lt hGt)
         rw [hZero] at hPost
         exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hPosFloor hPost))
       · exact Nat.le_of_ble_eq_true hCmp
-    have h1 : floor + (lag * hiddenDrain + switchCost) ≤ reserve :=
-      nat_add_le_of_le_sub hSub hPost
-    rw [Nat.add_comm] at h1
-    exact nat_le_sub_of_add_le h1
-  · intro hMargin
     have h1 : (lag * hiddenDrain + switchCost) + floor ≤ reserve :=
-      nat_add_le_of_le_sub hInit hMargin
+      Becoming.Naturals.add_le_of_le_sub hSub hPost
     rw [Nat.add_comm] at h1
-    exact nat_le_sub_of_add_le h1
+    exact Becoming.Naturals.le_sub_of_add_le h1
+  · intro hMargin
+    have h1 : floor + (lag * hiddenDrain + switchCost) ≤ reserve :=
+      Becoming.Naturals.add_le_of_le_sub hInit hMargin
+    rw [Nat.add_comm] at h1
+    exact Becoming.Naturals.le_sub_of_add_le h1
 
 /-- **Late-Detection Rollback Wall (`late_detection_breaches_floor_wall`):**
 When `0 < floor` and detection arrives too late (`reserve - floor < lag * hiddenDrain + switchCost`),
@@ -154,7 +154,7 @@ theorem late_detection_breaches_floor_wall
   have hLt : reserve < floor + (lag * hiddenDrain + switchCost) := by
     have h1 : (reserve - floor) + floor < (lag * hiddenDrain + switchCost) + floor :=
       Nat.add_lt_add_right hTooLate floor
-    rw [nat_sub_add_cancel hInit, Nat.add_comm] at h1
+    rw [Becoming.Naturals.sub_add_cancel hInit, Nat.add_comm] at h1
     exact h1
   exact nat_sub_lt_of_lt_add_pos_floor hPosFloor hLt
 
