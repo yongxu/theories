@@ -794,3 +794,8 @@ roots = ["Wall2QuantumGravityNoGo"]
 name = "LorentzianSplittingTheorem"
 srcDir = "lorentzian-splitting-theorem"
 roots = ["LorentzianSplittingTheorem"]
+
+[[lean_lib]]
+name = "ApproxHSMIAndEffectiveQNEC"
+srcDir = "approx-hsmi-effective-qnec"
+roots = ["ApproxHSMIAndEffectiveQNEC"]

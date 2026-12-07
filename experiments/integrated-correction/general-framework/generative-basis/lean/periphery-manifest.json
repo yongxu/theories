@@ -2130,6 +2130,20 @@
       "receipt": "lorentzian-splitting-theorem/lorentzian-splitting-theorem-verification.json",
       "checker": "lorentzian-splitting-theorem/check_lorentzian_splitting_theorem.py",
       "tamper_test": "lorentzian-splitting-theorem/test_lorentzian_splitting_theorem_tampers.py"
+    },
+    {
+      "module": "ApproxHSMIAndEffectiveQNEC",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "weakly-curved-approx-hsmi-finite-capacity-coarse-qnec-and-two-sided-window",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
+      "receipt": "approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",
+      "checker": "approx-hsmi-effective-qnec/check_approx_hsmi_effective_qnec.py",
+      "tamper_test": "approx-hsmi-effective-qnec/test_approx_hsmi_effective_qnec_tampers.py"
     }
   ]
 }

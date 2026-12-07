@@ -12,11 +12,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 193 modules are listed on 2 parts of about equal size, the largest 408,161 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 194 modules are listed on 2 parts of about equal size, the largest 408,161 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 101, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 102, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
 | [Part 2 of 2](../lean-declarations/core-part-2.md) | 92, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
 
 | Module | Page | theorem/lemma |
@@ -55,6 +55,7 @@ This group's 193 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-4fbf527e7f1a"></a>[AffectiveAttractorsPhaseTransitions.lean](../lean-declarations/core-part-1.md#module-4fbf527e7f1a) | part 1 | 10 |
 | <a id="module-02382505914f"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-02382505914f) | part 1 | 0 |
 | <a id="module-839d828ee916"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-839d828ee916) | part 1 | 0 |
+| <a id="module-f677ec7fb152"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-f677ec7fb152) | part 1 | 0 |
 | <a id="module-22b0bc85b6fc"></a>[Challenge.lean](../lean-declarations/core-part-1.md#module-22b0bc85b6fc) | part 1 | 26 |
 | <a id="module-09cd04ea32a6"></a>[Solution.lean](../lean-declarations/core-part-1.md#module-09cd04ea32a6) | part 1 | 79 |
 | <a id="module-c6db878f66d3"></a>[EntryTargets.lean](../lean-declarations/core-part-1.md#module-c6db878f66d3) | part 1 | 0 |
