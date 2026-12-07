@@ -288,7 +288,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "2d03bc3e64c0219d03c06d1a6c0d93e3beb264ddb965e5399f75d78a63901c49",
+      "sha256": "f702f573e5ac1a3e3638ad0fc5d5da07382b4dcc169628bba541f0d07af4bec8",
       "declarations": []
     },
     {
@@ -326,7 +326,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "056dd607bf8be7ce9df068dc83053a5b588d989c3fd96959892ac1ef508d757e"
+      "sha256": "d759bbae4014a48bd79d1f04da4bebce71e0689f3648ab339314160c331d85cd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

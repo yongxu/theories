@@ -187,7 +187,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-verification.json",
       "role": "receipt",
-      "sha256": "55e6d23d5e9072bad0e28150c99c4af3db111bde99c5ec865a3e9ad2a53c5b50",
+      "sha256": "40606c28ebc28db8c2b8d8b20f771ec9f1f6dce7b2807a8111742cc5f78934d0",
       "declarations": []
     }
   ],

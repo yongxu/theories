@@ -272,7 +272,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tail.lean",
       "role": "proof",
-      "sha256": "c3299be85cf01866d2080ce1dfb20511ebefbcd2203c3156d5b40fe31b0403ea",
+      "sha256": "67bba53be8dfb6fb086478f742518f3df4815adc3d7a12801891eaace51565d8",
       "declarations": [
         "Becoming.Tail.eq_zero_of_nonzero_false",
         "Becoming.Tail.levelsFrom",
@@ -420,7 +420,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
+      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
       "declarations": []
     }
   ],
