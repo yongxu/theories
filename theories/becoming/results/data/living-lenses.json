@@ -2,10 +2,10 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 150,
+  "manifest_total_modules": 151,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 134,
+    "living-lens": 135,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 59,
+      "fan_in": 60,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -466,17 +466,18 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 30,
+      "module_count": 31,
       "zero_axiom_count": 4,
-      "mathlib_count": 26,
+      "mathlib_count": 27,
       "verified_pillar_coverage": {
-        "P1": 27,
-        "P2": 27,
-        "P3": 25,
-        "P4": 18
+        "P1": 28,
+        "P2": 28,
+        "P3": 26,
+        "P4": 19
       },
       "modules": [
         "AlgebraicCancellation",
+        "ApproxHSMIAndEffectiveQNEC",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalContinuumPreGeometry",
@@ -892,7 +893,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 9,
+      "fan_in": 10,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1487,7 +1488,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 59,
+      "fan_in": 60,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -4052,7 +4053,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4172,7 +4173,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4227,7 +4228,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4282,7 +4283,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4433,6 +4434,35 @@
         "InevitableLaws",
         "OperationalSpace",
         "ScaleRenormalization"
+      ]
+    },
+    {
+      "module": "ApproxHSMIAndEffectiveQNEC",
+      "source": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "LorentzianContinuumEmergence",
+        "OperationalSpace",
+        "TypeIIIQNEC"
       ]
     }
   ]
