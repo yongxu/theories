@@ -1,0 +1,309 @@
+// Shared kernel resource budget, error codes, and Firewall 2 taint lattice.
+
+// KernelError codes (1..46, matching daoli_kernel::error::KernelError):
+//  1: E-KERNEL-LEVEL-CYCLE        2: E-KERNEL-LEVEL-SCOPE
+//  3: E-KERNEL-LEVEL-ARITY        4: E-LIMIT:LEVEL_OVERFLOW
+//  5: E-FW2-TAINT-DROP            6: E-READ-IMPORT
+//  7: E-FW2-OFFER-LOGICAL         8: E-FW2-OFFER-LEAN-ANCHOR
+//  9: E-KERNEL-EFF-SCOPE         10: E-KERNEL-EFF-ARITY
+// 11: E-FW2-STRATUM-UPGRADE      12: E-KERNEL-PARTIAL-LOGICAL
+// 13: E-KERNEL-NON-POSITIVE      14: E-KERNEL-UNSUPPORTED-MUTUAL-NESTED
+// 15: E-KERNEL-SUBSINGLETON-ELIM 16: E-KERNEL-IND-HEAD
+// 17: E-KERNEL-IND-UNIFORM-PARAM 18: E-KERNEL-IND-SORT
+// 19: E-KERNEL-CTOR-TYPE         20: E-KERNEL-REC-APP
+// 21: E-KERNEL-UNBOUND-VAR       22: E-KERNEL-UNKNOWN-CONST
+// 23: E-KERNEL-DUPLICATE-CONST   24: E-KERNEL-FORWARD-REF
+// 25: E-KERNEL-NOT-FN            26: E-KERNEL-NOT-SORT
+// 27: E-KERNEL-TYPE-MISMATCH     28: E-KERNEL-ROLE-MISMATCH
+// 29: E-KERNEL-DOM-EFF-MISMATCH  30: E-KERNEL-CAPTURE-EFF-MISMATCH
+// 31: E-KERNEL-LET-TYPE          32: E-KERNEL-PROOF-IRREL
+// 33: E-LIMIT:STEPS              34: E-LIMIT:LEVEL_BRANCH
+// 35: E-LIMIT:TRAVERSAL          36: E-LIMIT:MEMORY_BUDGET
+// 37: E-LIMIT:DEPTH              38: E-CERT-BAD-MAGIC
+// 39: E-CERT-BAD-VERSION         40: E-CERT-BAD-CHECKSUM
+// 41: E-CERT-TRAILING-BYTES      42: E-CERT-TRUNCATED
+// 43: E-CERT-INVALID-TAG         44: E-CERT-INVALID-UTF8
+// 45: E-CERT-ROOT-MISMATCH       46: E-CERT-MISSING-ROOT
+
+// Budget state layout (104 bytes, 13 x i64 stored as lo/hi u32 pairs):
+//  0: max_steps       8: steps
+// 16: max_branches   24: branches
+// 32: max_traversals 40: traversals
+// 48: max_alloc      56: alloc_bytes
+// 64: max_depth      72: err_code (0 = ok)
+// 80: err_arg1       88: err_arg2
+// 96: live_arena_est (capped at 128 MiB = 134217728)
+
+函 bufReadU64(b:Bytes, off:i64) -> i64 {
+  返 or(bytes.u32_le(b, off), shl(bytes.u32_le(b, add(off, 4)), 32));
+}
+
+函 bufWriteU64(b:Bytes, off:i64, v:i64) -> Bytes {
+  令 b1 = bytes.put_u32_le(b, off, and(v, 4294967295));
+  返 bytes.put_u32_le(b1, add(off, 4), and(shr(v, 32), 4294967295));
+}
+
+函 clampCap(v:i64, def:i64, ceil:i64) -> i64 {
+  返 若(eq(v, 0), def, 若(lt(ceil, v), ceil, v));
+}
+
+函 newBudget(maxSteps:i64, maxBranches:i64, maxTrav:i64, maxDepth:i64, maxAlloc:i64) -> Bytes {
+  令 b = bytes.alloc(104);
+  令 b1 = bufWriteU64(b, 0, clampCap(maxSteps, 200000, 200000000));
+  令 b2 = bufWriteU64(b1, 16, clampCap(maxBranches, 4096, 16777216));
+  令 b3 = bufWriteU64(b2, 32, clampCap(maxTrav, 2000000, 2000000000));
+  令 b4 = bufWriteU64(b3, 48, clampCap(maxAlloc, 33554432, 1073741824));
+  返 bufWriteU64(b4, 64, clampCap(maxDepth, 1024, 2048));
+}
+
+函 budgetErr(b:Bytes) -> i64 { 返 bufReadU64(b, 72); }
+函 budgetSteps(b:Bytes) -> i64 { 返 bufReadU64(b, 8); }
+函 budgetBranches(b:Bytes) -> i64 { 返 bufReadU64(b, 24); }
+函 budgetTraversals(b:Bytes) -> i64 { 返 bufReadU64(b, 40); }
+函 budgetAllocBytes(b:Bytes) -> i64 { 返 bufReadU64(b, 56); }
+函 budgetErrArg1(b:Bytes) -> i64 { 返 bufReadU64(b, 80); }
+函 budgetErrArg2(b:Bytes) -> i64 { 返 bufReadU64(b, 88); }
+
+函 failKernel(b:Bytes, code:i64, a1:i64, a2:i64) -> i64 {
+  返 若(eq(budgetErr(b), 0), {
+    令 b1 = bufWriteU64(b, 72, code);
+    令 b2 = bufWriteU64(b1, 80, a1);
+    令 b3 = bufWriteU64(b2, 88, a2);
+    返 0;
+  }, 0);
+}
+
+函 chargeStep(b:Bytes) -> i64 {
+  令 cur = bufReadU64(b, 8);
+  令 next = 若(eq(cur, -1), -1, add(cur, 1));
+  令 b1 = bufWriteU64(b, 8, next);
+  返 若(lt(bufReadU64(b1, 0), next), failKernel(b1, 33, 0, 0), 1);
+}
+
+函 chargeBranch(b:Bytes) -> i64 {
+  令 cur = bufReadU64(b, 24);
+  令 next = 若(eq(cur, -1), -1, add(cur, 1));
+  令 b1 = bufWriteU64(b, 24, next);
+  返 若(lt(bufReadU64(b1, 16), next), failKernel(b1, 34, 0, 0), 1);
+}
+
+函 chargeTraversal(b:Bytes) -> i64 {
+  令 cur = bufReadU64(b, 40);
+  令 next = 若(eq(cur, -1), -1, add(cur, 1));
+  令 b1 = bufWriteU64(b, 40, next);
+  返 若(lt(bufReadU64(b1, 32), next), failKernel(b1, 35, 0, 0), 1);
+}
+
+函 chargeAlloc(b:Bytes, n:i64) -> i64 {
+  令 live = bufReadU64(b, 96);
+  // Enforce 128 MiB hard heap cap minus 1 MiB error reserve (same as daoli-kernel-wasm).
+  令 nextLive = add(live, n);
+  返 若(or(lt(nextLive, live), lt(133169152, nextLive)), failKernel(b, 36, 0, 0), {
+    令 b0 = bufWriteU64(b, 96, nextLive);
+    令 cur = bufReadU64(b0, 56);
+    令 next = add(cur, n);
+    令 maxed = 若(lt(next, cur), -1, next);
+    令 b1 = bufWriteU64(b0, 56, maxed);
+    返 若(lt(bufReadU64(b1, 48), maxed), failKernel(b1, 36, 0, 0), 1);
+  });
+}
+
+// Charge work-meter alloc without charging the 128 MiB arena headroom (for non-live scratch estimates).
+函 chargeWorkAlloc(b:Bytes, n:i64) -> i64 {
+  令 cur = bufReadU64(b, 56);
+  令 next = add(cur, n);
+  令 maxed = 若(lt(next, cur), -1, next);
+  令 b1 = bufWriteU64(b, 56, maxed);
+  返 若(lt(bufReadU64(b1, 48), maxed), failKernel(b1, 36, 0, 0), 1);
+}
+
+函 checkDepth(b:Bytes, d:i64) -> i64 {
+  返 若(lt(bufReadU64(b, 64), d), failKernel(b, 37, 0, 0), 1);
+}
+
+// Sorted strictly increasing u32 list for sets of OfferId / EffVarId / ParamId.
+型 ListI64 { NilI; ConsI(head:i64, tail:ListI64); }
+
+函 revListI64(xs:ListI64, acc:ListI64) -> ListI64 {
+  返 配 xs { NilI => acc; ConsI(h, t) => revListI64(t, ConsI(h, acc)); };
+}
+
+函 listI64Len(xs:ListI64, n:i64) -> i64 {
+  返 配 xs { NilI => n; ConsI(h, t) => listI64Len(t, add(n, 1)); };
+}
+
+函 listI64Eq(a:ListI64, b:ListI64) -> i64 {
+  返 配 a {
+    NilI => 配 b { NilI => 1; ConsI(y, ys) => 0; };
+    ConsI(x, xs) => 配 b {
+      NilI => 0;
+      ConsI(y, ys) => 若(eq(x, y), listI64Eq(xs, ys), 0);
+    };
+  };
+}
+
+函 setIsSubset(a:ListI64, b:ListI64) -> i64 {
+  返 配 a {
+    NilI => 1;
+    ConsI(x, xs) => 配 b {
+      NilI => 0;
+      ConsI(y, ys) => 若(lt(x, y), 0, 若(eq(x, y), setIsSubset(xs, ys), setIsSubset(a, ys)));
+    };
+  };
+}
+
+函 setInsert(xs:ListI64, v:i64) -> ListI64 {
+  返 配 xs {
+    NilI => ConsI(v, NilI);
+    ConsI(h, t) => 若(lt(v, h), ConsI(v, xs),若(eq(v, h), xs, ConsI(h, setInsert(t, v))));
+  };
+}
+
+函 setUnionRev(a:ListI64, b:ListI64, revAcc:ListI64) -> ListI64 {
+  返 配 a {
+    NilI => 配 b {
+      NilI => revListI64(revAcc, NilI);
+      ConsI(y, ys) => setUnionRev(NilI, ys, ConsI(y, revAcc));
+    };
+    ConsI(x, xs) => 配 b {
+      NilI => setUnionRev(xs, NilI, ConsI(x, revAcc));
+      ConsI(y, ys) => 若(lt(x, y), setUnionRev(xs, b, ConsI(x, revAcc)),
+        若(eq(x, y), setUnionRev(xs, ys, ConsI(x, revAcc)),
+          setUnionRev(a, ys, ConsI(y, revAcc))));
+    };
+  };
+}
+
+函 setUnion(a:ListI64, b:ListI64) -> ListI64 {
+  返 setUnionRev(a, b, NilI);
+}
+
+函 setContains(xs:ListI64, v:i64) -> i64 {
+  返 配 xs {
+    NilI => 0;
+    ConsI(h, t) => 若(lt(v, h), 0, 若(eq(v, h), 1, setContains(t, v)));
+  };
+}
+
+// Stratum encoding: 1 = S1, 2 = S2, 3 = S3, 4 = U.
+型 Taint { Eff(stratum:i64, offers:ListI64, effVars:ListI64); }
+型 TaintList { NilTaint; ConsTaint(head:Taint, tail:TaintList); }
+
+函 cleanS1() -> Taint { 返 Eff(1, NilI, NilI); }
+函 readingU() -> Taint { 返 Eff(4, NilI, NilI); }
+函 taintEffVar(s:i64, v:i64) -> Taint { 返 Eff(s, NilI, ConsI(v, NilI)); }
+
+函 stratumRank(s:i64) -> i64 {
+  返 若(eq(s, 4), 255, s);
+}
+
+函 stratumName(s:i64) -> Bytes {
+  返 若(eq(s, 1), "S1", 若(eq(s, 2), "S2", 若(eq(s, 3), "S3", "U")));
+}
+
+函 taintStratum(t:Taint) -> i64 { 返 配 t { Eff(s, o, e) => s; }; }
+函 taintOffers(t:Taint) -> ListI64 { 返 配 t { Eff(s, o, e) => o; }; }
+函 taintEffVars(t:Taint) -> ListI64 { 返 配 t { Eff(s, o, e) => e; }; }
+
+函 isEmptyI(xs:ListI64) -> i64 { 返 配 xs { NilI => 1; ConsI(h, t) => 0; }; }
+
+函 isCleanS1(t:Taint) -> i64 {
+  返 配 t { Eff(s, o, e) => and(eq(s, 1), and(isEmptyI(o), isEmptyI(e))); };
+}
+
+函 taintEq(a:Taint, b:Taint) -> i64 {
+  返 配 a { Eff(sa, oa, ea) => 配 b { Eff(sb, ob, eb) =>
+    若(eq(sa, sb), 若(listI64Eq(oa, ob), listI64Eq(ea, eb), 0), 0);
+  }; };
+}
+
+函 taintListEq(a:TaintList, b:TaintList) -> i64 {
+  返 配 a {
+    NilTaint => 配 b { NilTaint => 1; ConsTaint(h, t) => 0; };
+    ConsTaint(ha, ta) => 配 b {
+      NilTaint => 0;
+      ConsTaint(hb, tb) => 若(taintEq(ha, hb), taintListEq(ta, tb), 0);
+    };
+  };
+}
+
+函 taintListLen(xs:TaintList, n:i64) -> i64 {
+  返 配 xs { NilTaint => n; ConsTaint(h, t) => taintListLen(t, add(n, 1)); };
+}
+
+函 revTaintList(xs:TaintList, acc:TaintList) -> TaintList {
+  返 配 xs { NilTaint => acc; ConsTaint(h, t) => revTaintList(t, ConsTaint(h, acc)); };
+}
+
+函 checkEffVarsScope(xs:ListI64, scope:i64, b:Bytes) -> i64 {
+  返 配 xs {
+    NilI => 1;
+    ConsI(v, t) => 若(le(scope, v), failKernel(b, 9, v, scope), checkEffVarsScope(t, scope, b));
+  };
+}
+
+函 validateTaint(t:Taint, effParamCount:i64, b:Bytes) -> i64 {
+  返 配 t { Eff(s, o, e) =>
+    若(eq(s, 4),
+      若(and(isEmptyI(o), isEmptyI(e)), 1, failKernel(b, 6, 0, 0)),
+      若(and(eq(s, 1), eq(isEmptyI(o), 0)), failKernel(b, 5, 0, 0),
+        checkEffVarsScope(e, effParamCount, b)));
+  };
+}
+
+函 forbidReadingU(t:Taint, b:Bytes) -> i64 {
+  返 若(eq(taintStratum(t), 4), failKernel(b, 6, 0, 0), 1);
+}
+
+// Non-U requires BOTH stratum monotonicity AND subset inclusion on offers & eff_vars.
+函 leTaint(lhs:Taint, rhs:Taint) -> i64 {
+  返 配 lhs { Eff(s1, o1, e1) => 配 rhs { Eff(s2, o2, e2) =>
+    若(eq(s1, 4), eq(s2, 4),
+      若(eq(s2, 4), 0,
+        若(le(stratumRank(s1), stratumRank(s2)),
+          若(setIsSubset(o1, o2), setIsSubset(e1, e2), 0), 0)));
+  }; };
+}
+
+函 joinTaint(lhs:Taint, rhs:Taint, b:Bytes) -> Taint {
+  返 配 lhs { Eff(s1, o1, e1) => 配 rhs { Eff(s2, o2, e2) =>
+    若(eq(s1, 4), 若(eq(s2, 4), readingU(), { 令 f = failKernel(b, 6, 0, 0); 返 readingU(); }),
+      若(eq(s2, 4), { 令 f = failKernel(b, 6, 0, 0); 返 readingU(); }, {
+        令 r = 若(le(stratumRank(s2), stratumRank(s1)), s1, s2);
+        令 os = setUnion(o1, o2);
+        令 es = setUnion(e1, e2);
+        令 sFinal = 若(and(eq(r, 1), eq(isEmptyI(os), 0)), 2, r);
+        返 Eff(sFinal, os, es);
+      }));
+  }; };
+}
+
+函 nthTaint(xs:TaintList, idx:i64) -> Taint {
+  返 配 xs {
+    NilTaint => cleanS1();
+    ConsTaint(h, t) => 若(eq(idx, 0), h, nthTaint(t, sub(idx, 1)));
+  };
+}
+
+函 substEffVarsLoop(ev:ListI64, args:TaintList, argLen:i64, acc:Taint, b:Bytes) -> Taint {
+  返 配 ev {
+    NilI => acc;
+    ConsI(v, rest) => 若(le(argLen, v), {
+      令 f = failKernel(b, 9, v, argLen);
+      返 acc;
+    }, {
+      令 arg = nthTaint(args, v);
+      令 ok = forbidReadingU(arg, b);
+      返 若(ok, substEffVarsLoop(rest, args, argLen, joinTaint(acc, arg, b), b), acc);
+    });
+  };
+}
+
+函 substEffVars(t:Taint, args:TaintList, b:Bytes) -> Taint {
+  返 配 t { Eff(s, o, e) =>
+    若(eq(s, 4), {
+      令 f = failKernel(b, 6, 0, 0);
+      返 readingU();
+    }, substEffVarsLoop(e, args, taintListLen(args, 0), Eff(s, o, NilI), b));
+  };
+}

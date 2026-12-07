@@ -1,0 +1,184 @@
+// Pure Wen FIPS 180-4 SHA-256 (0 floats, 0 imports).
+
+函 shaKTable() -> Bytes {
+  // 64 little-endian u32 round constants K[0..63].
+  返 字节 [
+    152,47,138,66, 145,68,55,113, 207,251,192,181, 165,219,181,233,
+    91,194,86,57, 241,17,241,89, 164,130,63,146, 213,94,28,171,
+    152,170,7,216, 1,91,131,18, 190,133,49,36, 195,125,12,85,
+    116,93,190,114, 254,177,222,128, 167,6,220,155, 116,241,155,193,
+    193,105,155,228, 134,71,190,239, 198,157,193,15, 204,161,12,36,
+    111,44,233,45, 170,132,116,74, 220,169,176,92, 218,136,249,118,
+    82,81,62,152, 109,198,49,168, 200,39,3,176, 199,127,89,191,
+    243,11,224,198, 71,145,167,213, 81,99,202,6, 103,41,41,20,
+    133,10,183,39, 56,33,27,46, 252,109,44,77, 19,13,56,83,
+    84,115,10,101, 187,10,106,118, 46,201,194,129, 133,44,114,146,
+    161,232,191,162, 75,102,26,168, 112,139,75,194, 163,81,108,199,
+    25,232,146,209, 36,6,153,214, 133,53,14,244, 112,160,106,16,
+    22,193,164,25, 8,108,55,30, 76,119,72,39, 181,188,176,52,
+    179,12,28,57, 74,170,216,78, 79,202,156,91, 243,111,46,104,
+    238,130,143,116, 111,99,165,120, 20,120,200,132, 8,2,199,140,
+    250,255,190,144, 235,108,80,164, 247,163,249,190, 242,120,113,198
+  ];
+}
+
+函 shaRotr32(x:i64, n:i64) -> i64 {
+  返 i32.or(i32.shr(x, n), i32.shl(x, sub(32, n)));
+}
+
+函 shaReadBe32(b:Bytes, off:i64) -> i64 {
+  返 or(shl(bytes.get(b, off), 24),
+     or(shl(bytes.get(b, add(off, 1)), 16),
+     or(shl(bytes.get(b, add(off, 2)), 8),
+        bytes.get(b, add(off, 3)))));
+}
+
+函 shaWriteBe32(b:Bytes, off:i64, v:i64) -> Bytes {
+  令 b0 = bytes.set(b, off, and(shr(v, 24), 255));
+  令 b1 = bytes.set(b0, add(off, 1), and(shr(v, 16), 255));
+  令 b2 = bytes.set(b1, add(off, 2), and(shr(v, 8), 255));
+  返 bytes.set(b2, add(off, 3), and(v, 255));
+}
+
+函 shaLoadW(w:Bytes, block:Bytes, off:i64, i:i64) -> Bytes {
+  返 若(eq(i, 16), w, {
+    令 word = shaReadBe32(block, add(off, mul(i, 4)));
+    返 shaLoadW(bytes.put_u32_le(w, mul(i, 4), word), block, off, add(i, 1));
+  });
+}
+
+函 shaExpandW(w:Bytes, i:i64) -> Bytes {
+  返 若(eq(i, 64), w, {
+    令 w15 = bytes.u32_le(w, mul(sub(i, 15), 4));
+    令 w2 = bytes.u32_le(w, mul(sub(i, 2), 4));
+    令 s0 = i32.xor(shaRotr32(w15, 7), i32.xor(shaRotr32(w15, 18), i32.shr(w15, 3)));
+    令 s1 = i32.xor(shaRotr32(w2, 17), i32.xor(shaRotr32(w2, 19), i32.shr(w2, 10)));
+    令 w16 = bytes.u32_le(w, mul(sub(i, 16), 4));
+    令 w7 = bytes.u32_le(w, mul(sub(i, 7), 4));
+    令 val = i32.add(i32.add(w16, s0), i32.add(w7, s1));
+    返 shaExpandW(bytes.put_u32_le(w, mul(i, 4), val), add(i, 1));
+  });
+}
+
+函 shaRounds(st:Bytes, w:Bytes, ktab:Bytes, i:i64,
+             a:i64, b:i64, c:i64, d:i64, e:i64, f:i64, g:i64, h:i64) -> Bytes {
+  返 若(eq(i, 64), {
+    令 s0 = bytes.put_u32_le(st, 0, i32.add(bytes.u32_le(st, 0), a));
+    令 s1 = bytes.put_u32_le(s0, 4, i32.add(bytes.u32_le(s0, 4), b));
+    令 s2 = bytes.put_u32_le(s1, 8, i32.add(bytes.u32_le(s1, 8), c));
+    令 s3 = bytes.put_u32_le(s2, 12, i32.add(bytes.u32_le(s2, 12), d));
+    令 s4 = bytes.put_u32_le(s3, 16, i32.add(bytes.u32_le(s3, 16), e));
+    令 s5 = bytes.put_u32_le(s4, 20, i32.add(bytes.u32_le(s4, 20), f));
+    令 s6 = bytes.put_u32_le(s5, 24, i32.add(bytes.u32_le(s5, 24), g));
+    返 bytes.put_u32_le(s6, 28, i32.add(bytes.u32_le(s6, 28), h));
+  }, {
+    令 s1 = i32.xor(shaRotr32(e, 6), i32.xor(shaRotr32(e, 11), shaRotr32(e, 25)));
+    令 ch = i32.xor(i32.and(e, f), i32.and(i32.xor(e, 4294967295), g));
+    令 k = bytes.u32_le(ktab, mul(i, 4));
+    令 wi = bytes.u32_le(w, mul(i, 4));
+    令 t1 = i32.add(i32.add(h, s1), i32.add(ch, i32.add(k, wi)));
+    令 s0 = i32.xor(shaRotr32(a, 2), i32.xor(shaRotr32(a, 13), shaRotr32(a, 22)));
+    令 maj = i32.xor(i32.and(a, b), i32.xor(i32.and(a, c), i32.and(b, c)));
+    令 t2 = i32.add(s0, maj);
+    返 shaRounds(st, w, ktab, add(i, 1),
+      i32.add(t1, t2), a, b, c, i32.add(d, t1), e, f, g);
+  });
+}
+
+函 shaCompress(st:Bytes, w:Bytes, ktab:Bytes, block:Bytes, off:i64) -> Bytes {
+  令 w0 = shaExpandW(shaLoadW(w, block, off, 0), 16);
+  返 shaRounds(st, w0, ktab, 0,
+    bytes.u32_le(st, 0), bytes.u32_le(st, 4), bytes.u32_le(st, 8), bytes.u32_le(st, 12),
+    bytes.u32_le(st, 16), bytes.u32_le(st, 20), bytes.u32_le(st, 24), bytes.u32_le(st, 28));
+}
+
+函 shaLoopBlocks(st:Bytes, w:Bytes, ktab:Bytes, data:Bytes, pos:i64, end:i64) -> i64 {
+  返 若(le(add(pos, 64), end), {
+    令 nextSt = shaCompress(st, w, ktab, data, pos);
+    返 shaLoopBlocks(nextSt, w, ktab, data, add(pos, 64), end);
+  }, pos);
+}
+
+函 shaCopyTail(dst:Bytes, src:Bytes, srcPos:i64, dstPos:i64, remLen:i64) -> Bytes {
+  返 若(eq(dstPos, remLen), dst,
+    shaCopyTail(bytes.set(dst, dstPos, bytes.get(src, add(srcPos, dstPos))),
+                src, srcPos, add(dstPos, 1), remLen));
+}
+
+函 shaZeroRange(b:Bytes, from:i64, to:i64) -> Bytes {
+  返 若(eq(from, to), b, shaZeroRange(bytes.set(b, from, 0), add(from, 1), to));
+}
+
+函 shaInitState() -> Bytes {
+  令 st = bytes.alloc(32);
+  令 s0 = bytes.put_u32_le(st, 0, 1779033703);
+  令 s1 = bytes.put_u32_le(s0, 4, 3144134277);
+  令 s2 = bytes.put_u32_le(s1, 8, 1013904242);
+  令 s3 = bytes.put_u32_le(s2, 12, 2773480762);
+  令 s4 = bytes.put_u32_le(s3, 16, 1359893119);
+  令 s5 = bytes.put_u32_le(s4, 20, 2600822924);
+  令 s6 = bytes.put_u32_le(s5, 24, 528734635);
+  返 bytes.put_u32_le(s6, 28, 1541459225);
+}
+
+函 shaFinishDigest(st:Bytes, out:Bytes, i:i64) -> Bytes {
+  返 若(eq(i, 8), out,
+    shaFinishDigest(st, shaWriteBe32(out, mul(i, 4), bytes.u32_le(st, mul(i, 4))), add(i, 1)));
+}
+
+函 sha256Slice(data:Bytes, start:i64, len:i64) -> Bytes {
+  令 st = shaInitState();
+  令 w = bytes.alloc(256);
+  令 ktab = shaKTable();
+  令 end = add(start, len);
+  令 pos = shaLoopBlocks(st, w, ktab, data, start, end);
+  令 remLen = sub(end, pos);
+  令 blk = shaCopyTail(bytes.alloc(64), data, pos, 0, remLen);
+  令 blk1 = bytes.set(blk, remLen, 128);
+  令 after = add(remLen, 1);
+  令 stFinal = 若(lt(56, after), {
+    令 blkZ = shaZeroRange(blk1, after, 64);
+    令 st1 = shaCompress(st, w, ktab, blkZ, 0);
+    令 blk2 = shaZeroRange(blkZ, 0, 56);
+    令 bitHi = shr(len, 29);
+    令 bitLo = and(shl(len, 3), 4294967295);
+    令 blk2a = shaWriteBe32(blk2, 56, bitHi);
+    令 blk2b = shaWriteBe32(blk2a, 60, bitLo);
+    返 shaCompress(st1, w, ktab, blk2b, 0);
+  }, {
+    令 blkZ = shaZeroRange(blk1, after, 56);
+    令 bitHi = shr(len, 29);
+    令 bitLo = and(shl(len, 3), 4294967295);
+    令 blk2a = shaWriteBe32(blkZ, 56, bitHi);
+    令 blk2b = shaWriteBe32(blk2a, 60, bitLo);
+    返 shaCompress(st, w, ktab, blk2b, 0);
+  });
+  返 shaFinishDigest(stFinal, bytes.alloc(32), 0);
+}
+
+函 sha256Digest(data:Bytes) -> Bytes {
+  返 sha256Slice(data, 0, bytes.len(data));
+}
+
+函 hexNibble(n:i64) -> i64 {
+  返 若(lt(n, 10), add(48, n), add(87, n));
+}
+
+函 shaHexLoop(digest:Bytes, out:Bytes, i:i64) -> Bytes {
+  返 若(eq(i, 32), out, {
+    令 b = bytes.get(digest, i);
+    令 o1 = bytes.set(out, mul(i, 2), hexNibble(shr(b, 4)));
+    令 o2 = bytes.set(o1, add(mul(i, 2), 1), hexNibble(and(b, 15)));
+    返 shaHexLoop(digest, o2, add(i, 1));
+  });
+}
+
+函 sha256Hex(digest:Bytes) -> Bytes {
+  返 shaHexLoop(digest, bytes.alloc(64), 0);
+}
+
+函 bytesSliceEq(a:Bytes, aOff:i64, b:Bytes, bOff:i64, len:i64, i:i64) -> i64 {
+  返 若(eq(i, len), 1,
+    若(eq(bytes.get(a, add(aOff, i)), bytes.get(b, add(bOff, i))),
+      bytesSliceEq(a, aOff, b, bOff, len, add(i, 1)), 0));
+}

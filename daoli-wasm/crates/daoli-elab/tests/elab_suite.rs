@@ -1018,3 +1018,150 @@ fn wen3_pure_classical_syntax_domains_qi_and_guards() {
     .unwrap_err();
     assert_eq!(fw2_err.code(), "E-FW2-TAINT-DROP");
 }
+
+#[test]
+fn wen6_m1_tactics_rcases_constructor_forward_contradict() {
+    // 1. `拆` (nested conjunction + disjunction + struct) + `立` (And/Or/struct/True)
+    let rc_src = r#"
+序。
+构 证对 (甲 乙 为 命) 曰 左 为 甲、右 为 乙。
+律 拆立合 曰 凡 (P Q R : 命), P ∧ (Q ∧ R) → (Q ∨ P) ∧ 固 证
+  入 P Q R h、
+  拆 h 曰 ⟨hp, hq, hr⟩、
+  立、
+  · 立 hq、
+  · 立。
+律 拆构择 曰 凡 (P Q : 命), 证对 P Q → Q ∨ P 证
+  入 P Q hc、
+  拆 hc 曰 ⟨hp, hq⟩、
+  确 (左择 hq)。
+"#;
+    let err_or = compile_and_verify(rc_src, None, true);
+    // Note: `DOr` has 2 ctors; `立 hq` on `Q ∨ P` picks `inl` for `Q`!
+    let p_rc = err_or.expect("拆 and 立 on nested DAnd/DOr/struct");
+    assert_eq!(p_rc.goal_origin, "daoli-goal");
+    kernel_replay(&p_rc);
+
+    // Explicitly test both `拆` alts `⟨h1 | h2⟩` on `DOr` AND `推` forward chaining (2..4 steps)
+    let fwd_src = r#"
+序。
+律 拆择与前推 曰 凡 (P Q R S : 命), (P ∨ Q) → (P → R) → (Q → R) → (R → S) → S 证
+  入 P Q R S hpq hpr hqr hrs、
+  拆 hpq 曰 ⟨hp | hq⟩、
+  · 推、
+  · 推 3。
+"#;
+    let p_fwd = compile_and_verify(fwd_src, None, true).expect("拆 alts + 推 forward chaining");
+    assert_eq!(p_fwd.goal_origin, "daoli-goal");
+    kernel_replay(&p_fwd);
+
+    // 2. `推` with explicit `[lem]` and `DAnd` unpacking + multi-step modus ponens
+    let fwd_lem = r#"
+序。
+律 引合推 曰 凡 (P Q R : 命), P → (P → Q ∧ (Q → R)) → R 证
+  入 P Q R hp himp、
+  推 4。
+"#;
+    let p_fl = compile_and_verify(fwd_lem, None, true).expect("推 with DAnd unpacking");
+    assert_eq!(p_fl.goal_origin, "daoli-goal");
+    kernel_replay(&p_fl);
+
+    // 3. `反`: contradiction via False, P + ¬P, constructor disequality (`然 = 否` & `0 = 继 n`), and exfalso fallback (`反 hn`)
+    let contra_src = r#"
+序。
+律 反假 曰 凡 (P : 命), 悖 → P 证 入 P hf、反 hf。
+律 反互斥 曰 凡 (P Q : 命), P → 否命 P → Q 证 入 P Q hp hn、反。
+律 反异构布尔 曰 凡 (Q : 命), 然 同于 否 → Q 证 入 Q heq、反。
+律 反异构数 曰 凡 (n : 数) (Q : 命), 零 同于 继 n → Q 证 入 n Q heq、反。
+律 反逆证 曰 凡 (P Q : 命), (固 → P) → 否命 P → Q 证 入 P Q htp hn、反 hn、用 htp 固然。
+"#;
+    let p_contra = compile_and_verify(contra_src, None, true).expect("反 contradiction suite");
+    assert_eq!(p_contra.goal_origin, "daoli-goal");
+    kernel_replay(&p_contra);
+
+    // 4. Negative check: `推` on unprovable goal fails cleanly (no unsound closure)
+    let bad_fwd = compile_and_verify(
+        "序。\n律 假推 曰 凡 (P Q : 命), P → Q 证 入 P Q hp、推。",
+        None,
+        false,
+    );
+    assert!(bad_fwd.is_err());
+}
+
+#[test]
+fn wen6_m1_multi_binder_scoped_domain_and_macros() {
+    // 1. Multi-binder implicit + typed `域`, middle-binder omission, scoped `域 ... 曰 { ... }`, `域 ... 曰 ... 止`, `出域`
+    let dom_src = r#"
+序。
+域 {α 为 型} (β 为 型) (r 为 α → α → 命) 曰 {
+  律 闭界必传递 曰 凡 (p : α → 命), 闭证 r p → 凡 (x : α), p x → 必 r p x 证
+    入 p hc x hx y hr、
+    用 hc x y hx hr。
+}
+域 γ 为 型 曰
+  律 域止恒等 曰 凡 (z : γ), z 同于 z 证 入 z、自反。
+止
+域 暂域 为 型。
+律 暂律 曰 凡 (a : 暂域), a 同于 a 证 入 a、自反。
+出域。
+律 出域独立 曰 凡 (P : 命), P → P 证 入 P hp、确 hp。
+"#;
+    let p_dom = compile_and_verify(dom_src, None, true).expect("multi-binder + scoped 域 + 出域");
+    assert_eq!(p_dom.goal_origin, "daoli-goal");
+    kernel_replay(&p_dom);
+
+    // Out-of-scope check: using `γ` after `止` or `暂域` after `出域` fails with UnknownIdent!
+    let leaked_dom = compile_and_verify(
+        "序。\n域 γ 为 型 曰 律 内 曰 凡 (x : γ), x 同于 x 证 入 x、自反。 止\n律 外 曰 凡 (x : γ), x 同于 x 证 入 x、自反。",
+        None,
+        false,
+    );
+    assert!(leaked_dom.is_err());
+
+    let verified_macros = r#"
+序。
+域 {α 为 型} (r 为 α → α → 命)。
+律 模火墙 [理×本] 曰 凡 (p t : α → 命) (u u0 : α), 闭证 r p → p u → r u u0 → ¬ t u0 → 不蕴 p t 证
+  入 p t u u0 hcl hpu hru0 hnt hent、
+  推。
+律 必二三参 曰 凡 (p : α → 命) (x : α), 必 r p x → 必 r p x 证
+  入 p x hb、
+  确 hb。
+律 商裂拆立 曰 凡 (q : α → 数) (p : α → 命) (u1 u2 : α), 商裂 q p u1 u2 → 商裂 q p 证
+  入 q p u1 u2 hs、
+  拆 hs 曰 ⟨hq, hp1, hnp2⟩、
+  立 u1 u2、
+  立 hq、
+  立 hp1 hnp2。
+律 商裂重消 曰 凡 (q : α → 数) (p : α → 命), 商裂 q p → 商裂 q p 证
+  入 q p h、
+  拆 h 曰 ⟨u1, u2, hq, hp1, hnp2⟩、
+  立 u1 u2、
+  立 hq、
+  立 hp1 hnp2。
+律 极核拆 曰 凡 (G : α → 命) (x : α), 极核 r G x → G x 证
+  入 G x hgfp、
+  拆 hgfp 曰 ⟨K, hpf, hkx⟩、
+  得 hstep : G x ∧ (∀ (v : α), r x v → K v) := hpf x hkx、
+  拆 hstep 曰 ⟨hgx, _⟩、
+  确 hgx。
+律 极核二参 曰 凡 (F : (α → 命) → α → 命) (x : α), (∀ (u : α), 固 → F (fun (_ : α) => 固) u) → 极核 F x 证
+  入 F x hfx、
+  立 (fun (_ : α) => 固) _ 固然、
+  入 u _、
+  用 hfx u 固然。
+律 观盲正反 曰 凡 (p c : α → 命) (u1 u2 : α), r u1 u2 → p u1 → ¬ p u2 → 闭证 r c → 观盲 r p c → 观盲 r p c u1 u2 证
+  入 p c u1 u2 hr hp1 hnp2 hc hb、
+  确 (hb u1 u2)。
+律 零元不蕴 曰 凡 (P Q : 命), P → ¬ Q → 不蕴 P Q 证
+  入 P Q hp hnq hent、
+  推。
+律 继异于零 曰 凡 (n : 数), 继 n ≠ 零 证
+  入 n heq、
+  反。
+"#;
+    let p_mac = compile_and_verify(verified_macros, None, true).expect("all P1-P4 macros + ≠ + 拆/立/推/反");
+    assert_eq!(p_mac.goal_origin, "daoli-goal");
+    kernel_replay(&p_mac);
+    assert!(p_mac.lean4.as_ref().unwrap().contains("#print axioms "));
+}

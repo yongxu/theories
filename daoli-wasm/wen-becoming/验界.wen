@@ -1,0 +1,40 @@
+// 《验界篇》—— FinitePrefixFirewall 全六律（古典文，跨宇宙多态，daoli-goal 校验，零公理导出）
+序。
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰 mk (w 为 α) (h 为 P w)。
+定 Box.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰 凡 (y 为 S)，R x y 即 P y。
+定 Closed.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 命 曰 凡 (x 为 S)，P x 即 Box.{u} S R P x。
+定 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 曰 @同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq。
+定 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 曰 并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h。
+定 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 曰 并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h。
+
+律 agree_refutes_exact_classifier.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (TailProp 为 由 U 至 命) (u1 为 U) (u2 为 U) (hAgree 为 Agree u1 u2) (hYes 为 TailProp u1) (hNo 为 非 TailProp u2) (cert 为 由 U 至 命) (hClosed 为 Closed.{u} U Agree cert) 为
+    并 ((凡 (u 为 U)，cert u 即 TailProp u) 即 非 cert u1) (并 ((凡 (u 为 U)，TailProp u 即 cert u) 即 cert u2) (非 (并 (凡 (u 为 U)，TailProp u 即 cert u) (凡 (u 为 U)，cert u 即 TailProp u)))) 证
+  施 并证、入 hSound hc1、确 (hNo (hSound u2 (hClosed u1 hc1 u2 hAgree)))、
+  施 并证、入 hComp、确 (hClosed u1 (hComp u1 hYes) u2 hAgree)、
+  入 hBoth、分 hBoth、确 (hNo (f1 u2 (hClosed u1 (f0 u1 hYes) u2 hAgree)))。
+
+律 prefix_factored_closed.{u, v} (Tr 为 Type u) (Q 为 Type v) (prefixOf 为 由 数 至 由 Tr 至 Q) (T 为 数) (clf 为 由 Q 至 命) 为
+    Closed.{u} Tr (函 (a 为 Tr) (b 为 Tr) => prefixOf T a 同于 prefixOf T b) (函 (t 为 Tr) => clf (prefixOf T t)) 证
+  入 x hx y heq、确 (eq_subst.{v} Q clf (prefixOf T x) (prefixOf T y) heq hx)。
+
+律 sound_prefix_monitor_passes_bad.{u, v} (Tr 为 Type u) (Q 为 Type v) (prefixOf 为 由 数 至 由 Tr 至 Q) (T 为 数) (TailProp 为 由 Tr 至 命) (tGood 为 Tr) (tBad 为 Tr) (hAgree 为 prefixOf T tGood 同于 prefixOf T tBad) (hYes 为 TailProp tGood) (refutes 为 由 Q 至 然否) (hSound 为 凡 (t 为 Tr)，TailProp t 即 refutes (prefixOf T t) 同于 否) 为
+    refutes (prefixOf T tBad) 同于 否 证
+  确 (prefix_factored_closed.{u, v} Tr Q prefixOf T (函 (q 为 Q) => refutes q 同于 否) tGood (hSound tGood hYes) tBad hAgree)。
+
+律 prefix_split_not_both_right.{u, v, w, x} (S 为 Type u) (Q 为 Type v) (W 为 Type w) (V 为 Type x) (reads 为 由 W 至 由 V 至 命) (hOne 为 凡 (w 为 W) (a 为 V) (b 为 V)，reads w a 即 reads w b 即 a 同于 b) (pred 为 由 Q 至 W) (q 为 由 S 至 Q) (val 为 由 S 至 V) (s1 为 S) (s2 为 S) (hAgree 为 q s1 同于 q s2) (hDiff 为 非 (val s1 同于 val s2)) 为
+    非 (并 (reads (pred (q s1)) (val s1)) (reads (pred (q s2)) (val s2))) 证
+  入 hPair、确 (hDiff (hOne (pred (q s2)) (val s1) (val s2) (eq_subst.{v} Q (函 (z 为 Q) => reads (pred z) (val s1)) (q s1) (q s2) hAgree (fstP _ _ hPair)) (sndP _ _ hPair)))。
+
+律 through_closed.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (select 为 由 U 至 命) (through 为 凡 (x 为 U) (y 为 U)，Agree x y 即 (select x ↔ select y)) 为
+    并 (Closed.{u} U Agree select) (Closed.{u} U (函 (a 为 U) (b 为 U) => Agree b a) select) 证
+  施 并证、入 x hx y hxy、分 (through x y hxy)、确 (f0 hx)、入 x hx y hyx、分 (through y x hyx)、确 (f1 hx)。
+
+律 unselected_beyond_agree.{u} (U 为 Type u) (Agree 为 由 U 至 由 U 至 命) (C 为 由 U 至 命) (select 为 由 U 至 命) (Tail 为 由 U 至 命) (g 为 U) (through 为 凡 (x 为 U) (y 为 U)，Agree x y 即 (select x ↔ select y)) (hWitness 为 Exists.{succ u} U (函 (h 为 U) => 并 (C h) (并 (Agree h g) (Tail h)))) (chosen 为 select g) 为
+    Exists.{succ u} U (函 (h 为 U) => 并 (C h) (并 (select h) (并 (Agree h g) (Tail h)))) 证
+  分 hWitness、施 (Exists.mk.{succ u} U _ f0)、
+  施 并证、确 (fstP (C f0) (并 (Agree f0 g) (Tail f0)) f1)、
+  施 并证、分 (through f0 g (fstP (Agree f0 g) (Tail f0) (sndP (C f0) (并 (Agree f0 g) (Tail f0)) f1)))、确 (f1 chosen)、
+  确 (sndP (C f0) (并 (Agree f0 g) (Tail f0)) f1)。
+
+律 FinitePrefixFirewall_all.{u, v, w, x} (P 为 命) (h 为 P) 为 P 证
+  确 (令 t1 := @agree_refutes_exact_classifier.{u}、令 t2 := @prefix_factored_closed.{u, v}、令 t3 := @sound_prefix_monitor_passes_bad.{u, v}、令 t4 := @prefix_split_not_both_right.{u, v, w, x}、令 t5 := @through_closed.{u}、令 t6 := @unselected_beyond_agree.{u}、h)。

@@ -64,6 +64,13 @@ pub struct SCtor {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub enum RcasesPat {
+    Name(String),
+    Tuple(Vec<RcasesPat>),
+    Alts(Vec<RcasesPat>),
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum STactic {
     Intro(Vec<(String, BinderKind)>),
     Apply(SExpr),
@@ -87,6 +94,20 @@ pub enum STactic {
     /// `算` / `smt`: decidable `Bool`/`DNat`/`QF_LRA` goal via the `daoli-smt` oracle,
     /// re-elaborated into a kernel-checked proof term.
     Smt,
+    /// `拆` / `rcases`: zero-TCB recursive destruct of conjunction/exists/struct/sum.
+    Rcases {
+        scrut: SExpr,
+        pat: Option<RcasesPat>,
+    },
+    /// `立` / `constructor` / `refine`: zero-TCB constructor / witness introduction.
+    Constructor(Vec<SExpr>),
+    /// `推` / `forward`: bounded 2–4 step forward chaining / modus ponens.
+    Forward {
+        steps: Option<u32>,
+        lemmas: Vec<SExpr>,
+    },
+    /// `反` / `contradiction` / `exfalso`: zero-TCB contradiction / `False.elim`.
+    Contradict(Option<SExpr>),
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -184,11 +205,14 @@ pub enum SDecl {
         fields: Vec<SBinder>,
         is_class: bool,
     },
-    /// `域 主 客。` / `域 境 为 型。` — contextual domain parameters auto-prepended to subsequent decls.
+    /// `域 主 客。` / `域 (α 为 型) (r 为 α 即 α 即 命) 曰 { ... }` — contextual domain parameters
+    /// (open or scoped block) auto-prepended to declarations that mention them.
     Domain {
-        names: Vec<String>,
-        ty: SExpr,
+        binders: Vec<SBinder>,
+        body: Option<Vec<SDecl>>,
     },
+    /// `出域。` / `end_domain`: closes open contextual domain parameters.
+    EndDomain,
     /// `例` / `instance`: a transparent definition registered for bounded `类` resolution.
     /// `inst_premises[i]` marks parameter `i` as an instance premise `[C A]`.
     Instance {

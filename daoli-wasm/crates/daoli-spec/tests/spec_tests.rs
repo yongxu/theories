@@ -52,7 +52,17 @@ fn keywords_and_strata_match_m7a4_m53_and_extensions() {
     assert_eq!(surface_extension_of("限").map(|e| e.concept_id), Some("cgg.restrict"));
     assert_eq!(surface_extension_of("语").map(|e| e.concept_id), Some("cgg.lang"));
     assert!(!SURFACE_EXTENSIONS.is_empty());
-    assert_eq!(UNIFIED_WEN_KEYWORDS.len(), 48);
+    assert_eq!(UNIFIED_WEN_KEYWORDS.len(), 53);
+    assert_eq!(keyword_of("拆"), Some(ElabKw::Rcases));
+    assert_eq!(keyword_of("立"), Some(ElabKw::Constructor));
+    assert_eq!(keyword_of("推"), Some(ElabKw::Forward));
+    assert_eq!(keyword_of("反"), Some(ElabKw::Contradict));
+    assert_eq!(keyword_of("出域"), Some(ElabKw::EndDomain));
+    assert_eq!(daoli_spec::COMPRESSION_MACROS.len(), 6);
+    assert_eq!(
+        daoli_spec::compression_macro_of("观盲"),
+        Some(daoli_spec::CompressionMacroKind::ObsBlind)
+    );
 }
 
 #[test]

@@ -10,7 +10,7 @@ use alloc::vec::Vec;
 use daoli_kernel::{RoleSlot, Stratum, Totality};
 
 use crate::ast::{
-    BinderKind, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule, STactic,
+    BinderKind, RcasesPat, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule, STactic,
 };
 use crate::error::ElabError;
 
@@ -78,6 +78,12 @@ pub enum Kw {
     Simp,
     Have,
     Calc,
+    // M1 high-leverage tactics & domain scope
+    EndDomain,
+    Rcases,
+    Constructor,
+    Forward,
+    Contradict,
     // Hole placeholder (`待证`)
     Hole,
 }
@@ -90,6 +96,8 @@ pub enum Sym {
     RBrace,
     LBracket,
     RBracket,
+    LAngle,
+    RAngle,
     Colon,
     ColonEq,
     Comma,
@@ -103,9 +111,12 @@ pub enum Sym {
     Or,
     Not,
     Eq,
+    Neq,
     BackArrow,
     Turnstile,
     Pipe,
+    Bullet,
+    Times,
     At,
     Dot,
     DotLBrace,
@@ -183,6 +194,11 @@ fn kw_from_spec(k: daoli_spec::ElabKw) -> Kw {
         daoli_spec::ElabKw::Simp => Kw::Simp,
         daoli_spec::ElabKw::Have => Kw::Have,
         daoli_spec::ElabKw::Calc => Kw::Calc,
+        daoli_spec::ElabKw::EndDomain => Kw::EndDomain,
+        daoli_spec::ElabKw::Rcases => Kw::Rcases,
+        daoli_spec::ElabKw::Constructor => Kw::Constructor,
+        daoli_spec::ElabKw::Forward => Kw::Forward,
+        daoli_spec::ElabKw::Contradict => Kw::Contradict,
         daoli_spec::ElabKw::Hole => Kw::Hole,
     }
 }
@@ -378,6 +394,7 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             ("<->", TokKind::Sym(Sym::Iff)),
             ("即且仅即", TokKind::Sym(Sym::Iff)),
             ("同于", TokKind::Sym(Sym::Eq)),
+            ("!=", TokKind::Sym(Sym::Neq)),
             (":=", TokKind::Sym(Sym::ColonEq)),
             ("->", TokKind::Sym(Sym::Arrow)),
             ("<-", TokKind::Sym(Sym::BackArrow)),
@@ -430,6 +447,11 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             '∨' | '或' => Some(Sym::Or),
             '~' | '¬' | '非' => Some(Sym::Not),
             '=' => Some(Sym::Eq),
+            '≠' => Some(Sym::Neq),
+            '⟨' => Some(Sym::LAngle),
+            '⟩' => Some(Sym::RAngle),
+            '·' => Some(Sym::Bullet),
+            '×' => Some(Sym::Times),
             '⊩' => Some(Sym::Turnstile),
             '|' => Some(Sym::Pipe),
             '@' => Some(Sym::At),
@@ -592,6 +614,10 @@ impl Parser {
                     | Kw::Simp
                     | Kw::Have
                     | Kw::Calc
+                    | Kw::Rcases
+                    | Kw::Constructor
+                    | Kw::Forward
+                    | Kw::Contradict
             )
         )
     }
@@ -713,11 +739,15 @@ impl Parser {
     }
 
     fn looks_like_domain_decl_at(&self, idx: usize) -> bool {
-        matches!(self.toks.get(idx).map(|t| &t.kind), Some(TokKind::Ident(s)) if s == "域")
-            && matches!(
-                self.toks.get(idx + 1).map(|t| &t.kind),
-                Some(k) if Self::is_ident_not_kw_op(k)
-            )
+        if !matches!(self.toks.get(idx).map(|t| &t.kind), Some(TokKind::Ident(s)) if s == "域") {
+            return false;
+        }
+        match self.toks.get(idx + 1).map(|t| &t.kind) {
+            Some(k) if Self::is_ident_not_kw_op(k) => true,
+            Some(TokKind::Sym(Sym::LParen)) => self.looks_like_binder_at(idx + 1, false),
+            Some(TokKind::Sym(Sym::LBrace)) => self.looks_like_binder_at(idx + 1, true),
+            _ => false,
+        }
     }
 
     fn looks_like_inductive_decl_at(&self, idx: usize) -> bool {
@@ -767,6 +797,7 @@ impl Parser {
                     | Kw::Theorem
                     | Kw::Def
                     | Kw::Fun
+                    | Kw::EndDomain
             )
         ) || self.looks_like_domain_decl_at(self.pos)
     }
@@ -820,6 +851,9 @@ impl Parser {
         }
         if self.eat_id("域") {
             return self.parse_domain();
+        }
+        if self.eat_kw(Kw::EndDomain) {
+            return Ok(SDecl::EndDomain);
         }
 
         let mut totality = Totality::Total;
@@ -993,19 +1027,85 @@ impl Parser {
     }
 
     fn parse_domain(&mut self) -> Result<SDecl, ElabError> {
-        let mut names = Vec::new();
-        while !self.at_decl_start() && Self::is_ident_not_kw_op(self.peek()) {
-            names.push(self.expect_ident()?);
+        let mut binders = self.parse_binders()?;
+        if binders.is_empty() {
+            loop {
+                let mut names = Vec::new();
+                while !self.at_decl_start() && Self::is_ident_not_kw_op(self.peek()) {
+                    names.push(self.expect_ident()?);
+                }
+                if names.is_empty() {
+                    return self.err("expected domain name after '域'");
+                }
+                let ty = if self.eat_type_sep() {
+                    self.parse_expr()?
+                } else {
+                    SExpr::Sort(SLevel::Num(1))
+                };
+                for name in names {
+                    binders.push(SBinder {
+                        name,
+                        kind: BinderKind::Explicit,
+                        role: RoleSlot::Value,
+                        dom_eff: None,
+                        ty: Some(ty.clone()),
+                    });
+                }
+                if self.eat_sym(Sym::Dunhao) || self.eat_sym(Sym::Comma) {
+                    let next_bs = self.parse_binders()?;
+                    if !next_bs.is_empty() {
+                        binders.extend(next_bs);
+                        if !self.eat_sym(Sym::Dunhao) && !self.eat_sym(Sym::Comma) {
+                            break;
+                        }
+                    }
+                    continue;
+                }
+                break;
+            }
         }
-        if names.is_empty() {
-            return self.err("expected domain name after '域'");
-        }
-        let ty = if self.eat_type_sep() {
-            self.parse_expr()?
+        let body = if self.eat_kw(Kw::Where) {
+            if self.eat_sym(Sym::LBrace) {
+                let mut decls = Vec::new();
+                loop {
+                    while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+                    if self.eat_sym(Sym::RBrace) {
+                        break;
+                    }
+                    decls.push(self.parse_decl()?);
+                    while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+                }
+                Some(decls)
+            } else {
+                let mut decls = Vec::new();
+                loop {
+                    while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+                    if self.eat_id("止") || self.eat_kw(Kw::EndDomain) {
+                        break;
+                    }
+                    if *self.peek() == TokKind::Eof {
+                        return self.err("unterminated '域 ... 曰 ... 止' block");
+                    }
+                    decls.push(self.parse_decl()?);
+                    while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+                }
+                Some(decls)
+            }
+        } else if self.eat_sym(Sym::LBrace) {
+            let mut decls = Vec::new();
+            loop {
+                while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+                if self.eat_sym(Sym::RBrace) {
+                    break;
+                }
+                decls.push(self.parse_decl()?);
+                while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
+            }
+            Some(decls)
         } else {
-            SExpr::Sort(SLevel::Num(1))
+            None
         };
-        Ok(SDecl::Domain { names, ty })
+        Ok(SDecl::Domain { binders, body })
     }
 
     fn parse_field_names(&mut self) -> Result<Vec<String>, ElabError> {
@@ -1260,6 +1360,9 @@ impl Parser {
         if stratum == Stratum::S1 && !offers.is_empty() {
             // Note: leave stratum as S1 if user literally wrote [S1@1] so FW2 catches S1-with-offers!
             let _ = &mut stratum;
+        }
+        if self.eat_sym(Sym::Times) {
+            let _role_tag = self.expect_ident()?;
         }
         Ok(SEff {
             stratum,
@@ -1763,6 +1866,9 @@ impl Parser {
         if self.eat_sym(Sym::Eq) {
             let rhs = self.parse_prefix()?;
             Ok(SExpr::Eq(Box::new(lhs), Box::new(rhs)))
+        } else if self.eat_sym(Sym::Neq) {
+            let rhs = self.parse_prefix()?;
+            Ok(SExpr::Not(Box::new(SExpr::Eq(Box::new(lhs), Box::new(rhs)))))
         } else {
             Ok(lhs)
         }
@@ -1794,7 +1900,7 @@ impl Parser {
             TokKind::Kw(Kw::Inductive) => !self.looks_like_inductive_decl_at(self.pos),
             TokKind::Quoted(_)
             | TokKind::Num(_)
-            | TokKind::Kw(Kw::Prop | Kw::Type | Kw::Sort | Kw::Hole)
+            | TokKind::Kw(Kw::Prop | Kw::Type | Kw::Sort | Kw::Hole | Kw::Contradict | Kw::Forward)
             | TokKind::Sym(Sym::LParen | Sym::At | Sym::Underscore | Sym::Question) => true,
             _ => false,
         }
@@ -1837,6 +1943,22 @@ impl Parser {
         }
         if self.eat_kw(Kw::Hole) {
             return Ok(SExpr::Hole(Some(String::from("待证"))));
+        }
+        if self.eat_kw(Kw::Contradict) {
+            return Ok(SExpr::Ident {
+                name: String::from("反"),
+                explicit: false,
+                levels: None,
+                effs: None,
+            });
+        }
+        if self.eat_kw(Kw::Forward) {
+            return Ok(SExpr::Ident {
+                name: String::from("推"),
+                explicit: false,
+                levels: None,
+                effs: None,
+            });
         }
         if self.eat_sym(Sym::LParen) {
             let e = self.parse_expr()?;
@@ -1947,7 +2069,10 @@ impl Parser {
         let braced = self.eat_sym(Sym::LBrace);
         let mut tacs = Vec::new();
         loop {
-            while self.eat_sym(Sym::Semi) || (!braced && self.eat_sym(Sym::Dunhao)) {}
+            while self.eat_sym(Sym::Semi)
+                || self.eat_sym(Sym::Bullet)
+                || (!braced && self.eat_sym(Sym::Dunhao))
+            {}
             if braced && self.eat_sym(Sym::RBrace) {
                 break;
             }
@@ -1957,6 +2082,11 @@ impl Parser {
             tacs.push(self.parse_tactic()?);
             if braced {
                 if !self.eat_sym(Sym::Semi) {
+                    if *self.peek() == TokKind::Sym(Sym::Bullet)
+                        || Self::is_tactic_start(self.peek())
+                    {
+                        continue;
+                    }
                     self.expect_sym(Sym::RBrace)?;
                     break;
                 }
@@ -1965,7 +2095,10 @@ impl Parser {
                 if self.at_tactic_end() {
                     break;
                 }
-                if !sep && !Self::is_tactic_start(self.peek()) {
+                if !sep
+                    && !Self::is_tactic_start(self.peek())
+                    && *self.peek() != TokKind::Sym(Sym::Bullet)
+                {
                     break;
                 }
             }
@@ -1992,8 +2125,10 @@ impl Parser {
                         | Kw::Struct
                         | Kw::Class
                         | Kw::Instance
+                        | Kw::EndDomain
                 )
-        )
+        ) || self.looks_like_domain_decl_at(self.pos)
+            || matches!(self.peek(), TokKind::Ident(s) if s == "止")
     }
 
     fn parse_tactic(&mut self) -> Result<STactic, ElabError> {
@@ -2011,6 +2146,19 @@ impl Parser {
                     let n = match self.bump() {
                         TokKind::Ident(s) | TokKind::Quoted(s) => s,
                         TokKind::Sym(Sym::Underscore) => String::from("_"),
+                        _ => unreachable!(),
+                    };
+                    names.push((n, BinderKind::Explicit));
+                } else if matches!(
+                    self.peek(),
+                    TokKind::Kw(Kw::Forward | Kw::Contradict)
+                ) && matches!(
+                    self.toks.get(self.pos + 1).map(|t| &t.kind),
+                    Some(TokKind::Ident(_) | TokKind::Quoted(_) | TokKind::Sym(Sym::Underscore))
+                ) {
+                    let n = match self.bump() {
+                        TokKind::Kw(Kw::Forward) => String::from("推"),
+                        TokKind::Kw(Kw::Contradict) => String::from("反"),
                         _ => unreachable!(),
                     };
                     names.push((n, BinderKind::Explicit));
@@ -2114,7 +2262,124 @@ impl Parser {
             }
             return Ok(STactic::Calc(steps));
         }
+        if self.eat_kw(Kw::Rcases) {
+            let scrut = self.parse_expr()?;
+            let pat = if self.eat_id("为") || self.eat_kw(Kw::Where) || self.eat_kw(Kw::With) {
+                Some(self.parse_rcases_pat()?)
+            } else {
+                None
+            };
+            return Ok(STactic::Rcases { scrut, pat });
+        }
+        if self.eat_kw(Kw::Constructor) {
+            let mut args = Vec::new();
+            while !self.at_tactic_end()
+                && !matches!(
+                    self.peek(),
+                    TokKind::Sym(Sym::Semi | Sym::Dunhao | Sym::Bullet)
+                )
+                && !Self::is_tactic_start(self.peek())
+                && self.can_start_atom()
+            {
+                args.push(self.parse_atom()?);
+            }
+            return Ok(STactic::Constructor(args));
+        }
+        if self.eat_kw(Kw::Forward) {
+            let steps = if let TokKind::Num(n) = self.peek().clone() {
+                self.bump();
+                Some(n)
+            } else {
+                None
+            };
+            let mut lemmas = Vec::new();
+            if self.eat_sym(Sym::LBracket) && !self.eat_sym(Sym::RBracket) {
+                loop {
+                    lemmas.push(self.parse_expr()?);
+                    if !self.eat_sym(Sym::Comma) && !self.eat_sym(Sym::Dunhao) {
+                        break;
+                    }
+                }
+                self.expect_sym(Sym::RBracket)?;
+            }
+            return Ok(STactic::Forward { steps, lemmas });
+        }
+        if self.eat_kw(Kw::Contradict) {
+            let arg = if self.at_tactic_end()
+                || matches!(
+                    self.peek(),
+                    TokKind::Sym(Sym::Semi | Sym::Dunhao | Sym::Bullet)
+                )
+                || Self::is_tactic_start(self.peek())
+            {
+                None
+            } else {
+                Some(self.parse_expr()?)
+            };
+            return Ok(STactic::Contradict(arg));
+        }
         self.err(format!("expected tactic, found {:?}", self.peek()))
+    }
+
+    fn parse_rcases_pat(&mut self) -> Result<RcasesPat, ElabError> {
+        let mut alts = vec![self.parse_rcases_seq()?];
+        while self.eat_sym(Sym::Pipe) {
+            alts.push(self.parse_rcases_seq()?);
+        }
+        if alts.len() == 1 {
+            Ok(alts.pop().unwrap())
+        } else {
+            Ok(RcasesPat::Alts(alts))
+        }
+    }
+
+    fn parse_rcases_seq(&mut self) -> Result<RcasesPat, ElabError> {
+        let mut items = Vec::new();
+        while matches!(
+            self.peek(),
+            TokKind::Ident(_)
+                | TokKind::Quoted(_)
+                | TokKind::Sym(
+                    Sym::Underscore | Sym::LAngle | Sym::LBracket | Sym::LParen
+                )
+        ) && !matches!(self.peek(), TokKind::Ident(s) if s == "止")
+        {
+            items.push(self.parse_rcases_atom()?);
+        }
+        if items.is_empty() {
+            return self.err("expected rcases/拆 pattern");
+        }
+        if items.len() == 1 {
+            Ok(items.pop().unwrap())
+        } else {
+            Ok(RcasesPat::Tuple(items))
+        }
+    }
+
+    fn parse_rcases_atom(&mut self) -> Result<RcasesPat, ElabError> {
+        let close = if self.eat_sym(Sym::LAngle) {
+            Some(Sym::RAngle)
+        } else if self.eat_sym(Sym::LBracket) {
+            Some(Sym::RBracket)
+        } else if self.eat_sym(Sym::LParen) {
+            Some(Sym::RParen)
+        } else {
+            None
+        };
+        if let Some(c) = close {
+            let mut items = Vec::new();
+            if !self.eat_sym(c) {
+                loop {
+                    items.push(self.parse_rcases_pat()?);
+                    if !self.eat_sym(Sym::Comma) && !self.eat_sym(Sym::Dunhao) {
+                        break;
+                    }
+                }
+                self.expect_sym(c)?;
+            }
+            return Ok(RcasesPat::Tuple(items));
+        }
+        Ok(RcasesPat::Name(self.expect_ident()?))
     }
 }
 

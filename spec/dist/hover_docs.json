@@ -1,7 +1,7 @@
 {
   "schema_version": "daoli-spec-v1",
   "spec_stamps": {
-    "surface_keywords_sha256": "b79c07ae466071570e598ff3485f40e7a0d0a2401c0f31ab3478d2b076d6ba1a",
+    "surface_keywords_sha256": "3ad25e803879bf5ed0fb90135b0c93c14bc63058ad43023f9ec0f37f661e5e83",
     "daoli_lexicon_sha256": "49b01263ccf1f68490f5c01d78cb8abe9a9fa41ca3e028547bbb41e9ef9c9f2c",
     "kernel_packages_sha256": "fdc76c3939ca3e2e78555d50c46f2476d234e51c7c73400f1ecd343a42710011"
   },
@@ -31,7 +31,7 @@
       "description": "Deterministic relocated .dcert imports and local 语 / 文 declarations."
     }
   },
-  "entry_count": 83,
+  "entry_count": 88,
   "entries": [
     {
       "key": "ClusterHead:形",
@@ -116,6 +116,20 @@
         "ascii": "domain"
       },
       "doc": "Domain carrier declaration (`论域`)."
+    },
+    {
+      "key": "DeclHead:出域",
+      "kind": "unified_wen_keyword",
+      "concept_id": "decl.end_domain",
+      "fiber": "DeclHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "出域",
+        "zh": "出域",
+        "ascii": "end_domain"
+      },
+      "doc": "Close an open `域` contextual domain scope (`出域` / `end_domain`)."
     },
     {
       "key": "DeclHead:系",
@@ -648,6 +662,62 @@
         "ascii": "unify"
       },
       "doc": "Pattern unification check tactic (`合一` / `统一` / `unify`)."
+    },
+    {
+      "key": "TacticHead:拆",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.rcases",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "拆",
+        "zh": "深拆",
+        "ascii": "rcases"
+      },
+      "doc": "Zero-TCB recursive destruct of conjunction/exists/struct/sum hypotheses (`拆` / `rcases` / `destruct`)."
+    },
+    {
+      "key": "TacticHead:立",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.constructor",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "立",
+        "zh": "构造",
+        "ascii": "constructor"
+      },
+      "doc": "Zero-TCB constructor / witness tactic (`立` / `constructor` / `refine`)."
+    },
+    {
+      "key": "TacticHead:推",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.forward",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "推",
+        "zh": "前推",
+        "ascii": "forward"
+      },
+      "doc": "Bounded 2-4 step zero-TCB forward chaining / modus ponens (`推` / `forward`)."
+    },
+    {
+      "key": "TacticHead:反",
+      "kind": "unified_wen_keyword",
+      "concept_id": "tac.contradict",
+      "fiber": "TacticHead",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "surfaces": {
+        "wen": "反",
+        "zh": "反证",
+        "ascii": "contradiction"
+      },
+      "doc": "Zero-TCB contradiction / `False.elim` tactic (`反` / `contradiction` / `exfalso`), fiber-disjoint from `bnot`."
     },
     {
       "key": "RegisterTag:理",

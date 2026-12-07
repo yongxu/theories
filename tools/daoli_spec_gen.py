@@ -35,6 +35,7 @@ SURFACE_SPEC_PATH: Path = SPEC_DIR / "surface_keywords.json"
 LEXICON_SPEC_PATH: Path = SPEC_DIR / "daoli_lexicon.json"
 PACKAGES_SPEC_PATH: Path = SPEC_DIR / "kernel_packages.json"
 WEN_ATOMS_SPEC_PATH: Path = SPEC_DIR / "wen_atoms.json"
+MACROS_SPEC_PATH: Path = SPEC_DIR / "compression_macros.json"
 HOVER_DOCS_PATH: Path = SPEC_DIR / "dist" / "hover_docs.json"
 TMLANG_PATH: Path = REPO_ROOT / "tools" / "vscode-daoli" / "syntaxes" / "daoli.tmLanguage.json"
 RUST_SPEC_SRC_DIR: Path = REPO_ROOT / "daoli-wasm" / "crates" / "daoli-spec" / "src"
@@ -440,13 +441,48 @@ def validate_wen_atoms(
     return errors
 
 
+def validate_compression_macros(
+    macros_spec: dict[str, Any],
+    surface_spec: dict[str, Any],
+) -> list[str]:
+    """Validate `spec/compression_macros.json`: unique names, S1 zero-TCB status, no CP1 keyword collision."""
+    errors: list[str] = []
+    if macros_spec.get("schema_version") != "daoli-compression-macros-v1":
+        errors.append(f"Unexpected compression_macros schema_version: {macros_spec.get('schema_version')!r}")
+    elab_spellings = {
+        str(sp)
+        for ek in surface_spec.get("elab_keywords", [])
+        for sp in ek.get("spellings", [])
+    }
+    seen_names: set[str] = set()
+    seen_kinds: set[str] = set()
+    for row in macros_spec.get("macros", []):
+        kind = str(row["kind"])
+        if kind in seen_kinds:
+            errors.append(f"Duplicate macro kind: {kind!r}")
+        seen_kinds.add(kind)
+        if row.get("stratum") != "S1" or row.get("forbid_lean_anchors") is not False:
+            errors.append(f"Compression macro {kind!r} must be clean S1 with forbid_lean_anchors=false")
+        if int(row["min_arity"]) < 1 or int(row["arity"]) < int(row["min_arity"]):
+            errors.append(f"Compression macro {kind!r} has invalid arity bounds")
+        for sp in [row["wen"], row["ascii"], *row.get("aliases", [])]:
+            sp_s = str(sp)
+            if sp_s in seen_names:
+                errors.append(f"Duplicate compression macro spelling: {sp_s!r}")
+            seen_names.add(sp_s)
+            if sp_s in elab_spellings:
+                errors.append(f"Compression macro spelling {sp_s!r} collides with ElabKw")
+    return errors
+
+
 def validate_all_specs(
     surface_spec: dict[str, Any],
     lexicon_spec: dict[str, Any],
     packages_spec: dict[str, Any],
     wen_atoms_spec: dict[str, Any],
+    macros_spec: dict[str, Any],
 ) -> dict[str, Any]:
-    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands, WenAtoms)."""
+    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands, WenAtoms, CompressionMacros)."""
     cp1 = validate_cp1_fiber_context_disjoint(surface_spec)
     errors: list[str] = []
     if not cp1["ok"]:
@@ -457,6 +493,7 @@ def validate_all_specs(
     errors.extend(validate_guard1_neutral_nouns(lexicon_spec))
     errors.extend(validate_const_id_partition(packages_spec))
     errors.extend(validate_wen_atoms(wen_atoms_spec, lexicon_spec))
+    errors.extend(validate_compression_macros(macros_spec, surface_spec))
     return {
         "ok": len(errors) == 0,
         "cp1": cp1,
@@ -811,8 +848,44 @@ def render_wen_atoms_gen_rs(wen_atoms_spec: dict[str, Any]) -> str:
     return "".join(lines)
 
 
+def render_macros_gen_rs(macros_spec: dict[str, Any]) -> str:
+    lines: list[str] = [GENERATED_HEADER]
+    rows = macros_spec.get("macros", [])
+    lines.append("#[derive(Clone, Copy, Debug, Eq, PartialEq)]\n")
+    lines.append("pub enum CompressionMacroKind {\n")
+    for row in rows:
+        lines.append(f"    {row['kind']},\n")
+    lines.append("}\n\n")
+
+    lines.append("pub const COMPRESSION_MACROS: &[CompressionMacroSpec] = &[\n")
+    for row in rows:
+        lines.append("    CompressionMacroSpec {\n")
+        lines.append(f"        kind: CompressionMacroKind::{row['kind']},\n")
+        lines.append(f"        pillar: {_rust_str(row['pillar'])},\n")
+        lines.append(f"        wen: {_rust_str(row['wen'])},\n")
+        lines.append(f"        ascii: {_rust_str(row['ascii'])},\n")
+        lines.append(f"        aliases: {_rust_str_slice(row.get('aliases', []))},\n")
+        lines.append(f"        min_arity: {int(row['min_arity'])},\n")
+        lines.append(f"        arity: {int(row['arity'])},\n")
+        lines.append(f"        stratum: {_stratum_variant(row['stratum'])},\n")
+        lines.append(f"        forbid_lean_anchors: {'true' if row['forbid_lean_anchors'] else 'false'},\n")
+        lines.append("    },\n")
+    lines.append("];\n\n")
+
+    lines.append("pub fn compression_macro_of(name: &str) -> Option<CompressionMacroKind> {\n")
+    lines.append("    match name {\n")
+    for row in rows:
+        spellings = [row["wen"], row["ascii"], *row.get("aliases", [])]
+        patterns = " | ".join(_rust_str(sp) for sp in spellings)
+        lines.append(f"        {patterns} => Some(CompressionMacroKind::{row['kind']}),\n")
+    lines.append("        _ => None,\n")
+    lines.append("    }\n")
+    lines.append("}\n")
+    return "".join(lines)
+
+
 def render_stamps_gen_rs(
-    surface_sha: str, lexicon_sha: str, packages_sha: str, wen_atoms_sha: str
+    surface_sha: str, lexicon_sha: str, packages_sha: str, wen_atoms_sha: str, macros_sha: str
 ) -> str:
     return (
         GENERATED_HEADER
@@ -820,6 +893,7 @@ def render_stamps_gen_rs(
         + f"pub const SPEC_DAOLI_LEXICON_SHA256: &str = {_rust_str(lexicon_sha)};\n"
         + f"pub const SPEC_KERNEL_PACKAGES_SHA256: &str = {_rust_str(packages_sha)};\n"
         + f"pub const SPEC_WEN_ATOMS_SHA256: &str = {_rust_str(wen_atoms_sha)};\n"
+        + f"pub const SPEC_COMPRESSION_MACROS_SHA256: &str = {_rust_str(macros_sha)};\n"
     )
 
 
@@ -1216,18 +1290,21 @@ def compute_targets(
     lexicon_spec: dict[str, Any],
     packages_spec: dict[str, Any],
     wen_atoms_spec: dict[str, Any],
+    macros_spec: dict[str, Any],
     surface_sha: str,
     lexicon_sha: str,
     packages_sha: str,
     wen_atoms_sha: str,
+    macros_sha: str,
 ) -> dict[Path, str]:
     return {
         RUST_SPEC_SRC_DIR / "keywords_gen.rs": render_keywords_gen_rs(surface_spec),
         RUST_SPEC_SRC_DIR / "lexicon_gen.rs": render_lexicon_gen_rs(lexicon_spec),
         RUST_SPEC_SRC_DIR / "const_ids_gen.rs": render_const_ids_gen_rs(packages_spec),
         RUST_SPEC_SRC_DIR / "wen_atoms_gen.rs": render_wen_atoms_gen_rs(wen_atoms_spec),
+        RUST_SPEC_SRC_DIR / "macros_gen.rs": render_macros_gen_rs(macros_spec),
         RUST_SPEC_SRC_DIR / "stamps_gen.rs": render_stamps_gen_rs(
-            surface_sha, lexicon_sha, packages_sha, wen_atoms_sha
+            surface_sha, lexicon_sha, packages_sha, wen_atoms_sha, macros_sha
         ),
         TMLANG_PATH: render_tm_language_json(surface_spec),
         HOVER_DOCS_PATH: render_hover_docs_json(
@@ -1251,16 +1328,19 @@ def main(argv: list[str] | None = None) -> int:
     lexicon_spec, lexicon_sha = _load_spec_json(LEXICON_SPEC_PATH)
     packages_spec, packages_sha = _load_spec_json(PACKAGES_SPEC_PATH)
     wen_atoms_spec, wen_atoms_sha = _load_spec_json(WEN_ATOMS_SPEC_PATH)
+    macros_spec, macros_sha = _load_spec_json(MACROS_SPEC_PATH)
 
-    validation = validate_all_specs(surface_spec, lexicon_spec, packages_spec, wen_atoms_spec)
+    validation = validate_all_specs(
+        surface_spec, lexicon_spec, packages_spec, wen_atoms_spec, macros_spec
+    )
     if not validation["ok"]:
         for err in validation["errors"]:
             print(f"SPEC ERROR: {err}", file=sys.stderr)
         return 1
 
     targets = compute_targets(
-        surface_spec, lexicon_spec, packages_spec, wen_atoms_spec,
-        surface_sha, lexicon_sha, packages_sha, wen_atoms_sha,
+        surface_spec, lexicon_spec, packages_spec, wen_atoms_spec, macros_spec,
+        surface_sha, lexicon_sha, packages_sha, wen_atoms_sha, macros_sha,
     )
     if args.lean:
         targets = {LEAN_GLYPHS_PATH: targets[LEAN_GLYPHS_PATH]}

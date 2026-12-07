@@ -1,0 +1,692 @@
+// Binary certificate format "DCERT\x01" codec & iterative decoder.
+
+型 CtorInput { CtorIn(id:i64, name:Bytes, ty:Term); }
+型 CtorInList { NilCtorIn; ConsCtorIn(head:CtorInput, tail:CtorInList); }
+
+型 DeclInput {
+  DeclDef(id:i64, name:Bytes, lp:i64, ep:i64, eff:Taint, partial:i64, trans:i64, cs:LevelConstr, ty:Term, val:Term);
+  DeclThm(id:i64, name:Bytes, lp:i64, ep:i64, eff:Taint, partial:i64, cs:LevelConstr, ty:Term, proof:Term);
+  DeclInd(id:i64, name:Bytes, lp:i64, ep:i64, eff:Taint, numParams:i64, mutualCount:i64, recId:i64, recName:Bytes, cs:LevelConstr, ty:Term, ctors:CtorInList);
+  DeclOffer(id:i64, name:Bytes, summary:Bytes, hasLeanAnchors:i64);
+  DeclReading(id:i64, name:Bytes, summary:Bytes);
+}
+型 DeclInList { NilDeclIn; ConsDeclIn(head:DeclInput, tail:DeclInList); }
+型 CertBundle { Bundle(rootId:i64, decls:DeclInList, sha256:Bytes); }
+型 DecodedCert { DecodedOk(bundle:CertBundle); DecodedErr; }
+
+函 revCtorInList(xs:CtorInList, acc:CtorInList) -> CtorInList {
+  返 配 xs { NilCtorIn => acc; ConsCtorIn(h, t) => revCtorInList(t, ConsCtorIn(h, acc)); };
+}
+
+函 revDeclInList(xs:DeclInList, acc:DeclInList) -> DeclInList {
+  返 配 xs { NilDeclIn => acc; ConsDeclIn(h, t) => revDeclInList(t, ConsDeclIn(h, acc)); };
+}
+
+// Reader cursor helpers: cur is a 4-byte Bytes holding current offset.
+函 rPos(cur:Bytes) -> i64 { 返 bytes.u32_le(cur, 0); }
+函 rSetPos(cur:Bytes, p:i64) -> i64 { 令 x = bytes.put_u32_le(cur, 0, p); 返 p; }
+函 rRem(cur:Bytes, end:i64) -> i64 { 返 sub(end, rPos(cur)); }
+
+函 rReadU8(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> i64 {
+  令 p = rPos(cur);
+  返 若(le(end, p), { 令 f = failKernel(b, 42, 0, 0); 返 0; }, {
+    令 v = bytes.get(data, p);
+    令 s = rSetPos(cur, add(p, 1));
+    返 v;
+  });
+}
+
+函 rReadBool(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> i64 {
+  令 tag = rReadU8(data, cur, end, b);
+  返 若(budgetErr(b), 0,
+    若(eq(tag, 0), 0,
+      若(eq(tag, 1), 1, { 令 f = failKernel(b, 43, tag, 0); 返 0; })));
+}
+
+函 rReadU32(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> i64 {
+  令 p = rPos(cur);
+  返 若(lt(sub(end, p), 4), { 令 f = failKernel(b, 42, 0, 0); 返 0; }, {
+    令 v = bytes.u32_le(data, p);
+    令 s = rSetPos(cur, add(p, 4));
+    返 v;
+  });
+}
+
+// Strict UTF-8 validation matching Rust core::str::from_utf8.
+函 utf8Cont(c:i64) -> i64 { 返 eq(and(c, 192), 128); }
+函 utf8Byte(s:Bytes, i:i64, len:i64) -> i64 {
+  返 若(lt(i, len), bytes.get(s, i), 0);
+}
+函 utf8Multi(s:Bytes, i:i64, len:i64, c:i64, next:i64) -> i64 {
+  令 low = 若(eq(c, 224), 160, 若(eq(c, 240), 144, 128));
+  令 high = 若(eq(c, 237), 159, 若(eq(c, 244), 143, 191));
+  令 second = and(le(low, next), le(next, high));
+  返 若(or(lt(c, 194), or(lt(244, c), eq(second, 0))), 0,
+    若(lt(c, 224), 2,
+      若(eq(utf8Cont(utf8Byte(s, add(i, 2), len)), 0), 0,
+        若(lt(c, 240), 3,若(utf8Cont(utf8Byte(s, add(i, 3), len)), 4, 0)))));
+}
+函 checkUtf8Loop(s:Bytes, i:i64, len:i64) -> i64 {
+  返 若(eq(i, len), 1, {
+    令 c = bytes.get(s, i);
+    令 w = 若(lt(c, 128), 1, utf8Multi(s, i, len, c, utf8Byte(s, add(i, 1), len)));
+    返 若(w, checkUtf8Loop(s, add(i, w), len), 0);
+  });
+}
+
+函 rReadStr(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> Bytes {
+  令 len = rReadU32(data, cur, end, b);
+  返 若(budgetErr(b), "", {
+    令 p = rPos(cur);
+    返 若(lt(sub(end, p), len), { 令 f = failKernel(b, 42, 0, 0); 返 ""; },
+      若(eq(chargeAlloc(b, add(len, 24)), 0), "", {
+        令 s = bytes.slice(data, p, len);
+        令 sp = rSetPos(cur, add(p, len));
+        返 若(checkUtf8Loop(s, 0, len), s, { 令 f = failKernel(b, 44, 0, 0); 返 ""; });
+      }));
+  });
+}
+
+函 rReadArity(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> i64 {
+  令 count = rReadU32(data, cur, end, b);
+  返 若(budgetErr(b), 0,
+    若(lt(256, count), { 令 f = failKernel(b, 36, 0, 0); 返 0; }, count));
+}
+
+函 decodeTaintSetLoop(data:Bytes, cur:Bytes, end:i64, tag:i64, rem:i64, hasPrev:i64, prev:i64, acc:ListI64, b:Bytes) -> ListI64 {
+  返 若(eq(rem, 0), revListI64(acc, NilI),
+    若(eq(chargeTraversal(b), 0), NilI, {
+      令 v = rReadU32(data, cur, end, b);
+      返 若(budgetErr(b), NilI,
+        若(and(hasPrev, le(v, prev)), {
+          令 f = failKernel(b, 43, tag, 0);
+          返 NilI;
+        }, decodeTaintSetLoop(data, cur, end, tag, sub(rem, 1), 1, v, ConsI(v, acc), b)));
+    }));
+}
+
+函 decodeTaint(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> Taint {
+  返 若(eq(chargeTraversal(b), 0), cleanS1(), {
+    令 s = rReadU8(data, cur, end, b);
+    返 若(budgetErr(b), cleanS1(),
+      若(or(lt(s, 1), lt(4, s)), {
+        令 f = failKernel(b, 43, s, 0);
+        返 cleanS1();
+      }, {
+        令 oLen = rReadU32(data, cur, end, b);
+        返 若(budgetErr(b), cleanS1(),
+          若(eq(chargeAlloc(b, mul(oLen, 16)), 0), cleanS1(), {
+            令 offers = decodeTaintSetLoop(data, cur, end, s, oLen, 0, 0, NilI, b);
+            返 若(budgetErr(b), cleanS1(), {
+              令 eLen = rReadU32(data, cur, end, b);
+              返 若(budgetErr(b), cleanS1(),
+                若(eq(chargeAlloc(b, mul(eLen, 16)), 0), cleanS1(), {
+                  令 evs = decodeTaintSetLoop(data, cur, end, s, eLen, 0, 0, NilI, b);
+                  返 若(budgetErr(b), cleanS1(), Eff(s, offers, evs));
+                }));
+            });
+          }));
+      }));
+  });
+}
+
+// Iterative level decoder.
+型 DLevelFrame {
+  NilDLF;
+  DLRead(depth:i64, rest:DLevelFrame);
+  DLSucc(rest:DLevelFrame);
+  DLMax(rest:DLevelFrame);
+  DLIMax(rest:DLevelFrame);
+}
+
+函 decodeLevelLoop(data:Bytes, cur:Bytes, end:i64, st:DLevelFrame, vals:LevelList, b:Bytes) -> Level {
+  返 配 st {
+    NilDLF => 配 vals { NilLevel => LZero; ConsLevel(v, r) => v; };
+    DLRead(depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), LZero,
+      若(eq(chargeTraversal(b), 0), LZero, {
+        令 tag = rReadU8(data, cur, end, b);
+        返 若(budgetErr(b), LZero,
+          若(eq(tag, 0), decodeLevelLoop(data, cur, end, rest, ConsLevel(LZero, vals), b),
+          若(eq(tag, 1), decodeLevelLoop(data, cur, end, DLRead(add(depth, 1), DLSucc(rest)), vals, b),
+          若(eq(tag, 2), decodeLevelLoop(data, cur, end,
+            DLRead(add(depth, 1), DLRead(add(depth, 1), DLMax(rest))), vals, b),
+          若(eq(tag, 3), decodeLevelLoop(data, cur, end,
+            DLRead(add(depth, 1), DLRead(add(depth, 1), DLIMax(rest))), vals, b),
+          若(eq(tag, 4), {
+            令 p = rReadU32(data, cur, end, b);
+            返 若(budgetErr(b), LZero,
+              decodeLevelLoop(data, cur, end, rest, ConsLevel(LParam(p), vals), b));
+          }, {
+            令 f = failKernel(b, 43, tag, 0);
+            返 LZero;
+          }))))));
+      }));
+    DLSucc(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 42, 0, 0); 返 LZero; };
+      ConsLevel(v, tail) => 若(eq(chargeAlloc(b, 24), 0), LZero,
+        decodeLevelLoop(data, cur, end, rest, ConsLevel(LSucc(v), tail), b));
+    };
+    DLMax(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 42, 0, 0); 返 LZero; };
+      ConsLevel(vb, t1) => 配 t1 {
+        NilLevel => { 令 f = failKernel(b, 42, 0, 0); 返 LZero; };
+        ConsLevel(va, t2) => 若(eq(chargeAlloc(b, 32), 0), LZero,
+          decodeLevelLoop(data, cur, end, rest, ConsLevel(LMax(va, vb), t2), b));
+      };
+    };
+    DLIMax(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 42, 0, 0); 返 LZero; };
+      ConsLevel(vb, t1) => 配 t1 {
+        NilLevel => { 令 f = failKernel(b, 42, 0, 0); 返 LZero; };
+        ConsLevel(va, t2) => 若(eq(chargeAlloc(b, 32), 0), LZero,
+          decodeLevelLoop(data, cur, end, rest, ConsLevel(LIMax(va, vb), t2), b));
+      };
+    };
+  };
+}
+
+函 decodeLevel(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> Level {
+  返 decodeLevelLoop(data, cur, end, DLRead(0, NilDLF), NilLevel, b);
+}
+
+函 decodeLevelArrayLoop(data:Bytes, cur:Bytes, end:i64, rem:i64, acc:LevelList, b:Bytes) -> LevelList {
+  返 若(eq(rem, 0), revLevelList(acc, NilLevel), {
+    令 l = decodeLevel(data, cur, end, b);
+    返 若(budgetErr(b), NilLevel, decodeLevelArrayLoop(data, cur, end, sub(rem, 1), ConsLevel(l, acc), b));
+  });
+}
+
+函 decodeTaintArrayLoop(data:Bytes, cur:Bytes, end:i64, rem:i64, acc:TaintList, b:Bytes) -> TaintList {
+  返 若(eq(rem, 0), revTaintList(acc, NilTaint), {
+    令 e = decodeTaint(data, cur, end, b);
+    返 若(budgetErr(b), NilTaint, decodeTaintArrayLoop(data, cur, end, sub(rem, 1), ConsTaint(e, acc), b));
+  });
+}
+
+// Iterative term decoder.
+型 DTermFrame {
+  NilDTF;
+  DTRead(depth:i64, rest:DTermFrame);
+  DTPi(role:i64, de:Taint, le:Taint, rest:DTermFrame);
+  DTLam(role:i64, de:Taint, ce:Taint, rest:DTermFrame);
+  DTApp(rest:DTermFrame);
+  DTLet(rest:DTermFrame);
+}
+
+函 decodeTermLoop(data:Bytes, cur:Bytes, end:i64, st:DTermFrame, vals:TermList, b:Bytes) -> Term {
+  返 配 st {
+    NilDTF => 配 vals { NilTerm => termProp(); ConsTerm(v, r) => v; };
+    DTRead(depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), termProp(),
+      若(eq(chargeTraversal(b), 0), termProp(), {
+        令 tag = rReadU8(data, cur, end, b);
+        返 若(budgetErr(b), termProp(),
+          若(eq(tag, 0), {
+            令 l = decodeLevel(data, cur, end, b);
+            返 若(or(budgetErr(b), eq(chargeAlloc(b, 24), 0)), termProp(),
+              decodeTermLoop(data, cur, end, rest, ConsTerm(Sort(l), vals), b));
+          },
+          若(eq(tag, 1), {
+            令 i = rReadU32(data, cur, end, b);
+            返 若(budgetErr(b), termProp(),
+              decodeTermLoop(data, cur, end, rest, ConsTerm(Var(i), vals), b));
+          },
+          若(eq(tag, 2), {
+            令 cid = rReadU32(data, cur, end, b);
+            返 若(budgetErr(b), termProp(), {
+              令 lc = rReadU32(data, cur, end, b);
+              返 若(or(budgetErr(b), eq(chargeAlloc(b, mul(lc, 24)), 0)), termProp(), {
+                令 ls = decodeLevelArrayLoop(data, cur, end, lc, NilLevel, b);
+                返 若(budgetErr(b), termProp(), {
+                  令 ec = rReadU32(data, cur, end, b);
+                  返 若(or(budgetErr(b), eq(chargeAlloc(b, mul(ec, 32)), 0)), termProp(), {
+                    令 es = decodeTaintArrayLoop(data, cur, end, ec, NilTaint, b);
+                    返 若(budgetErr(b), termProp(),
+                      decodeTermLoop(data, cur, end, rest, ConsTerm(Const(cid, ls, es), vals), b));
+                  });
+                });
+              });
+            });
+          },
+          若(or(eq(tag, 3), eq(tag, 4)), {
+            令 role = rReadU8(data, cur, end, b);
+            返 若(budgetErr(b), termProp(),
+              若(lt(7, role), { 令 f = failKernel(b, 43, role, 0); 返 termProp(); }, {
+                令 de = decodeTaint(data, cur, end, b);
+                返 若(budgetErr(b), termProp(), {
+                  令 eff2 = decodeTaint(data, cur, end, b);
+                  返 若(budgetErr(b), termProp(), {
+                    令 bframe = 若(eq(tag, 3), DTPi(role, de, eff2, rest), DTLam(role, de, eff2, rest));
+                    返 decodeTermLoop(data, cur, end,
+                      DTRead(add(depth, 1), DTRead(add(depth, 1), bframe)), vals, b);
+                  });
+                });
+              }));
+          },
+          若(eq(tag, 5), decodeTermLoop(data, cur, end,
+            DTRead(add(depth, 1), DTRead(add(depth, 1), DTApp(rest))), vals, b),
+          若(eq(tag, 6), decodeTermLoop(data, cur, end,
+            DTRead(add(depth, 1), DTRead(add(depth, 1), DTRead(add(depth, 1), DTLet(rest)))), vals, b),
+          {
+            令 f = failKernel(b, 43, tag, 0);
+            返 termProp();
+          })))))));
+      }));
+    DTPi(role, de, le, rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(cod, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(dom, t2) => 若(eq(chargeAlloc(b, 64), 0), termProp(),
+          decodeTermLoop(data, cur, end, rest, ConsTerm(Pi(role, de, le, dom, cod), t2), b));
+      };
+    };
+    DTLam(role, de, ce, rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(body, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(dom, t2) => 若(eq(chargeAlloc(b, 64), 0), termProp(),
+          decodeTermLoop(data, cur, end, rest, ConsTerm(Lam(role, de, ce, dom, body), t2), b));
+      };
+    };
+    DTApp(rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(a, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(f, t2) => 若(eq(chargeAlloc(b, 96), 0), termProp(),
+          decodeTermLoop(data, cur, end, rest, ConsTerm(App(f, a), t2), b));
+      };
+    };
+    DTLet(rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(body, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(val, t2) => 配 t2 {
+          NilTerm => termProp();
+          ConsTerm(dom, t3) => 若(eq(chargeAlloc(b, 48), 0), termProp(),
+            decodeTermLoop(data, cur, end, rest, ConsTerm(Let(dom, val, body), t3), b));
+        };
+      };
+    };
+  };
+}
+
+函 decodeTerm(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> Term {
+  返 decodeTermLoop(data, cur, end, DTRead(0, NilDTF), NilTerm, b);
+}
+
+函 decodeConstraintsLoop(data:Bytes, cur:Bytes, end:i64, rem:i64, acc:LevelConstr, b:Bytes) -> LevelConstr {
+  返 若(eq(rem, 0), revLevelConstr(acc, NilLC), {
+    令 p = rReadU32(data, cur, end, b);
+    返 若(budgetErr(b), NilLC, {
+      令 l = decodeLevel(data, cur, end, b);
+      返 若(budgetErr(b), NilLC,
+        decodeConstraintsLoop(data, cur, end, sub(rem, 1), ConsLC(p, l, acc), b));
+    });
+  });
+}
+
+函 decodeConstraints(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> LevelConstr {
+  令 n = rReadU32(data, cur, end, b);
+  返 若(or(budgetErr(b), eq(chargeAlloc(b, mul(n, 32)), 0)), NilLC,
+    decodeConstraintsLoop(data, cur, end, n, NilLC, b));
+}
+
+函 decodeCtorsLoop(data:Bytes, cur:Bytes, end:i64, rem:i64, acc:CtorInList, b:Bytes) -> CtorInList {
+  返 若(eq(rem, 0), revCtorInList(acc, NilCtorIn), {
+    令 cid = rReadU32(data, cur, end, b);
+    返 若(budgetErr(b), NilCtorIn, {
+      令 cname = rReadStr(data, cur, end, b);
+      返 若(budgetErr(b), NilCtorIn, {
+        令 cty = decodeTerm(data, cur, end, b);
+        返 若(budgetErr(b), NilCtorIn,
+          decodeCtorsLoop(data, cur, end, sub(rem, 1), ConsCtorIn(CtorIn(cid, cname, cty), acc), b));
+      });
+    });
+  });
+}
+
+函 decodeDeclDefOrThm(data:Bytes, cur:Bytes, end:i64, tag:i64, b:Bytes) -> DeclInput {
+  令 id = rReadU32(data, cur, end, b);
+  令 name = rReadStr(data, cur, end, b);
+  令 lp = rReadArity(data, cur, end, b);
+  令 ep = rReadArity(data, cur, end, b);
+  令 eff = decodeTaint(data, cur, end, b);
+  令 partial = rReadBool(data, cur, end, b);
+  令 trans = 若(eq(tag, 1), rReadBool(data, cur, end, b), 0);
+  令 cs = decodeConstraints(data, cur, end, b);
+  令 ty = decodeTerm(data, cur, end, b);
+  令 body = decodeTerm(data, cur, end, b);
+  返 若(eq(tag, 1),
+    DeclDef(id, name, lp, ep, eff, partial, trans, cs, ty, body),
+    DeclThm(id, name, lp, ep, eff, partial, cs, ty, body));
+}
+
+函 decodeDeclInd(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> DeclInput {
+  令 id = rReadU32(data, cur, end, b);
+  令 name = rReadStr(data, cur, end, b);
+  令 lp = rReadArity(data, cur, end, b);
+  令 ep = rReadArity(data, cur, end, b);
+  令 eff = decodeTaint(data, cur, end, b);
+  令 numParams = rReadArity(data, cur, end, b);
+  令 mutualCount = rReadU32(data, cur, end, b);
+  令 recId = rReadU32(data, cur, end, b);
+  令 recName = rReadStr(data, cur, end, b);
+  令 cs = decodeConstraints(data, cur, end, b);
+  令 ty = decodeTerm(data, cur, end, b);
+  令 ctorCount = rReadArity(data, cur, end, b);
+  令 ok = 若(budgetErr(b), 0, chargeAlloc(b, mul(ctorCount, 48)));
+  令 ctors = 若(ok, decodeCtorsLoop(data, cur, end, ctorCount, NilCtorIn, b), NilCtorIn);
+  返 DeclInd(id, name, lp, ep, eff, numParams, mutualCount, recId, recName, cs, ty, ctors);
+}
+
+函 decodeDecl(data:Bytes, cur:Bytes, end:i64, b:Bytes) -> DeclInput {
+  令 tag = rReadU8(data, cur, end, b);
+  返 若(budgetErr(b), DeclReading(0, "", ""),
+    若(or(eq(tag, 1), eq(tag, 2)), decodeDeclDefOrThm(data, cur, end, tag, b),
+    若(eq(tag, 3), decodeDeclInd(data, cur, end, b),
+    若(eq(tag, 4), {
+      令 id = rReadU32(data, cur, end, b);
+      令 name = rReadStr(data, cur, end, b);
+      令 summary = rReadStr(data, cur, end, b);
+      令 hasAnchors = rReadBool(data, cur, end, b);
+      返 DeclOffer(id, name, summary, hasAnchors);
+    },
+    若(eq(tag, 5), {
+      令 id = rReadU32(data, cur, end, b);
+      令 name = rReadStr(data, cur, end, b);
+      令 summary = rReadStr(data, cur, end, b);
+      返 DeclReading(id, name, summary);
+    }, {
+      令 f = failKernel(b, 43, tag, 0);
+      返 DeclReading(0, "", "");
+    })))));
+}
+
+函 decodeDeclsLoop(data:Bytes, cur:Bytes, end:i64, rem:i64, acc:DeclInList, b:Bytes) -> DeclInList {
+  返 若(eq(rem, 0), revDeclInList(acc, NilDeclIn), {
+    令 d = decodeDecl(data, cur, end, b);
+    返 若(budgetErr(b), NilDeclIn, decodeDeclsLoop(data, cur, end, sub(rem, 1), ConsDeclIn(d, acc), b));
+  });
+}
+
+函 decodeBundle(data:Bytes, cur:Bytes, end:i64, sha:Bytes, b:Bytes) -> DecodedCert {
+  令 ver = rReadU32(data, cur, end, b);
+  返 若(budgetErr(b), DecodedErr,
+    若(eq(ver, 1), {
+      令 rootId = rReadU32(data, cur, end, b);
+      返 若(budgetErr(b), DecodedErr, {
+        令 declCount = rReadU32(data, cur, end, b);
+        返 若(or(budgetErr(b), eq(chargeAlloc(b, mul(declCount, 64)), 0)), DecodedErr, {
+          令 decls = decodeDeclsLoop(data, cur, end, declCount, NilDeclIn, b);
+          返 若(budgetErr(b), DecodedErr, DecodedOk(Bundle(rootId, decls, sha)));
+        });
+      });
+    }, {
+      令 f = failKernel(b, 39, ver, 0);
+      返 DecodedErr;
+    }));
+}
+
+函 isDcertMagicAt(data:Bytes, off:i64) -> i64 {
+  返 and(eq(bytes.get(data, off), 68),
+     and(eq(bytes.get(data, add(off, 1)), 67),
+     and(eq(bytes.get(data, add(off, 2)), 69),
+     and(eq(bytes.get(data, add(off, 3)), 82),
+     and(eq(bytes.get(data, add(off, 4)), 84),
+         eq(bytes.get(data, add(off, 5)), 1))))));
+}
+
+函 decodeDcertSlice(data:Bytes, off:i64, totalLen:i64, b:Bytes) -> DecodedCert {
+  返 若(lt(totalLen, 50), { 令 f = failKernel(b, 42, 0, 0); 返 DecodedErr; },
+    若(eq(isDcertMagicAt(data, off), 0), { 令 f = failKernel(b, 38, 0, 0); 返 DecodedErr; }, {
+      令 payloadLen = sub(totalLen, 32);
+      令 payloadEnd = add(off, payloadLen);
+      令 computed = sha256Slice(data, off, payloadLen);
+      令 csumOk = bytesSliceEq(computed, 0, data, payloadEnd, 32, 0);
+      令 cur = bytes.alloc(4);
+      令 initPos = rSetPos(cur, add(off, 6));
+      令 res = decodeBundle(data, cur, payloadEnd, computed, b);
+      返 若(eq(csumOk, 0), {
+        令 rem = rRem(cur, payloadEnd);
+        令 endPos = rPos(cur);
+        返 配 res {
+          DecodedOk(bun) => 若(and(lt(0, rem), le(add(endPos, 32), add(off, totalLen))), {
+            令 prefixHash = sha256Slice(data, off, sub(endPos, off));
+            返 若(bytesSliceEq(prefixHash, 0, data, endPos, 32, 0), {
+              令 f = bufWriteU64(b, 72, 41);
+              令 f1 = bufWriteU64(b, 80, rem);
+              返 DecodedErr;
+            }, {
+              令 f = bufWriteU64(b, 72, 40);
+              返 DecodedErr;
+            });
+          }, {
+            令 f = bufWriteU64(b, 72, 40);
+            返 DecodedErr;
+          });
+          DecodedErr => {
+            令 f = bufWriteU64(b, 72, 40);
+            返 DecodedErr;
+          };
+        };
+      }, 配 res {
+        DecodedErr => DecodedErr;
+        DecodedOk(bun) => {
+          令 rem = rRem(cur, payloadEnd);
+          返 若(eq(rem, 0), DecodedOk(bun), {
+            令 f = failKernel(b, 41, rem, 0);
+            返 DecodedErr;
+          });
+        };
+      });
+    }));
+}
+
+函 decodeDcert(data:Bytes, b:Bytes) -> DecodedCert {
+  返 decodeDcertSlice(data, 0, bytes.len(data), b);
+}
+
+// Structural equality for verified vocabulary declarations (used in goal-bundle verification).
+函 binderEq(a:BinderEntry, bb:BinderEntry, b:Bytes) -> i64 {
+  返 配 a { BEntry(r1, de1, le1, d1) => 配 bb { BEntry(r2, de2, le2, d2) =>
+    and(eq(r1, r2), and(taintEq(de1, de2), and(taintEq(le1, le2), termStructurallyEq(d1, d2, b))));
+  }; };
+}
+
+函 binderListEq(a:BinderList, bb:BinderList, b:Bytes) -> i64 {
+  返 配 a {
+    NilBinder => 配 bb { NilBinder => 1; ConsBinder(h, t) => 0; };
+    ConsBinder(ha, ta) => 配 bb {
+      NilBinder => 0;
+      ConsBinder(hb, tb) => 若(binderEq(ha, hb, b), binderListEq(ta, tb, b), 0);
+    };
+  };
+}
+
+函 termListStructEq(a:TermList, bb:TermList, b:Bytes) -> i64 {
+  返 配 a {
+    NilTerm => 配 bb { NilTerm => 1; ConsTerm(h, t) => 0; };
+    ConsTerm(ha, ta) => 配 bb {
+      NilTerm => 0;
+      ConsTerm(hb, tb) => 若(termStructurallyEq(ha, hb, b), termListStructEq(ta, tb, b), 0);
+    };
+  };
+}
+
+函 rfInfoEq(a:RecFieldInfo, bb:RecFieldInfo, b:Bytes) -> i64 {
+  返 配 a { RFInfo(f1, bc1, bs1, ti1) => 配 bb { RFInfo(f2, bc2, bs2, ti2) =>
+    and(eq(f1, f2), and(eq(bc1, bc2), and(binderListEq(bs1, bs2, b), termListStructEq(ti1, ti2, b))));
+  }; };
+}
+
+函 rfListEq(a:RecFieldList, bb:RecFieldList, b:Bytes) -> i64 {
+  返 配 a {
+    NilRFInfo => 配 bb { NilRFInfo => 1; ConsRFInfo(h, t) => 0; };
+    ConsRFInfo(ha, ta) => 配 bb {
+      NilRFInfo => 0;
+      ConsRFInfo(hb, tb) => 若(rfInfoEq(ha, hb, b), rfListEq(ta, tb, b), 0);
+    };
+  };
+}
+
+函 declKindStructEq(a:DeclKind, bb:DeclKind, b:Bytes) -> i64 {
+  返 配 a {
+    KDef(v1, t1) => 配 bb {
+      KDef(v2, t2) => and(eq(t1, t2), termStructurallyEq(v1, v2, b));
+      KThm(p) => 0; KInd(i) => 0; KCtor(c) => 0; KRec(r) => 0;
+    };
+    KThm(p1) => 配 bb {
+      KThm(p2) => termStructurallyEq(p1, p2, b);
+      KDef(v, t) => 0; KInd(i) => 0; KCtor(c) => 0; KRec(r) => 0;
+    };
+    KInd(i1) => 配 bb {
+      KInd(i2) => 配 i1 { IInfo(np1, ni1, rl1, ale1, cids1, rid1) =>
+        配 i2 { IInfo(np2, ni2, rl2, ale2, cids2, rid2) =>
+          and(eq(np1, np2), and(eq(ni1, ni2), and(eq(ale1, ale2), and(eq(rid1, rid2),
+            and(listI64Eq(cids1, cids2), levelStructurallyEq(rl1, rl2, b))))));
+        }; };
+      KDef(v, t) => 0; KThm(p) => 0; KCtor(c) => 0; KRec(r) => 0;
+    };
+    KCtor(c1) => 配 bb {
+      KCtor(c2) => 配 c1 { CInfo(ii1, ci1, np1, nf1, fs1, rfs1, ri1) =>
+        配 c2 { CInfo(ii2, ci2, np2, nf2, fs2, rfs2, ri2) =>
+          and(eq(ii1, ii2), and(eq(ci1, ci2), and(eq(np1, np2), and(eq(nf1, nf2),
+            and(binderListEq(fs1, fs2, b), and(rfListEq(rfs1, rfs2, b), termListStructEq(ri1, ri2, b)))))));
+        }; };
+      KDef(v, t) => 0; KThm(p) => 0; KInd(i) => 0; KRec(r) => 0;
+    };
+    KRec(r1) => 配 bb {
+      KRec(r2) => 配 r1 { RInfo(ii1, np1, ni1, nm1, ale1, mp1, cids1) =>
+        配 r2 { RInfo(ii2, np2, ni2, nm2, ale2, mp2, cids2) =>
+          and(eq(ii1, ii2), and(eq(np1, np2), and(eq(ni1, ni2), and(eq(nm1, nm2),
+            and(eq(ale1, ale2), and(eq(mp1, mp2), listI64Eq(cids1, cids2)))))));
+        }; };
+      KDef(v, t) => 0; KThm(p) => 0; KInd(i) => 0; KCtor(c) => 0;
+    };
+  };
+}
+
+函 declStructEq(a:Decl, bb:Decl, b:Bytes) -> i64 {
+  返 配 a { EnvDecl(id1, n1, lp1, cs1, ep1, ef1, ty1, k1) =>
+    配 bb { EnvDecl(id2, n2, lp2, cs2, ep2, ef2, ty2, k2) =>
+      and(eq(id1, id2), and(bytes.eq(n1, n2), and(eq(lp1, lp2), and(eq(ep1, ep2),
+        and(taintEq(ef1, ef2), and(levelConstrEq(cs1, cs2, b),
+          and(termStructurallyEq(ty1, ty2, b), declKindStructEq(k1, k2, b))))))));
+    }; };
+}
+
+型 GoalSig { NoSig; FoundSig(ty:Term, eff:Taint, lp:i64, ep:i64, cs:LevelConstr); }
+型 GoalBuildRes { GoalOk(vocab:Env, sig:GoalSig); GoalErr; }
+
+函 buildGoalVocabLoop(decls:DeclInList, goalRootId:i64, vocab:Env, sig:GoalSig, b:Bytes) -> GoalBuildRes {
+  返 配 decls {
+    NilDeclIn => GoalOk(vocab, sig);
+    ConsDeclIn(decl, rest) => 配 decl {
+      DeclDef(id, name, lp, ep, eff, partial, trans, cs, ty, val) =>
+        若(eq(id, goalRootId), handleGoalRootSig(rest, goalRootId, vocab, sig, id, lp, ep, eff, cs, ty, b),
+          配 envAddDecl(vocab, decl, b) { EnvErr => GoalErr; EnvOk(nv) => buildGoalVocabLoop(rest, goalRootId, nv, sig, b); });
+      DeclThm(id, name, lp, ep, eff, partial, cs, ty, proof) =>
+        若(eq(id, goalRootId), handleGoalRootSig(rest, goalRootId, vocab, sig, id, lp, ep, eff, cs, ty, b),
+          配 envAddDecl(vocab, decl, b) { EnvErr => GoalErr; EnvOk(nv) => buildGoalVocabLoop(rest, goalRootId, nv, sig, b); });
+      DeclInd(id, name, lp, ep, eff, np, mc, recId, recName, cs, ty, ctors) =>
+        配 envAddDecl(vocab, decl, b) { EnvErr => GoalErr; EnvOk(nv) => buildGoalVocabLoop(rest, goalRootId, nv, sig, b); };
+      DeclOffer(id, name, summary, ha) =>
+        配 envAddDecl(vocab, decl, b) { EnvErr => GoalErr; EnvOk(nv) => buildGoalVocabLoop(rest, goalRootId, nv, sig, b); };
+      DeclReading(id, name, summary) =>
+        配 envAddDecl(vocab, decl, b) { EnvErr => GoalErr; EnvOk(nv) => buildGoalVocabLoop(rest, goalRootId, nv, sig, b); };
+    };
+  };
+}
+
+函 handleGoalRootSig(rest:DeclInList, goalRootId:i64, vocab:Env, sig:GoalSig,
+                     id:i64, lp:i64, ep:i64, eff:Taint, cs:LevelConstr, ty:Term, b:Bytes) -> GoalBuildRes {
+  返 配 sig {
+    FoundSig(t1, e1, l1, ep1, c1) => { 令 f = failKernel(b, 23, id, 0); 返 GoalErr; };
+    NoSig => {
+      令 pc = checkParameters(lp, ep, cs, b);
+      返 若(budgetErr(b), GoalErr,
+        若(or(eq(validateTaint(eff, 0, b), 0), eq(forbidReadingU(eff, b), 0)), GoalErr,
+          buildGoalVocabLoop(rest, goalRootId, vocab, FoundSig(ty, eff, lp, ep, cs), b)));
+    };
+  };
+}
+
+函 checkVocabEqLoop(ids:ListI64, vocab:Env, env:Env, b:Bytes) -> i64 {
+  返 配 ids {
+    NilI => 1;
+    ConsI(id, rest) => 配 envGet(vocab, id) {
+      NoDecl => failKernel(b, 45, 0, 0);
+      SomeDecl(vd) => 配 envGet(env, id) {
+        NoDecl => failKernel(b, 45, 0, 0);
+        SomeDecl(ed) => 若(declStructEq(vd, ed, b),
+          checkVocabEqLoop(rest, vocab, env, b),
+          failKernel(b, 45, 0, 0));
+      };
+    };
+  };
+}
+
+型 VerifiedRes { VerifiedOk(rootId:i64, rootEff:Taint, sha:Bytes); VerifiedErr; }
+
+函 verifyDcertAgainstGoalBundle(certBytes:Bytes, goalBytes:Bytes, b:Bytes) -> VerifiedRes {
+  返 verifyDcertSlices(certBytes, 0, bytes.len(certBytes), goalBytes, 0, bytes.len(goalBytes), b);
+}
+
+函 verifyDcertSlices(certBytes:Bytes, certOff:i64, certLen:i64,
+                       goalBytes:Bytes, goalOff:i64, goalLen:i64, b:Bytes) -> VerifiedRes {
+  返 配 decodeDcertSlice(goalBytes, goalOff, goalLen, b) {
+    DecodedErr => VerifiedErr;
+    DecodedOk(goalBun) => 配 goalBun { Bundle(goalRootId, goalDecls, gsha) =>
+      配 buildGoalVocabLoop(goalDecls, goalRootId, envNew(), NoSig, b) {
+        GoalErr => VerifiedErr;
+        GoalOk(vocab, sig) => 配 envGet(vocab, goalRootId) {
+          SomeDecl(d) => { 令 f = failKernel(b, 45, 0, 0); 返 VerifiedErr; };
+          NoDecl => 配 sig {
+            NoSig => { 令 f = failKernel(b, 45, 0, 0); 返 VerifiedErr; };
+            FoundSig(gTy, gEff, gLp, gEp, gCs) => {
+              令 scan = scanTermTaintAndScope(vocab, gTy, goalRootId, gLp, gEp, -1, b);
+              返 若(budgetErr(b), VerifiedErr,
+                若(eq(leTaint(scan, gEff), 0), { 令 f = failKernel(b, 5, 0, 0); 返 VerifiedErr; },
+                  配 checkTermIsSort(vocab, NilCtx, gTy, b) {
+                    SortErr => VerifiedErr;
+                    SortOk(gl) => 配 decodeDcertSlice(certBytes, certOff, certLen, b) {
+                      DecodedErr => VerifiedErr;
+                      DecodedOk(certBun) => 配 certBun { Bundle(rootId, decls, sha) =>
+                        配 envAddDeclsLoop(envNew(), decls, b) {
+                          EnvErr => VerifiedErr;
+                          EnvOk(env) => 配 envGet(env, rootId) {
+                            NoDecl => { 令 f = failKernel(b, 46, rootId, 0); 返 VerifiedErr; };
+                            SomeDecl(rootDecl) => 配 rootDecl {
+                              EnvDecl(rdId, rdName, rdLp, rdCs, rdEp, rdEff, rdTy, rdKind) => {
+                                令 isValDecl = 配 rdKind {
+                                  KDef(v, tr) => 1; KThm(p) => 1;
+                                  KInd(i) => 0; KCtor(c) => 0; KRec(r) => 0;
+                                };
+                                返 若(and(isValDecl, and(eq(rdLp, gLp), and(eq(rdEp, gEp), levelConstrEq(rdCs, gCs, b)))),
+                                  若(checkVocabEqLoop(envDeclOrder(vocab), vocab, env, b),
+                                    若(leTaint(rdEff, gEff),
+                                      若(isDefEqWithCtx(env, NilCtx, rdTy, gTy, b),
+                                        VerifiedOk(rootId, rdEff, sha),
+                                        { 令 f = ifErrOrMismatch(b); 返 VerifiedErr; }),
+                                      { 令 f = failKernel(b, 5, 0, 0); 返 VerifiedErr; }),
+                                    VerifiedErr),
+                                  { 令 f = failKernel(b, 45, 0, 0); 返 VerifiedErr; });
+                              };
+                            };
+                          };
+                        };
+                      };
+                    };
+                  }));
+            };
+          };
+        };
+      };
+    };
+  };
+}
+
+函 ifErrOrMismatch(b:Bytes) -> i64 {
+  返 failKernel(b, 45, 0, 0);
+}

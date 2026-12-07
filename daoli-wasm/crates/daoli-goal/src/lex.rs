@@ -1,6 +1,6 @@
 use alloc::{format, string::String, vec::Vec};
 use crate::GoalError;
-#[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum Sym { LP, RP, LB, RB, LS, RS, Col, ColEq, Com, Dunhao, Period, Semi, Arr, FatArr, Iff, And, Or, Not, Eq, Turn, Pipe, At, DotLB, AtLB, Plus, Und }
+#[derive(Clone, Copy, Debug, Eq, PartialEq)] pub enum Sym { LP, RP, LB, RB, LS, RS, Col, ColEq, Com, Dunhao, Period, Semi, Arr, FatArr, Iff, And, Or, Not, Eq, Neq, Turn, Pipe, At, DotLB, AtLB, Plus, Und, LAngle, RAngle, Bullet, Times }
 #[derive(Clone, Debug, Eq, PartialEq)] pub enum Tok { Id(String), Num(u32), Str(String), S(Sym), Eof }
 fn is_han(c: char) -> bool { matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF) }
 fn is_sym_start(c: char) -> bool { c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω') }
@@ -37,12 +37,12 @@ pub fn tokenize(src: &str) -> Result<Vec<Tok>, GoalError> {
             while i < src.len() { let c = src[i..].chars().next().unwrap(); i += c.len_utf8(); if c == '"' { ok = true; break; } if c == '\\' { let Some(e) = src[i..].chars().next() else { return Err(syn(pos, "unterminated \\")); }; i += e.len_utf8(); s.push(match e { 'n'=>'\n', 'r'=>'\r', 't'=>'\t', o=>o }); } else { s.push(c); } }
             if !ok { return Err(syn(pos, "unterminated str")); } out.push(Tok::Str(s)); continue;
         }
-        if let Some((pat, sym)) = [(".{",Some(Sym::DotLB)),("@{",Some(Sym::AtLB)),("<->",Some(Sym::Iff)),("即且仅即",Some(Sym::Iff)),("同于",Some(Sym::Eq)),(":=",Some(Sym::ColEq)),("->",Some(Sym::Arr)),("=>",Some(Sym::FatArr)),("/\\",Some(Sym::And)),("\\/",Some(Sym::Or)),("|-",Some(Sym::Turn)),("偏定",None),("偏术",None)].iter().find(|(p, _)| rest.starts_with(p)) {
+        if let Some((pat, sym)) = [(".{",Some(Sym::DotLB)),("@{",Some(Sym::AtLB)),("<->",Some(Sym::Iff)),("即且仅即",Some(Sym::Iff)),("同于",Some(Sym::Eq)),(":=",Some(Sym::ColEq)),("!=",Some(Sym::Neq)),("->",Some(Sym::Arr)),("=>",Some(Sym::FatArr)),("/\\",Some(Sym::And)),("\\/",Some(Sym::Or)),("|-",Some(Sym::Turn)),("偏定",None),("偏术",None)].iter().find(|(p, _)| rest.starts_with(p)) {
             match sym { Some(s) => out.push(Tok::S(*s)), None => { out.push(Tok::Id(String::from("partial"))); out.push(Tok::Id(String::from("def"))); } }
             i += pat.len(); continue;
         }
         if ch == '∀' || ch == 'λ' { out.push(Tok::Id(String::from(if ch == '∀' { "forall" } else { "fun" }))); i += ch.len_utf8(); continue; }
-        if let Some(s) = match ch { '('|'（'=>Some(Sym::LP), ')'|'）'=>Some(Sym::RP), '{'|'｛'=>Some(Sym::LB), '}'|'｝'=>Some(Sym::RB), '['|'［'=>Some(Sym::LS), ']'|'］'=>Some(Sym::RS), ':'|'：'=>Some(Sym::Col), ','|'，'=>Some(Sym::Com), '、'=>Some(Sym::Dunhao), '。'=>Some(Sym::Period), ';'|'；'=>Some(Sym::Semi), '→'|'即'=>Some(Sym::Arr), '↔'=>Some(Sym::Iff), '∧'|'且'=>Some(Sym::And), '∨'|'或'=>Some(Sym::Or), '~'|'¬'|'非'=>Some(Sym::Not), '='=>Some(Sym::Eq), '⊩'=>Some(Sym::Turn), '|'=>Some(Sym::Pipe), '@'=>Some(Sym::At), '+'=>Some(Sym::Plus), _=>None } { out.push(Tok::S(s)); i += ch.len_utf8(); continue; }
+        if let Some(s) = match ch { '('|'（'=>Some(Sym::LP), ')'|'）'=>Some(Sym::RP), '{'|'｛'=>Some(Sym::LB), '}'|'｝'=>Some(Sym::RB), '['|'［'=>Some(Sym::LS), ']'|'］'=>Some(Sym::RS), ':'|'：'=>Some(Sym::Col), ','|'，'=>Some(Sym::Com), '、'=>Some(Sym::Dunhao), '。'=>Some(Sym::Period), ';'|'；'=>Some(Sym::Semi), '→'|'即'=>Some(Sym::Arr), '↔'=>Some(Sym::Iff), '∧'|'且'=>Some(Sym::And), '∨'|'或'=>Some(Sym::Or), '~'|'¬'|'非'=>Some(Sym::Not), '='=>Some(Sym::Eq), '≠'=>Some(Sym::Neq), '⊩'=>Some(Sym::Turn), '|'=>Some(Sym::Pipe), '@'=>Some(Sym::At), '+'=>Some(Sym::Plus), '⟨'=>Some(Sym::LAngle), '⟩'=>Some(Sym::RAngle), '·'=>Some(Sym::Bullet), '×'=>Some(Sym::Times), _=>None } { out.push(Tok::S(s)); i += ch.len_utf8(); continue; }
         if ch.is_ascii_digit() { let s = i; while i < src.len() && bytes[i].is_ascii_digit() { i += 1; } if i < src.len() && bytes[i] == b'.' && bytes.get(i + 1).is_some_and(u8::is_ascii_digit) { return Err(syn(pos, "floats forbidden")); } out.push(Tok::Num(src[s..i].parse().map_err(|_| syn(pos, "int overflow"))?)); continue; }
         if is_han(ch) && (rest.starts_with("当且仅当") || ch == '当') { return Err(syn(pos, "unsplit `当` forbidden")); }
         if is_start(ch) {
