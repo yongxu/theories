@@ -454,13 +454,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "2f598832930b254c9b3b7a89a7782aa58054b33e529781cc914eca53506a9816",
+      "sha256": "2d8ac10cd6f7370062d3b1ee181ae8a02b92aefe8f6b124ffa64bf51b4bbac9f",
       "declarations": []
     }
   ],

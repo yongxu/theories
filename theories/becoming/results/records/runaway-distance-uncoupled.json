@@ -317,7 +317,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Testing.lean",
       "role": "proof",
-      "sha256": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c",
+      "sha256": "9b54cd2d239367a1ade8bb944e74637ef372db614275547f5188edb4764c7794",
       "declarations": [
         "Becoming.Flow.ExchangeFollows",
         "Becoming.Flow.subthreshold_alike_always",
@@ -330,7 +330,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9",
+      "sha256": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038",
       "declarations": [
         "Becoming.Flow.BalancesOn"
       ]
@@ -371,7 +371,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

@@ -817,7 +817,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reproduction.lean",
       "role": "proof",
-      "sha256": "0f8d91e7d9b6292e176e88806452cc4de86365047e9f8ca11d66556c3ece1d3c"
+      "sha256": "59f52781eb5c477cd05721ce6baffa652a06b18931ab0ae870d55cbaad9cd9aa"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Entropy.lean",
@@ -832,12 +832,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Evolution.lean",
       "role": "proof",
-      "sha256": "ff397af9f86d0a1e4e7546cb8072c350b4b34e8574a751f31f491b93af480e66"
+      "sha256": "b6abdb3e6c007e87a4d1c9555c80c22aca6aab09b161593d69fc1c72b5ae6db6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9"
+      "sha256": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dependence.lean",
@@ -867,7 +867,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

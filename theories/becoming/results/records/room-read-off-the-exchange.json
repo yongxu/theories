@@ -325,7 +325,7 @@
         "Becoming.total_raise_at",
         "Becoming.total_split"
       ],
-      "sha256": "fa807e706cc49d3de59f58b6fae72426f15d038bca0d53f14bed7a1351adbec1"
+      "sha256": "09d8f1d337c7e06e2ab782cd63a65bfa51557a974ce4eebfc6d5bc7154736399"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
@@ -336,7 +336,7 @@
         "Becoming.total_add",
         "Becoming.total_zero"
       ],
-      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9"
+      "sha256": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/World.lean",
@@ -428,7 +428,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

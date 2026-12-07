@@ -217,7 +217,7 @@
         "Becoming.Web.drain_position_broken",
         "Becoming.Web.position_broken"
       ],
-      "sha256": "fa807e706cc49d3de59f58b6fae72426f15d038bca0d53f14bed7a1351adbec1"
+      "sha256": "09d8f1d337c7e06e2ab782cd63a65bfa51557a974ce4eebfc6d5bc7154736399"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean",
@@ -242,7 +242,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

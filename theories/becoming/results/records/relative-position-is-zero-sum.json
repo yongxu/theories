@@ -329,12 +329,12 @@
         "Becoming.Restored.takeAt",
         "Becoming.Restored.web"
       ],
-      "sha256": "485e49e5fb6a530a699aad9aca1f2903915f68fcdb29c3da9fb50cc7d1ca466a"
+      "sha256": "e89839b3b73d051af921a35e1b78f98ee1ef31a23adb6f5b1cda9082ae676725"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Evolution.lean",
       "role": "proof",
-      "sha256": "ff397af9f86d0a1e4e7546cb8072c350b4b34e8574a751f31f491b93af480e66",
+      "sha256": "b6abdb3e6c007e87a4d1c9555c80c22aca6aab09b161593d69fc1c72b5ae6db6",
       "declarations": [
         "Becoming.total_const"
       ]
@@ -353,7 +353,7 @@
       "declarations": [
         "Becoming.Clearing.clearer_loses_dweller"
       ],
-      "sha256": "596c4616498ee99ec3a75c79e788a36c241987065904e31875ee31effcb4db09"
+      "sha256": "014b16f0d01a4b72e842bdc2bc99741fbac35b34fdbf1abbee049ed2f8fd59c1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -383,7 +383,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9",
+      "sha256": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038",
       "declarations": [
         "Becoming.total_lt_of_mem"
       ]
@@ -391,7 +391,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

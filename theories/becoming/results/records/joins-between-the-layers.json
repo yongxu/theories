@@ -215,7 +215,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+      "sha256": "fb6f9ccc580464382c95d62aa6c549ca4959b721ea82cca14375adfcaccbb879"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
@@ -313,13 +313,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
+      "sha256": "056dd607bf8be7ce9df068dc83053a5b588d989c3fd96959892ac1ef508d757e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ba3371ad34c04e293e8a796420719a36503939a7b8561b3773b9dbb7d59dd537"
+      "sha256": "84bd58740b7979d89cf4c9ebeecc2dea90a9e39fb8d09c03fa41352685399dbb"
     }
   ],
   "proof_bindings": [

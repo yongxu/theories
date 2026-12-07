@@ -304,7 +304,7 @@
         "Becoming.PacedStock.diagonal_covering_stock_le",
         "Becoming.PacedStock.diagonal_covering_draw_ge"
       ],
-      "sha256": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c"
+      "sha256": "45607b94be08ec705be2054e81daef05834c25a885da279405e20038b0d4504d"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1a-paced-stock-2026-11-23/NOTE.md",
@@ -314,7 +314,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

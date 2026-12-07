@@ -172,7 +172,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/info-theory-closure-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "75ffa801bd280c5c92274dc28c2ee7e134c7566d28c440ca88e7089f404f9ec1"
+      "sha256": "86d156cd92f84d38b045765f67e4bb21c6eb792225ca37bb7a28f3eff75d91ae"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/check_info_theory_closure.py",

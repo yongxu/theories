@@ -310,7 +310,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
       "role": "proof",
-      "sha256": "0d0c1affbe07822bf3fa0de7002b62c4e11a9d7da4fee1b76ee75185b9faa872",
+      "sha256": "aab138c6585eb43c26560b61c8dd16d9a69a3aea1fbfc5d523a41a9ef589d223",
       "declarations": [
         "Becoming.WithinClosureOf",
         "Becoming.WithinClosureOf.of_member",
@@ -345,7 +345,7 @@
         "Becoming.TimedResponse.pool_alike_before",
         "Becoming.act_courses_response_alike_pool"
       ],
-      "sha256": "4f607c14fde351f4d24744683b94590f14b983747d1f3b304f93e1bd1493175b"
+      "sha256": "c8d34eacf45cec7bcf49e354da93305047407b0ea497ac627b39c06a0ce26327"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counterfactual.lean",
@@ -445,7 +445,7 @@
         "Becoming.Flow.CoupledFromEither",
         "Becoming.thresholdOnly"
       ],
-      "sha256": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c"
+      "sha256": "9b54cd2d239367a1ade8bb944e74637ef372db614275547f5188edb4764c7794"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
@@ -528,7 +528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

@@ -218,7 +218,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "2a670e7a565934cca0070f35aea500432cdd4f27f0c9b8395b0575939af68b16",
+      "sha256": "4e49139016703653fa0a3daa3517bf989598efeb7b6fa2e9f87c1949b3c908c9",
       "declarations": []
     }
   ],

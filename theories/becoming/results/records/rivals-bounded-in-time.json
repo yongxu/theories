@@ -108,7 +108,7 @@
         "Becoming.bounded_in_time_rival",
         "Becoming.rival_of_outside"
       ],
-      "sha256": "596c4616498ee99ec3a75c79e788a36c241987065904e31875ee31effcb4db09"
+      "sha256": "014b16f0d01a4b72e842bdc2bc99741fbac35b34fdbf1abbee049ed2f8fd59c1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -138,7 +138,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

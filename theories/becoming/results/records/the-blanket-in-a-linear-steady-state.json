@@ -470,13 +470,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "role": "receipt",
-      "sha256": "f92a13bed7c1ef7ef9c3b6c1a2785f061356e9c7b11f7b8483babe4842cc2402",
+      "sha256": "4234d75a38dc1b5196a3340fb9925e93f96f6b939223c99b503ce35b353b2e11",
       "declarations": []
     }
   ],

@@ -214,7 +214,7 @@
         "Becoming.Withholding.withholding_returns",
         "Becoming.Withholding.withholding_spreads"
       ],
-      "sha256": "5e6df01f535099b40bd9611dfa27c5f2fac038d52816a155c5958982325181fe"
+      "sha256": "4ca6e52b539789e5be870148fa20a224978835fe35901fa826b2657b2eef7992"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -239,7 +239,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

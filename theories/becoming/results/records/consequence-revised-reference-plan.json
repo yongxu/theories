@@ -495,7 +495,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
       "role": "proof",
-      "sha256": "17f9e85bfb7ad02fde57270d9459843230621211df085b5a2ba38b302ded162b",
+      "sha256": "251db13460aeb21698489de63af3d4b3d532fb93438c52c01caf096ae42daaf4",
       "declarations": [
         "Becoming.Stock.Balanced",
         "Becoming.Stock.DrawsHeld",
@@ -508,7 +508,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

@@ -312,7 +312,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2b9c40e3d63b758763e567437462533f1a9045b3367257773e113a5d10a07b76"
+      "sha256": "3f1f63bc92b55192df804ae264f21b0232488ee7a7bb171789f328b60d55d9a1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",

@@ -264,12 +264,12 @@
         "Becoming.Web.TellsApartAt",
         "Becoming.Web.TellsApartAt.not_before"
       ],
-      "sha256": "74a11f65b97e44334ee1af5bf8b6f07d74e7d0c6a9f827adb7b17b7c01461176"
+      "sha256": "92b1db8cdcef226d20150c8f688576ba7445476ff0768739a7d02908be38278f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

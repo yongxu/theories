@@ -242,7 +242,7 @@
         "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
         "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
       ],
-      "sha256": "1fec9d5814bb72a5406cfd12bcb63dd6cac72adbae7f65c219d00b715c50b376"
+      "sha256": "d8a55b95dd8a1a3f1d1868aaf2f86d8610e814fe43c48f332bd8dd7659c50289"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Amounts.lean",
@@ -277,7 +277,7 @@
         "Becoming.Viability.iterMap",
         "Becoming.Viability.natOrderedScale"
       ],
-      "sha256": "25b4153efb4fff45c3ad40e6fdf018c14c0da1843f4962c23e012502e307c8bf"
+      "sha256": "43e781bbf0740d36ddba6e3202f5a787617a917938486a354a061f14e652752c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -316,7 +316,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+      "sha256": "fb6f9ccc580464382c95d62aa6c549ca4959b721ea82cca14375adfcaccbb879"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DissipativeOpenWitnesses.lean",

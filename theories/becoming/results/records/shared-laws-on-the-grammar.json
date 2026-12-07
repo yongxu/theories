@@ -1017,7 +1017,7 @@
         "Becoming.GrammarLaws.pair_eq",
         "Becoming.GrammarLaws.stage_search"
       ],
-      "sha256": "25af391dd27b356ba590ac85dce37cd7e38f1f8ade80d738e4ad8203fedc8bcc"
+      "sha256": "a97c429d7d5a74109dc2a38c055c3b7982271d5a061c073defca5861ca777adf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -1035,7 +1035,7 @@
         "Becoming.not_within_of_closed",
         "Becoming.withinClosure_iff_within"
       ],
-      "sha256": "0d0c1affbe07822bf3fa0de7002b62c4e11a9d7da4fee1b76ee75185b9faa872"
+      "sha256": "aab138c6585eb43c26560b61c8dd16d9a69a3aea1fbfc5d523a41a9ef589d223"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -1082,7 +1082,7 @@
         "Becoming.determined_iff_fixed",
         "Becoming.goAlikeUnder_iff_alike"
       ],
-      "sha256": "705b301c0e12a4b8393cbc46f08ddd19b8b6240d747cd9122b0b3651a2212380"
+      "sha256": "911f5177f39b20e46ab7e28d60a6e9f4cd82b6ae73e0d3ea63c9063c08c212c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean",
@@ -1160,7 +1160,7 @@
         "Becoming.Flow.balances_of_matched",
         "Becoming.Flow.over_iff_units"
       ],
-      "sha256": "dae4870d2c59d873dab5180fcacfd14798ff2081653768471cc93aabcc468ab9"
+      "sha256": "c151d3ea906183df6158058719fd774d26cf3e7511ab7fa66811381cc9eca038"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Amounts.lean",
@@ -1169,7 +1169,7 @@
         "Becoming.Amounts.falls_end",
         "Becoming.Amounts.rests_unrefuted"
       ],
-      "sha256": "f2225b617dfdcc6d80989c5796bddd0e5146cfed125cee37cb5afcb5ff426597"
+      "sha256": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InAmounts.lean",
@@ -1234,7 +1234,7 @@
         "Becoming.Withholding.waitsAll_closed",
         "Becoming.Withholding.within_iff_withinSteps"
       ],
-      "sha256": "5e6df01f535099b40bd9611dfa27c5f2fac038d52816a155c5958982325181fe"
+      "sha256": "4ca6e52b539789e5be870148fa20a224978835fe35901fa826b2657b2eef7992"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Labelled.lean",
@@ -1245,7 +1245,7 @@
         "Becoming.trace_steps",
         "Becoming.withinMoves_iff_withinSteps"
       ],
-      "sha256": "ced01e53d0dc9c9cc8141c1a020f154cd5599feadbafb2d26826d48dedefe2d7"
+      "sha256": "e9b91104eb9b5faa52928c02124495302c3021af2b7dce0eda63956c93e35ca0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MapInstances.lean",
@@ -1528,7 +1528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     }
   ],

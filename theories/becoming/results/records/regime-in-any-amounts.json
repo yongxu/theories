@@ -296,7 +296,7 @@
         "Becoming.Amounts.le_of_eq",
         "Becoming.Amounts.whole"
       ],
-      "sha256": "f2225b617dfdcc6d80989c5796bddd0e5146cfed125cee37cb5afcb5ff426597"
+      "sha256": "72833c8a98b594c972bcb26dddae0ab29cca74e174cd1674370d291cc579f169"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -357,13 +357,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98",
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/regime/regime-reals-verification.json",
       "role": "receipt",
-      "sha256": "90e2d037b4ce9cef34dae9623522de9c3cb72b2ac8dd193c533c3256a6fefcb8",
+      "sha256": "4589a73ede14e58cf5b4a69bb6ad4f3fd6436bb050fab92bd06faf9420ea810c",
       "declarations": []
     }
   ],
