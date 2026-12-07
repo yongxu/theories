@@ -677,3 +677,100 @@ for (const [label, invalid] of [
   assert.equal(run(b.mod), 1n, 'Stage2 大(-1, 1) === 1n');
 }
 console.log('PASS WEN5-11: All Verifier #20 regressions (#20.1-#20.7: anti-forgery, HOF erasure, Prop alpha-equiv, nested closures, omitted proof ret, untyped 3-arg entry, promote typing, unsigned 大)');
+
+// 12. Verifier #32 Round 2 adversarial soundness & parity regressions (#32.1a-#32.3)
+// #32.1a: Ty::instantiate_proof variable-capture anti-forgery (MUST reject in BOTH Stage 0 & Stage 2)
+for (const [label, invalid] of [
+  [
+    '#32.1a top-level make instantiate_proof variable capture False forgery',
+    'fn make(Q: Prop, q: Q) { return lam(P: Prop, x: i64) { return q; }; } fn attack(P: Prop, h: P) -> False { let k = make(P, h); return k(False, 0); } fn main() -> False { return attack(True, proof); }',
+  ],
+  [
+    '#32.1a local let make instantiate_proof variable capture False forgery',
+    'fn attack(P: Prop, h: P) -> False { let make = lam(Q: Prop, q: Q) { return lam(P: Prop, x: i64) { return q; }; }; let k = make(P, h); return k(False, 0); } fn main() -> False { return attack(True, proof); }',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.ok(res.error?.code, `${tag} must reject ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #32.1b: Bound True:Prop vs concrete True namespace separation (ALL 3 MUST reject E-TYPE:MISMATCH in BOTH stages)
+for (const [label, invalid] of [
+  [
+    '#32.1b-1 lam(True: Prop) returning concrete proof must not forge False',
+    'fn main() -> False { let k = lam(True: Prop, x: i64) { return proof; }; return k(False, 0); }',
+  ],
+  [
+    '#32.1b-2 fn f(True: Prop) returning concrete proof must not forge False',
+    'fn f(True: Prop, x: i64) { return proof; } fn main() -> False { return f(False, 0); }',
+  ],
+  [
+    '#32.1b-3 make(Q: Prop, q: Q) returning lam(True: Prop) must not capture concrete True',
+    'fn make(Q: Prop, q: Q) { return lam(True: Prop, x: i64) { return q; }; } fn main() -> False { return make(True, proof)(False, 0); }',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject with E-TYPE:MISMATCH: ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #32.1c: Non-Prop param P: i64 does NOT shadow outer P: Prop (BOTH MUST accept & return 0n in BOTH stages)
+for (const [label, prog] of [
+  [
+    '#32.1c-1 non-Prop inner lam(P: i64) preserves outer P: Prop',
+    'fn make(P: Prop, h: P) { return lam(P: i64) { return h; }; } fn main() -> True { return make(True, proof)(0); }',
+  ],
+  [
+    '#32.1c-2 if-branch rebind with non-Prop inner lam(P: i64)',
+    'fn main() -> True { let f = if(0, lam(P: Prop, p: P, x) { return x; }, lam(Q: Prop, q: Q, x) { return lam(P: i64) { return q; }; }); return f(True, proof, 0)(0); }',
+  ],
+]) {
+  const { a, b } = parity(label, prog, integer(0));
+  assert.equal(run(a.mod), 0n, `Stage0 ${label} === 0n`);
+  assert.equal(run(b.mod), 0n, `Stage2 ${label} === 0n`);
+}
+
+// #32.2: fn cast(f) -> Closure { return f; } must NOT bypass untyped HOF erasure guard (E-TYPE:MISMATCH in BOTH stages)
+for (const [label, invalid] of [
+  [
+    '#32.2a cast(take)(proof) untyped HOF erasure guard',
+    'fn cast(f) -> Closure { return f; } fn take(x) { return add(x, 1); } fn main() { return add(cast(take)(proof), 0); }',
+  ],
+  [
+    '#32.2b cast(sub2)(proof, 41) untyped HOF no-arg-shift erasure guard',
+    'fn cast(f) -> Closure { return f; } fn sub2(a, b) { return sub(b, a); } fn main() { return add(cast(sub2)(proof, 41), 0); }',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject with E-TYPE:MISMATCH: ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #32.3: Recursive explicit -> Closure convergence (direct & mutual) + depth-5 erasure soundness
+for (const [label, prog] of [
+  [
+    '#32.3a direct recursive -> Closure converges',
+    'fn f(n: i64) -> Closure { return lam(x: i64) { return f(n); }; } fn main() -> i64 { return 0; }',
+  ],
+  [
+    '#32.3b mutually recursive -> Closure converges',
+    'fn f(n) -> Closure { return lam(x) { return g(n); }; } fn g(n) -> Closure { return lam(x) { return f(n); }; } fn main() { return 0; }',
+  ],
+]) {
+  const { a, b } = parity(label, prog, integer(0));
+  assert.equal(run(a.mod), 0n, `Stage0 ${label} === 0n`);
+  assert.equal(run(b.mod), 0n, `Stage2 ${label} === 0n`);
+}
+for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+  const res = json(
+    mod,
+    1,
+    'fn rec(n) -> Closure { return lam(x) { return rec(n); }; } fn main() { return add(rec(0)(0)(0)(0)(0)(0)(proof), 0); }',
+  );
+  assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject depth-5 recursive -> Closure erased proof with E-TYPE:MISMATCH (got ${JSON.stringify(res)})`);
+}
+console.log('PASS WEN5-12: All Verifier #32 Round 2 regressions (#32.1a-#32.3: instantiate_proof capture, True:Prop separation, non-Prop P:i64, cast(f)->Closure HOF guard, recursive -> Closure convergence & depth-5 erasure)');
