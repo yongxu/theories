@@ -611,6 +611,259 @@ theorem dampedWeb_unbounded {a θ : ℝ} {S : A} {on : ℕ → Bool} (a0 : 0 < a
 
 end Damped
 
+section DampedSpectralClosure
+
+variable {A : Type*} [NormedRing A] [NormOneClass A]
+
+/-- **Gelfand Power Bound (`norm_pow_le_const_mul_rate_add_eps`):**
+For any `ε > 0`, powers of `M` satisfy `‖M ^ c‖ ≤ C * (rate M + ε) ^ c` for some `C > 0`
+and every `c : ℕ`, closing the gap between single-step norm `‖M‖` and asymptotic rate `rate M`. -/
+theorem norm_pow_le_const_mul_rate_add_eps (M : A) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ c : ℕ, ‖M ^ c‖ ≤ C * (rate M + ε) ^ c := by
+  have hr0 : 0 ≤ rate M := le_ciInf fun _ => by positivity
+  have hlt : rate M < rate M + ε := by linarith
+  obtain ⟨k, hk⟩ := (ciInf_lt_iff (rate_bdd M)).mp hlt
+  let K : ℕ := k + 1
+  have hKpos : 0 < K := Nat.succ_pos k
+  let r : ℝ := rate M + ε
+  have hrPos : 0 < r := by linarith
+  have hPowK : ‖M ^ K‖ ≤ r ^ K := by
+    have hKReal : (0 : ℝ) < K := Nat.cast_pos.mpr hKpos
+    have hk' : ‖M ^ K‖ ^ ((1 : ℝ) / K) ≤ r := by simpa [K, r] using hk.le
+    have hRpow : (‖M ^ K‖ ^ ((1 : ℝ) / K)) ^ (K : ℝ) ≤ r ^ (K : ℝ) :=
+      Real.rpow_le_rpow (by positivity) hk' hKReal.le
+    rw [← Real.rpow_mul (norm_nonneg _), one_div_mul_cancel hKReal.ne', Real.rpow_one,
+      Real.rpow_natCast] at hRpow
+    exact hRpow
+  let mNorm : ℝ := max ‖M‖ 1
+  have hm1 : 1 ≤ mNorm := le_max_right _ _
+  let rInv : ℝ := max r⁻¹ 1
+  have hrInv1 : 1 ≤ rInv := le_max_right _ _
+  refine ⟨mNorm ^ K * rInv ^ K, by positivity, fun c => ?_⟩
+  let q : ℕ := c / K
+  let rem : ℕ := c % K
+  have hRemLt : rem < K := Nat.mod_lt c hKpos
+  have hDivMod : K * q + rem = c := Nat.div_add_mod c K
+  have hSplitPow : M ^ c = (M ^ K) ^ q * M ^ rem := by
+    rw [← hDivMod, pow_add, pow_mul]
+  have hNormLe : ‖M ^ c‖ ≤ r ^ (K * q) * mNorm ^ K := by
+    rw [hSplitPow]
+    calc
+      ‖(M ^ K) ^ q * M ^ rem‖ ≤ ‖(M ^ K) ^ q‖ * ‖M ^ rem‖ := norm_mul_le _ _
+      _ ≤ ‖M ^ K‖ ^ q * ‖M‖ ^ rem := mul_le_mul (norm_pow_le _ _) (norm_pow_le _ _) (norm_nonneg _) (by positivity)
+      _ ≤ (r ^ K) ^ q * mNorm ^ rem :=
+          mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hPowK q)
+            (pow_le_pow_left₀ (norm_nonneg _) (le_max_left _ _) rem) (by positivity) (by positivity)
+      _ = r ^ (K * q) * mNorm ^ rem := by rw [← pow_mul]
+      _ ≤ r ^ (K * q) * mNorm ^ K :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hm1 hRemLt.le) (by positivity)
+  have hRemPow : 1 ≤ r ^ rem * rInv ^ K := by
+    have h1 : 1 ≤ r * rInv := by
+      calc
+        1 = r * r⁻¹ := (mul_inv_cancel₀ hrPos.ne').symm
+        _ ≤ r * rInv := mul_le_mul_of_nonneg_left (le_max_left _ _) hrPos.le
+    calc
+      1 = (1 : ℝ) ^ rem := (one_pow rem).symm
+      _ ≤ (r * rInv) ^ rem := pow_le_pow_left₀ zero_le_one h1 rem
+      _ = r ^ rem * rInv ^ rem := mul_pow _ _ _
+      _ ≤ r ^ rem * rInv ^ K := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hrInv1 hRemLt.le) (by positivity)
+  calc
+    ‖M ^ c‖ ≤ r ^ (K * q) * mNorm ^ K := hNormLe
+    _ ≤ r ^ (K * q) * (r ^ rem * rInv ^ K) * mNorm ^ K := by
+        rw [mul_assoc (r ^ (K * q)) (r ^ rem * rInv ^ K) (mNorm ^ K)]
+        refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+        exact le_mul_of_one_le_left (by positivity) hRemPow
+    _ = (mNorm ^ K * rInv ^ K) * r ^ (K * q + rem) := by rw [pow_add]; ring
+    _ = (mNorm ^ K * rInv ^ K) * (rate M + ε) ^ c := by rw [hDivMod]
+
+/-- **Spectral-Rate Damped Vanishing (`dampedWeb_vanishes_of_rate_lt_one`):**
+Whenever `0 < a < 1` and `rate (a + S) < 1`, `dampedWeb a S on` vanishes along EVERY schedule
+`on`, even when the single-step norm `‖a + S‖ ≥ 1`. -/
+theorem dampedWeb_vanishes_of_rate_lt_one [NormedAlgebra ℝ A] {a : ℝ} {S : A} {on : ℕ → Bool}
+    (a0 : 0 < a) (a1 : a < 1) (hρ : rate (algebraMap ℝ A a + S) < 1) :
+    Tendsto (fun t => ‖dampedWeb a S on t‖) atTop (𝓝 0) := by
+  let M : A := algebraMap ℝ A a + S
+  let ε : ℝ := (1 - rate M) / 2
+  have hε : 0 < ε := by dsimp [ε]; linarith
+  obtain ⟨C, hCpos, hC⟩ := norm_pow_le_const_mul_rate_add_eps M hε
+  let r : ℝ := rate M + ε
+  have hr0 : 0 ≤ r := by
+    have : 0 ≤ rate M := le_ciInf fun _ => by positivity
+    linarith
+  have hr1 : r < 1 := by dsimp [r, ε]; linarith
+  let m : ℝ := max a r
+  have hm0 : 0 ≤ m := le_trans a0.le (le_max_left _ _)
+  have hm1 : m < 1 := max_lt a1 hr1
+  have hLim : Tendsto (fun t : ℕ => C * m ^ t) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hm0 hm1).const_mul C
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun t => ?_) hLim
+  have hLe := Frequency.count_le on t
+  have norm_eq : ‖dampedWeb a S on t‖ =
+      a ^ (t - Frequency.count on t) * ‖M ^ Frequency.count on t‖ := by
+    rw [dampedWeb_eq, ← map_pow, ← Algebra.smul_def, norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by positivity)]
+  rw [norm_eq]
+  calc
+    a ^ (t - Frequency.count on t) * ‖M ^ Frequency.count on t‖
+      ≤ a ^ (t - Frequency.count on t) * (C * r ^ Frequency.count on t) :=
+        mul_le_mul_of_nonneg_left (hC (Frequency.count on t)) (by positivity)
+    _ ≤ m ^ (t - Frequency.count on t) * (C * m ^ Frequency.count on t) :=
+        mul_le_mul (pow_le_pow_left₀ a0.le (le_max_left _ _) _)
+          (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr0 (le_max_right _ _) _) hCpos.le)
+          (by positivity) (by positivity)
+    _ = C * (m ^ (t - Frequency.count on t) * m ^ Frequency.count on t) := by ring
+    _ = C * m ^ t := by rw [← pow_add, Nat.sub_add_cancel hLe]
+
+/-- **Damped Spectral Closure (`dampedWeb_vanishes_of_rate`):**
+Closes the exact gap left between `dampedWeb_vanishes` (using `B = ‖a + S‖`) and
+`dampedWeb_unbounded` (using `ρ = rate (a + S)`): whenever `a ^ (1 - θ) * rate (a + S) ^ θ < 1`
+and `count on t ≤ θ * t`, `dampedWeb` vanishes regardless of whether `‖a + S‖` exceeds `1` or
+fails `a ^ (1 - θ) * B ^ θ < 1`. -/
+theorem dampedWeb_vanishes_of_rate [NormedAlgebra ℝ A] {a θ : ℝ} {S : A} {on : ℕ → Bool}
+    (a0 : 0 < a) (a1 : a < 1)
+    (r1 : 1 ≤ rate (algebraMap ℝ A a + S))
+    (rare : ∀ t, (Frequency.count on t : ℝ) ≤ θ * t)
+    (q1 : a ^ (1 - θ) * rate (algebraMap ℝ A a + S) ^ θ < 1) :
+    Tendsto (fun t => ‖dampedWeb a S on t‖) atTop (𝓝 0) := by
+  let M : A := algebraMap ℝ A a + S
+  let ρ : ℝ := rate M
+  have hCont : ContinuousAt (fun x : ℝ => a ^ (1 - θ) * x ^ θ) ρ := by
+    refine ContinuousAt.mul continuousAt_const ?_
+    exact ContinuousAt.rpow continuousAt_id continuousAt_const (Or.inl (by linarith : ρ ≠ 0))
+  have hEv : ∀ᶠ x in 𝓝 ρ, a ^ (1 - θ) * x ^ θ < 1 := hCont.eventually (Iio_mem_nhds q1)
+  rw [Metric.eventually_nhds_iff] at hEv
+  obtain ⟨δ, hδ, hBall⟩ := hEv
+  let ε : ℝ := δ / 2
+  have hε : 0 < ε := by positivity
+  have hSub : a ^ (1 - θ) * (ρ + ε) ^ θ < 1 := by
+    refine hBall ?_
+    rw [Real.dist_eq, show ρ + ε - ρ = ε by ring, abs_of_pos hε]
+    dsimp [ε]
+    linarith
+  obtain ⟨C, hCpos, hC⟩ := norm_pow_le_const_mul_rate_add_eps M hε
+  have hRhoEps1 : 1 ≤ ρ + ε := by linarith
+  have hLim : Tendsto (fun t : ℕ => C * (a ^ (1 - θ) * (ρ + ε) ^ θ) ^ t) atTop (𝓝 0) := by
+    have hBase0 : 0 ≤ a ^ (1 - θ) * (ρ + ε) ^ θ := by positivity
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hBase0 hSub).const_mul C
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun t => ?_) hLim
+  have hLe := Frequency.count_le on t
+  have norm_eq : ‖dampedWeb a S on t‖ =
+      a ^ (t - Frequency.count on t) * ‖M ^ Frequency.count on t‖ := by
+    rw [dampedWeb_eq, ← map_pow, ← Algebra.smul_def, norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by positivity)]
+  rw [norm_eq]
+  calc
+    a ^ (t - Frequency.count on t) * ‖M ^ Frequency.count on t‖
+      ≤ a ^ (t - Frequency.count on t) * (C * (ρ + ε) ^ Frequency.count on t) :=
+        mul_le_mul_of_nonneg_left (hC (Frequency.count on t)) (by positivity)
+    _ = C * (a ^ ((t : ℝ) - Frequency.count on t) * (ρ + ε) ^ (Frequency.count on t : ℝ)) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_natCast, Nat.cast_sub hLe]
+        ring
+    _ ≤ C * (a ^ ((1 - θ) * t) * (ρ + ε) ^ (θ * t)) := by
+        refine mul_le_mul_of_nonneg_left ?_ hCpos.le
+        exact mul_le_mul (Real.rpow_le_rpow_of_exponent_ge a0 a1.le (by linarith [rare t]))
+          (Real.rpow_le_rpow_of_exponent_le hRhoEps1 (rare t)) (by positivity) (by positivity)
+    _ = C * (a ^ (1 - θ) * (ρ + ε) ^ θ) ^ t := by
+        rw [Real.rpow_mul a0.le, Real.rpow_mul (by linarith),
+          ← Real.mul_rpow (by positivity) (by positivity), Real.rpow_natCast]
+
+/-- **Wall G (`nonnormal_damped_transient_amplification_wall`):**
+In `TrivSqZeroExt ℝ ℝ`, taking `a = 1/2` and nilpotent coupling `S = TrivSqZeroExt.inr K` (`K ≥ 1`)
+produces a system whose asymptotic spectral rate is `rate (1/2 + S) = 1/2 < 1` and whose norm
+vanishes as `t → ∞`, yet its single-step norm `‖1/2 + S‖ = 1/2 + K` breaks the norm-based bound
+`dampedWeb_vanishes` and transiently exceeds `K` at step `1`. -/
+theorem nonnormal_damped_transient_amplification_wall (K : ℝ) (hK : 1 ≤ K) :
+    let S : TrivSqZeroExt ℝ ℝ := TrivSqZeroExt.inr K
+    let M : TrivSqZeroExt ℝ ℝ := algebraMap ℝ (TrivSqZeroExt ℝ ℝ) (1 / 2) + S
+    rate M = 1 / 2 ∧
+    Tendsto (fun t => ‖dampedWeb (1 / 2) S (fun _ => true) t‖) atTop (𝓝 0) ∧
+    K ≤ ‖dampedWeb (1 / 2) S (fun _ => true) 1‖ ∧
+    1 < ‖M‖ := by
+  intro S M
+  have hPowNorm : ∀ n : ℕ, ‖M ^ n‖ = (1 / 2 : ℝ) ^ n + (n : ℝ) * (1 / 2 : ℝ) ^ (n - 1) * K := by
+    intro n
+    have hEq : M = TrivSqZeroExt.inl (1 / 2) + TrivSqZeroExt.inr K := rfl
+    rw [hEq, TrivSqZeroExt.norm_def, TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow]
+    cases n with
+    | zero => simp
+    | succ k =>
+      simp only [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl, TrivSqZeroExt.fst_inr, add_zero,
+        TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, zero_add,
+        Nat.pred_succ, nsmul_eq_mul, Real.norm_eq_abs, Nat.add_sub_cancel]
+      rw [abs_of_pos (by positivity), abs_of_nonneg (by positivity)]
+      ring
+  have hRate : rate M = 1 / 2 := by
+    refine le_antisymm ?_ ?_
+    · by_contra hGt
+      rw [not_le] at hGt
+      have hHalfPos : (0 : ℝ) < 1 / 2 := by norm_num
+      have hRatio : (1 / 2 : ℝ) / rate M < 1 := (div_lt_one (by linarith)).mpr hGt
+      have hLim : Tendsto (fun n : ℕ => ((1 / 2 : ℝ) ^ (n + 1) + ((n + 1 : ℕ) : ℝ) * (1 / 2 : ℝ) ^ n * K) /
+          (rate M) ^ (n + 1)) atTop (𝓝 0) := by
+        have h1 : Tendsto (fun n : ℕ => ((1 / 2 : ℝ) / rate M) ^ (n + 1)) atTop (𝓝 0) :=
+          (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) hRatio).comp (tendsto_add_atTop_nat 1)
+        have hNormR : ‖(1 / 2 : ℝ) / rate M‖ < 1 := by
+          rw [Real.norm_of_nonneg (by positivity)]
+          exact hRatio
+        have h3 : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ) * ((1 / 2 : ℝ) / rate M) ^ n * (K / rate M))
+            atTop (𝓝 0) := by
+          have hSucc : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ) * ((1 / 2 : ℝ) / rate M) ^ (n + 1))
+              atTop (𝓝 0) := by
+            have hSum := (summable_pow_mul_geometric_of_norm_lt_one 1 hNormR).tendsto_atTop_zero.comp
+              (tendsto_add_atTop_nat 1)
+            simpa [pow_one, Function.comp_def, Nat.cast_add, Nat.cast_one] using hSum
+          have hInv : Tendsto (fun n : ℕ => ((n + 1 : ℕ) : ℝ) * ((1 / 2 : ℝ) / rate M) ^ n)
+              atTop (𝓝 0) := by
+            have hScaled : Tendsto (fun n : ℕ => ((1 / 2 : ℝ) / rate M)⁻¹ *
+                (((n + 1 : ℕ) : ℝ) * ((1 / 2 : ℝ) / rate M) ^ (n + 1))) atTop (𝓝 0) := by
+              simpa using hSucc.const_mul ((1 / 2 : ℝ) / rate M)⁻¹
+            refine hScaled.congr' (Filter.Eventually.of_forall fun n => ?_)
+            have hPosR : (0 : ℝ) < (1 / 2 : ℝ) / rate M := by positivity
+            rw [pow_succ']
+            field_simp [hPosR.ne']
+          simpa using hInv.mul_const (K / rate M)
+        have hAdd : Tendsto (fun n : ℕ => ((1 / 2 : ℝ) / rate M) ^ (n + 1) +
+            ((n + 1 : ℕ) : ℝ) * ((1 / 2 : ℝ) / rate M) ^ n * (K / rate M)) atTop (𝓝 0) := by
+          simpa using h1.add h3
+        refine hAdd.congr fun n => ?_
+        rw [div_pow, div_pow, add_div, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv,
+          pow_succ' (rate M) n, mul_inv]
+        ring
+      obtain ⟨n, hn⟩ := (hLim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / 2 by norm_num))).exists_forall_of_atTop
+      have hSmall := hn n (le_refl n)
+      have hBig := pow_rate_le M n (le_ciInf fun _ => by positivity)
+      rw [hPowNorm] at hBig
+      have hPosR : 0 < rate M ^ (n + 1) := by positivity
+      rw [div_lt_iff₀ hPosR] at hSmall
+      simp only [Nat.add_sub_cancel] at hBig
+      linarith
+    · refine le_ciInf fun k => ?_
+      have hLePow : (1 / 2 : ℝ) ^ (k + 1) ≤ ‖M ^ (k + 1)‖ := by
+        rw [hPowNorm]
+        have hPosTerm : 0 ≤ ((k + 1 : ℕ) : ℝ) * (1 / 2 : ℝ) ^ k * K := by positivity
+        simpa only [Nat.add_sub_cancel] using le_add_of_nonneg_right hPosTerm
+      have hRpow : (1 / 2 : ℝ) ≤ ‖M ^ (k + 1)‖ ^ ((1 : ℝ) / (k + 1)) := by
+        have h1 : (1 / 2 : ℝ) = ((1 / 2 : ℝ) ^ (k + 1)) ^ ((1 : ℝ) / (k + 1)) := by
+          have hkNe : (k : ℝ) + 1 ≠ 0 := by positivity
+          rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+          push_cast
+          rw [mul_one_div_cancel hkNe, Real.rpow_one]
+        rw [h1]
+        exact Real.rpow_le_rpow (by positivity) hLePow (by positivity)
+      exact hRpow
+  refine ⟨hRate, dampedWeb_vanishes_of_rate_lt_one (by norm_num) (by norm_num) (by rw [hRate]; norm_num),
+    ?_, ?_⟩
+  · have hStep1 : dampedWeb (1 / 2) S (fun _ => true) 1 = M := by
+      simp [dampedWeb, M]
+    rw [hStep1, ← pow_one M, hPowNorm 1]
+    simp only [Nat.cast_one, Nat.sub_self, pow_zero, pow_one, one_mul]
+    linarith
+  · rw [← pow_one M, hPowNorm 1]
+    simp only [Nat.cast_one, Nat.sub_self, pow_zero, pow_one, one_mul]
+    linarith
+
+end DampedSpectralClosure
+
 section RateOne
 
 variable {A : Type*} [NormedRing A]

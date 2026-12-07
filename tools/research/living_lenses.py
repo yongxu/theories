@@ -264,6 +264,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "AlignmentReals",
             "AlignmentFrontiers",
             "AlignmentLimits",
+            "EvaluativeLegitimacy",
             "PolyTimeOversight",
             "ReflexiveEpistemicGame",
             "LightweightRuntimeTheory",

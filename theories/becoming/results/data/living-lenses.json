@@ -2,10 +2,10 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 140,
+  "manifest_total_modules": 141,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 124,
+    "living-lens": 125,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
@@ -220,7 +220,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 52,
+      "fan_in": 53,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -287,12 +287,12 @@
       "id": "L-align",
       "en": "Alignment, Adversarial Oversight & Runtime Guards",
       "zh": "对齐、对抗监督与运行期护轨",
-      "module_count": 11,
-      "zero_axiom_count": 5,
+      "module_count": 12,
+      "zero_axiom_count": 6,
       "mathlib_count": 6,
       "verified_pillar_coverage": {
-        "P1": 9,
-        "P2": 9,
+        "P1": 10,
+        "P2": 10,
         "P3": 9,
         "P4": 7
       },
@@ -302,6 +302,7 @@
         "AlignmentReals",
         "BatchCoordination",
         "CryptoClosure",
+        "EvaluativeLegitimacy",
         "FrontierB",
         "LightweightRuntimeTheory",
         "MovingFeatureCone",
@@ -342,7 +343,7 @@
       "verified_pillar_coverage": {
         "P1": 20,
         "P2": 20,
-        "P3": 17,
+        "P3": 18,
         "P4": 17
       },
       "modules": [
@@ -1487,7 +1488,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 52,
+      "fan_in": 53,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -2951,7 +2952,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3573,7 +3574,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -3648,7 +3649,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 3,
-      "file_count": 4,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3661,8 +3662,10 @@
         "P4"
       ],
       "periphery_deps": [
+        "BipolarOpenTowerContinuous",
         "ConstructiveSynthesis",
         "FrontierB",
+        "OperationalSpace",
         "ProbabilityCore",
         "ScopeOrderFormation"
       ]
@@ -3989,15 +3992,17 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "transitive_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "periphery_deps": []
@@ -4083,7 +4088,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P4"
@@ -4151,6 +4156,26 @@
         "ProbabilityCore",
         "RealDynamics"
       ]
+    },
+    {
+      "module": "EvaluativeLegitimacy",
+      "source": "evaluative-legitimacy/EvaluativeLegitimacy.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2"
+      ],
+      "periphery_deps": []
     }
   ]
 }

@@ -431,3 +431,94 @@ fn route_a_goal_script_boundaries_and_quotes() {
         .unwrap_err();
     assert_eq!(err_unbal.code, "E-ELAB-SYNTAX");
 }
+
+#[test]
+fn wen3_classical_syntax_prelude_aliases_domains_qi_and_attacks() {
+    // 1. All classical prelude aliases + X之Y + pipe-free 型/构 + 其 + 域 + bare 型 + 为 + 由...至... + multi-binder 凡 + 曰
+    let pure_src = r#"
+愿 生生 曰 「使未来常敞」。
+读 未决之如 曰 「如未兆疑。」。
+序。
+域 主 客。
+型 态 曰 存、亡。
+型 文码 曰 铭 (字 为 数)、合 (甲 乙 为 文码)。
+构 观界 曰 观 为 由 其 至 数、稳 为 由 其 至 然否。
+构 经纬 曰 礼界 为 由 主 至 命、忍余 为 由 客 至 命。
+名 恒存 为 态 曰 态之存。
+名 零铭 为 文码 曰 文码之铭 数之零。
+名 元观阶 为 型 曰 观界 数。
+名 无为 为 数 曰 零。
+名 以为 为 数 曰 加 无为 (继 零)。
+名 布尔值 为 然否 曰 反 (兼 然 然否之否)。
+名 π 为 由 数 至 数 曰 函 x => x。
+律 礼忍相保 曰 凡 礼 忍 为 命，礼 即 忍 即 礼 证 入 礼 忍 证礼 证忍、确 证礼。
+"#;
+    let bytes = encode_goal_bundle(pure_src).expect("pure classical Wen in daoli-goal");
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= 40);
+
+    // 2. Domain shadowing + selective omission + X之Y on prelude/struct projections
+    let dom_src = r#"
+序。
+域 境。
+名 泛用 为 型 曰 境。
+型 境 曰 东、西。
+名 实境 为 境 曰 境之东。
+名 影零 (零 为 数) 为 数 曰 加 零 零。
+构 观界 曰 观 为 由 其 至 数、稳 为 由 其 至 然否。
+律 稳同 曰 凡 (f 为 由 数 至 数) (g 为 由 数 至 然否),
+  同 (观界之稳 («观界.mk» f g) 零) (g 零) 证
+  入 f g、自反。
+"#;
+    let dom_bytes = encode_goal_bundle(dom_src).expect("domain shadowing + struct projections");
+    let (dom_bundle, _) = decode_dcert(&dom_bytes, &mut KernelBudget::default()).unwrap();
+    assert!(dom_bundle.root_id >= 40);
+
+    // 3. G-ATK: swapping 构 fields (`观` and `稳` swapped) in tampered cert against original goal rejected!
+    let g_orig = r#"
+序。
+构 观界 曰 观 为 由 其 至 数、稳 为 由 其 至 然否。
+律 观同 曰 同 型 (观界 数) (观界 数) 证 自反。
+"#;
+    let g_swap = r#"
+序。
+构 观界 曰 稳 为 由 其 至 然否、观 为 由 其 至 数。
+律 观同 曰 同 型 (观界 数) (观界 数) 证 自反。
+"#;
+    let goal_bytes = encode_goal_bundle(g_orig).unwrap();
+    let (mut swap_bundle, _) =
+        decode_dcert(&encode_goal_bundle(g_swap).unwrap(), &mut KernelBudget::default()).unwrap();
+    replace_root_decl(&mut swap_bundle, |d| {
+        if let DeclInput::Thm { proof, .. } = d {
+            let ty_app = Term::app(Term::const_simple(40), Term::const_simple(10));
+            *proof = Term::app(
+                Term::app(
+                    Term::const_with(21, vec![Level::succ(Level::one())], vec![]),
+                    Term::type0(),
+                ),
+                ty_app,
+            );
+        }
+    });
+    let tampered = encode_dcert(&swap_bundle, &mut KernelBudget::default()).unwrap();
+    let mismatch = verify_dcert_against_goal_bundle(
+        &tampered,
+        &goal_bytes,
+        &mut KernelBudget::default(),
+    )
+    .unwrap_err();
+    assert_eq!(mismatch, KernelError::CertRootGoalMismatch);
+
+    // 4. FW2 / [读] negative controls in classical Wen inside daoli-goal
+    let read_err = encode_goal_bundle(
+        "序。\n读 未决之如 曰 「如未兆疑。」。\n名 漏读 为 数 曰 未决之如。\n律 终 曰 固 曰 固然。",
+    )
+    .unwrap_err();
+    assert_eq!(read_err.code, "E-READ-IMPORT");
+
+    let fw2_err = encode_goal_bundle(
+        "序。\n愿 生生 曰 「使未来常敞」。\n名 高愿 [愿@1] 为 然否 曰 然。\n名 偷渡 [理] 为 然否 曰 令 _ := 高愿、然。\n律 终 曰 固 曰 固然。",
+    )
+    .unwrap_err();
+    assert_eq!(fw2_err.code, "E-FW2-TAINT-DROP");
+}

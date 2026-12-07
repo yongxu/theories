@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12`: 2 L1 0-axiom + 1 L2 Mathlib + root).
+"""Hardened `-B -O`-safe verifier for `Item12ScopePhaseBoundary` (Row `IT12` / `IT12C`: 2 L1 0-axiom + 4 L2 Mathlib + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -89,22 +89,41 @@ RETIRED_M5_SHELLS = (
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel") + RETIRED_M5_SHELLS
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer", "UniversalKernel") + RETIRED_M5_SHELLS
 
+MARKET_WORDS = frozenset({
+    "cost", "costs", "costly", "costing", "charge", "charges", "charged", "charging",
+    "budget", "budgets", "budgeted", "price", "prices", "priced", "pricing",
+    "market", "markets", "profit", "profits", "profitable", "revenue", "tax", "taxes",
+    "money", "dollar", "dollars", "pay", "pays", "paid", "paying", "payment", "payments",
+    "spend", "spends", "spending", "spent", "accounting", "credit", "credits", "credited",
+    "crediting", "fee", "fees", "fund", "funds", "funded", "funding",
+})
+
+FORBIDDEN_REDEF_NAMES = frozenset({"FiberSplit", "ParamIndep"})
+
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12`) across two "
-    "zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution` and `OverlappingGenerationsCrux`), "
-    "one standard-Mathlib L2 module (`StochasticOrderThreshold`), and root barrel "
-    "(`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph persistence with the "
-    "decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), assortative reciprocal lock "
-    "threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / Le Cam sub-threshold confusion "
-    "wall (`T_headroom * Δ`, `WALL_IT12_2`) vs constructive SPRT log-likelihood updater switching to "
-    "`Weighting.IncreasingInOwn` (`<= δ` error); and OLG transitive scope lift past own finite lifespan "
-    "vs terminal-generation cutoff (`WALL_IT12_3`) plus `07 §4.7` Crux biconditional and non-degenerate "
-    "`独 ⊭` (`EvaluativeIndependence.Independent`) and `验 ⊭` (`FinitePrefixFirewall`). "
-    "Limitations & failure walls: theorems hold only inside explicit discrete reserve/OLG/finite-KL models "
-    "and never establish Rule 2 empirical correspondence; finite passing traces never certify eternal "
-    "viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing "
-    "(`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), and terminal cutoff (`WALL_IT12_3`); and "
-    "dynamics never entail ethical choices (`独 ⊭`)."
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C`) "
+    "across two zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution` and "
+    "`OverlappingGenerationsCrux`), four standard-Mathlib L2 modules (`StochasticOrderThreshold`, "
+    "`ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, and `ContinuousOneWayFirewall`), "
+    "and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph "
+    "persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), "
+    "assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / "
+    "Le Cam sub-threshold confusion wall (`T_headroom * Δ`, `WALL_IT12_2`) vs constructive SPRT "
+    "log-likelihood updater switching to `Weighting.IncreasingInOwn` (`<= δ` error); OLG transitive "
+    "scope lift past own finite lifespan vs terminal-generation cutoff (`WALL_IT12_3`) plus `07 §4.7` "
+    "Crux biconditional; continuous-time `Fin n` coupling-weight & reserve co-evolution joining "
+    "`OperationalSpace` (`ContinuousDissipative`/`Willems`) and `ContinuousFourWallCone` (Grönwall "
+    "absorption tube, continuous `WALL_IT12_1`, and hysteresis irreversibility); multi-agent `Fin n` "
+    "reciprocal-cluster percolation expansion vs sub-threshold KL-DPI/Pinsker and adaptive "
+    "Wald–Chernoff fragmentation bounds; and continuous-stochastic exclusion of any zero-return subset "
+    "`U_oneWay` preserving `独 ⊭` (`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) "
+    "and `验 ⊭` (`FinitePrefixFirewall`). "
+    "Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic "
+    "finite-graph models and never establish Rule 2 empirical correspondence; finite passing traces "
+    "never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold "
+    "under cheap severing (`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff "
+    "(`WALL_IT12_3`), and bounded-drift hysteresis barriers; and dynamics never entail ethical "
+    "choices toward `U_oneWay` (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -250,6 +269,62 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousCouplingNetwork.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit_nonpos_of_viable",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_weighted_storage_antitone",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_gronwall_tube",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_four_wall_certifies_kernel",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_wall_it12_1_decoupling_trap",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_severs_reachesAlong",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_witness",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_reciprocal_absorption_tube",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.absorption_sublevel_modal_closed",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_absorption_witness",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_irreversibility",
+            "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticMultiAgentPercolation.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_percolation_expansion_threshold",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_percolation_fragmentation_bound",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.coarse_channel_percolation_fragmentation_bound",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_adaptive_percolation_barrier",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq_true_iff",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope_iff",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation_recip",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.percolation_expansion_witness",
+            "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_fragmentation_witness",
+        }),
+    },
+    {
+        "mod": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall",
+        "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.zeroCausalReturn_no_reachesAlong",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_outside_endogenous_scope",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq_true_iff",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope_iff",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation_recip",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay_increasingInOwn",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay_increasingInOwn",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4_oneWay_identical_survivors",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_evaluative_independence",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_unrestricted_unentailed",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before",
+            "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_prefix_noncertification",
+        }),
+    },
+    {
         "mod": "Item12ScopePhaseBoundary",
         "rel": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
         "layer": "L2",
@@ -367,6 +442,19 @@ def check_anti_drift_on_package(
 
     fw_bp = gates.find_new_firewall_boilerplate(decls)
     require(not fw_bp, f"Gate 3c firewall boilerplate declarations: {sorted(fw_bp)}")
+
+    mkt_hits: list[tuple[str, list[str]]] = []
+    redef_hits: list[str] = []
+    for d in decls:
+        short = d.full_name.rsplit(".", 1)[-1]
+        words = {w.lower() for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?=[A-Z]|$)", short)}
+        bad = sorted(words & MARKET_WORDS)
+        if bad:
+            mkt_hits.append((d.full_name, bad))
+        if short in FORBIDDEN_REDEF_NAMES or short.startswith("FinitePrefix"):
+            redef_hits.append(d.full_name)
+    require(not mkt_hits, f"Forbidden MARKET_WORDS identifiers: {mkt_hits}")
+    require(not redef_hits, f"Forbidden primitive redefinitions (FiberSplit/ParamIndep/FinitePrefix*): {redef_hits}")
 
     root_text = (HERE / "Item12ScopePhaseBoundary.lean").read_text(encoding="utf-8")
     require(len(SCOPE) >= 80, "Gate 4 SCOPE too short")

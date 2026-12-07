@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `MetamathematicalMinimalBasis` (`Row MMB1`: 3 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `MetamathematicalMinimalBasis` (`Rows MMB1 & MMB2`: 5 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -83,6 +83,20 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.Kernel.Diagonal",
         "Becoming.FinitePrefixFirewall",
     }),
+    f"{PACKAGE}.DenseRestCalibration": frozenset({
+        "Init",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
+    f"{PACKAGE}.ConstructiveSeparationModels": frozenset({
+        "Init",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
+    f"{PACKAGE}.UnboundedSettlingAndFilters": frozenset({
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
     PACKAGE: frozenset({
         "Init",
         "Becoming.Kernel.Modal",
@@ -91,6 +105,9 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         f"{PACKAGE}.KernelMinimalIndependence",
         f"{PACKAGE}.ConstructiveOracleCalibration",
         f"{PACKAGE}.RelationalExpressibilityLimits",
+        f"{PACKAGE}.DenseRestCalibration",
+        f"{PACKAGE}.ConstructiveSeparationModels",
+        f"{PACKAGE}.UnboundedSettlingAndFilters",
     }),
 }
 
@@ -144,25 +161,27 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification for `Row MMB1` (`MetamathematicalMinimalBasis`) "
-    "across three strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
-    "`ConstructiveOracleCalibration`, `RelationalExpressibilityLimits`) plus root barrel "
+    "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) "
+    "across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
+    "`ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, "
+    "`ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel "
     "(`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core "
     "modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
     "Establishes strict pairwise logical independence of the seven mother-basis pillars inside "
-    "`KernelPillarModel` (`model_all_holds` + `model_missing_P1`..`model_missing_P7`), exact "
-    "constructive `LPO`/`WLPO` reverse-mathematics calibrations for unbounded viability and refutation "
-    "dichotomies alongside oracle-free finite-horizon decidability (`bounded_horizon_viability_decidable_without_oracle`), "
-    "automorphism-invariance blindness on uncoupled hidden counts `(1, 2)` (`uncoupled_quantity_unreadable_from_relations`), "
-    "Lawvere/Tarski fixed-syntax diagonal undefinability joined to `Diagonal.Unfolds`, and finite "
-    "anchored vs. symmetric relational fragment characterization (`finite_rel_fragment_pairing_and_bounded_comprehension`, "
-    "`symmetric_two_node_cannot_interpret_ordered_pair`), united in `MetamathematicalBasisMasterWitness` "
-    "with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. "
-    "Limitations and failure walls: theorems hold inside explicit finite and computable `Init` models "
+    "`KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations "
+    "for unbounded viability and finite-horizon decidability, constructive dense-halving refutation "
+    "and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and "
+    "topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, "
+    "list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter "
+    "tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite "
+    "anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` "
+    "and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. "
+    "Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models "
     "and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal "
     "viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable "
-    "`LPO`/`WLPO` oracles, independence is relative to `KernelPillarModel` rather than absolute "
-    "minimality, and pure dynamical laws never entail normative selections (`独 ⊭`)."
+    "`LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` "
+    "rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure "
+    "dynamical laws never entail normative selections (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -249,6 +268,63 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": f"{PACKAGE}.DenseRestCalibration",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_implies_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_has_endless_fall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_not_everyRunRests",
+            f"{PACKAGE}.DenseRestCalibration.bool_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_bool_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.nat_not_not_rests",
+            f"{PACKAGE}.DenseRestCalibration.nat_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.dense_rest_calibration_holds",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.ConstructiveSeparationModels",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.ConstructiveSeparationModels.mp_iff_mpNotNot",
+            f"{PACKAGE}.ConstructiveSeparationModels.lpo_iff_wlpo_and_mp",
+            f"{PACKAGE}.ConstructiveSeparationModels.wlpo_implies_llpo",
+            f"{PACKAGE}.ConstructiveSeparationModels.lpo_implies_llpo",
+            f"{PACKAGE}.ConstructiveSeparationModels.wlpoRule_iff_wlpo_and_choice",
+            f"{PACKAGE}.ConstructiveSeparationModels.k2nat_wlpo_of_metaEM",
+            f"{PACKAGE}.ConstructiveSeparationModels.k2nat_finSeq_separates_wlpo_from_lpo_and_mp",
+            f"{PACKAGE}.ConstructiveSeparationModels.ninf_not_sheafLPO",
+            f"{PACKAGE}.ConstructiveSeparationModels.ninf_not_sheafMP",
+            f"{PACKAGE}.ConstructiveSeparationModels.ninf_not_sheafMPNotNot",
+            f"{PACKAGE}.ConstructiveSeparationModels.ninf_not_unrestricted_sheafWLPO",
+            f"{PACKAGE}.ConstructiveSeparationModels.ninf_witness_family_separates_unconditionally",
+            f"{PACKAGE}.ConstructiveSeparationModels.wedge_not_sheafWLPO",
+            f"{PACKAGE}.ConstructiveSeparationModels.no_continuous_wlpo_decider",
+            f"{PACKAGE}.ConstructiveSeparationModels.no_continuous_llpo_selector",
+            f"{PACKAGE}.ConstructiveSeparationModels.diagonal_code_refutes_self_decider",
+            f"{PACKAGE}.ConstructiveSeparationModels.constructive_separation_models_synthesis",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.UnboundedSettlingAndFilters",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.UnboundedSettlingAndFilters.bounded_change_arbitrary_settles_iff_lpo",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.lpo2_implies_lpo",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.acyclic_nat_counter_recurs",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.unbounded_settling_dichotomy_iff_lpo2",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.unbounded_not_recurs_to_settles_iff_mp2",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.changedByNoSingle_iff_cofinite_invariant",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.finite_covered_no_nonconstant_tail",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.dedekind_infinite_tail_gives_wlpoRule",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.nonconstant_tail_exists_iff_freeTailRule",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.decidedUltrafilter_tail_no_least_coupling",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.unbounded_settling_model_world_boundary",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.unbounded_settling_evaluative_boundary",
+            f"{PACKAGE}.UnboundedSettlingAndFilters.unbounded_settling_and_filters_synthesis",
+        }),
+    },
+    {
         "mod": PACKAGE,
         "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
         "expected": frozenset({
@@ -256,6 +332,7 @@ MODULE_SPECS = [
             f"{PACKAGE}.metamathematical_basis_model_world_boundary",
             f"{PACKAGE}.metamathematical_basis_evaluative_boundary",
             f"{PACKAGE}.metamathematical_basis_cross_layer_bridge",
+            f"{PACKAGE}.logical_calibration_closure_synthesis",
         }),
     },
 ]
@@ -817,7 +894,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "MMB1",
+        "row": "MMB1+MMB2",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

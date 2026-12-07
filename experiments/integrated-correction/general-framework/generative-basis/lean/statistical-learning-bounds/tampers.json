@@ -9,6 +9,8 @@
         "StatisticalLearningBounds.PACBayes",
         "StatisticalLearningBounds.BanditBlindness",
         "StatisticalLearningBounds.ImplicitBias",
+        "StatisticalLearningBounds.UniformStability",
+        "StatisticalLearningBounds.AlmostSureConsistency",
         "StatisticalLearningBounds"
       ]
     },
@@ -75,7 +77,7 @@
     {
       "name": "positive_all_flagship_signatures",
       "kind": "lean_positive",
-      "body": "import StatisticalLearningBounds\nopen StatisticalLearningBounds.VCRademacher StatisticalLearningBounds.PACBayes StatisticalLearningBounds.BanditBlindness StatisticalLearningBounds.ImplicitBias\n#check @sauer_shelah_trace_card_le\n#check @massart_finite_bound\n#check @vc_expected_uniform_generalization\n#check @vc_uniform_error_le\n#check @univ_not_finite_vcDim\n#check @traceFamily_shatters_univ_to_freeMass_shattering_wall\n#check @infinite_vcDim_univ_hits_shattering_wall\n#check @pac_bayes_catoni_high_prob\n#check @pac_bayes_gibbs_minimizes_bound\n#check @dv_fails_without_full_support\n#check @kl_blows_up_as_prior_vanishes\n#check @bandit_blindness_modal_refutation\n#check @binary_pinsker\n#check @finite_pinsker\n#check @detBandit_event_wald_binary_kl_dpi\n#check @transcript_kl_chain_rule\n#check @bandit_minimax_regret_lower_bound\n#check @etc_expected_regret_le\n#check @active_probe_widening_separation\n#check @locked_arm0_policy_blind_and_linear_regret\n#check @min_norm_interpolant_iff_in_span\n#check @least_squares_gram_cocoercive_on_span\n#check @witness_2_1_gram_cocoercive\n#check @gd_least_squares_converges_to_min_norm\n#check @two_layer_variational_l2_equals_l1_norm\n#check @linear_l2_vs_twolayer_l1_strict_separation\n#check @off_span_init_defeats_min_norm\n"
+      "body": "import StatisticalLearningBounds\nopen StatisticalLearningBounds.VCRademacher StatisticalLearningBounds.PACBayes StatisticalLearningBounds.BanditBlindness StatisticalLearningBounds.ImplicitBias StatisticalLearningBounds.UniformStability StatisticalLearningBounds.AlmostSureConsistency\n#check @sauer_shelah_trace_card_le\n#check @massart_finite_bound\n#check @vc_expected_uniform_generalization\n#check @vc_uniform_error_le\n#check @univ_not_finite_vcDim\n#check @traceFamily_shatters_univ_to_freeMass_shattering_wall\n#check @infinite_vcDim_univ_hits_shattering_wall\n#check @pac_bayes_catoni_high_prob\n#check @pac_bayes_gibbs_minimizes_bound\n#check @dv_fails_without_full_support\n#check @kl_blows_up_as_prior_vanishes\n#check @bandit_blindness_modal_refutation\n#check @binary_pinsker\n#check @finite_pinsker\n#check @detBandit_event_wald_binary_kl_dpi\n#check @transcript_kl_chain_rule\n#check @bandit_minimax_regret_lower_bound\n#check @etc_expected_regret_le\n#check @active_probe_widening_separation\n#check @locked_arm0_policy_blind_and_linear_regret\n#check @min_norm_interpolant_iff_in_span\n#check @least_squares_gram_cocoercive_on_span\n#check @witness_2_1_gram_cocoercive\n#check @gd_least_squares_converges_to_min_norm\n#check @two_layer_variational_l2_equals_l1_norm\n#check @linear_l2_vs_twolayer_l1_strict_separation\n#check @off_span_init_defeats_min_norm\n#check @uniform_stability_expected_gen_gap_le\n#check @mcdiarmid_bounded_diff_tail_le\n#check @uniform_stability_high_prob_le\n#check @strongly_convex_reg_erm_uniform_stability\n#check @memorizing_interpolator_unstable_overfits\n#check @stability_vs_vc_separation\n#check @vc_countable_uniform_error_le\n#check @vc_tail_summable\n#check @vc_countable_almost_sure_uniform_convergence\n#check @erm_almost_sure_risk_consistency\n#check @infinite_vc_almost_sure_consistency_wall\n"
     },
     {
       "name": "neg_vc_drop_m_ge_one_in_massart",
@@ -111,6 +113,44 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wStar : Fin 2 → ℝ := ![4 / 5, 2 / 5]\n    let wPerp : Fin 2 → ℝ := ![1, -2]\n    let w0 : Fin 2 → ℝ := wStar + wPerp\n    ¬ Filter.Tendsto (fun t : ℕ => PassThrough.eucNorm (gdIter x y (1 / 5) w0 t - wStar)) Filter.atTop (nhds 0) := by\n  intro x y wStar wPerp w0\n  exact (off_span_init_defeats_min_norm x y (1 / 5) (w₀ := w0) (w_par := wStar) (w_perp := wPerp) (wStar := wStar)\n    rfl witness_2_1_gram_cocoercive.2.1\n    (by rintro _ ⟨i, rfl⟩; fin_cases i; norm_num [x, wPerp, PassThrough.eucDot, Fin.sum_univ_two])\n    (by intro h; have h0 := congrFun h 0; norm_num [wPerp] at h0)\n    witness_2_1_gram_cocoercive.2.1).2.2.2\n",
       "body": "import StatisticalLearningBounds.ImplicitBias\nopen StatisticalLearningBounds.ImplicitBias\nexample :\n    let x : Fin 1 → Fin 2 → ℝ := fun _ => ![2, 1]\n    let y : Fin 1 → ℝ := fun _ => 2\n    let wStar : Fin 2 → ℝ := ![4 / 5, 2 / 5]\n    let wPerp : Fin 2 → ℝ := ![1, -2]\n    let w0 : Fin 2 → ℝ := wStar + wPerp\n    Filter.Tendsto (fun t : ℕ => PassThrough.eucNorm (gdIter x y (1 / 5) w0 t - wStar)) Filter.atTop (nhds 0) := by\n  have h := (off_span_init_defeats_min_norm (fun _ : Fin 1 => (![2, 1] : Fin 2 → ℝ)) (fun _ => (2 : ℝ)) (1 / 5)\n    (w₀ := (![4 / 5, 2 / 5] : Fin 2 → ℝ) + ![1, -2]) (w_par := ![4 / 5, 2 / 5]) (w_perp := ![1, -2]) (wStar := ![4 / 5, 2 / 5])\n    rfl witness_2_1_gram_cocoercive.2.1\n    (by rintro _ ⟨i, rfl⟩; fin_cases i; norm_num [PassThrough.eucDot, Fin.sum_univ_two])\n    (by intro h; have h0 := congrFun h 0; norm_num at h0)\n    witness_2_1_gram_cocoercive.2.1).2.2.2\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "reject_sorry_in_uniform_stability",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.UniformStability",
+      "source_rel": "StatisticalLearningBounds/UniformStability.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bad_us_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_private_in_almost_sure_consistency",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.AlmostSureConsistency",
+      "source_rel": "StatisticalLearningBounds/AlmostSureConsistency.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate def badAscPriv : Nat := 0\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "neg_uniform_stability_memorizer_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.UniformStability\nopen StatisticalLearningBounds.UniformStability StatisticalLearningBounds.VCRademacher\nexample : ¬ IsUniformlyStable (memorizingLearner (m := 1)) (fun h z => zeroOneLoss h z) (1 / 2) :=\n  (memorizing_interpolator_unstable_overfits 1 (by omega)).memorizer_refutes_stability (1 / 2) (by norm_num)\n",
+      "body": "import StatisticalLearningBounds.UniformStability\nopen StatisticalLearningBounds.UniformStability StatisticalLearningBounds.VCRademacher\nexample : IsUniformlyStable (memorizingLearner (m := 1)) (fun h z => zeroOneLoss h z) (1 / 2) := by\n  have h := (memorizing_interpolator_unstable_overfits 1 (by omega)).memorizer_refutes_stability (1 / 2) (by norm_num)\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "neg_almost_sure_infinite_vc_bounded",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.AlmostSureConsistency\nopen StatisticalLearningBounds.AlmostSureConsistency StatisticalLearningBounds.VCRademacher\nexample : ¬ HasVCDimAtMost (Set.univ : Set (ℝ → Bool)) 3 :=\n  infinite_vc_almost_sure_consistency_wall.infinite_vc 3\n",
+      "body": "import StatisticalLearningBounds.AlmostSureConsistency\nopen StatisticalLearningBounds.AlmostSureConsistency StatisticalLearningBounds.VCRademacher\nexample : HasVCDimAtMost (Set.univ : Set (ℝ → Bool)) 3 := by\n  have h := infinite_vc_almost_sure_consistency_wall.infinite_vc 3\n  exact False.elim (h (by assumption))\n"
     }
   ]
 }

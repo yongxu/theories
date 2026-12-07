@@ -5,9 +5,12 @@ import Becoming.FinitePrefixFirewall
 import MetamathematicalMinimalBasis.KernelMinimalIndependence
 import MetamathematicalMinimalBasis.ConstructiveOracleCalibration
 import MetamathematicalMinimalBasis.RelationalExpressibilityLimits
+import MetamathematicalMinimalBasis.DenseRestCalibration
+import MetamathematicalMinimalBasis.ConstructiveSeparationModels
+import MetamathematicalMinimalBasis.UnboundedSettlingAndFilters
 
 /-!
-# Metamathematical Minimal Basis (`MetamathematicalMinimalBasis`, Row `MMB1`)
+# Metamathematical Minimal Basis (`MetamathematicalMinimalBasis`, Rows `MMB1` & `MMB2`)
 
 Stage 4 (`Row MMB1`) root barrel uniting three strictly `0`-axiom (`[]`, including zero
 `propext`, zero `Classical.choice`, zero `Quot.sound`), `Init`-only submodules importing only
@@ -29,6 +32,12 @@ prebuilt `.olean` internal splitters; cycle gluing is proved self-contained in
   and unbounded-horizon reserve viability / non-eternal refutation dichotomies (including on
   monotone non-increasing runs), and proves constructive finite-horizon decidability without any
   oracle (`bounded_horizon_viability_decidable_without_oracle`, `viableUpToBool_spec`).
+- `MetamathematicalMinimalBasis.DenseRestCalibration`: constructively calibrates Item 6's
+  *"whether rest over every world in given amounts is, constructively, the absence of an endless
+  fall"*, proving `everyRunRests_implies_noEndlessFall`, the dense dyadic halving refutation
+  (`dyadic_has_endless_fall`, `dyadic_not_everyRunRests`), constructive `NoEndlessFall` and
+  `nat_not_not_rests` without any oracle, and exact `LPO` equivalences
+  `everyRunRests_bool_iff_lpo` and `everyRunRests_nat_iff_lpo`.
 - `MetamathematicalMinimalBasis.RelationalExpressibilityLimits`: formalizes automorphism-invariance
   non-definability of uncoupled hidden counts `(1, 2)` on `(Bool, twoSiteRel)`
   (`uncoupled_quantity_unreadable_from_relations`), Lawvere/Tarski fixed-syntax diagonal
@@ -37,6 +46,15 @@ prebuilt `.olean` internal splitters; cycle gluing is proved self-contained in
   constructive finite relational fragment characterization with vs. without an asymmetric anchor
   (`symmetric_two_node_cannot_interpret_ordered_pair`,
   `finite_rel_fragment_pairing_and_bounded_comprehension`).
+
+- `MetamathematicalMinimalBasis.ConstructiveSeparationModels`: fixed-domain `Nat` Kripke (`K2Nat`)
+  and topological sheaf (`NInf`, `WedgeNInf`) separations of `WLPO`, `LPO`, `LLPO`, and `MP`,
+  together with continuous-modulus and step-indexed diagonal refutations of `WLPORule`/`WLPOChoice`.
+- `MetamathematicalMinimalBasis.UnboundedSettlingAndFilters`: settling beyond finite state lists
+  (`AtMostChanges` ↔ `LPO`, unbounded `Settles ∨ ¬ Settles` ↔ `LPO2`, `¬ ChangeRecurs → Settles`
+  ↔ `MP2`), arbitrary-condition tail characterization (`nonconstant_tail_exists_iff_freeTailRule`,
+  `dedekind_infinite_tail_gives_wlpoRule`), and `DecidedNonPrincipalUltrafilter C` tails with no
+  least coupling.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 
@@ -69,14 +87,19 @@ open Becoming.FinitePrefixFirewall
 open KernelMinimalIndependence
 open ConstructiveOracleCalibration
 open RelationalExpressibilityLimits
+open DenseRestCalibration
+open ConstructiveSeparationModels
+open UnboundedSettlingAndFilters
 
 /-- **Master Witness Structure (`MetamathematicalBasisMasterWitness`, `Gate 3b`-compliant):**
 Unites the seven-pillar independence theorem, the constructive `LPO`/`WLPO` vs. finite-horizon
-oracle phase boundary, bare-relation automorphism blindness, Lawvere/Tarski open unfolding,
-symmetric 2-node pair non-separability, and anchored finite relational pairing/comprehension. -/
+oracle phase boundary, dense rest-vs-endless-fall calibration, bare-relation automorphism blindness,
+Lawvere/Tarski open unfolding, symmetric 2-node pair non-separability, and anchored finite
+relational pairing/comprehension. -/
 structure MetamathematicalBasisMasterWitness : Prop where
   seven_pillar_independence : StrictSevenPillarIndependence
   oracle_phase_boundary : OraclePhaseBoundaryWitness
+  dense_rest_calibration : DenseRestCalibrationWitness
   uncoupled_quantity_unreadable :
     ∀ (Ψ : (α : Type) → (α → α → Prop) → α → Nat),
       RelIsoRespects Ψ → UncoupledQuantityUnreadableWitness Ψ
@@ -85,10 +108,11 @@ structure MetamathematicalBasisMasterWitness : Prop where
   anchored_fragment_characterization : FiniteRelFragmentCharacterization
 
 /-- **Master Synthesis Theorem (`metamathematical_basis_master_synthesis`, `0` axioms):**
-Joins all three `MetamathematicalMinimalBasis` submodules into a single `0`-axiom witness. -/
+Joins all four `MetamathematicalMinimalBasis` submodules into a single `0`-axiom witness. -/
 theorem metamathematical_basis_master_synthesis : MetamathematicalBasisMasterWitness where
   seven_pillar_independence := kernel_seven_pillars_strictly_independent
   oracle_phase_boundary := oracle_phase_boundary_calibration
+  dense_rest_calibration := dense_rest_calibration_holds
   uncoupled_quantity_unreadable := uncoupled_quantity_unreadable_from_relations
   syntax_open_unfolding := propUnfolding_obstruction
   symmetric_pair_obstruction := symmetric_two_node_cannot_interpret_ordered_pair
@@ -191,5 +215,25 @@ theorem metamathematical_basis_cross_layer_bridge
     (automorphism_invariant_pred_cannot_separate_orbit.{0, 0}
       twoSiteSwap false (fun b => twoSiteHiddenCount b = 1)).orbit_split_refutes_closed_cert
       rfl (fun h => Nat.noConfusion (Nat.succ.inj h)) cert hClosed
+
+set_option genInjectivity false in
+/-- **§12 Logical Calibration Closure Witness (`LogicalCalibrationClosureWitness`, `Gate 3b`-compliant):**
+Unites fixed-domain `Nat` separation models, unbounded `LPO`/`LPO2`/`MP2` settling equivalences,
+arbitrary-`C` `FreeTailRule` / ultrafilter tail characterizations, and `验 ⊭` / `独 ⊭` boundaries. -/
+structure LogicalCalibrationClosureWitness (H : Nat) : Prop where
+  separations : SeparationModelsWitness
+  unbounded_and_tails : UnboundedSettlingAndFiltersWitness
+  settling_model_world_wall : UnboundedSettlingModelWorldWitness H
+  seven_pillar_evaluative_wall :
+    ¬ (∀ d' v', model_all_holds.dynLaw d' v' → model_all_holds.normTarget v')
+
+/-- **Master §12 Logical Calibration Closure Synthesis (`logical_calibration_closure_synthesis`, `0` axioms):**
+Closes the formal commitments of `08-METHOD.md` §12 inside pure `Init` with zero axioms. -/
+theorem logical_calibration_closure_synthesis (H : Nat) :
+    LogicalCalibrationClosureWitness H where
+  separations := constructive_separation_models_synthesis
+  unbounded_and_tails := unbounded_settling_and_filters_synthesis
+  settling_model_world_wall := unbounded_settling_model_world_boundary H
+  seven_pillar_evaluative_wall := pillar7_cannot_entail_normative model_all_holds_p7
 
 end MetamathematicalMinimalBasis

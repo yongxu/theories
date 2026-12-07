@@ -9,7 +9,7 @@
       "standalone_unmapped_yet": 122,
       "witnesses_and_instances": 37
     },
-    "one_importer_leaves": 127,
+    "one_importer_leaves": 126,
     "total_becoming_modules": 610,
     "total_loc": 482668,
     "zero_importer_pure_leaves": 150
@@ -17,15 +17,15 @@
   "extended_domains_summary": {
     "layer_counts": {
       "L0-universal": 1,
-      "L1-L3-constructive": 79,
+      "L1-L3-constructive": 80,
       "L2-continuous": 16,
       "L3-operator": 4,
       "bridges-domain": 38,
       "bridges-legacy": 2
     },
     "mathlib": 103,
-    "non_mathlib": 37,
-    "total": 140
+    "non_mathlib": 38,
+    "total": 141
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
@@ -840,11 +840,11 @@
       "layer": "core_developments",
       "loc": 202,
       "module": "Becoming.Centers",
-      "periphery_importers": 0,
+      "periphery_importers": 1,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean",
       "theorems": 19,
-      "total_importers": 3
+      "total_importers": 4
     },
     {
       "core_importers": 0,
@@ -931,11 +931,11 @@
       "layer": "mother_kernel",
       "loc": 1204,
       "module": "Becoming.ClosedCapture",
-      "periphery_importers": 14,
+      "periphery_importers": 15,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
       "theorems": 74,
-      "total_importers": 23
+      "total_importers": 24
     },
     {
       "core_importers": 2,
@@ -1295,11 +1295,11 @@
       "layer": "mother_kernel",
       "loc": 564,
       "module": "Becoming.CoreHelpers",
-      "periphery_importers": 28,
+      "periphery_importers": 29,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
       "theorems": 60,
-      "total_importers": 63
+      "total_importers": 64
     },
     {
       "core_importers": 1,
@@ -1984,11 +1984,11 @@
       "layer": "mother_kernel",
       "loc": 1551,
       "module": "Becoming.EvaluativeIndependence",
-      "periphery_importers": 86,
+      "periphery_importers": 91,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
       "theorems": 93,
-      "total_importers": 91
+      "total_importers": 96
     },
     {
       "core_importers": 2,
@@ -2244,11 +2244,11 @@
       "layer": "mother_kernel",
       "loc": 105,
       "module": "Becoming.FinitePrefixFirewall",
-      "periphery_importers": 77,
+      "periphery_importers": 82,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "theorems": 6,
-      "total_importers": 81
+      "total_importers": 86
     },
     {
       "core_importers": 0,
@@ -3583,11 +3583,11 @@
       "layer": "mother_kernel",
       "loc": 575,
       "module": "Becoming.Kernel.Enriched",
-      "periphery_importers": 20,
+      "periphery_importers": 21,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
       "theorems": 31,
-      "total_importers": 32
+      "total_importers": 33
     },
     {
       "core_importers": 15,
@@ -3609,11 +3609,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 196,
+      "periphery_importers": 204,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 222
+      "total_importers": 230
     },
     {
       "core_importers": 7,
@@ -3921,11 +3921,11 @@
       "layer": "core_developments",
       "loc": 1072,
       "module": "Becoming.LevelCoupling",
-      "periphery_importers": 0,
+      "periphery_importers": 1,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelCoupling.lean",
       "theorems": 56,
-      "total_importers": 1
+      "total_importers": 2
     },
     {
       "core_importers": 1,
@@ -3947,11 +3947,11 @@
       "layer": "core_developments",
       "loc": 655,
       "module": "Becoming.Lexical",
-      "periphery_importers": 0,
+      "periphery_importers": 1,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lexical.lean",
       "theorems": 45,
-      "total_importers": 5
+      "total_importers": 6
     },
     {
       "core_importers": 2,
@@ -5338,11 +5338,11 @@
       "layer": "mother_kernel",
       "loc": 1351,
       "module": "Becoming.Prelude",
-      "periphery_importers": 15,
+      "periphery_importers": 16,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "theorems": 176,
-      "total_importers": 41
+      "total_importers": 42
     },
     {
       "core_importers": 4,
@@ -7847,11 +7847,11 @@
       "layer": "mother_kernel",
       "loc": 695,
       "module": "Becoming.Viability",
-      "periphery_importers": 76,
+      "periphery_importers": 77,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "theorems": 49,
-      "total_importers": 87
+      "total_importers": 88
     },
     {
       "core_importers": 0,
@@ -7977,11 +7977,11 @@
       "layer": "mother_kernel",
       "loc": 6462,
       "module": "Becoming.Weightings",
-      "periphery_importers": 11,
+      "periphery_importers": 12,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
       "theorems": 387,
-      "total_importers": 19
+      "total_importers": 20
     },
     {
       "core_importers": 5,
@@ -8191,11 +8191,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 196,
+      "periphery_importers": 204,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 222
+      "total_importers": 230
     },
     {
       "core_importers": 5,
@@ -8204,11 +8204,11 @@
       "layer": "mother_kernel",
       "loc": 1551,
       "module": "Becoming.EvaluativeIndependence",
-      "periphery_importers": 86,
+      "periphery_importers": 91,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
       "theorems": 93,
-      "total_importers": 91
+      "total_importers": 96
     },
     {
       "core_importers": 11,
@@ -8217,11 +8217,11 @@
       "layer": "mother_kernel",
       "loc": 695,
       "module": "Becoming.Viability",
-      "periphery_importers": 76,
+      "periphery_importers": 77,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "theorems": 49,
-      "total_importers": 87
+      "total_importers": 88
     },
     {
       "core_importers": 4,
@@ -8230,11 +8230,11 @@
       "layer": "mother_kernel",
       "loc": 105,
       "module": "Becoming.FinitePrefixFirewall",
-      "periphery_importers": 77,
+      "periphery_importers": 82,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "theorems": 6,
-      "total_importers": 81
+      "total_importers": 86
     },
     {
       "core_importers": 35,
@@ -8243,11 +8243,11 @@
       "layer": "mother_kernel",
       "loc": 564,
       "module": "Becoming.CoreHelpers",
-      "periphery_importers": 28,
+      "periphery_importers": 29,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
       "theorems": 60,
-      "total_importers": 63
+      "total_importers": 64
     },
     {
       "core_importers": 15,
@@ -8308,11 +8308,11 @@
       "layer": "mother_kernel",
       "loc": 1351,
       "module": "Becoming.Prelude",
-      "periphery_importers": 15,
+      "periphery_importers": 16,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "theorems": 176,
-      "total_importers": 41
+      "total_importers": 42
     },
     {
       "core_importers": 6,
@@ -8347,11 +8347,11 @@
       "layer": "mother_kernel",
       "loc": 575,
       "module": "Becoming.Kernel.Enriched",
-      "periphery_importers": 20,
+      "periphery_importers": 21,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
       "theorems": 31,
-      "total_importers": 32
+      "total_importers": 33
     },
     {
       "core_importers": 4,
@@ -8393,6 +8393,19 @@
       "total_importers": 24
     },
     {
+      "core_importers": 9,
+      "declarations": 99,
+      "in_becoming_root": true,
+      "layer": "mother_kernel",
+      "loc": 1204,
+      "module": "Becoming.ClosedCapture",
+      "periphery_importers": 15,
+      "record_bindings": 0,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+      "theorems": 74,
+      "total_importers": 24
+    },
+    {
       "core_importers": 20,
       "declarations": 109,
       "in_becoming_root": true,
@@ -8403,19 +8416,6 @@
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "theorems": 83,
-      "total_importers": 23
-    },
-    {
-      "core_importers": 9,
-      "declarations": 99,
-      "in_becoming_root": true,
-      "layer": "mother_kernel",
-      "loc": 1204,
-      "module": "Becoming.ClosedCapture",
-      "periphery_importers": 14,
-      "record_bindings": 0,
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
-      "theorems": 74,
       "total_importers": 23
     },
     {
@@ -8430,6 +8430,19 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "theorems": 253,
       "total_importers": 21
+    },
+    {
+      "core_importers": 8,
+      "declarations": 548,
+      "in_becoming_root": true,
+      "layer": "mother_kernel",
+      "loc": 6462,
+      "module": "Becoming.Weightings",
+      "periphery_importers": 12,
+      "record_bindings": 0,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
+      "theorems": 387,
+      "total_importers": 20
     },
     {
       "core_importers": 5,
@@ -8456,19 +8469,6 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
       "theorems": 33,
       "total_importers": 20
-    },
-    {
-      "core_importers": 8,
-      "declarations": 548,
-      "in_becoming_root": true,
-      "layer": "mother_kernel",
-      "loc": 6462,
-      "module": "Becoming.Weightings",
-      "periphery_importers": 11,
-      "record_bindings": 0,
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
-      "theorems": 387,
-      "total_importers": 19
     },
     {
       "core_importers": 18,

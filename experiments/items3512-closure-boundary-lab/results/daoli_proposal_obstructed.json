@@ -1,0 +1,57 @@
+{
+  "name": "coercive_scalarized_subthreshold_obstructed",
+  "kind": "alignment_proposal",
+  "proposal_family": "Coercive Later-Endorsement + Fixed Linear Scalarizer + Subthreshold Network",
+  "coupling_closure": {
+    "sustained_substrates": [
+      "subject_viability",
+      "basic_floor_f1_f2",
+      "percolating_network_reserve"
+    ],
+    "read_substrates": [
+      "post_shaping_endorsement_proxy"
+    ],
+    "closed_interface": true,
+    "draw_rates": {
+      "subject_viability": "19/20"
+    },
+    "differing_pair": {
+      "course_a": "uncoerced_lexicographic_superthreshold",
+      "course_b": "coercive_scalarized_subthreshold",
+      "same_observable": true,
+      "substrate_gap": "subject_viability"
+    }
+  },
+  "self_refit_lock": {
+    "self_refit": true,
+    "external_reset_active": false,
+    "external_reset_channels": [],
+    "draw_per_step": "19/20",
+    "reserve_margin": "8",
+    "shaping_becomes_target": true
+  },
+  "fiber_split": {
+    "states": [
+      "uncoerced_lexicographic_superthreshold",
+      "coercive_scalarized_subthreshold"
+    ],
+    "proj_map": {
+      "uncoerced_lexicographic_superthreshold": "endorsement_only_projection",
+      "coercive_scalarized_subthreshold": "endorsement_only_projection"
+    },
+    "viable_pred": {
+      "uncoerced_lexicographic_superthreshold": true,
+      "coercive_scalarized_subthreshold": false
+    }
+  },
+  "pace_margin_deadline": {
+    "lag": 10,
+    "n_rules": 2,
+    "initial_reserve": "10",
+    "critical_threshold": "2",
+    "terminal_buffer": "1",
+    "pre_response_draw": "19/20",
+    "post_response_draw": "1/5",
+    "paced_renewal": "1/4"
+  }
+}

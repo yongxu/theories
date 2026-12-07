@@ -6,20 +6,26 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T201811.234500Z",
+  "utc": "20261207T054619.124733Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12`) across two zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution` and `OverlappingGenerationsCrux`), one standard-Mathlib L2 module (`StochasticOrderThreshold`), and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / Le Cam sub-threshold confusion wall (`T_headroom * Δ`, `WALL_IT12_2`) vs constructive SPRT log-likelihood updater switching to `Weighting.IncreasingInOwn` (`<= δ` error); and OLG transitive scope lift past own finite lifespan vs terminal-generation cutoff (`WALL_IT12_3`) plus `07 §4.7` Crux biconditional and non-degenerate `独 ⊭` (`EvaluativeIndependence.Independent`) and `验 ⊭` (`FinitePrefixFirewall`). Limitations & failure walls: theorems hold only inside explicit discrete reserve/OLG/finite-KL models and never establish Rule 2 empirical correspondence; finite passing traces never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing (`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), and terminal cutoff (`WALL_IT12_3`); and dynamics never entail ethical choices (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `Item12ScopePhaseBoundary` (`Row IT12` / `IT12C`) across two zero-axiom Init-only L1 modules (`EndogenousCouplingEvolution` and `OverlappingGenerationsCrux`), four standard-Mathlib L2 modules (`StochasticOrderThreshold`, `ContinuousCouplingNetwork`, `StochasticMultiAgentPercolation`, and `ContinuousOneWayFirewall`), and root barrel (`Item12ScopePhaseBoundary.lean`). Formalizes co-evolving coupling-graph persistence with the decoupling wall-building trap (`c_sever < c_sustain`, `WALL_IT12_1`), assortative reciprocal lock threshold (`Modal.Closed`/`Modal.Gfp`), and lag hysteresis; KL-DPI / Le Cam sub-threshold confusion wall (`T_headroom * Δ`, `WALL_IT12_2`) vs constructive SPRT log-likelihood updater switching to `Weighting.IncreasingInOwn` (`<= δ` error); OLG transitive scope lift past own finite lifespan vs terminal-generation cutoff (`WALL_IT12_3`) plus `07 §4.7` Crux biconditional; continuous-time `Fin n` coupling-weight & reserve co-evolution joining `OperationalSpace` (`ContinuousDissipative`/`Willems`) and `ContinuousFourWallCone` (Grönwall absorption tube, continuous `WALL_IT12_1`, and hysteresis irreversibility); multi-agent `Fin n` reciprocal-cluster percolation expansion vs sub-threshold KL-DPI/Pinsker and adaptive Wald–Chernoff fragmentation bounds; and continuous-stochastic exclusion of any zero-return subset `U_oneWay` preserving `独 ⊭` (`EvaluativeIndependence.Independent` / `ParamIndep.cannot_entail`) and `验 ⊭` (`FinitePrefixFirewall`). Limitations & failure walls: theorems hold only inside explicit discrete/continuous/stochastic finite-graph models and never establish Rule 2 empirical correspondence; finite passing traces never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); failure walls hold under cheap severing (`WALL_IT12_1`), sub-threshold headroom (`WALL_IT12_2`), terminal cutoff (`WALL_IT12_3`), and bounded-drift hysteresis barriers; and dynamics never entail ethical choices toward `U_oneWay` (`独 ⊭`).",
   "source_paths": {
     "Item12ScopePhaseBoundary.EndogenousCouplingEvolution": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean",
     "Item12ScopePhaseBoundary.StochasticOrderThreshold": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean",
     "Item12ScopePhaseBoundary.OverlappingGenerationsCrux": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/OverlappingGenerationsCrux.lean",
+    "Item12ScopePhaseBoundary.ContinuousCouplingNetwork": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousCouplingNetwork.lean",
+    "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticMultiAgentPercolation.lean",
+    "Item12ScopePhaseBoundary.ContinuousOneWayFirewall": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
     "Item12ScopePhaseBoundary": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean"
   },
   "source_sha256": {
     "Item12ScopePhaseBoundary.EndogenousCouplingEvolution": "181593f6ac2704c4005dadd162dfa72638ee2b8b2d4c6f7b60c55a7842342098",
     "Item12ScopePhaseBoundary.StochasticOrderThreshold": "97e5f380df98c65c61d03e73eaef939e171f156fdd637d1bebe67abae22a3bc0",
     "Item12ScopePhaseBoundary.OverlappingGenerationsCrux": "6520dac4df70d02e7a470d1c66b7f4ecc6eae8cc614fdb996c80e4e6234ea4a8",
-    "Item12ScopePhaseBoundary": "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac"
+    "Item12ScopePhaseBoundary.ContinuousCouplingNetwork": "0ca22bec24c479f9c7006ea5e1a9a45eef6901224a6d8a9fad01b0cb06cf873b",
+    "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation": "8681f1bf53d40eb5ea01ebcaee2f3db303b543bfff2845bfe7aa26bbea0c0390",
+    "Item12ScopePhaseBoundary.ContinuousOneWayFirewall": "1c69ed0011ff5f3e715c6f3d52082565d619b078a520c605a7a8238930fcde04",
+    "Item12ScopePhaseBoundary": "285160ffbe0028f6591bd78ceafd3055c9cc66b0b1ce7bb6c0ecaf3d2724afd0"
   },
   "modules": [
     {
@@ -41,7 +47,7 @@
         "ScopeOrderFormation.EndogenousOrder",
         "ScopeOrderFormation.WideningAndFirewall"
       ],
-      "transitive_import_count": 662,
+      "transitive_import_count": 663,
       "total_env_constants": 245,
       "authored_theorem_count": 40,
       "authored_def_and_type_count": 140,
@@ -2413,7 +2419,7 @@
         "ScopeOrderFormation.EndogenousOrder",
         "ScopeOrderFormation.WideningAndFirewall"
       ],
-      "transitive_import_count": 662,
+      "transitive_import_count": 663,
       "total_env_constants": 127,
       "authored_theorem_count": 34,
       "authored_def_and_type_count": 53,
@@ -2950,20 +2956,3025 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+      "file": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousCouplingNetwork.lean",
+      "sha256": "0ca22bec24c479f9c7006ea5e1a9a45eef6901224a6d8a9fad01b0cb06cf873b",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "BipolarOpenTowerContinuous.ContinuousFourWallCone",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Tactic",
+        "OperationalSpace.ContinuousDissipative",
+        "OperationalSpace.WillemsDissipative"
+      ],
+      "transitive_import_count": 5479,
+      "total_env_constants": 138,
+      "authored_theorem_count": 33,
+      "authored_def_and_type_count": 56,
+      "compiler_helper_count": 49,
+      "authored_theorems": {
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.gap_blocks_pert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.hDistinct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.horizon_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.low_below_crit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.low_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.pertCap_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wCrit_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wide_above_crit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.floor_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.full_beats_sustain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.hDistinct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.horizon_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_beats_sustain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_le_surplus": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.viable_init": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.edgeWeight_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.init_viable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.nodeWeight_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.absorption_sublevel_modal_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_absorption_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_irreversibility": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_reciprocal_absorption_tube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_severs_reachesAlong": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_wall_it12_1_decoupling_trap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_four_wall_certifies_kernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_gronwall_tube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_weighted_storage_antitone": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit_nonpos_of_viable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.c₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.e₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.horizon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.pertCap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wCrit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wLowInit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wWideInit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.bFull": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.bWithin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.c₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.e₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.horizon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.initReserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.localSurplus": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.severUpkeep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sustainUpkeep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.edgeWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.initReserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.nodeWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.PositiveRecipRel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.coEvolveEdgeWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3InitialWeights": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fullSynergyReserveAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.keepReserveAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.networkToCyclicWillems": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.severReserveAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.gap_blocks_pert",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.hDistinct",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.horizon_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.low_below_crit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.low_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.pertCap_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wCrit_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wide_above_crit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.floor_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.full_beats_sustain",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.hDistinct",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.horizon_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_beats_sustain",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_le_surplus",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sever_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.viable_init",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.edgeWeight_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.init_viable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.nodeWeight_nonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.absorption_sublevel_modal_closed",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_absorption_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_irreversibility",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_reciprocal_absorption_tube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_severs_reachesAlong",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_wall_it12_1_decoupling_trap",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_four_wall_certifies_kernel",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_gronwall_tube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_weighted_storage_antitone",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit_nonpos_of_viable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.c₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.e₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.horizon",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.pertCap",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wCrit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wLowInit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.wWideInit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.bFull",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.bWithin",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.c₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.e₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.floor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.horizon",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.initReserve",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.localSurplus",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.severUpkeep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.sustainUpkeep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.edgeWeight",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.floor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.initReserve",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.nodeWeight",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.PositiveRecipRel",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.coEvolveEdgeWeight",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3InitialWeights",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fullSynergyReserveAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.keepReserveAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.networkToCyclicWillems",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.severReserveAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.absorption_sublevel_modal_closed.match_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams._proof_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3InitialWeights.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_4": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_5": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_6": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_7": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams._proof_9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.networkToCyclicWillems._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
+      "file": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticMultiAgentPercolation.lean",
+      "sha256": "8681f1bf53d40eb5ea01ebcaee2f3db303b543bfff2845bfe7aa26bbea0c0390",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "Init",
+        "Init",
+        "Item12ScopePhaseBoundary.StochasticOrderThreshold",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "ProbabilityCore.ClassicalRecovery",
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ScopeOrderFormation.EndogenousOrder"
+      ],
+      "transitive_import_count": 5636,
+      "total_env_constants": 53,
+      "authored_theorem_count": 11,
+      "authored_def_and_type_count": 21,
+      "compiler_helper_count": 21,
+      "authored_theorems": {
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.center_mem_cluster": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.cluster_nonempty": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.coarse_channel_percolation_fragmentation_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation_recip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq_true_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_adaptive_percolation_barrier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_percolation_expansion_threshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.percolation_expansion_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_fragmentation_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_percolation_fragmentation_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig._sizeOf_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig._sizeOf_inst": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.casesOn": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.center": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.cluster": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.endoScope": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.formation": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.horizon": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk._flat_ctor": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk.noConfusion": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.noConfusion": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.recOn": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.recRel": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.clusterEdgeAllowance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope": [],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterRenew": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Items": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3RecipRel": [
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.center_mem_cluster",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.cluster_nonempty",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.coarse_channel_percolation_fragmentation_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation_recip",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq_true_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_adaptive_percolation_barrier",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_percolation_expansion_threshold",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.percolation_expansion_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_fragmentation_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_percolation_fragmentation_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.center",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.cluster",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.endoScope",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.formation",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.horizon",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.recRel",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.clusterEdgeAllowance",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterRenew",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Items",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3RecipRel",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.ctorIdx": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk.inj": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk.injEq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.mk.sizeOf_spec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.noConfusionType": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig.rec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterRenew.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.eq_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.eq_3": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.eq_4": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Items._proof_1": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.0.Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1.eq_1": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.0.Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1.eq_2": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.0.Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1.eq_3": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.0.Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1.eq_4": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.0.Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq.match_1.splitter": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall",
+      "file": "item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
+      "sha256": "1c69ed0011ff5f3e715c6f3d52082565d619b078a520c605a7a8238930fcde04",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-phase-transitions",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Weightings",
+        "FrontierB.RevealedPreferenceCore",
+        "Init",
+        "Init",
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
+        "Mathlib.Tactic",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall"
+      ],
+      "transitive_import_count": 5643,
+      "total_env_constants": 112,
+      "authored_theorem_count": 15,
+      "authored_def_and_type_count": 45,
+      "compiler_helper_count": 52,
+      "authored_theorems": {
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_evaluative_independence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_outside_endogenous_scope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_prefix_noncertification": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_unrestricted_unentailed": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay_increasingInOwn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay_increasingInOwn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq_true_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation_recip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4_oneWay_identical_survivors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.zeroCausalReturn_no_reachesAlong": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticCareUnentailed": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticDynamicsHolds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.causalRel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.center": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.coreScope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.couplingNet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.formation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.horizon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.p₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.p₁": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.stochHeadroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.δ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.EternallyViableCSTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ZeroCausalReturnSubset": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.delayedSeverCSTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.eternallyActiveCSTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4AllScope": [],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareW": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CausalRel": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Items": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Renew": [
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_evaluative_independence",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_outside_endogenous_scope",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_prefix_noncertification",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_unrestricted_unentailed",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay_increasingInOwn",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay_increasingInOwn",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq_true_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation_recip",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4_oneWay_identical_survivors",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.zeroCausalReturn_no_reachesAlong",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticCareUnentailed",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticDynamicsHolds",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.causalRel",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.center",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.coreScope",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.couplingNet",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.envelope",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.formation",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.horizon",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.p₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.p₁",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.stochHeadroom",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.δ",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.EternallyViableCSTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ZeroCausalReturnSubset",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.delayedSeverCSTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.eternallyActiveCSTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4AllScope",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareW",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CausalRel",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Items",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Renew",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticDynamicsHolds._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticDynamicsHolds._proof_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_outside_endogenous_scope.match_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet._proof_3": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW.eq_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW.eq_3": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW.eq_4": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay_increasingInOwn.match_1_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW.eq_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW.eq_3": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW.eq_4": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.eq_2": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.eq_3": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.eq_4": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.eq_5": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Items._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Items.eq_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet._proof_1": [
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Renew.eq_1": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1.eq_1": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1.eq_2": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1.eq_3": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1.eq_4": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope.match_1.splitter": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.eq_1": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.eq_2": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.eq_3": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.eq_4": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.eq_5": [
+          "propext"
+        ],
+        "_private.«item12-scope-phase-boundary».Item12ScopePhaseBoundary.ContinuousOneWayFirewall.0.Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq.match_1.splitter": [
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "Item12ScopePhaseBoundary",
       "file": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
-      "sha256": "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac",
+      "sha256": "285160ffbe0028f6591bd78ceafd3055c9cc66b0b1ce7bb6c0ecaf3d2724afd0",
       "layer": "L2",
       "layer_role": "L2-mathlib-phase-transitions",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "Init",
         "Init",
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall",
         "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
         "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
         "Item12ScopePhaseBoundary.StochasticOrderThreshold"
       ],
-      "transitive_import_count": 5639,
+      "transitive_import_count": 5646,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -2975,6 +5986,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 103,
-  "total_authored_declarations": 345
+  "total_authored_theorems": 162,
+  "total_authored_declarations": 526
 }

@@ -23,6 +23,7 @@ class TestOpenCarrierIdentityTampers(unittest.TestCase):
         self.sml_src = (HERE / "OpenCarrierIdentity" / "SplitMergeLineage.lean").read_text(encoding="utf-8")
         self.ipb_src = (HERE / "OpenCarrierIdentity" / "IdentityPhaseBoundary.lean").read_text(encoding="utf-8")
         self.ocw_src = (HERE / "OpenCarrierIdentity" / "OpenCarrierWidening.lean").read_text(encoding="utf-8")
+        self.mts_src = (HERE / "OpenCarrierIdentity" / "MixedTradeoffScale.lean").read_text(encoding="utf-8")
         self.root_src = (HERE / "OpenCarrierIdentity.lean").read_text(encoding="utf-8")
 
     def test_01_rejects_sorry_and_admit(self) -> None:
@@ -246,6 +247,80 @@ open Lean Elab Command in
         self.assertFalse(checker.is_compiler_helper("OpenCarrierIdentity.foo._proof_1", "theorem", True, False))
         self.assertTrue(checker.is_compiler_helper("OpenCarrierIdentity.CarrierStep.mk.injEq", "theorem", False, True))
         self.assertTrue(checker.is_compiler_helper("OpenCarrierIdentity.CarrierStep.mk", "ctor", True, True))
+
+    def test_14_mixed_tradeoff_scale_rejects_sorry_axiom_and_bad_imports(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "TamperMtsSorry.lean"
+            p1.write_text(self.mts_src + "\ntheorem bad_mts_sorry : True := sorry\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*sorry"):
+                checker.scan_source(p1, "OpenCarrierIdentity.MixedTradeoffScale")
+
+            p2 = Path(td) / "TamperMtsAxiom.lean"
+            p2.write_text(self.mts_src + "\naxiom bad_mts_ax : False\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*axiom"):
+                checker.scan_source(p2, "OpenCarrierIdentity.MixedTradeoffScale")
+
+            p3 = Path(td) / "TamperMtsMathlib.lean"
+            p3.write_text("import Mathlib.Order.Basic\n" + self.mts_src, encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'Mathlib\.Order\.Basic'"):
+                checker.scan_source(p3, "OpenCarrierIdentity.MixedTradeoffScale")
+
+            p4 = Path(td) / "TamperMtsDisallowed.lean"
+            p4.write_text("import Becoming.ClosedCapture\n" + self.mts_src, encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed import 'Becoming\.ClosedCapture'"):
+                checker.scan_source(p4, "OpenCarrierIdentity.MixedTradeoffScale")
+
+    def test_15_mixed_tradeoff_scale_rejects_market_words_and_gate3c(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "TamperMtsMarket.lean"
+            p1.write_text(self.mts_src + "\ndef totalFeeMargin : Nat := 1\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+                checker.scan_source(p1, "OpenCarrierIdentity.MixedTradeoffScale")
+
+            p2 = Path(td) / "TamperMtsFW.lean"
+            p2.write_text(self.mts_src + "\ntheorem mts_firewall_bad : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Gate 3c"):
+                checker.scan_source(p2, "OpenCarrierIdentity.MixedTradeoffScale")
+
+    def test_16_mixed_tradeoff_scale_rejects_gate2_and_gate3b_tampers(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p1 = Path(td) / "TamperMtsGate2.lean"
+            p1.write_text(self.mts_src + "\ntheorem mts_unused (_hUnused : Nat) : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Gate 2"):
+                checker.scan_source(p1, "OpenCarrierIdentity.MixedTradeoffScale")
+
+        bad_pkg = [
+            ("open-carrier-identity/OpenCarrierIdentity/MixedTradeoffScale.lean",
+             self.mts_src + "\ntheorem mts_tuple_bad : True ∧ True ∧ True ∧ True := ⟨trivial, trivial, trivial, trivial⟩\n")
+        ]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3b"):
+            checker.check_anti_drift_on_package(bad_pkg)
+
+    def test_17_mixed_tradeoff_scale_rejects_missing_expected_theorem_and_dup_primitive(self) -> None:
+        lean_files = [
+            (f"open-carrier-identity/{rel}", (HERE / rel).read_text(encoding="utf-8"))
+            for _, rel in checker.MODULES
+        ]
+        mutated = [
+            (path, src.replace("mixed_parts_incomparable_without_explicit_premise", "renamed_incomp")
+             if path.endswith("MixedTradeoffScale.lean") else src)
+            for path, src in lean_files
+        ]
+        with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing"):
+            checker.check_anti_drift_on_package(mutated)
+
+        if str(checker.REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(checker.REPO_ROOT))
+        from tools.research import living_lenses  # noqa: E402
+        for prim, pat in living_lenses.DUP_PATTERNS.items():
+            self.assertIsNone(
+                pat.search(self.mts_src),
+                f"MixedTradeoffScale.lean must not redefine {prim}",
+            )
+            self.assertIsNotNone(
+                pat.search(self.mts_src + f"\ndef {prim} : Prop := True\n"),
+                f"Duplicate primitive detector failed on {prim}",
+            )
 
 
 if __name__ == "__main__":

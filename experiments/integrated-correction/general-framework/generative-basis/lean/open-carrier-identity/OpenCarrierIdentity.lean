@@ -3,17 +3,19 @@ import Becoming.FinitePrefixFirewall
 import OpenCarrierIdentity.SplitMergeLineage
 import OpenCarrierIdentity.IdentityPhaseBoundary
 import OpenCarrierIdentity.OpenCarrierWidening
+import OpenCarrierIdentity.MixedTradeoffScale
 
 /-!
-# OpenCarrierIdentity — Carrier-Independent Split-Merge Lineage, Identity Dissolution, & Relational Widening (`Row OCB1`)
+# OpenCarrierIdentity — Carrier-Independent Split-Merge Lineage, Identity Dissolution, Relational Widening, & Mixed-Part Tradeoff Scale (`Row OCB1` + `Row OCB2`)
 
 Strictly `0`-axiom (`[]`), `100%` pure `Init`-only `L1` root barrel (`0` `propext`, `0`
 `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings; zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites three `0`-axiom `Init`-only submodules closing the open formal parts of `08-METHOD.md`
-Items 5 (*what widening compares across mixed parts and renewal capacity*) and 8 (*continuations
-and identity when carriers change, split, or merge*):
+Unites four `0`-axiom `Init`-only submodules closing the open formal parts of `08-METHOD.md`
+Items 5 (*what widening compares across mixed parts, explicit tradeoff premises without hiding in
+inclusion, renewal capacity, and relational richness*) and 8 (*continuations and identity when
+carriers change, split, or merge*):
 1. **`OpenCarrierIdentity.SplitMergeLineage`:**
    - Arbitrary type-changing step transitions `CarrierStep C₁ C₂` via bare relational spans
      `link : C₁ → C₂ → Prop` (no fixed ambient carrier type, no forced bijection).
@@ -43,6 +45,18 @@ and identity when carriers change, split, or merge*):
      `faithfulCapacityEmbedding_mono`, `ProfileIso.invariants_eq`).
    - Sharp **Mixed-Turnover Incomparability Wall**
      (`heterogeneous_turnover_separates_widening_from_subset_inclusion`).
+
+4. **`OpenCarrierIdentity.MixedTradeoffScale` (`Row OCB2`):**
+   - 3-axis explicit non-scalar partial order (`ThreeAxisLe`, `ThreeAxisStrict`) combining `J1`
+     basic-floor priority (`Becoming.Lexical`), carrier-independent renewal capacity
+     (`OpenCarrierWidening`), and structural relational richness (`relClasses`, `ctxSurvives`).
+   - Sharp mixed-part incomparability zone (`mixed_parts_incomparable_without_explicit_premise`)
+     and anti-scalarity wall via `Becoming.Kernel.Enriched.total_refutes_crossed_relations`
+     (`anti_scalarity_wall_holds`).
+   - Constructive iff characterization under explicit declared tradeoff premises
+     (`every_positive_tradeoff_strict_iff_pareto`, `declared_premise_compares_iff`) strictly
+     separated from subset inclusion (`tradeoffBetter_separated_from_subset_inclusion`), plus
+     `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`EvaluativeIndependence` / `ParamIndep`) walls.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 
@@ -352,5 +366,18 @@ theorem open_carrier_identity_master_synthesis : OpenCarrierMasterWitness where
   evaluativeBoundary :=
     open_carrier_evaluative_param_indep_boundary (fun b : Bool => b = true)
       (fun h => Bool.noConfusion h)
+
+set_option genInjectivity false in
+/-- Combined `OCB1 + OCB2` master witness welding `OpenCarrierMasterWitness` with
+`MixedTradeoffMasterWitness` (`Row OCB2`). -/
+structure OpenCarrierTradeoffMasterWitness : Prop where
+  ocb1Master : OpenCarrierMasterWitness
+  ocb2MixedTradeoff : MixedTradeoffMasterWitness
+
+/-- **Combined `OCB1 + OCB2` Synthesis Bridge (`open_carrier_tradeoff_master_synthesis`, `0` axioms):**
+Unites `OpenCarrierIdentity` (`Row OCB1`) with `OpenCarrierIdentity.MixedTradeoffScale` (`Row OCB2`). -/
+theorem open_carrier_tradeoff_master_synthesis : OpenCarrierTradeoffMasterWitness where
+  ocb1Master := open_carrier_identity_master_synthesis
+  ocb2MixedTradeoff := mixed_tradeoff_scale_master_holds
 
 end OpenCarrierIdentity

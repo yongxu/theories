@@ -148,12 +148,12 @@
         "Becoming.Representation.RandomEnd.weight",
         "Becoming.Representation.expected_balance"
       ],
-      "sha256": "c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955"
+      "sha256": "5169f8d2749de3189b9ff3b3e37515935ce169ec26f754a1f7c9c50d0c41704d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "a590c24e4a6cff51be2d6f18131df60e18c9314df0ad68a901601fdcf2da94bd"
+      "sha256": "fb27bdaa4c0a3d277e5771f9bc24a82d532b15ff1f0d136c761da2b57a14302a"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",

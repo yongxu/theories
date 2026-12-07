@@ -328,25 +328,25 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-irreducible-verification.json",
       "role": "receipt",
-      "sha256": "95ef4a3708499aaa0abdf07916900d616c60e0b49e52bee2f6f2ba5b6e82aea8",
+      "sha256": "f13c24f56542f513c7597c61564c3dde7e4b7bf6d485d081dc92739abf8c54f0",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
       "role": "receipt",
-      "sha256": "f380ab158211f0f55eb91848ed5b1d9c129cbe60c8a276db4152c8f434b9393a",
+      "sha256": "4161a5f33b149c00abbfcf58edaf587a08d598f9771e8f27a0b18e3b0c8bcc03",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "f702f573e5ac1a3e3638ad0fc5d5da07382b4dcc169628bba541f0d07af4bec8",
+      "sha256": "73a712f7a1823aba9cae3cc2bab739810f45d3d6675f77132b8c2f80c50e2f40",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "ed56e9a416bf651b9305b6d00c522d09813fe8c409906d6c4941cef90eff94db",
+      "sha256": "aff09ffdbd8e07481b3a276952ad6439a632c355053a61226a12e5b30a6a0955",
       "declarations": []
     }
   ],

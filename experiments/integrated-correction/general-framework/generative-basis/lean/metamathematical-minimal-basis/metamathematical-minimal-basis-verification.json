@@ -2,24 +2,30 @@
   "schema_version": 3,
   "package": "MetamathematicalMinimalBasis",
   "bridge_module": "MetamathematicalMinimalBasis",
-  "row": "MMB1",
+  "row": "MMB1+MMB2",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T224415.171129Z",
+  "utc": "20261207T063816.970484Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Row MMB1` (`MetamathematicalMinimalBasis`) across three strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `RelationalExpressibilityLimits`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel` (`model_all_holds` + `model_missing_P1`..`model_missing_P7`), exact constructive `LPO`/`WLPO` reverse-mathematics calibrations for unbounded viability and refutation dichotomies alongside oracle-free finite-horizon decidability (`bounded_horizon_viability_decidable_without_oracle`), automorphism-invariance blindness on uncoupled hidden counts `(1, 2)` (`uncoupled_quantity_unreadable_from_relations`), Lawvere/Tarski fixed-syntax diagonal undefinability joined to `Diagonal.Unfolds`, and finite anchored vs. symmetric relational fragment characterization (`finite_rel_fragment_pairing_and_bounded_comprehension`, `symmetric_two_node_cannot_interpret_ordered_pair`), united in `MetamathematicalBasisMasterWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`WLPO` oracles, independence is relative to `KernelPillarModel` rather than absolute minimality, and pure dynamical laws never entail normative selections (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
   "source_paths": {
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/KernelMinimalIndependence.lean",
     "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean",
     "MetamathematicalMinimalBasis.RelationalExpressibilityLimits": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean",
+    "MetamathematicalMinimalBasis.DenseRestCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+    "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
+    "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
     "MetamathematicalMinimalBasis": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean"
   },
   "source_sha256": {
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "248c1ab1dd7639c5b26b309074229b248844ec4a9f666e30fb73e4632eb62022",
     "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751",
     "MetamathematicalMinimalBasis.RelationalExpressibilityLimits": "bead3dd6d52b5ab390abf2e5dcf3e9119e2356f4d036a123825d42710d38163d",
-    "MetamathematicalMinimalBasis": "421a5c08d326777dc0fc0fcd4080b2300121bc4c4efee57be4b92fcc8fa09eb2"
+    "MetamathematicalMinimalBasis.DenseRestCalibration": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
+    "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
+    "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
+    "MetamathematicalMinimalBasis": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6"
   },
   "modules": [
     {
@@ -3514,9 +3520,2306 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "MetamathematicalMinimalBasis.DenseRestCalibration",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+      "sha256": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
+      ],
+      "transitive_import_count": 591,
+      "total_env_constants": 113,
+      "authored_theorem_count": 37,
+      "authored_def_and_type_count": 33,
+      "compiler_helper_count": 43,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_no_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_rest_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_refutes_rest": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_no_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_not_not_rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_rest_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_bool": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_nat": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.step": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.irrefl": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.trans": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.noConfusion": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.val": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.Rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolLt": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_no_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_rest_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_refutes_rest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_no_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_not_not_rests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_rest_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_bool",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.Rests",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
+      "sha256": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
+      ],
+      "transitive_import_count": 591,
+      "total_env_constants": 294,
+      "authored_theorem_count": 67,
+      "authored_def_and_type_count": 117,
+      "compiler_helper_count": 110,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.eval_tail": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.fin_wlpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_lpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_mp": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_mpNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.vanishesPast": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.eval_mono": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mono": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_lpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_mp": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_mpNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.witness_wlpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.k2nat_fin_sep": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_lpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_wlpo_llpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_wlpo_rule": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.ninf_witness_sep": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.no_cont_llpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.no_cont_wlpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.wedge_no_wlpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.constructive_separation_models_synthesis": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq_eval_none": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq_eval_self": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagonal_code_refutes_self_decider": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq_eval_even": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq_eval_odd": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt_lt_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt_self": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_singletonNInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_univNInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool_true_iff": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2Reach_refl": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2Reach_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_all_false_of_true_all_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_finSeq_separates_wlpo_from_lpo_and_mp": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_all_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_not_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_lpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_mp": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_mpNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_wlpo_of_metaEM": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero_eval_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero_eval_true_zero": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lpo_iff_wlpo_and_mp": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lpo_implies_llpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.mp_iff_mpNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_all_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_not_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_not_forces_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafMP": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafMPNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_unrestricted_sheafWLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_witness_family_separates_unconditionally": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.no_continuous_llpo_selector": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.no_continuous_wlpo_decider": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_all_false_of_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_all_false_of_not_not_exists_true": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_not_exists_true_of_not_all_false": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.tailTrueFrom_eval_self": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wedge_not_sheafWLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wlpoRule_iff_wlpo_and_choice": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wlpo_implies_llpo": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.AtMostOneTrue": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.cutoff": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.eval": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.finVals": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.limitVal": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesExistsTrue": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesNotAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesNotNotExistsTrue": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.HasModulusAt": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsContinuousAtAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsOpenNInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsOpenWedge": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.cutoff": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.seq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesExistsTrue": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesNotAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesNotNotExistsTrue": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2LPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2MP": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2MPNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.at0": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.at1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.eval": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2WLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.LLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.MP": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.MPNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.constSeq.elim": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.constSeq.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.ctorElim": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.ctorElimType": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.diag.elim": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.tailTrueFrom.elim": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.tailTrueFrom.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.toSeq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafMP": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafMPNotNot": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafWLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.casesOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.noConfusion": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.recOn": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.step": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WLPOChoice": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WLPORule": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeForcesAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeForcesNotAllFalse": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeNInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeSheafWLPO": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_singletonWedge": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._f": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._sunfold": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool_true_iff._f": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel._f": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl._f": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ._f": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.univNInf": [],
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wedgeRightDiag": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.eval_tail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.fin_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.late_not_mpNotNot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.vanishesPast",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.eval_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.not_mpNotNot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.witness_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.k2nat_fin_sep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_wlpo_llpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.lattice_wlpo_rule",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.ninf_witness_sep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.no_cont_llpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.no_cont_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.wedge_no_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.constructive_separation_models_synthesis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq_eval_none",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq_eval_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagonal_code_refutes_self_decider",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq_eval_even",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq_eval_odd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt_lt_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_singletonNInf",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_univNInf",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2Reach_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2Reach_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_all_false_of_true_all_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_finSeq_separates_wlpo_from_lpo_and_mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_all_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_lateHitZero_not_not_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_not_mpNotNot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2nat_wlpo_of_metaEM",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero_eval_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero_eval_true_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lpo_iff_wlpo_and_mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lpo_implies_llpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.mp_iff_mpNotNot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_all_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_not_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_not_forces_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafLPO",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafMP",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_sheafMPNotNot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_not_unrestricted_sheafWLPO",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_witness_family_separates_unconditionally",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.no_continuous_llpo_selector",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.no_continuous_wlpo_decider",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_all_false_of_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_all_false_of_not_not_exists_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.not_not_exists_true_of_not_all_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.tailTrueFrom_eval_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wedge_not_sheafWLPO",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wlpoRule_iff_wlpo_and_choice",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wlpo_implies_llpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.AtMostOneTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.cutoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.eval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.finVals",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.limitVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesExistsTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesNotAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ForcesNotNotExistsTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.HasModulusAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsContinuousAtAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsOpenNInf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.IsOpenWedge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.cutoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeq.seq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesExistsTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesNotAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2ForcesNotNotExistsTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2LPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2MP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2MPNotNot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Reach.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.at0",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.at1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.eval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2Val.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2WLPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.LLPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.MP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.MPNotNot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeparation.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.constSeq.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.constSeq.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.diag.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.tailTrueFrom.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.tailTrueFrom.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.NInfWitnessSeq.toSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafLPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafMP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafMPNotNot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.SheafWLPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable.step",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WLPOChoice",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WLPORule",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeForcesAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeForcesNotAllFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeNInf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.WedgeSheafWLPO",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.diagSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.evenDiagSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.isOpen_singletonWedge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.univNInf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wedgeRightDiag",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
+      "sha256": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
+      ],
+      "transitive_import_count": 594,
+      "total_env_constants": 208,
+      "authored_theorem_count": 53,
+      "authored_def_and_type_count": 62,
+      "compiler_helper_count": 93,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.bot_nonmem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.complement_mem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.inter_mem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mono_mem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.non_principal": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.top_mem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.false_eq": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.invariant_single": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.true_eq": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.arbitrary_tail_iff_free_rule": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.bounded_settles_iff_lpo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.lpo2_to_lpo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.not_recurs_iff_mp2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.unbounded_iff_lpo2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.closed_classifier_refuted": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.prefix_split": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.acyclic_nat_counter_recurs": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_all_false": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_mono": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_true_iff_exists": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_settles_of_lpo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_shift": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_zero_settles": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.boolEqMask_true_iff": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.bool_not_invol": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.bounded_change_arbitrary_settles_iff_lpo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_cofinite": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_iff_cofinite_invariant": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.decidedUltrafilter_tail_no_least_coupling": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.dedekind_infinite_tail_gives_wlpoRule": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.finite_covered_no_nonconstant_tail": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.le_natMax_left": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.le_natMax_right": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.lpo2_implies_lpo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.nonconstant_tail_exists_iff_freeTailRule": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun_at_most_one_change": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun_settles_gives_lpo_branch": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt_other": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt_self": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.settles_not_changeRecurs": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_lt_two": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_step_eq_iff": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_step_ne_iff": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ultrafilterTailFn_changedByNoSingle": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_not_recurs_to_settles_iff_mp2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_and_filters_synthesis": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_dichotomy_iff_lpo2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_evaluative_boundary": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_model_world_boundary": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.AgreeOutsideList": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.AtMostChanges": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ChangeRecurs": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ChangedByNoSingle": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.casesOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.inFilter": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.noConfusion": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.recOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.casesOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.decideTail": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.noConfusion": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.recOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.LPO2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.MP2": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.Settles": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.StateRun": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.TailReadsThrough": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.recOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.recOn": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._sunfold": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_all_false._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_true_iff_exists._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_settles_of_lpo._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.boolEqMask": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_cofinite._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.decidedUltrafilter_gives_freeTailRule": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natMax": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._sunfold": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._sunfold": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_lt_two._f": [],
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ultrafilterTailFn": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.bot_nonmem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.complement_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.inter_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mono_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.non_principal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.top_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.false_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.invariant_single",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.true_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.arbitrary_tail_iff_free_rule",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.bounded_settles_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.lpo2_to_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.not_recurs_iff_mp2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.unbounded_iff_lpo2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.closed_classifier_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.prefix_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.acyclic_nat_counter_recurs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_all_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_true_iff_exists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_settles_of_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_zero_settles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.boolEqMask_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.bool_not_invol",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.bounded_change_arbitrary_settles_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_cofinite",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_iff_cofinite_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.decidedUltrafilter_tail_no_least_coupling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.dedekind_infinite_tail_gives_wlpoRule",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.finite_covered_no_nonconstant_tail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.le_natMax_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.le_natMax_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.lpo2_implies_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.nonconstant_tail_exists_iff_freeTailRule",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun_at_most_one_change",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun_settles_gives_lpo_branch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt_other",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.settles_not_changeRecurs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_lt_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_step_eq_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_step_ne_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ultrafilterTailFn_changedByNoSingle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_not_recurs_to_settles_iff_mp2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_and_filters_synthesis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_dichotomy_iff_lpo2",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_evaluative_boundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.unbounded_settling_model_world_boundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.AgreeOutsideList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.AtMostChanges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ChangeRecurs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ChangedByNoSingle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.inFilter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.decideTail",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.FreeTailRule.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.LPO2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.MP2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.Settles",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.StateRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.TailReadsThrough",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingAndFiltersWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.UnboundedSettlingModelWorldWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_all_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.anyTrueUpTo_true_iff_exists._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.atMostChanges_settles_of_lpo._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.boolEqMask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.changedByNoSingle_cofinite._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.decidedUltrafilter_gives_freeTailRule",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natMax",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.patchAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.toggleRun_lt_two._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.ultrafilterTailFn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "MetamathematicalMinimalBasis",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
-      "sha256": "421a5c08d326777dc0fc0fcd4080b2300121bc4c4efee57be4b92fcc8fa09eb2",
+      "sha256": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -3528,14 +5831,17 @@
         "Init",
         "Init",
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration",
+        "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
+        "MetamathematicalMinimalBasis.DenseRestCalibration",
         "MetamathematicalMinimalBasis.KernelMinimalIndependence",
-        "MetamathematicalMinimalBasis.RelationalExpressibilityLimits"
+        "MetamathematicalMinimalBasis.RelationalExpressibilityLimits",
+        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters"
       ],
-      "transitive_import_count": 597,
-      "total_env_constants": 46,
-      "authored_theorem_count": 20,
-      "authored_def_and_type_count": 17,
-      "compiler_helper_count": 9,
+      "transitive_import_count": 600,
+      "total_env_constants": 58,
+      "authored_theorem_count": 26,
+      "authored_def_and_type_count": 21,
+      "compiler_helper_count": 11,
       "authored_theorems": {
         "MetamathematicalMinimalBasis.CrossLayerBridgeWitness.bounded_spec": [],
         "MetamathematicalMinimalBasis.CrossLayerBridgeWitness.lawvere_obstruction": [],
@@ -3544,7 +5850,12 @@
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.rival_law_holds": [],
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.rival_target_fails": [],
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.seven_pillar_cannot_entail": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.separations": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.settling_model_world_wall": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.seven_pillar_evaluative_wall": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.unbounded_and_tails": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.anchored_fragment_characterization": [],
+        "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.dense_rest_calibration": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.oracle_phase_boundary": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.seven_pillar_independence": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.symmetric_pair_obstruction": [],
@@ -3553,6 +5864,7 @@
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.model_all_holds_monitor_refuted": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.monotone_prefix_split": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.prefix_closed_classifier_refuted": [],
+        "MetamathematicalMinimalBasis.logical_calibration_closure_synthesis": [],
         "MetamathematicalMinimalBasis.metamathematical_basis_cross_layer_bridge": [],
         "MetamathematicalMinimalBasis.metamathematical_basis_evaluative_boundary": [],
         "MetamathematicalMinimalBasis.metamathematical_basis_master_synthesis": [],
@@ -3567,6 +5879,10 @@
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.casesOn": [],
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.mk._flat_ctor": [],
         "MetamathematicalMinimalBasis.EvaluativeBoundaryWitness.recOn": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.recOn": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.casesOn": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.mk._flat_ctor": [],
@@ -3614,7 +5930,32 @@
           "axioms": []
         },
         {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.separations",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.settling_model_world_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.seven_pillar_evaluative_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.unbounded_and_tails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.anchored_fragment_characterization",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.dense_rest_calibration",
           "kind": "theorem",
           "axioms": []
         },
@@ -3655,6 +5996,11 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.prefix_closed_classifier_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.logical_calibration_closure_synthesis",
           "kind": "theorem",
           "axioms": []
         },
@@ -3719,6 +6065,26 @@
           "axioms": []
         },
         {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness",
           "kind": "definition",
           "axioms": []
@@ -3768,7 +6134,7 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 243,
-  "total_authored_declarations": 605,
-  "total_env_constants": 837
+  "total_authored_theorems": 406,
+  "total_authored_declarations": 984,
+  "total_env_constants": 1464
 }
