@@ -33,7 +33,7 @@
 
 | 既往并行分类 | 经纬活镜下的准确归位与去留 |
 |---|---|
-| 7 Mother Structures (`KERNEL.md` pre-consolidation) | 并入纵轴 `经`：`#1` 归 `P1`；`#2` 归 `P2`；`#3/#4` 归 `P1/P2`；`#5` 归 `P3`；`#6` 归 `P4`；`#7 ConstructiveSynthesis` 归回正交“构策面 (`构 ⊤`)” |
+| 7 Mother Structures (`KERNEL.md` pre-consolidation) | 已在 `KERNEL{.zh}.md` 实装收束为纵轴 `经`：`#1/#2`（`Gfp`/耗散）归 `P2`；`#3/#4`（商盲/吸锁）归 `P1`；`#5` 跨 `P2/P3`；`#6` 跨 `P3/P4`；`#7 ConstructiveSynthesis` 归回正交“构策面 (`构 ⊤`)” |
 | `WISDOM-KERNEL` Slots `K1–K12` | 保留机器 ID 零破坏；呈现上直接按 `P1` (`K1,K9`)、`P2` (`K2,K3,K6,K7,K10,K11`)、`P3` (`K4,K8,K12`)、`P4` (`K5,K12`) 归入四柱投影窗 |
 | 3 Thematic Continents (`TERMINOLOGY.md` §1) | 由开放情境棱镜 (`纬轴`: `L-align` .. `L-harmony-society`) 优雅替代；旧链接 `ENDOGENOUS-MODELING-AND-LANGUAGE` 保留作 `L-language-cognition` 主读物 |
 | 2D Skeleton (`三域 · 二不推 · 公`) | 保留为唯一**认识论护栏轴**（管核验分界与 `⊭` 禁令），不再与动力学四柱混为一谈 |

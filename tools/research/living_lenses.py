@@ -517,8 +517,8 @@ TRANSVERSE_RAZOR: dict[str, Any] = {
 OLD_TAXONOMY_FOLD: list[dict[str, str]] = [
     {
         "old_system": "7 Mother Structures (`KERNEL.md` pre-consolidation)",
-        "fate_zh": "并入纵轴 `经`：`#1` 归 `P1`；`#2` 归 `P2`；`#3/#4` 归 `P1/P2`；`#5` 归 `P3`；`#6` 归 `P4`；`#7 ConstructiveSynthesis` 归回正交“构策面 (`构 ⊤`)”",
-        "fate_en": "Folded into the Warp (`经`): `#1`->`P1`; `#2`->`P2`; `#3/#4`->`P1/P2`; `#5`->`P3`; `#6`->`P4`; `#7 ConstructiveSynthesis` re-seated orthogonally as Constructive Dual (`构 ⊤`)",
+        "fate_zh": "已在 `KERNEL{.zh}.md` 实装收束为纵轴 `经`：`#1/#2`（`Gfp`/耗散）归 `P2`；`#3/#4`（商盲/吸锁）归 `P1`；`#5` 跨 `P2/P3`；`#6` 跨 `P3/P4`；`#7 ConstructiveSynthesis` 归回正交“构策面 (`构 ⊤`)”",
+        "fate_en": "Implemented directly inside `KERNEL{.zh}.md` as the Warp (`经`): `#1/#2` (`Gfp`/dissipation)->`P2`; `#3/#4` (quotient blindness/capture)->`P1`; `#5`->`P2/P3`; `#6`->`P3/P4`; `#7 ConstructiveSynthesis` re-seated orthogonally as Constructive Dual (`构 ⊤`)",
     },
     {
         "old_system": "`WISDOM-KERNEL` Slots `K1–K12`",
