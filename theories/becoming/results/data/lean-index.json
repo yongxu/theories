@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3209,
-    "distinct_byte_contents": 2832,
+    "lean_paths": 3219,
+    "distinct_byte_contents": 2842,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2015
+      "working-source": 2025
     },
-    "working_named_theorem_lemma_occurrences": 57236,
-    "working_explicit_named_declaration_occurrences": 89375,
+    "working_named_theorem_lemma_occurrences": 57304,
+    "working_explicit_named_declaration_occurrences": 89506,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 728,
+      "becoming-periphery": 736,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 190,
+      "core": 192,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -25786,6 +25786,51 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean",
+      "sha256": "5228c6e9c89e9834bfde3f39752eb71fdd92e679a1668d8deb429e8e8832d189",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
+      "sha256": "47c5902055b3cd4ad6eb3a2673ed6e2661bfc4745b639d55d88f62f4bbb80054",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "sha256": "74d7adedaacebbf1d1fd6b178fd78d35cba7f99971ac5982cd7e5d065f0789ac",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean",
+      "sha256": "4ba346d1a1bdab7e077bfb35f38227c5e55654e8ed52237a63d9314ae14ef51b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean",
+      "sha256": "c17f47ab0617031ef7d97f43cf7069dba593d03e9a957ea5d1bcaf75bbf5ee91",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean",
       "sha256": "82bf5a16ccad3f3027b9f7aa8ccf83c041f3da1aece21e25906c63f85f694b0d",
       "role": "working-source",
@@ -31258,6 +31303,63 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/HeadlineContracts.lean",
+      "sha256": "219019958bbdcf504ac1f9cf4687343db9905d3b9b6b8cff70ee7a30abe1d3bf",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "sha256": "d1690dadd7131312d59f6c622891398fa3f146737c1272079b3992e497d4359c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+      "sha256": "02b5d825477d6a47826106ab8810d4ddcd84f17605f1b9e768ab0762defb24c9",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+      "sha256": "88b19cb99a3763c4463ddf5bc2d2f76f3afe465c204ddd3c51f33d8907304bc7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+      "sha256": "c6ba7c7e03852b0e2a1712b21c20fb38df7969dc81a4b17cd932397030612808",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -44831,6 +44933,130 @@
         "def": 3,
         "inductive": 1,
         "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "02b5d825477d6a47826106ab8810d4ddcd84f17605f1b9e768ab0762defb24c9": {
+      "byte_size": 14892,
+      "line_count": 262,
+      "imports": [
+        "InevitableLaws.UncertaintyAndFourier",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "area_expansion_uncertainty_no_go",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.area_expansion_uncertainty_no_go",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "no_simultaneous_sharp_area_and_expansion",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.no_simultaneous_sharp_area_and_expansion",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "qgAreaOp",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.qgAreaOp",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "qgThetaOp",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.qgThetaOp",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "qgAreaOp_isHermitian",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.qgAreaOp_isHermitian",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "qgThetaOp_isHermitian",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.qgThetaOp_isHermitian",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_area_expansion_uncertainty_witness",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.concrete_area_expansion_uncertainty_witness",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "semiclassical_limit_recovers_commuting_area",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.semiclassical_limit_recovers_commuting_area",
+          "line": 149
+        },
+        {
+          "kind": "inductive",
+          "name": "CausalOrderBranch",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.CausalOrderBranch",
+          "line": 181
+        },
+        {
+          "kind": "inductive",
+          "name": "CausalOrderContext",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.CausalOrderContext",
+          "line": 187
+        },
+        {
+          "kind": "def",
+          "name": "causalOrderViable",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.causalOrderViable",
+          "line": 192
+        },
+        {
+          "kind": "structure",
+          "name": "CausalOrderCrossedSplit",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.CausalOrderCrossedSplit",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "geometry_superposition_causal_order_split",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.geometry_superposition_causal_order_split",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "crossed_branch_geometries_refute_scalar_area_order",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.crossed_branch_geometries_refute_scalar_area_order",
+          "line": 219
+        },
+        {
+          "kind": "structure",
+          "name": "BranchMixtureEntropySummary",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.BranchMixtureEntropySummary",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "branch_mixture_shannon_entropy_excess",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.branch_mixture_shannon_entropy_excess",
+          "line": 243
+        }
+      ],
+      "declaration_counts": {
+        "def": 3,
+        "inductive": 2,
+        "structure": 2,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -142172,6 +142398,23 @@
         "structure": 6,
         "theorem": 6
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "219019958bbdcf504ac1f9cf4687343db9905d3b9b6b8cff70ee7a30abe1d3bf": {
+      "byte_size": 8793,
+      "line_count": 179,
+      "imports": [
+        "Wall2QuantumGravityNoGo"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -266205,6 +266448,141 @@
       },
       "print_axioms_commands": 0
     },
+    "47c5902055b3cd4ad6eb3a2673ed6e2661bfc4745b639d55d88f62f4bbb80054": {
+      "byte_size": 15795,
+      "line_count": 306,
+      "imports": [
+        "NonlinearNullConeGravity.StrongFieldExactSolutions",
+        "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "NonlinearNullConeConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.NonlinearNullConeConfig",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearNullConeConfigWitness",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeConfigWitness",
+          "line": 87
+        },
+        {
+          "kind": "structure",
+          "name": "NonlinearNullConeGravityLaw",
+          "qualified_name_hint": "NonlinearNullConeGravity.NonlinearNullConeGravityLaw",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinearNullConeGravityLaw_holds",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeGravityLaw_holds",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinearNullConeGravityLaw_inhabited",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeGravityLaw_inhabited",
+          "line": 152
+        },
+        {
+          "kind": "structure",
+          "name": "CFP12ScaleWindowConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.CFP12ScaleWindowConfig",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "canonicalCFP12ScaleWindowConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.canonicalCFP12ScaleWindowConfig",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "cfp12ScaleWindowMotherSystem",
+          "qualified_name_hint": "NonlinearNullConeGravity.cfp12ScaleWindowMotherSystem",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp12_scale_window_mother_holds",
+          "qualified_name_hint": "NonlinearNullConeGravity.cfp12_scale_window_mother_holds",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "scaleWindowAgree",
+          "qualified_name_hint": "NonlinearNullConeGravity.scaleWindowAgree",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "EternalContinuumScale",
+          "qualified_name_hint": "NonlinearNullConeGravity.EternalContinuumScale",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "planckWallDeviation",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "planckWallDeviation_agrees",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation_agrees",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "planckWallDeviation_breaks_subplanck",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation_breaks_subplanck",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_scale_window_cannot_certify_continuum_gr",
+          "qualified_name_hint": "NonlinearNullConeGravity.finite_scale_window_cannot_certify_continuum_gr",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearNullConeEvaluativeWitness",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeEvaluativeWitness",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_nullcone_evaluative_non_entails",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_nullcone_evaluative_non_entails",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_nullcone_cannot_entail_target",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_nullcone_cannot_entail_target",
+          "line": 291
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 3,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0": {
       "byte_size": 11435,
       "line_count": 271,
@@ -274811,6 +275189,186 @@
         "def": 10,
         "structure": 2,
         "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4ba346d1a1bdab7e077bfb35f38227c5e55654e8ed52237a63d9314ae14ef51b": {
+      "byte_size": 28455,
+      "line_count": 543,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "GravityAttractionBridge.WeakFieldPoissonNewton",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "MetricField4",
+          "qualified_name_hint": "NonlinearNullConeGravity.MetricField4",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "coordDeriv4",
+          "qualified_name_hint": "NonlinearNullConeGravity.coordDeriv4",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "metricPartial4",
+          "qualified_name_hint": "NonlinearNullConeGravity.metricPartial4",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "christoffel4",
+          "qualified_name_hint": "NonlinearNullConeGravity.christoffel4",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "christoffel4_symm",
+          "qualified_name_hint": "NonlinearNullConeGravity.christoffel4_symm",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "riemann4",
+          "qualified_name_hint": "NonlinearNullConeGravity.riemann4",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "riemann4_antisymm_last_two",
+          "qualified_name_hint": "NonlinearNullConeGravity.riemann4_antisymm_last_two",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "ricci4",
+          "qualified_name_hint": "NonlinearNullConeGravity.ricci4",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "ricciScalar4",
+          "qualified_name_hint": "NonlinearNullConeGravity.ricciScalar4",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearEinstein4",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearEinstein4",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "palatiniDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatiniDensity",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "fierzPauliLinearDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.fierzPauliLinearDensity",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "deserSelfCouplingDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.deserSelfCouplingDensity",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "palatini_cubic_split_exact",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatini_cubic_split_exact",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "palatiniMetricityResidual",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatiniMetricityResidual",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "palatini_metricity_algebraic_uniqueness",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatini_metricity_algebraic_uniqueness",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "deser_palatini_bootstrap_eq_nonlinear_einstein",
+          "qualified_name_hint": "NonlinearNullConeGravity.deser_palatini_bootstrap_eq_nonlinear_einstein",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_first_bianchi_torsion_free",
+          "qualified_name_hint": "NonlinearNullConeGravity.algebraic_first_bianchi_torsion_free",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "contracted_bianchi_normal_frame",
+          "qualified_name_hint": "NonlinearNullConeGravity.contracted_bianchi_normal_frame",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "weakFieldIsotropicMetric",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakFieldIsotropicMetric",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "tail_update_succ",
+          "qualified_name_hint": "NonlinearNullConeGravity.tail_update_succ",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "tail_update_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.tail_update_zero",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "weakField_christoffel_i00",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakField_christoffel_i00",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "weakFieldLinearizedRicci00",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakFieldLinearizedRicci00",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "weak_field_ricci00_eq_laplacian3D",
+          "qualified_name_hint": "NonlinearNullConeGravity.weak_field_ricci00_eq_laplacian3D",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_weak_field_closes_cfp10b_poisson",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_weak_field_closes_cfp10b_poisson",
+          "line": 530
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 13,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -300893,6 +301451,23 @@
         "def": 3,
         "theorem": 14
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5228c6e9c89e9834bfde3f39752eb71fdd92e679a1668d8deb429e8e8832d189": {
+      "byte_size": 13554,
+      "line_count": 269,
+      "imports": [
+        "NonlinearNullConeGravity"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -418509,6 +419084,139 @@
       },
       "print_axioms_commands": 13
     },
+    "74d7adedaacebbf1d1fd6b178fd78d35cba7f99971ac5982cd7e5d065f0789ac": {
+      "byte_size": 13493,
+      "line_count": 256,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "nullConeGaussianOverlap",
+          "qualified_name_hint": "NonlinearNullConeGravity.nullConeGaussianOverlap",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_GN_null_focusing_damps_uv",
+          "qualified_name_hint": "NonlinearNullConeGravity.finite_GN_null_focusing_damps_uv",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "perturbative_GN_zero_limit_no_damping",
+          "qualified_name_hint": "NonlinearNullConeGravity.perturbative_GN_zero_limit_no_damping",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "clockLowerEdge",
+          "qualified_name_hint": "NonlinearNullConeGravity.clockLowerEdge",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "AdmitsStatesBelowCap",
+          "qualified_name_hint": "NonlinearNullConeGravity.AdmitsStatesBelowCap",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall1_clock_cap_spectral_divergence",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall1_clock_cap_spectral_divergence",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "coarseClockProj",
+          "qualified_name_hint": "NonlinearNullConeGravity.coarseClockProj",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall1_refinement_fiber_split",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall1_refinement_fiber_split",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "effectiveNullFocusing",
+          "qualified_name_hint": "NonlinearNullConeGravity.effectiveNullFocusing",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall2_shear_commutator_breaks_focusing",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall2_shear_commutator_breaks_focusing",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "ClassicalBackgroundLaw",
+          "qualified_name_hint": "NonlinearNullConeGravity.ClassicalBackgroundLaw",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall2_classical_data_not_entails_zero_commutator",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall2_classical_data_not_entails_zero_commutator",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "identityGluingNormSq",
+          "qualified_name_hint": "NonlinearNullConeGravity.identityGluingNormSq",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_identity_gluing_circularity",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_identity_gluing_circularity",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_unbounded_ladder_diverges",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_unbounded_ladder_diverges",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "rankPrefixAgree",
+          "qualified_name_hint": "NonlinearNullConeGravity.rankPrefixAgree",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "UniformlyFiniteDim",
+          "qualified_name_hint": "NonlinearNullConeGravity.UniformlyFiniteDim",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_finite_rank_prefix_wall",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_finite_rank_prefix_wall",
+          "line": 229
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "74e580ac51197694020905fa43930cfe7f7a1042ab2bd8993de05ff340f0690f": {
       "byte_size": 435,
       "line_count": 13,
@@ -480408,6 +481116,94 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "88b19cb99a3763c4463ddf5bc2d2f76f3afe465c204ddd3c51f33d8907304bc7": {
+      "byte_size": 10614,
+      "line_count": 194,
+      "imports": [
+        "QuantumFrontierFoundations.AlgebraicQFTAndModularFlow",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "OperationalSpace.Base",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "gauss_law_forbids_strict_spacelike_microcausality",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.gauss_law_forbids_strict_spacelike_microcausality",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "dressedInteriorOp",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.dressedInteriorOp",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "boundaryEnergyProj",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.boundaryEnergyProj",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaryProj_commutes_bare_interior",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.boundaryProj_commutes_bare_interior",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "boundaryProj_trans_commutator_nonzero",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.boundaryProj_trans_commutator_nonzero",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_dressed_operator_noncommutation_witness",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.concrete_dressed_operator_noncommutation_witness",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "dressed_commutator_vanishes_iff_G_zero",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.dressed_commutator_vanishes_iff_G_zero",
+          "line": 150
+        },
+        {
+          "kind": "structure",
+          "name": "FixedBackgroundBackreactionBreach",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.FixedBackgroundBackreactionBreach",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_background_cut_refutes_backreaction_cert",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.fixed_background_cut_refutes_backreaction_cert",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "observer_dressed_clpw_escape_route",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.observer_dressed_clpw_escape_route",
+          "line": 188
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 1,
+        "theorem": 7
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -670011,6 +670807,155 @@
       },
       "print_axioms_commands": 0
     },
+    "c17f47ab0617031ef7d97f43cf7069dba593d03e9a957ea5d1bcaf75bbf5ee91": {
+      "byte_size": 17831,
+      "line_count": 349,
+      "imports": [
+        "NonlinearNullConeGravity.PalatiniDeserBootstrap",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "schwarzschildF",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildF",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschildF_derivs",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildF_derivs",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciTT",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciTT",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciRR",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciRR",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciThetaTheta",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciThetaTheta",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_tt_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_tt_zero",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_rr_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_rr_zero",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_thetatheta_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_thetatheta_zero",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_vacuum_einstein_exact",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_vacuum_einstein_exact",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildKretschmann",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildKretschmann",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_kretschmann_pos",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_kretschmann_pos",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildPhotonPotential",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildPhotonPotential",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_photon_sphere_eq_three_GM",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_photon_sphere_eq_three_GM",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "ppWaveRicciUU",
+          "qualified_name_hint": "NonlinearNullConeGravity.ppWaveRicciUU",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "pp_wave_vacuum_iff_transverse_harmonic",
+          "qualified_name_hint": "NonlinearNullConeGravity.pp_wave_vacuum_iff_transverse_harmonic",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "ppWaveQuadrupole",
+          "qualified_name_hint": "NonlinearNullConeGravity.ppWaveQuadrupole",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "pp_wave_quadrupole_exact_vacuum",
+          "qualified_name_hint": "NonlinearNullConeGravity.pp_wave_quadrupole_exact_vacuum",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "flrw_friedmann_energy_balance",
+          "qualified_name_hint": "NonlinearNullConeGravity.flrw_friedmann_energy_balance",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "bondiMassLossRate",
+          "qualified_name_hint": "NonlinearNullConeGravity.bondiMassLossRate",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "bondi_mass_loss_nonincreasing",
+          "qualified_name_hint": "NonlinearNullConeGravity.bondi_mass_loss_nonincreasing",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_null_focusing_matches_cfp10b",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_null_focusing_matches_cfp10b",
+          "line": 334
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c197a5e999ad41115de1899f1b368d756d37dd95eeed41e738fec33e28215348": {
       "byte_size": 25491,
       "line_count": 459,
@@ -686968,6 +687913,68 @@
       ],
       "declaration_counts": {
         "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c6ba7c7e03852b0e2a1712b21c20fb38df7969dc81a4b17cd932397030612808": {
+      "byte_size": 12623,
+      "line_count": 219,
+      "imports": [
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "OperationalSpace.Base",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "shear_forbids_stationary_vacuum_horizon",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.shear_forbids_stationary_vacuum_horizon",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "shear_forces_vacuum_caustic_bound",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.shear_forces_vacuum_caustic_bound",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "shear_breaks_flat_hsmi_qnec_cancellation",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.shear_breaks_flat_hsmi_qnec_cancellation",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "dynamical_spacetime_no_unique_vacuum_reference",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.dynamical_spacetime_no_unique_vacuum_reference",
+          "line": 143
+        },
+        {
+          "kind": "structure",
+          "name": "ApproxHSMIData",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.ApproxHSMIData",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_shear_error_envelope",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.approx_hsmi_shear_error_envelope",
+          "line": 199
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -721599,6 +722606,130 @@
         "def": 21,
         "structure": 1,
         "theorem": 67
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d1690dadd7131312d59f6c622891398fa3f146737c1272079b3992e497d4359c": {
+      "byte_size": 11970,
+      "line_count": 254,
+      "imports": [
+        "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+        "Wall2QuantumGravityNoGo.GravitationalDressingMicrocausalityNoGo",
+        "Wall2QuantumGravityNoGo.AreaExpansionUncertaintyNoGo",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Wall2TripleNoGoConfig",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.Wall2TripleNoGoConfig",
+          "line": 66
+        },
+        {
+          "kind": "structure",
+          "name": "Wall2TripleNoGoLaw",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.Wall2TripleNoGoLaw",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2TripleNoGoLaw_holds",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2TripleNoGoLaw_holds",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "wall2TripleNoGoConfigWitness",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2TripleNoGoConfigWitness",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2TripleNoGoLaw_inhabited",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2TripleNoGoLaw_inhabited",
+          "line": 143
+        },
+        {
+          "kind": "structure",
+          "name": "NonPerturbativeQGLawSpec",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.NonPerturbativeQGLawSpec",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "viableReplacementQGLaw",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.viableReplacementQGLaw",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "Wall2WithReplacementQG",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.Wall2WithReplacementQG",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "ReplacementQGForbidden",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.ReplacementQGForbidden",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2_nogo_cannot_refute_nonperturbative_qg_law",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2_nogo_cannot_refute_nonperturbative_qg_law",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "zeroShearForever",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.zeroShearForever",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "zeroShearWindowAgree",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.zeroShearWindowAgree",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_window_cannot_certify_wall2_qg",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.finite_window_cannot_certify_wall2_qg",
+          "line": 199
+        },
+        {
+          "kind": "def",
+          "name": "wall2BoundaryWitness",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2BoundaryWitness",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2_nogo_evaluative_non_entails",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2_nogo_evaluative_non_entails",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "wall2_nogo_cannot_entail_target",
+          "qualified_name_hint": "Wall2QuantumGravityNoGo.wall2_nogo_cannot_entail_target",
+          "line": 240
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 3,
+        "theorem": 6
       },
       "textual_markers": {
         "sorry": [],

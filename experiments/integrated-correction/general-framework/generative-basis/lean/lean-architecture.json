@@ -152,7 +152,9 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -199,7 +201,9 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo"
       ]
     },
     "L1-L3-constructive": {

@@ -2088,6 +2088,34 @@
       "receipt": "living-mind-map/living-mind-map-verification.json",
       "checker": "living-mind-map/check_living_mind_map.py",
       "tamper_test": "living-mind-map/test_living_mind_map_tampers.py"
+    },
+    {
+      "module": "NonlinearNullConeGravity",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "mathlib-palatini-deser-nonlinear-gr-strong-field-solutions-and-nullcone-mogni-walls",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
+      "receipt": "nonlinear-nullcone-gravity/nonlinear-nullcone-gravity-verification.json",
+      "checker": "nonlinear-nullcone-gravity/check_nonlinear_nullcone_gravity.py",
+      "tamper_test": "nonlinear-nullcone-gravity/test_nonlinear_nullcone_gravity_tampers.py"
+    },
+    {
+      "module": "Wall2QuantumGravityNoGo",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "wall2-quantum-gravity-triple-no-go-shear-dressing-uncertainty",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "receipt": "wall2-qg-nogo/wall2-qg-nogo-verification.json",
+      "checker": "wall2-qg-nogo/check_wall2_nogo.py",
+      "tamper_test": "wall2-qg-nogo/test_wall2_nogo_tampers.py"
     }
   ]
 }

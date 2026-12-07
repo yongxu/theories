@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**147** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**149** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -16,7 +16,7 @@
 
 - **Root Tension (`一动`):** **Finite Boundary Formation ↔ Unbounded Relational Web**. Boundary-cutting makes things, life, and observers possible—yet every finite boundary leaves a wider web of causes outside.
 - **Three Carrier Tiers:** **Relational Core** (`Becoming.Kernel.*`, `0` axioms `Init`) -> **Operational Core** (`OperationalSpace`, `ProbabilityCore`, `QuantumOperatorLayer`, Mathlib analysis) -> **Constructive Dual** (`ConstructiveSynthesis`, running orthogonally across all four pillars).
-- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=56`, Mathlib) · `ConstructiveSynthesis` (`fan-in=40`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=22`, Mathlib) · `ObservationalChannels` (`fan-in=18`, Mathlib) · `GenerativeViability` (`fan-in=15`, Mathlib)
+- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=58`, Mathlib) · `ConstructiveSynthesis` (`fan-in=40`, Mathlib) · `ProbabilityCore` (`fan-in=28`, Mathlib) · `QuantumOperatorLayer` (`fan-in=23`, Mathlib) · `ObservationalChannels` (`fan-in=18`, Mathlib) · `GenerativeViability` (`fan-in=15`, Mathlib)
 
 | Four Pillars (Warp) | Generative Turning | Block (`阻 ⊥`) | Construct (`构 ⊤`) | Primary Anchors |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **147** active domains (`spine=6` · `living-lens=131` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **149** active domains (`spine=6` · `living-lens=133` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -71,11 +71,11 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** `B4`/`B5` neural stress trials showed 25–50% guarded collapse and 4/11 failed predictions (`TESTS.md`), and `ISW1` Phase-Grid mapped exact hypocrisy invasion below critical probe effort `m*`.
 - **Entry Points:** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 
-### Physics, Quantum Foundations & Cross-Scale Geometry (`L-physics-geometry` · `27` domains: `4` 0-ax / `23` Mathlib)
+### Physics, Quantum Foundations & Cross-Scale Geometry (`L-physics-geometry` · `29` domains: `4` 0-ax / `25` Mathlib)
 
 - **1. Native Predicament:** What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?
 - **2. Irreducible Carrier:** Continuous `[MeasurableSpace]`, complex Hilbert/C*-algebras, `W₁` & `MeanWidth` convex geometry, discrete gauge holonomy / holographic QEC cuts, and DV-to-minimax `θ`-interpolation.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:24, P2:24, P3:22, P4:15` (`AlgebraicCancellation`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalContinuumPreGeometry`, `CausalFlowPhysics`, `CausalMetricEquivalence`, `CausalSpaceProjection`, `CrossScaleUnification` (+19 more; **27** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:26, P2:26, P3:24, P4:17` (`AlgebraicCancellation`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalContinuumPreGeometry`, `CausalFlowPhysics`, `CausalMetricEquivalence`, `CausalSpaceProjection`, `CrossScaleUnification` (+21 more; **29** total))
 - **4. Divergence & Failure Walls:** Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.
 - **Entry Points:** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 
