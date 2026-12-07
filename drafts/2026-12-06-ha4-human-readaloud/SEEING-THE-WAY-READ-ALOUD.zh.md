@@ -1,6 +1,6 @@
 # 看见那条还在继续的路（全图收口版）
 
-> 朗读说明：正文约三千七百字，按自然语速大约十四至十五分钟念完。全篇不出现代码符号；外部参考文献与本地仓库核对索引收在文末折叠附录，朗读时可直接跳过。
+> 朗读说明：正文约四千字，按自然语速大约十五至十六分钟念完。全篇不出现代码符号；外部参考文献与本地仓库核对索引收在文末折叠附录，朗读时可直接跳过。
 
 ---
 
@@ -91,7 +91,9 @@
 
 我们也拿同一把尺子量自己：先前提过的一个电路复杂性下界猜想，在跨模型盲审里被具体反例当场击穿，我们当即公开撤回；另一组神经网络抗遗忘对照试验中，虽然回放策略大幅胜过对照组，却在八十次里得了五十九次成功（百分之七十三点七五），比我们事先锁死的百分之七十五门槛刚好差了一名，照样记为未达标。
 
-截至目前，整张地图的主干已经连成一片：六道骨架支柱、核心定理群和跨领域扩展证明全部在机器核验下合拢。**但这篇稿子和背后整套框架，最缺的一步依然没变：需要真实的人类读者把它拿去念一念、拆一拆，看看脱离了我们自己写的评价体系之后，到底哪里真正站得住，哪里只是自圆其说。**
+整张地图如今的骨架其实很简单。一切从一个根本张力长出来：任何系统都要立起有限的边界——成为一个物、一类事、一个观察者、一张摘要——而它赖以存续的，却是一张无边无际的因果缘网。这个张力展开为四根柱子：一张摘要能看见什么、看不见什么；什么在维续、什么在耗散；什么注定合不拢；以及什么永远敞开着。从量子信道到音律再到对齐，一百四十二个专门领域挂在这根主干上，各自作为一面活的棱镜，保留自己的真问题和自己的失败墙。我们先前排出的十二个开放难题，如今每一个的形式核心都已在机器核验下落地；剩下的主要是现实系统到底满不满足这些前提，外加少数更深的证明，比如把所有结果都提升到那一套根本语法之上。
+
+**但这篇稿子和背后整套框架，最缺的一步依然没变：需要真实的人类读者把它拿去念一念、拆一拆，看看脱离了我们自己写的评价体系之后，到底哪里真正站得住，哪里只是自圆其说。**
 
 ---
 
@@ -119,7 +121,8 @@
    - Shumailov, I. et al. (2023 arXiv / 2024 *Nature*). *AI models collapse when trained on recursively generated data*; Gerstgrasser, M. et al. (2024). *Is Model Collapse Inevitable?*。
    - Hume, D. (1739)《人性论》; Prior, A. N. (1960) 对纯逻辑推演“是-应当”之反例讨论; Popper, K. (1934/1959)《科学发现的逻辑》。
 2. **本地仓库对应档案（遵循规则七仅保留于本地工作机，尚未对外网发布）：**
-   - **全图核心与双线索引：** `theories/becoming/ONE-PAGE.md`、`theories/becoming/KERNEL.zh.md`、`theories/becoming/LIVING-LENSES.zh.md`（收拢 `Becoming` 零公理素核 `28,057` 条定理 / `39,994` 条声明，`140/140` 个活跃扩展域，`25/25` 篇配套论文，核心基石 `SeamLoop.lean`、`Becoming/EvaluativeIndependence.lean`、`Becoming/FinitePrefixFirewall.lean`，以及公开伦理立场 `THEWAY.md`）。
+   - **全图核心与经纬索引：** `theories/becoming/ONE-PAGE.md`、`theories/becoming/KERNEL.zh.md`（一动生四柱 `P1`–`P4`，正交横贯构策面 `ConstructiveSynthesis`）、`theories/becoming/LIVING-LENSES.zh.md`（`142` 个活跃扩展域：`spine=6` · `living-lens=126` · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`）；核心回执 `616` 闭包 / `594` 核心模块、`28,233` 条机器核验定理 / `40,237` 条 authored 声明、`0` 条审计核心公理（`Becoming.Kernel.*` 仅依赖 `Init`；扩展域至多用 Mathlib 标准三公理）；`25` 篇配套论文；`TESTS.md` 共 `162` 项冻结检验；`RESULTS.md` 共 `813` 条登记结果；核心基石 `SeamLoop.lean`、`Becoming/EvaluativeIndependence.lean`、`Becoming/FinitePrefixFirewall.lean`；公开伦理立场 `THEWAY.md`。
+   - **Items 1–12 形式收口状态：** `theories/becoming/chapters/08-METHOD.md` §12（开放项排序）与 `theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md`（`I2891011`：Items 2/8/9/10/11）。十二项的形式部分均已落地或收口（Item 3 `JL1`、Item 5 `OCB2`、Item 6、Item 7、Item 12 `IT12`+`IT12C`、Items 2/8/9/10/11 `I2891011`；Item 4 已无形式部分）；仍开放：全部条目的规则二实证对应，以及 Item 1（把其余 World/过程定理提升到语法之上）、Item 6（从素核推出最小能量损耗）、Item 7（交换律本身；有限类之外的学习界）的进一步证明。
    - **音差、`ℤ/mℤ` 阻挫、探针混叠与小模型试验：** `HarmonyAesthetics`、`AestheticCognitionMirror`、`AestheticMirrorDeepening`、`AestheticMirrorHA4`、`experiments/aesthetic-mirror-deepening-lab/RESULTS.md`（`59/80 = 0.7375` 未过 `0.75` 线；`78/80` 预警 / `6/80` 崩溃对比 `WALL2` `79/80` 静默崩溃）与 `experiments/aesthetic-mirror-ha4-lab/RESULTS.md`（`0.96` 混叠下 `80/80` 崩溃，加入独立正交探针后降至 `0/80`）。
    - **Item 12 与生心五段大统一链（`PV1 → IT12 → CS1 → OC1 → ISW1 → MG1`）：** `ProtoValenceGenesis`、`Item12ScopePhaseBoundary`（耦合筑墙陷阱、KL-DPI/SPRT 阈值、OLG 代际交叠与 `07 §4.7` 关键分水岭）、`CompressionSpillover`、`OrderCondensation`、`IntersubjectiveScopeWidening` 与减法大统一模块 `MindGenesisChain`；对应合成边界实验见 `experiments/item12-scope-phase-boundary-lab/RESULTS.md` 与 `experiments/mind-genesis-framing-lab/`。
    - **开源权重真实大模型 GPU 实测（含公开败绩，保持 `NEVER_CERTIFIED_BY_FINITE_LOGS`）：** `drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md`（`OLMo-2-7B` 预训练 + 后训练及 `Qwen2.5-7B`，`G1b` 后训练原始敏感差攀升 `0.0666 -> 0.1689 > 0.15` 击穿 `H1`）与 `drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md`（`EX2-GPU` 自我奖励闭环从 `0.4583` 崩塌至 `0.0833` 被 `AirGapCut` 与 Ville 第 5 轮回滚救回至 `1.0`；`EX3` `0.5B–32B`、`EX4` 概念诞生与 3 阶奇偶盲区、`EX5` 语义非线性绕过 `0.2767 -> 0.3417`、`EX6` 四通道隔离防延迟记忆投毒 `1.00` vs 无结构标记纯语义墙 `0.50`）。
