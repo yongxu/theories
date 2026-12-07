@@ -56,6 +56,69 @@ fn join(a:&TaintEffect,b:&TaintEffect)->Result<TaintEffect> {
     let e=a.join(b).map_err(|_|"E-READ-IMPORT")?;
     if e.offers.len()>256||e.eff_vars.len()>256{return Err("E-LIMIT:EFFECTS")}Ok(e)
 }
+pub(crate) fn canonical_prim(s: &str) -> &str {
+    match s {
+        "加" => "add",
+        "减" => "sub",
+        "乘" => "mul",
+        "除" => "div",
+        "余" => "rem",
+        "同" => "eq",
+        "小" => "lt",
+        "不大于" => "le",
+        "且" => "and",
+        "或" => "or",
+        "异或" => "xor",
+        "左移" => "shl",
+        "右移" => "shr",
+        "小加" => "i32.add",
+        "小减" => "i32.sub",
+        "小乘" => "i32.mul",
+        "小除" => "i32.div",
+        "小余" => "i32.rem",
+        "小同" => "i32.eq",
+        "小小" => "i32.lt",
+        "小且" => "i32.and",
+        "小或" => "i32.or",
+        "小异或" => "i32.xor",
+        "小左移" => "i32.shl",
+        "小右移" => "i32.shr",
+        "字节建" => "bytes.alloc",
+        "字节长" => "bytes.len",
+        "字节取" => "bytes.get",
+        "字节置" => "bytes.set",
+        "字节取四" => "bytes.u32_le",
+        "字节置四" => "bytes.put_u32_le",
+        "字节取区" => "bytes.from_buffer",
+        "字节切" => "bytes.slice",
+        "字节接" => "bytes.concat",
+        "字节同" => "bytes.eq",
+        "字节变长" => "bytes.leb128",
+        "列建" => "vec.new",
+        "列长" => "vec.len",
+        "列成" => "vec.bytes",
+        "列推" => "vec.push",
+        "列接" => "vec.append",
+        "染" => "taint",
+        "升" => "promote",
+        "首元" => "field0",
+        "次元" => "field1",
+        "悖消" => "False.elim",
+        "数加" => "Nat.add",
+        "数乘" => "Nat.mul",
+        "数同" => "Nat.eq",
+        "数小" => "Nat.lt",
+        "数继" => "Nat.succ",
+        "数前" => "Nat.pred",
+        "数自整" => "Nat.of_u64",
+        "数转文" => "Nat.to_decimal",
+        "数自文" => "Nat.from_decimal",
+        "限数" => "Fin.mk",
+        "限值" => "Fin.val",
+        _ => s,
+    }
+}
+
 pub(crate) fn prim_arity(s:&str)->Option<usize> {
     Some(match s {
         "Nat.add"|"Nat.mul"|"Nat.eq"|"Nat.lt"|"Nat.limb"|"add"|"sub"|"mul"|"div"|"rem"|"eq"|"lt"|"le"|"and"|"or"|"xor"|"shl"|"shr"| "i32.add"|"i32.sub"|"i32.mul"|"i32.div"|"i32.rem"|"i32.eq"|"i32.lt"|"i32.and"|"i32.or"|"i32.xor"|"i32.shl"|"i32.shr"| "bytes.get"|"bytes.concat"|"bytes.eq"|"bytes.u32_le"|"vec.push"|"vec.append"|"bytes.from_buffer"|"fin"|"Fin.mk"|"taint"=>2, "bytes.set"|"bytes.slice"|"bytes.put_u32_le"=>3, "Nat.of_u64"|"Nat.from_decimal"|"Nat.to_decimal"|"Nat.limbs"|"Nat.succ"|"Nat.pred"|"Fin.val"|"bytes.alloc"|"bytes.len"|"bytes.leb128"|"vec.new"|"vec.bytes"|"vec.len"|"promote"|"field0"|"field1"|"Sigma.snd"|"Subtype.property"=>1, "False.rec"|"False.elim"=>1, _=>return None
@@ -117,11 +180,20 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                 deps[id].push(functions[fid].body);
                                 push(&mut f,id,Op::Closure(dst,fid,Vec::new()));
                             }
-                            else if matches!(n.as_str(),"proof"|"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Nat"|"Fin"|"Bytes") {
+                            else if let Some(c)=m.ctors.iter().find(|c|c.name==*n) {
+                                if !c.fields.is_empty() {
+                                    return Err("E-ARITY")
+                                }
+                                push(&mut f,id,Op::Ctor(dst,c.tag,Vec::new()));
+                            }
+                            else if matches!(n.as_str(),"proof"|"固然")||crate::erasure::is_builtin_type_name(n) {
                                 push(&mut f,id,Op::Int(dst,0));
                             }
-                            else if let Some(c)=m.ctors.iter().find(|c|c.name==*n&&c.fields.is_empty()) {
-                                push(&mut f,id,Op::Ctor(dst,c.tag,Vec::new()));
+                            else if matches!(n.as_str(),"零"|"否") {
+                                push(&mut f,id,Op::Int(dst,0));
+                            }
+                            else if n=="然" {
+                                push(&mut f,id,Op::Int(dst,1));
                             }
                             else {
                                 return Err("E-NAME:UNKNOWN")
@@ -278,12 +350,19 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                             else {
                                 None
                             };
-                            if let Some(n)=name.filter(|n|!scope.contains_key(*n)) {
-                                if let Some(arity)=prim_arity(n) {
+                            if let Some(n)=name.filter(|n|!scope.contains_key(*n)&&!names.contains_key(*n)) {
+                                if let Some(ctor)=m.ctors.iter().find(|x|x.name==n) {
+                                    if args.len()!=ctor.fields.len() {
+                                        return Err("E-ARITY")
+                                    }
+                                    tasks.push(Task::Emit(id,Op::Ctor(dst,ctor.tag,rs.iter().zip(&ctor.fields).filter(|(_,p)|p.ty.relevant()).map(|(r,_)|*r).collect())));
+                                }
+                                else if let Some(arity)=prim_arity(canonical_prim(n)) {
+                                    let cn=canonical_prim(n);
                                     if args.len()!=arity {
                                         return Err("E-ARITY")
                                     }
-                                    if n=="taint" {
+                                    if cn=="taint" {
                                         let Kind::Int(offer)=m.nodes[args[0]].kind else {
                                             return Err("E-EFFECT:OFFER")
                                         };
@@ -292,7 +371,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                         };
                                         own[id]=join(&own[id],&TaintEffect::s2([offer as u32].into_iter().collect()))?;
                                     }
-                                    if matches!(n,"fin"|"Fin.mk") {
+                                    if matches!(cn,"fin"|"Fin.mk") {
                                         let(Kind::Nat(v),Kind::Nat(b))=(&m.nodes[args[0]].kind,&m.nodes[args[1]].kind)else {
                                             return Err("E-FIN:STATIC-PROOF-REQUIRED")
                                         };
@@ -308,14 +387,8 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                         }));
                                     }
                                     else {
-                                        tasks.push(Task::Emit(id,Op::Prim(dst,n.into(),rs.clone())));
+                                        tasks.push(Task::Emit(id,Op::Prim(dst,cn.into(),rs.clone())));
                                     }
-                                }
-                                else if let Some(ctor)=m.ctors.iter().find(|x|x.name==n) {
-                                    if args.len()!=ctor.fields.len() {
-                                        return Err("E-ARITY")
-                                    }
-                                    tasks.push(Task::Emit(id,Op::Ctor(dst,ctor.tag,rs.iter().zip(&ctor.fields).filter(|(_,p)|p.ty.relevant()).map(|(r,_)|*r).collect())));
                                 }
                                 else {
                                     let cr=reg(&mut f)?;
