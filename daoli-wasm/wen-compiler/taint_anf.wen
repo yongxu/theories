@@ -32,8 +32,8 @@
 
 // A signature travels with first-class functions and partially applied values.
 // An unannotated result starts empty and is refined between declaration passes.
-型 Sig { Plain(ty:Bytes); Callable(todo:Params,result:Bytes); }
-型 Definition { Absent; Procedure(id:i64,ps:Params,result:Bytes); Variant(family:Bytes,tag:i64,ps:Params); }
+型 Sig { Plain(ty:Bytes); Opaque; Callable(todo:Params,result:Sig); }
+型 Definition { Absent; Procedure(id:i64,ps:Params,result:Sig); Variant(family:Bytes,tag:i64,ps:Params); }
 型 Symbols { EmptyMap; Fork(hash:i64,name:Bytes,def:Definition,left:Symbols,right:Symbols); }
 型 Scope { Unbound; Local(name:Bytes,sig:Sig,reg:i64,eff:OfferSet,fromLet:i64,rest:Scope); }
 型 Premises { NoPremises; Prem(name:Bytes,rest:Premises); }
@@ -67,7 +67,7 @@
 型 Frame { FrameAt(session:Session,counters:Bytes); }
 
 函 sigName(s:Sig) -> Bytes {
-  返 配 s { Plain(t) => t; Callable(ps,r) => "Closure"; };
+  返 配 s { Plain(t) => t; Opaque => ""; Callable(ps,r) => "Closure"; };
 }
 函 erasedType(t:Bytes) -> i64 {
   返 若(bytes.len(t),若(eq(bytes.get(t,0),64),1,or(or(bytes.eq(t,"True"),bytes.eq(t,"False")),or(bytes.eq(t,"Prop"),bytes.eq(t,"Type")))),0);
@@ -88,9 +88,53 @@
   返 配 ps { NoParams => NoParams; Param(n,t,rest) =>
     Param(n,normalType(t,props),normalParams(rest,若(bytes.eq(t,"Prop"),Name(n,props),props))); };
 }
-函 instantiateParams(ps:Params,from:Bytes,to:Bytes) -> Params {
-  返 配 ps { NoParams => NoParams; Param(n,t,rest) =>
-    Param(n,若(bytes.eq(t,from),to,t),instantiateParams(rest,from,to)); };
+函 isProofVar(t:Bytes) -> i64 {
+  返 若(bytes.len(t),eq(bytes.get(t,0),64),0);
+}
+函 instantiateType(t:Bytes,from:Bytes,to:Bytes) -> Bytes {
+  返 若(bytes.eq(t,from),to,t);
+}
+函 paramsMention(ps:Params,target:Bytes) -> i64 {
+  返 配 ps { NoParams => 0; Param(n,t,rest) =>
+    若(and(bytes.eq(t,"Prop"),bytes.eq(bytes.concat("@",n),target)),0,
+      若(bytes.eq(t,target),1,paramsMention(rest,target))); };
+}
+函 shadowsProp(ps:Params,target:Bytes) -> i64 {
+  返 配 ps { NoParams => 0; Param(n,t,rest) =>
+    若(and(bytes.eq(t,"Prop"),bytes.eq(bytes.concat("@",n),target)),1,shadowsProp(rest,target)); };
+}
+函 sigMentions(s:Sig,target:Bytes) -> i64 {
+  返 配 s {
+    Plain(t) => bytes.eq(t,target);
+    Opaque => 0;
+    Callable(ps,r) => 若(paramsMention(ps,target),1,若(shadowsProp(ps,target),0,sigMentions(r,target)));
+  };
+}
+型 JoinedCall { JoinedCallAt(ps:Params,ret:Sig); }
+函 instantiateCall(f:Frame,ps:Params,ret:Sig,from:Bytes,to:Bytes) -> JoinedCall {
+  返 配 ps {
+    NoParams => JoinedCallAt(NoParams,instantiateSig(f,ret,from,to));
+    Param(n,t,rest) => {
+      令 nt=instantiateType(t,from,to);
+      令 binder=bytes.concat("@",n);
+      返 若(and(bytes.eq(t,"Prop"),bytes.eq(binder,from)),
+        JoinedCallAt(ps,ret),
+        {
+          令 cap=and(bytes.eq(t,"Prop"),and(isProofVar(to),bytes.eq(binder,to)));
+          令 ok=required(f,or(eq(cap,0),eq(or(paramsMention(rest,from),sigMentions(ret,from)),0)),3);
+          返 配 instantiateCall(f,rest,ret,from,to) {
+            JoinedCallAt(ips,iret) => JoinedCallAt(Param(n,nt,ips),iret);
+          };
+        });
+    };
+  };
+}
+函 instantiateSig(f:Frame,s:Sig,from:Bytes,to:Bytes) -> Sig {
+  返 配 s {
+    Plain(t) => Plain(instantiateType(t,from,to));
+    Opaque => Opaque;
+    Callable(ps,r) => 配 instantiateCall(f,ps,r,from,to) { JoinedCallAt(ips,iret) => Callable(ips,iret); };
+  };
 }
 函 machineType(t:Bytes) -> i64 {
   返 or(bytes.eq(t,"i64"),or(bytes.eq(t,"i32"),bytes.eq(t,"Bool")));
@@ -197,32 +241,114 @@
     };
   };
 }
+型 NamePairs { NoPairs; NamePair(left:Bytes,right:Bytes,rest:NamePairs); }
 函 assignFits(actual:Bytes,expected:Bytes) -> i64 {
   返 and(typeFits(actual,expected),or(eq(bytes.len(expected),0),eq(erasedType(actual),erasedType(expected))));
 }
-函 sameParams(a:Params,b:Params) -> i64 {
-  返 配 a { NoParams => eq(countParams(b),0); Param(n,t,rest) => 配 b {
-    NoParams => 0; Param(k,u,more) => 若(and(typeFits(t,u),eq(erasedType(t),erasedType(u))),sameParams(rest,more),0); }; };
+函 rebindLookup(f:Frame,bound:NamePairs,t:Bytes,seenLeft:Names) -> Bytes {
+  返 配 bound {
+    NoPairs => {
+      令 ok=required(f,eq(hasName(seenLeft,t),0),3);
+      返 t;
+    };
+    NamePair(l,r,rest) => 若(bytes.eq(r,t),{
+      令 ok=required(f,eq(hasName(seenLeft,l),0),3);
+      返 l;
+    },rebindLookup(f,rest,t,Name(l,seenLeft)));
+  };
 }
-函 sameCall(a:Sig,b:Sig) -> i64 {
-  返 配 a { Plain(t) => 1; Callable(p,r) => 配 b {
-    Plain(t) => eq(bytes.len(t),0);
-    Callable(q,s) => and(and(typeFits(r,s),eq(erasedType(r),erasedType(s))),sameParams(p,q)); }; };
+函 rebindType(f:Frame,bound:NamePairs,t:Bytes) -> Bytes {
+  返 若(isProofVar(t),rebindLookup(f,bound,t,NoNames),t);
 }
-函 joinParams(a:Params,b:Params) -> Params {
-  返 配 a { NoParams => NoParams; Param(n,t,rest) => 配 b {
-    NoParams => a; Param(k,u,more) => Param(n,若(bytes.len(t),t,u),joinParams(rest,more)); }; };
+函 rebindCall(f:Frame,bound:NamePairs,ps:Params,r:Sig) -> JoinedCall {
+  返 配 ps {
+    NoParams => JoinedCallAt(NoParams,rebindSig(f,bound,r));
+    Param(n,t,rest) => {
+      令 rt=rebindType(f,bound,t);
+      令 nextBound=若(bytes.eq(rt,"Prop"),
+        NamePair(bytes.concat("@",n),bytes.concat("@",n),bound),bound);
+      返 配 rebindCall(f,nextBound,rest,r) {
+        JoinedCallAt(rps,rret) => JoinedCallAt(Param(n,rt,rps),rret);
+      };
+    };
+  };
+}
+函 rebindSig(f:Frame,bound:NamePairs,s:Sig) -> Sig {
+  返 配 s {
+    Plain(t) => Plain(rebindType(f,bound,t));
+    Opaque => Opaque;
+    Callable(ps,r) => 配 rebindCall(f,bound,ps,r) { JoinedCallAt(rps,rret) => Callable(rps,rret); };
+  };
+}
+函 joinCallIn(f:Frame,bound:NamePairs,p:Params,q:Params,r:Sig,s:Sig) -> JoinedCall {
+  返 配 p {
+    NoParams => 配 q {
+      NoParams => JoinedCallAt(NoParams,joinSigIn(f,bound,r,s));
+      Param(k,u,more) => { 令 bad=required(f,0,3); 返 JoinedCallAt(NoParams,Plain("")); };
+    };
+    Param(n,t,rest) => 配 q {
+      NoParams => { 令 bad=required(f,0,3); 返 JoinedCallAt(NoParams,Plain("")); };
+      Param(k,u,more) => {
+        令 ru=rebindType(f,bound,u);
+        令 ok=required(f,and(typeFits(t,ru),eq(erasedType(t),erasedType(ru))),3);
+        令 nextBound=若(and(bytes.eq(t,"Prop"),bytes.eq(ru,"Prop")),
+          NamePair(bytes.concat("@",n),bytes.concat("@",k),bound),bound);
+        令 jt=若(bytes.len(t),t,ru);
+        返 配 joinCallIn(f,nextBound,rest,more,r,s) {
+          JoinedCallAt(jps,jret) => JoinedCallAt(Param(n,jt,jps),jret);
+        };
+      };
+    };
+  };
+}
+函 joinSigIn(f:Frame,bound:NamePairs,a:Sig,b:Sig) -> Sig {
+  返 配 a {
+    Plain(t) => 配 b {
+      Plain(u) => {
+        令 ru=rebindType(f,bound,u);
+        令 ok=required(f,and(typeFits(t,ru),eq(erasedType(t),erasedType(ru))),3);
+        返 若(bytes.len(t),a,Plain(ru));
+      };
+      Opaque => {
+        令 ok=required(f,eq(erasedType(t),0),3);
+        返 若(bytes.len(t),a,Plain(""));
+      };
+      Callable(q,s) => {
+        令 ok=required(f,eq(bytes.len(t),0),3);
+        返 rebindSig(f,bound,b);
+      };
+    };
+    Opaque => 配 b {
+      Plain(u) => {
+        令 ru=rebindType(f,bound,u);
+        令 ok=required(f,eq(erasedType(ru),0),3);
+        返 若(bytes.len(ru),Plain(ru),Plain(""));
+      };
+      Opaque => Opaque;
+      Callable(q,s) => rebindSig(f,bound,b);
+    };
+    Callable(p,r) => 配 b {
+      Plain(u) => {
+        令 ok=required(f,eq(bytes.len(u),0),3);
+        返 a;
+      };
+      Opaque => a;
+      Callable(q,s) => 配 joinCallIn(f,bound,p,q,r,s) { JoinedCallAt(jps,jret) => Callable(jps,jret); };
+    };
+  };
 }
 函 joinSig(f:Frame,a:Sig,b:Sig) -> Sig {
-  令 sa=sigName(a);
-  令 sb=sigName(b);
-  令 ok=required(f,and(and(typeFits(sa,sb),eq(erasedType(sa),erasedType(sb))),and(sameCall(a,b),sameCall(b,a))),3);
+  返 joinSigIn(f,NoPairs,a,b);
+}
+函 paramsEqual(a:Params,b:Params) -> i64 {
+  返 配 a { NoParams => eq(countParams(b),0); Param(n,t,rest) => 配 b {
+    NoParams => 0; Param(k,u,more) => 若(and(bytes.eq(n,k),bytes.eq(t,u)),paramsEqual(rest,more),0); }; };
+}
+函 sigEqual(a:Sig,b:Sig) -> i64 {
   返 配 a {
-    Plain(t) => 若(bytes.len(t),a,b);
-    Callable(p,r) => 配 b {
-      Plain(u) => a;
-      Callable(q,s) => Callable(joinParams(p,q),若(bytes.len(r),r,s));
-    };
+    Plain(t) => 配 b { Plain(u) => bytes.eq(t,u); Opaque => 0; Callable(q,s) => 0; };
+    Opaque => 配 b { Plain(u) => 0; Opaque => 1; Callable(q,s) => 0; };
+    Callable(p,r) => 配 b { Plain(u) => 0; Opaque => 0; Callable(q,s) => and(paramsEqual(p,q),sigEqual(r,s)); };
   };
 }
 函 lowerLet(f:Frame,n:Bytes,rawT:Bytes,v:Value,body:Expr,scope:Scope,prior:Stream,tail:i64) -> Value {
@@ -256,35 +382,35 @@
     inStream(code,valueStream(no)));
 }
 
-型 Expectations { Signature(ps:Params); Builtin(index:i64,slot:i64); Dynamic; }
+型 Expectations { Signature(ps:Params,ret:Sig); Builtin(index:i64,slot:i64); Dynamic; UntypedCall; }
 型 Arguments { ArgumentsAt(rs:Regs,remaining:Expectations,eff:OfferSet,stream:Stream); }
-函 substituteArg(f:Frame,n:Bytes,rest:Params,x:Expr,scope:Scope) -> Expectations {
+函 substituteArg(f:Frame,n:Bytes,rest:Params,ret:Sig,x:Expr,scope:Scope) -> Expectations {
   返 配 x { Variable(k) => {
     令 shadowKind=配 binding(scope,k) { Unbound => 0; Local(ln,ls,lr,le,lfl,lrest) => 若(lfl,2,1); };
     令 ck=若(shadowKind,k,canonicalPropType(canonicalType(k)));
     令 concrete=and(eq(shadowKind,0),or(bytes.eq(ck,"True"),bytes.eq(ck,"False")));
     令 target=若(eq(shadowKind,2),bytes.concat("@shadow:",k),若(concrete,ck,bytes.concat("@",k)));
-    返 Signature(instantiateParams(rest,bytes.concat("@",n),target));
+    返 配 instantiateCall(f,rest,ret,bytes.concat("@",n),target) { JoinedCallAt(ips,iret) => Signature(ips,iret); };
   }; Integer(i) => badSubstitution(f); Literal(b) => badSubstitution(f); Apply(c,a) => badSubstitution(f);
     Lambda(ps,b) => badSubstitution(f); LetIn(k,t,v,b) => badSubstitution(f);
     Cond(c,y,b) => badSubstitution(f); Cases(v,a) => badSubstitution(f); };
 }
 函 badSubstitution(f:Frame) -> Expectations {
   令 invalid=required(f,0,3);
-  返 Signature(NoParams);
+  返 Signature(NoParams,Plain(""));
 }
 函 nextExpectation(f:Frame,p:Expectations,x:Expr,scope:Scope) -> Expectations {
-  返 配 p { Signature(ps) => 配 ps { NoParams => p; Param(n,t,rest) => 若(bytes.eq(t,"Prop"),substituteArg(f,n,rest,x,scope),Signature(rest)); };
-    Builtin(i,k) => Builtin(i,add(k,1)); Dynamic => Dynamic; };
+  返 配 p { Signature(ps,ret) => 配 ps { NoParams => p; Param(n,t,rest) => 若(bytes.eq(t,"Prop"),substituteArg(f,n,rest,ret,x,scope),Signature(rest,ret)); };
+    Builtin(i,k) => Builtin(i,add(k,1)); Dynamic => Dynamic; UntypedCall => UntypedCall; };
 }
 函 argumentType(f:Frame,p:Expectations) -> Bytes {
   返 配 p {
-    Signature(ps) => 配 ps { NoParams => { 令 bad=required(f,0,2); 返 ""; }; Param(n,t,rest) => t; };
-    Builtin(i,k) => primParam(i,k); Dynamic => "";
+    Signature(ps,ret) => 配 ps { NoParams => { 令 bad=required(f,0,2); 返 ""; }; Param(n,t,rest) => t; };
+    Builtin(i,k) => primParam(i,k); Dynamic => ""; UntypedCall => "";
   };
 }
 函 isDynamic(p:Expectations) -> i64 {
-  返 配 p { Signature(ps) => 0; Builtin(i,k) => 0; Dynamic => 1; };
+  返 配 p { Signature(ps,ret) => 0; Builtin(i,k) => 0; Dynamic => 1; UntypedCall => 0; };
 }
 函 arguments(f:Frame,xs:Exprs,scope:Scope,out:Stream,p:Expectations,rs:Regs,eff:OfferSet) -> Arguments {
   返 配 xs {
@@ -301,19 +427,18 @@
     };
   };
 }
-函 afterApply(p:Expectations,result:Bytes) -> Sig {
-  返 配 p { Signature(ps) => 配 ps { NoParams => Plain(result); Param(n,t,rest) => Callable(ps,result); };
-    Builtin(i,k) => Plain(result); Dynamic => Plain(result); };
+函 afterApply(p:Expectations) -> Sig {
+  返 配 p { Signature(ps,ret) => 配 ps { NoParams => ret; Param(n,t,rest) => Callable(ps,ret); };
+    Builtin(i,k) => Plain(""); Dynamic => Opaque; UntypedCall => Plain(""); };
 }
 函 applyClosure(f:Frame,c:Value,args:Exprs,scope:Scope,tail:i64) -> Value {
   令 cs=valueSig(c);
   令 ok=required(f,typeFits(sigName(cs),"Closure"),3);
-  令 known=配 cs { Plain(t) => required(f,or(eq(bytes.len(t),0),bytes.eq(t,"Closure")),7); Callable(p,r) => 1; };
-  令 ps=配 cs { Plain(t) => Dynamic; Callable(todo,result) => Signature(todo); };
-  令 ret=配 cs { Plain(t) => ""; Callable(todo,result) => result; };
+  令 known=配 cs { Plain(t) => required(f,or(eq(bytes.len(t),0),bytes.eq(t,"Closure")),7); Opaque => 1; Callable(p,r) => 1; };
+  令 ps=配 cs { Plain(t) => 若(bytes.len(t),Dynamic,UntypedCall); Opaque => Dynamic; Callable(todo,result) => Signature(todo,result); };
   返 配 arguments(f,args,scope,valueStream(c),ps,NoRegs,valueEff(c)) { ArgumentsAt(rs,p,e,out) => {
     令 d=freshReg(f);
-    返 V(d,afterApply(p,ret),e,inStream(Invoke(d,valueReg(c),rs,countArgs(args),tail,streamCode(out)),out));
+    返 V(d,afterApply(p),e,inStream(Invoke(d,valueReg(c),rs,countArgs(args),tail,streamCode(out)),out));
   }; };
 }
 函 lowerTaint(f:Frame,args:Exprs,scope:Scope,out:Stream) -> Value {
@@ -558,7 +683,7 @@
         applyClosure(f,nameValue(f,n,scope,out),args,scope,tail));
       Variant(fam,tag,fields) => {
         令 ok=required(f,eq(countParams(fields),countArgs(args)),2);
-        返 配 arguments(f,args,scope,out,Signature(fields),NoRegs,NoOffers) { ArgumentsAt(rs,p,e,after) => {
+        返 配 arguments(f,args,scope,out,Signature(fields,Plain(fam)),NoRegs,NoOffers) { ArgumentsAt(rs,p,e,after) => {
           令 d=freshReg(f);
           返 V(d,Plain(fam),e,inStream(MakeCtor(d,tag,rs,streamCode(after)),after));
         }; };
@@ -577,12 +702,12 @@
     };
   };
 }
-函 lowerDirect(f:Frame,fid:i64,ps:Params,ret:Bytes,args:Exprs,scope:Scope,out:Stream,tail:i64) -> Value {
+函 lowerDirect(f:Frame,fid:i64,ps:Params,ret:Sig,args:Exprs,scope:Scope,out:Stream,tail:i64) -> Value {
   令 edge=Offers(add(4294967296,fid),NoOffers);
-  返 配 arguments(f,args,scope,streamAddSit(out,edge),Signature(ps),NoRegs,edge) {
+  返 配 arguments(f,args,scope,streamAddSit(out,edge),Signature(ps,ret),NoRegs,edge) {
     ArgumentsAt(rs,p,e,after) => {
       令 d=freshReg(f);
-      返 V(d,Plain(ret),e,inStream(Direct(d,fid,rs,tail,streamCode(after)),after));
+      返 V(d,afterApply(p),e,inStream(Direct(d,fid,rs,tail,streamCode(after)),after));
     };
   };
 }
@@ -650,6 +775,22 @@
     返 bindParams(f,rest,Local(n,Plain(t),r,NoOffers,0,scope),nextLeg);
   }; };
 }
+函 mangleForParams(f:Frame,ps:Params,fid:i64,s:Sig) -> Sig {
+  返 配 ps {
+    NoParams => s;
+    Param(n,t,rest) => 若(bytes.eq(t,"Prop"),{
+      令 from=bytes.concat("@",n);
+      令 to=bytes.concat(vec.bytes(auditUnsigned(vec.append(vec.new(16),"@cap:"),fid)),bytes.concat(":",n));
+      返 mangleForParams(f,rest,fid,instantiateSig(f,s,from,to));
+    },mangleForParams(f,rest,fid,s));
+  };
+}
+函 mangleScope(f:Frame,env:Scope,ps:Params,fid:i64) -> Scope {
+  返 配 env {
+    Unbound => Unbound;
+    Local(n,s,r,e,fl,rest) => Local(n,mangleForParams(f,ps,fid,s),r,e,fl,mangleScope(f,rest,ps,fid));
+  };
+}
 函 lowerLambda(parent:Frame,ps:Params,b:Expr,outer:Scope,out:Stream) -> Value {
   返 配 parent { FrameAt(session,parentCounts) => {
     令 fid=bump(stateOf(parent),4);
@@ -657,15 +798,17 @@
     令 f=FrameAt(session,counters);
     返 配 captures(f,b,ps,outer,Unbound,NoRegs,emptyLedger()) { Captured(env,rs,capLeg) => {
       令 cap=countRegs(rs);
-      返 配 bindParams(f,ps,env,capLeg) { ParamsBound(scope,initLeg) => {
+      令 safeEnv=mangleScope(f,env,ps,fid);
+      返 配 bindParams(f,ps,safeEnv,capLeg) { ParamsBound(scope,initLeg) => {
         令 params=sub(bytes.u32_le(counters,0),cap);
         令 v=lowerExpr(f,b,scope,StreamAt(Done,streamWorkers(out),initLeg),1);
         令 code=reverseCode(streamCode(valueStream(v)),Done);
-        令 result=sigName(valueSig(v));
+        令 vsig=valueSig(v);
+        令 result=sigName(vsig);
         令 w=W(vec.bytes(auditUnsigned(vec.append(vec.new(16),"$lam"),fid)),fid,cap,params,bytes.u32_le(counters,0),
           result,code,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
         令 d=freshReg(parent);
-        返 V(d,Callable(ps,result),valueEff(v),StreamAt(MakeClosure(d,fid,countParams(ps),rs,streamCode(out)),w,streamLedger(out)));
+        返 V(d,Callable(ps,vsig),valueEff(v),StreamAt(MakeClosure(d,fid,countParams(ps),rs,streamCode(out)),w,streamLedger(out)));
       }; };
     }; };
   }; };
@@ -760,11 +903,18 @@
   令 check=若(duplicate,bytes.set(state,0,5),state);
   返 mapPut(tab,h,n,d);
 }
-函 headers(ds:Decls,tab:Symbols,id:i64,state:Bytes) -> Headers {
+函 defaultEntryParams(ps:Params) -> Params {
+  返 配 ps { NoParams => NoParams; Param(n,t,rest) => Param(n,若(bytes.len(t),t,"i64"),defaultEntryParams(rest)); };
+}
+函 headers(entry:Bytes,ds:Decls,tab:Symbols,id:i64,state:Bytes) -> Headers {
   返 配 ds {
     NoDecls => HeadersAt(tab,id);
-    Function(n,p,r,b,more) => headers(more,declare(tab,n,Procedure(id,normalParams(p,NoNames),
-      若(bytes.len(r),normalType(r,propNames(p,NoNames)),r)),state),add(id,1),state);
+    Function(n,p,r,b,more) => {
+      令 ps0=normalParams(p,NoNames);
+      令 ps=若(and(bytes.eq(n,entry),eq(countParams(ps0),3)),defaultEntryParams(ps0),ps0);
+      令 ret=若(bytes.len(r),normalType(r,propNames(ps,NoNames)),r);
+      返 headers(entry,more,declare(tab,n,Procedure(id,ps,Plain(ret)),state),add(id,1),state);
+    };
     Constructor(n,f,t,p,more) => {
       令 key=bytes.concat("@family.",f);
       令 hash=nameHash(key,0,2166136261);
@@ -773,7 +923,7 @@
       令 ok=若(reserved,bytes.set(state,0,5),
         若(and(eq(previous,t),lt(t,4096)),state,bytes.set(state,0,6)));
       令 families=mapPut(tab,hash,key,Variant(f,add(t,1),NoParams));
-      返 headers(more,declare(families,n,Variant(f,t,normalParams(p,NoNames)),state),id,state);
+      返 headers(entry,more,declare(families,n,Variant(f,t,normalParams(p,NoNames)),state),id,state);
     };
   };
 }
@@ -791,18 +941,20 @@
       令 frame=FrameAt(SessionAt(tab,all,state),counts);
       返 配 definition(frame,n) {
         Procedure(fid,p,old) => {
-          令 ret=若(bytes.len(rawRet),normalType(rawRet,propNames(ps,NoNames)),rawRet);
+          令 ret=若(bytes.len(rawRet),normalType(rawRet,propNames(p,NoNames)),rawRet);
           令 valid=若(bytes.len(ret),checkType(frame,ret),1);
           返 配 bindParams(frame,p,Unbound,emptyLedger()) { ParamsBound(scope,initLeg) => {
             令 params=bytes.u32_le(counts,0);
             令 v=lowerExpr(frame,b,scope,StreamAt(Done,ws,initLeg),1);
-            令 actual=sigName(valueSig(v));
+            令 vsig=valueSig(v);
+            令 actual=sigName(vsig);
             令 ok=required(frame,assignFits(actual,ret),3);
-            令 result=若(bytes.len(ret),ret,actual);
+            令 resSig=若(bytes.len(ret),若(bytes.eq(ret,"Closure"),若(bytes.len(actual),vsig,Plain(ret)),Plain(ret)),vsig);
+            令 result=sigName(resSig);
             令 c=reverseCode(streamCode(valueStream(v)),Done);
             令 w=W(n,fid,0,params,bytes.u32_le(counts,0),result,c,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
-            令 grew=and(eq(bytes.len(old),0),lt(0,bytes.len(result)));
-            令 table=若(grew,mapPut(tab,nameHash(n,0,2166136261),n,Procedure(fid,p,result)),tab);
+            令 grew=and(eq(sigEqual(old,resSig),0),lt(0,bytes.len(result)));
+            令 table=若(grew,mapPut(tab,nameHash(n,0,2166136261),n,Procedure(fid,p,resSig)),tab);
             返 若(bytes.get(state,0),PassAt(w,table,changed),lowerPass(more,all,state,table,w,or(changed,grew)));
           }; };
         };
@@ -906,7 +1058,7 @@
 }
 函 lower(entry:Bytes,ds:Decls) -> Lowered {
   令 state=bytes.alloc(8);
-  返 配 headers(ds,EmptyMap,0,state) { HeadersAt(tab,count) =>
+  返 配 headers(entry,ds,EmptyMap,0,state) { HeadersAt(tab,count) =>
     若(bytes.get(state,0),LowerError(diagnostic(bytes.get(state,0))),runPass(entry,ds,tab,state,count,若(lt(count,32),add(count,1),32)));
   };
 }
