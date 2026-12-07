@@ -784,3 +784,8 @@ roots = ["LivingMindMap"]
 name = "NonlinearNullConeGravity"
 srcDir = "nonlinear-nullcone-gravity"
 roots = ["NonlinearNullConeGravity"]
+
+[[lean_lib]]
+name = "Wall2QuantumGravityNoGo"
+srcDir = "wall2-qg-nogo"
+roots = ["Wall2QuantumGravityNoGo"]

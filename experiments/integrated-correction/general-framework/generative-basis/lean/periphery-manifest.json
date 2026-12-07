@@ -2102,6 +2102,20 @@
       "receipt": "nonlinear-nullcone-gravity/nonlinear-nullcone-gravity-verification.json",
       "checker": "nonlinear-nullcone-gravity/check_nonlinear_nullcone_gravity.py",
       "tamper_test": "nonlinear-nullcone-gravity/test_nonlinear_nullcone_gravity_tampers.py"
+    },
+    {
+      "module": "Wall2QuantumGravityNoGo",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "wall2-quantum-gravity-triple-no-go-shear-dressing-uncertainty",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "receipt": "wall2-qg-nogo/wall2-qg-nogo-verification.json",
+      "checker": "wall2-qg-nogo/check_wall2_nogo.py",
+      "tamper_test": "wall2-qg-nogo/test_wall2_nogo_tampers.py"
     }
   ]
 }
