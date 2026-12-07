@@ -46,4 +46,4 @@ The remaining ~145+ folders in [`experiments/`](../../../experiments/README.md) 
 - **What they do:** Stress-test formal boundary sharpness, test pre-registered predictions (`H*` / `W*`) against controlled simulators, verify exact rational guard logic (`tools/daoli.py`), and pinpoint internal failure regimes (such as `B5`'s `4/11` failed predictions, `SI-H1-H4`'s `3/4` defeats, `ECL-B3`/`ECL-LA3` defeats, and `SF2` v1–v3 referee-caught bugs).
 - **What they do NOT do:** They never substitute for real-LLM, biological, or production-system empirical contact, and cannot establish that real systems obey a theorem's premises.
 
-**Next:** [All 165 Frozen Tests (Failures First)](../../../TESTS.md) · [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses (4 Pillars × 151 Domains)](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md)
+**Next:** [All 165 Frozen Tests (Failures First)](../../../TESTS.md) · [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses (4 Pillars × 152 Domains)](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md)

@@ -799,3 +799,8 @@ roots = ["LorentzianSplittingTheorem"]
 name = "ApproxHSMIAndEffectiveQNEC"
 srcDir = "approx-hsmi-effective-qnec"
 roots = ["ApproxHSMIAndEffectiveQNEC"]
+
+[[lean_lib]]
+name = "ApproxHSMIAndFiniteCapacityQNEC"
+srcDir = "approx-hsmi-finite-capacity"
+roots = ["ApproxHSMIAndFiniteCapacityQNEC"]

@@ -156,7 +156,8 @@
         "NonlinearNullConeGravity",
         "Wall2QuantumGravityNoGo",
         "LorentzianSplittingTheorem",
-        "ApproxHSMIAndEffectiveQNEC"
+        "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -207,7 +208,8 @@
         "NonlinearNullConeGravity",
         "Wall2QuantumGravityNoGo",
         "LorentzianSplittingTheorem",
-        "ApproxHSMIAndEffectiveQNEC"
+        "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC"
       ]
     },
     "L1-L3-constructive": {
