@@ -104,7 +104,7 @@ def lorentzianSplittingConfigWitness : LorentzianSplittingConfig where
 positive Jacobson–Raychaudhuri horizon Newton constant. -/
 structure LorentzianSplittingTheoremLaw (cfg : LorentzianSplittingConfig) : Prop where
   busemannCalibrated :
-    ∀ {X : Type*} {S : LorentzianCausalSpace X} {γ : ℝ → X},
+    ∀ {X : Type} {S : LorentzianCausalSpace X} {γ : ℝ → X},
       CompleteTimelikeLine S γ → ∀ s : ℝ, bPlus S γ (γ s) = s ∧ bMinus S γ (γ s) = s
   ellipticPConvex :
     ∀ {t x v_t v_x : ℝ}, 0 < t ^ 2 - x ^ 2 → (v_t, v_x) ≠ (0, 0) →
@@ -136,9 +136,9 @@ theorem lorentzianSplittingTheoremLaw_inhabited :
 /-! ## Section 2: End-to-End Raychaudhuri–Elliptic–Splitting–Blowup Chain -/
 
 /-- Named output bundle for `splitting_to_tangent_cone_chain`. -/
-structure SplittingToTangentConeChainResult {Y Σ : Type*}
-    (C : LorentzianCausalSpace Y) (d_Σ : OperationalSpace.Distinguishability Σ)
-    (Φ : ℝ × Σ → Y) (p₀ : Σ) (x₀ : Y) (σMinus σPlus : ℝ → Y)
+structure SplittingToTangentConeChainResult {Y Slice : Type*}
+    (C : LorentzianCausalSpace Y) (dSlice : OperationalSpace.Distinguishability Slice)
+    (Φ : ℝ × Slice → Y) (p₀ : Slice) (x₀ : Y) (σMinus σPlus : ℝ → Y)
     (p_exp K hbar η_S : ℝ) (A : ℝ → ℝ) (lam0 : ℝ) : Prop where
   newtonConstPos : 0 < horizonNewtonConstant hbar η_S
   sqrtAreaConcaveAt : deriv (deriv (fun t => Real.sqrt (A t))) lam0 ≤ 0
@@ -146,17 +146,17 @@ structure SplittingToTangentConeChainResult {Y Σ : Type*}
     ∀ {t x v_t v_x : ℝ}, 0 < t ^ 2 - x ^ 2 → (v_t, v_x) ≠ (0, 0) →
       0 < deriv (deriv (fun s => lorentzPHamiltonian p_exp (t + s * v_t) (x + s * v_x))) 0
   blowupLimitZero : Tendsto (fun ε : ℝ => ε ^ 2 * K) (𝓝[>] 0) (𝓝 0)
-  tangentConeSplits : TangentConeSplittingResult C d_Σ Φ p₀ x₀ σMinus σPlus
+  tangentConeSplits : TangentConeSplittingResult C dSlice Φ p₀ x₀ σMinus σPlus
 
 /-- **End-to-End Splitting-to-Tangent-Cone Chain (`splitting_to_tangent_cone_chain`):**
 Chains Raychaudhuri `√A` concavity (`GravityAttractionBridge.sqrt_area_second_deriv_raychaudhuri`)
 and positive horizon Newton constant (`InevitableLaws.horizonNewtonConstant`), elliptic `0 < p < 1`
 d'Alembertian convexity, blow-up curvature vanishing `ε² * K → 0`, zero-gap co-ray line gluing,
 and global `ℝ × Σ` Minkowski product splitting isometry. -/
-theorem splitting_to_tangent_cone_chain {Y Σ : Type*}
-    {C : LorentzianCausalSpace Y} {d_Σ : OperationalSpace.Distinguishability Σ}
-    {Φ : ℝ × Σ → Y} {p₀ q₀ : Σ} {x₀ : Y} {σMinus σPlus : ℝ → Y}
-    (hData : TangentConeSplittingData C d_Σ Φ p₀ q₀ x₀ σMinus σPlus)
+theorem splitting_to_tangent_cone_chain {Y Slice : Type*}
+    {C : LorentzianCausalSpace Y} {dSlice : OperationalSpace.Distinguishability Slice}
+    {Φ : ℝ × Slice → Y} {p₀ q₀ : Slice} {x₀ : Y} {σMinus σPlus : ℝ → Y}
+    (hData : TangentConeSplittingData C dSlice Φ p₀ q₀ x₀ σMinus σPlus)
     {p_exp K hbar η_S : ℝ} (hp0 : 0 < p_exp) (hp1 : p_exp < 1)
     (hhbar : 0 < hbar) (hη : 0 < η_S)
     {A θ : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) {lam0 σSq Rkk : ℝ} (hlam0 : lam0 ∈ s)
@@ -164,7 +164,7 @@ theorem splitting_to_tangent_cone_chain {Y Σ : Type*}
     (hA_deriv : ∀ lam ∈ s, HasDerivAt A (θ lam * A lam) lam)
     (hθ_deriv : HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam0) ^ 2 - σSq - Rkk) lam0)
     (hσ : 0 ≤ σSq) (hR : 0 ≤ Rkk) :
-    SplittingToTangentConeChainResult C d_Σ Φ p₀ x₀ σMinus σPlus p_exp K hbar η_S A lam0 := by
+    SplittingToTangentConeChainResult C dSlice Φ p₀ x₀ σMinus σPlus p_exp K hbar η_S A lam0 := by
   have hG : 0 < horizonNewtonConstant hbar η_S := by
     unfold horizonNewtonConstant
     positivity
@@ -275,17 +275,19 @@ theorem lorentzian_splitting_evaluative_non_entails {Pos F : Type} (p : Pos) (f 
 Via `Becoming.Kernel.Modal.ParamIndep.cannot_entail`, `LorentzianSplittingTheoremLaw` cannot
 entail any evaluative target falsified at a counter-parameter `v₀ : Eval`. -/
 theorem lorentzian_splitting_cannot_entail_target {Eval : Type}
-    (target : Eval → Prop) (v v₀ : Eval) (hFail : ¬ target v₀) :
+    (target : Eval → Prop) (v₀ : Eval) (hFail : ¬ target v₀) :
     ParamIndep (fun (cfg : LorentzianSplittingConfig) (_ : Eval) =>
       LorentzianSplittingTheoremLaw cfg) ∧
     ¬ ∀ cfg e, LorentzianSplittingTheoremLaw cfg → target e := by
   let indLaw : LorentzianSplittingConfig → Eval → Prop :=
     fun cfg _ => LorentzianSplittingTheoremLaw cfg
   have hInd : ParamIndep indLaw := fun _ _ _ h => h
-  have hWit : indLaw lorentzianSplittingConfigWitness v :=
+  have hWit : indLaw lorentzianSplittingConfigWitness v₀ :=
     lorentzianSplittingTheoremLaw_inhabited
-  exact ⟨hInd, hInd.cannot_entail
-    (d := lorentzianSplittingConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
+  have hNot : ¬ ∀ cfg e, LorentzianSplittingTheoremLaw cfg → target e := by
+    simpa only [indLaw] using
+      hInd.cannot_entail (d := lorentzianSplittingConfigWitness) (v := v₀) (v₀ := v₀) hWit hFail
+  exact ⟨hInd, hNot⟩
 
 end
 

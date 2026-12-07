@@ -42,7 +42,7 @@ inductive CausalZigzag {X : Type*} (S : LorentzianCausalSpace X) : X → X → T
 /-- Null/radar length of a piecewise-causal zigzag with respect to a time function `f : X → ℝ`. -/
 def zigzagNullLen {X : Type*} {S : LorentzianCausalSpace X} (f : X → ℝ) :
     {x y : X} → CausalZigzag S x y → ℝ
-  | x, _, .nil x => 0
+  | _, _, .nil _ => 0
   | x, _, .step (y := y) _ rest => |f y - f x| + zigzagNullLen f rest
 
 theorem zigzagNullLen_nonneg {X : Type*} {S : LorentzianCausalSpace X} (f : X → ℝ) :
@@ -66,7 +66,7 @@ theorem zigzagNullLen_append {X : Type*} {S : LorentzianCausalSpace X} (f : X �
 /-- Reversal of a piecewise-causal zigzag. -/
 def CausalZigzag.reverse {X : Type*} {S : LorentzianCausalSpace X} :
     {x y : X} → CausalZigzag S x y → CausalZigzag S y x
-  | x, _, .nil x => .nil x
+  | x, _, .nil _ => .nil x
   | _, _, .step h rest => rest.reverse.append (.step h.symm (.nil _))
 
 theorem zigzagNullLen_reverse {X : Type*} {S : LorentzianCausalSpace X} (f : X → ℝ) :
@@ -156,16 +156,16 @@ def realRadarDistToDistinguishability {X : Type*} (S : LorentzianCausalSpace X) 
 
 /-- Causal precedence on the Lorentzian product `ℝ × Σ` with spatial metric `d`:
 `d.dist p q ≤ t₂ - t₁`. -/
-def prodPrec {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) (a b : ℝ × Σ) : Prop :=
+def prodPrec {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) (a b : ℝ × Slice) : Prop :=
   d.dist a.2 b.2 ≤ b.1 - a.1
 
 /-- Exact Lorentzian product time separation on `ℝ × Σ`:
 `√(max 0 ((t₂ - t₁)² - d(p, q)²))` when `t₁ ≤ t₂`, and `0` when `t₂ < t₁`. -/
-def prodTau {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) (a b : ℝ × Σ) : ℝ :=
+def prodTau {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) (a b : ℝ × Slice) : ℝ :=
   if a.1 ≤ b.1 then Real.sqrt (max 0 ((b.1 - a.1) ^ 2 - (d.dist a.2 b.2) ^ 2)) else 0
 
-theorem prodTau_reverse_triangle {Σ : Type*} (d : OperationalSpace.Distinguishability Σ)
-    {a b c : ℝ × Σ} (hab : prodPrec d a b) (hbc : prodPrec d b c) :
+theorem prodTau_reverse_triangle {Slice : Type*} (d : OperationalSpace.Distinguishability Slice)
+    {a b c : ℝ × Slice} (hab : prodPrec d a b) (hbc : prodPrec d b c) :
     prodTau d a b + prodTau d b c ≤ prodTau d a c := by
   have dt₁_nn : 0 ≤ b.1 - a.1 := le_trans (d.dist_nonneg a.2 b.2) hab
   have dt₂_nn : 0 ≤ c.1 - b.1 := le_trans (d.dist_nonneg b.2 c.2) hbc
@@ -175,14 +175,19 @@ theorem prodTau_reverse_triangle {Σ : Type*} (d : OperationalSpace.Distinguisha
   have hd₁_nn : 0 ≤ d.dist a.2 b.2 := d.dist_nonneg a.2 b.2
   have hd₂_nn : 0 ≤ d.dist b.2 c.2 := d.dist_nonneg b.2 c.2
   have hd₃_nn : 0 ≤ d.dist a.2 c.2 := d.dist_nonneg a.2 c.2
-  have hDiff₁ : 0 ≤ (b.1 - a.1) ^ 2 - (d.dist a.2 b.2) ^ 2 := by nlinarith
-  have hDiff₂ : 0 ≤ (c.1 - b.1) ^ 2 - (d.dist b.2 c.2) ^ 2 := by nlinarith
+  have hDiff₁ : 0 ≤ (b.1 - a.1) ^ 2 - (d.dist a.2 b.2) ^ 2 := by
+    unfold prodPrec at hab
+    nlinarith [hab, hd₁_nn, dt₁_nn]
+  have hDiff₂ : 0 ≤ (c.1 - b.1) ^ 2 - (d.dist b.2 c.2) ^ 2 := by
+    unfold prodPrec at hbc
+    nlinarith [hbc, hd₂_nn, dt₂_nn]
   have hac : prodPrec d a c := by
     unfold prodPrec at hab hbc ⊢
     linarith [d.dist_triangle a.2 b.2 c.2]
   have hDiff₃ : 0 ≤ (c.1 - a.1) ^ 2 - (d.dist a.2 c.2) ^ 2 := by
     have dt₃_nn : 0 ≤ c.1 - a.1 := by linarith
-    nlinarith [hac]
+    unfold prodPrec at hac
+    nlinarith [hac, hd₃_nn, dt₃_nn]
   simp only [prodTau, ha_le_b, hb_le_c, ha_le_c, if_true,
     max_eq_right hDiff₁, max_eq_right hDiff₂, max_eq_right hDiff₃]
   let dt₁ := b.1 - a.1
@@ -224,13 +229,13 @@ theorem prodTau_reverse_triangle {Σ : Type*} (d : OperationalSpace.Distinguisha
     _ ≤ Real.sqrt (dt₃ ^ 2 - dx₃ ^ 2) := Real.sqrt_le_sqrt hSqBound
 
 /-- Complete `LorentzianCausalSpace (ℝ × Σ)` induced by any spatial `Distinguishability Σ`. -/
-def minkowskiProdSpace {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) :
-    LorentzianCausalSpace (ℝ × Σ) where
+def minkowskiProdSpace {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) :
+    LorentzianCausalSpace (ℝ × Slice) where
   prec := prodPrec d
   prec_refl a := by unfold prodPrec; rw [d.dist_self, sub_self]
-  prec_trans hab hbc := by
+  prec_trans := fun {x y z} hab hbc => by
     unfold prodPrec at hab hbc ⊢
-    linarith [d.dist_triangle _ _ _]
+    linarith [d.dist_triangle x.2 y.2 z.2]
   tau := prodTau d
   tau_nonneg a b := by
     unfold prodTau
@@ -251,14 +256,14 @@ def minkowskiProdSpace {Σ : Type*} (d : OperationalSpace.Distinguishability Σ)
     · rfl
   reverse_triangle hab hbc := prodTau_reverse_triangle d hab hbc
 
-theorem minkowskiProd_line_complete {Σ : Type*} (d : OperationalSpace.Distinguishability Σ)
-    (p : Σ) : CompleteTimelikeLine (minkowskiProdSpace d) (fun t => (t, p)) where
+theorem minkowskiProd_line_complete {Slice : Type*} (d : OperationalSpace.Distinguishability Slice)
+    (p : Slice) : CompleteTimelikeLine (minkowskiProdSpace d) (fun t => (t, p)) where
   prec_iff_le s t := by
     change prodPrec d (s, p) (t, p) ↔ s ≤ t
     unfold prodPrec
     rw [d.dist_self]
     exact sub_nonneg
-  unit_speed hst := by
+  unit_speed := fun {s t} hst => by
     change prodTau d (s, p) (t, p) = t - s
     unfold prodTau
     simp only [hst, if_true, d.dist_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
@@ -266,12 +271,12 @@ theorem minkowskiProd_line_complete {Σ : Type*} (d : OperationalSpace.Distingui
     have hSq : 0 ≤ (t - s) ^ 2 := sq_nonneg _
     rw [max_eq_right hSq, Real.sqrt_sq (sub_nonneg.mpr hst)]
 
-theorem minkowskiProd_zero_busemann_gap {Σ : Type*} (d : OperationalSpace.Distinguishability Σ)
-    (p₀ : Σ) (x : ℝ × Σ) :
+theorem minkowskiProd_zero_busemann_gap {Slice : Type*} (d : OperationalSpace.Distinguishability Slice)
+    (p₀ : Slice) (x : ℝ × Slice) :
     bPlus (minkowskiProdSpace d) (fun t => (t, p₀)) x = x.1 ∧
     bMinus (minkowskiProdSpace d) (fun t => (t, p₀)) x = x.1 := by
   let S := minkowskiProdSpace d
-  let γ : ℝ → ℝ × Σ := fun t => (t, p₀)
+  let γ : ℝ → ℝ × Slice := fun t => (t, p₀)
   have hγ := minkowskiProd_line_complete d p₀
   have hDom : InLineDomain S γ x := {
     past_bound := ⟨d.dist p₀ x.2 - x.1, by
@@ -284,31 +289,105 @@ theorem minkowskiProd_zero_busemann_gap {Σ : Type*} (d : OperationalSpace.Disti
       linarith⟩
   }
   have hPlusUB : bPlus S γ x ≤ x.1 := by
-    have hMem : x.1 ∈ bPlusSet S γ x := by
-      refine ⟨x.1 + d.dist x.2 p₀, ?_, ?_⟩
-      · change prodPrec d x (x.1 + d.dist x.2 p₀, p₀)
-        unfold prodPrec
-        linarith
-      · unfold bPlusApprox
-        change x.1 + d.dist x.2 p₀ - prodTau d x (x.1 + d.dist x.2 p₀, p₀) = x.1
-        unfold prodTau
-        have hLe : x.1 ≤ x.1 + d.dist x.2 p₀ := by linarith [d.dist_nonneg x.2 p₀]
-        have hEq : (x.1 + d.dist x.2 p₀ - x.1) ^ 2 - d.dist x.2 p₀ ^ 2 = 0 := by ring
-        simp [hLe, hEq]
-    exact csInf_le (bPlusSet_bddBelow hγ hDom) hMem
+    apply le_of_forall_pos_le_add
+    intro ε hε
+    let d₀ := d.dist x.2 p₀
+    have hd₀ : 0 ≤ d₀ := d.dist_nonneg x.2 p₀
+    let dt := d₀ + d₀ ^ 2 / (2 * ε) + ε + 1
+    have hdt_sub : 0 ≤ dt - ε := by
+      have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+      dsimp [dt]
+      linarith
+    have hPrec : S.prec x (γ (x.1 + dt)) := by
+      change prodPrec d x (x.1 + dt, p₀)
+      unfold prodPrec
+      have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+      dsimp [dt, d₀]
+      linarith
+    have hMem : bPlusApprox S γ x (x.1 + dt) ∈ bPlusSet S γ x := ⟨x.1 + dt, hPrec, rfl⟩
+    have hApproxLe : bPlusApprox S γ x (x.1 + dt) ≤ x.1 + ε := by
+      unfold bPlusApprox
+      change (x.1 + dt) - prodTau d x (x.1 + dt, p₀) ≤ x.1 + ε
+      unfold prodTau
+      have hLe : x.1 ≤ x.1 + dt := by linarith
+      have hDiff : 0 ≤ (x.1 + dt - x.1) ^ 2 - d₀ ^ 2 := by
+        have hGe : d₀ ≤ dt := by
+          have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+          dsimp [dt]
+          linarith
+        nlinarith [hd₀]
+      rw [if_pos hLe, max_eq_right hDiff]
+      have hSqLe : (dt - ε) ^ 2 ≤ (x.1 + dt - x.1) ^ 2 - d₀ ^ 2 := by
+        have hTwoEps : 2 * ε * (d₀ ^ 2 / (2 * ε)) = d₀ ^ 2 := by field_simp
+        have hKey : d₀ ^ 2 + ε ^ 2 ≤ 2 * ε * dt := by
+          have hMul : 2 * ε * dt = 2 * ε * d₀ + d₀ ^ 2 + 2 * ε ^ 2 + 2 * ε := by
+            dsimp [dt]
+            linear_combination hTwoEps
+          nlinarith [mul_nonneg hε.le hd₀]
+        nlinarith
+      have hSqrt : dt - ε ≤ Real.sqrt ((x.1 + dt - x.1) ^ 2 - d₀ ^ 2) := by
+        calc dt - ε = Real.sqrt ((dt - ε) ^ 2) := (Real.sqrt_sq hdt_sub).symm
+          _ ≤ Real.sqrt ((x.1 + dt - x.1) ^ 2 - d₀ ^ 2) := Real.sqrt_le_sqrt hSqLe
+      change (x.1 + dt) - Real.sqrt ((x.1 + dt - x.1) ^ 2 - d.dist x.2 p₀ ^ 2) ≤ x.1 + ε
+      linarith
+    exact (csInf_le (bPlusSet_bddBelow hγ hDom) hMem).trans hApproxLe
   have hMinusLB : x.1 ≤ bMinus S γ x := by
-    have hMem : x.1 ∈ bMinusSet S γ x := by
-      refine ⟨d.dist p₀ x.2 - x.1, ?_, ?_⟩
-      · change prodPrec d (-(d.dist p₀ x.2 - x.1), p₀) x
-        unfold prodPrec
+    apply le_of_forall_pos_le_add
+    intro ε hε
+    let d₀ := d.dist p₀ x.2
+    have hd₀ : 0 ≤ d₀ := d.dist_nonneg p₀ x.2
+    let dt := d₀ + d₀ ^ 2 / (2 * ε) + ε + 1
+    let r := dt - x.1
+    have hdt_sub : 0 ≤ dt - ε := by
+      have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+      dsimp [dt]
+      linarith
+    have hPrec : S.prec (γ (-r)) x := by
+      change prodPrec d (-r, p₀) x
+      unfold prodPrec
+      have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+      dsimp [r, dt, d₀]
+      linarith
+    have hMem : bMinusApprox S γ x r ∈ bMinusSet S γ x := ⟨r, hPrec, rfl⟩
+    have hLeApprox : x.1 ≤ bMinusApprox S γ x r + ε := by
+      unfold bMinusApprox
+      change x.1 ≤ -r + prodTau d (-r, p₀) x + ε
+      unfold prodTau
+      have hLe : -r ≤ x.1 := by
+        have hGe : d₀ ≤ dt := by
+          have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+          dsimp [dt]
+          linarith
+        dsimp [r]
         linarith
-      · unfold bMinusApprox
-        change -(d.dist p₀ x.2 - x.1) + prodTau d (-(d.dist p₀ x.2 - x.1), p₀) x = x.1
-        unfold prodTau
-        have hLe : -(d.dist p₀ x.2 - x.1) ≤ x.1 := by linarith [d.dist_nonneg p₀ x.2]
-        have hEq : (x.1 - -(d.dist p₀ x.2 - x.1)) ^ 2 - d.dist p₀ x.2 ^ 2 = 0 := by ring
-        simp [hLe, hEq]
-    exact le_csSup (bMinusSet_bddAbove hγ hDom) hMem
+      have hDiff : 0 ≤ (x.1 - -r) ^ 2 - d₀ ^ 2 := by
+        have hEqDt : x.1 - -r = dt := by dsimp [r]; ring
+        have hGe : d₀ ≤ dt := by
+          have hDiv : 0 ≤ d₀ ^ 2 / (2 * ε) := div_nonneg (sq_nonneg _) (by linarith)
+          dsimp [dt]
+          linarith
+        rw [hEqDt]
+        nlinarith [hd₀]
+      rw [if_pos hLe, max_eq_right hDiff]
+      have hSqLe : (dt - ε) ^ 2 ≤ (x.1 - -r) ^ 2 - d₀ ^ 2 := by
+        have hTwoEps : 2 * ε * (d₀ ^ 2 / (2 * ε)) = d₀ ^ 2 := by field_simp
+        have hEqDt : x.1 - -r = dt := by dsimp [r]; ring
+        have hKey : d₀ ^ 2 + ε ^ 2 ≤ 2 * ε * dt := by
+          have hMul : 2 * ε * dt = 2 * ε * d₀ + d₀ ^ 2 + 2 * ε ^ 2 + 2 * ε := by
+            dsimp [dt]
+            linear_combination hTwoEps
+          nlinarith [mul_nonneg hε.le hd₀]
+        rw [hEqDt]
+        nlinarith
+      have hSqrt : dt - ε ≤ Real.sqrt ((x.1 - -r) ^ 2 - d₀ ^ 2) := by
+        calc dt - ε = Real.sqrt ((dt - ε) ^ 2) := (Real.sqrt_sq hdt_sub).symm
+          _ ≤ Real.sqrt ((x.1 - -r) ^ 2 - d₀ ^ 2) := Real.sqrt_le_sqrt hSqLe
+      change x.1 ≤ -r + Real.sqrt ((x.1 - -r) ^ 2 - d.dist p₀ x.2 ^ 2) + ε
+      have hEqDt : x.1 - -r = dt := by dsimp [r]; ring
+      dsimp [d₀] at hSqrt
+      linarith
+    have hSup : bMinusApprox S γ x r ≤ bMinus S γ x := le_csSup (bMinusSet_bddAbove hγ hDom) hMem
+    linarith
   have hLe : bMinus S γ x ≤ bPlus S γ x := busemann_minus_le_plus hγ hDom
   exact ⟨le_antisymm hPlusUB (hMinusLB.trans hLe), le_antisymm (hLe.trans hPlusUB) hMinusLB⟩
 
@@ -339,7 +418,7 @@ theorem flat_strip_minkowski_isometry {X : Type*} (S : LorentzianCausalSpace X)
     rw [hL] at h1
     linarith
   have hC : C = -1 := by
-    have h1 := hQ 0 0 a a le_rfl ha.le le_rfl ha.le (by rw [sub_zero, sub_zero, abs_of_pos ha])
+    have h1 := hQ 0 0 a a le_rfl ha.le ha.le le_rfl (by simp [abs_of_pos ha])
     rw [hNull, hA] at h1
     have hSqPos : a ^ 2 ≠ 0 := pow_ne_zero 2 ha.ne'
     have hZero : (1 + C) * a ^ 2 = 0 := by linarith
@@ -373,38 +452,38 @@ unit-speed vertical lines `t ↦ Φ (t, p)`, causal horizon `d_Σ.dist p q ≤ t
 vanishing, and orthogonal quadratic splitting form `A * (t₂ - t₁)² + C * d_Σ(p, q)²`, `Φ` is an
 exact Lorentzian product isometry:
 `S.tau (Φ (t₁, p)) (Φ (t₂, q)) = √(max 0 ((t₂ - t₁)² - d_Σ(p, q)²))` for all `t₁ ≤ t₂`. -/
-theorem lorentzian_splitting_isometry {X Σ : Type*} (S : LorentzianCausalSpace X)
-    (d_Σ : OperationalSpace.Distinguishability Σ) (Φ : ℝ × Σ → X)
-    (p₀ q₀ : Σ) (hSep : 0 < d_Σ.dist p₀ q₀)
-    (hPrec : ∀ t₁ t₂ : ℝ, ∀ p q : Σ,
-      (S.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ d_Σ.dist p q ≤ t₂ - t₁))
-    (hLine : ∀ t₁ t₂ : ℝ, ∀ p : Σ, t₁ ≤ t₂ → S.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁)
-    (hNull : S.tau (Φ (0, p₀)) (Φ (d_Σ.dist p₀ q₀, q₀)) = 0)
-    (hQuad : ∃ A C : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Σ, d_Σ.dist p q ≤ t₂ - t₁ →
-      S.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + C * d_Σ.dist p q ^ 2) :
-    ∀ t₁ t₂ : ℝ, ∀ p q : Σ, t₁ ≤ t₂ →
+theorem lorentzian_splitting_isometry {X Slice : Type*} (S : LorentzianCausalSpace X)
+    (dSlice : OperationalSpace.Distinguishability Slice) (Φ : ℝ × Slice → X)
+    (p₀ q₀ : Slice) (hSep : 0 < dSlice.dist p₀ q₀)
+    (hPrec : ∀ t₁ t₂ : ℝ, ∀ p q : Slice,
+      (S.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ dSlice.dist p q ≤ t₂ - t₁))
+    (hLine : ∀ t₁ t₂ : ℝ, ∀ p : Slice, t₁ ≤ t₂ → S.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁)
+    (hNull : S.tau (Φ (0, p₀)) (Φ (dSlice.dist p₀ q₀, q₀)) = 0)
+    (hQuad : ∃ A C : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Slice, dSlice.dist p q ≤ t₂ - t₁ →
+      S.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + C * dSlice.dist p q ^ 2) :
+    ∀ t₁ t₂ : ℝ, ∀ p q : Slice, t₁ ≤ t₂ →
       S.tau (Φ (t₁, p)) (Φ (t₂, q)) =
-        Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (d_Σ.dist p q) ^ 2)) := by
+        Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (dSlice.dist p q) ^ 2)) := by
   obtain ⟨A, C, hQ⟩ := hQuad
   have hA : A = 1 := by
-    have h1 := hQ 0 1 p₀ p₀ (by rw [d_Σ.dist_self]; norm_num)
+    have h1 := hQ 0 1 p₀ p₀ (by rw [dSlice.dist_self]; norm_num)
     have hL := hLine 0 1 p₀ (by norm_num)
-    rw [hL, d_Σ.dist_self] at h1
+    rw [hL, dSlice.dist_self] at h1
     linarith
   have hC : C = -1 := by
-    have h1 := hQ 0 (d_Σ.dist p₀ q₀) p₀ q₀ (by rw [sub_zero])
+    have h1 := hQ 0 (dSlice.dist p₀ q₀) p₀ q₀ (by rw [sub_zero])
     rw [hNull, hA, sub_zero] at h1
-    have hSqPos : d_Σ.dist p₀ q₀ ^ 2 ≠ 0 := pow_ne_zero 2 hSep.ne'
-    have hZero : (1 + C) * d_Σ.dist p₀ q₀ ^ 2 = 0 := by linarith
+    have hSqPos : dSlice.dist p₀ q₀ ^ 2 ≠ 0 := pow_ne_zero 2 hSep.ne'
+    have hZero : (1 + C) * dSlice.dist p₀ q₀ ^ 2 = 0 := by linarith
     have hSum : 1 + C = 0 := (mul_eq_zero.mp hZero).resolve_right hSqPos
     linarith
   intro t₁ t₂ p q ht₁₂
-  by_cases hCausal : d_Σ.dist p q ≤ t₂ - t₁
+  by_cases hCausal : dSlice.dist p q ≤ t₂ - t₁
   · have hQPair := hQ t₁ t₂ p q hCausal
     rw [hA, hC] at hQPair
-    have hDiffNonneg : 0 ≤ (t₂ - t₁) ^ 2 - (d_Σ.dist p q) ^ 2 := by
+    have hDiffNonneg : 0 ≤ (t₂ - t₁) ^ 2 - (dSlice.dist p q) ^ 2 := by
       have hDt : 0 ≤ t₂ - t₁ := sub_nonneg.mpr ht₁₂
-      have hDnn : 0 ≤ d_Σ.dist p q := d_Σ.dist_nonneg p q
+      have hDnn : 0 ≤ dSlice.dist p q := dSlice.dist_nonneg p q
       nlinarith
     rw [max_eq_right hDiffNonneg]
     have hTauNonneg : 0 ≤ S.tau (Φ (t₁, p)) (Φ (t₂, q)) := S.tau_nonneg _ _
@@ -414,10 +493,10 @@ theorem lorentzian_splitting_isometry {X Σ : Type*} (S : LorentzianCausalSpace 
   · have hNotPrec : ¬ S.prec (Φ (t₁, p)) (Φ (t₂, q)) := by
       rwa [hPrec t₁ t₂ p q]
     rw [S.tau_zero_of_not_prec hNotPrec]
-    have hLt : t₂ - t₁ < d_Σ.dist p q := lt_of_not_ge hCausal
+    have hLt : t₂ - t₁ < dSlice.dist p q := lt_of_not_ge hCausal
     have hDt : 0 ≤ t₂ - t₁ := sub_nonneg.mpr ht₁₂
-    have hDiffNonpos : (t₂ - t₁) ^ 2 - (d_Σ.dist p q) ^ 2 ≤ 0 := by
-      have hDnn : 0 ≤ d_Σ.dist p q := d_Σ.dist_nonneg p q
+    have hDiffNonpos : (t₂ - t₁) ^ 2 - (dSlice.dist p q) ^ 2 ≤ 0 := by
+      have hDnn : 0 ≤ dSlice.dist p q := dSlice.dist_nonneg p q
       nlinarith
     rw [max_eq_left hDiffNonpos, Real.sqrt_zero]
 

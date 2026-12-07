@@ -67,16 +67,16 @@ theorem blowupCurvatureScale_homogeneous (K lam ε : ℝ) :
 
 /-- Time-translation continuous semigroup `(Δt, (t, p)) ↦ (t + Δt, p)` on the split product
 `ℝ × Σ`, instantiating `ScaleRenormalization.ContinuousTimeScaling.ContSemigroup`. -/
-def minkowskiProdTimeSemigroup (Σ : Type*) : ContSemigroup (ℝ × Σ) where
+def minkowskiProdTimeSemigroup (Slice : Type*) : ContSemigroup (ℝ × Slice) where
   flow Δt x := (x.1 + Δt, x.2)
   flow_zero x := by ext <;> simp
   flow_add _ _ x := by ext <;> simp [add_assoc]
 
 /-- The time-translation `ContSemigroup` preserves `prodTau` isometrically on `ℝ × Σ`. -/
-theorem minkowskiProdTimeSemigroup_isometry {Σ : Type*}
-    (d : OperationalSpace.Distinguishability Σ) (Δt : ℝ) (a b : ℝ × Σ) :
-    prodTau d ((minkowskiProdTimeSemigroup Σ).flow Δt a)
-      ((minkowskiProdTimeSemigroup Σ).flow Δt b) = prodTau d a b := by
+theorem minkowskiProdTimeSemigroup_isometry {Slice : Type*}
+    (d : OperationalSpace.Distinguishability Slice) (Δt : ℝ) (a b : ℝ × Slice) :
+    prodTau d ((minkowskiProdTimeSemigroup Slice).flow Δt a)
+      ((minkowskiProdTimeSemigroup Slice).flow Δt b) = prodTau d a b := by
   unfold prodTau minkowskiProdTimeSemigroup
   simp only [add_le_add_iff_right, add_sub_add_right_eq_sub]
 
@@ -85,46 +85,46 @@ theorem minkowskiProdTimeSemigroup_isometry {Σ : Type*}
 /-- Structural hypothesis package for a blow-up tangent cone `(C, Φ, d_Σ)` containing a
 complete timelike line `γ_∞(t) = Φ(t, p₀)` with zero Busemann gap across `x₀` and orthogonal
 co-ray slice geometry. -/
-structure TangentConeSplittingData {Y Σ : Type*}
-    (C : LorentzianCausalSpace Y) (d_Σ : OperationalSpace.Distinguishability Σ)
-    (Φ : ℝ × Σ → Y) (p₀ q₀ : Σ) (x₀ : Y) (σMinus σPlus : ℝ → Y) : Prop where
-  nontrivial_slice : 0 < d_Σ.dist p₀ q₀
+structure TangentConeSplittingData {Y Slice : Type*}
+    (C : LorentzianCausalSpace Y) (dSlice : OperationalSpace.Distinguishability Slice)
+    (Φ : ℝ × Slice → Y) (p₀ q₀ : Slice) (x₀ : Y) (σMinus σPlus : ℝ → Y) : Prop where
+  nontrivial_slice : 0 < dSlice.dist p₀ q₀
   base_line : CompleteTimelikeLine C (fun t => Φ (t, p₀))
   coray_pair : CoRayPair C (fun t => Φ (t, p₀)) x₀ σMinus σPlus
   zero_gap_at_x₀ : bPlus C (fun t => Φ (t, p₀)) x₀ = bMinus C (fun t => Φ (t, p₀)) x₀
-  prec_iff : ∀ t₁ t₂ : ℝ, ∀ p q : Σ,
-    (C.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ d_Σ.dist p q ≤ t₂ - t₁)
-  fiber_unit : ∀ t₁ t₂ : ℝ, ∀ p : Σ, t₁ ≤ t₂ → C.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁
-  null_cone_zero : C.tau (Φ (0, p₀)) (Φ (d_Σ.dist p₀ q₀, q₀)) = 0
-  slice_quad : ∃ A B : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Σ, d_Σ.dist p q ≤ t₂ - t₁ →
-    C.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + B * d_Σ.dist p q ^ 2
+  prec_iff : ∀ t₁ t₂ : ℝ, ∀ p q : Slice,
+    (C.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ dSlice.dist p q ≤ t₂ - t₁)
+  fiber_unit : ∀ t₁ t₂ : ℝ, ∀ p : Slice, t₁ ≤ t₂ → C.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁
+  null_cone_zero : C.tau (Φ (0, p₀)) (Φ (dSlice.dist p₀ q₀, q₀)) = 0
+  slice_quad : ∃ A B : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Slice, dSlice.dist p q ≤ t₂ - t₁ →
+    C.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + B * dSlice.dist p q ^ 2
 
 /-- Named `Prop`-valued output of `tangent_cone_with_line_splits_time_factor`. -/
-structure TangentConeSplittingResult {Y Σ : Type*}
-    (C : LorentzianCausalSpace Y) (d_Σ : OperationalSpace.Distinguishability Σ)
-    (Φ : ℝ × Σ → Y) (p₀ : Σ) (x₀ : Y) (σMinus σPlus : ℝ → Y) : Prop where
+structure TangentConeSplittingResult {Y Slice : Type*}
+    (C : LorentzianCausalSpace Y) (dSlice : OperationalSpace.Distinguishability Slice)
+    (Φ : ℝ × Slice → Y) (p₀ : Slice) (x₀ : Y) (σMinus σPlus : ℝ → Y) : Prop where
   glued_line : CompleteTimelikeLine C (gluedCoRay σMinus σPlus)
   glued_zero_gap : ∀ u : ℝ,
     bPlus C (fun t => Φ (t, p₀)) (gluedCoRay σMinus σPlus u) =
       bPlus C (fun t => Φ (t, p₀)) x₀ + u ∧
     bMinus C (fun t => Φ (t, p₀)) (gluedCoRay σMinus σPlus u) =
       bPlus C (fun t => Φ (t, p₀)) x₀ + u
-  product_isometry : ∀ t₁ t₂ : ℝ, ∀ p q : Σ, t₁ ≤ t₂ →
+  product_isometry : ∀ t₁ t₂ : ℝ, ∀ p q : Slice, t₁ ≤ t₂ →
     C.tau (Φ (t₁, p)) (Φ (t₂, q)) =
-      Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (d_Σ.dist p q) ^ 2))
+      Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (dSlice.dist p q) ^ 2))
 
 /-- **Tangent Cone Splitting (`tangent_cone_with_line_splits_time_factor`):**
 Every blow-up tangent cone containing a complete timelike line with zero-gap co-ray foliation
 glues a complete timelike line through `x₀` (`zero_gap_glues_complete_timelike_line`) and splits
 isometrically as the Lorentzian product `ℝ × Σ` (`lorentzian_splitting_isometry`). -/
-theorem tangent_cone_with_line_splits_time_factor {Y Σ : Type*}
-    {C : LorentzianCausalSpace Y} {d_Σ : OperationalSpace.Distinguishability Σ}
-    {Φ : ℝ × Σ → Y} {p₀ q₀ : Σ} {x₀ : Y} {σMinus σPlus : ℝ → Y}
-    (hData : TangentConeSplittingData C d_Σ Φ p₀ q₀ x₀ σMinus σPlus) :
-    TangentConeSplittingResult C d_Σ Φ p₀ x₀ σMinus σPlus := by
+theorem tangent_cone_with_line_splits_time_factor {Y Slice : Type*}
+    {C : LorentzianCausalSpace Y} {dSlice : OperationalSpace.Distinguishability Slice}
+    {Φ : ℝ × Slice → Y} {p₀ q₀ : Slice} {x₀ : Y} {σMinus σPlus : ℝ → Y}
+    (hData : TangentConeSplittingData C dSlice Φ p₀ q₀ x₀ σMinus σPlus) :
+    TangentConeSplittingResult C dSlice Φ p₀ x₀ σMinus σPlus := by
   have hGlued := zero_gap_glues_complete_timelike_line hData.base_line hData.coray_pair
     hData.zero_gap_at_x₀
-  have hIso := lorentzian_splitting_isometry C d_Σ Φ p₀ q₀ hData.nontrivial_slice
+  have hIso := lorentzian_splitting_isometry C dSlice Φ p₀ q₀ hData.nontrivial_slice
     hData.prec_iff hData.fiber_unit hData.null_cone_zero hData.slice_quad
   exact {
     glued_line := hGlued.1

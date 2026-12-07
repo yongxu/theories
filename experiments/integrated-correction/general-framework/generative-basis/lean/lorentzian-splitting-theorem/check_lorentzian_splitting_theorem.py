@@ -575,7 +575,7 @@ open Lean Elab Command Meta in
         throwError "forbidden constant flags: {name}"
       let kind ← match cinfo with
         | .thmInfo info => do
-          unless name.isInternal do
+          unless name.isInternal || name.toString.endsWith ".sizeOf_spec" do
             liftTermElabM do
               lambdaTelescope info.value fun args body => do
                 for arg in args do

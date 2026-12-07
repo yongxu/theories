@@ -108,12 +108,12 @@ example : ∀ {X : Type*} (S : LorentzianCausalSpace X) (f : X → ℝ) {x y z :
     realRadarDist S f x z ≤ realRadarDist S f x y + realRadarDist S f y z :=
   @LorentzianSplittingTheorem.realRadarDist_triangle
 
-example : ∀ {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) {a b c : ℝ × Σ},
+example : ∀ {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) {a b c : ℝ × Slice},
     prodPrec d a b → prodPrec d b c →
     prodTau d a b + prodTau d b c ≤ prodTau d a c :=
   @LorentzianSplittingTheorem.prodTau_reverse_triangle
 
-example : ∀ {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) (p₀ : Σ) (x : ℝ × Σ),
+example : ∀ {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) (p₀ : Slice) (x : ℝ × Slice),
     bPlus (minkowskiProdSpace d) (fun t => (t, p₀)) x = x.1 ∧
     bMinus (minkowskiProdSpace d) (fun t => (t, p₀)) x = x.1 :=
   @LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap
@@ -131,17 +131,17 @@ example : ∀ {X : Type*} (S : LorentzianCausalSpace X) (Ψ : ℝ × ℝ → X) 
         Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (s₂ - s₁) ^ 2)) :=
   @LorentzianSplittingTheorem.flat_strip_minkowski_isometry
 
-example : ∀ {X Σ : Type*} (S : LorentzianCausalSpace X)
-    (d_Σ : OperationalSpace.Distinguishability Σ) (Φ : ℝ × Σ → X) (p₀ q₀ : Σ),
-    0 < d_Σ.dist p₀ q₀ →
-    (∀ t₁ t₂ : ℝ, ∀ p q : Σ, (S.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ d_Σ.dist p q ≤ t₂ - t₁)) →
-    (∀ t₁ t₂ : ℝ, ∀ p : Σ, t₁ ≤ t₂ → S.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁) →
-    S.tau (Φ (0, p₀)) (Φ (d_Σ.dist p₀ q₀, q₀)) = 0 →
-    (∃ A C : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Σ, d_Σ.dist p q ≤ t₂ - t₁ →
-      S.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + C * d_Σ.dist p q ^ 2) →
-    ∀ t₁ t₂ : ℝ, ∀ p q : Σ, t₁ ≤ t₂ →
+example : ∀ {X Slice : Type*} (S : LorentzianCausalSpace X)
+    (dSlice : OperationalSpace.Distinguishability Slice) (Φ : ℝ × Slice → X) (p₀ q₀ : Slice),
+    0 < dSlice.dist p₀ q₀ →
+    (∀ t₁ t₂ : ℝ, ∀ p q : Slice, (S.prec (Φ (t₁, p)) (Φ (t₂, q)) ↔ dSlice.dist p q ≤ t₂ - t₁)) →
+    (∀ t₁ t₂ : ℝ, ∀ p : Slice, t₁ ≤ t₂ → S.tau (Φ (t₁, p)) (Φ (t₂, p)) = t₂ - t₁) →
+    S.tau (Φ (0, p₀)) (Φ (dSlice.dist p₀ q₀, q₀)) = 0 →
+    (∃ A C : ℝ, ∀ t₁ t₂ : ℝ, ∀ p q : Slice, dSlice.dist p q ≤ t₂ - t₁ →
+      S.tau (Φ (t₁, p)) (Φ (t₂, q)) ^ 2 = A * (t₂ - t₁) ^ 2 + C * dSlice.dist p q ^ 2) →
+    ∀ t₁ t₂ : ℝ, ∀ p q : Slice, t₁ ≤ t₂ →
       S.tau (Φ (t₁, p)) (Φ (t₂, q)) =
-        Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (d_Σ.dist p q) ^ 2)) :=
+        Real.sqrt (max 0 ((t₂ - t₁) ^ 2 - (dSlice.dist p q) ^ 2)) :=
   @LorentzianSplittingTheorem.lorentzian_splitting_isometry
 
 /-! LorentzianSplittingTheorem.TangentConeBlowupSplitting -/
@@ -155,16 +155,16 @@ example : ∀ (K lam ε : ℝ),
     blowupCurvatureScale K (lam * ε) = lam ^ 2 * blowupCurvatureScale K ε :=
   @LorentzianSplittingTheorem.blowupCurvatureScale_homogeneous
 
-example : ∀ {Σ : Type*} (d : OperationalSpace.Distinguishability Σ) (Δt : ℝ) (a b : ℝ × Σ),
-    prodTau d ((minkowskiProdTimeSemigroup Σ).flow Δt a)
-      ((minkowskiProdTimeSemigroup Σ).flow Δt b) = prodTau d a b :=
+example : ∀ {Slice : Type*} (d : OperationalSpace.Distinguishability Slice) (Δt : ℝ) (a b : ℝ × Slice),
+    prodTau d ((minkowskiProdTimeSemigroup Slice).flow Δt a)
+      ((minkowskiProdTimeSemigroup Slice).flow Δt b) = prodTau d a b :=
   @LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry
 
-example : ∀ {Y Σ : Type*} {C : LorentzianCausalSpace Y}
-    {d_Σ : OperationalSpace.Distinguishability Σ}
-    {Φ : ℝ × Σ → Y} {p₀ q₀ : Σ} {x₀ : Y} {σMinus σPlus : ℝ → Y},
-    TangentConeSplittingData C d_Σ Φ p₀ q₀ x₀ σMinus σPlus →
-    TangentConeSplittingResult C d_Σ Φ p₀ x₀ σMinus σPlus :=
+example : ∀ {Y Slice : Type*} {C : LorentzianCausalSpace Y}
+    {dSlice : OperationalSpace.Distinguishability Slice}
+    {Φ : ℝ × Slice → Y} {p₀ q₀ : Slice} {x₀ : Y} {σMinus σPlus : ℝ → Y},
+    TangentConeSplittingData C dSlice Φ p₀ q₀ x₀ σMinus σPlus →
+    TangentConeSplittingResult C dSlice Φ p₀ x₀ σMinus σPlus :=
   @LorentzianSplittingTheorem.tangent_cone_with_line_splits_time_factor
 
 example : ParamIndep TangentConeDescriptiveLaw ∧
@@ -179,17 +179,17 @@ example : ∀ (cfg : LorentzianSplittingConfig), LorentzianSplittingTheoremLaw c
 example : LorentzianSplittingTheoremLaw lorentzianSplittingConfigWitness :=
   @LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_inhabited
 
-example : ∀ {Y Σ : Type*} {C : LorentzianCausalSpace Y}
-    {d_Σ : OperationalSpace.Distinguishability Σ}
-    {Φ : ℝ × Σ → Y} {p₀ q₀ : Σ} {x₀ : Y} {σMinus σPlus : ℝ → Y},
-    TangentConeSplittingData C d_Σ Φ p₀ q₀ x₀ σMinus σPlus →
+example : ∀ {Y Slice : Type*} {C : LorentzianCausalSpace Y}
+    {dSlice : OperationalSpace.Distinguishability Slice}
+    {Φ : ℝ × Slice → Y} {p₀ q₀ : Slice} {x₀ : Y} {σMinus σPlus : ℝ → Y},
+    TangentConeSplittingData C dSlice Φ p₀ q₀ x₀ σMinus σPlus →
     ∀ {p_exp K hbar η_S : ℝ}, 0 < p_exp → p_exp < 1 → 0 < hbar → 0 < η_S →
     ∀ {A θ : ℝ → ℝ} {s : Set ℝ}, IsOpen s → ∀ {lam0 σSq Rkk : ℝ}, lam0 ∈ s →
     (∀ lam ∈ s, 0 < A lam) →
     (∀ lam ∈ s, HasDerivAt A (θ lam * A lam) lam) →
     HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam0) ^ 2 - σSq - Rkk) lam0 →
     0 ≤ σSq → 0 ≤ Rkk →
-    SplittingToTangentConeChainResult C d_Σ Φ p₀ x₀ σMinus σPlus p_exp K hbar η_S A lam0 :=
+    SplittingToTangentConeChainResult C dSlice Φ p₀ x₀ σMinus σPlus p_exp K hbar η_S A lam0 :=
   @LorentzianSplittingTheorem.splitting_to_tangent_cone_chain
 
 example : ∀ {T : ℝ}, 0 ≤ T → ∀ (cert : (ℝ → ℝ) → Prop),
@@ -209,7 +209,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
     ¬ Becoming.Unrestricted w.adverseEval :=
   @LorentzianSplittingTheorem.lorentzian_splitting_evaluative_non_entails
 
-example : ∀ {Eval : Type} (target : Eval → Prop) (v v₀ : Eval),
+example : ∀ {Eval : Type} (target : Eval → Prop) (v₀ : Eval),
     ¬ target v₀ →
     ParamIndep (fun (cfg : LorentzianSplittingConfig) (_ : Eval) =>
       LorentzianSplittingTheoremLaw cfg) ∧

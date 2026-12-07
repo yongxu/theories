@@ -473,7 +473,7 @@ theorem deSitter2DTau_reverse_triangle {p q r : ℝ × ℝ}
 def deSitter2DSpace : LorentzianCausalSpace (ℝ × ℝ) where
   prec := deSitter2DPrec
   prec_refl p := ⟨le_rfl, by simp⟩
-  prec_trans hpq hqr := by
+  prec_trans := fun {p q r} hpq hqr => by
     refine ⟨hpq.1.trans hqr.1, ?_⟩
     have h1 : |r.2 - p.2| ≤ |r.2 - q.2| + |q.2 - p.2| := abs_sub_le r.2 q.2 p.2
     linarith [hpq.2, hqr.2]

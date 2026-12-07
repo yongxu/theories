@@ -31,12 +31,14 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   exact not_lt_of_gt classical_p2_wave_hamiltonian_indefinite.timelike_neg h''',
         '''exact lorentzian_p_hamiltonian_strictly_convex (p := 2) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)''',
-        r'type mismatch|norm_num|failed',
+        r'type mismatch|norm_num|failed|unsolved goals',
     ),
     'desitter_negative_ricci_zero_gap_wall': (
         '''bPlus deSitter2DSpace deSitter2DLine (0, 1 / 2) =
           bMinus deSitter2DSpace deSitter2DLine (0, 1 / 2)''',
         '''intro h
+  change bPlus deSitter2DSpace deSitter2DLine (0, 1 / 2) =
+    bMinus deSitter2DSpace deSitter2DLine (0, 1 / 2) at h
   have hGap := (desitter2d_negative_timelike_ricci_strict_gap (x₀ := 1 / 2)
     (by norm_num) (by norm_num)).strict_gap
   linarith''',
