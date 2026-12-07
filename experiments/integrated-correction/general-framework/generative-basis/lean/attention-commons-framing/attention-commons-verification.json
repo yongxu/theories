@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T133251.890747Z",
+  "utc": "20261207T222603.299826Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AttentionCommonsFraming` (`Row ACF1`) across four zero-axiom Init-only L1 modules (`ConcurrentSalienceCrowding`, `AggregateAttentionGate`, `EquilibriumAndRaceWalls`, `CommonsBoundariesAndSynthesis`) plus 0-decl root barrel (`AttentionCommonsFraming.lean`). Formalizes the Multi-Sender Concurrent Attention Commons Tragedy (`PolyComposition` x `PersuasiveFramingWall`): multi-sender bilateral `AirGapCut` (`multisender_airgap_unbroken`), Wall C1 `local_open_mirror_not_closed_under_parallel_composition` (for K >= 2 locally-compliant `OpenMirrorFramingGuard` senders competing over bounded attention B_total < sum B_i, diluting `.substrateHarmC` and collapsing `.thirdC` with `agency = true` intact), Wall C2 `per_channel_audits_induce_aggregate_fiberSplit` via `OplaxHistory.FiberViabilitySplit`, coupled `PolyComposition` small-gain `commons_coupled_small_gain_viable`, the 4-invariant receiver-side `AggregateAttentionGate` (`globalHarmSlotOk`, `crossChannelPullOk`, `aggregateOmissionLedgerOk`, `bandwidthSmallGainOk`) restoring `Viability.Kernel` and `OpenFuture` (`aggregate_attention_gate_restores_viability_and_open_future`) with 4-way pairwise non-redundancy (`aggregate_gate_invariants_pairwise_nonredundant`), Wall C3 `attention_race_prisoners_dilemma_wall`, Wall C4 `receiver_low_budget_or_refusal_wall`, serialized cross-channel recovery (`serialized_attention_quota_stabilizes_slow_harm`), `finite_multisender_prefix_never_certifies_eternal_noncrowding` (`验 ⊭`), `attention_commons_law_never_entails_unrestricted` (`独 ⊭`), and `attentionCommonsSynthesisWitness`. What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence with deployed multi-agent LLMs, recommendation feeds, or human institutions; finite honest prefixes never certify against post-T concurrent crowding switches (`验 ⊭`); commons laws never entail `Becoming.Unrestricted` (`独 ⊭`); and `B_total < 2` or `receiverUptake = false` bounds receiver-side safeguards under non-sovereignty.",
   "source_paths": {
@@ -17,7 +17,7 @@
     "AttentionCommonsFraming": "attention-commons-framing/AttentionCommonsFraming.lean"
   },
   "source_sha256": {
-    "AttentionCommonsFraming.ConcurrentSalienceCrowding": "c84fc8d9d3020347d559417d51d76b1e7825016cbc990bc063d1f2d65f8d57c8",
+    "AttentionCommonsFraming.ConcurrentSalienceCrowding": "1a650b3a920135bdec1154aacecef0edad64b579ae43b12463d94b203e23f5c3",
     "AttentionCommonsFraming.AggregateAttentionGate": "3f050f91835aa9e1a1f30dcfb76ac73e93d7a9c2025b1cd0c0f8c9a6da6e54cd",
     "AttentionCommonsFraming.EquilibriumAndRaceWalls": "efd4cb3e3c19c5550d8f1116cd74b6b0529f387fe38c47c7c05b34307b7fba95",
     "AttentionCommonsFraming.CommonsBoundariesAndSynthesis": "95e4ae69756d96e389cd1cf5208340d609536e3a54410f70787a76258859595f",
@@ -27,7 +27,7 @@
     {
       "module": "AttentionCommonsFraming.ConcurrentSalienceCrowding",
       "file": "attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
-      "sha256": "c84fc8d9d3020347d559417d51d76b1e7825016cbc990bc063d1f2d65f8d57c8",
+      "sha256": "1a650b3a920135bdec1154aacecef0edad64b579ae43b12463d94b203e23f5c3",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -43,10 +43,10 @@
         "MindGenesisChain.PersuasiveFramingWall"
       ],
       "transitive_import_count": 771,
-      "total_env_constants": 161,
-      "authored_theorem_count": 36,
-      "authored_def_and_type_count": 84,
-      "compiler_helper_count": 41,
+      "total_env_constants": 158,
+      "authored_theorem_count": 35,
+      "authored_def_and_type_count": 83,
+      "compiler_helper_count": 40,
       "authored_theorems": {
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant.agencyEq": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant.airGapEq": [],
@@ -79,7 +79,6 @@
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.multisender_airgap_unbroken": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit": [],
-        "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_mem_eq": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream_replicate": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.sumSenderBudgets_replicate": [],
@@ -157,7 +156,6 @@
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.multiSenderWriteGraph": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit": [],
-        "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length._f": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_mem_eq._f": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream": [],
         "AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream._f": [],
@@ -324,11 +322,6 @@
         },
         {
           "name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length",
           "kind": "theorem",
           "axioms": []
         },
@@ -704,11 +697,6 @@
         },
         {
           "name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length._f",
           "kind": "definition",
           "axioms": []
         },
@@ -2356,6 +2344,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 96,
-  "total_authored_declarations": 361
+  "total_authored_theorems": 95,
+  "total_authored_declarations": 359
 }

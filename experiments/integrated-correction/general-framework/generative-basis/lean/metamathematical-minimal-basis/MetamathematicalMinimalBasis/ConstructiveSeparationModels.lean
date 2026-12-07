@@ -45,11 +45,6 @@ namespace ConstructiveSeparationModels
 
 open ConstructiveOracleCalibration
 
-/-- Zero-axiom reflexivity of `Nat.beq`. -/
-theorem natBeq_refl : ∀ n : Nat, Nat.beq n n = true
-  | 0 => rfl
-  | n + 1 => natBeq_refl n
-
 /-- Zero-axiom right cancellation for `Nat` addition. -/
 theorem natAddRightCancel : ∀ {a b c : Nat}, a + c = b + c → a = b
   | _, _, 0, h => h

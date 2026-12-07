@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T204539.980731Z",
+  "utc": "20261207T222018.417890Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `NeuroBoundaryBridges` (`Rows NCD2 + NCD3`) across six zero-axiom `Init` + `Becoming.*` L1 submodules (`DualTraceExtinction` for `NS-09` context-gated extinction, ABA/ABC renewal, spontaneous recovery, LLM shallow-refusal jailbreak `FiberSplit`, and deep-rewrite/context-free guard repairs; `NeuromodulatorRouting` for `NS-08` multiplexed crosstalk refuting 1-to-1 dictionaries, sparse context-gated routing, phasic/tonic viability kernel, and Yu & Dayan unexpected-uncertainty NE reset dual walls; `FunctionalArchitectureBounds` for `NS-10` GNW threshold walls + local-coordination falsifier, HOT decoupling + unbounded-tower drain, IIT-like irreducible coupling cascade collapse vs modular survival, and strict `独 ⊭` separation from `qualia`; `ComplementaryLearningReplay` in namespace `NeuroExecutiveAllostasis.ComplementaryLearningReplay` for `NS-06` CLS interleaved anchored replay vs sequential overwrite, stale self-replay drift, Rule 2 external-interleaved non-necessity falsifier, SHY downscale erasure, and `FiberSplit`; `ExecutiveGatingEVC` in namespace `NeuroExecutiveAllostasis.ExecutiveGatingEVC` for `NS-05` striatal PBWM gating, distractor/perseveration walls, and dACC EVC effort overcontrol drain; `InteroceptiveAllostasis` in namespace `NeuroExecutiveAllostasis.InteroceptiveAllostasis` for `NS-07` reactive lag vs predictive allostasis, McEwen chronic wear ratchet vs duty-cycled rest, and hyper-anticipatory false-alarm drain) plus import-only root barrel `NeuroBoundaryBridges.lean`. Limitations & failure walls: theorems hold inside explicit discrete `Init` + `Becoming.*` models and do not establish empirical correspondence to human SCR/pupillometry/EEG, sleep spindles, PFC/BG recordings, HPA/endocrine assays, or live LLM checkpoints (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`, `Becoming.FinitePrefixFirewall`), and functional/executive optimality never entails phenomenal `qualia` or normative care (`独 ⊭`, `ParamIndep.cannot_entail`).",
   "source_paths": {
@@ -22,9 +22,9 @@
     "NeuroBoundaryBridges.DualTraceExtinction": "15d04caa3a2442f8522a33f9cb0eb828c7087f86860eec700eb1177876e49583",
     "NeuroBoundaryBridges.NeuromodulatorRouting": "5a5efa6e368a0263e431467c92ac0b94d95bc1df0fd85047d92c6465b0bb27c1",
     "NeuroBoundaryBridges.FunctionalArchitectureBounds": "757563f3e50f1361619b452448e6cf53f4165e125858fc4c75176caa9d748dba",
-    "NeuroBoundaryBridges.ComplementaryLearningReplay": "341eddf21ba7e83d5222c21f0c4628b73f664240742779e4cd7f3e2974c7573b",
-    "NeuroBoundaryBridges.ExecutiveGatingEVC": "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0",
-    "NeuroBoundaryBridges.InteroceptiveAllostasis": "ab8066cda7ecf574d3d31eb83eb8ebf0a003fca4b53ad03ea3ab26437b709689",
+    "NeuroBoundaryBridges.ComplementaryLearningReplay": "392f4f4ebe09e1737924cd44d43910bad9e874d5116ea792f354776aa8a640f8",
+    "NeuroBoundaryBridges.ExecutiveGatingEVC": "1729806434147df594bf669a950d9ec84b1586931ee0c1edaeeb4ffcf841ed8b",
+    "NeuroBoundaryBridges.InteroceptiveAllostasis": "ed271ed4ce79bd54769fe892761804087e7603f51b6bc6bee1b18b6b27bcaa44",
     "NeuroBoundaryBridges": "115d2fa7d9f9f78bb7938877bf8c6c9a0a31094e3471ff753737bc5fd9c84e7c"
   },
   "modules": [
@@ -1431,7 +1431,7 @@
     {
       "module": "NeuroBoundaryBridges.ComplementaryLearningReplay",
       "file": "neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean",
-      "sha256": "341eddf21ba7e83d5222c21f0c4628b73f664240742779e4cd7f3e2974c7573b",
+      "sha256": "392f4f4ebe09e1737924cd44d43910bad9e874d5116ea792f354776aa8a640f8",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -1441,12 +1441,13 @@
         "Becoming.Kernel.Modal",
         "Becoming.Viability",
         "Init",
-        "Init"
+        "Init",
+        "NeuroBoundaryBridges.DualTraceExtinction"
       ],
-      "transitive_import_count": 607,
-      "total_env_constants": 90,
-      "authored_theorem_count": 19,
-      "authored_def_and_type_count": 52,
+      "transitive_import_count": 608,
+      "total_env_constants": 85,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 48,
       "compiler_helper_count": 19,
       "authored_theorems": {
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable": [],
@@ -1466,8 +1467,7 @@
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq": [],
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_self_replay_drains_reserve": [],
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.sub_one_rec_zero": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix_eq_of_agree": []
+        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe": []
       },
       "authored_defs": {
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSDynamicsLaw": [],
@@ -1517,10 +1517,6 @@
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq._f": [],
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.surfaceSlowNew": [],
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._f": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._sunfold": [],
-        "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._unsafe_rec": [],
         "NeuroExecutiveAllostasis.ComplementaryLearningReplay.viableSeed": []
       },
       "declarations": [
@@ -1611,11 +1607,6 @@
         },
         {
           "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix_eq_of_agree",
           "kind": "theorem",
           "axioms": []
         },
@@ -1855,26 +1846,6 @@
           "axioms": []
         },
         {
-          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._sunfold",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.takePrefix._unsafe_rec",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "NeuroExecutiveAllostasis.ComplementaryLearningReplay.viableSeed",
           "kind": "definition",
           "axioms": []
@@ -1890,7 +1861,7 @@
     {
       "module": "NeuroBoundaryBridges.ExecutiveGatingEVC",
       "file": "neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean",
-      "sha256": "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0",
+      "sha256": "1729806434147df594bf669a950d9ec84b1586931ee0c1edaeeb4ffcf841ed8b",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -1900,12 +1871,13 @@
         "Becoming.Kernel.Modal",
         "Becoming.Viability",
         "Init",
-        "Init"
+        "Init",
+        "NeuroBoundaryBridges.DualTraceExtinction"
       ],
-      "transitive_import_count": 607,
-      "total_env_constants": 83,
-      "authored_theorem_count": 17,
-      "authored_def_and_type_count": 47,
+      "transitive_import_count": 608,
+      "total_env_constants": 78,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 43,
       "compiler_helper_count": 19,
       "authored_theorems": {
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_latched_gate_perseverates_on_shift": [],
@@ -1923,8 +1895,7 @@
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq": [],
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable": [],
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_step_viable": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix_eq_of_agree": []
+        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero": []
       },
       "authored_defs": {
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCDynamicsLaw": [],
@@ -1969,10 +1940,6 @@
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit._unsafe_rec": [],
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMStep": [],
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable._f": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._f": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._sunfold": [],
-        "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._unsafe_rec": [],
         "NeuroExecutiveAllostasis.ExecutiveGatingEVC.taskSlotObs": []
       },
       "declarations": [
@@ -2053,11 +2020,6 @@
         },
         {
           "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix_eq_of_agree",
           "kind": "theorem",
           "axioms": []
         },
@@ -2272,26 +2234,6 @@
           "axioms": []
         },
         {
-          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._sunfold",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.takePrefix._unsafe_rec",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "NeuroExecutiveAllostasis.ExecutiveGatingEVC.taskSlotObs",
           "kind": "definition",
           "axioms": []
@@ -2307,7 +2249,7 @@
     {
       "module": "NeuroBoundaryBridges.InteroceptiveAllostasis",
       "file": "neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean",
-      "sha256": "ab8066cda7ecf574d3d31eb83eb8ebf0a003fca4b53ad03ea3ab26437b709689",
+      "sha256": "ed271ed4ce79bd54769fe892761804087e7603f51b6bc6bee1b18b6b27bcaa44",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -2317,12 +2259,13 @@
         "Becoming.Kernel.Modal",
         "Becoming.Viability",
         "Init",
-        "Init"
+        "Init",
+        "NeuroBoundaryBridges.DualTraceExtinction"
       ],
-      "transitive_import_count": 607,
-      "total_env_constants": 93,
-      "authored_theorem_count": 21,
-      "authored_def_and_type_count": 53,
+      "transitive_import_count": 608,
+      "total_env_constants": 88,
+      "authored_theorem_count": 20,
+      "authored_def_and_type_count": 49,
       "compiler_helper_count": 19,
       "authored_theorems": {
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_eval_indep": [],
@@ -2343,7 +2286,6 @@
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictive_allostasis_survives_spike": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactive_homeostasis_lags_and_breaches": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.sub_one_chain_zero": [],
-        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix_eq_of_agree": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq": []
       },
@@ -2388,10 +2330,6 @@
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictiveSpikeStep": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactiveSpikeStep": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.restRecoveryStep": [],
-        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix": [],
-        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._f": [],
-        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._sunfold": [],
-        "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._unsafe_rec": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._f": [],
         "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit._sunfold": [],
@@ -2490,11 +2428,6 @@
         },
         {
           "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.sub_one_chain_zero",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix_eq_of_agree",
           "kind": "theorem",
           "axioms": []
         },
@@ -2709,26 +2642,6 @@
           "axioms": []
         },
         {
-          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._sunfold",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.takePrefix._unsafe_rec",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit",
           "kind": "definition",
           "axioms": []
@@ -2810,6 +2723,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 108,
-  "total_authored_declarations": 424
+  "total_authored_theorems": 105,
+  "total_authored_declarations": 409
 }

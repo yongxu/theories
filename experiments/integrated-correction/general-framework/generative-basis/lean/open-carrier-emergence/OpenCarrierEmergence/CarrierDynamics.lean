@@ -110,12 +110,6 @@ theorem distinct_sum_lists {F N : Type} {fs : List F} {ns : List N}
       match preimage_of_mem_map hL, preimage_of_mem_map hR with
       | ⟨_, _, h1⟩, ⟨_, _, h2⟩ => nomatch (h1.trans h2.symm))
 
-/-- Mapping a list shifts `total` to the composed quantity. -/
-theorem total_map {α β : Type} (φ : α → β) (q : β → Nat) :
-    ∀ xs : List α, total (xs.map φ) q = total xs (fun a => q (φ a))
-  | [] => rfl
-  | a :: xs => congrArg (q (φ a) + ·) (total_map φ q xs)
-
 /-! ## 2. Externally Parameterized Open-Carrier Webs and Birth/Split/Merge -/
 
 set_option genInjectivity false in

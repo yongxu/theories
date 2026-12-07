@@ -340,7 +340,7 @@
         "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit",
         "CognitiveGrammarAlignment.physical_deficit_wall_concrete_witness"
       ],
-      "sha256": "2c57a6be55eb3efdae38d0df16ae1e475ea75b4eff7541e2cc026ab01736c0ea"
+      "sha256": "f0511eb52f30d97d5d85fb1e5182f4bf3ddaaac267f9bd01649019c0d2a36537"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
@@ -348,7 +348,7 @@
       "declarations": [
         "CognitiveGrammarAlignment.stage1_bijection_preserves_viability"
       ],
-      "sha256": "e25411495aec59eb22a4a8d7af229d459d3371e2c69b9b0842e3e62f3ee0a5ca"
+      "sha256": "cee3a7988dbfc1893b61647e050c455325f5fcca055fe6d9dd1b6e0321a515d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
@@ -381,7 +381,7 @@
         "CognitiveGrammarAlignment.self_refit_freeze_when_passthrough_zero",
         "CognitiveGrammarAlignment.symbolic_flow_concrete_witness"
       ],
-      "sha256": "1b9fc2c0de522bb438b8d9cb8f1c7ca36ce3ab54b0e86dc220768a03d75a778c"
+      "sha256": "b54c0a2ad5c286ee9159e81add820d06c914318c160c40de7769c4e26e197623"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
@@ -611,7 +611,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "4c244acf7bfb0c7d35f65c9d5f80825dd6d9f25d43edc473a012ecc7929dec32"
+      "sha256": "d294f3a6bfb141379dfb692c1930f66d1b3ce79c9191ef1ff1f5f550d1752496"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
@@ -621,7 +621,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
-      "sha256": "e9dfb4891e88b673c1b5029871853ac090a3382385423dd2e73f4dbfdd271243"
+      "sha256": "59bc9c6cef6f844bd3db1ff9302b0e3885ffb39d3c3b8e356a1f3c67bfc6089d"
     },
     {
       "path": "experiments/cgg-empirical-falsification/README.md",

@@ -263,7 +263,7 @@ theorem post_commit_lease_preserves_floor_inductive
     cases hRoom : Nat.ble (floor + d) reserve
     · exact ih reserve hInit
     · have hLe : floor + d ≤ reserve := Nat.le_of_ble_eq_true hRoom
-      exact ih (reserve - d) (nat_le_sub_of_add_le hLe)
+      exact ih (reserve - d) (Becoming.Naturals.le_sub_of_add_le (Nat.add_comm d floor ▸ hLe))
 
 /-- Concrete concurrent collapse vs. serialized lease witness (`init = 4, floor = 1, d₁ = 2, d₂ = 2`). -/
 theorem concurrent_vs_post_commit_witness :
