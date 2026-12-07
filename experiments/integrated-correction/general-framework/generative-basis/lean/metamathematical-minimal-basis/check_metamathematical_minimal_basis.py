@@ -83,6 +83,10 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.Kernel.Diagonal",
         "Becoming.FinitePrefixFirewall",
     }),
+    f"{PACKAGE}.DenseRestCalibration": frozenset({
+        "Init",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
     f"{PACKAGE}.ConstructiveSeparationModels": frozenset({
         "Init",
         f"{PACKAGE}.ConstructiveOracleCalibration",
@@ -101,6 +105,7 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         f"{PACKAGE}.KernelMinimalIndependence",
         f"{PACKAGE}.ConstructiveOracleCalibration",
         f"{PACKAGE}.RelationalExpressibilityLimits",
+        f"{PACKAGE}.DenseRestCalibration",
         f"{PACKAGE}.ConstructiveSeparationModels",
         f"{PACKAGE}.UnboundedSettlingAndFilters",
     }),
@@ -156,15 +161,16 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1 & MMB2` (`MetamathematicalMinimalBasis`) "
-    "across five strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
-    "`ConstructiveOracleCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, "
-    "`UnboundedSettlingAndFilters`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing "
-    "only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, "
-    "`Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
+    "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) "
+    "across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
+    "`ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, "
+    "`ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel "
+    "(`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core "
+    "modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
     "Establishes strict pairwise logical independence of the seven mother-basis pillars inside "
     "`KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations "
-    "for unbounded viability and finite-horizon decidability, fixed-domain `Nat` Kripke (`K2Nat`) and "
+    "for unbounded viability and finite-horizon decidability, constructive dense-halving refutation "
+    "and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and "
     "topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, "
     "list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter "
     "tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite "
@@ -259,6 +265,21 @@ MODULE_SPECS = [
             f"{PACKAGE}.RelationalExpressibilityLimits.symmetric_two_node_cannot_interpret_ordered_pair",
             f"{PACKAGE}.RelationalExpressibilityLimits.anchored_spec_consequences",
             f"{PACKAGE}.RelationalExpressibilityLimits.finite_rel_fragment_pairing_and_bounded_comprehension",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.DenseRestCalibration",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_implies_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_has_endless_fall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_not_everyRunRests",
+            f"{PACKAGE}.DenseRestCalibration.bool_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_bool_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.nat_not_not_rests",
+            f"{PACKAGE}.DenseRestCalibration.nat_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.dense_rest_calibration_holds",
         }),
     },
     {

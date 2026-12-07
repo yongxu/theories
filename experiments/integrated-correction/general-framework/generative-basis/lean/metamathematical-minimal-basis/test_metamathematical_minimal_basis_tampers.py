@@ -288,6 +288,29 @@ class TestMetamathematicalMinimalBasisTampers(unittest.TestCase):
                     allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[f"{checker.PACKAGE}.UnboundedSettlingAndFilters"],
                 )
 
+    def test_16_dense_rest_calibration_rejects_kd1_amounts_and_lists_expected(self) -> None:
+        dense_spec = next(
+            s for s in checker.MODULE_SPECS
+            if s["mod"] == f"{checker.PACKAGE}.DenseRestCalibration"
+        )
+        self.assertIn(
+            f"{checker.PACKAGE}.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+            dense_spec["expected"],
+        )
+        self.assertIn(
+            f"{checker.PACKAGE}.DenseRestCalibration.nat_not_not_rests",
+            dense_spec["expected"],
+        )
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "BadDenseImp.lean"
+            p.write_text("import Becoming.Amounts\ntheorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'Becoming\.Amounts'"):
+                checker.scan_source(
+                    p,
+                    checker.ALL_FORBIDDEN_IMPORTS,
+                    allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[dense_spec["mod"]],
+                )
+
 
 if __name__ == "__main__":
     import argparse

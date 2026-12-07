@@ -2952,7 +2952,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4088,7 +4088,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 6,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P4"

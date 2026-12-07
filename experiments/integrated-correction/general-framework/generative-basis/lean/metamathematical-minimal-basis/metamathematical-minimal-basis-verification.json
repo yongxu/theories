@@ -6,13 +6,14 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T054610.099808Z",
+  "utc": "20261207T063816.970484Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1 & MMB2` (`MetamathematicalMinimalBasis`) across five strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
   "source_paths": {
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/KernelMinimalIndependence.lean",
     "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean",
     "MetamathematicalMinimalBasis.RelationalExpressibilityLimits": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/RelationalExpressibilityLimits.lean",
+    "MetamathematicalMinimalBasis.DenseRestCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
     "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
     "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
     "MetamathematicalMinimalBasis": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean"
@@ -21,9 +22,10 @@
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "248c1ab1dd7639c5b26b309074229b248844ec4a9f666e30fb73e4632eb62022",
     "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751",
     "MetamathematicalMinimalBasis.RelationalExpressibilityLimits": "bead3dd6d52b5ab390abf2e5dcf3e9119e2356f4d036a123825d42710d38163d",
+    "MetamathematicalMinimalBasis.DenseRestCalibration": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
     "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
     "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
-    "MetamathematicalMinimalBasis": "5222bde1cc1a68d934a5ef126d3cf52580204abb99543f970c0fe57335c9c20b"
+    "MetamathematicalMinimalBasis": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6"
   },
   "modules": [
     {
@@ -3518,6 +3520,453 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "MetamathematicalMinimalBasis.DenseRestCalibration",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+      "sha256": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
+      ],
+      "transitive_import_count": 591,
+      "total_env_constants": 113,
+      "authored_theorem_count": 37,
+      "authored_def_and_type_count": 33,
+      "compiler_helper_count": 43,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_no_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_rest_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_refutes_rest": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_no_endless": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_not_not_rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_rest_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_bool": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_nat": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.step": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.irrefl": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.trans": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk.noConfusion": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.noConfusion": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.val": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.Rests": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.casesOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.recOn": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolLt": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound._f": [],
+        "MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_no_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.bool_rest_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.dyadic_refutes_rest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_no_endless",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_not_not_rests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.nat_rest_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_bool",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.rest_implies_no_endless_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.Rests",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
       "sha256": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
@@ -5370,7 +5819,7 @@
     {
       "module": "MetamathematicalMinimalBasis",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
-      "sha256": "5222bde1cc1a68d934a5ef126d3cf52580204abb99543f970c0fe57335c9c20b",
+      "sha256": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -5383,13 +5832,14 @@
         "Init",
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration",
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
+        "MetamathematicalMinimalBasis.DenseRestCalibration",
         "MetamathematicalMinimalBasis.KernelMinimalIndependence",
         "MetamathematicalMinimalBasis.RelationalExpressibilityLimits",
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters"
       ],
-      "transitive_import_count": 599,
-      "total_env_constants": 57,
-      "authored_theorem_count": 25,
+      "transitive_import_count": 600,
+      "total_env_constants": 58,
+      "authored_theorem_count": 26,
       "authored_def_and_type_count": 21,
       "compiler_helper_count": 11,
       "authored_theorems": {
@@ -5405,6 +5855,7 @@
         "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.seven_pillar_evaluative_wall": [],
         "MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness.unbounded_and_tails": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.anchored_fragment_characterization": [],
+        "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.dense_rest_calibration": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.oracle_phase_boundary": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.seven_pillar_independence": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.symmetric_pair_obstruction": [],
@@ -5500,6 +5951,11 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.anchored_fragment_characterization",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.dense_rest_calibration",
           "kind": "theorem",
           "axioms": []
         },
@@ -5678,7 +6134,7 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 368,
-  "total_authored_declarations": 913,
-  "total_env_constants": 1350
+  "total_authored_theorems": 406,
+  "total_authored_declarations": 984,
+  "total_env_constants": 1464
 }

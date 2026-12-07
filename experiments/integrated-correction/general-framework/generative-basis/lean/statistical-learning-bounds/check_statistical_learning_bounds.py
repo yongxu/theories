@@ -33,9 +33,11 @@ SCOPE = (
     "linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram "
     "cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer "
     "variational l2-to-l1 identity & strict separation, Wall D off-span init via "
-    "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal); and import-only root "
+    "probabilistic-learning-backed generalization bounds, algorithmic uniform stability "
+    "(Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), and countable finite-VC "
+    "Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
-    "uncountable unmeasurable suprema, nonlinear GD trajectory convergence, and normative claims."
+    "uncountable unmeasurable suprema, general deep nonconvex trajectory convergence, and normative claims."
 )
 
 SUBMODULES = [
@@ -43,6 +45,8 @@ SUBMODULES = [
     "StatisticalLearningBounds.PACBayes",
     "StatisticalLearningBounds.BanditBlindness",
     "StatisticalLearningBounds.ImplicitBias",
+    "StatisticalLearningBounds.UniformStability",
+    "StatisticalLearningBounds.AlmostSureConsistency",
 ]
 
 ISOLATION_RULES = {
@@ -90,6 +94,24 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.ImplicitBias.two_layer_variational_l2_equals_l1_norm",
         "StatisticalLearningBounds.ImplicitBias.linear_l2_vs_twolayer_l1_strict_separation",
         "StatisticalLearningBounds.ImplicitBias.off_span_init_defeats_min_norm",
+    ],
+    "StatisticalLearningBounds.UniformStability": [
+        "StatisticalLearningBounds.UniformStability.uniform_stability_expected_gen_gap_le",
+        "StatisticalLearningBounds.UniformStability.gen_gap_bounded_diff_le",
+        "StatisticalLearningBounds.UniformStability.mcdiarmid_bounded_diff_mgf_le",
+        "StatisticalLearningBounds.UniformStability.mcdiarmid_bounded_diff_tail_le",
+        "StatisticalLearningBounds.UniformStability.uniform_stability_high_prob_le",
+        "StatisticalLearningBounds.UniformStability.strongly_convex_reg_erm_uniform_stability",
+        "StatisticalLearningBounds.UniformStability.memorizing_interpolator_unstable_overfits",
+        "StatisticalLearningBounds.UniformStability.stability_vs_vc_separation",
+    ],
+    "StatisticalLearningBounds.AlmostSureConsistency": [
+        "StatisticalLearningBounds.AlmostSureConsistency.measurePreserving_prefixSample",
+        "StatisticalLearningBounds.AlmostSureConsistency.vc_countable_uniform_error_le",
+        "StatisticalLearningBounds.AlmostSureConsistency.vc_tail_summable",
+        "StatisticalLearningBounds.AlmostSureConsistency.vc_countable_almost_sure_uniform_convergence",
+        "StatisticalLearningBounds.AlmostSureConsistency.erm_almost_sure_risk_consistency",
+        "StatisticalLearningBounds.AlmostSureConsistency.infinite_vc_almost_sure_consistency_wall",
     ],
 }
 
