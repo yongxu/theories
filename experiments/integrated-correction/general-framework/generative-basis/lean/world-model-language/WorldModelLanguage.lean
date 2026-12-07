@@ -8,13 +8,15 @@ import WorldModelLanguage.PerformativeCoadaptation
 import WorldModelLanguage.AttentionRoutingICL
 import WorldModelLanguage.IncentiveGroundedSignaling
 import WorldModelLanguage.KernelFolding
+import WorldModelLanguage.GrokkingScaling
+import WorldModelLanguage.ParityOrderReduction
 
 /-!
-# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM6` + `WM8`, `0` axioms)
+# WorldModelLanguage — Root Barrel (`WM1` + `WM2` + `WM6` + `WM8` + `WM9`, `0` axioms)
 
-AI-written (Row `WM1`, 6 December 2026; extended Row `WM2`, Row `WM6`, & Row `WM8`, 7 December
-2026). Import-only root module exposing the zero-axiom (`[]` axiom profile, `0` `sorry`)
-constructive formalization of the `World ↔ Neural ↔ Language` map across ten modules:
+AI-written (Row `WM1`, 6 December 2026; extended Row `WM2`, Row `WM6`, Row `WM8`, & Row `WM9`,
+7 December 2026). Import-only root module exposing the zero-axiom (`[]` axiom profile, `0` `sorry`)
+constructive formalization of the `World ↔ Neural ↔ Language` map across twelve modules:
 
 - `WorldModelLanguage.MetaPolarity`: formalizes the `元` polarity triad (`升`/`落`/`贯`),
   functional/quotational towers (`DynObj`, `OrderTower`, `LayerExpr`, `quoteExpr`, `unquote?`),
@@ -95,6 +97,27 @@ constructive formalization of the `World ↔ Neural ↔ Language` map across ten
   `wml_kernel_coupled_reflexive_fold`, `wml_kernel_dissipative_coadapt_fold`,
   `wml_kernel_attn_rank_collapse_fold`, `wml_kernel_wm8_prefix_undecided_fold`,
   `wml_kernel_wm8_eval_indep_fold`).
+- `WorldModelLanguage.GrokkingScaling`: formalizes exact integer Welch bound and $k$-sparse
+  capacity wall (`exact_welch_bound`, `welch_k_sparse_capacity_wall`,
+  `orthogonal_condensation_above_threshold`), data-fraction L2 norm flip
+  (`norm_gap_flips_at_critical_data`, `mod4_shared_freq_exact`), two-timescale global crossing
+  and dual regularization wall (`two_timescale_crosses_coherence_threshold`,
+  `two_timescale_grokking_recovers_symbols`, `zero_wd_never_crosses`, `over_wd_collapses_signal`),
+  signed cancellation and exact hypercube Chebyshev RMS recovery
+  (`signed_cancellation_recovers_masks`, `signed_sum_second_moment_eq_l2_sq`,
+  `l1_vs_rms_n_gap`, `rms_margin_certifies_high_prob_recovery`), coupled ratio crossing and
+  precursor lead-lag (`coupled_ratio_crosses_threshold`, `precursor_strictly_precedes_tight_margin`),
+  joint `(d, f)` capacity–data phase cone (`joint_capacity_data_phase_cone`), plus `验 ⊭` / `独 ⊭`
+  (`finite_grok_prefix_undecided`, `grok_phase_eval_indep`).
+- `WorldModelLanguage.ParityOrderReduction`: formalizes arbitrary-$d$ / degree-$k$ hypercube
+  Walsh–parity orthogonality (`walsh_orthogonality`, `parity_k_blind_to_lower_degree`),
+  3rd-order and iterated degree-$k$ Stein slice contraction (`stein3_slice_recovers_parity3`,
+  `steink_iterated_slice_recovers_parity`), `1/d` and exponential `1/d^(k-2)` slice dilution walls
+  (`stein3_slice_dilution_wall`, `steink_exponential_dilution_wall`), sequential CoT degree-2 order
+  reduction and noise-robust mid-layer Stein-2 oversight (`cot_step_stein2_maximal`,
+  `midlayer_stein2_catches_cot_parity3`, `noisy_cot_preserves_stein2_margin`,
+  `cot_linear_steps_vs_choose3`), plus `验 ⊭` / `独 ⊭`
+  (`finite_probe_prefix_undecided`, `parity_eval_indep`).
 
 Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-
 dimensional activation embeddings, empirical SGD/RLHF training trajectories or transformer grokking
