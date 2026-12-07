@@ -906,6 +906,13 @@
 函 defaultEntryParams(ps:Params) -> Params {
   返 配 ps { NoParams => NoParams; Param(n,t,rest) => Param(n,若(bytes.len(t),t,"i64"),defaultEntryParams(rest)); };
 }
+函 capSig(s:Sig,depth:i64) -> Sig {
+  返 配 s {
+    Plain(t) => s;
+    Opaque => s;
+    Callable(ps,r) => 若(eq(depth,0),Plain(""),Callable(ps,capSig(r,sub(depth,1))));
+  };
+}
 函 headers(entry:Bytes,ds:Decls,tab:Symbols,id:i64,state:Bytes) -> Headers {
   返 配 ds {
     NoDecls => HeadersAt(tab,id);
@@ -913,7 +920,8 @@
       令 ps0=normalParams(p,NoNames);
       令 ps=若(and(bytes.eq(n,entry),eq(countParams(ps0),3)),defaultEntryParams(ps0),ps0);
       令 ret=若(bytes.len(r),normalType(r,propNames(ps,NoNames)),r);
-      返 headers(entry,more,declare(tab,n,Procedure(id,ps,Plain(ret)),state),add(id,1),state);
+      令 initRet=若(bytes.eq(ret,"Closure"),Plain(""),Plain(ret));
+      返 headers(entry,more,declare(tab,n,Procedure(id,ps,initRet),state),add(id,1),state);
     };
     Constructor(n,f,t,p,more) => {
       令 key=bytes.concat("@family.",f);
@@ -949,11 +957,12 @@
             令 vsig=valueSig(v);
             令 actual=sigName(vsig);
             令 ok=required(frame,assignFits(actual,ret),3);
-            令 resSig=若(bytes.len(ret),若(bytes.eq(ret,"Closure"),若(bytes.len(actual),vsig,Plain(ret)),Plain(ret)),vsig);
-            令 result=sigName(resSig);
+            令 rawRes=若(bytes.len(ret),若(bytes.eq(ret,"Closure"),vsig,Plain(ret)),vsig);
+            令 resSig=capSig(rawRes,4);
+            令 result=若(bytes.len(ret),ret,sigName(resSig));
             令 c=reverseCode(streamCode(valueStream(v)),Done);
             令 w=W(n,fid,0,params,bytes.u32_le(counts,0),result,c,valueReg(v),valueEff(v),streamLedger(valueStream(v)),streamWorkers(valueStream(v)));
-            令 grew=and(eq(sigEqual(old,resSig),0),lt(0,bytes.len(result)));
+            令 grew=eq(sigEqual(old,resSig),0);
             令 table=若(grew,mapPut(tab,nameHash(n,0,2166136261),n,Procedure(fid,p,resSig)),tab);
             返 若(bytes.get(state,0),PassAt(w,table,changed),lowerPass(more,all,state,table,w,or(changed,grew)));
           }; };
@@ -1058,7 +1067,8 @@
 }
 函 lower(entry:Bytes,ds:Decls) -> Lowered {
   令 state=bytes.alloc(8);
-  返 配 headers(entry,ds,EmptyMap,0,state) { HeadersAt(tab,count) =>
-    若(bytes.get(state,0),LowerError(diagnostic(bytes.get(state,0))),runPass(entry,ds,tab,state,count,若(lt(count,32),add(count,1),32)));
-  };
+  返 配 headers(entry,ds,EmptyMap,0,state) { HeadersAt(tab,count) => {
+    令 budget=add(mul(count,4),4);
+    返 若(bytes.get(state,0),LowerError(diagnostic(bytes.get(state,0))),runPass(entry,ds,tab,state,count,若(lt(budget,32),budget,32)));
+  }; };
 }
