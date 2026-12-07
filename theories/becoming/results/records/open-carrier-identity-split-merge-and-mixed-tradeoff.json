@@ -1,0 +1,541 @@
+{
+  "schema_version": 2,
+  "id": "open-carrier-identity-split-merge-and-mixed-tradeoff",
+  "title": {
+    "en": "Open-carrier identity across type-changing split-merge lineages, carrier-independent widening, and mixed-part tradeoff scale"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-07T05:42:29+00:00",
+  "statement": {
+    "en": "Formalizes type-changing `CarrierStep` split-merge lineage provenance, reserve conservation across `OrderedScale`, the symmetric identity dissolution wall, faithful relational widening across mixed turnover, and anti-scalarity under mixed-part tradeoffs. (OpenCarrierIdentity: 5 verified Lean files, 402 authored theorems, 587 authored definitions and types under Lean v4.30.0-rc2)."
+  },
+  "laws": [
+    {
+      "en": "OpenCarrierIdentity.SplitMergeLineage verified theorem group (46 authored declarations in module; key results include OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb, OpenCarrierIdentity.IsMergeSpan.to_pair, OpenCarrierIdentity.IsSplitSpan.to_pair, OpenCarrierIdentity.LineageChain.append_assoc, OpenCarrierIdentity.LineageChain.append_nil_right, OpenCarrierIdentity.LineageChain.collapse_append).",
+      "declarations": [
+        "OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb",
+        "OpenCarrierIdentity.IsMergeSpan.to_pair",
+        "OpenCarrierIdentity.IsSplitSpan.to_pair",
+        "OpenCarrierIdentity.LineageChain.append_assoc",
+        "OpenCarrierIdentity.LineageChain.append_nil_right",
+        "OpenCarrierIdentity.LineageChain.collapse_append",
+        "OpenCarrierIdentity.LineageChain.collapse_reverse",
+        "OpenCarrierIdentity.LineageChain.collapse_snoc",
+        "OpenCarrierIdentity.LineageChain.length_append",
+        "OpenCarrierIdentity.birthExtensionStep_none_isBirth",
+        "OpenCarrierIdentity.chimericMixStep_bool_has_split_and_merge",
+        "OpenCarrierIdentity.closed_of_self_chain"
+      ]
+    },
+    {
+      "en": "OpenCarrierIdentity.IdentityPhaseBoundary verified theorem group (42 authored declarations in module; key results include OpenCarrierIdentity.WeightedSpan.rescale_balanced, OpenCarrierIdentity.add_le_natSum_of_distinct_two, OpenCarrierIdentity.bijection_span_admits_sections, OpenCarrierIdentity.concreteWeightedMixChain_conserves_reserve, OpenCarrierIdentity.conservation_span_coset_law, OpenCarrierIdentity.conservation_span_fixed_iff).",
+      "declarations": [
+        "OpenCarrierIdentity.WeightedSpan.rescale_balanced",
+        "OpenCarrierIdentity.add_le_natSum_of_distinct_two",
+        "OpenCarrierIdentity.bijection_span_admits_sections",
+        "OpenCarrierIdentity.concreteWeightedMixChain_conserves_reserve",
+        "OpenCarrierIdentity.conservation_span_coset_law",
+        "OpenCarrierIdentity.conservation_span_fixed_iff",
+        "OpenCarrierIdentity.findPredecessor_linked",
+        "OpenCarrierIdentity.heterogeneous_continues_as_coset",
+        "OpenCarrierIdentity.heterogeneous_coset_law",
+        "OpenCarrierIdentity.heterogeneous_fixed_iff_orbit",
+        "OpenCarrierIdentity.identity_phase_boundary_witness_holds",
+        "OpenCarrierIdentity.le_natSum_of_mem"
+      ]
+    },
+    {
+      "en": "OpenCarrierIdentity.OpenCarrierWidening verified theorem group (65 authored declarations in module; key results include OpenCarrierIdentity.IsFaithfulRelEmbed.pullbackAdmissible, OpenCarrierIdentity.ProfileIso.invariants_eq, OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair_symm, OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed, OpenCarrierIdentity.closed_preserved_under_pullback_widening, OpenCarrierIdentity.closed_relPullbackStep).",
+      "declarations": [
+        "OpenCarrierIdentity.IsFaithfulRelEmbed.pullbackAdmissible",
+        "OpenCarrierIdentity.ProfileIso.invariants_eq",
+        "OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair_symm",
+        "OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed",
+        "OpenCarrierIdentity.closed_preserved_under_pullback_widening",
+        "OpenCarrierIdentity.closed_relPullbackStep",
+        "OpenCarrierIdentity.countPairsWith_eq_filter_length",
+        "OpenCarrierIdentity.countPairsWith_map",
+        "OpenCarrierIdentity.distinct_filter",
+        "OpenCarrierIdentity.distinct_mixedTrajA",
+        "OpenCarrierIdentity.distinct_mixedTrajA_01",
+        "OpenCarrierIdentity.distinct_mixedTrajB"
+      ]
+    },
+    {
+      "en": "OpenCarrierIdentity.MixedTradeoffScale verified theorem group (83 authored declarations in module; key results include OpenCarrierIdentity.anti_scalarity_refutes_total_flattening, OpenCarrierIdentity.anti_scalarity_wall_holds, OpenCarrierIdentity.basicFloorEqual_refl, OpenCarrierIdentity.basicFloorEqual_symm, OpenCarrierIdentity.basicFloorEqual_trans, OpenCarrierIdentity.basicFloorLe_refl).",
+      "declarations": [
+        "OpenCarrierIdentity.anti_scalarity_refutes_total_flattening",
+        "OpenCarrierIdentity.anti_scalarity_wall_holds",
+        "OpenCarrierIdentity.basicFloorEqual_refl",
+        "OpenCarrierIdentity.basicFloorEqual_symm",
+        "OpenCarrierIdentity.basicFloorEqual_trans",
+        "OpenCarrierIdentity.basicFloorLe_refl",
+        "OpenCarrierIdentity.basicFloorLe_trans",
+        "OpenCarrierIdentity.basicFloorStrict_irrefl",
+        "OpenCarrierIdentity.basicFloorStrict_trans",
+        "OpenCarrierIdentity.canonicalMixedTradeoffCore_holds",
+        "OpenCarrierIdentity.capRichACoupled_symm",
+        "OpenCarrierIdentity.capRichBCoupled_symm"
+      ]
+    },
+    {
+      "en": "OpenCarrierIdentity verified theorem group (13 authored declarations in module; key results include OpenCarrierIdentity.bijection_welds_profile_iso_and_provenance, OpenCarrierIdentity.canonicalOpenCarrierCore_holds, OpenCarrierIdentity.carrierTracePrefix_delayed_eq, OpenCarrierIdentity.delayedDissolutionTrace_at_self, OpenCarrierIdentity.delayedDissolutionTrace_fails, OpenCarrierIdentity.open_carrier_evaluative_not_entails).",
+      "declarations": [
+        "OpenCarrierIdentity.bijection_welds_profile_iso_and_provenance",
+        "OpenCarrierIdentity.canonicalOpenCarrierCore_holds",
+        "OpenCarrierIdentity.carrierTracePrefix_delayed_eq",
+        "OpenCarrierIdentity.delayedDissolutionTrace_at_self",
+        "OpenCarrierIdentity.delayedDissolutionTrace_fails",
+        "OpenCarrierIdentity.open_carrier_evaluative_not_entails",
+        "OpenCarrierIdentity.open_carrier_evaluative_param_indep_boundary",
+        "OpenCarrierIdentity.open_carrier_identity_master_synthesis",
+        "OpenCarrierIdentity.open_carrier_mechanics_param_indep",
+        "OpenCarrierIdentity.open_carrier_model_world_finite_prefix_boundary",
+        "OpenCarrierIdentity.open_carrier_tradeoff_master_synthesis",
+        "OpenCarrierIdentity.span_pullback_preserves_modal_closed"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 OpenCarrierIdentity package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261207T054229.665501Z)."
+    },
+    {
+      "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No purely dynamical survival, spillover, or convergence law in this package entails normative ethical standing for uncoupled one-way bearers (独 ⊭).",
+      "witness": "OpenCarrierIdentity.mixed_tradeoff_evaluative_not_entails"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite passing observation trace certifies eternal viability or stability (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "witness": "OpenCarrierIdentity.anti_scalarity_wall_holds"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether any real physical, biological, institutional, or neural system satisfies the package hypotheses remains an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean",
+      "detail": {
+        "en": "OpenCarrierIdentity.SplitMergeLineage constructs explicit counterexamples / separation witnesses including OpenCarrierIdentity.collapse_link_iff_nonempty_trace, OpenCarrierIdentity.collapse_link_to_nonempty_trace, OpenCarrierIdentity.lineageTrace_to_collapse_link."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/IdentityPhaseBoundary.lean",
+      "detail": {
+        "en": "OpenCarrierIdentity.IdentityPhaseBoundary constructs explicit counterexamples / separation witnesses including OpenCarrierIdentity.merge_bottleneck_dissolves_injective_tracking, OpenCarrierIdentity.symmetric_split_merge_dissolves_unique_provenance, OpenCarrierIdentity.twoStepMixChain_collapse_link."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean",
+      "detail": {
+        "en": "OpenCarrierIdentity.OpenCarrierWidening constructs explicit counterexamples / separation witnesses including OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in open-carrier-identity/open-carrier-identity-verification.json (status: passed, receipt_sha256: e665f78bd2dd07763665a48fe9616828a4d72cd481b3504aa0d9df7eebae4193): 5 files, 402 authored theorems, 587 authored defs/types."
+  },
+  "correspondence": {
+    "en": "Formalizes Rows OCB1 and OCB2 closing the open formal parts of 08-METHOD Items 5 and 8, paired with the Items 3/5/12 closure lab."
+  },
+  "next_delta": {
+    "en": "Connect type-changing split-merge provenance invariants directly to `Becoming.Kernel.*` grammar folds in Wave F2."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity.lean",
+  "aliases": [
+    "OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb",
+    "OpenCarrierIdentity.IsMergeSpan.to_pair",
+    "OpenCarrierIdentity.IsSplitSpan.to_pair",
+    "OpenCarrierIdentity.LineageChain.append_assoc",
+    "OpenCarrierIdentity.LineageChain.append_nil_right",
+    "OpenCarrierIdentity.LineageChain.collapse_append",
+    "OpenCarrierIdentity.LineageChain.collapse_reverse",
+    "OpenCarrierIdentity.LineageChain.collapse_snoc",
+    "OpenCarrierIdentity.LineageChain.length_append",
+    "OpenCarrierIdentity.birthExtensionStep_none_isBirth"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses ParamIndep non-entailment across mixed-part tradeoff weights."
+      }
+    },
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Enforces FinitePrefixFirewall across split-merge lineage traces."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb",
+        "OpenCarrierIdentity.IsMergeSpan.to_pair",
+        "OpenCarrierIdentity.IsSplitSpan.to_pair",
+        "OpenCarrierIdentity.LineageChain.append_assoc",
+        "OpenCarrierIdentity.LineageChain.append_nil_right",
+        "OpenCarrierIdentity.LineageChain.collapse_append",
+        "OpenCarrierIdentity.LineageChain.collapse_reverse",
+        "OpenCarrierIdentity.LineageChain.collapse_snoc",
+        "OpenCarrierIdentity.LineageChain.length_append",
+        "OpenCarrierIdentity.birthExtensionStep_none_isBirth",
+        "OpenCarrierIdentity.chimericMixStep_bool_has_split_and_merge",
+        "OpenCarrierIdentity.closed_of_self_chain",
+        "OpenCarrierIdentity.collapse_link_iff_nonempty_trace",
+        "OpenCarrierIdentity.collapse_link_to_nonempty_trace",
+        "OpenCarrierIdentity.completeSpan_bool_isChimeric",
+        "OpenCarrierIdentity.deathRestrictionStep_none_isDeath",
+        "OpenCarrierIdentity.forkStep_isSplitSpan",
+        "OpenCarrierIdentity.functionalStep_comp",
+        "OpenCarrierIdentity.heterogeneous_no_fixed_bijection",
+        "OpenCarrierIdentity.isBirthSpan_converse_iff_isDeathSpan",
+        "OpenCarrierIdentity.isBirthSpan_iff_not_hasPredecessor",
+        "OpenCarrierIdentity.isChimericRecomb_converse",
+        "OpenCarrierIdentity.isDeathSpan_converse_iff_isBirthSpan",
+        "OpenCarrierIdentity.isDeathSpan_iff_not_hasSuccessor",
+        "OpenCarrierIdentity.isSplitSpan_converse_iff_isMergeSpan",
+        "OpenCarrierIdentity.lineageTrace_to_collapse_link",
+        "OpenCarrierIdentity.mergeStep_isMergeSpan",
+        "OpenCarrierIdentity.modal_closed_iff_self_inherits",
+        "OpenCarrierIdentity.spanComp_assoc",
+        "OpenCarrierIdentity.spanComp_congr",
+        "OpenCarrierIdentity.spanComp_delayed_death",
+        "OpenCarrierIdentity.spanComp_id_left",
+        "OpenCarrierIdentity.spanComp_id_right",
+        "OpenCarrierIdentity.spanComp_inherits",
+        "OpenCarrierIdentity.spanComp_merge_propagates",
+        "OpenCarrierIdentity.spanComp_mono",
+        "OpenCarrierIdentity.spanComp_preserves_birth_right",
+        "OpenCarrierIdentity.spanComp_preserves_death_left",
+        "OpenCarrierIdentity.spanComp_split_propagates",
+        "OpenCarrierIdentity.spanConverse_comp",
+        "OpenCarrierIdentity.spanConverse_converse",
+        "OpenCarrierIdentity.spanEquiv_iff_refines",
+        "OpenCarrierIdentity.spanEquiv_refl",
+        "OpenCarrierIdentity.spanEquiv_symm",
+        "OpenCarrierIdentity.spanEquiv_trans",
+        "OpenCarrierIdentity.two_distinct_members_of_two_le"
+      ],
+      "sha256": "8a10c94270568f24412958f1fd11168294ac798513fa45f759535cdf79558473"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/IdentityPhaseBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierIdentity.WeightedSpan.rescale_balanced",
+        "OpenCarrierIdentity.add_le_natSum_of_distinct_two",
+        "OpenCarrierIdentity.bijection_span_admits_sections",
+        "OpenCarrierIdentity.concreteWeightedMixChain_conserves_reserve",
+        "OpenCarrierIdentity.conservation_span_coset_law",
+        "OpenCarrierIdentity.conservation_span_fixed_iff",
+        "OpenCarrierIdentity.findPredecessor_linked",
+        "OpenCarrierIdentity.heterogeneous_continues_as_coset",
+        "OpenCarrierIdentity.heterogeneous_coset_law",
+        "OpenCarrierIdentity.heterogeneous_fixed_iff_orbit",
+        "OpenCarrierIdentity.identity_phase_boundary_witness_holds",
+        "OpenCarrierIdentity.le_natSum_of_mem",
+        "OpenCarrierIdentity.merge_ambiguity_breaks_unique_ancestor",
+        "OpenCarrierIdentity.merge_bottleneck_dissolves_injective_tracking",
+        "OpenCarrierIdentity.merge_two_parents_le_child_reserve",
+        "OpenCarrierIdentity.natOrderedScale_sum_eq_total",
+        "OpenCarrierIdentity.noMergeAmbiguity_iff_not_mergePair",
+        "OpenCarrierIdentity.overrideAt_isBackwardSection",
+        "OpenCarrierIdentity.overrideAt_self",
+        "OpenCarrierIdentity.splitTree_backward_section_automatically_canonical",
+        "OpenCarrierIdentity.splitTree_chain_preserves_noMerge",
+        "OpenCarrierIdentity.splitTree_chain_preserves_unique_ancestor",
+        "OpenCarrierIdentity.splitTree_comp_preserves_noMerge",
+        "OpenCarrierIdentity.split_two_daughters_le_parent_reserve",
+        "OpenCarrierIdentity.sum_congr_orderedScale",
+        "OpenCarrierIdentity.sum_swap_orderedScale",
+        "OpenCarrierIdentity.sum_weight_map",
+        "OpenCarrierIdentity.sum_zero_orderedScale",
+        "OpenCarrierIdentity.swapBijection_left",
+        "OpenCarrierIdentity.swapBijection_preserves_map",
+        "OpenCarrierIdentity.swapFun_invol",
+        "OpenCarrierIdentity.symmetric_split_merge_dissolves_unique_provenance",
+        "OpenCarrierIdentity.turn_bijection_cancel",
+        "OpenCarrierIdentity.twistReidentifyAfter_across",
+        "OpenCarrierIdentity.twistReidentifyAfter_balanced",
+        "OpenCarrierIdentity.twistReidentifyAfter_elsewhere",
+        "OpenCarrierIdentity.twoStepMixChain_collapse_link",
+        "OpenCarrierIdentity.unique_backward_section_iff_no_merge",
+        "OpenCarrierIdentity.weighted_chain_reserve_conserved",
+        "OpenCarrierIdentity.weighted_span_reserve_conserved",
+        "OpenCarrierIdentity.weighted_span_reserve_le",
+        "OpenCarrierIdentity.world_fixed_iff_from_conservation_span"
+      ],
+      "sha256": "d0d1e5a654ae8b0e9db338e3ab3aeed6ecbea8dfd48ea25292c370a55a88cae9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierIdentity.IsFaithfulRelEmbed.pullbackAdmissible",
+        "OpenCarrierIdentity.ProfileIso.invariants_eq",
+        "OpenCarrierIdentity.RelationalTurnoverProfile.renewingPair_symm",
+        "OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed",
+        "OpenCarrierIdentity.closed_preserved_under_pullback_widening",
+        "OpenCarrierIdentity.closed_relPullbackStep",
+        "OpenCarrierIdentity.countPairsWith_eq_filter_length",
+        "OpenCarrierIdentity.countPairsWith_map",
+        "OpenCarrierIdentity.distinct_filter",
+        "OpenCarrierIdentity.distinct_mixedTrajA",
+        "OpenCarrierIdentity.distinct_mixedTrajA_01",
+        "OpenCarrierIdentity.distinct_mixedTrajB",
+        "OpenCarrierIdentity.distinct_newChannel",
+        "OpenCarrierIdentity.distinct_oldChannel",
+        "OpenCarrierIdentity.distinct_orderedPairs",
+        "OpenCarrierIdentity.distinct_pairsWith",
+        "OpenCarrierIdentity.distinct_turnover_new",
+        "OpenCarrierIdentity.distinct_turnover_old",
+        "OpenCarrierIdentity.faithfulCapacityEmbedding_comp",
+        "OpenCarrierIdentity.faithfulCapacityEmbedding_mono",
+        "OpenCarrierIdentity.faithfulRelEmbed_of_inj_map",
+        "OpenCarrierIdentity.filter_append",
+        "OpenCarrierIdentity.hetero_strict_capacity_widens",
+        "OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion",
+        "OpenCarrierIdentity.isFaithfulRelEmbed_comp",
+        "OpenCarrierIdentity.isFaithfulRelEmbed_refl",
+        "OpenCarrierIdentity.list_length_le_of_rel",
+        "OpenCarrierIdentity.mem_orderedPairs_mem",
+        "OpenCarrierIdentity.mem_orderedPairs_ne",
+        "OpenCarrierIdentity.mem_orderedPairs_or_swap",
+        "OpenCarrierIdentity.mem_pairsWith_iff",
+        "OpenCarrierIdentity.mixedTrajB_no_self_loop",
+        "OpenCarrierIdentity.mixedTrajB_rest_singleton",
+        "OpenCarrierIdentity.mixedTraj_not_embed_AB",
+        "OpenCarrierIdentity.mixedTraj_not_embed_BA",
+        "OpenCarrierIdentity.mixedTraj_not_widens_AB",
+        "OpenCarrierIdentity.mixedTraj_not_widens_BA",
+        "OpenCarrierIdentity.newChannelCoupled_symm",
+        "OpenCarrierIdentity.newTurnoverCoupled_symm",
+        "OpenCarrierIdentity.newTurnoverProfile_admit_closed",
+        "OpenCarrierIdentity.not_mem_orderedPairs_swap",
+        "OpenCarrierIdentity.orderedPairCount_eq_filter_length",
+        "OpenCarrierIdentity.orderedPairCount_le_of_rel",
+        "OpenCarrierIdentity.orderedPairCount_map",
+        "OpenCarrierIdentity.relAdmitsEmbed_refl",
+        "OpenCarrierIdentity.relAdmitsEmbed_trans",
+        "OpenCarrierIdentity.relWidens_comp_left",
+        "OpenCarrierIdentity.relWidens_comp_right",
+        "OpenCarrierIdentity.relationalCapacityWidens_refl",
+        "OpenCarrierIdentity.relationalCapacityWidens_trans",
+        "OpenCarrierIdentity.strictRelationalCapacityWidens_irrefl",
+        "OpenCarrierIdentity.strictRelationalCapacityWidens_of_unmapped_renewing",
+        "OpenCarrierIdentity.strictRelationalCapacityWidens_trans_left",
+        "OpenCarrierIdentity.strictRelationalCapacityWidens_trans_right",
+        "OpenCarrierIdentity.surplusAtLeast_refl",
+        "OpenCarrierIdentity.surplusAtLeast_trans",
+        "OpenCarrierIdentity.total_cond_one_eq_filter_length",
+        "OpenCarrierIdentity.total_cond_one_le_of_rel",
+        "OpenCarrierIdentity.total_cond_one_lt_of_rel_extra",
+        "OpenCarrierIdentity.total_map",
+        "OpenCarrierIdentity.turnover_faithful_capacity_embedding",
+        "OpenCarrierIdentity.turnover_not_subset_included",
+        "OpenCarrierIdentity.turnover_strict_capacity_widens",
+        "OpenCarrierIdentity.viability_certificate_pullback",
+        "OpenCarrierIdentity.webIncludes_induces_faithfulRelEmbed"
+      ],
+      "sha256": "01e81d8228cd2b9be93d793dc380d7b632dfb8c1fecb141039e43c665b95eafe"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/MixedTradeoffScale.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierIdentity.anti_scalarity_refutes_total_flattening",
+        "OpenCarrierIdentity.anti_scalarity_wall_holds",
+        "OpenCarrierIdentity.basicFloorEqual_refl",
+        "OpenCarrierIdentity.basicFloorEqual_symm",
+        "OpenCarrierIdentity.basicFloorEqual_trans",
+        "OpenCarrierIdentity.basicFloorLe_refl",
+        "OpenCarrierIdentity.basicFloorLe_trans",
+        "OpenCarrierIdentity.basicFloorStrict_irrefl",
+        "OpenCarrierIdentity.basicFloorStrict_trans",
+        "OpenCarrierIdentity.canonicalMixedTradeoffCore_holds",
+        "OpenCarrierIdentity.capRichACoupled_symm",
+        "OpenCarrierIdentity.capRichBCoupled_symm",
+        "OpenCarrierIdentity.declared_premise_compares_iff",
+        "OpenCarrierIdentity.delayedTradeoffTrace_at_self",
+        "OpenCarrierIdentity.delayedTradeoffTrace_fails",
+        "OpenCarrierIdentity.distinct_capRichA",
+        "OpenCarrierIdentity.distinct_capRichB",
+        "OpenCarrierIdentity.distinct_relClass_four",
+        "OpenCarrierIdentity.distinct_relClass_three",
+        "OpenCarrierIdentity.distinct_relClass_two",
+        "OpenCarrierIdentity.every_positive_tradeoff_le_iff_axis_dominated",
+        "OpenCarrierIdentity.every_positive_tradeoff_strict_iff_pareto",
+        "OpenCarrierIdentity.explicit_premise_reverses_on_mixed_parts",
+        "OpenCarrierIdentity.faithfulCapacityEmbedding_gives_renewalCapacityLe",
+        "OpenCarrierIdentity.mixCapRichA_floorSafe",
+        "OpenCarrierIdentity.mixCapRichB_floorSafe",
+        "OpenCarrierIdentity.mixCapRich_A_not_richness_B",
+        "OpenCarrierIdentity.mixCapRich_B_not_richness_A",
+        "OpenCarrierIdentity.mixCapRich_basicEqual",
+        "OpenCarrierIdentity.mixCapRich_capacity_BA",
+        "OpenCarrierIdentity.mixCapRich_incomparable",
+        "OpenCarrierIdentity.mixDepletedSuperset_not_floorSafe",
+        "OpenCarrierIdentity.mixNewTurnover_floorSafe",
+        "OpenCarrierIdentity.mixOldTurnover_floorSafe",
+        "OpenCarrierIdentity.mixOrderTraj_basicEqual",
+        "OpenCarrierIdentity.mixOrderTraj_equal_capacity",
+        "OpenCarrierIdentity.mixOrderTraj_incomparable",
+        "OpenCarrierIdentity.mixed_parts_incomparable_without_explicit_premise",
+        "OpenCarrierIdentity.mixed_tradeoff_evaluative_boundary",
+        "OpenCarrierIdentity.mixed_tradeoff_evaluative_not_entails",
+        "OpenCarrierIdentity.mixed_tradeoff_mechanics_independent",
+        "OpenCarrierIdentity.mixed_tradeoff_model_world_boundary",
+        "OpenCarrierIdentity.mixed_tradeoff_scale_master_holds",
+        "OpenCarrierIdentity.mixed_tradeoff_weights_not_entailed",
+        "OpenCarrierIdentity.relClassCount_lt_of_extra_class",
+        "OpenCarrierIdentity.relationalRichnessLe_count_le",
+        "OpenCarrierIdentity.relationalRichnessLe_refl",
+        "OpenCarrierIdentity.relationalRichnessLe_trans",
+        "OpenCarrierIdentity.relationalRichnessStrict_irrefl",
+        "OpenCarrierIdentity.relationalRichnessStrict_trans",
+        "OpenCarrierIdentity.relationalRichnessStrict_trans_left",
+        "OpenCarrierIdentity.relationalRichnessStrict_trans_right",
+        "OpenCarrierIdentity.renewalCapacityLe_implies_capGainBalanceLe",
+        "OpenCarrierIdentity.renewalCapacityLe_refl",
+        "OpenCarrierIdentity.renewalCapacityLe_trans",
+        "OpenCarrierIdentity.renewalCapacityStrict_implies_capGainBalanceLt",
+        "OpenCarrierIdentity.renewalCapacityStrict_irrefl",
+        "OpenCarrierIdentity.renewalCapacityStrict_trans",
+        "OpenCarrierIdentity.renewalCapacityStrict_trans_left",
+        "OpenCarrierIdentity.renewalCapacityStrict_trans_right",
+        "OpenCarrierIdentity.scalar_flattening_refuted_on_capRich",
+        "OpenCarrierIdentity.scalar_flattening_refuted_on_traj",
+        "OpenCarrierIdentity.strictRelationalCapacityWidens_gives_renewalCapacityStrict",
+        "OpenCarrierIdentity.strictSurplusAbove_trans_left",
+        "OpenCarrierIdentity.strictSurplusAbove_trans_right",
+        "OpenCarrierIdentity.threeAxisLe_refl",
+        "OpenCarrierIdentity.threeAxisLe_trans",
+        "OpenCarrierIdentity.threeAxisStrict_implies_le",
+        "OpenCarrierIdentity.threeAxisStrict_irrefl",
+        "OpenCarrierIdentity.threeAxisStrict_trans",
+        "OpenCarrierIdentity.threeAxisStrict_trans_left",
+        "OpenCarrierIdentity.threeAxisStrict_trans_right",
+        "OpenCarrierIdentity.threeAxis_j1_anchor",
+        "OpenCarrierIdentity.threeAxis_j1_no_trade",
+        "OpenCarrierIdentity.threeAxis_lexical_basicPriority_bridge",
+        "OpenCarrierIdentity.tradeoffBetter_irrefl",
+        "OpenCarrierIdentity.tradeoffBetter_separated_from_subset_inclusion",
+        "OpenCarrierIdentity.tradeoffBetter_trans",
+        "OpenCarrierIdentity.tradeoffMarginLe_rearrange",
+        "OpenCarrierIdentity.tradeoffMarginLe_rearrange_rhs",
+        "OpenCarrierIdentity.tradeoffMarginLt_irrefl",
+        "OpenCarrierIdentity.tradeoffMarginLt_trans",
+        "OpenCarrierIdentity.tradeoffTracePrefix_delayed_eq"
+      ],
+      "sha256": "4a3e87f8a012cc54f904f0f929a2a2e009979b9427aafcbe9607194d4836aa93"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity.lean",
+      "role": "proof",
+      "declarations": [
+        "OpenCarrierIdentity.bijection_welds_profile_iso_and_provenance",
+        "OpenCarrierIdentity.canonicalOpenCarrierCore_holds",
+        "OpenCarrierIdentity.carrierTracePrefix_delayed_eq",
+        "OpenCarrierIdentity.delayedDissolutionTrace_at_self",
+        "OpenCarrierIdentity.delayedDissolutionTrace_fails",
+        "OpenCarrierIdentity.open_carrier_evaluative_not_entails",
+        "OpenCarrierIdentity.open_carrier_evaluative_param_indep_boundary",
+        "OpenCarrierIdentity.open_carrier_identity_master_synthesis",
+        "OpenCarrierIdentity.open_carrier_mechanics_param_indep",
+        "OpenCarrierIdentity.open_carrier_model_world_finite_prefix_boundary",
+        "OpenCarrierIdentity.open_carrier_tradeoff_master_synthesis",
+        "OpenCarrierIdentity.span_pullback_preserves_modal_closed",
+        "OpenCarrierIdentity.weighted_splitTree_conserves_reserve_and_unique_ancestor"
+      ],
+      "sha256": "e60aeb31c900d7db40ae47b734ccf28a80eaf95dc2eb1700547c580033418252"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "e665f78bd2dd07763665a48fe9616828a4d72cd481b3504aa0d9df7eebae4193"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/check_open_carrier_identity.py",
+      "role": "integration",
+      "sha256": "99afe1e7f5018e37e4060a9573e6c86a7a2a87d63914be4a442f48aac3ec2558"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/test_open_carrier_identity_tampers.py",
+      "role": "provenance",
+      "sha256": "79e7fe803e33916052d2d62145a802088f2f3134a2d1e257aeab608d6964d4da"
+    },
+    {
+      "path": "experiments/items3512-closure-boundary-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "e83f489a205bab84f0cae0740140788741defae4949d4f25cd512a06ed1b72a3"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierIdentity.SplitMergeLineage",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/IdentityPhaseBoundary.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierIdentity.IdentityPhaseBoundary",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierIdentity.OpenCarrierWidening",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/MixedTradeoffScale.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierIdentity.MixedTradeoffScale",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/open-carrier-identity-verification.json",
+      "sha256_pointer": "/source_sha256/OpenCarrierIdentity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified OpenCarrierIdentity package (402 authored theorems) into THEORY-GRAPH and JOINS."
+    }
+  ]
+}

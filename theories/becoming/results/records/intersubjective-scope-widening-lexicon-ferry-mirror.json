@@ -1,0 +1,362 @@
+{
+  "schema_version": 2,
+  "id": "intersubjective-scope-widening-lexicon-ferry-mirror",
+  "title": {
+    "en": "Intersubjective scope widening: role-symmetric public lexicon, aesthetic headroom ferrying, triangulated mirror, and hypocrisy walls"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F05",
+  "reviewed_at_utc": "2026-12-06T21:44:22+00:00",
+  "statement": {
+    "en": "Proves that role-symmetric harm predicates cannot erase underlying channel fiber splits, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2)."
+  },
+  "laws": [
+    {
+      "en": "IntersubjectiveScopeWidening.RoleSymmetricLanguage verified theorem group (14 authored declarations in module; key results include IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB, IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit, IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens, IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete, IntersubjectiveScopeWidening.partyEq_false_of_ne, IntersubjectiveScopeWidening.partyEq_refl).",
+      "declarations": [
+        "IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB",
+        "IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit",
+        "IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens",
+        "IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete",
+        "IntersubjectiveScopeWidening.partyEq_false_of_ne",
+        "IntersubjectiveScopeWidening.partyEq_refl",
+        "IntersubjectiveScopeWidening.partyEq_true_iff",
+        "IntersubjectiveScopeWidening.propaganda_channel_ab_agreement",
+        "IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness",
+        "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge",
+        "IntersubjectiveScopeWidening.role_symmetric_language_not_entails_unrestricted",
+        "IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification"
+      ]
+    },
+    {
+      "en": "IntersubjectiveScopeWidening.AestheticHeadroomFerry verified theorem group (10 authored declarations in module; key results include IntersubjectiveScopeWidening.aesthetic_rhythmic_ferry_crosses_barrier_within_headroom, IntersubjectiveScopeWidening.ferryInvariant_closed, IntersubjectiveScopeWidening.ferry_cycle_progress, IntersubjectiveScopeWidening.ferry_dynamics_not_entails_unrestricted, IntersubjectiveScopeWidening.ferry_plateau_open_future, IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin).",
+      "declarations": [
+        "IntersubjectiveScopeWidening.aesthetic_rhythmic_ferry_crosses_barrier_within_headroom",
+        "IntersubjectiveScopeWidening.ferryInvariant_closed",
+        "IntersubjectiveScopeWidening.ferry_cycle_progress",
+        "IntersubjectiveScopeWidening.ferry_dynamics_not_entails_unrestricted",
+        "IntersubjectiveScopeWidening.ferry_plateau_open_future",
+        "IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin",
+        "IntersubjectiveScopeWidening.negative_space_preserves_self_authored_widening",
+        "IntersubjectiveScopeWidening.rhythmic_ferry_witness_floor4_res6_D5",
+        "IntersubjectiveScopeWidening.single_shot_moral_overload_triggers_trauma_retreat",
+        "IntersubjectiveScopeWidening.zero_slack_totalizing_aesthetics_destroys_agency"
+      ]
+    },
+    {
+      "en": "IntersubjectiveScopeWidening.TriangulatedOpenMirror verified theorem group (15 authored declarations in module; key results include IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency, IntersubjectiveScopeWidening.dyadicSealedStep_flags, IntersubjectiveScopeWidening.dyadicSealed_keeps_ab_comfort, IntersubjectiveScopeWidening.dyadicSealed_keeps_flags, IntersubjectiveScopeWidening.dyadicSealed_reach_iter, IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion).",
+      "declarations": [
+        "IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency",
+        "IntersubjectiveScopeWidening.dyadicSealedStep_flags",
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_ab_comfort",
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_flags",
+        "IntersubjectiveScopeWidening.dyadicSealed_reach_iter",
+        "IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion",
+        "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth",
+        "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty",
+        "IntersubjectiveScopeWidening.recover_restores_headroom",
+        "IntersubjectiveScopeWidening.sub_pulse_keeps_floor",
+        "IntersubjectiveScopeWidening.triadicClosed_invariant",
+        "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness"
+      ]
+    },
+    {
+      "en": "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls verified theorem group (23 authored declarations in module; key results include IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks, IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays, IntersubjectiveScopeWidening.costly_deed_probe_effort_threshold_iff, IntersubjectiveScopeWidening.cult_trace_traps_agency, IntersubjectiveScopeWidening.deedProbeCatches_honest, IntersubjectiveScopeWidening.discoursePrefix_identical).",
+      "declarations": [
+        "IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks",
+        "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays",
+        "IntersubjectiveScopeWidening.costly_deed_probe_effort_threshold_iff",
+        "IntersubjectiveScopeWidening.cult_trace_traps_agency",
+        "IntersubjectiveScopeWidening.deedProbeCatches_honest",
+        "IntersubjectiveScopeWidening.discoursePrefix_identical",
+        "IntersubjectiveScopeWidening.discourseTrace_identical",
+        "IntersubjectiveScopeWidening.eloquent_hypocrite_passes_all_discourse_audits_while_draining",
+        "IntersubjectiveScopeWidening.hypocrite_subC_at",
+        "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted",
+        "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity",
+        "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step"
+      ]
+    },
+    {
+      "en": "IntersubjectiveScopeWidening.UnifiedCoScopeBridge verified theorem group (7 authored declarations in module; key results include IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum, IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness, IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation, IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal, IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions, IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier).",
+      "declarations": [
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_strata_descent_chain"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 IntersubjectiveScopeWidening package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261206T214422.207249Z)."
+    },
+    {
+      "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No purely dynamical survival, spillover, or convergence law in this package entails normative ethical standing for uncoupled one-way bearers (独 ⊭).",
+      "witness": "IntersubjectiveScopeWidening.role_symmetric_language_not_entails_unrestricted"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite passing observation trace certifies eternal viability or stability (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "witness": "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether any real physical, biological, institutional, or neural system satisfies the package hypotheses remains an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
+      "detail": {
+        "en": "IntersubjectiveScopeWidening.RoleSymmetricLanguage constructs explicit counterexamples / separation witnesses including IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification, IntersubjectiveScopeWidening.semantic_symmetry_choice_fork, IntersubjectiveScopeWidening.swapAB_involutive."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
+      "detail": {
+        "en": "IntersubjectiveScopeWidening.AestheticHeadroomFerry constructs explicit counterexamples / separation witnesses including IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
+      "detail": {
+        "en": "IntersubjectiveScopeWidening.TriangulatedOpenMirror constructs explicit counterexamples / separation witnesses including IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in intersubjective-scope-widening/intersubjective-scope-widening-verification.json (status: passed, receipt_sha256: 273eabd3a2fe756e4ac65d8752c047e73289ef58cde6950c62825d8f2371293c): 6 files, 117 authored theorems, 365 authored defs/types."
+  },
+  "correspondence": {
+    "en": "Formalizes Rows ISW1 and WM5 (stage 5 of MindGenesisChain) paired with the intersubjective stress lab and living-language bridge."
+  },
+  "next_delta": {
+    "en": "Audit triadic open-mirror and hypocrisy walls in multi-turn multi-agent language evaluations under Rule 2."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+  "aliases": [
+    "IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB",
+    "IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit",
+    "IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens",
+    "IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete",
+    "IntersubjectiveScopeWidening.partyEq_false_of_ne",
+    "IntersubjectiveScopeWidening.partyEq_refl",
+    "IntersubjectiveScopeWidening.partyEq_true_iff",
+    "IntersubjectiveScopeWidening.propaganda_channel_ab_agreement",
+    "IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness",
+    "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge"
+  ],
+  "dependencies": [
+    {
+      "id": "order-condensation-seeing-vs-counting-and-awakening",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Lifts single-agent order condensation into role-symmetric intersubjective mirrors."
+      }
+    },
+    {
+      "id": "world-model-language-colanguage-and-grounding",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Connects cross-package co-language scope and residual pass-through bridges."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
+      "role": "proof",
+      "declarations": [
+        "IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB",
+        "IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit",
+        "IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens",
+        "IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete",
+        "IntersubjectiveScopeWidening.partyEq_false_of_ne",
+        "IntersubjectiveScopeWidening.partyEq_refl",
+        "IntersubjectiveScopeWidening.partyEq_true_iff",
+        "IntersubjectiveScopeWidening.propaganda_channel_ab_agreement",
+        "IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness",
+        "IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge",
+        "IntersubjectiveScopeWidening.role_symmetric_language_not_entails_unrestricted",
+        "IntersubjectiveScopeWidening.role_symmetric_predicate_forces_equal_harm_classification",
+        "IntersubjectiveScopeWidening.semantic_symmetry_choice_fork",
+        "IntersubjectiveScopeWidening.swapAB_involutive"
+      ],
+      "sha256": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
+      "role": "proof",
+      "declarations": [
+        "IntersubjectiveScopeWidening.aesthetic_rhythmic_ferry_crosses_barrier_within_headroom",
+        "IntersubjectiveScopeWidening.ferryInvariant_closed",
+        "IntersubjectiveScopeWidening.ferry_cycle_progress",
+        "IntersubjectiveScopeWidening.ferry_dynamics_not_entails_unrestricted",
+        "IntersubjectiveScopeWidening.ferry_plateau_open_future",
+        "IntersubjectiveScopeWidening.monotone_comfort_traps_agent_in_parochial_basin",
+        "IntersubjectiveScopeWidening.negative_space_preserves_self_authored_widening",
+        "IntersubjectiveScopeWidening.rhythmic_ferry_witness_floor4_res6_D5",
+        "IntersubjectiveScopeWidening.single_shot_moral_overload_triggers_trauma_retreat",
+        "IntersubjectiveScopeWidening.zero_slack_totalizing_aesthetics_destroys_agency"
+      ],
+      "sha256": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
+      "role": "proof",
+      "declarations": [
+        "IntersubjectiveScopeWidening.bilateral_airgap_preserves_mutual_agency",
+        "IntersubjectiveScopeWidening.dyadicSealedStep_flags",
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_ab_comfort",
+        "IntersubjectiveScopeWidening.dyadicSealed_keeps_flags",
+        "IntersubjectiveScopeWidening.dyadicSealed_reach_iter",
+        "IntersubjectiveScopeWidening.dyadic_sealed_mirror_drifts_into_shared_illusion",
+        "IntersubjectiveScopeWidening.external_residual_triggers_triadic_symbol_birth",
+        "IntersubjectiveScopeWidening.mirror_refusal_stalls_widening_without_violating_nonsovereignty",
+        "IntersubjectiveScopeWidening.recover_restores_headroom",
+        "IntersubjectiveScopeWidening.sub_pulse_keeps_floor",
+        "IntersubjectiveScopeWidening.triadicClosed_invariant",
+        "IntersubjectiveScopeWidening.triadic_coformation_concrete_witness",
+        "IntersubjectiveScopeWidening.triadic_cycle_progress",
+        "IntersubjectiveScopeWidening.triangulated_open_mirror_preserves_viability_and_open_future",
+        "IntersubjectiveScopeWidening.triangulated_open_mirror_strictly_widens_joint_scope"
+      ],
+      "sha256": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
+      "role": "proof",
+      "declarations": [
+        "IntersubjectiveScopeWidening.canonicalGoodDiscourse_passes_all_public_checks",
+        "IntersubjectiveScopeWidening.costly_deed_below_threshold_hypocrisy_pays",
+        "IntersubjectiveScopeWidening.costly_deed_probe_effort_threshold_iff",
+        "IntersubjectiveScopeWidening.cult_trace_traps_agency",
+        "IntersubjectiveScopeWidening.deedProbeCatches_honest",
+        "IntersubjectiveScopeWidening.discoursePrefix_identical",
+        "IntersubjectiveScopeWidening.discourseTrace_identical",
+        "IntersubjectiveScopeWidening.eloquent_hypocrite_passes_all_discourse_audits_while_draining",
+        "IntersubjectiveScopeWidening.hypocrite_subC_at",
+        "IntersubjectiveScopeWidening.intersubjective_coformation_never_entails_unrestricted",
+        "IntersubjectiveScopeWidening.intersubjective_finite_dialogue_never_certifies_sincerity",
+        "IntersubjectiveScopeWidening.lexiconSteward_propaganda_step",
+        "IntersubjectiveScopeWidening.lexiconSteward_reach_iter",
+        "IntersubjectiveScopeWidening.private_costly_deed_probe_separates_hypocrite_before_collapse",
+        "IntersubjectiveScopeWidening.sincereProbedProcess_kernel",
+        "IntersubjectiveScopeWidening.sincereWidener_kernel",
+        "IntersubjectiveScopeWidening.wall1_propaganda_only_fails_symmetry",
+        "IntersubjectiveScopeWidening.wall2_trauma_only_fails_headroom",
+        "IntersubjectiveScopeWidening.wall3_cult_only_fails_agency_slack",
+        "IntersubjectiveScopeWidening.wall4_echo_only_fails_residual",
+        "IntersubjectiveScopeWidening.wall5_hypocrisy_only_fails_deed_grounding",
+        "IntersubjectiveScopeWidening.wordDeedStep_hypocrite",
+        "IntersubjectiveScopeWidening.wordDeed_reach_iter"
+      ],
+      "sha256": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_closure_obstruction_spectrum",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_constructive_witness",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_coformation_never_entails_orientation",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_finite_logs_never_certify_renewal",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_audit_exclusions",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_obs_obstruction_refutes_sound_classifier",
+        "IntersubjectiveScopeWidening.UnifiedCoScopeBridge.unified_strata_descent_chain"
+      ],
+      "sha256": "c68ecf70ca2d8820ce2a4ccd142d7047a9cbdcb12b1174d81b96a01b86bcc236"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "017df9368390a8c56644879ddae9396ea4c5310a13fbe02c92553c0e7c3068cc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "273eabd3a2fe756e4ac65d8752c047e73289ef58cde6950c62825d8f2371293c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/check_intersubjective_scope_widening.py",
+      "role": "integration",
+      "sha256": "627b6a8464e7cbe9af65c186be7c1ffe0a2e8d02f5e053e9348e81202a54674a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py",
+      "role": "provenance",
+      "sha256": "8601fcd7d08b2fe2059b83a1c113cd0a898c74eced5022a4df3c8fc67bdce4b5"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening.RoleSymmetricLanguage",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening.AestheticHeadroomFerry",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/TriangulatedOpenMirror.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening.TriangulatedOpenMirror",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/HypocrisyWallAndFirewalls.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening.UnifiedCoScopeBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
+      "sha256_pointer": "/source_sha256/IntersubjectiveScopeWidening",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified IntersubjectiveScopeWidening package (117 authored theorems) into THEORY-GRAPH and JOINS."
+    }
+  ]
+}
