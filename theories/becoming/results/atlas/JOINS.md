@@ -20,11 +20,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 121 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
 | Dynamics read for the premises their laws take | 262 of 262 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 162 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 35 of 162 |
-| Tests joined to records only through a folder other tests share | 35 of 162 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 162 |
-| Tests the index joins to no record and no dynamic by any route | 57 of 162 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 163 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 35 of 163 |
+| Tests joined to records only through a folder other tests share | 35 of 163 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 163 |
+| Tests the index joins to no record and no dynamic by any route | 58 of 163 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,234 of 3,806 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
@@ -558,13 +558,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 162 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 163 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 35 tests join exactly, 35 only through a shared folder, 12 by mention alone, and 80 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 102 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 35 tests join exactly, 35 only through a shared folder, 12 by mention alone, and 81 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 103 join no dynamic. Of the atlas's 70 test links, 26 fall in a shared folder and 1 matches no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -730,6 +730,7 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | real-llm-gpu-followup-ex7-ex9 | mixed | [2026-12-06-real-llm-gpu-followup](../../../../drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | 0 | 0 | 0 |
 | seedbed-escape-anti-capture | passed | [seedbed-escape-lab](../../../../experiments/seedbed-escape-lab/RESULTS.md) | 0 | 0 | 0 |
 | seeing-to-counting-probe | passed | [seeing-to-counting-probe](../../../../experiments/seeing-to-counting-probe/README.md) | 1 | 0 | 0 |
+| EV19-v2 | mixed | [horizon-and-system](../../../../experiments/horizon-and-system/RESULTS-v2.md) | 0 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
 
