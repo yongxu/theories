@@ -31,7 +31,7 @@
 
 - The thresholds are sufficient: the least n from which a sound certifier is silent is not found.
 - Ruling out a uniform constant above the index length for injective pairings does not determine the least threshold of any particular certifier.
-- The optimal growth of the extra allowance above the index length remains open here. The module gives a logarithmic upper bound for its pairing and rules out every fixed constant for arbitrary injective pairings.
+- The optimal growth of the extra allowance above the index length is not determined here. The module gives a logarithmic upper bound for its pairing and rules out every fixed constant for arbitrary injective pairings.
 - The module counts unrestricted natural inputs. Prefix-free description complexity and its certifier bounds remain outside its scope.
 - Universality under word'' is a premise of the bound. In the core a family without a reflection primitive meets it with a member built from its own indices (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), and the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.
 

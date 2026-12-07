@@ -5,7 +5,7 @@
 
 `what-the-claims-do-not-read` · **recorded-checked** · theorem · F01 · [record](what-the-claims-do-not-read.json) · [register](../../../../RESULTS.md)
 
-> Under BasicPriority two alternatives realizing the same claims are compared alike, neither better than the other, so a loss laid on someone by another's part and the same loss self-borne are not ordered; adjoined as a basic claim, the agent orders them.
+> Under BasicPriority two alternatives realizing the same claims are compared alike: neither is better than the other, so a loss laid on someone by another's part and the same loss self-borne are left unordered; adjoined as a basic claim, the agent orders them.
 
 <a id="laws--规律"></a>
 ## Laws

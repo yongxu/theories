@@ -371,6 +371,11 @@
       "role": "receipt",
       "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
+    },
+    {
+      "path": "experiments/shared-grammar-coordination/README.md",
+      "role": "integration",
+      "sha256": "e756aac3e23afa36e152d9d492117094543167bfde8d5cd1c1aa093d80513a9e"
     }
   ],
   "proof_bindings": [

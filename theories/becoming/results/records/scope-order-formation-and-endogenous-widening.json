@@ -180,6 +180,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/test_scope_order_formation_tampers.py",
       "role": "provenance",
       "sha256": "08518694e207abb3473efc8b544cce1b7eaacb060e4650ce4d321fe47dc3bf0e"
+    },
+    {
+      "path": "experiments/seedbed-escape-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "853571b7862b0706fdf3e0cc922cc81e48560b2be204ebe70e7fb6061ed2a951"
     }
   ],
   "proof_bindings": [

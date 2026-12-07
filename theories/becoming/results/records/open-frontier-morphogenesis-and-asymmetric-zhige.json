@@ -328,6 +328,11 @@
       "role": "receipt",
       "declarations": [],
       "sha256": "e3a27af1fe71d45bc2699f70f698d9f9dedcfdc1b203d4fd8f72ca8d0b51eef8"
+    },
+    {
+      "path": "experiments/asymmetric-zhige-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "628214b77dbcaa61fee8ae44b314b59606b8af2dc9c5702c5329c69c74d0b6f3"
     }
   ],
   "related": [],

@@ -5,7 +5,7 @@
 
 `selection-through-couplings-at-a-coarser-step` · **recorded-checked** · theorem · F04 · [record](selection-through-couplings-at-a-coarser-step.json) · [register](../../../../RESULTS.md)
 
-> Under a strict reading from step 0, with balance at the fine steps, a selection through a formation's couplings read at the coarser steps selects alike the sampled levels with and without any part beyond the coupling closure as read there; that closure lies within the coupling closure.
+> Under a strict reading from step 0, with balance at the fine steps, a selection through a formation's couplings read at the coarser steps selects alike any two sampled levels differing only beyond the coupling closure as read there; that closure lies within the coupling closure.
 
 <a id="laws--规律"></a>
 ## Laws

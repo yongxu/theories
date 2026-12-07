@@ -30,7 +30,7 @@ For arbitrary natural t, r, e, d, W, Y and f with 2r+e=t, f+rY=2tW and dW ≤ f,
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- For 0 < p < q, whether the share divided by (2p/(p+q))^n never rises, and the value of its limit, remain open in this module.
+- For 0 < p < q, whether the share divided by (2p/(p+q))^n never rises, and the value of its limit, are left undecided in this module.
 - For 0 < p < q, the largest lower prefactor valid at every depth remains undetermined.
 - At p = q the equation c + p = q forces the lower numerator to vanish, while the separate threshold result gives bounds of order 1/n for p = q > 0.
 - Only the binary tree with one kept share for every link: no other offspring law, lattice or whole web.

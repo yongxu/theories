@@ -10,7 +10,7 @@
   "family": "F07",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Beside what reads no order and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.",
+    "en": "Beside what is independent of orders and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.",
     "zh": "在不读次序且成立者旁，给出 C 的前提蕴含 C。在列举上，扩大是遍及每个赋值时无选择者更差且有选择者更好之处；每项都为某立场所有时，也是每个不把扩大排在下面的自我关切剖面以帕累托关系所排者。每条路仍读次序。"
   },
   "laws": [
@@ -191,8 +191,8 @@
       "kind": "scope"
     },
     {
-      "en": "A chooser who learns across a deferred irreversible step: values are fixed and there is no time in what it reaches, so quasi-option value is not captured; nor refusal at a price.",
-      "zh": "跨越被推迟之不可逆一步而学习的选择者：此处赋值固定、所及中无时间，所以未捕捉准选择价值；也未涉有代价的拒绝。",
+      "en": "A chooser who learns across a deferred irreversible step: values are fixed and there is no time in what it reaches, so quasi-option value is not captured; nor refusal carrying a drag.",
+      "zh": "跨越被推迟之不可逆一步而学习的选择者：此处赋值固定、所及中无时间，所以未捕捉准选择价值；也未涉带有拖累的拒绝。",
       "kind": "scope"
     },
     {
@@ -243,8 +243,8 @@
     "zh": "纯核心，公理报告为空；叶模块。AI 读者分轮对照 Lean，发现已处理或作答（见目录 READER）。文献由 AI 读者核对：Strotz 读原文；Foster 读其工作论文（OPHI WP35、WP34 摘要）；Nehring 与 Puppe 读工作论文 97-7 的选页；Kreps、Luce、Gul 与 Pesendorfer 2001、Schelling、Arrow 与 Fisher、Braess 经摘要、摘录或他人转述；G. Dworkin 1982 仅据书目。"
   },
   "next_delta": {
-    "en": "Several choosers compared by C on courses, joining Optimum.MutualBest, which has them on a flow, to the menu witness, to say whether it bears on C and on the drains; a chooser who learns, joined to holding for a reading; refusal at a price; people who have read it saying whether any of these premises is easier to hold than C.",
-    "zh": "以 C 在进程上比较多个选择者，把流上已有的 Optimum.MutualBest 与菜单之见证相连，以判后者是否关乎 C 与汲取；会学习的选择者，与为一读而持相连；有代价的拒绝；读过的人说这些前提是否比 C 更易持守。"
+    "en": "Several choosers compared by C on courses, joining Optimum.MutualBest, which has them on a flow, to the menu witness, to say whether it bears on C and on the drains; a chooser who learns, joined to holding for a reading; refusal carrying a drag; people who have read it saying whether any of these premises is easier to hold than C.",
+    "zh": "以 C 在进程上比较多个选择者，把流上已有的 Optimum.MutualBest 与菜单之见证相连，以判后者是否关乎 C 与汲取；会学习的选择者，与为一读而持相连；带有拖累的拒绝；读过的人说这些前提是否比 C 更易持守。"
   },
   "correspondence": {
     "en": "Choosers: Foster's effective freedom (1993; 2011) with every preference admitted, set inclusion, on a list, with refusal an item in every menu; what a chooser reaches is one state's term in Kreps's (1979) representation of a preference for flexibility, which aggregates what this intersects; the range's law is Nehring and Puppe's (1999) condition for an element to add strictly, at every listed item. Another's order: the shape of Strotz's inconsistency (1955-56), a discount shifting with the date rather than tastes changing unexpectedly, and of temptation without self-control (Gul and Pesendorfer 2001); the witness has no time and does not say the two orders are one person's. Several choosers: the prisoner's dilemma read as a menu, the shape also of Braess's paradox (1968), and against the thesis G. Dworkin (1982) examines; that a chooser can gain by having fewer options is older than Schelling: Strotz has it against one's later self, by precluding future options; Schelling (1960) has it toward another, by binding oneself in a threat or a promise. Standpoints: the Pareto relation over self-concerned orders. One item at a time: an order's verdict made uniform; that an order need not tell small steps apart is the idea of Luce's semiorders (1956); the order here is one on at most three listed items and not from four (by enumeration, not in Lean), a mixed pair staying unranked however large its difference. Reading: beside help that reads no order, \"weaker\" has other data or scope open; the range of valuations does the work positivity does.",
@@ -543,7 +543,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "0a81f42c73a98d2d0941bee16b2c23cbd61ba32e01aaa86f8827c3d0550b707a"
+      "sha256": "4d04dd9ba3a090011a2156cfa0a7c52d106133b20abb9da0802eea9827e15b70"
     },
     {
       "path": "theories/becoming/chapters/08-METHOD.md",

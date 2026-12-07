@@ -5,7 +5,7 @@
 
 `transmission-independent-where-it-binds` · **recorded-checked** · theorem · F01 · [record](transmission-independent-where-it-binds.json) · [register](../../../../RESULTS.md)
 
-> Where transmission binds, dropping a giver's dependence keeps the other premises and finiteness and breaks it, so laws such drops keep never derive it; in finite, balanced, dissipative, embodied worlds where activity needs support, the reading of drawing and drawing as depending do, neither alone.
+> Where transmission binds, dropping a giver's dependence keeps the other premises and finiteness and breaks it, so it stays independent of every law such drops keep; in finite, balanced, dissipative, embodied worlds where activity needs support, the reading of drawing and drawing as depending do, neither alone.
 
 <a id="laws--规律"></a>
 ## Laws

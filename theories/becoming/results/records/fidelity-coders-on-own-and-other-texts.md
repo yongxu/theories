@@ -5,7 +5,7 @@
 
 `fidelity-coders-on-own-and-other-texts` · **reviewed-scoped** · assessment · F01 · [record](fidelity-coders-on-own-and-other-texts.json) · [register](../../../../RESULTS.md)
 
-> On 240 English statements written and blind-coded by two model families, no negative combined author-coder interaction was detected for referents planted in the coder's own text (+0.02, CI [-0.05, +0.08]); one family's coder lists more excess in faithful texts (+0.16); LLM-coded, provisional.
+> On 240 English statements written and blind-coded by two model families, the combined author-coder interaction for referents planted in the coder's own text was +0.02 (CI [-0.05, +0.08]), an interval spanning zero; one family's coder lists more excess in faithful texts (+0.16); LLM-coded, provisional.
 
 <a id="conditions--条件"></a>
 ## Conditions

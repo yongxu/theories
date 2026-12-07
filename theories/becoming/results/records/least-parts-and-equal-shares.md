@@ -5,7 +5,7 @@
 
 `least-parts-and-equal-shares` · **recorded-checked** · theorem · F01 · [record](least-parts-and-equal-shares.json) · [register](../../../../RESULTS.md)
 
-> A least part is not above the family's average, and with no more in all more parts leave it no more; equal shares meet every need exactly where they meet the greatest, giving more than the total need where needs differ.
+> A least part is at most the family's average, and with the total at most as great, more parts leave it at most as great; equal shares meet every need exactly where they meet the greatest, giving more than the total need where needs differ.
 
 <a id="laws--规律"></a>
 ## Laws

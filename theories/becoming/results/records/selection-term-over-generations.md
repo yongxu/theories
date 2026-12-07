@@ -5,7 +5,7 @@
 
 `selection-term-over-generations` · **recorded-checked** · theorem · F01 · [record](selection-term-over-generations.json) · [register](../../../../RESULTS.md)
 
-> Price's selection term proper is concordance less discordance of offspring number and amount, denominators cleared; over generations a mean moves only through selection proper or transmission, and where activity needs support a reading highest at the supported is never selected against.
+> The Price equation's selection term proper is concordance less discordance of offspring number and amount, denominators cleared; over generations a mean moves only through selection proper or transmission, and where activity needs support a reading highest at the supported is never selected against.
 
 <a id="laws--规律"></a>
 ## Laws

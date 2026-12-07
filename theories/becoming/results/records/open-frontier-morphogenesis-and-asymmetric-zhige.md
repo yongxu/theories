@@ -100,6 +100,7 @@ Advances six structural frontier problems spanning dynamic ontology splitting, a
 | proof | [ClassicalRecovery.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/ProbabilityCore/ClassicalRecovery.lean) | `ProbabilityCore.ClassicalRecovery.petz_approximate_recovery_bound`, `ProbabilityCore.ClassicalRecovery.epsilon_passthrough_stability` |
 | receipt | [operational-space-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) | — |
 | receipt | [probability-core-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json) | — |
+| integration | [RESULTS.md](../../../../experiments/asymmetric-zhige-lab/RESULTS.md) | — |
 
 Aliases: `OpenFrontier.Synthesis.open_frontier_six_questions_witness`, `OpenFrontier.Synthesis.l1_infinite_dim_residual_stack_passthrough`, `OpenFrontier.EvolvingCertificatesCore.two_phase_bridge_restores_all_interleavings_safe`
 

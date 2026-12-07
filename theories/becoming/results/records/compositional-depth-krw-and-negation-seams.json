@@ -226,6 +226,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py",
       "role": "provenance",
       "sha256": "3991b854f22133579ecf437712f2882fc930bba92317c2d573deb6daa1e51236"
+    },
+    {
+      "path": "experiments/compositional-depth-lab/README.md",
+      "role": "integration",
+      "sha256": "31260cedb96597a8be0f88810ff01d036acadcd5d713542eda14fe6ea79b6713"
     }
   ],
   "proof_bindings": [

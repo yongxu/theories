@@ -1245,6 +1245,11 @@
       "path": "experiments/parity-order-reduction-lab/RESULTS.md",
       "role": "provenance",
       "sha256": "953e6a2dcd5303dc0700c17f7ff42ce2ab18f9cfd551fb3be15d53d8625e272a"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

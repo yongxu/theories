@@ -5,7 +5,7 @@
 
 `unclamped-stock-flow-bridge` · **recorded-checked** · theorem · F01 · [record](unclamped-stock-flow-bridge.json) · [register](../../../../RESULTS.md)
 
-> Before overdraw (and globally on unending courses), LineOnAStock and WayUnderARule trajectories embed verbatim without clamping into Flow.BalancesOn, transferring finite-horizon drawdown trapping (Flow.never_returns_below_within) and matching Coupled.Indexed.step on constant-draw runs.
+> Before overdraw (and globally on unending courses), LineOnAStock and WayUnderARule trajectories embed verbatim, unclamped, into Flow.BalancesOn, transferring finite-horizon drawdown trapping (Flow.never_returns_below_within) and matching Coupled.Indexed.step on constant-draw runs.
 
 <a id="laws--规律"></a>
 ## Laws

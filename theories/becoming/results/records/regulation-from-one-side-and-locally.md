@@ -5,7 +5,7 @@
 
 `regulation-from-one-side-and-locally` · **recorded-checked** · theorem · F01 · [record](regulation-from-one-side-and-locally.json) · [register](../../../../RESULTS.md)
 
-> With balance, a level below m with no exchange raising it there never returns to m; overcorrecting never rests at m; formations each opposing on their own condition regulate it, and a family so regulated settles in total with nothing reading the total.
+> With balance, a level below m that the exchange there leaves unraised stays below m for good; overcorrecting never rests at m; formations each opposing on their own condition regulate it, and a family so regulated settles in total with nothing reading the total.
 
 <a id="laws--规律"></a>
 ## Laws

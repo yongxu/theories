@@ -5,7 +5,7 @@
 
 `what-a-finite-stretch-verifies` · **recorded-checked** · theorem · F01 · [record](what-a-finite-stretch-verifies.json) · [register](../../../../RESULTS.md)
 
-> Open classes of histories are the verifiable ones, with no premise; refuting is verifying the complement. Every reading is its hull met with a remainder no finite stretch refutes, dense exactly where it is decided at each stretch whether the reading can still hold.
+> Open classes of histories are exactly the verifiable ones, unconditionally; refuting is verifying the complement. Every reading is its hull met with a remainder no finite stretch refutes, dense exactly where it is decided at each stretch whether the reading can still hold.
 
 <a id="laws--规律"></a>
 ## Laws

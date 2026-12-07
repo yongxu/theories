@@ -5,7 +5,7 @@
 
 `intersubjective-scope-widening-lexicon-ferry-mirror` · **recorded-checked** · theorem · F05 · [record](intersubjective-scope-widening-lexicon-ferry-mirror.json) · [register](../../../../RESULTS.md)
 
-> Proves that role-symmetric harm predicates cannot erase underlying channel fiber splits, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2).
+> Proves that underlying channel fiber splits survive every role-symmetric harm predicate, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2).
 
 <a id="laws--规律"></a>
 ## Laws
@@ -75,6 +75,7 @@ Formalizes Rows ISW1 and WM5 (stage 5 of MindGenesisChain) paired with the inter
 | receipt | [intersubjective-scope-widening-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json) | — |
 | integration | [check_intersubjective_scope_widening.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/check_intersubjective_scope_widening.py) | — |
 | provenance | [test_intersubjective_scope_widening_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py) | — |
+| integration | [RESULTS.md](../../../../experiments/real-llm-colanguage-trial/RESULTS.md) | — |
 
 Aliases: `IntersubjectiveScopeWidening.CoherentChannel.readoutA_eq_readoutB`, `IntersubjectiveScopeWidening.asymmetric_double_speak_induces_channel_fiberSplit`, `IntersubjectiveScopeWidening.cold_neutral_symmetric_lexicon_never_widens`, `IntersubjectiveScopeWidening.fiberSplit_refutes_sound_and_complete`, `IntersubjectiveScopeWidening.partyEq_false_of_ne`, `IntersubjectiveScopeWidening.partyEq_refl`, `IntersubjectiveScopeWidening.partyEq_true_iff`, `IntersubjectiveScopeWidening.propaganda_channel_ab_agreement`, `IntersubjectiveScopeWidening.propaganda_lexicon_stabilizes_parochial_exclusion_witness`, `IntersubjectiveScopeWidening.role_symmetric_boundary_invariant_bridge`
 

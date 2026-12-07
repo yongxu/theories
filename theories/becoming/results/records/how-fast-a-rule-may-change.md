@@ -5,7 +5,7 @@
 
 `how-fast-a-rule-may-change` · **recorded-checked** · theorem · F01 · [record](how-fast-a-rule-may-change.json) · [register](../../../../RESULTS.md)
 
-> A rule that never reads the fast level is unreached and loses what it merges; a fast difference reaches a rule only at a reading step. Given two values, a stretch of L steps fixes every pair of held courses with at most N states exactly when L ≥ 2N − 1.
+> A fast difference reaches a rule only at a reading step; a rule that never reads the fast level is unreached and loses what it merges. Given two values, a stretch of L steps fixes every pair of held courses with at most N states exactly when L ≥ 2N − 1.
 
 <a id="laws--规律"></a>
 ## Laws

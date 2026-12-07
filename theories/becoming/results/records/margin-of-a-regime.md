@@ -5,7 +5,7 @@
 
 `margin-of-a-regime` · **recorded-checked** · theorem · F01 · [record](margin-of-a-regime.json) · [register](../../../../RESULTS.md)
 
-> Under a standing draw and each law's premises, the point of no return, the draw above the least level whose giving meets it, is exact up to a top the step keeps, more than the draw above the need where giving there falls short, and rises with the draw, superadditively for joint draws, up to one.
+> Under a standing draw and each law's premises, the point of no return is exactly the draw above the least level whose giving meets it, up to a top the step keeps; it is more than the draw above the need where giving there falls short, and rises with the draw, superadditively for joint draws, up to one.
 
 <a id="laws--规律"></a>
 ## Laws

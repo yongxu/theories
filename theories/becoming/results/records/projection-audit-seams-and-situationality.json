@@ -201,6 +201,16 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/test_projection_audit_tampers.py",
       "role": "provenance",
       "sha256": "a0725d2f340348ff9d192b575cc9e3810dc206376d17a9aa940487bada8b0235"
+    },
+    {
+      "path": "experiments/computational-arrow-lab/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "625232a0efc1e274d546ecb0441c85db5b566adeed0b1d3af890e2facddf3f77"
+    },
+    {
+      "path": "experiments/convergence-crucible/RESULTS.md",
+      "role": "integration",
+      "sha256": "5f2b6ddfda5063f8c2c3a9f18b6be3ed2cb494ebf10fc3d4bf5da3606fe4a225"
     }
   ],
   "proof_bindings": [

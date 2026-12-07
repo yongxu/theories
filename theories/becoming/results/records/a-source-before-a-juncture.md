@@ -5,7 +5,7 @@
 
 `a-source-before-a-juncture` · **recorded-checked** · theorem · F01 · [record](a-source-before-a-juncture.json) · [register](../../../../RESULTS.md)
 
-> Where a source has not reached a reader by D, a reader whose step at x is chosen from its answer read through its couplings takes the same step in both courses; where the chosen steps keep s in one course and lose it in the other, x is a juncture and the source has, not not, reached the reader.
+> Where a source leaves a reader unreached by D, a reader whose step at x is chosen from its answer read through its couplings takes the same step in both courses; where the chosen steps keep s in one course and lose it in the other, x is a juncture and the source has, not not, reached the reader.
 
 <a id="laws--规律"></a>
 ## Laws

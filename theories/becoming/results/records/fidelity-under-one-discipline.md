@@ -5,7 +5,7 @@
 
 `fidelity-under-one-discipline` · **reviewed-scoped** · assessment · F01 · [record](fidelity-under-one-discipline.json) · [register](../../../../RESULTS.md)
 
-> Under the coder of the authors' model family, full English statements in the 中华本's name-table discipline introduce no more referents the Lean lacks than the 經 (經 − CE +0.023, CI [-0.010, +0.055]); a coder of another family on 60 pairs leaves a residual for the 經 (-0.27); LLM-coded, provisional.
+> Under the coder of the authors' model family, full English statements in the 中华本's name-table discipline introduce at most as many referents the Lean lacks as the 經 (經 − CE +0.023, CI [-0.010, +0.055]); a coder of another family on 60 pairs leaves a residual for the 經 (-0.27); LLM-coded, provisional.
 
 <a id="conditions--条件"></a>
 ## Conditions

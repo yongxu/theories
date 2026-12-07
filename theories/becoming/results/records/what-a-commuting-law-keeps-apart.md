@@ -5,7 +5,7 @@
 
 `what-a-commuting-law-keeps-apart` · **recorded-checked** · theorem · F01 · [record](what-a-commuting-law-keeps-apart.json) · [register](../../../../RESULTS.md)
 
-> Where a law commutes with a map moving every configuration, its runs from x and from the image of x are never at one configuration at the same step: to merge what a symmetry tells apart, a law must break it. The diagonal's never resting is the case of a map with itself.
+> Where a law commutes with a map moving every configuration, its runs from x and from the image of x are at distinct configurations at every step: to merge what a symmetry tells apart, a law must break it. The diagonal's never resting is the case of a map with itself.
 
 <a id="laws--规律"></a>
 ## Laws

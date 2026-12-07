@@ -308,6 +308,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py",
       "role": "provenance",
       "sha256": "8601fcd7d08b2fe2059b83a1c113cd0a898c74eced5022a4df3c8fc67bdce4b5"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

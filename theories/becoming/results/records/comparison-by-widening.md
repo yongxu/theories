@@ -91,7 +91,7 @@ Ren asked on 11 October 2026: “can we reduce is "for anything, its continuatio
 - related, not a proved adapter: [ranking-under-readings](ranking-under-readings.md). Courses are compared on possibilities there; here, on level paths, the comparison on possibilities itself satisfies C.
 - related, not a proved adapter: [comparison-content-under-regrouping](comparison-content-under-regrouping.md). That result supplies local conditions preserving extension under many-to-one regrouping, the exact all-level characterization by minimum requirements, and a generated mixed-loss boundary.
 
-**Used by:** [alignment-direction-under-widening](alignment-direction-under-widening.md) · [comparison-content-under-regrouping](comparison-content-under-regrouping.md) · [self-concern-and-c-under-the-condition](self-concern-and-c-under-the-condition.md) · [widening-along-a-reading](widening-along-a-reading.md) · [widening-as-what-every-positive-weighting-ranks](widening-as-what-every-positive-weighting-ranks.md)
+**Used by:** [alignment-direction-under-widening](alignment-direction-under-widening.md) · [comparison-content-under-regrouping](comparison-content-under-regrouping.md) · [remaining-formal-closures-items-2-8-9-10-11](remaining-formal-closures-items-2-8-9-10-11.md) · [self-concern-and-c-under-the-condition](self-concern-and-c-under-the-condition.md) · [widening-along-a-reading](widening-along-a-reading.md) · [widening-as-what-every-positive-weighting-ranks](widening-as-what-every-positive-weighting-ranks.md)
 
 <a id="sources--来源"></a>
 ### Sources

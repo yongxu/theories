@@ -5,7 +5,7 @@
 
 `testing-within-the-net` · **recorded-checked** · theorem · F01 · [record](testing-within-the-net.json) · [register](../../../../RESULTS.md)
 
-> What a finite stage of approximation tells apart is not in the core of a class, and a wider net tells apart what a narrower one does not, with no intervener outside the net.
+> What a finite stage of approximation tells apart lies outside the core of a class; a wider net tells apart what a narrower one does not, with no intervener outside the net.
 
 <a id="laws--规律"></a>
 ## Laws

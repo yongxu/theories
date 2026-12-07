@@ -31,7 +31,7 @@
 ## Does not show
 
 - A metalogic without presuppositions, or a grounding of the syntax and the metatheory: the results are relative to them.
-- That a carrying reflexive for every value is transitive: strict to tolerant carries every value to itself, established to unsettled and unsettled to absent, but not established to absent. Witness: `Generative.ReflectiveIdentity.reflexive_assessment_can_fail_composition`.
+- That a carrying reflexive for every value is transitive: strict to tolerant carries every value to itself, established to unsettled and unsettled to absent, but fails to carry established to absent. Witness: `Generative.ReflectiveIdentity.reflexive_assessment_can_fail_composition`.
 - That the grades and criteria model recognition by an actual reasoner: they are supplied.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.

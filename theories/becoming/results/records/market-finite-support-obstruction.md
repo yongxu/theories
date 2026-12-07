@@ -5,7 +5,7 @@
 
 `market-finite-support-obstruction` · **recorded-checked** · theorem · F06 · [record](market-finite-support-obstruction.json) · [register](../../../../RESULTS.md)
 
-> A start below level n of a family of levels the steps drain has no admissible history within the guard at every step through n; in the market, for every rational C₀ ≥ 5 and integer N > C₀ − 5, every seed 0 < x₀ ≤ (2/3)^N/6 of quality in [0, 1] fails by step N on every admissible schedule.
+> Every admissible history from a start below level n of a family of levels the steps drain leaves the guard at some step through n; in the market, for every rational C₀ ≥ 5 and integer N > C₀ − 5, every seed 0 < x₀ ≤ (2/3)^N/6 of quality in [0, 1] fails by step N on every admissible schedule.
 
 <a id="laws--规律"></a>
 ## Laws

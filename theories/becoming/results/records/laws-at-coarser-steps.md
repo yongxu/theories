@@ -52,7 +52,7 @@
 ## Does not show
 
 - Time read at real values is not treated: the sampling times are strictly increasing natural numbers.
-- That a becoming given with no step at all can be represented by discrete steps is not shown.
+- That a becoming given with no step at all can be represented step by step is not shown.
 - That balance composes over a coarse step without each relatum listed once at the fine steps inside is not shown.
 - This is a reading at coarser steps, not a refinement of the unit in which amounts are counted.
 - **Counterexample:** Cancelling and Averaging: balance and dissipation hold at the coarse step but not at every fine one (fine imbalances cancel; a fine step giving without loss is outweighed by a later one). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Sampling.lean)

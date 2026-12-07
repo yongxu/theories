@@ -78,6 +78,7 @@ Implements the lossless Level-2 native glyph-math spine connecting the 30-root D
 | proof | [DaoliNativeSynthesis.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/DaoliNativeSynthesis.lean) | `Daoli.NativeSynthesis.«守信即有策»`, `Daoli.NativeSynthesis.«余足探乃守»`, `Daoli.NativeSynthesis.«自复即共衡»`, `Daoli.NativeSynthesis.«折足自协»`, `Daoli.NativeSynthesis.«正鞅随限误»`, `Daoli.NativeSynthesis.«止时不低于熵率»`, `Daoli.NativeSynthesis.«势障限穿率»`, `Daoli.NativeSynthesis.«协步界守核»`, `Daoli.NativeSynthesis.«逾步必逸»` |
 | receipt | [daoli-native-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json) | — |
 | counterexample | [test_daoli_glyph_dag.py](../../../../tools/research/tests/test_daoli_glyph_dag.py) | — |
+| review | [README.md](../../../../experiments/cognitive-grammar-dissection/README.md) | — |
 
 Aliases: `Daoli.Native.«四盲合一»`, `Daoli.Native.«验独并锁»`, `Daoli.Native.«四盾判真伪»`
 

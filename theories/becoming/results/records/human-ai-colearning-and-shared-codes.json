@@ -146,6 +146,11 @@
       "role": "counterexample",
       "declarations": [],
       "sha256": "cbfd36b6db59a01ce58d75092ad152e71bd51cf955be13d103ec298d407ac71c"
+    },
+    {
+      "path": "experiments/human-ai-colearning-lab/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "0fae3bf7a0153074f07f7f29dc4398a54e5075af205c1875d7f4bd263d1e8d71"
     }
   ],
   "related": [],

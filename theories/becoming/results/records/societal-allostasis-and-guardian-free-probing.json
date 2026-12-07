@@ -172,6 +172,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py",
       "role": "provenance",
       "sha256": "9f0e532d37a4b008c454edc7d719120bd474a412ca7371fb9636a706d9469271"
+    },
+    {
+      "path": "experiments/societal-allostasis-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "4e9d04d4dea4c8d1c4d80667751f21a5b0da6fa14282f30659692e015451f7c1"
     }
   ],
   "proof_bindings": [

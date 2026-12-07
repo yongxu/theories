@@ -5,7 +5,7 @@
 
 `taking-what-most-hold` · **recorded-checked** · theorem · F01 · [record](taking-what-most-hold.json) · [register](../../../../RESULTS.md)
 
-> Each formation taking, at each sense, a form more than half the formations hold, where there is one, makes no form; two of three agree at once and one of two rests, so agreement under it still needs a break of symmetry.
+> Each formation taking, at each sense, a form more than half the formations hold, where there is one, keeps only to forms already held; two of three agree at once and one of two rests, so agreement under it still needs a break of symmetry.
 
 <a id="laws--规律"></a>
 ## Laws

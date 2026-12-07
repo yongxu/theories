@@ -72,6 +72,7 @@ The one-way law is the factorization of a function through a quotient map read a
 | proof | [Regrouping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean) | `Becoming.Frame.respectsAt_iff` |
 | proof | [Laws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean) | `Becoming.ProjectedLaws.reduced_law_exists_iff` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| counterexample | [RESULTS.md](../../../../experiments/agentdojo-causal-oversight/RESULTS.md) | — |
 
 Aliases: `Becoming.Kernel.Modal.judge_alike_on`, `Becoming.Kernel.Modal.merged_refutes_judge`, `Becoming.Kernel.Modal.realized_judge_exact`, `Becoming.Kernel.Modal.fiberDecode_exact_iff`
 

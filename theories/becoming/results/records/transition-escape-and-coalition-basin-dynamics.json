@@ -186,6 +186,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/test_transition_escape_tampers.py",
       "role": "provenance",
       "sha256": "32ee96098f084758c8cda28cecbfc555b1f971f421d7d3158df7b096302c26bb"
+    },
+    {
+      "path": "experiments/seedbed-escape-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "853571b7862b0706fdf3e0cc922cc81e48560b2be204ebe70e7fb6061ed2a951"
     }
   ],
   "proof_bindings": [

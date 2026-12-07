@@ -5,7 +5,7 @@
 
 `selection-among-groups-by-ending` · **recorded-checked** · theorem · F01 · [record](selection-among-groups-by-ending.json) · [register](../../../../RESULTS.md)
 
-> Where groups with less of an amount leave no offspring, nothing is selected against it among groups; on the base, a group whose own condition ran into joint excess leaves none. One condition shared by every group ends every group, so it supplies no selection among them.
+> Where only the groups with the most of an amount leave offspring, nothing is selected against it among groups; on the base, a group whose own condition ran into joint excess leaves none. One condition shared by every group ends every group, so it supplies no selection among them.
 
 <a id="laws--规律"></a>
 ## Laws

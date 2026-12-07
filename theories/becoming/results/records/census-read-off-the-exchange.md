@@ -5,7 +5,7 @@
 
 `census-read-off-the-exchange` · **recorded-checked** · theorem · F01 · [record](census-read-off-the-exchange.json) · [register](../../../../RESULTS.md)
 
-> Where participants are listed once at each step, the exchanging relata are listed with no decision procedure wherever a named family closes each step, and every finite world has a census with its rest counted; a census missing at a step is refuted, and one at each step of every flow over Nat is LPO.
+> Where participants are listed once at each step, the exchanging relata are listed, decision procedure unneeded, wherever a named family closes each step, and every finite world has a census with its rest counted; a census missing at a step is refuted, and one at each step of every flow over Nat is LPO.
 
 <a id="laws--规律"></a>
 ## Laws

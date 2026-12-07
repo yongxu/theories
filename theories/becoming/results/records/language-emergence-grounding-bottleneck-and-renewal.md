@@ -77,6 +77,7 @@ Formalizes Row WM3 across three frozen labs (`emergent-compositional-language-la
 | provenance | [RESULTS.md](../../../../experiments/emergent-compositional-language-lab/RESULTS.md) | — |
 | provenance | [RESULTS.md](../../../../experiments/multigen-corpus-renewal-lab/RESULTS.md) | — |
 | provenance | [RESULTS.md](../../../../experiments/ex8-wasm-grounding-lab/RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/real-llm-colanguage-trial/RESULTS.md) | — |
 
 Aliases: `LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right`, `LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder`, `LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization`, `LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true`, `LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux`, `LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec`, `LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec`, `LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise`, `LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux`, `LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux`
 

@@ -5,7 +5,7 @@
 
 `need-drift-along-a-lineage` · **recorded-checked** · theorem · F01 · [record](need-drift-along-a-lineage.json) · [register](../../../../RESULTS.md)
 
-> Along a lineage each member depending on c with its need not rising until it gives, transmission within δ keeps the need after i + 1 descents within the founder's need, or the level where the founder was supported, plus (i + 1) δ.
+> Along a lineage each member depending on c with its need steady or falling until it gives, transmission within δ keeps the need after i + 1 descents within the founder's need, or the level where the founder was supported, plus (i + 1) δ.
 
 <a id="laws--规律"></a>
 ## Laws

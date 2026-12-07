@@ -71,6 +71,7 @@ Quantifies when coalitions can escape self-sealing capture attractors via verifi
 | receipt | [transition-escape-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/transition-escape-verification.json) | — |
 | integration | [check_transition_escape.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py) | — |
 | provenance | [test_transition_escape_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/test_transition_escape_tampers.py) | — |
+| integration | [RESULTS.md](../../../../experiments/seedbed-escape-lab/RESULTS.md) | — |
 
 Aliases: `TransitionEscape.SynthesisAndFirewalls.fpc6_transition_escape_master_closure`, `TransitionEscape.CoalitionBasinDynamics.staged_commitment_strictly_lowers_threshold_and_headroom`, `TransitionEscape.external_loss_port_breaks_recapture`, `TransitionEscape.SynthesisAndFirewalls.transition_bridge_firewall2_not_entails`
 

@@ -27631,6 +27631,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "RESULTS.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"

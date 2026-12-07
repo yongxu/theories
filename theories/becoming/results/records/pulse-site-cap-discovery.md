@@ -5,14 +5,14 @@
 
 `pulse-site-cap-discovery` · **recorded-checked** · theorem · F01 · [record](pulse-site-cap-discovery.json) · [register](../../../../RESULTS.md)
 
-> Single-unit enqueue pulses recover physical site equivalence classes bijectively without site-ID oracles while retaining old protected representatives, equate valid assignments with executable schedules, discharge SwitchoverHandoffGate, and isolate static pulse limits.
+> Single-unit enqueue pulses, the only site probe used, recover physical site equivalence classes bijectively while retaining old protected representatives, equate valid assignments with executable schedules, discharge SwitchoverHandoffGate, and isolate static pulse limits.
 
 <a id="laws--规律"></a>
 ## Laws
 
 1. A 1-unit enqueue pulse changes counter q at target handle iff route s = route h, making first-representative inferredClass bijective onto touched sites while keeping old protected representatives on protected sites. (`Becoming.PulseSiteCapDiscovery.pulse_delta_eq_one_iff_route_eq`, `Becoming.PulseSiteCapDiscovery.inferredClass_bijective_on_touched`, `Becoming.PulseSiteCapDiscovery.old_rep_preserves_site_floor`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-2. Valid per-class ticket assignments hold iff a physical schedule executes cleanly, coevolution of handle pools unlocks new joint capability, and pulse budgets discharge SwitchoverHandoffGate into Viability.Kernel. (`Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes`, `Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability`, `Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel`)
+2. Valid per-class ticket assignments hold iff a physical schedule executes cleanly, coevolution of handle pools unlocks new joint capability, and pulse schedules discharge SwitchoverHandoffGate into Viability.Kernel. (`Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes`, `Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability`, `Becoming.PulseSiteCapDiscovery.pulse_schedule_discharges_switchover_gate_and_kernel`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 3. Four countermodels isolate static-pulse limits: post-probe rewiring causes double draws, dropping old representatives swaps floored sites, global shared caps beat pairwise checks, and equal receipts hide renewal differences. (`Becoming.PulseSiteCapDiscovery.post_probe_rewire_double_draws`, `Becoming.PulseSiteCapDiscovery.dropped_old_rep_swaps_floored_sites`, `Becoming.PulseSiteCapDiscovery.hidden_shared_cap_beats_pairwise_checks`, `Becoming.PulseSiteCapDiscovery.same_service_receipts_different_renewal`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
