@@ -7421,6 +7421,14 @@
       "region": "method",
       "base": "periphery",
       "note": "RemainingFormalClosures (Row I2891011, #142): 0-axiom Init-only closures for 08-METHOD Items 2, 8, 9, 10, and 11 (generative living, split-merge lineage, metabolic coupling, multi-step optima, and outcome lifting)"
+    },
+    "bipolar-open-tower-continuous-operational-lift": {
+      "region": "life",
+      "note": "row BOT2 (NSUB1): BipolarOpenTowerContinuous OperationalSpace R-valued 4-wall Gronwall cone, invertible channel isometry limit, and seat tube"
+    },
+    "bipolar-open-tower-four-layer-and-four-wall-cone": {
+      "region": "life",
+      "note": "row BOT1 (NSUB1): BipolarOpenTower 0-ax Init-only 4-layer tower, unified 4-wall cone, V4 group-slice limit, and absorbing V_sim tube"
     }
   }
 }

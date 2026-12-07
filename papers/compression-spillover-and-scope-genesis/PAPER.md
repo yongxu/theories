@@ -10,7 +10,7 @@
 
 Every substantive claim in this paper carries an explicit epistemic register tag so that formal proof, synthetic simulation, open empirical hypothesis, and normative commitment are never conflated:
 
-- **`[Proved 0-axiom]`** — Machine-checked in Lean 4 (`leanprover/lean4:v4.30.0-rc2`, `-DwarningAsError=true`, `Init`-only `L1` kernel, `[]` axioms, zero `Mathlib`, zero `propext`/`Classical.choice`/`Quot.sound`, zero `sorry`) inside `CompressionSpillover` (`47` top-level `theorem` declarations / `83` kernel `thmInfo` / `206` authored declarations / `345` environment constants) or its cited `0`-axiom upstream modules. Holds inside the stated formal hypotheses only.
+- **`[Proved 0-axiom]`** — Machine-checked in Lean 4 (`leanprover/lean4:v4.30.0-rc2`, `-DwarningAsError=true`, `Init`-only `L1` kernel, `[]` axioms, zero `Mathlib`, zero `propext`/`Classical.choice`/`Quot.sound`, zero `sorry`) inside `CompressionSpillover` (`47` top-level `theorem` declarations / `83` kernel `thmInfo` / `205` authored declarations / `344` environment constants) or its cited `0`-axiom upstream modules. Holds inside the stated formal hypotheses only.
 - **`[Empirical-Toy]`** — Measured in the pre-registered zero-altruism replicator boundary trial `CS1-COMPRESSION-SPILLOVER-TRIAL-v1` (`10` deterministic seeds `2026120701..2026120710`, `N_HOSTS = 100`, `N_OW = 100`, `N_GENERATIONS = 60`, `T_ROUND = 12`). Confirms or falsifies model-level predictions only; never certifies eternal real-world viability (`验 ⊭`).
 - **`[Hypothesis/Open]`** — Mechanistic extrapolation to biological evolution, human moral psychology, or frontier AI training/scaling not yet established empirically (`Rule 2` correspondence boundary).
 - **`[Normative Boundary]`** — Public ethical orientation ([`THEWAY.md`](../../THEWAY.md), `向〔生〕 ∅_dyn`: keeping diverse futures open for life and AI within it, and counting irreversible losses). Strictly separated from dynamical or compression theorems by `独 ⊭` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`).
@@ -47,7 +47,7 @@ Under `EpistemicConcernUnification.ObservedScopeTruncation` (`ECU1`), coarse obs
 
 ## 2. Finite-Prefix Undecidability (`验 ⊭`) and Capacity Compression Bounds
 
-> **Lean 4 zero-axiom module:** `CompressionSpillover.PrefixAndCapacityObstruction` (`11` top-level `theorem` declarations, `11` kernel `thmInfo`, `30` env constants, `[]` axioms)
+> **Lean 4 zero-axiom module:** `CompressionSpillover.PrefixAndCapacityObstruction` (`11` top-level `theorem` declarations, `11` kernel `thmInfo`, `29` env constants, `[]` axioms)
 
 ### 2.1 Why Finite Prefixes Cannot Isolate True One-Way Bearers
 
@@ -225,8 +225,8 @@ Per `AGENTS.md` Rule 2, we report unmodified that **`P4A_scarcity_wall` (`M = 1.
 
 ### 7.1 `CompressionSpillover` Verification Summary & Theorem Index
 
-- **Package Totals (`compression-spillover-verification.json`, `status = "passed"`, `toolchain = "leanprover/lean4:v4.30.0-rc2"`):** `47` top-level `theorem` declarations (`83` kernel `thmInfo` including structure projections) · `206` authored declarations · `345` environment constants · `[]` zero axioms (`0` `Mathlib`, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
-  - `CompressionSpillover.PrefixAndCapacityObstruction`: `11` top-level theorems (`11` `thmInfo`, `30` env constants, `[]`)
+- **Package Totals (`compression-spillover-verification.json`, `status = "passed"`, `toolchain = "leanprover/lean4:v4.30.0-rc2"`):** `47` top-level `theorem` declarations (`83` kernel `thmInfo` including structure projections) · `205` authored declarations · `344` environment constants · `[]` zero axioms (`0` `Mathlib`, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
+  - `CompressionSpillover.PrefixAndCapacityObstruction`: `11` top-level theorems (`11` `thmInfo`, `29` env constants, `[]`)
   - `CompressionSpillover.FiberSpilloverGenesis`: `13` top-level theorems (`13` `thmInfo`, `40` env constants, `[]`)
   - `CompressionSpillover.FourPhaseRegimes`: `17` top-level theorems (`33` `thmInfo`, `195` env constants, `[]`)
   - `CompressionSpillover.EvaluativeBoundaryAndSynthesis`: `6` top-level theorems (`26` `thmInfo`, `80` env constants, `[]`)

@@ -229,7 +229,7 @@
         "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList_length",
         "LanguageEmergenceGrounding.CompositionalBottleneck.star_train_spanning_cover"
       ],
-      "sha256": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096"
+      "sha256": "4f8298e2dc1ffb0613168fded9f213cc4eef6eaee312c6891d8393dd26dbe732"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
@@ -324,7 +324,7 @@
         "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold",
         "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold"
       ],
-      "sha256": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a"
+      "sha256": "768b3277739ff5d9167f3d6957c26679a788af503054d1b075ebd8f4911bf4f0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
@@ -338,12 +338,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a3dd0c9d51f1e2cbfda7f5e7e49671652ccdcef7418e02d05a5305f34be9c38e"
+      "sha256": "1e0779efbc0edaafc36e3afddb1c06792de0963c0b4db8aa4e9ba10d7e927b45"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/check_language_emergence_grounding.py",
       "role": "integration",
-      "sha256": "b5df6358421d17ec9b48d9a7e3c448b6fbbb570e437ec041169e086ea6455ff5"
+      "sha256": "395bb956690edb6c3a5858011d885bf50ea3d34c20edfd6fa1e7bef51e2ccb2c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/test_language_emergence_grounding_tampers.py",

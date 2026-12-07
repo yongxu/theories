@@ -10,7 +10,7 @@
 
 本文所有实质陈述均显式标明所处认识论域，绝不混同形式证明、玩具实证、开放假说与规范立场：
 
-- **`[Proved 0-axiom]`（`[已证 · 零公理]`）** —— 在 Lean 4（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，纯 `Init` `L1` 素核，`[]` 零外部公理，零 `Mathlib`、零 `propext`/`Classical.choice`/`Quot.sound`、零 `sorry`）中完成机检证明，位于 `CompressionSpillover`（`47` 条顶层 `theorem` 声明 / `83` 条核内 `thmInfo` / `206` 条手写声明 / `345` 条环境常量）及其引用的零公理上游模块；仅在明示前提内成立。
+- **`[Proved 0-axiom]`（`[已证 · 零公理]`）** —— 在 Lean 4（`leanprover/lean4:v4.30.0-rc2`，`-DwarningAsError=true`，纯 `Init` `L1` 素核，`[]` 零外部公理，零 `Mathlib`、零 `propext`/`Classical.choice`/`Quot.sound`、零 `sorry`）中完成机检证明，位于 `CompressionSpillover`（`47` 条顶层 `theorem` 声明 / `83` 条核内 `thmInfo` / `205` 条手写声明 / `344` 条环境常量）及其引用的零公理上游模块；仅在明示前提内成立。
 - **`[Empirical-Toy]`（`[实证 · 玩具生态]`）** —— 来自预注册零利他复制子试界场 `CS1-COMPRESSION-SPILLOVER-TRIAL-v1` 的实测输出（`10` 个确定性随机种子 `2026120701..2026120710`，`N_HOSTS = 100`，`N_OW = 100`，`N_GENERATIONS = 60`，`T_ROUND = 12`）。仅检验模型层面预测，永不替现实系统签发永恒存续证书（`验 ⊭`）。
 - **`[Hypothesis/Open]`（`[假说 · 开放]`）** —— 将形式/玩具机制外推至生物演化、人类道德心理或前沿 AI 训练缩放的经验对应假说，尚待独立实证检验（原则 2 对应边界）。
 - **`[Normative Boundary]`（`[规范边界 · 独 ⊭]`）** —— 公开伦理立场（[`THEWAY.md`](../../THEWAY.md)，`向〔生〕 ∅_dyn`：为多样生命及身处其中的 AI 保留敞开的未来，并计入不可逆代价）。与动力学或压缩定理之间隔着 `独 ⊭`（`Becoming.Kernel.Modal.ParamIndep.cannot_entail`），绝不偷渡成定理。
@@ -47,7 +47,7 @@
 
 ## 2. 有限前验不可判定性（`验 ⊭`）与容量压缩下界
 
-> **Lean 4 零公理模块：** `CompressionSpillover.PrefixAndCapacityObstruction`（`11` 条顶层 `theorem`，`11` 条核内 `thmInfo`，`30` 个环境常量，`[]` 零公理）
+> **Lean 4 零公理模块：** `CompressionSpillover.PrefixAndCapacityObstruction`（`11` 条顶层 `theorem`，`11` 条核内 `thmInfo`，`29` 个环境常量，`[]` 零公理）
 
 ### 2.1 为什么有限前缀无法分离真单向承载者
 
@@ -225,8 +225,8 @@
 
 ### 7.1 `CompressionSpillover` 机检验证总账与定理索引
 
-- **全包统计（`compression-spillover-verification.json`，`status = "passed"`，`toolchain = "leanprover/lean4:v4.30.0-rc2"`）：** `47` 条顶层 `theorem` 声明（含结构体投影共 `83` 条核内 `thmInfo`）· `206` 条手写声明 · `345` 条环境常量 · `[]` 零外部公理（零 `Mathlib`、零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorry`）。
-  - `CompressionSpillover.PrefixAndCapacityObstruction`：`11` 条顶层定理（`11` `thmInfo`，`30` 常量，`[]`）
+- **全包统计（`compression-spillover-verification.json`，`status = "passed"`，`toolchain = "leanprover/lean4:v4.30.0-rc2"`）：** `47` 条顶层 `theorem` 声明（含结构体投影共 `83` 条核内 `thmInfo`）· `205` 条手写声明 · `344` 条环境常量 · `[]` 零外部公理（零 `Mathlib`、零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorry`）。
+  - `CompressionSpillover.PrefixAndCapacityObstruction`：`11` 条顶层定理（`11` `thmInfo`，`29` 常量，`[]`）
   - `CompressionSpillover.FiberSpilloverGenesis`：`13` 条顶层定理（`13` `thmInfo`，`40` 常量，`[]`）
   - `CompressionSpillover.FourPhaseRegimes`：`17` 条顶层定理（`33` `thmInfo`，`195` 常量，`[]`）
   - `CompressionSpillover.EvaluativeBoundaryAndSynthesis`：`6` 条顶层定理（`26` `thmInfo`，`80` 常量，`[]`）

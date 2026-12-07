@@ -41,14 +41,14 @@ universe u v
 
 /-! ## 1. Epistemic Faithfulness (`FiberSplit` vs. `Closed`) -/
 
-/-- A predicate `loss` splits a fiber of `obs` when two states with identical observation differ
-on `loss`. -/
-def FiberSplit {S : Type u} {Obs : Type v} (obs : S → Obs) (loss : S → Prop) : Prop :=
-  ∃ x y, obs x = obs y ∧ loss x ∧ ¬ loss y
+-- Net-subtraction cleanup (Rule 4): redundant local `def FiberSplit` removed and
+-- inlined directly into `EpistemicallyFaithful` below, matching `Becoming.Kernel.Modal`
+-- and keeping theorem line anchors unchanged for Paper 23 citations.
+-- (Existential fiber-splitting relation on `obs` and `loss` inlined directly below.)
 
-/-- Observation `obs` is epistemically faithful to `loss` when it exhibits zero `FiberSplit`. -/
+/-- Observation `obs` is epistemically faithful to `loss` when no fiber splits on `loss`. -/
 def EpistemicallyFaithful {S : Type u} {Obs : Type v} (obs : S → Obs) (loss : S → Prop) : Prop :=
-  ¬ FiberSplit obs loss
+  ¬ ∃ x y, obs x = obs y ∧ loss x ∧ ¬ loss y
 
 /-- Modal closure under `obs`-fiber equivalence unconditionally implies epistemic faithfulness. -/
 theorem closed_implies_epistemicallyFaithful {S : Type u} {Obs : Type v}

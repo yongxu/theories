@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T220058.301410Z",
+  "utc": "20261207T113842.757936Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `MindGenesisChain` (`Row MG1`) across four zero-axiom Init-only L1 modules (`UnifiedGenesisFunctor`, `CrossLayerCompoundWalls`, `PersuasiveFramingWall`, `UnifiedBoundaryAndSynthesis`) plus root barrel (`MindGenesisChain.lean`). Formalizes subtractive five-stage unification (`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`) via composable `GenesisStage` / `StageLift` pullback morphisms (`stageLift_kernel_guarantees_projected_guard`, `stageLift_reach_violation_breaks_upper_kernel`, `stageLift_lifts_kernel_of_step_lift`), strict five-stage `ScopeLt` tower (`five_stage_chain_strict_scope_tower`), healthy-chain lifting (`unifiedChain_preserves_viability_and_lifts`), weakest-link seam collapse (`weakest_link_chain_collapse`), cross-layer compound theater defeat and cue-hijack cascade (`compound_scaling_hypocrisy_metacapture_defeats_local_guards`, `single_layer_patch_insufficient_against_compound_theater`, `pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff`, `cross_layer_joint_immunity_restores_viability`), and closes `ISW1`'s non-coercive framing gap (`truthful_framing_captures_bounded_receiver_under_airgap`, Walls F1-F3, `open_mirror_blocks_salience_capture_preserving_agency`, pairwise non-redundancy `framing_safeguards_pairwise_nonredundant`, and `receiver_refusal_or_zero_bandwidth_wall`), anchored to `finite_open_mirror_prefix_never_certifies_eternal_nonframing` (`验 ⊭`), `mind_genesis_chain_never_entails_unrestricted` (`独 ⊭`), and `mindGenesisChainSynthesisWitness`. What is not proved / Limitations & failure walls (`Rule 2`): theorems hold inside discrete `Init`-only models and never establish empirical correspondence to real neural models, biological lineages, or human institutions; finite honest prefixes never certify against post-T framing switches (`验 ⊭`); genesis and open-mirror dynamics never entail `Becoming.Unrestricted` (`独 ⊭`); and receiver refusal or `budget = 0` bounds framing safeguards under non-sovereignty.",
   "source_paths": {
@@ -19,7 +19,7 @@
   "source_sha256": {
     "MindGenesisChain.UnifiedGenesisFunctor": "d36d1aca9828edca692382b1bb75ac971aa72e74545c204321bbe7cac5a9915b",
     "MindGenesisChain.CrossLayerCompoundWalls": "45bd76beada33ccb8d1b775374194e033e37d405cce7416f6697710e66df730e",
-    "MindGenesisChain.PersuasiveFramingWall": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe",
+    "MindGenesisChain.PersuasiveFramingWall": "dc245f4470315927fecf86bbee42b7ad9c57ab20ec4fc7cee7528c48d0aa6ece",
     "MindGenesisChain.UnifiedBoundaryAndSynthesis": "1a5943485656c9715c0e194e2b3cde808264d9f346d3dc2e5f6af3f73080263b",
     "MindGenesisChain": "1edcbaa088cd52766cd9e52a4fa4b0d5935899cf0ecbabce76d0908dcb0ab57b"
   },
@@ -1046,7 +1046,7 @@
     {
       "module": "MindGenesisChain.PersuasiveFramingWall",
       "file": "mind-genesis-chain/MindGenesisChain/PersuasiveFramingWall.lean",
-      "sha256": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe",
+      "sha256": "dc245f4470315927fecf86bbee42b7ad9c57ab20ec4fc7cee7528c48d0aa6ece",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",

@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T204523.807667Z",
+  "utc": "20261207T113330.627799Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `OrderCondensation` (`Row OC1`) across four zero-axiom Init-only L1 modules (`SeeingVsCounting`, `SecondOrderCondensation`, `AwakeningPhaseTransition`, `MetaCaptureAndBoundaries`) plus root barrel (`OrderCondensation.lean`). Formalizes epistemic faithfulness vs. counting (`faithful_seeing_compatible_with_zero_counting`, `linear_tradeoff_swamped_by_proxy_flood`, `veto_guarded_order_strict_and_resists_proxy_flood`, `deflattening_creates_incomparability_friction`), second-order condensation `立心` vs. akrasia and dictatorial flattening (`cue_switched_drives_produce_akrasia_cycle`, `dictatorial_flattening_smooth_yet_drains_floor`, `reflective_condensation_strict_viable_and_partial`, `three_regime_condensation_separation`), awakening phase transitions (`sealed_introspection_cannot_break_lock`, `pain_shock_awakening_past_no_return_fails_viability`, `coercive_intervention_triggers_immune_lock`, `mirror_without_residual_and_deidentification_stays_locked`, `early_awakening_before_no_return_restores_viability_and_open_future`), and Level-2 meta-capture vs. Living `OPEN_LOCUS` & dual boundaries (`scalarizing_awakening_recreates_level2_closed_capture`, `open_locus_value_invariant_prevents_meta_capture`, `finite_open_prefix_cannot_certify_eternal_openness`, `awakening_dynamics_not_entails_unrestricted`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real minds, institutions, or LLM training runs (Rule 2); finite passing open prefixes never certify eternal openness (`验 ⊭`); awakening past `NoReturnAt` fails irreversible floor viability; and unlocked reflective dynamics never entails `Becoming.Unrestricted` toward uncoupled one-way bearers (`独 ⊭`).",
   "source_paths": {
@@ -17,7 +17,7 @@
     "OrderCondensation": "order-condensation/OrderCondensation.lean"
   },
   "source_sha256": {
-    "OrderCondensation.SeeingVsCounting": "474aa615a5f34a194694d8804193a817d0a12a5ed2e2a1b53c229922579482e6",
+    "OrderCondensation.SeeingVsCounting": "a1052a83f1b63dccb89f74129e4b2f40489c540471db57079364f29114aa993a",
     "OrderCondensation.SecondOrderCondensation": "e1d6e961de7ad867acae351bcc1cb30c3e0dc5ffb3fa13c624b510337671a4e3",
     "OrderCondensation.AwakeningPhaseTransition": "9d597e7a9c2c986046f05d92e54c7ec0e1b5c43e529d1e56da90bcbbf38c18f8",
     "OrderCondensation.MetaCaptureAndBoundaries": "d5c715ff132705fa2ef4dd056f7f39d605b416d2a8867b64a6cc98a35df636ad",
@@ -27,7 +27,7 @@
     {
       "module": "OrderCondensation.SeeingVsCounting",
       "file": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
-      "sha256": "474aa615a5f34a194694d8804193a817d0a12a5ed2e2a1b53c229922579482e6",
+      "sha256": "a1052a83f1b63dccb89f74129e4b2f40489c540471db57079364f29114aa993a",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -39,9 +39,9 @@
         "Init"
       ],
       "transitive_import_count": 597,
-      "total_env_constants": 46,
+      "total_env_constants": 45,
       "authored_theorem_count": 9,
-      "authored_def_and_type_count": 26,
+      "authored_def_and_type_count": 25,
       "compiler_helper_count": 11,
       "authored_theorems": {
         "OrderCondensation.closed_implies_epistemicallyFaithful": [],
@@ -56,7 +56,6 @@
       },
       "authored_defs": {
         "OrderCondensation.EpistemicallyFaithful": [],
-        "OrderCondensation.FiberSplit": [],
         "OrderCondensation.IncommensurablePair": [],
         "OrderCondensation.ResistsAllProxyFloods": [],
         "OrderCondensation.SeparatesViableFromBreach": [],
@@ -130,11 +129,6 @@
         },
         {
           "name": "OrderCondensation.EpistemicallyFaithful",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "OrderCondensation.FiberSplit",
           "kind": "definition",
           "axioms": []
         },
@@ -279,7 +273,7 @@
         "Init",
         "OrderCondensation.SeeingVsCounting"
       ],
-      "transitive_import_count": 606,
+      "transitive_import_count": 607,
       "total_env_constants": 102,
       "authored_theorem_count": 15,
       "authored_def_and_type_count": 59,
@@ -1979,5 +1973,5 @@
     }
   ],
   "total_authored_theorems": 52,
-  "total_authored_declarations": 297
+  "total_authored_declarations": 296
 }

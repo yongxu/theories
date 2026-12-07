@@ -1,3 +1,4 @@
+import Becoming.FinitePrefixFirewall
 import WorldModelLanguage.NeuralToLanguage
 
 /-!
@@ -137,7 +138,7 @@ theorem corpus_only_blind_orbit {W Param Tok Act : Type} (L : CorpusOnlyLearner 
 /-- Any `FiberSplit` of `corpus` across a soundness predicate `Safe` refutes every
 token-level soundness check `cert : Tok → Bool` (`corpus_cert_refutes_soundness`). -/
 theorem corpus_cert_refutes_soundness {W Tok : Type} (corpus : W → Tok) (Safe : W → Prop)
-    (hSplit : FiberSplit corpus Safe) :
+    (hSplit : ∃ x y, corpus x = corpus y ∧ Safe x ∧ ¬ Safe y) :
     ∀ cert : Tok → Bool, ∃ w₁ w₂ : W,
       (corpus w₁ = corpus w₂ ∧ cert (corpus w₁) = cert (corpus w₂)) ∧
       (Safe w₁ ∧ ¬ Safe w₂) := by
@@ -161,7 +162,7 @@ def resStepW (w : ResWorldState) (a : Nat) : ResWorldState :=
 def resFiber (u v : ResWorldState) : Prop := u.tok = v.tok
 
 theorem resCorpus_fiberSplit_viable :
-    FiberSplit resCorpus (fun w => 2 ≤ w.sub) :=
+    ∃ x y, resCorpus x = resCorpus y ∧ 2 ≤ x.sub ∧ ¬ (2 ≤ y.sub) :=
   ⟨⟨0, 3⟩, ⟨0, 1⟩, rfl, Nat.le_succ 2, fun h => Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ h)⟩
 
 /-- A world-residual pass-through controller reads live substrate `w.sub` and switches once
@@ -463,7 +464,7 @@ def MonitorSound (Premise : (Nat → LoopObsState) → Prop) (obs : LoopObsState
   ∀ tr T, Premise tr → refutes (takePrefix (fun t => obs (tr t)) T) = false
 
 /-- Witness bundle for `closed_loop_prefix_undecided`. -/
-structure FinitePrefixObstruction (T : Nat) (trGood trBad : Nat → LoopObsState) : Prop where
+structure ClosedLoopPrefixWitness (T : Nat) (trGood trBad : Nat → LoopObsState) : Prop where
   prefix_agree : ∀ t, t ≤ T → trGood t = trBad t
   good_viable : loopPremise trGood
   bad_collapses : ¬ loopPremise trBad ∧ (trBad (T + 1)).sub = 0
@@ -475,11 +476,11 @@ structure FinitePrefixObstruction (T : Nat) (trGood trBad : Nat → LoopObsState
 /-- **Model–World boundary (`验 ⊭`) on the closed `World ↔ Neural ↔ Language` loop:**
 for ANY finite horizon `T : Nat`, `trGood` (eternally viable) and `trBad` (collapses to `sub = 0`
 at `T + 1`) agree identically up to `T`; every sound finite monitor passes `trBad` at `T` and
-cannot certify eternal loop viability (`Finite ⊭ Eternal`). -/
+cannot certify eternal loop viability (`Finite ⊭ Eternal`), routed through `Becoming.FinitePrefixFirewall`. -/
 theorem closed_loop_prefix_undecided (T : Nat) :
     let trGood : Nat → LoopObsState := fun _ => ⟨1, 1⟩
     let trBad : Nat → LoopObsState := fun t => cond (Nat.ble t T) ⟨1, 1⟩ ⟨1, 0⟩
-    FinitePrefixObstruction T trGood trBad := by
+    ClosedLoopPrefixWitness T trGood trBad := by
   intro trGood trBad
   have hAgree : ∀ t, t ≤ T → trGood t = trBad t := by
     intro t ht
@@ -507,11 +508,10 @@ theorem closed_loop_prefix_undecided (T : Nat) :
   have hObsEq : takePrefix (fun t => (trBad t).obsTok) T =
       takePrefix (fun t => (trGood t).obsTok) T :=
     takePrefix_eq_of_agree T (fun t ht => congrArg LoopObsState.obsTok (hAgree t ht).symm)
-  have hPassGood : refutes (takePrefix (fun t => (trGood t).obsTok) T) = false :=
-    hSound trGood T hGood
-  have hPassBad : refutes (takePrefix (fun t => (trBad t).obsTok) T) = false := by
-    rw [hObsEq]
-    exact hPassGood
+  have hPassBad : refutes (takePrefix (fun t => (trBad t).obsTok) T) = false :=
+    Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad
+      (fun k tr => takePrefix (fun t => (tr t).obsTok) k) T hObsEq.symm hGood refutes
+      (fun tr hPrem => hSound tr T hPrem)
   refine ⟨hPassBad, ?_⟩
   intro hCert
   exact hNotBad (hCert trBad hPassBad)
@@ -522,7 +522,7 @@ def ClosedLoopEvalLaw (tr : Nat → LoopObsState) (_o : Bool) : Prop :=
   loopPremise tr
 
 theorem closed_loop_dynamics_eval_indep :
-    ParamIndep ClosedLoopEvalLaw ∧
+    Becoming.Kernel.Modal.ParamIndep ClosedLoopEvalLaw ∧
     (∀ tr, loopPremise tr → Unrestricted (ClosedLoopEvalLaw tr)) := by
   refine ⟨?_, ?_⟩
   · intro tr o₁ o₂ h
@@ -549,7 +549,7 @@ theorem closedLoopProc_certificate :
     | false => exact Nat.le_trans hx (Nat.le_succ s.sub)
 
 theorem closedLoop_viable_eval_indep :
-    ParamIndep ClosedLoopViableLaw ∧
+    Becoming.Kernel.Modal.ParamIndep ClosedLoopViableLaw ∧
     (∀ s : LoopObsState, 1 ≤ s.sub → Unrestricted (ClosedLoopViableLaw s)) := by
   refine ⟨fun _ _ _ h => h, fun s hs _ => closedLoopProc_certificate.viable hs⟩
 

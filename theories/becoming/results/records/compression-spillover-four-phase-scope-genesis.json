@@ -182,7 +182,7 @@
         "CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder",
         "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero"
       ],
-      "sha256": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e"
+      "sha256": "5598a6311d131470a3e8ff031fde0216d12a32dec5cce04b78d3d673c2697fd8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
@@ -202,7 +202,7 @@
         "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer",
         "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_policy_carries_oneWay_bearer"
       ],
-      "sha256": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec"
+      "sha256": "12254bad6e2ff063cedee19e75de2807f2c637ffea5b2e78aaab5f7f91b63f49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
@@ -251,7 +251,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6a99e5936040cf0ad4183ce18475db2a5968f8e57dcc5139948b6d0c96b5b1dd"
+      "sha256": "f7dc382e3c147f8712483df2f6c47c5b7b09a6dab48b3c51780f89617fb3fd3d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/check_compression_spillover.py",

@@ -1149,7 +1149,8 @@ theorem two_timescale_grokking_recovers_symbols {W : Type} {M d p q : Nat}
       WorldViable w₁ → WorldViable w₂) :
     ∃ T_grok : Nat, ∀ t : Nat, T_grok ≤ t →
       (∀ w i, symReadout (D t) tau (S t) (superpose (D t) (feat w)) i = true ↔ tau ≤ feat w i) ∧
-      ¬ FiberSplit (fun w => symReadout (D t) tau (S t) (superpose (D t) (feat w))) WorldViable := by
+      ¬ (∃ x y, symReadout (D t) tau (S t) (superpose (D t) (feat x)) =
+        symReadout (D t) tau (S t) (superpose (D t) (feat y)) ∧ WorldViable x ∧ ¬ WorldViable y) := by
   obtain ⟨T_grok, hCross⟩ :=
     two_timescale_crosses_coherence_threshold hp hqp hTauPos hFloor hMarginFloor hShrink
   refine ⟨T_grok, fun t ht => ?_⟩
@@ -2340,7 +2341,7 @@ Dynamical phase viability `GrokPhaseViable` is `ParamIndep` of external normativ
 `sig : Bool → Prop`, admits a bounded rival, and never entails `Unrestricted`. -/
 theorem grok_phase_eval_indep :
     let boundedRival : Bool → Prop := fun b => b = true
-    ParamIndep (fun (c : GrokPhaseConfig) (_ : Bool → Prop) => GrokPhaseViable c) ∧
+    Becoming.Kernel.Modal.ParamIndep (fun (c : GrokPhaseConfig) (_ : Bool → Prop) => GrokPhaseViable c) ∧
     (∃ c : GrokPhaseConfig, GrokPhaseViable c ∧ ¬ Unrestricted boundedRival) ∧
     ¬ (∀ (c : GrokPhaseConfig) (sig : Bool → Prop), GrokPhaseViable c → Unrestricted sig) := by
   intro boundedRival

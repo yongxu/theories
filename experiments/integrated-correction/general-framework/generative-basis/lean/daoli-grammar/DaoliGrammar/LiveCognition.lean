@@ -216,7 +216,7 @@ theorem live_revision_preserves_firewall1 {A : Type u} {S : Type v}
 (`rfl`-aligned with `∀ ctx, ParamIndep (law ctx)`). -/
 abbrev S1RevisionPred {X : Type u} {S : Type v} {D : Type w} {Val : Type z}
     (law : LiveCtx X S → D → Val → Prop) : Prop :=
-  ∀ ctx, ParamIndep (law ctx)
+  ∀ ctx, Becoming.Kernel.Modal.ParamIndep (law ctx)
 
 /-- `(f)` Firewall 2 preservation: arbitrary `S1` context revisions never entail an `S3`
 normative offer when a counter-valuation exists at the same dynamics and revised context. -/

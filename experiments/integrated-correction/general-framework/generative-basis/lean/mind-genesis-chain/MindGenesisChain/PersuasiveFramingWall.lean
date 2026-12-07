@@ -400,7 +400,7 @@ theorem wall_f3_single_channel_monopoly_induces_omission_fiberSplit
     (hCover : ∀ i, i ∈ worldFactIds → q i ∈ slots)
     (hBudgetLt : slots.length < worldFactIds.length) :
     (¬ ∀ i₁ i₂, i₁ ∈ worldFactIds → i₂ ∈ worldFactIds → q i₁ = q i₂ → i₁ = i₂) ∧
-    (∃ ctx : Nat, CompressionSpillover.PrefixAndCapacityObstruction.FiberSplit q (fun x => x = ctx)) ∧
+    (∃ ctx : Nat, ∃ x y, q x = q y ∧ x = ctx ∧ ¬ y = ctx) ∧
     ¬ Kernel.Modal.ExactSummary (fun ctx x => x = ctx) q :=
   bounded_capacity_forces_regime_fiberSplit worldFactIds slots q (fun ctx x => x = ctx)
     worldFactIds_distinct hCover hBudgetLt

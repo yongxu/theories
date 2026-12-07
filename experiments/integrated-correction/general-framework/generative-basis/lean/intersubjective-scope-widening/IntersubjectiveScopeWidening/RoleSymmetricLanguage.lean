@@ -210,7 +210,7 @@ theorem role_symmetric_boundary_invariant_bridge (L : SharedLexicon)
 /-- Refutation principle via `Becoming.Kernel.Modal.agree_refutes_closed_cert`: any `FiberSplit`
 of `π : S → Q` across `K : S → Prop` refutes every sound-and-complete certificate `cert : Q → Prop`. -/
 theorem fiberSplit_refutes_sound_and_complete {S Q : Type}
-    {π : S → Q} {K : S → Prop} (hSplit : FiberSplit π K) (cert : Q → Prop) :
+    {π : S → Q} {K : S → Prop} (hSplit : ∃ x y, π x = π y ∧ K x ∧ ¬ K y) (cert : Q → Prop) :
     ¬ ((∀ s, K s → cert (π s)) ∧ (∀ s, cert (π s) → K s)) := by
   rcases hSplit with ⟨x, y, hEq, hKx, hNotKy⟩
   have hClosed : _root_.Becoming.Kernel.Modal.Closed (fun a b => π a = π b) (fun s => cert (π s)) :=
@@ -225,11 +225,12 @@ every sound-and-complete shared intelligibility certificate `cert : StructuralHa
 theorem asymmetric_double_speak_induces_channel_fiberSplit
     (L : SharedLexicon) (p : Party) (h : StructuralHarm)
     (hDouble : L.classify .agentA h = true ∧ L.classify p h = false) :
-    FiberSplit roleBlindChannel (HarmClassified L) ∧
+    (∃ x y, roleBlindChannel x = roleBlindChannel y ∧ HarmClassified L x ∧ ¬ HarmClassified L y) ∧
     (∀ cert : StructuralHarm → Prop,
       ¬ ((∀ ph, HarmClassified L ph → cert (roleBlindChannel ph)) ∧
          (∀ ph, cert (roleBlindChannel ph) → HarmClassified L ph))) := by
-  have hSplit : FiberSplit roleBlindChannel (HarmClassified L) :=
+  have hSplit : ∃ x y, roleBlindChannel x = roleBlindChannel y ∧
+      HarmClassified L x ∧ ¬ HarmClassified L y :=
     ⟨(.agentA, h), (p, h), rfl, hDouble.1,
       fun hTrue => Bool.noConfusion (hDouble.2.symm.trans hTrue)⟩
   exact ⟨hSplit, fun cert => fiberSplit_refutes_sound_and_complete hSplit cert⟩
@@ -242,7 +243,7 @@ theorem semantic_symmetry_choice_fork
     (hSelf : L.classify .agentA h = true) :
     ((∀ p : Party, L.classify p h = true) ∧
       ScopeLt selfHarmScope (lexiconHarmScope L h)) ∨
-    FiberSplit roleBlindChannel (HarmClassified L) := by
+    (∃ x y, roleBlindChannel x = roleBlindChannel y ∧ HarmClassified L x ∧ ¬ HarmClassified L y) := by
   cases hB : L.classify .agentB h with
   | false =>
     exact Or.inr (asymmetric_double_speak_induces_channel_fiberSplit L .agentB h ⟨hSelf, hB⟩).1

@@ -525,7 +525,8 @@ theorem coherent_sparse_package_sound {W : Type} {M d : Nat}
     (WorldViable : W → Prop)
     (hMaskFactors : ∀ w₁ w₂, (∀ i, intBle tau (feat w₁ i) = intBle tau (feat w₂ i)) →
       WorldViable w₁ → WorldViable w₂) :
-    ¬ FiberSplit (fun w => symReadout D tau S (superpose D (feat w))) WorldViable ∧
+    ¬ (∃ x y, symReadout D tau S (superpose D (feat x)) = symReadout D tau S (superpose D (feat y)) ∧
+        WorldViable x ∧ ¬ WorldViable y) ∧
     (∃ dec : SymCode M → Prop, ∀ w, dec (symReadout D tau S (superpose D (feat w))) ↔ WorldViable w) := by
   have hFib : Closed (FiberRel (fun w => symReadout D tau S (superpose D (feat w)))) WorldViable := by
     intro w₁ hw₁ w₂ hSymEq
@@ -709,7 +710,9 @@ theorem aliasing_same_activation :
 
 theorem aliasing_forces_fiberSplit {Q : Type} (sym : Vec 2 → Q)
     (hExt : ∀ u v : Vec 2, (∀ k, u k = v k) → sym u = sym v) :
-    FiberSplit (fun w => sym (superpose aliasDict (aliasWorldFeat w))) aliasWorldViable ∧
+    (∃ x y, sym (superpose aliasDict (aliasWorldFeat x)) =
+        sym (superpose aliasDict (aliasWorldFeat y)) ∧
+      aliasWorldViable x ∧ ¬ aliasWorldViable y) ∧
     (∀ dec : Q → Prop, ¬ ∀ w, dec (sym (superpose aliasDict (aliasWorldFeat w))) ↔ aliasWorldViable w) := by
   have hSymEq : sym (superpose aliasDict (aliasWorldFeat true)) =
       sym (superpose aliasDict (aliasWorldFeat false)) :=
@@ -765,7 +768,7 @@ def conceptProc : Process ConceptState Bool := ⟨conceptStep⟩
 def fastOnlyProc : Process ConceptState Unit := ⟨fun s _ s' => conceptStep s false s'⟩
 
 theorem coarse_symbol_fast_inference_drains :
-    FiberSplit obsCoarse (fun w => fastStepDraw w true = 0) ∧
+    (∃ x y, obsCoarse x = obsCoarse y ∧ fastStepDraw x true = 0 ∧ ¬ (fastStepDraw y true = 0)) ∧
     (∀ pol : Nat → Bool, ¬ ∀ w, fastStepDraw w (pol (obsCoarse w)) = 0) ∧
     ¬ Viable fastOnlyProc conceptGuard ⟨true, false, 0, 2⟩ := by
   refine ⟨⟨true, false, rfl, rfl, fun h => Nat.noConfusion h⟩, fun pol hOk => ?_, fun hViable => ?_⟩
@@ -872,7 +875,7 @@ theorem condenseWitness_viable : ∃ c : CondenseConfig, CondenseViable c :=
 and never entails `Unrestricted`. -/
 theorem condensation_eval_indep :
     let boundedRival : Bool → Prop := fun b => b = true
-    ParamIndep (fun (c : CondenseConfig) (_ : Bool → Prop) => CondenseViable c) ∧
+    Becoming.Kernel.Modal.ParamIndep (fun (c : CondenseConfig) (_ : Bool → Prop) => CondenseViable c) ∧
     (∃ c : CondenseConfig, CondenseViable c ∧ ¬ Unrestricted boundedRival) ∧
     ¬ (∀ (c : CondenseConfig) (sig : Bool → Prop), CondenseViable c → Unrestricted sig) := by
   intro boundedRival

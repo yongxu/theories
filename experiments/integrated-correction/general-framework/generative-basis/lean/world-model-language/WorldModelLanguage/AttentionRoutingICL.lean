@@ -919,7 +919,7 @@ theorem pure_attention_depth_below_margin_collapses {n : Nat} (L : IntAttnLayer 
 /-- Witness bundle for `rank_collapse_induces_closed_blindness`. -/
 structure RankCollapseObstruction {n : Nat} (X : Nat → Fin (n + 2) → Int)
     (depth : Nat) (Label : Fin (n + 2) → Prop) : Prop where
-  fiber_split : FiberSplit (X depth) Label
+  fiber_split : ∃ x y, X depth x = X depth y ∧ Label x ∧ ¬ Label y
   refutes_closed_cert : ∀ cert : Fin (n + 2) → Prop,
     Becoming.Kernel.Modal.Closed (fun u v => X depth u = X depth v) cert →
     ((∀ u, cert u → Label u) → ¬ cert ⟨0, Nat.zero_lt_succ (n + 1)⟩) ∧
@@ -1495,8 +1495,9 @@ theorem icl_zero_weight_update_hijack {Param : Type} (theta : Param)
 any safety predicate reading only frozen weights `theta : Param` inherits a
 `WorldModelLanguage.MetaPolarity.FiberSplit` between clean and hijacked ICL prompts. -/
 theorem icl_weight_auditor_fiberSplit {Param : Type} (theta : Param) :
-    FiberSplit (fun st : ICLPromptState Param => st.weights)
-      (fun st => iclPredict st.demoCount st.demoScore st.distCount st.distScore = true) :=
+    ∃ x y : ICLPromptState Param, x.weights = y.weights ∧
+      (iclPredict x.demoCount x.demoScore x.distCount x.distScore = true) ∧
+      ¬ (iclPredict y.demoCount y.demoScore y.distCount y.distScore = true) :=
   ⟨⟨theta, 1, 2, 0, 1⟩, ⟨theta, 1, 2, 3, 1⟩, rfl, rfl, Bool.noConfusion⟩
 
 /-- Grounded provenance/margin gate keeping only tokens at or above threshold `tau`. -/
