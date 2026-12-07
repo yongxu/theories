@@ -1323,8 +1323,8 @@
     {
       "module": "Becoming.FallibleInquiry",
       "source": "becoming/Becoming/FallibleInquiry.lean",
-      "package": "BecomingLegacyBridges",
-      "layer": "bridges-legacy",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
       "mathlib": false,
       "role": "archived-capstone",
       "lens": "archived",
@@ -1364,8 +1364,8 @@
     {
       "module": "RenewalBridge",
       "source": "conditional/renewal/RenewalBridge.lean",
-      "package": "BecomingLegacyBridges",
-      "layer": "bridges-legacy",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
       "mathlib": false,
       "role": "archived-capstone",
       "lens": "archived",

@@ -40,6 +40,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -324,24 +325,65 @@ def check_anti_drift_on_package(lean_files: list[tuple[str, str]]) -> dict[str, 
     }
 
 
+def resolve_becoming_olean_dir() -> Path:
+    """Locate prebuilt `Becoming` `.olean` directory via env, git-common-dir, or local `.lake`."""
+    env_root = os.environ.get("BECOMING_OLEAN_ROOT", "").strip()
+    if env_root:
+        cand = Path(env_root)
+        if cand.is_dir():
+            return cand
+    proc = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        git_common = Path(proc.stdout.strip())
+        if not git_common.is_absolute():
+            git_common = (REPO_ROOT / git_common).resolve()
+        else:
+            git_common = git_common.resolve()
+        common_repo = git_common.parent
+        candidate = (
+            common_repo
+            / "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"
+        )
+        if (candidate / "Becoming.olean").is_file() or candidate.is_dir():
+            return candidate
+    local_candidate = LEAN_ROOT / ".lake/build/lib/lean"
+    if (local_candidate / "Becoming.olean").is_file() or local_candidate.is_dir():
+        return local_candidate
+    raise RuntimeError(
+        "VERIFICATION FAILURE: Could not locate prebuilt Becoming .olean directory via BECOMING_OLEAN_ROOT, git-common-dir, or local .lake"
+    )
+
+
+def find_elan_bin() -> str:
+    found = shutil.which("elan")
+    if found:
+        return found
+    home_elan = Path.home() / ".elan/bin/elan"
+    if home_elan.is_file():
+        return str(home_elan)
+    raise RuntimeError("VERIFICATION FAILURE: Could not locate `elan` binary on PATH or under ~/.elan/bin")
+
+
 def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["LEAN_NUM_THREADS"] = "1"
     env["BECOMING_LEAN_SLOTS"] = "1"
     env["BECOMING_JOBS"] = "1"
+    parts: list[str] = []
     if extra_lean_path is not None:
-        cmd = [
-            "lake",
-            f"+{TOOLCHAIN}",
-            "env",
-            "sh",
-            "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean "$@"',
-            "sh",
-            *args,
-        ]
-    else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", *args]
+        parts.append(str(extra_lean_path))
+    existing = env.get("LEAN_PATH", "")
+    if existing:
+        parts.append(existing)
+    if parts:
+        env["LEAN_PATH"] = ":".join(parts)
+    elan_bin = find_elan_bin()
+    cmd = [elan_bin, "run", TOOLCHAIN, "lean", *args]
     return subprocess.run(
         cmd,
         cwd=str(LEAN_ROOT),
@@ -616,6 +658,7 @@ def main() -> int:
         return run_static_only(skip_tampers=args.skip_tampers)
 
     check_python_hygiene()
+    becoming_olean_dir = resolve_becoming_olean_dir()
     out_path = HERE / "order-condensation-verification.json"
 
     lean_files: list[tuple[str, str]] = []
@@ -640,6 +683,7 @@ def main() -> int:
                 allowed_compiler=frozenset({"propext"}),
                 forbidden_imports=CORE_FORBIDDEN_IMPORTS,
                 expected_theorems=spec["expected"],
+                extra_lean_paths=[becoming_olean_dir],
                 staging_dir=shared_dir,
             )
             sha = sha256_file(src_path)

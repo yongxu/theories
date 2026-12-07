@@ -93,7 +93,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/check_renewal_bridge.py",
       "role": "integration",
-      "sha256": "6a4db58c529d31fd7909609d41e4f0d6fe079ea442f5f952da0a2ea12e313d43"
+      "sha256": "1907ca12376a1411f3f3b76c675408925ac65ddcbc0a2f957da1d7bf2f1767af"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
@@ -103,7 +103,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json",
       "role": "receipt",
-      "sha256": "dea2482d399ab9a709d4a9d7aebb221025ffd14d5f37f0ae5207bbd978813405",
+      "sha256": "adebc4ea48c413df9918301ad2b4bdbafbf4bb67fbd51f2d18e0d82e7ab61661",
       "declarations": []
     }
   ],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on continuous-real alignment and multi-scale bridges.
+"""Check the periphery module on continuous-real alignment and multi-scale bridges (supports --with-tampers).
 
 `AlignmentReals` imports the core's `Becoming.PacedStock`, `Becoming.AdaptiveLoops`, and
 `Becoming.MultiScaleViability` together with Mathlib's reals, geometric sums, floors, limits,
@@ -47,6 +47,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='L2-continuous',
         package='BecomingMath',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

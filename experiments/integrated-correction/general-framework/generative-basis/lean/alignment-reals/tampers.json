@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_alignment_reals",
+      "kind": "source_mutation",
+      "module": "AlignmentReals",
+      "source_rel": "AlignmentReals.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_wrong_inertia_exponent",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import AlignmentReals\n#check @Becoming.AlignmentReals.inertia_error_closed_form\n",
+      "body": "import AlignmentReals\nexample : (1 : ℝ) - Becoming.AlignmentReals.inertiaWeight (1 / 2) 1 = (1 / 2) ^ 2 := by\n  rw [Becoming.AlignmentReals.inertia_error_closed_form]\n  norm_num\n"
+    }
+  ]
+}

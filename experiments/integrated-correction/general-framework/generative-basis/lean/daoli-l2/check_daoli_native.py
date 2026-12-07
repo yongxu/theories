@@ -50,6 +50,7 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import tomllib
 from collections import Counter
@@ -967,15 +968,13 @@ def find_lake_cwd() -> Path:
 
 
 def resolve_lean_toolchain(lake_cwd: Path) -> tuple[str, str]:
-    info = subprocess.run(
-        ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "sh", "-c", 'printf "%s\n%s" "$(which lean)" "$LEAN_PATH"'],
-        cwd=str(lake_cwd),
-        text=True,
-        capture_output=True,
-        check=True,
-    )
-    lean_bin, lake_lean_path = info.stdout.split("\n", 1)
-    return lean_bin.strip(), lake_lean_path.strip()
+    if str(LEAN_DIR) not in sys.path:
+        sys.path.insert(0, str(LEAN_DIR))
+    import module_checker as mc  # noqa: E402
+    lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean") or "lean")
+    mpaths = mc.mathlib_path(mc.DEFAULT_MATHLIB_REVISION, mc.TOOLCHAIN)
+    parts = [str(lake_cwd / ".lake/build/lib/lean"), *(str(p) for p in mpaths)]
+    return lean_bin, ":".join(parts)
 
 
 def sha256_file(path: Path) -> str:
@@ -1355,7 +1354,62 @@ def verify_single_file(
     return errors, report
 
 
-def run_check(write_receipt: bool) -> int:
+def run_negative_tampers(lean_bin: str, lake_lean_path: str) -> int:
+    """Run negative source-scanner and live Lean kernel semantic tamper probes for DaoliL2."""
+    bad_src = "theorem sneaky : True := by sorry\n"
+    if FORBIDDEN_SOURCE_TOKENS_RE.search(bad_src) is None:
+        raise ValueError("Source scanner failed to detect injected sorry")
+
+    env = dict(os.environ)
+    if lake_lean_path:
+        env["LEAN_PATH"] = lake_lean_path
+    probes = (
+        (
+            "NegIndepEntails",
+            "import DaoliNativeKernel\n"
+            "#check @Daoli.Native.«独不推义»\n"
+            "example : ∀ (d : Bool) (v : Bool), (fun (_ _ : Bool) => True) d v → v = true := by\n"
+            "  intro _ _ _\n"
+            "  rfl\n",
+            "«独不推义»",
+        ),
+        (
+            "NegClosedBlind",
+            "import DaoliNativeKernel\n"
+            "#check @Daoli.Native.«同盲不可两全»\n"
+            "example : False := by\n"
+            "  have h := Daoli.Native.«同盲不可两全» (R := fun _ _ => True) (P := fun b : Bool => b = true)\n"
+            "    (C := fun _ => True) (u₁ := true) (u₂ := false) trivial rfl (by decide) (fun _ hx _ _ => hx)\n"
+            "  exact h (fun b => ⟨fun _ => by cases b <;> rfl, fun hb => trivial⟩)\n",
+            "«同盲不可两全»",
+        ),
+    )
+    with tempfile.TemporaryDirectory(prefix="daoli-l2-tamper-") as tmp:
+        for name, body, check_sym in probes:
+            probe_path = Path(tmp) / f"{name}.lean"
+            probe_path.write_text(body, encoding="utf-8")
+            proc = subprocess.run(
+                [lean_bin, "-DwarningAsError=true", str(probe_path)],
+                cwd=LEAN_ROOT if "LEAN_ROOT" in globals() else LEAN_DIR,
+                env=env,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            combined = proc.stdout + "\n" + proc.stderr
+            if (
+                proc.returncode == 0
+                or check_sym not in combined
+                or "unknown identifier" in combined
+                or "unknown constant" in combined
+            ):
+                raise ValueError(
+                    f"DaoliL2 tamper {name} did not reject cleanly (rc={proc.returncode}):\n{combined}"
+                )
+    return 1 + len(probes)
+
+
+def run_check(write_receipt: bool, with_tampers: bool = False) -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     bindings = data.get("native_kernel_bindings", [])
     # Pre-M4 transition compatibility when daoli-glyph-dag.json is still on schema_version 2.6.0
@@ -1455,6 +1509,14 @@ def run_check(write_receipt: bool) -> int:
         print("FAILED: source or Lean compiler changed during verification")
         return 1
 
+    tamper_count = 0
+    if with_tampers:
+        try:
+            tamper_count = run_negative_tampers(lean_bin, lake_lean_path)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"FAILED negative tampers: {exc}")
+            return 1
+
     now_utc = datetime.now(timezone.utc)
     root_paths = {mod: os.path.relpath(path, LEAN_DIR) for mod, path in sorted(roots.items())}
     source_paths = {**root_paths, "DaoliL2": root_paths["DaoliNativeKernel"]}
@@ -1504,6 +1566,8 @@ def run_check(write_receipt: bool) -> int:
         "toolchain": "leanprover/lean4:v4.30.0-rc2",
         "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
         "status": "passed",
+        "tampers_checked": with_tampers,
+        "tamper_count": tamper_count,
         "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
         "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scope": (
@@ -1562,8 +1626,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify Daoli Native Glyph×Math Lean 4 modules")
     parser.add_argument("--write-receipt", action="store_true", help="Write daoli-native-verification.json (default unless --check-only)")
     parser.add_argument("--check-only", action="store_true", help="Verify without overwriting daoli-native-verification.json")
+    parser.add_argument("--with-tampers", action="store_true", help="Run negative source/Lean semantic tamper checks")
     args = parser.parse_args(argv)
-    return run_check(write_receipt=not args.check_only)
+    return run_check(write_receipt=not args.check_only, with_tampers=args.with_tampers)
 
 
 if __name__ == "__main__":

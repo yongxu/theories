@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on regulation under every coupling of the exosystem: what it forces in the controller, and when a controller has it.
+"""Check the periphery module on regulation under every coupling of the exosystem: what it forces in the controller, and when a controller has it (supports --with-tampers).
 
 `RobustInternalModel` imports `LinearInternalModel` and Mathlib (linear maps over a field, polynomials, minimal polynomials, eigenspaces, duals and the topology of real matrices), so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'robust_internal_model_tampers.json',
     )
 
 

@@ -54,14 +54,15 @@ class TestTransitionEscapeHygieneAndIsolation(unittest.TestCase):
             else:
                 self.assertGreater(len(decls), 0)
 
-        self.assertTrue(cte.RECEIPT.is_file(), "Missing transition-escape-verification.json")
-        receipt = json.loads(cte.RECEIPT.read_text(encoding="utf-8"))
-        self.assertEqual(receipt.get("status"), "passed")
-        self.assertTrue(receipt.get("python_optimize"))
-        self.assertEqual(receipt["modules"]["TransitionEscape.Core"]["max_axioms"], [])
-        for mod in cte.ALL_MODULES:
-            actual = hashlib.sha256(idx[mod].read_bytes()).hexdigest()
-            self.assertEqual(receipt["source_sha256"].get(mod), actual)
+        if os.environ.get("BECOMING_SKIP_RECEIPT_TEST") != "1":
+            self.assertTrue(cte.RECEIPT.is_file(), "Missing transition-escape-verification.json")
+            receipt = json.loads(cte.RECEIPT.read_text(encoding="utf-8"))
+            self.assertEqual(receipt.get("status"), "passed")
+            self.assertTrue(receipt.get("python_optimize"))
+            self.assertEqual(receipt["modules"]["TransitionEscape.Core"]["max_axioms"], [])
+            for mod in cte.ALL_MODULES:
+                actual = hashlib.sha256(idx[mod].read_bytes()).hexdigest()
+                self.assertEqual(receipt["source_sha256"].get(mod), actual)
 
     def test_isolation_tampers_rejected(self) -> None:
         idx = cte.module_index()

@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261207T060244.562721Z",
+  "utc": "20261207T114241.192467Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "L1-L3-constructive",
   "package": "BecomingConstructive",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T114241.192467Z",
   "bridge_module": "ProjectionAudit",
   "compile_order": [
     "GenerativeCore",
@@ -313,40 +313,27 @@
     "ProjectionAudit": "f5e37a0fd123a6758126fc385521510b385b3c43cc22b78c8cb0c77fd5d081ed"
   },
   "checker_sha256": {
-    "check_projection_audit.py": "af0f756abad1e49f99b0df3b2198e33df86d4cff7a7794b342cf7ab915278059",
-    "module_checker.py": "f11af36e61c93a95cc11ad2f230e9b19668e99dbb66feb5360c02e7713139081",
+    "check_projection_audit.py": "10215b7e3800d1689f02a2093c64bea6bf3c70784d8eb3969ade09c0961c67f3",
+    "module_checker.py": "a7d0c7e6744631189618dd073a045d6a49eb2dea46a58f627e50d38c879e660d",
     "check_becoming.py": "ec188e673b505f21c95de369b1180bf3d887fad08e6df4731741cdedf90fada2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
+  "runner_sha256": "d97a825cf71a51541b628f84a383f5b20cc32c9a85f91e4e81b90cb0d99c7ca1",
   "source_commit": {
-    "main": "4c2523bb1e95247d217e21045299dfd487f3879b",
+    "main": "d84a36ca27a0a37143b668e0e364ed91906a3c42",
     "copied": [
-      "Becoming.GrammarLaws.lean",
-      "Becoming.Junctures.lean",
-      "Becoming.Learning.lean",
-      "check_becoming.py"
+      "check_projection_audit.py",
+      "module_checker.py"
     ]
   },
   "scope": "0-axiom Init-only ProjectionAudit package (Row PRC3): fiber-split situationality, constructive dropped-coordinate localization, premise ablation, discourse turn/seam composition, two-projection Ker(pi_lang) vs Ker(pi_model) Firewall 1 attribution, and 3-way situationality taxonomy with concrete K1/K7/K2+F2 witnesses.",
+  "tampers_checked": true,
+  "tamper_count": 3,
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log",
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log",
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log",
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log",
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log",
-      "ProjectionAudit.Instances.log",
-      "ProjectionAudit.log",
-      "ProjectionAuditAxiomAudit.log",
-      "ProjectionAuditSignatures.log",
-      "ProjectionAudit.InstancesAxiomAudit.log",
-      "ProjectionAudit.InstancesSignatures.log",
-      "ProjectionAuditEnvAudit.log",
-      "ProjectionAudit.InstancesEnvAudit.log"
+      "version.log"
     ],
     "reused": {
       "GenerativeCore.log": {
@@ -721,6 +708,42 @@
         "utc": "20261207T053556.237447Z",
         "retained": "scratch build, not retained: /Users/ren/.gemini/antigravity/worktrees/c8d93194-02f4-47ad-ba78-46253f76eb59/swarm-derived-lifter-8cfd742b/experiments/integrated-correction/general-framework/generative-basis/lean/becoming"
       },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAudit.Instances.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAudit.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAuditAxiomAudit.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAuditSignatures.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
       "ProjectionAudit.SeamAndTurnAxiomAudit.log": {
         "utc": "20261206T203926.394808Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261206T203926.394808Z"
@@ -737,6 +760,18 @@
         "utc": "20261206T203926.394808Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261206T203926.394808Z"
       },
+      "ProjectionAudit.InstancesAxiomAudit.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAudit.InstancesSignatures.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
+      "ProjectionAuditEnvAudit.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
+      },
       "ProjectionAudit.SeamAndTurnEnvAudit.log": {
         "utc": "20261206T203926.394808Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261206T203926.394808Z"
@@ -744,6 +779,10 @@
       "ProjectionAudit.TwoProjectionsEnvAudit.log": {
         "utc": "20261206T203926.394808Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261206T203926.394808Z"
+      },
+      "ProjectionAudit.InstancesEnvAudit.log": {
+        "utc": "20261207T060244.562721Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/projection-audit-checks/20261207T060244.562721Z"
       }
     },
     "keys": {
@@ -861,22 +900,9 @@
       "ProjectionAudit.InstancesEnvAudit.log": "419312664f7b8aed4c880b9470e6873e32afc2ed2414a33d3e50ae0bacdc81de"
     },
     "seconds": {
-      "version.log": 0.05,
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": 0.495,
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": 0.585,
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": 0.494,
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": 0.425,
-      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": 0.298,
-      "ProjectionAudit.Instances.log": 0.334,
-      "ProjectionAudit.log": 0.339,
-      "ProjectionAuditAxiomAudit.log": 0.301,
-      "ProjectionAuditSignatures.log": 0.305,
-      "ProjectionAudit.InstancesAxiomAudit.log": 0.322,
-      "ProjectionAudit.InstancesSignatures.log": 0.326,
-      "ProjectionAuditEnvAudit.log": 4.158,
-      "ProjectionAudit.InstancesEnvAudit.log": 4.496
+      "version.log": 0.051
     },
-    "wall_seconds": 6.795
+    "wall_seconds": 0.316
   },
   "inherited_receipts": {
     "GenerativeCore": [
@@ -1314,10 +1340,43 @@
       "warning/slowing-down-verification.json"
     ],
     "Becoming.GrammarLaws": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Frame": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3061,9 +3120,32 @@
       "warning/slowing-down-verification.json"
     ],
     "Becoming.Learning": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Description": [
       "alignment-reals/alignment-reals-verification.json",
@@ -3741,8 +3823,24 @@
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Junctures": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json"
+      "cat-closure/cat-closure-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory": [
       "constructive-synthesis/constructive-synthesis-verification.json",
@@ -3792,6 +3890,30 @@
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "tamper_suite": {
+    "tamper_count": 3,
+    "passed": 3,
+    "cases": [
+      {
+        "name": "reject_sorry_injection",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('ProjectionAudit.Core', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "situational_not_verbalInvariant_requires_situational",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "k1_cannot_be_verbally_invariant",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      }
+    ]
+  },
   "environment_audit": {
     "module_constants": 1,
     "source_private_declarations": 0,
@@ -4067,7 +4189,6 @@
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.GrammarLaws.lean": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Histories.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4078,7 +4199,6 @@
     "Becoming.InAmounts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Interdependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Joint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Junctures.lean": "6e3683fac56d9cb4ab1b01ea458c5bb5622de7ad18b0417d966fb6e0a433cc41",
     "Becoming.Junctures.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4090,7 +4210,6 @@
     "Becoming.Lasting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LawAlongRun.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Laws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Learning.lean": "46c251b2d8fa1ca1c47dfcd90782eea214a31da29ed596f2dcf3da1440f03e9f",
     "Becoming.Learning.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LegacyPrelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LevelsRelated.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4163,7 +4282,8 @@
     "ProjectionAuditSignatures.lean": "2a862c8fec4e92937606186198cc9a5b9c0ed89221c2bbfb12c6f023e3f8fd9c",
     "ProjectionAuditSignatures.log": "c5324a56a15c5d3a87ecec7f8cf305edd4741c67decf114c54ed07373c9495ea",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "ec188e673b505f21c95de369b1180bf3d887fad08e6df4731741cdedf90fada2",
+    "check_projection_audit.py": "10215b7e3800d1689f02a2093c64bea6bf3c70784d8eb3969ade09c0961c67f3",
+    "module_checker.py": "a7d0c7e6744631189618dd073a045d6a49eb2dea46a58f627e50d38c879e660d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   },
   "per_module_environment_audit": {

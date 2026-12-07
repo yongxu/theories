@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the peripheral RenewalBridge adapter joining Becoming.KeepableStep and RenewalConfigurations.
+"""Check the peripheral RenewalBridge adapter joining Becoming.KeepableStep and RenewalConfigurations (supports `--with-tampers`).
 
 AI-written (Wave U5-C, 24 November 2026), modelled on becoming/check_fallible_inquiry.py.
 The Becoming core never imports this bridge, and October's conditional/renewal/check.py and
@@ -35,7 +35,7 @@ MATHLIB_REVISION = mc.DEFAULT_MATHLIB_REVISION
 SCOPE = "RenewalBridge joins Becoming.KeepableStep and October's RenewalConfigurations over the one Process of GenerativeCore with zero Lean axioms (Init-only v4.29.1). It defines the exact field renamings historyRun and runHistory between History law and Run (channelProcess law) with definitional round-trip identities (runHistory_historyRun, historyRun_runHistory), proves renewable_iff_keepable without extra premises, and derives October's renewable_iff_step and renewability_not_generated as cases of keepable_step_iff and not_keepable_run (using dead_stays_dead without deciding liveness), checking statement identity against Generative.Conditional.Renewal by rfl (renewable_iff_step_same, renewability_not_generated_same). No physical identification or ethical appraisal is asserted."
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     mc.run_module_check(
         target=TARGET,
         here=HERE,
@@ -45,9 +45,11 @@ def main() -> None:
         caller_file=Path(__file__),
         mathlib=False,
         allowed_axioms=mc.ZERO_AXIOMS,
-        layer='bridges-legacy',
-        package='BecomingLegacyBridges',
+        layer='L1-L3-constructive',
+        package='BecomingConstructive',
         allow_unreceipted_deps=True,
+        tampers_file=HERE / 'renewal_bridge_tampers.json',
+        argv=argv,
     )
 
 

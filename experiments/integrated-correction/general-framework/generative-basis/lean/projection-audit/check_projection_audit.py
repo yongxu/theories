@@ -18,6 +18,7 @@ Enforces without modifying shared `module_checker.py`:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -89,7 +90,7 @@ def _run_per_module_env_audit(receipt: dict) -> dict[str, dict]:
     """Enumerate and strictly 0-axiom-audit every kernel constant in all 5 package modules."""
     lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean"))
     mc.require(bool(lean_bin), "Lean binary not found for per-module environment audit")
-    build_lib = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+    build_lib = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
     per_module: dict[str, dict] = {}
     registries: dict[str, list[dict[str, str]]] = {
         mod_name: mc.strict_scan(path.read_text(encoding="utf-8"), target=mod_name)
@@ -174,7 +175,10 @@ def _run_per_module_env_audit(receipt: dict) -> dict[str, dict]:
     return per_module
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Verify ProjectionAudit Lean 4 package.")
+    parser.add_argument("--with-tampers", action="store_true", help="Also run sibling tampers.json suite.")
+    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     for path in SOURCE_FILES:
         mc.require(path.is_file(), f"Missing ProjectionAudit source file: {path}")
         audit_source_hygiene(path)
@@ -199,6 +203,8 @@ def main() -> None:
         required_declarations=("ProjectionAudit.projection_audit_master_witnesses",),
         strict_env_audit=True,
         allow_unreceipted_deps=True,
+        tampers_file=HERE / "tampers.json",
+        with_tampers=args.with_tampers,
     )
 
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))

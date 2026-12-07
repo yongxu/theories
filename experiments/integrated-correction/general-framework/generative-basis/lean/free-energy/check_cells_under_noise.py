@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on identical cells under noise.
+"""Check the periphery module on identical cells under noise (supports --with-tampers).
 
 `CellsUnderNoise` imports the core's `Becoming.FreeEnergyGuarantees` and Mathlib's finite sums,
 permutations and real exponential, so it is compiled with Lean 4.30.0-rc2 against the installed
@@ -47,6 +47,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'cells_under_noise_tampers.json',
     )
 
 
