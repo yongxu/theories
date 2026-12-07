@@ -16,8 +16,13 @@ impl ClosureSig {
         if self.params.len() != other.params.len() { return false; }
         let outer = bound.len();
         for (i, (left, right)) in self.params.iter().zip(&other.params).enumerate() {
-            if !left.same_in(right, bound) { return false; }
-            bound.push((&self.names[i], &other.names[i]));
+            if !left.same_in(right, bound) {
+                bound.truncate(outer);
+                return false;
+            }
+            if *left == Ty::Sort(0) && *right == Ty::Sort(0) {
+                bound.push((&self.names[i], &other.names[i]));
+            }
         }
         let equal = self.result.same_in(&other.result, bound);
         bound.truncate(outer);
@@ -34,7 +39,9 @@ impl ClosureSig {
                 return None;
             };
             params.push(joined);
-            bound.push((&self.names[i], &other.names[i]));
+            if *left == Ty::Sort(0) && *right == Ty::Sort(0) {
+                bound.push((&self.names[i], &other.names[i]));
+            }
         }
         let result = self.result.join_in(&other.result, bound);
         bound.truncate(outer);
@@ -52,9 +59,11 @@ impl Ty {
         match (self, other) {
             (Self::Closure(Some(a)), Self::Closure(Some(b))) => a.same_in(b, bound),
             (Self::Proof(a), Self::Proof(b)) => {
-                match (bound.iter().rposition(|(n, _)| n == a), bound.iter().rposition(|(_, n)| n == b)) {
+                let left = a.strip_prefix('@').and_then(|n| bound.iter().rposition(|(ln, _)| *ln == n));
+                let right = b.strip_prefix('@').and_then(|n| bound.iter().rposition(|(_, rn)| *rn == n));
+                match (left, right) {
                     (None, None) => a == b,
-                    (left, right) => left == right,
+                    _ => left == right,
                 }
             }
             _ => self == other,
@@ -64,23 +73,30 @@ impl Ty {
     fn rebind_from_right(&self, bound: &[(&str, &str)]) -> Option<Self> {
         if bound.is_empty() { return Some(self.clone()); }
         match self {
-            Self::Proof(name) => match bound.iter().rposition(|(_, rn)| rn == name) {
-                Some(idx) => {
-                    let target = bound[idx].0;
-                    if bound[idx + 1..].iter().any(|(ln, _)| *ln == target) {
-                        return None;
+            Self::Proof(name) => {
+                let Some(raw) = name.strip_prefix('@') else {
+                    return Some(Self::Proof(name.clone()));
+                };
+                match bound.iter().rposition(|(_, rn)| *rn == raw) {
+                    Some(idx) => {
+                        let target = bound[idx].0;
+                        if bound[idx + 1..].iter().any(|(ln, _)| *ln == target) {
+                            return None;
+                        }
+                        Some(Self::Proof(bound_prop_name(target)))
                     }
-                    Some(Self::Proof(target.into()))
+                    None if bound.iter().any(|(ln, _)| *ln == raw) => None,
+                    None => Some(Self::Proof(name.clone())),
                 }
-                None if bound.iter().any(|(ln, _)| ln == name) => None,
-                None => Some(Self::Proof(name.clone())),
-            },
+            }
             Self::Closure(Some(sig)) => {
                 let mut inner_bound: Vec<(&str, &str)> = bound.to_vec();
                 let mut params = Vec::with_capacity(sig.params.len());
                 for (i, ty) in sig.params.iter().enumerate() {
                     params.push(ty.rebind_from_right(&inner_bound)?);
-                    inner_bound.push((&sig.names[i], &sig.names[i]));
+                    if *ty == Self::Sort(0) {
+                        inner_bound.push((&sig.names[i], &sig.names[i]));
+                    }
                 }
                 let result = sig.result.rebind_from_right(&inner_bound)?;
                 Some(Self::Closure(Some(Rc::new(ClosureSig {
@@ -100,9 +116,11 @@ impl Ty {
             }
             (Self::Closure(_), Self::Closure(_)) => None,
             (Self::Proof(a), Self::Proof(b)) => {
-                match (bound.iter().rposition(|(n, _)| n == a), bound.iter().rposition(|(_, n)| n == b)) {
+                let left = a.strip_prefix('@').and_then(|n| bound.iter().rposition(|(ln, _)| *ln == n));
+                let right = b.strip_prefix('@').and_then(|n| bound.iter().rposition(|(_, rn)| *rn == n));
+                match (left, right) {
                     (None, None) if a == b => Some(Self::Proof(a.clone())),
-                    (Some(left), Some(right)) if left == right => Some(Self::Proof(a.clone())),
+                    (Some(l), Some(r)) if l == r => Some(Self::Proof(a.clone())),
                     _ => None,
                 }
             }
@@ -116,18 +134,61 @@ impl Ty {
         }
     }
 
-    pub(crate) fn instantiate_proof(&mut self, binder: &str, proposition: &str) {
+    fn has_free_proof(&self, binder: &str) -> bool {
         match self {
-            Self::Proof(name) if name == binder => *name = proposition.into(),
+            Self::Proof(name) => name == binder,
+            Self::Closure(Some(sig)) => {
+                for (name, ty) in sig.names.iter().zip(&sig.params) {
+                    if ty.has_free_proof(binder) {
+                        return true;
+                    }
+                    if *ty == Self::Sort(0) && binder.strip_prefix('@') == Some(name.as_str()) {
+                        return false;
+                    }
+                }
+                sig.result.has_free_proof(binder)
+            }
+            _ => false,
+        }
+    }
+
+    pub(crate) fn instantiate_proof(&mut self, binder: &str, proposition: &str) -> Result<()> {
+        match self {
+            Self::Proof(name) if name == binder => {
+                *name = proposition.into();
+                Ok(())
+            }
             Self::Closure(Some(sig)) => {
                 let sig = Rc::make_mut(sig);
-                for (name, ty) in sig.names.iter().zip(&mut sig.params) {
-                    ty.instantiate_proof(binder, proposition);
-                    if name == binder { return; }
+                for i in 0..sig.params.len() {
+                    sig.params[i].instantiate_proof(binder, proposition)?;
+                    if sig.params[i] == Self::Sort(0) {
+                        let bname = sig.names[i].as_str();
+                        if binder.strip_prefix('@') == Some(bname) {
+                            return Ok(());
+                        }
+                        if proposition.strip_prefix('@') == Some(bname) {
+                            let mut occurs = false;
+                            let mut shadowed = false;
+                            for j in (i + 1)..sig.params.len() {
+                                if sig.params[j].has_free_proof(binder) {
+                                    occurs = true;
+                                    break;
+                                }
+                                if sig.params[j] == Self::Sort(0) && binder.strip_prefix('@') == Some(sig.names[j].as_str()) {
+                                    shadowed = true;
+                                    break;
+                                }
+                            }
+                            if occurs || (!shadowed && sig.result.has_free_proof(binder)) {
+                                return Err("E-TYPE:MISMATCH");
+                            }
+                        }
+                    }
                 }
-                sig.result.instantiate_proof(binder, proposition);
+                sig.result.instantiate_proof(binder, proposition)
             }
-            _ => {}
+            _ => Ok(()),
         }
     }
 
@@ -173,6 +234,10 @@ impl Saturation {
         })
     }
 }
+pub(crate) fn bound_prop_name(name: &str) -> String {
+    alloc::format!("@{name}")
+}
+
 pub(crate) fn canonical_prop_name(name: &str) -> &str {
     match name {
         "固" => "True",

@@ -86,7 +86,7 @@ pub struct Checked {
 pub fn check(m:&Module)->Result<Checked> {
     let mut infos=vec![Info::ty(Ty::Auto);
     m.nodes.len()];
-    let mut rets:Vec<_>=m.functions.iter().map(|f|f.ret.clone()).collect();
+    let mut rets:Vec<_>=m.functions.iter().map(|f|if matches!(f.ret, Ty::Closure(None)) { Ty::Auto } else { f.ret.clone() }).collect();
     let mut fuel=2_000_000usize;
     let mut projections=BTreeMap::new();
     let mut masks=BTreeMap::new();
@@ -139,9 +139,10 @@ pub fn check(m:&Module)->Result<Checked> {
                             let mut inside=scope;
                             for p in ps {
                                 if p.ty==Ty::Sort(0) {
+                                    let binder=crate::erasure::bound_prop_name(&p.name);
                                     let mangled=alloc::format!("\0cap:{id}:{}",p.name);
                                     for entry in inside.values_mut() {
-                                        entry.info.ty.instantiate_proof(&p.name,&mangled);
+                                        entry.info.ty.instantiate_proof(&binder,&mangled)?;
                                     }
                                 }
                             }
@@ -365,11 +366,12 @@ pub fn check(m:&Module)->Result<Checked> {
                                         let Kind::Var(prop) = &m.nodes[arg].kind else { return Err("E-TYPE:PROPOSITION-INSTANCE"); };
                                         let resolved = match call_scope.get(prop) {
                                             Some(entry) if entry.from_let => alloc::format!("\0shadow:{prop}"),
-                                            Some(_) => prop.clone(),
+                                            Some(_) => crate::erasure::bound_prop_name(prop),
                                             None => crate::erasure::canonical_prop_name(prop).into(),
                                         };
+                                        let binder = crate::erasure::bound_prop_name(&sig.names[i]);
                                         for ty in params[i+1..].iter_mut().chain(core::iter::once(&mut result)) {
-                                            ty.instantiate_proof(&sig.names[i], &resolved);
+                                            ty.instantiate_proof(&binder, &resolved)?;
                                         }
                                     }
                                 }

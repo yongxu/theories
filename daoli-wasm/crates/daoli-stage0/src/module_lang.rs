@@ -248,7 +248,7 @@ fn split(ts:&[Tok],sep:&str)->Vec<Vec<Tok>> {
     }
     out
 }
-fn binder(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>)->Result<Binder> {
+fn binder(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>,bound_props:&BTreeSet<String>)->Result<Binder> {
     if ts.len()==1&&is_ident_word(&ts[0]) {
         return Ok(Binder {
             name:w(&ts[0]).into(),ty:Ty::Auto,eff:TaintEffect::clean_s1()
@@ -257,32 +257,38 @@ fn binder(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>)->R
     if ts.len()!=3||!is_ident_word(&ts[0])||!matches!(w(&ts[1]),":"|"为")||!is_ident_word(&ts[2]) {
         return Err("E-PARSE:BINDER")
     }
+    let tname=w(&ts[2]);
+    let ty=if bound_props.contains(tname) {
+        Ty::Proof(erasure::bound_prop_name(tname))
+    } else {
+        erasure::normalize(tname,aliases,props)?
+    };
     Ok(Binder {
-        name:w(&ts[0]).into(),ty:erasure::normalize(w(&ts[2]),aliases,props)?,eff:TaintEffect::clean_s1()
+        name:w(&ts[0]).into(),ty,eff:TaintEffect::clean_s1()
     })
 }
-fn params(ts:&[Tok],a:&BTreeMap<String,String>,p:&BTreeSet<String>)->Result<Vec<Binder>> {
+fn params(ts:&[Tok],a:&BTreeMap<String,String>,p:&BTreeSet<String>,bp:&BTreeSet<String>)->Result<Vec<Binder>> {
     if ts.is_empty() {
         return Ok(Vec::new())
     }
-    let mut props=p.clone();let mut out=Vec::new();
+    let mut bound_props=bp.clone();let mut out=Vec::new();
     for ts in split_top_level(ts,&[",","、"])?{
         if ts.is_empty() {
             return Err("E-PARSE:BINDER")
         }
-        let b=binder(&ts,a,&props)?;
-        if b.ty==Ty::Sort(0){props.insert(b.name.clone());}
+        let b=binder(&ts,a,p,&bound_props)?;
+        if b.ty==Ty::Sort(0){bound_props.insert(b.name.clone());}
         out.push(b);
     }
     Ok(out)
 }
-fn parse_let_slice(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>,m:&mut Module,jobs:&mut Vec<(Id,Vec<Tok>,bool)>)->Result<Kind> {
+fn parse_let_slice(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>,bp:&BTreeSet<String>,m:&mut Module,jobs:&mut Vec<(Id,Vec<Tok>,bool,BTreeSet<String>)>)->Result<Kind> {
     let (b,eq)=if matches!(ts.get(2).map(w),Some("="|":="|"曰")) {
         let name=expect_ident(ts.get(1).ok_or("E-PARSE:LET")?,"E-PARSE:LET")?;
         (Binder { name,ty:Ty::Auto,eff:TaintEffect::clean_s1() },2)
     }
     else if matches!(ts.get(2).map(w),Some(":"|"为"))&&matches!(ts.get(4).map(w),Some("="|":="|"曰")) {
-        (binder(&ts[1..4],aliases,props)?,4)
+        (binder(&ts[1..4],aliases,props,bp)?,4)
     }
     else {
         return Err("E-PARSE:LET")
@@ -291,11 +297,11 @@ fn parse_let_slice(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<St
     if end==eq+1||end+1==ts.len() {
         return Err("E-PARSE:LET")
     }
-    let v=child(m,ts[eq+1..end].to_vec(),jobs);
-    let body=child_block(m,ts[end+1..].to_vec(),jobs);
+    let v=child(m,ts[eq+1..end].to_vec(),bp.clone(),jobs);
+    let body=child_block(m,ts[end+1..].to_vec(),bp.clone(),jobs);
     Ok(Kind::Let(b,v,body))
 }
-fn parse_match_arms(arms:Vec<Vec<Tok>>,gs:&[Vec<Tok>],m:&mut Module,jobs:&mut Vec<(Id,Vec<Tok>,bool)>)->Result<Vec<(String,Vec<String>,Id)>> {
+fn parse_match_arms(arms:Vec<Vec<Tok>>,gs:&[Vec<Tok>],bp:&BTreeSet<String>,m:&mut Module,jobs:&mut Vec<(Id,Vec<Tok>,bool,BTreeSet<String>)>)->Result<Vec<(String,Vec<String>,Id)>> {
     let mut branches=Vec::new();
     for br in arms {
         if br.is_empty() {
@@ -323,7 +329,7 @@ fn parse_match_arms(arms:Vec<Vec<Tok>>,gs:&[Vec<Tok>],m:&mut Module,jobs:&mut Ve
         if arrow+1>=br.len() {
             return Err("E-PARSE:MATCH")
         }
-        let body=child(m,br[arrow+1..].to_vec(),jobs);
+        let body=child(m,br[arrow+1..].to_vec(),bp.clone(),jobs);
         branches.push((ctor,names,body));
     }
     Ok(branches)
@@ -335,14 +341,14 @@ fn reserve(m:&mut Module)->Id {
     });
     id
 }
-fn child(m:&mut Module,t:Vec<Tok>,jobs:&mut Vec<(Id,Vec<Tok>,bool)>)->Id {
+fn child(m:&mut Module,t:Vec<Tok>,bp:BTreeSet<String>,jobs:&mut Vec<(Id,Vec<Tok>,bool,BTreeSet<String>)>)->Id {
     let id=reserve(m);
-    jobs.push((id,t,false));
+    jobs.push((id,t,false,bp));
     id
 }
-fn child_block(m:&mut Module,t:Vec<Tok>,jobs:&mut Vec<(Id,Vec<Tok>,bool)>)->Id {
+fn child_block(m:&mut Module,t:Vec<Tok>,bp:BTreeSet<String>,jobs:&mut Vec<(Id,Vec<Tok>,bool,BTreeSet<String>)>)->Id {
     let id=reserve(m);
-    jobs.push((id,t,true));
+    jobs.push((id,t,true,bp));
     id
 }
 pub fn parse(source:&str)->Result<Module> {
@@ -424,7 +430,7 @@ fn parse_surface(source:&str)->Result<Module> {
                             Vec::new()
                         }
                         else if c.len()==2 {
-                            params(&gs[group(&c[1],'(')?],&aliases,&props)?
+                            params(&gs[group(&c[1],'(')?],&aliases,&props,&BTreeSet::new())?
                         }
                         else {
                             return Err("E-PARSE:CTOR")
@@ -448,7 +454,7 @@ fn parse_surface(source:&str)->Result<Module> {
                             Vec::new()
                         }
                         else if c.len()==2 {
-                            params(&gs[group(&c[1],'(')?],&aliases,&props)?
+                            params(&gs[group(&c[1],'(')?],&aliases,&props,&BTreeSet::new())?
                         }
                         else {
                             return Err("E-PARSE:CTOR")
@@ -466,7 +472,7 @@ fn parse_surface(source:&str)->Result<Module> {
                 let name=expect_ident(ts.get(i+1).ok_or("E-PARSE")?,"E-PARSE")?;
                 i+=2;
                 let ps=if let Some(Tok::G('(',g))=ts.get(i) {
-                    let parsed=params(&gs[*g],&aliases,&props)?;
+                    let parsed=params(&gs[*g],&aliases,&props,&BTreeSet::new())?;
                     i+=1;
                     parsed
                 }
@@ -476,9 +482,19 @@ fn parse_surface(source:&str)->Result<Module> {
                 else {
                     return Err("E-PARSE:GROUP")
                 };
+                let mut fn_bp=BTreeSet::new();
+                for p in &ps {
+                    if p.ty==Ty::Sort(0) {
+                        fn_bp.insert(p.name.clone());
+                    }
+                }
                 let ret=if matches!(ts.get(i).map(w), Some("->"|"→"|"为"|"至")) {
                     let rname=expect_ident(ts.get(i+1).ok_or("E-PARSE:RETURN-TYPE")?,"E-PARSE:RETURN-TYPE")?;
-                    let t=erasure::normalize(&rname,&aliases,&props)?;
+                    let t=if fn_bp.contains(&rname) {
+                        Ty::Proof(erasure::bound_prop_name(&rname))
+                    } else {
+                        erasure::normalize(&rname,&aliases,&props)?
+                    };
                     i+=2;
                     t
                 }
@@ -486,7 +502,7 @@ fn parse_surface(source:&str)->Result<Module> {
                     Ty::Auto
                 };
                 let body=if let Some(Tok::G('{',_)) = ts.get(i) {
-                    let id=child_block(&mut m,vec![ts[i].clone()],&mut jobs);
+                    let id=child_block(&mut m,vec![ts[i].clone()],fn_bp,&mut jobs);
                     i+=1;
                     id
                 }
@@ -495,7 +511,7 @@ fn parse_surface(source:&str)->Result<Module> {
                     if dot==i+1 {
                         return Err("E-PARSE:BODY")
                     }
-                    let id=child_block(&mut m,ts[i+1..dot].to_vec(),&mut jobs);
+                    let id=child_block(&mut m,ts[i+1..dot].to_vec(),fn_bp,&mut jobs);
                     i=dot+1;
                     id
                 }
@@ -508,12 +524,12 @@ fn parse_surface(source:&str)->Result<Module> {
             },_=>return Err("E-PARSE:DECLARATION")
         }
     }
-    while let Some((id,mut ts,is_block))=jobs.pop() {
+    while let Some((id,mut ts,is_block,bp))=jobs.pop() {
         if m.nodes.len()>40000 {
             return Err("E-LIMIT:NODES")
         }
         if is_block&&ts.first().is_some_and(|t|matches!(w(t),"let"|"令")) {
-            let kind=parse_let_slice(&ts,&aliases,&props,&mut m,&mut jobs)?;
+            let kind=parse_let_slice(&ts,&aliases,&props,&bp,&mut m,&mut jobs)?;
             m.nodes[id].kind=kind;
             continue
         }
@@ -541,31 +557,35 @@ fn parse_surface(source:&str)->Result<Module> {
                     return Err("E-PARSE:EXPR")
                 }, Tok::S(s)=>Kind::Bytes(s.as_bytes().to_vec()), Tok::G('(',g)=> {
                     let blk=gs[*g].len()>1&&gs[*g].first().is_some_and(|t|matches!(w(t),"let"|"令"|"return"|"返"));
-                    jobs.push((id,gs[*g].clone(),blk));
+                    jobs.push((id,gs[*g].clone(),blk,bp));
                     continue
                 }, Tok::G('{',g)=> {
                     let block=&gs[*g];
                     if block.first().is_some_and(|t|matches!(w(t),"let"|"令")) {
-                        parse_let_slice(block,&aliases,&props,&mut m,&mut jobs)?
+                        parse_let_slice(block,&aliases,&props,&bp,&mut m,&mut jobs)?
                     }
                     else {
-                        jobs.push((id,block.clone(),true));
+                        jobs.push((id,block.clone(),true,bp));
                         continue
                     }
                 },_=>return Err("E-PARSE:EXPR")
             }
         }
         else if ts.first().is_some_and(|t|matches!(w(t),"lam"|"λ"|"函"))&&ts.len()==3&&matches!(ts[1],Tok::G('(',_))&&matches!(ts[2],Tok::G('{',_)) {
-            let ps=params(&gs[group(&ts[1],'(')?],&aliases,&props)?;
-            let b=child_block(&mut m,vec![ts[2].clone()],&mut jobs);
+            let ps=params(&gs[group(&ts[1],'(')?],&aliases,&props,&bp)?;
+            let mut inner_bp=bp;
+            for p in &ps { if p.ty==Ty::Sort(0) { inner_bp.insert(p.name.clone()); } }
+            let b=child_block(&mut m,vec![ts[2].clone()],inner_bp,&mut jobs);
             Kind::Lam(ps,b)
         }
         else if ts.first().is_some_and(|t|matches!(w(t),"lam"|"λ"|"函"))&&ts.len()>=4&&matches!(ts[1],Tok::G('(',_))&&matches!(w(&ts[2]),"曰"|"=>") {
             if ts.len()>4&&matches!(w(&ts[3]),"let"|"令"|"return"|"返") {
                 return Err("E-PARSE:EXPR")
             }
-            let ps=params(&gs[group(&ts[1],'(')?],&aliases,&props)?;
-            let b=child(&mut m,ts[3..].to_vec(),&mut jobs);
+            let ps=params(&gs[group(&ts[1],'(')?],&aliases,&props,&bp)?;
+            let mut inner_bp=bp;
+            for p in &ps { if p.ty==Ty::Sort(0) { inner_bp.insert(p.name.clone()); } }
+            let b=child(&mut m,ts[3..].to_vec(),inner_bp,&mut jobs);
             Kind::Lam(ps,b)
         }
         else if ts.first().is_some_and(|t|matches!(w(t),"match"|"配")) {
@@ -575,18 +595,18 @@ fn parse_surface(source:&str)->Result<Module> {
             }
             if let Tok::G('{',g)=&ts[pos] {
                 if pos==ts.len()-1 {
-                    let scr=child(&mut m,ts[1..pos].to_vec(),&mut jobs);
+                    let scr=child(&mut m,ts[1..pos].to_vec(),bp.clone(),&mut jobs);
                     let arms:Vec<_>=split(&gs[*g],";").into_iter().filter(|b|!b.is_empty()).collect();
-                    let branches=parse_match_arms(arms,&gs,&mut m,&mut jobs)?;
+                    let branches=parse_match_arms(arms,&gs,&bp,&mut m,&mut jobs)?;
                     Kind::Match(scr,branches)
                 }
                 else if let Some(Tok::G('(',g_args))=ts.last() {
                     let args=if gs[*g_args].is_empty() { Vec::new() } else {
                         let items=split_top_level(&gs[*g_args],&[",","、"])?;
                         if items.iter().any(|t|t.is_empty()) { return Err("E-PARSE:EXPR") }
-                        items.into_iter().map(|t|child(&mut m,t,&mut jobs)).collect()
+                        items.into_iter().map(|t|child(&mut m,t,bp.clone(),&mut jobs)).collect()
                     };
-                    let callee=child(&mut m,ts[..ts.len()-1].to_vec(),&mut jobs);
+                    let callee=child(&mut m,ts[..ts.len()-1].to_vec(),bp,&mut jobs);
                     Kind::Call(callee,args)
                 }
                 else {
@@ -600,18 +620,18 @@ fn parse_surface(source:&str)->Result<Module> {
                     if arms_slice.is_empty() {
                         return Err("E-PARSE:MATCH")
                     }
-                    let scr=child(&mut m,ts[1..pos].to_vec(),&mut jobs);
+                    let scr=child(&mut m,ts[1..pos].to_vec(),bp.clone(),&mut jobs);
                     let arms=split_top_level(arms_slice,&["、",";"])?;
-                    let branches=parse_match_arms(arms,&gs,&mut m,&mut jobs)?;
+                    let branches=parse_match_arms(arms,&gs,&bp,&mut m,&mut jobs)?;
                     Kind::Match(scr,branches)
                 }
                 else if let Some(Tok::G('(',g_args))=ts.last() {
                     let args=if gs[*g_args].is_empty() { Vec::new() } else {
                         let items=split_top_level(&gs[*g_args],&[",","、"])?;
                         if items.iter().any(|t|t.is_empty()) { return Err("E-PARSE:EXPR") }
-                        items.into_iter().map(|t|child(&mut m,t,&mut jobs)).collect()
+                        items.into_iter().map(|t|child(&mut m,t,bp.clone(),&mut jobs)).collect()
                     };
-                    let callee=child(&mut m,ts[..ts.len()-1].to_vec(),&mut jobs);
+                    let callee=child(&mut m,ts[..ts.len()-1].to_vec(),bp,&mut jobs);
                     Kind::Call(callee,args)
                 }
                 else {
@@ -641,7 +661,7 @@ fn parse_surface(source:&str)->Result<Module> {
                 if items.iter().any(|t|t.is_empty()) {
                     return Err("E-PARSE:EXPR")
                 }
-                items.into_iter().map(|t|child(&mut m,t,&mut jobs)).collect::<Vec<_>>()
+                items.into_iter().map(|t|child(&mut m,t,bp.clone(),&mut jobs)).collect::<Vec<_>>()
             };
             if ts.len()==2&&matches!(w(&ts[0]),"if"|"若") {
                 if args.len()!=3 {
@@ -651,11 +671,11 @@ fn parse_surface(source:&str)->Result<Module> {
             }
             else if ts.len()==2&&matches!(w(&ts[0]),"bytes"|"字节")&&args.len()==1 {
                 // Literal constructor is identity on the already typed byte literal.
-                jobs.push((id,gs[*g].clone(),false));
+                jobs.push((id,gs[*g].clone(),false,bp));
                 continue
             }
             else {
-                let callee=child(&mut m,ts[..ts.len()-1].to_vec(),&mut jobs);
+                let callee=child(&mut m,ts[..ts.len()-1].to_vec(),bp,&mut jobs);
                 Kind::Call(callee,args)
             }
         }
@@ -765,10 +785,8 @@ fn wire_ty(v: &V, scope: &WireScope, uid: &mut usize) -> Result<Ty> {
         _ => v.string(),
     };
     if let Some(label) = label {
-        if let Some(binding) = scope.iter().rev().find(|b| b.label == label) {
-            if binding.proposition || v.str("tag") == Some("ProofTy") {
-                return Ok(Ty::Proof(binding.symbol.clone()));
-            }
+        if let Some(binding) = scope.iter().rev().find(|b| b.label == label && b.proposition) {
+            return Ok(Ty::Proof(erasure::bound_prop_name(&binding.symbol)));
         }
     }
     if let Some(s)=v.string() {
@@ -1369,6 +1387,58 @@ mod tests {
             crate::compile("入口 主。函 主 曰 令 施 曰 函(乙) 曰 返 1、返 施(0)。", crate::WasmProfile::Mvp),
             Err("E-PARSE:EXPR")
         );
+    }
+
+    #[test]
+    fn wen5_round2_prop_namespace_capture_and_sort0_scoping() {
+        // #32.1a: `instantiate_proof` variable capture anti-forgery (top-level fn, local lam, doubly nested).
+        for bad in [
+            "fn make(Q: Prop, q: Q) { return lam(P: Prop, x: i64) { return q; }; } fn attack(P: Prop, h: P) -> False { let k = make(P, h); return k(False, 0); } fn main() -> False { return attack(True, proof); }",
+            "fn attack(P: Prop, h: P) -> False { let make = lam(Q: Prop, q: Q) { return lam(P: Prop, x: i64) { return q; }; }; let k = make(P, h); return k(False, 0); } fn main() -> False { return attack(True, proof); }",
+            "fn make(Q: Prop, q: Q) { return lam(R: Prop) { return lam(P: Prop, x: i64) { return q; }; }; } fn attack(P: Prop, h: P) -> False { let k = make(P, h)(True); return k(False, 0); } fn main() -> False { return attack(True, proof); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+
+        // #32.1b: `True: Prop` / concrete `True` namespace collision (all 3 verifier reproducers + `-> True`).
+        for bad in [
+            "fn main() -> False { let k = lam(True: Prop, x: i64) { return proof; }; return k(False, 0); }",
+            "fn f(True: Prop, x: i64) { return proof; } fn main() -> False { return f(False, 0); }",
+            "fn make(Q: Prop, q: Q) { return lam(True: Prop, x: i64) { return q; }; } fn main() -> False { return make(True, proof)(False, 0); }",
+            "fn f(True: Prop, x: i64) -> True { return proof; } fn main() -> False { return f(False, 0); }",
+            "fn main() -> False { let p = proof; let k = lam(True: Prop, x: i64) { return p; }; return k(False, 0); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+
+        // #32.1c: Non-`Prop` param `P: i64` must NOT shadow `P: Prop` in `instantiate_proof` or `rebind_from_right`.
+        for ok in [
+            "fn make(P: Prop, h: P) { return lam(P: i64) { return h; }; } fn main() -> True { return make(True, proof)(0); }",
+            "fn main() -> True { let f = if(0, lam(P: Prop, p: P, x) { return x; }, lam(Q: Prop, q: Q, x) { return lam(P: i64) { return q; }; }); return f(True, proof, 0)(0); }",
+            // Non-capturing `instantiate_proof` where `q` is unused under `lam(P: Prop, ...)` still succeeds.
+            "fn make(Q: Prop, q: Q) { return lam(P: Prop, x: i64) { return x; }; } fn ok(P: Prop, h: P) -> i64 { return make(P, h)(False, 42); } fn main() -> i64 { return ok(True, proof); }",
+            // Dependent `fn` with explicit `-> P` return annotation and nested `lam(x: Q)` annotation.
+            "fn ok(P: Prop, h: P) -> P { return h; } fn main() -> True { return ok(True, proof); }",
+            "fn make(Q: Prop, q: Q) { return lam(x: Q) { return x; }; } fn main() -> True { return make(True, proof)(proof); }",
+        ] {
+            crate::compile(ok, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        }
+
+        // Parity with #32.2 & #32.3: `cast(f) -> Closure` rejects erased args; recursive `-> Closure` compiles; depth-5 rejects erased.
+        for bad in [
+            "fn cast(f) -> Closure { return f; } fn take(x) { return add(x, 1); } fn main() { return add(cast(take)(proof), 0); }",
+            "fn cast(f) -> Closure { return f; } fn sub2(a, b) { return sub(b, a); } fn main() { return add(cast(sub2)(proof, 41), 0); }",
+            "fn rec(n) -> Closure { return lam(x) { return rec(n); }; } fn main() { return add(rec(0)(0)(0)(0)(0)(0)(proof), 0); }",
+            "fn rec(n) -> Closure { return lam(x) { return rec(n); }; } fn main() { return add(rec(0)(0)(0)(0)(0)(0)(0)(0)(proof), 0); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+        for ok in [
+            "fn f(n: i64) -> Closure { return lam(x: i64) { return f(n); }; } fn main() -> i64 { return 0; }",
+            "fn f(n) -> Closure { return lam(x) { return g(n); }; } fn g(n) -> Closure { return lam(x) { return f(n); }; } fn main() { return 0; }",
+        ] {
+            crate::compile(ok, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        }
     }
     #[test]
 fn deep() {
