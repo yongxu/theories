@@ -337,11 +337,11 @@ class Drawing(unittest.TestCase):
                                    'that the records class as formal-reuse (the graph does not verify the use in Lean)',
                                    "darker where an earlier chapter's results use a later one's",
                                    'T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, has none)', '16 are [derived]',
-                                   '12 are root forms', '6 are counting theorems, below the grammar', '83 stand at a [named distance]', 'each with its reason',
+                                   '19 are root forms', '6 are counting theorems, below the grammar', '76 stand at a [named distance]', 'each with its reason',
                                    '#the-spine-what-it-shows-and-does-not-show')),
                            ('zh', ('文法在中央，八章围绕它排成一圈', '核心模块', '记录归为 formal-reuse 的次数（图本身未核验 Lean 中的使用）',
                                    '章序在前的一章的结果使用章序在后的一章的结果时较深', 'T1 到 T8 位于其所属之处，按检验结局着色（T8 已论证，无检验）',
-                                   '位于文法以下', '各有其理由', '16 项[推导而得]', '12 项为根形式', '6 项为计数之定理', '83 项处于一个[指明的距离]',
+                                   '位于文法以下', '各有其理由', '16 项[推导而得]', '19 项为根形式', '6 项为计数之定理', '76 项处于一个[指明的距离]',
                                    '#the-spine-what-it-shows-and-does-not-show'))):
             key = spine.picture_key(s, lang)
             for phrase in kept:
@@ -350,7 +350,7 @@ class Drawing(unittest.TestCase):
                                        ('zh', '不是证明的次序', '它计的是模块，不是推导而得的结果')):
             self.assertIn(numbering, spine.WORDS[lang]['numbering'], lang)
             self.assertIn(spoke, spine.WORDS[lang]['spoke'], lang)
-        self.assertIn('28 of the 117', spine.how_to_read(s, 'en'))
+        self.assertIn('35 of the 117', spine.how_to_read(s, 'en'))
         self.assertIn('counting theorems, below the grammar (6)', spine.how_to_read(s, 'en'))
 
     def test_the_chinese_page(self):

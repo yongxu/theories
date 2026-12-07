@@ -11,6 +11,60 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 9
 
+<a id="module-128128c00856"></a>
+
+<details>
+<summary>GlobalTables.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean`
+
+Imports: `QuantumOperatorLayer.ContextJoin`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.GlobalTables.tableSupport_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L41) | 41 |
+| [LayerJoins.GlobalTables.exists_positive_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L46) | 46 |
+| [LayerJoins.GlobalTables.weight_le_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L50) | 50 |
+| [LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L59) | 59 |
+| [LayerJoins.GlobalTables.weight_zero_off_unit_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L80) | 80 |
+| [LayerJoins.GlobalTables.hasGlobalTable_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L91) | 91 |
+| [LayerJoins.GlobalTables.not_noGlobal_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L127) | 127 |
+| [LayerJoins.GlobalTables.second_ne_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L148) | 148 |
+| [LayerJoins.GlobalTables.sum_pair_coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L164) | 164 |
+| [LayerJoins.GlobalTables.pushforward_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L186) | 186 |
+| [LayerJoins.GlobalTables.triangle_fair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L193) | 193 |
+| [LayerJoins.GlobalTables.sharp_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L206) | 206 |
+| [LayerJoins.GlobalTables.triangle_agreement_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L228) | 228 |
+| [LayerJoins.GlobalTables.noisy_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L250) | 250 |
+| [LayerJoins.GlobalTables.rankings_weights_reproduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L298) | 298 |
+| [LayerJoins.GlobalTables.rankings_mixture_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L312) | 312 |
+| [LayerJoins.GlobalTables.rankings_two_thirds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L324) | 324 |
+| [LayerJoins.GlobalTables.rankings_nine_tenths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L334) | 334 |
+
+Definitions and types:
+
+- `abbrev` [LayerJoins.GlobalTables.Readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L14) (L14)
+- `def` [LayerJoins.GlobalTables.restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L17) (L17)
+- `def` [LayerJoins.GlobalTables.Sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L21) (L21)
+- `abbrev` [LayerJoins.GlobalTables.ContextTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L26) (L26)
+- `def` [LayerJoins.GlobalTables.tableSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L32) (L32)
+- `def` [LayerJoins.GlobalTables.HasGlobalTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L36) (L36)
+- `def` [LayerJoins.GlobalTables.Marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L69) (L69)
+- `def` [LayerJoins.GlobalTables.averagedTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L76) (L76)
+- `abbrev` [LayerJoins.GlobalTables.PairReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L146) (L146)
+- `def` [LayerJoins.GlobalTables.pairCoords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L151) (L151)
+- `def` [LayerJoins.GlobalTables.pairWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L171) (L171)
+- `def` [LayerJoins.GlobalTables.triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L175) (L175)
+- `def` [LayerJoins.GlobalTables.fairTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L182) (L182)
+- `def` [LayerJoins.GlobalTables.agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L223) (L223)
+- `inductive` [LayerJoins.GlobalTables.Order3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L270) (L270)
+- `def` [LayerJoins.GlobalTables.Reproduces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L275) (L275)
+- `def` [LayerJoins.GlobalTables.rankings_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L283) (L283)
+
+</details>
+
 <a id="module-828e9dcc575e"></a>
 
 <details>
@@ -4243,6 +4297,53 @@ Definitions and types:
 Imports: `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`, `ScopeOrderFormation.CrossTrackPullback`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-085d74a279bc"></a>
+
+<details>
+<summary>CrossTrackPullback.lean — 28 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.Weightings`, `Becoming.Boundaries`, `Becoming.EvaluativeIndependence`, `OpenConcern.Core`, `FrontierB.RevealedPreferenceCore`, `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ScopeOrderFormation.CrossTrackPullback.ScopeWideningPullback.sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L122) | 122 |
+| [ScopeOrderFormation.CrossTrackPullback.endogenous_widening_lifts_to_concern_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L259) | 259 |
+| [ScopeOrderFormation.CrossTrackPullback.amnesic_scope_contraction_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L320) | 320 |
+| [ScopeOrderFormation.CrossTrackPullback.coalition_reciprocal_coupling_expands_member_scopes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L407) | 407 |
+| [ScopeOrderFormation.CrossTrackPullback.three_member_coalition_plus_outsider_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L534) | 534 |
+| [ScopeOrderFormation.CrossTrackPullback.scope_order_formation_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L580) | 580 |
+
+Definitions and types:
+
+- `structure` [ScopeOrderFormation.CrossTrackPullback.EndoScopeObligation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L66) (L66)
+- `structure` [ScopeOrderFormation.CrossTrackPullback.ScopeWideningPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L80) (L80)
+- `def` [ScopeOrderFormation.CrossTrackPullback.ScopeWideningPullback.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L92) (L92)
+- `def` [ScopeOrderFormation.CrossTrackPullback.ScopeWideningPullback.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L102) (L102)
+- `def` [ScopeOrderFormation.CrossTrackPullback.ofConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L140) (L140)
+- `def` [ScopeOrderFormation.CrossTrackPullback.concernPullback_to_scopeWideningPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L150) (L150)
+- `structure` [ScopeOrderFormation.CrossTrackPullback.WideStageState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L166) (L166)
+- `def` [ScopeOrderFormation.CrossTrackPullback.wideEntityReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L173) (L173)
+- `def` [ScopeOrderFormation.CrossTrackPullback.narrowStageMinRes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L181) (L181)
+- `def` [ScopeOrderFormation.CrossTrackPullback.wideStageMinRes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L185) (L185)
+- `def` [ScopeOrderFormation.CrossTrackPullback.narrowConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L189) (L189)
+- `def` [ScopeOrderFormation.CrossTrackPullback.wideConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L218) (L218)
+- `def` [ScopeOrderFormation.CrossTrackPullback.wideInitState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L247) (L247)
+- `structure` [ScopeOrderFormation.CrossTrackPullback.CoalitionReciprocalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L368) (L368)
+- `abbrev` [ScopeOrderFormation.CrossTrackPullback.CoalitionMember](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L378) (L378)
+- `def` [ScopeOrderFormation.CrossTrackPullback.CoalitionSharedOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L383) (L383)
+- `inductive` [ScopeOrderFormation.CrossTrackPullback.CoalAgent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L460) (L460)
+- `def` [ScopeOrderFormation.CrossTrackPullback.coalAgents](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L466) (L466)
+- `def` [ScopeOrderFormation.CrossTrackPullback.isCoalMember](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L468) (L468)
+- `def` [ScopeOrderFormation.CrossTrackPullback.preCoalRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L475) (L475)
+- `def` [ScopeOrderFormation.CrossTrackPullback.coalRingRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L478) (L478)
+- `def` [ScopeOrderFormation.CrossTrackPullback.ringCoalitionSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation/CrossTrackPullback.lean#L481) (L481)
 
 </details>
 

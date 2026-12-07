@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from contextlib import nullcontext
 from datetime import datetime, timezone
+import argparse
 import hashlib
 import json
 import os
@@ -502,6 +503,13 @@ def shown(path: Path) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Verify SymbolicFlow package (supports --with-tampers).")
+    parser.add_argument(
+        "--with-tampers",
+        action="store_true",
+        help="Run test_symbolic_flow_tampers.py against the freshly compiled workspace.",
+    )
+    args, _ = parser.parse_known_args()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     out_receipt, out_runs = core.output_paths(RECEIPT, RETAINED)
     retained = out_runs / stamp
@@ -549,6 +557,7 @@ def main() -> None:
         "architecture_layer": "L1/L2-symbolic-flow",
         "package": "SymbolicFlow",
         "python_optimize": not __debug__,
+        "tampers_checked": False,
         "retained_run": shown(retained),
         "target_module": TARGET,
         "bridge_module": TARGET,
@@ -736,6 +745,26 @@ def main() -> None:
             finally:
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
+
+            if args.with_tampers:
+                tamper_env = {
+                    **os.environ,
+                    "BECOMING_OLEAN_ROOT": str(work),
+                    "BECOMING_SKIP_RECEIPT_TEST": "1",
+                }
+                tamper_proc = subprocess.run(
+                    [sys.executable, "-B", "-O", str(HERE / "test_symbolic_flow_tampers.py")],
+                    env=tamper_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=max(TIMEOUT, 600),
+                )
+                require(
+                    tamper_proc.returncode == 0,
+                    ("test_symbolic_flow_tampers.py failed", tamper_proc.stdout, tamper_proc.stderr),
+                )
+                receipt["tampers_checked"] = True
+                receipt["tamper_count"] = 6
 
         module_records = []
         env_summaries: dict[str, dict] = {}

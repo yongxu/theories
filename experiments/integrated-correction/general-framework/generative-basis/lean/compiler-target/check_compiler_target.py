@@ -1014,6 +1014,14 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                     "限 [用] l2 : Prop := l1\n",
                     "E-FW2-TAINT-DROP",
                 ),
+                (
+                    "TargetTheoremNeg",
+                    "#check @Daoli.Target.«同盲不可两全»\n"
+                    "example : ∀ (R : Nat → Nat → Prop) (P : Nat → Prop) (x : Nat), P x → ∀ y, R x y → P y := by\n"
+                    "  intro _ _ _ hx _ _\n"
+                    "  exact hx\n",
+                    "«同盲不可两全»",
+                ),
             ):
                 neg = tmp / f"Neg{bad_name}.lean"
                 neg.write_text(
@@ -1028,7 +1036,12 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                     capture_output=True,
                 )
                 combined_neg = proc.stdout + proc.stderr
-                if proc.returncode == 0 or expected_err not in combined_neg:
+                if (
+                    proc.returncode == 0
+                    or expected_err not in combined_neg
+                    or "unknown identifier" in combined_neg
+                    or "unknown constant" in combined_neg
+                ):
                     raise ValueError(
                         f"Neg{bad_name} failed to trigger {expected_err}: rc={proc.returncode}\n{combined_neg}"
                     )
@@ -1053,6 +1066,8 @@ def run_compiler_target_check(write_receipt: bool) -> int:
                 "utc": now_utc.strftime("%Y%m%dT%H%M%S.%fZ"),
                 "verified_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "status": "passed",
+                "tampers_checked": True,
+                "tamper_count": 4,
                 "scope": CT_RECEIPT_SCOPE,
                 "source_paths": source_paths,
                 "source_sha256": source_sha256,
@@ -1092,6 +1107,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify CompilerTarget / Periphery / Way / DaoliDSL")
     parser.add_argument("--check-only", action="store_true", help="Verify without overwriting receipt")
     parser.add_argument("--check-compiler-target", action="store_true", help="Audit the compiler target")
+    parser.add_argument("--with-tampers", action="store_true", help="Run negative tamper checks (always enabled on live check)")
     args = parser.parse_args(argv)
     return run_compiler_target_check(write_receipt=not (args.check_only or args.check_compiler_target))
 

@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261207T060103.917889Z",
+  "utc": "20261207T113757.927712Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "architecture_layer": "bridges-legacy",
-  "package": "BecomingLegacyBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261207T060103.917889Z",
+  "architecture_layer": "L1-L3-constructive",
+  "package": "BecomingConstructive",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261207T113757.927712Z",
   "bridge_module": "Becoming.FallibleInquiry",
   "compile_order": [
     "RelationalRenewal",
@@ -160,28 +160,27 @@
     "Becoming.FallibleInquiry": "84ea8ff9ff91703d1b5e3f9d7cb064dc93481b0a9b732c35b0ede02ddfdbf5b9"
   },
   "checker_sha256": {
-    "check_fallible_inquiry.py": "107c7dcc99903fd47346fcc97e4378f46dc5f057e5fa86aea84a89c8e587f66c",
-    "module_checker.py": "f11af36e61c93a95cc11ad2f230e9b19668e99dbb66feb5360c02e7713139081",
+    "check_fallible_inquiry.py": "0d35b447d3e3fecfb22930ae250f6a495afa69ef8251be86256bff32d834f9ff",
+    "module_checker.py": "a7d0c7e6744631189618dd073a045d6a49eb2dea46a58f627e50d38c879e660d",
     "check_becoming.py": "ec188e673b505f21c95de369b1180bf3d887fad08e6df4731741cdedf90fada2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
+  "runner_sha256": "d97a825cf71a51541b628f84a383f5b20cc32c9a85f91e4e81b90cb0d99c7ca1",
   "source_commit": {
-    "main": "4c2523bb1e95247d217e21045299dfd487f3879b",
+    "main": "d84a36ca27a0a37143b668e0e364ed91906a3c42",
     "copied": [
-      "Becoming.GrammarLaws.lean",
-      "check_becoming.py"
+      "check_fallible_inquiry.py",
+      "module_checker.py"
     ]
   },
   "scope": "P104 additionally composes TimedResponse deadline blindness with the existing finite discrimination bound. Under equal initial levels and prefix-local balance, common presence, past-registration response outside a time-indexed source and complete reading, commitment is at most paired error plus timely-route weight. A route decision is explicit for the weighted bound; total blindness gives exact equality without that decision. These added premises do not replace the historical structural or common-residual statements below. Native balanced courses with the same present formations and matching initial registered conditions outside responsive reach, governed outside the varying part by one supplied registration-dependent exchange law. A common reader factors through its complete past registration. Finite commitment is at most two error weights plus responsive-reach weight; quantitative reach uses an explicit decision. The blind case needs no decision and has exact equality. Native witnesses demonstrate a distinct reader receiving a signal and failure when a reachable signal is ignored. Actual target labels, paired weights, complete access and law correspondence are not checked; no full scientific foundation is proved. P94 tests balance by retaining the same native readout while omitting exchange, and composes the existing imbalance-as-relatum construction. The added residual either violates the unchanged response premise or belongs to the varying source. Common residual exchange, possibly nonzero, suffices for beyond-reach registration and answer equality; balance is its zero-residual special case. No least-condition theorem or new generalized quantitative bound is asserted. Full-core necessity is a revisable hypothesis, not a proof premise.",
+  "tampers_checked": true,
+  "tamper_count": 3,
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "Becoming.FallibleInquiry.log",
-      "Becoming.FallibleInquiryAxiomAudit.log",
-      "Becoming.FallibleInquirySignatures.log"
+      "version.log"
     ],
     "reused": {
       "RelationalRenewal.log": {
@@ -375,6 +374,18 @@
       "ScientificInquiryNecessity.log": {
         "utc": "20261204T152254.157583Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261204T152254.157583Z"
+      },
+      "Becoming.FallibleInquiry.log": {
+        "utc": "20261207T060103.917889Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261207T060103.917889Z"
+      },
+      "Becoming.FallibleInquiryAxiomAudit.log": {
+        "utc": "20261207T060103.917889Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261207T060103.917889Z"
+      },
+      "Becoming.FallibleInquirySignatures.log": {
+        "utc": "20261207T060103.917889Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261207T060103.917889Z"
       }
     },
     "keys": {
@@ -431,12 +442,9 @@
       "Becoming.FallibleInquirySignatures.log": "4f05eb44c2e325d1540b4a95c8a5ec83e9d0afda6c80952d442b70d650435d1e"
     },
     "seconds": {
-      "version.log": 0.052,
-      "Becoming.FallibleInquiry.log": 1.759,
-      "Becoming.FallibleInquiryAxiomAudit.log": 0.482,
-      "Becoming.FallibleInquirySignatures.log": 0.538
+      "version.log": 0.052
     },
-    "wall_seconds": 2.446
+    "wall_seconds": 0.212
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -926,7 +934,43 @@
       "warning/slowing-down-verification.json"
     ],
     "Becoming.GrammarLaws": [
-      "becoming/becoming-verification.json"
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json",
+      "description-complexity/kolmogorov-halting-verification.json",
+      "description-complexity/kolmogorov-pairing-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/expected-free-energy-reals-verification.json",
+      "free-energy/free-energy-reals-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "representation/perron-irreducible-verification.json",
+      "representation/perron-primitive-verification.json",
+      "representation/perron-verification.json",
+      "representation/representation-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "warning/fold-bifurcation-verification.json",
+      "warning/slowing-down-verification.json"
     ],
     "Becoming.Amounts": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2166,11 +2210,35 @@
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "tamper_suite": {
+    "tamper_count": 3,
+    "passed": 3,
+    "cases": [
+      {
+        "name": "reject_sorry_injection",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('Becoming.FallibleInquiry', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "answer_alike_beyond_response_requires_beyond",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "witness_false_signal_cannot_read_true",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      }
+    ]
+  },
   "source_unchanged_during_check": true,
   "modules": [
     {
       "module": "Becoming.FallibleInquiry",
-      "layer": "bridges-legacy",
+      "layer": "L1-L3-constructive",
       "theorems": 31,
       "declarations": [
         {
@@ -2436,7 +2504,6 @@
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.GrammarLaws.lean": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Imbalance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -2470,7 +2537,8 @@
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScientificInquiryNecessity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "ec188e673b505f21c95de369b1180bf3d887fad08e6df4731741cdedf90fada2",
+    "check_fallible_inquiry.py": "0d35b447d3e3fecfb22930ae250f6a495afa69ef8251be86256bff32d834f9ff",
+    "module_checker.py": "a7d0c7e6744631189618dd073a045d6a49eb2dea46a58f627e50d38c879e660d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

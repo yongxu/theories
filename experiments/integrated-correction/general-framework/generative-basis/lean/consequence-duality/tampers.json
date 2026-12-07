@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_dual_gluing",
+      "kind": "source_mutation",
+      "module": "DualGluing",
+      "source_rel": "DualGluing.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_noglobal_with_zero_witness_map",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import DualGluing\n#check @DualGluing.noGlobal_of_witness\n",
+      "body": "import DualGluing\nexample {K C G M : Type} [Fintype K] [Fintype C] [AddCommMonoid G] [AddCommMonoid M]\n    (part : K → C → G →+ M) (target : K → M) :\n    Becoming.NoGlobal (fun k (v : C → G) => ∑ c, part k c (v c) = target k) :=\n  DualGluing.noGlobal_of_witness part target (fun _ => (0 : M →+ M)) (fun _ _ => by simp) (by simp)\n"
+    }
+  ]
+}

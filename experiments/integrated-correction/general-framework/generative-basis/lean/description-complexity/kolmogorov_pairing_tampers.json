@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_kolmogorov_pairing",
+      "kind": "source_mutation",
+      "module": "KolmogorovPairing",
+      "source_rel": "KolmogorovPairing.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_chaitin_without_room_bound",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import KolmogorovPairing\n#check @KolmogorovPairing.chaitin_K_word''\n",
+      "body": "import KolmogorovPairing\nexample {U s n : ℕ} (hU : Becoming.DescriptionPairing.Universal KolmogorovCodes.codeRun U Becoming.DescriptionPairing.word'')\n    (sound : ∀ t x, Becoming.DescriptionComplexity.Computes KolmogorovCodes.codeRun s t x → t < Becoming.DescriptionComplexity.K hU x)\n    (x : ℕ) : ¬ Becoming.DescriptionComplexity.Computes KolmogorovCodes.codeRun s n x :=\n  KolmogorovPairing.chaitin_K_word'' hU sound (by decide) x\n"
+    }
+  ]
+}

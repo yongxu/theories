@@ -177,7 +177,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/check_alignment_reals.py",
       "role": "integration",
-      "sha256": "f500e8c2808b7739124bda1777351f4d27cd0b87793ac5d36e81f64034bb4c04"
+      "sha256": "30cdd79ef9bf4b990ff73082ad2c3eaf3ca57217798531c9c8b13efb09dfe4f8"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md",

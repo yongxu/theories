@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 2034" width="960" height="2034" role="img" aria-labelledby="spine-title spine-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="spine-title">The eight chapters and their recorded uses of one another</title>
-<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 93, The map 158, Knowing and testing 214, Life and evolution 76, Collectives and selection 100, The classical texts 16, Significance and alignment 123, Method and the formal core 29); 916 formal-reuse uses between chapters, 26 pairs with at least 10 drawn, 392 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 29 of 94, The map 33 of 141, Knowing and testing 23 of 147, Life and evolution 18 of 52, Collectives and selection 4 of 56, The classical texts 4 of 12, Significance and alignment 22 of 81, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (16 derived, 12 under a stated hypothesis, 6 counting, 83 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 47 rows, 45 reach; Balance 58 rows, 13 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 5 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
+<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 93, The map 158, Knowing and testing 214, Life and evolution 76, Collectives and selection 100, The classical texts 16, Significance and alignment 123, Method and the formal core 29); 916 formal-reuse uses between chapters, 26 pairs with at least 10 drawn, 392 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 31 of 96, The map 33 of 141, Knowing and testing 23 of 147, Life and evolution 18 of 52, Collectives and selection 4 of 56, The classical texts 4 of 12, Significance and alignment 22 of 81, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (16 derived, 19 under a stated hypothesis, 6 counting, 76 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 47 rows, 45 reach; Balance 58 rows, 13 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 5 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -21,15 +21,15 @@
 <rect x="32" y="198" width="10" height="10" fill="#1c1917" stroke="#57534e" stroke-width="0.5"/>
 <text x="46" y="208" font-size="15" text-anchor="start" fill="#1c1917">16 derived, each a case of grammar theorems</text>
 <rect x="396.2" y="198" width="10" height="10" fill="#57534e" stroke="#57534e" stroke-width="0.5"/>
-<text x="410.2" y="208" font-size="15" text-anchor="start" fill="#1c1917">12 under a stated hypothesis</text>
+<text x="410.2" y="208" font-size="15" text-anchor="start" fill="#1c1917">19 under a stated hypothesis</text>
 <rect x="32" y="218" width="10" height="10" fill="#a8a29e" stroke="#57534e" stroke-width="0.5"/>
 <text x="46" y="228" font-size="15" text-anchor="start" fill="#1c1917">6 counting, below the grammar</text>
 <rect x="288.8" y="218" width="10" height="10" fill="#e7e5e4" stroke="#57534e" stroke-width="0.5"/>
-<text x="302.8" y="228" font-size="15" text-anchor="start" fill="#1c1917">83 at a named distance, each with its reason</text>
+<text x="302.8" y="228" font-size="15" text-anchor="start" fill="#1c1917">76 at a named distance, each with its reason</text>
 <rect x="32" y="242" width="122.5" height="12" fill="#1c1917" stroke="#57534e" stroke-width="0.5"><title>16</title></rect>
-<rect x="154.5" y="242" width="91.9" height="12" fill="#57534e" stroke="#57534e" stroke-width="0.5"><title>12</title></rect>
-<rect x="246.4" y="242" width="45.9" height="12" fill="#a8a29e" stroke="#57534e" stroke-width="0.5"><title>6</title></rect>
-<rect x="292.4" y="242" width="635.6" height="12" fill="#e7e5e4" stroke="#57534e" stroke-width="0.5"><title>83</title></rect>
+<rect x="154.5" y="242" width="145.5" height="12" fill="#57534e" stroke="#57534e" stroke-width="0.5"><title>19</title></rect>
+<rect x="300" y="242" width="45.9" height="12" fill="#a8a29e" stroke="#57534e" stroke-width="0.5"><title>6</title></rect>
+<rect x="346" y="242" width="582" height="12" fill="#e7e5e4" stroke="#57534e" stroke-width="0.5"><title>76</title></rect>
 <rect x="20" y="277" width="920" height="188" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
 <text x="32" y="298" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">The five shared laws (08 §7): central rows on each; hatched, those whose compiled type or value</text>
 <text x="32" y="318" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">reaches the grammar</text>
@@ -56,7 +56,7 @@
 <text x="748.8" y="376" font-size="13" text-anchor="start" fill="#1c1917">8 rows, 1 reach</text>
 <text x="32" y="413" font-size="13" text-anchor="start" fill="#57534e">Rows, not declarations: 102 of the 126 central rows (nine declarations stand in two) rest on at least one law,</text>
 <text x="32" y="429" font-size="13" text-anchor="start" fill="#57534e">some on several. Reaching the grammar is not being derived: only the 16 derived above are read as cases of</text>
-<text x="32" y="445" font-size="13" text-anchor="start" fill="#57534e">grammar theorems, and 12 as a root form at one step, under a stated hypothesis. A bar of few rows is widened to</text>
+<text x="32" y="445" font-size="13" text-anchor="start" fill="#57534e">grammar theorems, and 19 as a root form at one step, under a stated hypothesis. A bar of few rows is widened to</text>
 <text x="32" y="461" font-size="13" text-anchor="start" fill="#57534e">be seen; the words give the counts.</text>
 <line x1="480" y1="661.7" x2="480" y2="837.9" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.9" stroke-linecap="round"/>
 <line x1="634.6" y1="743.3" x2="522.4" y2="855.4" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
@@ -108,7 +108,7 @@
 <text x="480" y="609.8" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
 <text x="480" y="497" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Root</text>
 <text x="480" y="514" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">93 results · 145 within</text>
-<text x="480" y="531" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29 of 94 modules on the grammar</text>
+<text x="480" y="531" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">31 of 96 modules on the grammar</text>
 <circle cx="689.3" cy="688.6" r="75.4" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="689.3" y="696.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
 <text x="651.6" y="566.1" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Map</text>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the blanket in a linear steady state.
+"""Check the periphery module on the blanket in a linear steady state (supports --with-tampers).
 
 `LinearBlankets` imports the core's `Becoming.Blanket` and Mathlib's matrices, linear maps and
 real numbers, so it is compiled with Lean 4.30.0-rc2 against the installed Mathlib
@@ -47,6 +47,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'linear_blankets_tampers.json',
     )
 
 

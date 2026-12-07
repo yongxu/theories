@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_perron",
+      "kind": "source_mutation",
+      "module": "Representation.Perron",
+      "source_rel": "Representation/Perron.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_wrong_step_one_eval",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import Representation.Perron\n#check @Becoming.Representation.Perron.step_one\n",
+      "body": "import Representation.Perron\nexample : (Becoming.Representation.Perron.step (1 : Matrix (Fin 2) (Fin 2) ℝ) (fun _ => (1 : ℝ))) 0 = 2 := by\n  rw [Becoming.Representation.Perron.step_one, ContinuousLinearMap.one_apply]\n  norm_num\n"
+    }
+  ]
+}

@@ -180,12 +180,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/check_transition_escape.py",
       "role": "integration",
-      "sha256": "aaf6c136ed0aef50a1c321c53c40a29baf159062661eeb36a2635ab181efe67c"
+      "sha256": "7ed0f0ee1f53381bc1b4eb1e85c6ad2ba61fa02e6b467db59b4984038936207c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/test_transition_escape_tampers.py",
       "role": "provenance",
-      "sha256": "32ee96098f084758c8cda28cecbfc555b1f971f421d7d3158df7b096302c26bb"
+      "sha256": "eae32635e44a223cce5315e00597fcb0ed620f10475ff4c7eb9c7c3c86ea0768"
     },
     {
       "path": "experiments/seedbed-escape-lab/RESULTS.md",

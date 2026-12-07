@@ -278,6 +278,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "ProjectionAudit",
             "MovingFeatureCone",
             "FrontierB",
+            "AttentionCommonsFraming",
         ],
         "razor": {
             "native_predicament_en": "When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?",
@@ -425,6 +426,9 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "Tier1UnifiedSpine",
             "CausalMetricEquivalence",
             "GravityAttractionBridge",
+            "CausalContinuumPreGeometry",
+            "LorentzianContinuumEmergence",
+            "TypeIIIQNEC",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",
@@ -671,6 +675,18 @@ def build_snapshot() -> dict[str, Any]:
     top_names = {m.split(".")[0]: m for m in mod_names if "." not in m}
 
     mod_files = resolve_pkg_lean_files(entries)
+    root_candidates: dict[str, set[str]] = defaultdict(set)
+    for entry in entries:
+        mod = entry["module"]
+        pkg_top = Path(entry["source"]).parts[0]
+        for fpath in mod_files[mod]:
+            frel = fpath.relative_to(LEAN_ROOT)
+            root_candidates[fpath.stem].add(mod)
+            if not frel.as_posix().startswith("becoming/") and frel.is_relative_to(pkg_top):
+                dotted = ".".join(frel.relative_to(pkg_top).with_suffix("").parts)
+                root_candidates[dotted].add(mod)
+                root_candidates[dotted.split(".")[0]].add(mod)
+    file_roots = {k: next(iter(v)) for k, v in root_candidates.items() if len(v) == 1}
     direct_imports: dict[str, set[str]] = {}
     periphery_deps: dict[str, set[str]] = {m: set() for m in mod_names}
     fan_in_counts: Counter[str] = Counter()
@@ -701,7 +717,7 @@ def build_snapshot() -> dict[str, Any]:
                 periphery_deps[mod].add(imp)
             else:
                 imp_top = imp.split(".")[0]
-                target = top_names.get(imp_top)
+                target = top_names.get(imp_top) or file_roots.get(imp) or file_roots.get(imp_top)
                 if target and target != mod:
                     periphery_deps[mod].add(target)
 

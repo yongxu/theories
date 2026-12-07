@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the regime over the non-negative reals.
+"""Check the periphery module on the regime over the non-negative reals (supports --with-tampers).
 
 `RegimeReals` imports the core's `Becoming.RegimeMargin` and Mathlib's reals and limits, so it is
 compiled with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='L2-continuous',
         package='BecomingMath',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

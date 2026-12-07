@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the unit square: Poincare-Miranda and a fixed point for every continuous self-map, through the core's grid law.
+"""Check the periphery module on the unit square: Poincare-Miranda and a fixed point for every continuous self-map, through the core's grid law (supports --with-tampers).
 
 `PlaneFixedPoint` imports the core's `Becoming.GridFixedPoint` and Mathlib's topology of the unit interval, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on expected free energy over the reals.
+"""Check the periphery module on expected free energy over the reals (supports --with-tampers).
 
 `ExpectedFreeEnergyReals` imports the periphery module `FreeEnergyReals`, and through it the
 core's `Becoming.ConditionalWeights` and `Becoming.FreeEnergyCounting` and Mathlib's real
@@ -49,6 +49,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'expected_free_energy_reals_tampers.json',
     )
 
 

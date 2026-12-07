@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_observational_fidelity",
+      "kind": "source_mutation",
+      "module": "ObservationalChannels.ObservationalFidelity",
+      "source_rel": "ObservationalChannels/ObservationalFidelity.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_nonempty_root_barrel",
+      "kind": "source_mutation",
+      "module": "ObservationalChannels",
+      "source_rel": "ObservationalChannels.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef _tamper_extra : Nat := 0\n"
+      },
+      "expect_error": "expected import-only"
+    },
+    {
+      "name": "reject_reversed_tv_dpi",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import ObservationalChannels\n#check @ObservationalFidelity.tvDist_pushforward_le\n",
+      "body": "import ObservationalChannels\nopen ObservationalFidelity in\nexample {Y Z : Type*} [Fintype Y] [Fintype Z] (g : Y → Z) (μ ν : FinDist Y) :\n    tvDist μ ν ≤ tvDist (pushforward g μ) (pushforward g ν) :=\n  tvDist_pushforward_le g μ ν\n"
+    }
+  ]
+}
