@@ -290,7 +290,8 @@
         "CausalMetricEquivalence",
         "CausalContinuumPreGeometry",
         "FallibleInquiry",
-        "RenewalBridge"
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -381,7 +382,8 @@
         "CausalMetricEquivalence",
         "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
-        "RenewalBridge"
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "compat_alias_modules": []
     }
