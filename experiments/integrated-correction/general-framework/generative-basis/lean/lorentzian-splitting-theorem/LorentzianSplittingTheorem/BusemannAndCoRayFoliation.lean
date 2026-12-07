@@ -270,8 +270,8 @@ theorem zero_gap_glues_complete_timelike_line {X : Type*} {S : LorentzianCausalS
     CompleteTimelikeLine S (gluedCoRay σMinus σPlus) ∧
       ∀ u : ℝ, bPlus S γ (gluedCoRay σMinus σPlus u) = bPlus S γ x₀ + u ∧
                bMinus S γ (gluedCoRay σMinus σPlus u) = bPlus S γ x₀ + u := by
-  let σ := gluedCoRay σMinus σPlus
-  have hPrec : ∀ s t : ℝ, s ≤ t → S.prec (σ s) (σ t) := by
+  have hPrec : ∀ s t : ℝ, s ≤ t →
+      S.prec (gluedCoRay σMinus σPlus s) (gluedCoRay σMinus σPlus t) := by
     intro s t hst
     by_cases hs : s ≤ 0
     · by_cases ht : t ≤ 0
@@ -288,7 +288,8 @@ theorem zero_gap_glues_complete_timelike_line {X : Type*} {S : LorentzianCausalS
       have h0t : 0 ≤ t := h0s.trans hst
       rw [gluedCoRay_nonneg hPair h0s, gluedCoRay_nonneg hPair h0t]
       exact hPair.future_prec s t h0s hst
-  have hUnit : ∀ {s t : ℝ}, s ≤ t → S.tau (σ s) (σ t) = t - s := by
+  have hUnit : ∀ {s t : ℝ}, s ≤ t →
+      S.tau (gluedCoRay σMinus σPlus s) (gluedCoRay σMinus σPlus t) = t - s := by
     intro s t hst
     by_cases hs : s ≤ 0
     · by_cases ht : t ≤ 0
@@ -319,7 +320,7 @@ theorem zero_gap_glues_complete_timelike_line {X : Type*} {S : LorentzianCausalS
       have h0t : 0 ≤ t := h0s.trans hst
       rw [gluedCoRay_nonneg hPair h0s, gluedCoRay_nonneg hPair h0t]
       exact hPair.future_unit s t h0s hst
-  have hLine : CompleteTimelikeLine S σ := {
+  have hLine : CompleteTimelikeLine S (gluedCoRay σMinus σPlus) := {
     prec_iff_le := fun s t => ⟨hPair.no_backward_prec s t, hPrec s t⟩
     unit_speed := fun hst => hUnit hst
   }

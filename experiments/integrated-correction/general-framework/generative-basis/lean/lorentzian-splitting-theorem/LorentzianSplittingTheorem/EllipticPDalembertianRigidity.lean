@@ -30,7 +30,7 @@ Formalizes the 2024 ellipticity breakthrough (Braun–McCann / Beran et al.) and
 
 namespace LorentzianSplittingTheorem
 
-open Filter Topology Real
+open Filter Topology Real Classical
 open scoped BigOperators
 
 noncomputable section
@@ -66,13 +66,13 @@ theorem p_hamiltonian_first_deriv {p t x v_t v_x s : ℝ} (hp : p ≠ 0)
       ring
     simpa only [Q, hEq] using hSub
   have hPow : HasDerivAt (fun u => Q u ^ (p / 2))
-      ((p / 2) * Q s ^ (p / 2 - 1) * (2 * (qt s * v_t - qx s * v_x))) s :=
-    (Real.hasDerivAt_rpow_const (Or.inl hCone.ne')).comp s hQ
+      ((p / 2) * Q s ^ (p / 2 - 1) * (2 * (qt s * v_t - qx s * v_x))) s := by
+    change HasDerivAt ((fun y : ℝ => y ^ (p / 2)) ∘ Q) _ s
+    exact (Real.hasDerivAt_rpow_const (Or.inl hCone.ne')).comp s hQ
   have hScaled := hPow.const_mul (-(1 / p))
   have hVal : -(1 / p) * ((p / 2) * Q s ^ (p / 2 - 1) * (2 * (qt s * v_t - qx s * v_x))) =
       -(Q s ^ (p / 2 - 1) * (qt s * v_t - qx s * v_x)) := by
     field_simp [hp]
-    ring
   simpa only [lorentzPHamiltonian, Q, qt, qx, hVal] using hScaled
 
 /-- **Exact Second Directional Derivative (`p_hamiltonian_second_deriv`):**
@@ -111,8 +111,10 @@ theorem p_hamiltonian_second_deriv {p t x v_t v_x : ℝ} (hp : p ≠ 0)
     simpa only [Q, hEq] using hSub
   have hPow1 : HasDerivAt (fun u => Q u ^ (p / 2 - 1))
       ((p / 2 - 1) * (t ^ 2 - x ^ 2) ^ ((p / 2 - 1) - 1) * (2 * (t * v_t - x * v_x))) 0 := by
-    have h := (Real.hasDerivAt_rpow_const (Or.inl hCone.ne')).comp 0 hQ0
-    simpa [Q, qt, qx] using h
+    have h0Eq : Q 0 = t ^ 2 - x ^ 2 := by simp [Q, qt, qx]
+    change HasDerivAt ((fun y : ℝ => y ^ (p / 2 - 1)) ∘ Q) _ 0
+    rw [← h0Eq]
+    exact (Real.hasDerivAt_rpow_const (Or.inl (by rw [h0Eq]; exact hCone.ne'))).comp 0 hQ0
   have hLin0 : HasDerivAt (fun u => qt u * v_t - qx u * v_x) (v_t ^ 2 - v_x ^ 2) 0 := by
     have h1 := hqt0.mul_const v_t
     have h2 := hqx0.mul_const v_x
@@ -148,7 +150,7 @@ strictly positive (`> 0`). -/
 theorem lorentzian_p_hamiltonian_strictly_convex {p t x v_t v_x : ℝ}
     (hp0 : 0 < p) (hp1 : p < 1) (hCone : 0 < t ^ 2 - x ^ 2) (hv : (v_t, v_x) ≠ (0, 0)) :
     0 < deriv (deriv (fun s => lorentzPHamiltonian p (t + s * v_t) (x + s * v_x))) 0 := by
-  have hDeriv := p_hamiltonian_second_deriv hp0.ne' hCone
+  have hDeriv := p_hamiltonian_second_deriv (v_t := v_t) (v_x := v_x) hp0.ne' hCone
   rw [hDeriv.deriv]
   have hPowPos : 0 < (t ^ 2 - x ^ 2) ^ (p / 2 - 2) := Real.rpow_pos_of_pos hCone _
   have h1p : 0 < 1 - p := sub_pos.mpr hp1
@@ -308,7 +310,7 @@ theorem one_le_deSitter2DCoshKernel {p q : ℝ × ℝ} (hpq : deSitter2DPrec p q
     rw [Real.cosh_eq]
     have hu₁ : (0 : ℝ) < Real.exp p.1 := Real.exp_pos p.1
     have hu₂ : (0 : ℝ) < Real.exp q.1 := Real.exp_pos q.1
-    rw [Real.exp_neg, Real.exp_neg, Real.exp_sub, Real.exp_neg, Real.exp_sub, Real.exp_add]
+    rw [Real.exp_neg (q.1 - p.1), Real.exp_sub, Real.exp_neg p.1, Real.exp_neg q.1, Real.exp_add]
     field_simp [hu₁.ne', hu₂.ne']
     ring
   have hRhsNonneg : 0 ≤ (1 / 2 : ℝ) * Real.exp (p.1 + q.1) *
@@ -327,13 +329,12 @@ theorem deSitter2DCoshKernel_shift (t₁ x₁ t₂ x₂ t₀ x₀ : ℝ) :
       Real.exp (t₁ + t₂) * (x₂ - x₁) ^ 2 := by
     have hu : (0 : ℝ) < Real.exp t₀ := Real.exp_pos t₀
     have hSplit : Real.exp ((t₁ - t₀) + (t₂ - t₀)) = Real.exp (t₁ + t₂) * (Real.exp t₀)⁻¹ * (Real.exp t₀)⁻¹ := by
-      rw [show (t₁ - t₀) + (t₂ - t₀) = (t₁ + t₂) + (-t₀ + -t₀) by ring, Real.exp_add, Real.exp_add,
+      rw [show (t₁ - t₀) + (t₂ - t₀) = (t₁ + t₂) + (-t₀) + (-t₀) by ring, Real.exp_add, Real.exp_add,
         Real.exp_neg]
-      ring
     rw [hSplit]
     field_simp [hu.ne']
     ring
-  rw [hSub, hExp]
+  rw [hSub, mul_assoc, hExp, ← mul_assoc]
 
 theorem deSitter2DTau_reverse_triangle {p q r : ℝ × ℝ}
     (hpq : deSitter2DPrec p q) (hqr : deSitter2DPrec q r) :
@@ -456,7 +457,7 @@ theorem deSitter2DTau_reverse_triangle {p q r : ℝ × ℝ}
     rw [← Real.sqrt_mul (by nlinarith : 0 ≤ c₁ ^ 2 - 1)]
     rw [hc₃_eq]
     unfold mink3
-    rw [hc₁_eq, hc₂_eq]
+    rw [← hc₁_eq, ← hc₂_eq]
     linarith
   have hCoshLe : Real.cosh (Real.arcosh c₁ + Real.arcosh c₂) ≤ Real.cosh (Real.arcosh c₃) := by
     rw [Real.cosh_add, Real.cosh_arcosh hc₁_ge, Real.cosh_arcosh hc₂_ge,
@@ -474,7 +475,7 @@ def deSitter2DSpace : LorentzianCausalSpace (ℝ × ℝ) where
   prec_refl p := ⟨le_rfl, by simp⟩
   prec_trans hpq hqr := by
     refine ⟨hpq.1.trans hqr.1, ?_⟩
-    have h1 : _ ≤ _ + _ := abs_sub_le _ _ _
+    have h1 : |r.2 - p.2| ≤ |r.2 - q.2| + |q.2 - p.2| := abs_sub_le r.2 q.2 p.2
     linarith [hpq.2, hqr.2]
   tau := deSitter2DTau
   tau_nonneg p q := by
@@ -497,9 +498,9 @@ theorem deSitter2DLine_complete : CompleteTimelikeLine deSitter2DSpace deSitter2
   prec_iff_le s t := by
     change deSitter2DPrec (s, 0) (t, 0) ↔ s ≤ t
     unfold deSitter2DPrec
-    simp only [sub_self, abs_zero, sub_nonneg, Real.exp_le_exp, neg_le_neg_iff]
-    exact ⟨fun h => h.1, fun h => ⟨h, h⟩⟩
-  unit_speed hst := by
+    simp only [sub_self, abs_zero]
+    exact ⟨fun h => h.1, fun h => ⟨h, sub_nonneg.mpr (Real.exp_le_exp.mpr (neg_le_neg h))⟩⟩
+  unit_speed {s t} hst := by
     have hPrec : deSitter2DPrec (s, 0) (t, 0) := by
       refine ⟨hst, ?_⟩
       simp only [sub_self, abs_zero, sub_nonneg, Real.exp_le_exp, neg_le_neg_iff]
@@ -627,7 +628,7 @@ theorem desitter2d_negative_timelike_ricci_strict_gap {x₀ : ℝ}
     · exact fun hr => hPrecB hr
   have hExpNeg2 : Tendsto (fun t : ℝ => Real.exp (-2 * t)) atTop (𝓝 0) := by
     have hNeg : Tendsto (fun t : ℝ => -2 * t) atTop atBot :=
-      tendsto_const_nhds.neg_mul_atTop (by norm_num : (-2 : ℝ) < 0)
+      Tendsto.const_mul_atTop_of_neg (by norm_num : (-2 : ℝ) < 0) tendsto_id
     exact Real.tendsto_exp_atBot.comp hNeg
   have hRatioF : Tendsto (fun t : ℝ =>
       (deSitter2DCoshKernel 0 x₀ t 0 +
@@ -715,7 +716,7 @@ theorem desitter2d_negative_timelike_ricci_strict_gap {x₀ : ℝ}
         (1 / 2 : ℝ) + (1 / 2 : ℝ) * (1 - x₀ ^ 2) * Real.exp (-2 * r) := by
       intro r
       dsimp [cB, deSitter2DCoshKernel]
-      rw [sub_neg_eq_add, zero_add, sub_zero, Real.cosh_eq]
+      rw [sub_neg_eq_add, zero_add, add_zero, sub_zero, Real.cosh_eq]
       have hu : (0 : ℝ) < Real.exp r := Real.exp_pos r
       have hExp2 : Real.exp (-2 * r) = (Real.exp r)⁻¹ * (Real.exp r)⁻¹ := by
         rw [show (-2 * r : ℝ) = -r + -r by ring, Real.exp_add, Real.exp_neg]
@@ -740,8 +741,7 @@ theorem desitter2d_negative_timelike_ricci_strict_gap {x₀ : ℝ}
         Real.sqrt ((cB r / Real.exp r) ^ 2 - Real.exp (-2 * r)))
         atTop (𝓝 1) := by
       have h2 := hDivLim.add hSqrtLim
-      norm_num at h2
-      exact h2
+      simpa only [show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num] using h2
     refine hSumLim.congr' ?_
     filter_upwards [eventually_ge_atTop r₀] with r _
     have hu : 0 < Real.exp r := Real.exp_pos r
