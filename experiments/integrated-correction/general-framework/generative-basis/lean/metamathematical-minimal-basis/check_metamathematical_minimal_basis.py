@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `MetamathematicalMinimalBasis` (`Rows MMB1 & MMB2`: 5 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `MetamathematicalMinimalBasis` (`Rows MMB1, MMB2, I67 & MMB3`: 8 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -97,6 +97,20 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.FinitePrefixFirewall",
         f"{PACKAGE}.ConstructiveOracleCalibration",
     }),
+    f"{PACKAGE}.InfiniteSentenceRevision": frozenset({
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
+    f"{PACKAGE}.ExpressiveMinimalityAndFragment": frozenset({
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall",
+        f"{PACKAGE}.KernelMinimalIndependence",
+        f"{PACKAGE}.RelationalExpressibilityLimits",
+    }),
     PACKAGE: frozenset({
         "Init",
         "Becoming.Kernel.Modal",
@@ -108,6 +122,8 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         f"{PACKAGE}.DenseRestCalibration",
         f"{PACKAGE}.ConstructiveSeparationModels",
         f"{PACKAGE}.UnboundedSettlingAndFilters",
+        f"{PACKAGE}.InfiniteSentenceRevision",
+        f"{PACKAGE}.ExpressiveMinimalityAndFragment",
     }),
 }
 
@@ -161,26 +177,32 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) "
-    "across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2, I67 & MMB3` (`MetamathematicalMinimalBasis`) "
+    "across eight strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
     "`ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, "
-    "`ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel "
+    "`ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`, `InfiniteSentenceRevision`, "
+    "`ExpressiveMinimalityAndFragment`) plus root barrel "
     "(`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core "
     "modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
     "Establishes strict pairwise logical independence of the seven mother-basis pillars inside "
-    "`KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations "
+    "`KernelPillarModel`, fixed-benchmark expressive minimality and benchmark-relativity meta-boundary, "
+    "exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations "
     "for unbounded viability and finite-horizon decidability, constructive dense-halving refutation "
     "and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and "
     "topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, "
-    "list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter "
-    "tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite "
-    "anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` "
-    "and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. "
+    "list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`), arbitrary-`C` `FreeTailRule`/ultrafilter "
+    "tail laws, infinite-sentence Kleene revision (`omega_limit_is_least_fixed`, `infChain_never_settles_finitely`, "
+    "`exact_k_undecided_fixed_point`, `infLiarChain_every_fixed_leaves_infinitely_many_undecided`, `LPO`/`WLPO` calibration), "
+    "automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, "
+    "mutual interpretation between `CorpusRelFrag` and `TypedFinVal` across all finite scales with the Cantor "
+    "no-internal-unbounded-power obstruction, united in `MetamathematicalFormalClosureWitness` "
+    "and `MetamathematicalBasisMasterWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. "
     "Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models "
     "and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal "
-    "viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable "
-    "`LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` "
-    "rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure "
+    "viability or global infinite-sentence stabilization (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable "
+    "`LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, minimality is relative to a declared resource benchmark "
+    "rather than benchmark-free, full higher-order Lean dependent type theory / internal powerset lies outside first-order "
+    "relational carriers, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure "
     "dynamical laws never entail normative selections (`独 ⊭`)."
 )
 
@@ -325,6 +347,44 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": f"{PACKAGE}.InfiniteSentenceRevision",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.InfiniteSentenceRevision.eval3_omega_continuous",
+            f"{PACKAGE}.InfiniteSentenceRevision.omega_limit_is_fixed",
+            f"{PACKAGE}.InfiniteSentenceRevision.omega_limit_is_least_fixed",
+            f"{PACKAGE}.InfiniteSentenceRevision.infChain_never_settles_finitely",
+            f"{PACKAGE}.InfiniteSentenceRevision.infChain_omega_limit_least_fixed",
+            f"{PACKAGE}.InfiniteSentenceRevision.exact_k_undecided_fixed_point",
+            f"{PACKAGE}.InfiniteSentenceRevision.infLiarChain_every_fixed_leaves_infinitely_many_undecided",
+            f"{PACKAGE}.InfiniteSentenceRevision.infinite_revision_decided_dichotomy_iff_lpo",
+            f"{PACKAGE}.InfiniteSentenceRevision.infinite_revision_undecided_dichotomy_iff_wlpo",
+            f"{PACKAGE}.InfiniteSentenceRevision.every_system_has_omega_limit_valuation_implies_lpo",
+            f"{PACKAGE}.InfiniteSentenceRevision.infinite_revision_finite_prefix_wall",
+            f"{PACKAGE}.InfiniteSentenceRevision.infinite_sentence_revision_synthesis",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.ExpressiveMinimalityAndFragment",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ExpressiveMinimalityAndFragment.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.relFormula_eval_substVars",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.anchorGraph_fBase_iff",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.anchorGraph_fPairFst_iff_exists",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.anchorGraph_fPairSnd_iff_exists",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.anchorGraph_fCompMem_iff_exists",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.translateToRel_exact",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.translateFromRel_exact",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.mutual_interpretation_corpus_fragment_and_typed_init",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.no_internal_unbounded_power",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.pairing_and_power_dichotomy",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.benchmark_exact_signature_characterization",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.fixed_seven_pillar_benchmark_minimality",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.no_benchmark_free_absolute_minimality",
+            f"{PACKAGE}.ExpressiveMinimalityAndFragment.expressive_minimality_and_fragment_synthesis",
+        }),
+    },
+    {
         "mod": PACKAGE,
         "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
         "expected": frozenset({
@@ -333,6 +393,7 @@ MODULE_SPECS = [
             f"{PACKAGE}.metamathematical_basis_evaluative_boundary",
             f"{PACKAGE}.metamathematical_basis_cross_layer_bridge",
             f"{PACKAGE}.logical_calibration_closure_synthesis",
+            f"{PACKAGE}.metamathematical_formal_closure_synthesis",
         }),
     },
 ]
@@ -894,7 +955,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "MMB1+MMB2",
+        "row": "MMB1+MMB2+I67+MMB3",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

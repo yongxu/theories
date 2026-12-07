@@ -7,20 +7,26 @@
     "Becoming.Kernel.Modal",
     "Init",
     "LivingLanguageDynamics.CoLexicalization",
+    "LivingLanguageDynamics.CoupledEngine",
     "LivingLanguageDynamics.DiachronicDrift",
-    "LivingLanguageDynamics.OpenAnalogyRu"
+    "LivingLanguageDynamics.DiscoveryLoop",
+    "LivingLanguageDynamics.FourInsightsGeneral",
+    "LivingLanguageDynamics.OpenAnalogyRu",
+    "LivingLanguageDynamics.PerspectiveShift",
+    "LivingLanguageDynamics.PhaseArrow",
+    "LivingLanguageDynamics.WisdomCandidates"
   ],
   "checker_files": {
-    "check_living_language_dynamics.py": "093fb7c957c3c4d0bf01ab9b4a46a0c94bb2fdf2500c79c0fbdf3d0cb1be060e",
+    "check_living_language_dynamics.py": "32c0de64eef0480751e39ddafb9129f0ac49bd93d77cce4c13d5fa71ed48067a",
     "test_living_language_dynamics_tampers.py": "a9bb33f7d4702c10d5156faf3f09689cc23aa3a0293d60d9706bdd3fb7e5836d"
   },
   "counts": {
-    "authored_decl": 105,
-    "def": 47,
-    "kernel_constant": 450,
-    "module": 4,
-    "theorem": 43,
-    "type": 15
+    "authored_decl": 261,
+    "def": 102,
+    "kernel_constant": 986,
+    "module": 10,
+    "theorem": 124,
+    "type": 35
   },
   "init_only": true,
   "mathlib": false,
@@ -34,10 +40,16 @@
       "header_imports": [
         "LivingLanguageDynamics.OpenAnalogyRu",
         "LivingLanguageDynamics.DiachronicDrift",
-        "LivingLanguageDynamics.CoLexicalization"
+        "LivingLanguageDynamics.CoLexicalization",
+        "LivingLanguageDynamics.DiscoveryLoop",
+        "LivingLanguageDynamics.PhaseArrow",
+        "LivingLanguageDynamics.CoupledEngine",
+        "LivingLanguageDynamics.FourInsightsGeneral",
+        "LivingLanguageDynamics.PerspectiveShift",
+        "LivingLanguageDynamics.WisdomCandidates"
       ],
       "kernel_constant_count": 0,
-      "sha256": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739",
+      "sha256": "33a158a0ac8a8d50c93917d5899416ef8ccbb1c6efe7ee6168a18096693095ee",
       "union_axioms": []
     },
     "LivingLanguageDynamics.CoLexicalization": {
@@ -194,6 +206,104 @@
       "sha256": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
       "union_axioms": []
     },
+    "LivingLanguageDynamics.CoupledEngine": {
+      "authored": {
+        "DiscoveryAndPhaseOperators.CoupledEngine.CoupledDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.CoupledRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.CoupledState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.CoupledSurfaceAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.NoHiddenPrecursorLoad": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.coupledDynamicsWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.coupledSurfaceOk": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.coupled_engine_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.coupled_finite_calm_never_certifies_safety": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.precursor_triggers_doubt_before_flip": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.proactiveStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.proactiveStep_adapted": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.proactive_invariant_adapted": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.proactive_probe_avoids_scar_and_survives": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.proactive_vs_reactive_scar_separation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.probe_delay_beyond_lead_forces_scar": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.reactiveStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.reactiveStep_adapted": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.reactive_invariant_scarred": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.CoupledEngine.reactive_surprise_refines_with_irreversible_scar": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 11,
+      "authored_type_count": 2,
+      "file": "living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiscoveryLoop",
+        "LivingLanguageDynamics.PhaseArrow"
+      ],
+      "kernel_constant_count": 60,
+      "sha256": "b2c4bfbc632e70344723d76243ad2e6f6b262f7552c6de46895aa51ccba34f80",
+      "union_axioms": []
+    },
     "LivingLanguageDynamics.DiachronicDrift": {
       "authored": {
         "LivingLanguageDynamics.DiachronicDrift.DriftContext": {
@@ -332,6 +442,292 @@
       ],
       "kernel_constant_count": 121,
       "sha256": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.DiscoveryLoop": {
+      "authored": {
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.DefeasibleRule": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.DiscoveryDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.DiscoveryRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.Doubtful": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeObs": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeState": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.ProbeWorldState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.SettledSafe": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.ThreeValuedReading": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.blindProbeStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.bounded_probe_resolves_doubt_within_headroom": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.concessive_override_consistent_and_separates": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.defeasibleRuleHolds": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.discoveryDynamicsWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_cycle_stabilizes_within_rank": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_dynamics_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_self_oracle_diagonal_obstruction": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.doubt_is_not_negation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.eqBool": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.eqBool_false_of_ne_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.finite_trials_never_certify_no_surprise": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbeStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbe_invariant_resolved": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.informativeProbe_step_resolved": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.iterStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.iterStep_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.monotonic_implication_breaks_under_exception": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.nat_add_sub_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.premature_closure_refutes_sound_cert": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.probeObs": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.probeObsAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.probeSafe": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.probe_headroom_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.refineDefeasibleBySurprise": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.surprise_triggers_rule_refinement": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.suspension_preserves_settled_safety": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.DiscoveryLoop.uninformative_probe_drains_without_resolving": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 13,
+      "authored_theorem_count": 18,
+      "authored_type_count": 6,
+      "file": "living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "LivingLanguageDynamics.OpenAnalogyRu"
+      ],
+      "kernel_constant_count": 164,
+      "sha256": "aabf25888456fe004507cfbd3de3d07a0fab2cf1ae755f8f73ea295d8401b753",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.FourInsightsGeneral": {
+      "authored": {
+        "OpenOperatorsFullPicture.FourInsightsGeneral.CoarseDoubt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.CoarsePrecursorSplit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.FourInsightsRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.HistoryTrajectory": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.OpenHorizonNotYet": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.SurfaceTrajAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.TrulyUnscarredTraj": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.closing_either_ru_or_wei_refutes_soundness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_collapse_at_or_above_lead": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_exact_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_safe_below_lead": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.double_open_ru_wei_preserves_soundness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.flattening_doubt_blinds_precursor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.fourInsightsWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_finite_prefix_undecided": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.future_accuracy_blind_to_scar_bifurcation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.iterStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.iterStep_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.ltBool_to_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.nat_lt_of_add_lt_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.nat_sub_lt_of_pos_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.precursor_implies_coarse_doubt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.residual_channel_restores_precursor_separation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.FourInsightsGeneral.scar_strictly_lowers_secondary_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 16,
+      "authored_type_count": 2,
+      "file": "living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu"
+      ],
+      "kernel_constant_count": 69,
+      "sha256": "5b10f873a8ab1885f18987f24b457690a4d28e55f147ded601d6189293f7b8c9",
       "union_axioms": []
     },
     "LivingLanguageDynamics.OpenAnalogyRu": {
@@ -510,10 +906,353 @@
       "kernel_constant_count": 205,
       "sha256": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86",
       "union_axioms": []
+    },
+    "LivingLanguageDynamics.PerspectiveShift": {
+      "authored": {
+        "OpenOperatorsFullPicture.PerspectiveShift.AllAgentsUnscarred": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.PerspectiveState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.SelfViewAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.asymmetric_scar_dumping_fails_role_swap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.dialogue_counterpart_exposes_self_blindspot": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.irrevocableCaptureStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.irrevocable_capture_drains_principal_and_scars_thirdParty": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.perspectiveWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.perspective_dynamics_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.perspective_finite_harmony_never_certifies_no_external_scar": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.revocableDelegationStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.revocableStep_ge_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.revocable_delegation_preserves_principal_horizon": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.revocable_invariant_ge_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.self_only_readout_blind_to_thirdParty_scar": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.PerspectiveShift.swapPerspectiveScars": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 9,
+      "authored_type_count": 2,
+      "file": "living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.FourInsightsGeneral"
+      ],
+      "kernel_constant_count": 56,
+      "sha256": "d446b7a41989ef27f6614e82d490a98e51123bfcdca2a8b6cdbff1da446abbc2",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.PhaseArrow": {
+      "authored": {
+        "DiscoveryAndPhaseOperators.PhaseArrow.MacroPhase": {
+          "axioms": [],
+          "kind": "inductive"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.NotYetAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.PhaseArrowDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.PhaseArrowRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.PrecursorAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.ScarAgree": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.ScarState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.TrulyUnscarred": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.WaitState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.abrupt_phase_flip_at_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.calm_prefix_never_certifies_no_phase_flip": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.gated_wait_succeeds_before_depletion": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.gradualLoad": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.gradual_accumulation_invariant_below_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.iter_waitDrain_eq_zero_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.late_readiness_breaches_wait_horizon": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.missing_precursor_or_insufficient_lead_collapses": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.notYet_antitone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.notYet_strictly_weaker_than_never": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.phaseArrowWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.phaseOf": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.phase_arrow_dynamics_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.precursorClampedLoad": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.precursorClamped_below_thresh": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.precursor_window_enables_intervention": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.scarSurface": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.scar_monotone_along_reach": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.surface_restoration_does_not_erase_trace": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.waitDrainOnly": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.waitStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.waitStep_invariant_ge_2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "DiscoveryAndPhaseOperators.PhaseArrow.waitStep_ready_ge_2": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 12,
+      "authored_theorem_count": 16,
+      "authored_type_count": 4,
+      "file": "living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.DiscoveryLoop"
+      ],
+      "kernel_constant_count": 103,
+      "sha256": "77b5d25b8bbd608e7089a354a8ddeb6a7f1848bfb5d7d8d0fb9fe82ba4549ec7",
+      "union_axioms": []
+    },
+    "LivingLanguageDynamics.WisdomCandidates": {
+      "authored": {
+        "OpenOperatorsFullPicture.WisdomCandidates.InModerateBand": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.LiCorridorState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.StressState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateDynamics": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.WisdomCandidateRecord": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.YongState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.extremeStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.extreme_step_overshoots_band_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.gangStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.gang_zero_yield_snaps_above_rigid_cap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.liStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.li_mutual_yield_preserves_corridor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.li_unilateral_overreach_collapses_corridor": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.li_yield_step_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.renStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.renStep_normal_gt_0": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.ren_elastic_window_absorbs_transient_overload": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.ren_overload_beyond_slack_collapses": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.wisdomCandidatesWithEval": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_dynamics_not_entails_normative": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_finite_calm_never_certifies_eternal_margin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.yongModerateStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "OpenOperatorsFullPicture.WisdomCandidates.yong_moderate_step_stays_in_band_forever": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 11,
+      "authored_type_count": 4,
+      "file": "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean",
+      "header_imports": [
+        "Init",
+        "Becoming.Kernel.Modal",
+        "LivingLanguageDynamics.OpenAnalogyRu",
+        "LivingLanguageDynamics.FourInsightsGeneral"
+      ],
+      "kernel_constant_count": 84,
+      "sha256": "61a007ed2992e8d174e6e6344adb030ccc1d134e50842887967914ec20bfcb47",
+      "union_axioms": []
     }
   },
   "package": "LivingLanguageDynamics",
-  "receipt_sha256": "35a26469f77df8f0f93495a95087089e21b85a5a0caeef0d352cf9d6cf3b26a4",
+  "receipt_sha256": "74883c5990d8bb410f2288306dadf48847c101587e646db23548fc5a768f9607",
   "required_headline_theorems": [
     "LivingLanguageDynamics.OpenAnalogyRu.verified_analogy_transfers_gfp",
     "LivingLanguageDynamics.OpenAnalogyRu.forced_k4_closure_breaks_transfer",
@@ -540,22 +1279,91 @@
     "LivingLanguageDynamics.CoLexicalization.anchored_overlay_splitBy_viable",
     "LivingLanguageDynamics.CoLexicalization.delayed_counterexample_breaches_horizon",
     "LivingLanguageDynamics.CoLexicalization.colex_finite_agreement_never_certifies_alignment",
-    "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity"
+    "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.doubt_is_not_negation",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.premature_closure_refutes_sound_cert",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.suspension_preserves_settled_safety",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.bounded_probe_resolves_doubt_within_headroom",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.probe_headroom_wall",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.uninformative_probe_drains_without_resolving",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.monotonic_implication_breaks_under_exception",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.concessive_override_consistent_and_separates",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.surprise_triggers_rule_refinement",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_cycle_stabilizes_within_rank",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_self_oracle_diagonal_obstruction",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.finite_trials_never_certify_no_surprise",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_dynamics_not_entails_normative",
+    "DiscoveryAndPhaseOperators.PhaseArrow.notYet_strictly_weaker_than_never",
+    "DiscoveryAndPhaseOperators.PhaseArrow.gated_wait_succeeds_before_depletion",
+    "DiscoveryAndPhaseOperators.PhaseArrow.late_readiness_breaches_wait_horizon",
+    "DiscoveryAndPhaseOperators.PhaseArrow.gradual_accumulation_invariant_below_threshold",
+    "DiscoveryAndPhaseOperators.PhaseArrow.abrupt_phase_flip_at_threshold",
+    "DiscoveryAndPhaseOperators.PhaseArrow.precursor_window_enables_intervention",
+    "DiscoveryAndPhaseOperators.PhaseArrow.missing_precursor_or_insufficient_lead_collapses",
+    "DiscoveryAndPhaseOperators.PhaseArrow.scar_monotone_along_reach",
+    "DiscoveryAndPhaseOperators.PhaseArrow.surface_restoration_does_not_erase_trace",
+    "DiscoveryAndPhaseOperators.PhaseArrow.calm_prefix_never_certifies_no_phase_flip",
+    "DiscoveryAndPhaseOperators.PhaseArrow.phase_arrow_dynamics_not_entails_normative",
+    "DiscoveryAndPhaseOperators.CoupledEngine.precursor_triggers_doubt_before_flip",
+    "DiscoveryAndPhaseOperators.CoupledEngine.proactive_probe_avoids_scar_and_survives",
+    "DiscoveryAndPhaseOperators.CoupledEngine.reactive_surprise_refines_with_irreversible_scar",
+    "DiscoveryAndPhaseOperators.CoupledEngine.proactive_vs_reactive_scar_separation",
+    "DiscoveryAndPhaseOperators.CoupledEngine.probe_delay_beyond_lead_forces_scar",
+    "DiscoveryAndPhaseOperators.CoupledEngine.coupled_finite_calm_never_certifies_safety",
+    "DiscoveryAndPhaseOperators.CoupledEngine.coupled_engine_not_entails_normative",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.precursor_implies_coarse_doubt",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.flattening_doubt_blinds_precursor",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.residual_channel_restores_precursor_separation",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.future_accuracy_blind_to_scar_bifurcation",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.scar_strictly_lowers_secondary_threshold",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_exact_threshold",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.closing_either_ru_or_wei_refutes_soundness",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.double_open_ru_wei_preserves_soundness",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_finite_prefix_undecided",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_not_entails_normative",
+    "OpenOperatorsFullPicture.PerspectiveShift.self_only_readout_blind_to_thirdParty_scar",
+    "OpenOperatorsFullPicture.PerspectiveShift.dialogue_counterpart_exposes_self_blindspot",
+    "OpenOperatorsFullPicture.PerspectiveShift.revocable_delegation_preserves_principal_horizon",
+    "OpenOperatorsFullPicture.PerspectiveShift.irrevocable_capture_drains_principal_and_scars_thirdParty",
+    "OpenOperatorsFullPicture.PerspectiveShift.asymmetric_scar_dumping_fails_role_swap",
+    "OpenOperatorsFullPicture.PerspectiveShift.perspective_finite_harmony_never_certifies_no_external_scar",
+    "OpenOperatorsFullPicture.PerspectiveShift.perspective_dynamics_not_entails_normative",
+    "OpenOperatorsFullPicture.WisdomCandidates.li_mutual_yield_preserves_corridor",
+    "OpenOperatorsFullPicture.WisdomCandidates.li_unilateral_overreach_collapses_corridor",
+    "OpenOperatorsFullPicture.WisdomCandidates.gang_zero_yield_snaps_above_rigid_cap",
+    "OpenOperatorsFullPicture.WisdomCandidates.ren_elastic_window_absorbs_transient_overload",
+    "OpenOperatorsFullPicture.WisdomCandidates.ren_overload_beyond_slack_collapses",
+    "OpenOperatorsFullPicture.WisdomCandidates.yong_moderate_step_stays_in_band_forever",
+    "OpenOperatorsFullPicture.WisdomCandidates.extreme_step_overshoots_band_wall",
+    "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_finite_calm_never_certifies_eternal_margin",
+    "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_dynamics_not_entails_normative"
   ],
   "row": "LD1",
   "schema_version": 3,
-  "scope": "LivingLanguageDynamics (Row LD1, 0-axiom Init-only L1 constructive package): formalizes diachronic living-language dynamics and the open provisional morphism \u5982 (unmapped_yet in daoli-glyph-dag.json) across three modules importing only Init and Becoming.Kernel.*: (1) OpenAnalogyRu: four faces of \u5982 (\u5982\u540c LaxAnalogy + VSimulation transfer via verified_analogy_transfers_gfp, forced-K4 closure refutation via forced_k4_closure_breaks_transfer and analogy_forced_k4_refutes_sound_cert, \u4f8b\u5982 WitnessAnchor counterexample refinement and analogy_refinement_stabilizes_within_rank, \u5982\u679c counterfactual_preserves_actual_isolation, \u5982\u4f55 pathQuery_compose and entity_naming_does_not_decide_pathQuery), single-layer diagonal impossibility (analogy_closure_diagonal_obstruction via Kernel.Diagonal.gap_unsaid), plus finite-prefix non-certification (finite_liru_never_certifies_total_analogy) and ParamIndep evaluative independence (ru_analogy_dynamics_not_entails_normative); (2) DiachronicDrift: time-varying SlotDisjointAt and LosslessAt (slotDisjointAt_iff_losslessAt via exactSummary_iff_fibers), compression advantage (chunking_strictly_lowers_ifaceDraw, compositional_over_reserve_vs_chunked_viable), semi-transparent mid-drift collision (t0_slotDisjoint_holds vs t1_drift_refutes_closed_cert), and irreversible SEVERED T2 drain vs ReversibleChunk premise-invalidation unfreezing (irreversible_chunk_drains_after_shift, reversible_chunk_survives_shift) bounded by unfreeze_overhead_wall; (3) CoLexicalization: two-layer lexicon and contravariant AnchorStep preservation (anchorStep_preserves_exactSummary), three-way diachronic separation (frozen_lexicon_suffocates_under_shift, unanchored_drift_breaks_alignment_and_drains, counterexample_split_is_arbiter_free, forced_splitBy_eliminates_collision_and_preserves_anchor, anchored_overlay_splitBy_viable), competing-clocks delay horizon (delayed_counterexample_breaches_horizon), plus finite-prefix non-certification (colex_finite_agreement_never_certifies_alignment) and ParamIndep evaluative independence (colex_dynamics_not_entails_normative_unity). Not proved and outside this package (Rule 2 limitations): empirical correspondence between discrete analogy/drift/co-lexicalization models and historical natural-language corpora or deployed LLM lexicons; eternal absence of hidden FiberSplit from finite agreement prefixes (NEVER_CERTIFIED_BY_FINITE_LOGS); or deriving normative values from dynamical viability.",
+  "scope": "LivingLanguageDynamics (Unified Rows LD1+LD2+LD3, 0-axiom Init-only L1 constructive package): formalizes diachronic living-language dynamics and open provisional morphism \u5982 (unmapped_yet in daoli-glyph-dag.json), Route A discovery loop (\u7591\u00b7\u8bd5\u00b7\u7adf\u00b7\u867d/\u5374), Route B phase-arrow kinematics (\u672a\u00b7\u5f85\u00b7\u6e10\u00b7\u987f\u00b7\u5146\u00b7\u8ff9), their coupled engine, parameter-general four insights, perspective-shift operators (\u6211/\u5df1\u00b7\u6c5d/\u4f60\u00b7\u4ed6/\u5f7c\u00b7\u4e3b/\u5ba2), and final wisdom candidates (\u793c\u00b7\u5fcd\u00b7\u521a\u00b7\u5eb8) across nine submodules importing only Init and Becoming.Kernel.*: (1) OpenAnalogyRu: four faces of \u5982 (\u5982\u540c LaxAnalogy + VSimulation transfer, forced-K4 refutation, \u4f8b\u5982 WitnessAnchor refinement, \u5982\u679c counterfactual isolation, \u5982\u4f55 pathQuery), diagonal impossibility (analogy_closure_diagonal_obstruction), single canonical ltBool* helper, plus \u9a8c \u22ad / \u72ec \u22ad; (2) DiachronicDrift: SlotDisjointAt/LosslessAt, chunking compression advantage, semi-transparent drift collision, and SEVERED T2 drain vs ReversibleChunk bounded by unfreeze_overhead_wall; (3) CoLexicalization: AnchorStep preservation, three-way diachronic separation, arbiter-free counterexample splitBy, delayed_counterexample_breaches_horizon, plus \u9a8c \u22ad / \u72ec \u22ad; (4) DiscoveryLoop: Doubtful fiber split vs negation (doubt_is_not_negation), premature closure refutation, bounded informative probing vs blind drain, DefeasibleRule override, surprise refinement and rank stabilization, self-oracle diagonal obstruction, plus \u9a8c \u22ad / \u72ec \u22ad; (5) PhaseArrow: NotYetAt temporal openness, gated wait horizon, gradual vs abrupt collapse, precursor intervention, monotonic scar hysteresis, plus \u9a8c \u22ad / \u72ec \u22ad; (6) CoupledEngine: precursor_triggers_doubt_before_flip, proactive scar-free vs reactive scarred adaptation, probe_delay_beyond_lead_forces_scar, plus \u9a8c \u22ad / \u72ec \u22ad; (7) FourInsightsGeneral: parameter-general \u5146\u2194\u7591 duality/anti-flattening, surface-equal/history-split fragility, competing_clocks_exact_threshold, double-open \u5982\u00d7\u672a pillar, plus \u9a8c \u22ad / \u72ec \u22ad; (8) PerspectiveShift: self-only blindness to third-party scars, dialogue counterpart witness, revocable delegation vs irrevocable capture, role-swap break, plus \u9a8c \u22ad / \u72ec \u22ad; (9) WisdomCandidates: mutual yield (\u793c), brittle rigidity (\u521a) vs elastic tolerance (\u5fcd) and overload rupture, moderate recurrent corridor (\u5eb8) vs extreme overshoot, plus \u9a8c \u22ad / \u72ec \u22ad. Not proved and outside this package (Rule 2 limitations): empirical correspondence between discrete analogy/drift/discovery/phase/perspective/stress models and historical corpora, biological resilience curves, neural grokking, or deployed LLM logs; eternal freedom from hidden FiberSplit, surprise, scars, or rupture from finite observation prefixes (NEVER_CERTIFIED_BY_FINITE_LOGS); or deriving normative duties from dynamical viability.",
   "source_paths": {
     "LivingLanguageDynamics": "living-language-dynamics/LivingLanguageDynamics.lean",
     "LivingLanguageDynamics.CoLexicalization": "living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
+    "LivingLanguageDynamics.CoupledEngine": "living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
     "LivingLanguageDynamics.DiachronicDrift": "living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean",
-    "LivingLanguageDynamics.OpenAnalogyRu": "living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean"
+    "LivingLanguageDynamics.DiscoveryLoop": "living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+    "LivingLanguageDynamics.FourInsightsGeneral": "living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+    "LivingLanguageDynamics.OpenAnalogyRu": "living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean",
+    "LivingLanguageDynamics.PerspectiveShift": "living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+    "LivingLanguageDynamics.PhaseArrow": "living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
+    "LivingLanguageDynamics.WisdomCandidates": "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean"
   },
   "source_sha256": {
-    "LivingLanguageDynamics": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739",
+    "LivingLanguageDynamics": "33a158a0ac8a8d50c93917d5899416ef8ccbb1c6efe7ee6168a18096693095ee",
     "LivingLanguageDynamics.CoLexicalization": "6a2524e64059d4478cedb39977454156eec9b0f436b42833839efcea0e631a21",
+    "LivingLanguageDynamics.CoupledEngine": "b2c4bfbc632e70344723d76243ad2e6f6b262f7552c6de46895aa51ccba34f80",
     "LivingLanguageDynamics.DiachronicDrift": "fca7656e351d8398a0316d3a38e62c4bae5405746895f30db31df0a9fcc1e609",
-    "LivingLanguageDynamics.OpenAnalogyRu": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86"
+    "LivingLanguageDynamics.DiscoveryLoop": "aabf25888456fe004507cfbd3de3d07a0fab2cf1ae755f8f73ea295d8401b753",
+    "LivingLanguageDynamics.FourInsightsGeneral": "5b10f873a8ab1885f18987f24b457690a4d28e55f147ded601d6189293f7b8c9",
+    "LivingLanguageDynamics.OpenAnalogyRu": "4affa3241c8d485edd216acb55adb61f8976d206c2176e9bfb5ff7026393db86",
+    "LivingLanguageDynamics.PerspectiveShift": "d446b7a41989ef27f6614e82d490a98e51123bfcdca2a8b6cdbff1da446abbc2",
+    "LivingLanguageDynamics.PhaseArrow": "77b5d25b8bbd608e7089a354a8ddeb6a7f1848bfb5d7d8d0fb9fe82ba4549ec7",
+    "LivingLanguageDynamics.WisdomCandidates": "61a007ed2992e8d174e6e6344adb030ccc1d134e50842887967914ec20bfcb47"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -577,11 +1385,17 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T212243.964574Z",
+  "utc": "20261207T204816.606289Z",
   "zero_axiom_modules": [
     "LivingLanguageDynamics.OpenAnalogyRu",
     "LivingLanguageDynamics.DiachronicDrift",
     "LivingLanguageDynamics.CoLexicalization",
+    "LivingLanguageDynamics.DiscoveryLoop",
+    "LivingLanguageDynamics.PhaseArrow",
+    "LivingLanguageDynamics.CoupledEngine",
+    "LivingLanguageDynamics.FourInsightsGeneral",
+    "LivingLanguageDynamics.PerspectiveShift",
+    "LivingLanguageDynamics.WisdomCandidates",
     "LivingLanguageDynamics"
   ]
 }
