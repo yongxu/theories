@@ -21,8 +21,8 @@ LEAN_DIR = PKG_DIR.parent
 RECEIPT_PATH = PKG_DIR / "world-model-language-verification.json"
 
 SCOPE = (
-    "WorldModelLanguage (Rows WM1-WM2-WM6-WM8, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
-    "formalizes the World <-> Neural <-> Language map across ten authored modules plus root barrel: "
+    "WorldModelLanguage (Rows WM1-WM2-WM6-WM8-WM9, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): "
+    "formalizes the World <-> Neural <-> Language map across twelve authored modules plus root barrel: "
     "(1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging "
     "vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, "
     "multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, "
@@ -62,7 +62,15 @@ SCOPE = (
     "signaling_dynamics_eval_indep); "
     "(10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, "
     "Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, "
-    "and Becoming.MultiScaleViability). "
+    "and Becoming.MultiScaleViability); "
+    "(11) WorldModelLanguage.GrokkingScaling (exact integer Welch bound, k-sparse capacity wall, "
+    "Z4 data-fraction norm flip, two-timescale crossing + dual regularization wall, signed/RMS "
+    "Chebyshev concentration O(1/sqrt(N)), coupled ratio crossing & precursor lead-lag, joint "
+    "(d, f) capacity-data phase cone, plus finite_grok_prefix_undecided and grok_phase_eval_indep); "
+    "(12) WorldModelLanguage.ParityOrderReduction (arbitrary-d/degree-k Walsh orthogonality, "
+    "3rd-order and iterated degree-k Stein slice contraction, 1/d and 1/d^(k-2) dilution walls, "
+    "CoT degree-2 order reduction & noise-robust mid-layer Stein-2 oversight, plus "
+    "finite_probe_prefix_undecided and parity_eval_indep). "
     "Not proved and outside this package (Rule 2 limitations): continuous measure spaces, "
     "infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories "
     "or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond "
@@ -81,6 +89,8 @@ MODULE_SPECS: list[tuple[str, pathlib.Path]] = [
     ("WorldModelLanguage.AttentionRoutingICL", PKG_DIR / "WorldModelLanguage" / "AttentionRoutingICL.lean"),
     ("WorldModelLanguage.IncentiveGroundedSignaling", PKG_DIR / "WorldModelLanguage" / "IncentiveGroundedSignaling.lean"),
     ("WorldModelLanguage.KernelFolding", PKG_DIR / "WorldModelLanguage" / "KernelFolding.lean"),
+    ("WorldModelLanguage.GrokkingScaling", PKG_DIR / "WorldModelLanguage" / "GrokkingScaling.lean"),
+    ("WorldModelLanguage.ParityOrderReduction", PKG_DIR / "WorldModelLanguage" / "ParityOrderReduction.lean"),
     ("WorldModelLanguage", PKG_DIR / "WorldModelLanguage.lean"),
 ]
 
@@ -106,6 +116,8 @@ ALLOWED_IMPORTS = {
     "WorldModelLanguage.AttentionRoutingICL",
     "WorldModelLanguage.IncentiveGroundedSignaling",
     "WorldModelLanguage.KernelFolding",
+    "WorldModelLanguage.GrokkingScaling",
+    "WorldModelLanguage.ParityOrderReduction",
 }
 
 MARKET_WORDS = (
@@ -459,6 +471,16 @@ def run_tamper_controls(lean_bin: pathlib.Path) -> dict[str, str]:
             "WorldModelLanguage.IncentiveGroundedSignaling",
             "\ntheorem wml_signaling_tamper_broken : 1 = 2 := rfl\n",
         ),
+        (
+            "tamper_grokking_scaling_broken_proof_rejected",
+            "WorldModelLanguage.GrokkingScaling",
+            "\ntheorem wml_grokking_tamper_broken : 1 = 2 := rfl\n",
+        ),
+        (
+            "tamper_parity_order_broken_proof_rejected",
+            "WorldModelLanguage.ParityOrderReduction",
+            "\ntheorem wml_parity_order_tamper_broken : 1 = 2 := rfl\n",
+        ),
     ]
 
     for test_key, target_mod, injection in tamper_cases:
@@ -532,7 +554,7 @@ def main() -> int:
         "counts": total_counts,
         "modules": mod_reports,
         "package": "WorldModelLanguage",
-        "row": "WM1-WM2-WM6-WM8",
+        "row": "WM1-WM2-WM6-WM8-WM9",
         "schema_version": 3,
         "scope": SCOPE,
         "source_paths": {

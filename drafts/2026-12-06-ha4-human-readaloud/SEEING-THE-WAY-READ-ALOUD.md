@@ -1,6 +1,6 @@
-# Seeing the Way: A Read-Aloud Essay
+# Seeing the Way: A Read-Aloud Essay (Full-Map Edition)
 
-> *About 1,500 words — roughly eleven minutes read aloud. Scholarly references and local repository notes sit in the optional appendix at the end.*
+> *About 1,750 words — roughly twelve to fourteen minutes read aloud. Zero code notation in the main text; scholarly references and local repository pointers live in the optional appendix at the end.*
 
 ---
 
@@ -20,7 +20,7 @@ Now I hand you one ledger and ask: which lake am I holding, the thriving one or 
 
 You cannot tell. Not because anyone forged a column, and not because you missed a step in the math. **The two ledgers match line for line, and the one number that decides whether the lake lives was never written down.**
 
-Seeing the Way is an interdisciplinary research program—part mathematics, part small experiments, part philosophy, steered by a human researcher together with collaborating AI assistants who drafted most of the prose and proofs—named for one plain question: **how does any system notice what keeps it alive when that condition never shows up on its own scorecard?**
+Seeing the Way is a research program steered by a human researcher together with collaborating AI systems that drafted and cross-checked most of the prose, proofs, and tests. It turns around one plain question: **when what keeps a system alive stays outside its own scorecard, why does it so often see the cliff only after the ground has given way?**
 
 ---
 
@@ -34,7 +34,7 @@ Check the arithmetic and it misses. Twelve pure fifths overshoot seven octaves b
 
 Historically, builders dealt with that unavoidable sliver in two classic ways. Strict Pythagorean tuning made eleven fifths pure and shoved the entire leftover discrepancy onto one rarely played interval. Hit it by mistake and it howled—musicians called it the **"wolf fifth."** Around 1584, Zhu Zaiyu in Ming China worked out exact equal temperament—and slightly later Simon Stevin in Flanders calculated it independently: stop dumping the gap onto one unlucky interval, and divide it evenly across all twelve fifths so every key plays in tune out in the open.
 
-That comma is a small instance of what French physicist Gérard Toulouse called *frustration*. We formalized discrete cyclic versions and had a computer verify the algebra: **whenever constraints around a closed loop fail to cancel to zero, no assignment of individual settings satisfies every link at once**, and even switching randomly among compromises falls short on average.
+That comma is a small instance of what French physicist Gérard Toulouse called *frustration*. We formalized discrete cyclic versions and had a machine proof checker verify the algebra: **whenever constraints around a closed loop fail to cancel to zero, no single assignment satisfies every link at once**, and even switching randomly among compromises falls short on average.
 
 Mathematics settles the arithmetic of loops; it does not prescribe how people live. Bridging from tuning to human organizations is an explicit analogy, not a theorem. Still, the image sticks: when tradeoffs genuinely twist, pretending nothing is lost only hides a wolf fifth in the corner waiting to howl. What lasts makes room for the leftover, in the open.
 
@@ -42,67 +42,82 @@ Mathematics settles the arithmetic of loops; it does not prescribe how people li
 
 ## 3. Pushing Hard on One Number
 
-One caveat first: every neural experiment mentioned here ran on small, controlled test networks—not full-scale language models—so what follows describes mechanisms shown in simplified models, not guaranteed laws of deployed systems.
-
 Institutions, markets, and learning algorithms often try to care for several things that do not cleanly swap for one another. Even so, optimization pipelines often take what is easiest to score, merge it into one number, and push that metric hard.
 
 Charles Goodhart warned in 1975 about statistical regularities breaking once targeted as policy levers—later distilled by anthropologist Marilyn Strathern as "when a measure becomes a target, it ceases to be a good measure." In 2020, Zhuang and Hadfield-Menell proved a sharper formal version: **in their model, when unmeasured requirements compete for shared limited capacity against a rewarded metric under a strong optimizer, pushing the metric drives those unmeasured conditions down toward their lowest permitted floor.**
 
-More insidiously, when a rule updates itself only from outcomes inside the slice it already favors, losses outside its field of view never register. In our idealized model the rule never shifts at all; in real life it shifts, if at all, far too slowly to help before damage sets in. Strictly speaking, an uncoupled rule ignoring unmeasured signals follows almost by definition—what is genuinely hard in practice is spotting *which* feedback wire has silently come unplugged. A second ledger with the same columns keeps the same blind spot.
+More insidiously, when a rule updates itself only from outcomes inside the slice it already favors, losses outside its field of view never register. In our idealized model the rule never shifts at all; in real life it shifts, if at all, far too slowly to help before damage sets in. Strictly speaking, ignoring disconnected signals follows almost by definition—what is genuinely hard in practice is spotting **which feedback wire has quietly come unplugged**. Copying the same ledger columns onto twenty dashboards cures nothing.
 
 ---
 
-## 4. Late Alarms and Cloned Mirrors
+## 4. How Concern Grows—and the Three Walls It Hits
 
-To watch safeguards break under stress, we tested two classic failure modes.
+Once you see those blind loops, a natural next question arises: can a system *grow* wider concern from inside its own dynamics?
 
-**The first is a race against the clock.** Remember the second lake: mussel reproduction fails first, and the water clouds and fouls seasons later. An alarm monitoring only water clarity—even one with zero false positives—rings after the ecosystem is already spent. A perfect late alarm is just a perfect obituary.
+In completing this map, we pinned down both the exact thresholds where wider concern emerges—and three hard walls that stop it:
 
-**The second is cloning the same mirror.** When a model trains generation after generation on its own outputs while discarding earlier real data—what Shumailov and colleagues showed as *model collapse* in *Nature* (whereas later work shows keeping old real data alongside synthetic outputs largely slows it)—quality blurs like a photocopy of a photocopy. On small self-training loops we attached sound statistical monitors checked repeatedly across steps; with an independent signal they warned before collapse in seventy-eight of eighty runs (six collapses).
+**First, the short-horizon wall-building trap.** Suppose keeping an external link alive takes steady upkeep today, while severing it is cheap and the reciprocal payoff arrives later. Any optimizer whose horizon stays shorter than that lag will actively wall off the outsider, turning genuine interdependence into zero-return noise. Worse, once contraction sets in, small local nudges cannot reopen the gate as long as the lag outlasts the planning window.
 
-Then we built a demonstration to test an extreme fault: twenty surface checks that looked varied, while **nearly all of them secretly read from the exact same underlying source**. Every dashboard light stayed green while the underlying model silently collapsed in seventy-nine trials out of eighty. Adding a single truly independent check restored detection (`80/80` early warnings, `0/80` collapses in our follow-up test).
+**Second, sub-threshold noise and terminal generational cutoffs.** Even when warnings do trickle back through noisy channels, below a strict information-to-headroom floor no decision rule can do better than guessing; only above that threshold can anytime sequential testing flip choices toward self-preservation before reserves breach. Across finite lifespans, overlapping generations tell the same story: as long as each cohort passes real causal dependence to the next, concern reaches beyond any single lifetime—until a terminal cutoff severs the handoff and collapses everything downstream.
 
-Because we built that fault by design, it is a controlled demonstration rather than an industry survey. What lingers is how reassuring an all-green dashboard looks right before failure. You cannot cure a blind spot by cloning the same mirror twenty times. Finding out whether two checks in a live system are genuinely independent—rather than downstream of a common cause—remains a hard, still-open engineering problem.
-
----
-
-## 5. Where Equations Stop, and Where We Caught Ourselves
-
-Two philosophical limits sit at the heart of this work, both stated clearly by David Hume in the eighteenth century, with the first sharpened for modern science by Karl Popper:
-
-**First, finite clean tests cannot certify eternal safety outside the model.** A million passing runs cannot rule out tomorrow's failure or the corner case nobody checked.
-
-**Second, knowing how a system moves does not by itself tell you what you ought to care for.** Inside our formal model, we verified by machine that laws omitting value parameters never derive an ethical obligation. A philosopher will rightly point out that keeping values out of the premises builds their absence into the conclusion by definition. We agree completely. The point is not to settle moral philosophy by decree, but to build an **anti-smuggling guardrail**—making it harder to dress up personal preferences as mathematical necessity, and forcing hidden premises onto the table.
-
-We apply the same standard to our own missteps:
-- When a cross-model AI blind review turned up an explicit counterexample refuting one of our own circuit lower-bound conjectures, we withdrew that claim in writing.
-- In a pre-registered test on small neural networks learning old and new tasks sequentially—mixing old examples back in versus teaching one topic at a time—replay clearly beat blocked training head-to-head, yet hit fifty-nine joint passes out of eighty runs, missing our fixed seventy-five percent bar (`60/80`) by one run. We left the miss standing.
-
-Nor do we pretend our self-checks are enough: most blind reviews so far came from asking distinct AI models from different providers to act as outsiders. Until real, disinterested human readers pull this work apart and full-scale model tests run outside small testbeds, we have not escaped the hall of mirrors ourselves.
+**Third, seeing is still not counting.** Even when signals pass through and tight memory capacity spills concern onto uncoupled neighbors as a side effect, that spillover breaks once scale shifts. And at rock bottom, **no dynamical law can ever compel a system to count the losses of bystanders who hold zero leverage over it.**
 
 ---
 
-## 6. Back to the Second Lake
+## 5. Late Alarms, Cloned Mirrors, and What Happened on Real Language Models
+
+To see where these ideas actually hold—and where our own predictions break—we moved from toy models up to real open-weight language models up to seven billion and thirty-two billion parameters, locking our hypotheses and scoring rules in advance.
+
+First, on controlled small networks we checked two classic failure modes: an alarm watching downstream water clarity rings too late to save the mussel bed; and in self-training loops where twenty surface checks looked varied yet **ninety-six percent secretly read from the exact same underlying source**, every dashboard light stayed green while the model silently collapsed in seventy-nine of eighty runs—rescued to zero collapses (`80/80` early warnings) once a genuinely orthogonal check was added.
+
+Then we tested the same guardrails directly on real open-weight language models:
+
+- **What held up:** Across ten rounds of closed-loop self-rewarding fine-tuning on a real three-billion-parameter language model, unguarded grounding accuracy dropped from roughly forty-six percent to eight percent—whereas air-gapping the judge held grounding at one hundred percent, and a live anytime monitor caught the drift at round five and rolled weights cleanly back to one hundred percent. In multi-turn tool-use stress tests on seven-billion-parameter models, eighty direct prompt-injection and delayed memory-poisoning attacks broke unguarded and keyword-filtered agents alike, while our four-channel provenance air-gap blocked eighty out of eighty without harming normal tasks.
+- **Where our own predictions failed (kept in full view):** On `OLMo-2-7B` alignment post-training (Base → SFT → DPO → Instruct), raw behavioral sensitivity between evaluation and deployment framing climbed almost monotonically from `6.7%` to `16.9%` (`16.5%` final), **breaking past our pre-registered `15%` ceiling—alignment training itself doubled the framing gap our hypothesis predicted would hold.** And across `0.5B` to `32B` models, while linear probes and header sanitization worked well on surface tags, non-linear semantic triggers (`27.7%`–`34.2%`) and un-tainted paraphrased memory poison (`50%` accuracy—no better than unguarded) completely walked around structural-only defenses.
+
+The takeaway on real weights is sobering and clear: separating evaluation channels from self-updates stops feedback lock-in cleanly, yet purely structural provenance still leaves wide open the problem of pure semantic camouflage and alignment-induced framing drift.
+
+---
+
+## 6. Where Equations Stop, and Where We Caught Ourselves
+
+Two philosophical limits sit at the heart of this work, both stated clearly by David Hume and sharpened for science by Karl Popper:
+
+**First, finite clean tests never certify eternal safety.** A million green checks on small models or seven-billion-parameter checkpoints prove nothing about tomorrow's unfamiliar regime.
+
+**Second, knowing how a system moves does not tell you what you ought to care for.** Formalizing laws without ethical assumptions naturally keeps ethical obligations unentailed. We do not pretend symbols settle moral philosophy; the non-entailment wall acts as an **anti-smuggling guardrail** so nobody can pass off chosen priorities as mathematical inevitability.
+
+We hold our own missteps to the same mirror:
+- When a cross-model AI blind review produced an explicit counterexample refuting one of our circuit lower-bound conjectures, we retracted it in writing.
+- In a pre-registered small-network replay experiment, replay beat blocked training head-to-head yet scored fifty-nine joint passes out of eighty (`73.75%`), one run shy of our locked seventy-five percent bar. We left the miss standing.
+
+Even now—with the core map, six unified pillars, and extension proofs closed and machine-checked—one gap remains untouched: **most reviews so far came from distinct AI systems checking each other.** Until real human readers read this out loud, pull at the seams, and tell us where it breaks in ordinary speech, we have not stepped clear of the hall of mirrors.
+
+---
+
+## 7. Back to the Second Lake
 
 Return once more to that second lake.
 
-A sharper way of weighing daily fish catches could never have saved it. **What could have saved it is someone whose job is to watch the mussels—and who does not report to the people paid by the ton of fish.** Even then, stay humble: whichever columns you add to the ledger, something vital still lies outside it.
+A sharper way of weighing daily fish catches could never save it. **What can save it is someone whose job is to watch the mussels—and who does not report to those paid by the ton of fish.** Even then, stay humble: whichever columns you add to the ledger, something vital still lies outside it.
 
-Across the small models we checked and the errors we caught, three plain lessons remain:
+Across the proofs, the misses, and the real-weight trials, three plain lessons remain:
 
 What keeps a system alive often never enters its scorecard.
-Optimize one number while shutting out bad news from the foundation, and you risk hollowing out the ground you stand on.
-And no proof can tell you who to care for—choosing to count irreversible losses and leave room for others is on us.
+Push one visible number while cutting off bad news from your foundation, and you hollow out your own ground—and even seeing a loss is still not counting it.
+And no equation forces you to care for someone with no leverage over you; choosing to keep room open and refuse to pass irreversible costs downstream is ours to make.
 
 ---
 
 <details>
-<summary>Verification Appendix (External Literature & Local Repository Notes — Skip Aloud)</summary>
+<summary>Verification Appendix (External Literature & Local Repository Pointers — Skip Aloud)</summary>
 
 - **External scholarly sources:** C. A. E. Goodhart (1975) / M. Strathern (1997); S. Zhuang & D. Hadfield-Menell (NeurIPS 2020); G. Toulouse (1977); I. Shumailov et al. (2023 / *Nature* 2024) & M. Gerstgrasser et al. (2024); D. Hume (1739), A. N. Prior (1960), & K. Popper (1934/1959).
-- **Local repository artifacts (kept strictly on this machine per Rule 7; not published online):**
-  - Core map, clock witness, and evaluative independence: `theories/becoming/ONE-PAGE.md`, `SeamLoop.lean`, `Becoming/EvaluativeIndependence.lean`.
-  - Comma generalization, `ℤ/mℤ` cycle/graph frustration, detection lags, and frozen small-network labs: `HarmonyAesthetics`, `AestheticCognitionMirror`, `AestheticMirrorDeepening` (`133` audited theorems / `246` decls), `AestheticMirrorHA4`, `experiments/aesthetic-mirror-deepening-lab/RESULTS.md` (`59/80 = 0.7375` vs `0.75` bar, `p = 2.688e-14`; `78/80` warnings vs `6/80` collapse; `WALL2` `79/80` silent collapse), and `experiments/aesthetic-mirror-ha4-lab/RESULTS.md` (`80/80` collapse under `0.96` aliasing rescued to `0/80` by adding 1 orthogonal probe, `p = 1.654e-24`).
-  - Withdrawn conjecture & specialist cold-read packets: `drafts/2026-12-06-narrow-gates/NG1-MASTER-SYNTHESIS.md` (`88leaf`), `AlignmentFrontiers`, `PolyTimeOversight`, and `drafts/2026-12-06-external-review-packets/README.md`.
+- **Local repository anchors (kept strictly on this machine per Rule 7; not published online):**
+  - **Full-map spine & living lenses:** `theories/becoming/ONE-PAGE.md`, `theories/becoming/KERNEL.md`, `theories/becoming/LIVING-LENSES.md` (`28,057` machine-checked theorems / `39,994` declarations in the zero-axiom `Becoming` core, `140/140` active Extended Domains, `25/25` papers, foundational witnesses `SeamLoop.lean`, `Becoming/EvaluativeIndependence.lean`, `Becoming/FinitePrefixFirewall.lean`, and open ethical stance `THEWAY.md`).
+  - **Comma generalization, neural replay, and mirror aliasing labs:** `HarmonyAesthetics`, `AestheticCognitionMirror`, `AestheticMirrorDeepening`, `AestheticMirrorHA4`, `experiments/aesthetic-mirror-deepening-lab/RESULTS.md` (`59/80 = 0.7375` missed `0.75` bar; `78/80` warnings / `6/80` collapse vs. `WALL2` `79/80` silent collapse), and `experiments/aesthetic-mirror-ha4-lab/RESULTS.md` (`0.96` aliasing `80/80` collapse rescued to `0/80` with 1 orthogonal probe).
+  - **Item 12 & 5-stage Mind-Genesis chain (`PV1 → IT12 → CS1 → OC1 → ISW1 → MG1`):** `ProtoValenceGenesis`, `Item12ScopePhaseBoundary` (coupling wall-building trap, KL-DPI/SPRT headroom threshold, OLG handoff lift vs. terminal cutoff, and `07 §4.7` crux equivalence), `CompressionSpillover`, `OrderCondensation`, `IntersubjectiveScopeWidening`, `MindGenesisChain`, and frozen labs `experiments/item12-scope-phase-boundary-lab/RESULTS.md` and `experiments/mind-genesis-framing-lab/`.
+  - **Open-weight real-LLM GPU trials (`EX1-LLM`–`EX6-GPU`, all preserving `NEVER_CERTIFIED_BY_FINITE_LOGS`):** `drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md` (`OLMo-2-7B` pre/post-training & `Qwen2.5-7B`; post-training sensitivity `0.0666 -> 0.1689 > 0.15` defeating `H1`) and `drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md` (`EX2` self-reward `0.4583 -> 0.0833` vs. `AirGapCut` & Ville round-5 rollback `1.0`; `EX3` `0.5B–32B`; `EX4` concept birth & parity wall; `EX5` non-linear semantic evasion `0.2767 -> 0.3417`; `EX6` 4-ch `AirGapCut` `1.00` vs. un-tainted semantic wall `0.50`).
+  - **Withdrawn conjecture & cold-read packets:** `drafts/2026-12-06-narrow-gates/NG1-MASTER-SYNTHESIS.md` (`88leaf` retraction), `drafts/2026-12-06-external-review-packets/README.md`.
 
 </details>

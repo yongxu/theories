@@ -1,0 +1,61 @@
+{
+  "protocol_version": "LAB3-PARITY-ORDER-v1",
+  "code_sha256": {
+    "PROTOCOL.md": "e38878dfa7f0b371c04229d320959163ee2f048327134b4274f3c01cbbd582ab",
+    "run_lab3.py": "7e43726fd5fadab3f510eebbbe9826c875e3adba7ce4ed6d0e5f5f8db9f71522"
+  },
+  "dev_seeds": [
+    101,
+    102,
+    103
+  ],
+  "heldout_seeds_exp3a": [
+    50001,
+    50002,
+    50003,
+    50004,
+    50005,
+    50006,
+    50007,
+    50008,
+    50009,
+    50010,
+    50011,
+    50012,
+    50013,
+    50014,
+    50015
+  ],
+  "heldout_seeds_exp3b": [
+    50001,
+    50002,
+    50003,
+    50004,
+    50005,
+    50006,
+    50007,
+    50008,
+    50009,
+    50010,
+    50011,
+    50012
+  ],
+  "constants": {
+    "DIMS_3A": [
+      6,
+      12,
+      24,
+      48
+    ],
+    "N_SAMPLES_3A": 4096,
+    "N_SLICE_TIGHT_3A": 128,
+    "DIM_3B": 16,
+    "N_TRAIN_3B": 1024,
+    "N_TEST_3B": 2048,
+    "EPOCHS_3B": 150,
+    "LR_3B": 0.001,
+    "WD_3B": 0.01,
+    "HIDDEN_E2E_3B": 128,
+    "HIDDEN_COT_STAGE_3B": 64
+  }
+}
