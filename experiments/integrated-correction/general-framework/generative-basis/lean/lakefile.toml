@@ -739,3 +739,8 @@ roots = ["MetamathematicalMinimalBasis"]
 name = "CFP9AnalyticFrontiers"
 srcDir = "cfp9-analytic-quantum-frontiers"
 roots = ["CFP9AnalyticFrontiers"]
+
+[[lean_lib]]
+name = "FiniteSampleNonlinearDiscovery"
+srcDir = "finite-sample-nonlinear-discovery"
+roots = ["FiniteSampleNonlinearDiscovery"]

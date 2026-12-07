@@ -4629,5 +4629,38 @@ Definitions and types:
 
 </details>
 
+<a id="module-6cf8e32de567"></a>
+
+<details>
+<summary>ComplexityBarriers.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean`
+
+Imports: `ComplexityBarriers.TimeHierarchyAndBGS`, `ComplexityBarriers.PolymorphismAndReductions`, `ComplexityBarriers.ProofComplexityPHP`, `ComplexityBarriers.ProjectionVsComputation`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ComplexityBarriers.full_input_readout_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L16) | 16 |
+| [ComplexityBarriers.full_input_outside_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L22) | 22 |
+| [ComplexityBarriers.diagonal_full_input_outside_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L27) | 27 |
+| [ComplexityBarriers.bgs_full_input_outside_oracle_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L33) | 33 |
+| [ComplexityBarriers.horn_clause_count_misses_solver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L40) | 40 |
+| [ComplexityBarriers.php_full_input_resolution_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L56) | 56 |
+| [ComplexityBarriers.php_full_input_resolution_superpolynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L65) | 65 |
+| [ComplexityBarriers.finite_cost_prefix_cannot_certify_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L75) | 75 |
+| [ComplexityBarriers.finite_oracle_prefix_cannot_certify_agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L90) | 90 |
+| [ComplexityBarriers.complexity_barrier_param_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L104) | 104 |
+| [ComplexityBarriers.complexity_barrier_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L107) | 107 |
+| [ComplexityBarriers.complexity_barrier_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L112) | 112 |
+
+Definitions and types:
+
+- `def` [ComplexityBarriers.PolyReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L13) (L13)
+- `def` [ComplexityBarriers.BarrierLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L102) (L102)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

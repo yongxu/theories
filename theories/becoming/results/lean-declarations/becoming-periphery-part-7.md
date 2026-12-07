@@ -11,6 +11,58 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 8
 
+<a id="module-0e55ea03e15c"></a>
+
+<details>
+<summary>HighDimQuantumReconstruction.lean — 33 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean) · [Theory](../../topics/QUANTUM-DEEP-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean`
+
+Imports: `QuantumOperatorLayer`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`, `CausalSpaceProjection.ComplexNecessity`, `QuantumOnticFoundations.BornRuleUniqueness`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumDeepFoundations.two_dvd_mul_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L57) | 57 |
+| [QuantumDeepFoundations.two_mul_tomoDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L65) | 65 |
+| [QuantumDeepFoundations.tomoDim_one_eq_realSymDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L75) | 75 |
+| [QuantumDeepFoundations.tomoDim_two_eq_complexHermDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L86) | 86 |
+| [QuantumDeepFoundations.tomoDim_four_eq_quatHermDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L96) | 96 |
+| [QuantumDeepFoundations.four_mul_tomoDim_gap_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L107) | 107 |
+| [QuantumDeepFoundations.four_mul_tomoDim_gap_ge_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L127) | 127 |
+| [QuantumDeepFoundations.tomoDim_real_strict_excess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L149) | 149 |
+| [QuantumDeepFoundations.tomoDim_complex_exact_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L161) | 161 |
+| [QuantumDeepFoundations.tomoDim_super_complex_strict_deficit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L170) | 170 |
+| [QuantumDeepFoundations.local_tomography_selects_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L188) | 188 |
+| [QuantumDeepFoundations.tomoDim_real_two_qubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L201) | 201 |
+| [QuantumDeepFoundations.tomoDim_complex_two_qubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L208) | 208 |
+| [QuantumDeepFoundations.tomoDim_quat_two_qubit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L214) | 214 |
+| [QuantumDeepFoundations.densityPurity_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L227) | 227 |
+| [QuantumDeepFoundations.density_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L233) | 233 |
+| [QuantumDeepFoundations.densityPurity_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L241) | 241 |
+| [QuantumDeepFoundations.one_div_dim_le_densityPurity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L250) | 250 |
+| [QuantumDeepFoundations.densityPurity_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L282) | 282 |
+| [QuantumDeepFoundations.densityPurity_maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L291) | 291 |
+| [QuantumDeepFoundations.densityPurity_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L312) | 312 |
+| [QuantumDeepFoundations.highDim_busch_born_rule_exists_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L323) | 323 |
+| [QuantumDeepFoundations.highDim_operational_effect_born_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L331) | 331 |
+| [QuantumDeepFoundations.isEffectMatrix_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L339) | 339 |
+| [QuantumDeepFoundations.highDim_composite_local_effect_tomography_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L357) | 357 |
+| [QuantumDeepFoundations.real_single_system_psd_trace_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L386) | 386 |
+| [QuantumDeepFoundations.real_composite_local_tomography_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L404) | 404 |
+| [QuantumDeepFoundations.real_two_qubit_y_tensor_y_blind_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L416) | 416 |
+| [QuantumDeepFoundations.nonBornProjectiveVal_not_effectMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L429) | 429 |
+| [QuantumDeepFoundations.dim_two_nonborn_wall_vs_busch_highdim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L445) | 445 |
+
+Definitions and types:
+
+- `def` [QuantumDeepFoundations.tomoDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L54) (L54)
+- `def` [QuantumDeepFoundations.densityPurity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L223) (L223)
+- `structure` [QuantumDeepFoundations.IsRealDensityMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L397) (L397)
+
+</details>
+
 <a id="module-9e0e7163a4f9"></a>
 
 <details>

@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 139,
+  "manifest_total_modules": 140,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 123,
+    "living-lens": 124,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 55,
+  "zero_fan_in_total": 56,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -230,7 +230,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 37,
+      "fan_in": 38,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -241,7 +241,7 @@
     {
       "module": "ProbabilityCore",
       "role": "spine-operational",
-      "fan_in": 27,
+      "fan_in": 28,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -394,14 +394,14 @@
       "id": "L-language-cognition",
       "en": "Mind, Neural Dynamics, Language & World Models",
       "zh": "心智、神经、语言与世界模型",
-      "module_count": 42,
+      "module_count": 43,
       "zero_axiom_count": 11,
-      "mathlib_count": 31,
+      "mathlib_count": 32,
       "verified_pillar_coverage": {
-        "P1": 37,
-        "P2": 30,
+        "P1": 38,
+        "P2": 31,
         "P3": 15,
-        "P4": 20
+        "P4": 21
       },
       "modules": [
         "AffectiveAttractors",
@@ -414,6 +414,7 @@
         "DiscoveryAndPhaseOperators",
         "EndogenousDiscovery",
         "ExpectedFreeEnergyReals",
+        "FiniteSampleNonlinearDiscovery",
         "FreeEnergyReals",
         "HumanAICoLearning",
         "InterfaceBits",
@@ -1621,7 +1622,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 37,
+      "fan_in": 38,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -2284,7 +2285,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 27,
+      "fan_in": 28,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -2330,7 +2331,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 11,
+      "fan_in": 12,
       "file_count": 3,
       "direct_pillars": [
         "P1",
@@ -4124,6 +4125,31 @@
         "QuantumFrontierFoundations",
         "ScaleRenormalization",
         "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "FiniteSampleNonlinearDiscovery",
+      "source": "finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-language-cognition",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "ProbabilityCore",
+        "RealDynamics"
       ]
     }
   ]

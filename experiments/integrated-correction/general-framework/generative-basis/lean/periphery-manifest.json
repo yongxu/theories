@@ -1918,6 +1918,20 @@
       "receipt": "cfp9-analytic-quantum-frontiers/cfp9-analytic-frontiers-verification.json",
       "checker": "cfp9-analytic-quantum-frontiers/check_cfp9_analytic_frontiers.py",
       "tamper_test": "cfp9-analytic-quantum-frontiers/test_cfp9_analytic_frontiers_tampers.py"
+    },
+    {
+      "module": "FiniteSampleNonlinearDiscovery",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "finite-sample-nonlinear-discovery-sample-rank-degree-drift-reserve-boundary",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery.lean",
+      "receipt": "finite-sample-nonlinear-discovery/finite-sample-nonlinear-discovery-verification.json",
+      "checker": "finite-sample-nonlinear-discovery/check_finite_sample_nonlinear_discovery.py",
+      "tamper_test": "finite-sample-nonlinear-discovery/test_finite_sample_nonlinear_discovery_tampers.py"
     }
   ]
 }

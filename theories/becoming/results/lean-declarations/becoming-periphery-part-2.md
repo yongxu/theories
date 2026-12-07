@@ -11,39 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 8
 
-<a id="module-6cf8e32de567"></a>
-
-<details>
-<summary>ComplexityBarriers.lean — 14 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean`
-
-Imports: `ComplexityBarriers.TimeHierarchyAndBGS`, `ComplexityBarriers.PolymorphismAndReductions`, `ComplexityBarriers.ProofComplexityPHP`, `ComplexityBarriers.ProjectionVsComputation`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ComplexityBarriers.full_input_readout_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L16) | 16 |
-| [ComplexityBarriers.full_input_outside_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L22) | 22 |
-| [ComplexityBarriers.diagonal_full_input_outside_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L27) | 27 |
-| [ComplexityBarriers.bgs_full_input_outside_oracle_P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L33) | 33 |
-| [ComplexityBarriers.horn_clause_count_misses_solver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L40) | 40 |
-| [ComplexityBarriers.php_full_input_resolution_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L56) | 56 |
-| [ComplexityBarriers.php_full_input_resolution_superpolynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L65) | 65 |
-| [ComplexityBarriers.finite_cost_prefix_cannot_certify_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L75) | 75 |
-| [ComplexityBarriers.finite_oracle_prefix_cannot_certify_agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L90) | 90 |
-| [ComplexityBarriers.complexity_barrier_param_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L104) | 104 |
-| [ComplexityBarriers.complexity_barrier_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L107) | 107 |
-| [ComplexityBarriers.complexity_barrier_cannot_entail_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L112) | 112 |
-
-Definitions and types:
-
-- `def` [ComplexityBarriers.PolyReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L13) (L13)
-- `def` [ComplexityBarriers.BarrierLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean#L102) (L102)
-
-</details>
-
 <a id="module-eac3cbdb497c"></a>
 
 <details>
@@ -4593,6 +4560,83 @@ Definitions and types:
 - `def` [CrossScaleUnification.w1Prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L849) (L849)
 - `def` [CrossScaleUnification.w1StayNear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L853) (L853)
 - `def` [CrossScaleUnification.w1JumpAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/GeometricCapacity.lean#L856) (L856)
+
+</details>
+
+<a id="module-54488d5c03be"></a>
+
+<details>
+<summary>MeasureLedger.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean`
+
+Imports: `InfiniteDimOperational.MeasureDonskerVaradhan`, `CrossScaleUnification.ConditioningLedger`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CrossScaleUnification.condMeasure_univ_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L42) | 42 |
+| [CrossScaleUnification.condMeasure_ac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L50) | 50 |
+| [CrossScaleUnification.ac_restrict_of_compl_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L59) | 59 |
+| [CrossScaleUnification.measure_kl_supported_chain_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L80) | 80 |
+| [CrossScaleUnification.measure_log_inv_mass_le_kl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L139) | 139 |
+| [CrossScaleUnification.measure_dv_conditioning_gap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L153) | 153 |
+| [CrossScaleUnification.measure_markovKernel_dpi_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L174) | 174 |
+| [CrossScaleUnification.finite_conditioning_from_measure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L190) | 190 |
+
+Definitions and types:
+
+- `def` [CrossScaleUnification.condMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/MeasureLedger.lean#L37) (L37)
+
+</details>
+
+<a id="module-5952cf083a9b"></a>
+
+<details>
+<summary>SplitDivergence.lean — 7 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean`
+
+Imports: `ProbabilityCore.RelativeEntropyDPI`, `ScaleRenormalization.RenormalizationCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CrossScaleUnification.push_massShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L44) | 44 |
+| [CrossScaleUnification.massShift_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L54) | 54 |
+| [CrossScaleUnification.fiber_split_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L79) | 79 |
+| [CrossScaleUnification.fiberSplit_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L128) | 128 |
+| [CrossScaleUnification.kl_witness_implies_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L144) | 144 |
+| [CrossScaleUnification.fiberSplit_iff_exists_kl_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L191) | 191 |
+
+Definitions and types:
+
+- `def` [CrossScaleUnification.massShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/SplitDivergence.lean#L39) (L39)
+
+</details>
+
+<a id="module-86df60fb4b35"></a>
+
+<details>
+<summary>TwoLayerObstruction.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean`
+
+Imports: `OverlapGapGluing.OverlapGapCore`, `OverlapGapGluing.LocalGlobalGluing`, `OverlapGapGluing.XorSatJumpWall`, `CrossScaleUnification.WindowOrder`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CrossScaleUnification.bounded_window_evolution_hits_overlap_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L39) | 39 |
+| [CrossScaleUnification.non_window_jump_bypasses_1d_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L53) | 53 |
+| [CrossScaleUnification.two_layer_obstruction_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L90) | 90 |
+
+Definitions and types:
+
+- `structure` [CrossScaleUnification.TwoLayerObstructionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cross-scale-unification/CrossScaleUnification/TwoLayerObstruction.lean#L71) (L71)
 
 </details>
 

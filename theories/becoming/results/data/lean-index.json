@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3138,
-    "distinct_byte_contents": 2758,
+    "lean_paths": 3142,
+    "distinct_byte_contents": 2762,
     "byte_identical_duplicate_groups": 115,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1944
+      "working-source": 1948
     },
-    "working_named_theorem_lemma_occurrences": 55191,
-    "working_explicit_named_declaration_occurrences": 86008,
+    "working_named_theorem_lemma_occurrences": 55284,
+    "working_explicit_named_declaration_occurrences": 86189,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 665,
+      "becoming-periphery": 669,
       "becoming-ring": 19,
       "concern": 15,
       "core": 187,
@@ -22308,6 +22308,42 @@
       "sha256": "a720d5b004632c5159ae04eef03016adf1052167b0e00a2a2b4ddbd2f5507101",
       "role": "working-source",
       "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery.lean",
+      "sha256": "61bdca045b6a983929587399f15a2b6e4fc83d33766e0558d22dd1a619b5e575",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/ExponentialDegreeAndDriftWall.lean",
+      "sha256": "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/FiniteSampleSpectralGap.lean",
+      "sha256": "a00c98a1e82e1ba1c9ab7681c092a4925edbdc03b94fb92b259da6a6ab3e5a46",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery/SampleRankDriftCone.lean",
+      "sha256": "2af3bb845530d656893849092851e389a51cbbc5860bca0aa4b057e99bbe01db",
+      "role": "working-source",
+      "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
@@ -175525,6 +175561,307 @@
       },
       "print_axioms_commands": 0
     },
+    "2af3bb845530d656893849092851e389a51cbbc5860bca0aa4b057e99bbe01db": {
+      "byte_size": 37114,
+      "line_count": 736,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Viability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "FourWayPhaseParams",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FourWayPhaseParams",
+          "line": 67
+        },
+        {
+          "kind": "structure",
+          "name": "DiscoveryState",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.DiscoveryState",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "sampleThreshold",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.sampleThreshold",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "probeDraw",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probeDraw",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "cycleOutflow",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.cycleOutflow",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "reserveHeadroom",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.reserveHeadroom",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "nextResidual",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.nextResidual",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "stepState",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.stepState",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "detStepRel",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.detStepRel",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "ViableGuard",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ViableGuard",
+          "line": 136
+        },
+        {
+          "kind": "structure",
+          "name": "FeasibleCone",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FeasibleCone",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_le_of_le",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.add_sub_le_of_le",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_pos_of_lt",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.sub_pos_of_lt",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "le_add_sub_of_le",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.le_add_sub_of_le",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_eq_add_sub_of_le",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.add_sub_eq_add_sub_of_le",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_eq_sub_sub_of_lt",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.add_sub_eq_sub_sub_of_lt",
+          "line": 182
+        },
+        {
+          "kind": "abbrev",
+          "name": "discoveryOrbit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.discoveryOrbit",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "discoveryOrbit_succ",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.discoveryOrbit_succ",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "nextResidual_in_rank_window",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.nextResidual_in_rank_window",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "nextResidual_subrank",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.nextResidual_subrank",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "nextResidual_subthreshold_sample",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.nextResidual_subthreshold_sample",
+          "line": 221
+        },
+        {
+          "kind": "structure",
+          "name": "DriftOutrunResidualWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.DriftOutrunResidualWitness",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_cadence_outrun_by_drift_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probe_cadence_outrun_by_drift_wall",
+          "line": 251
+        },
+        {
+          "kind": "structure",
+          "name": "OutflowExceedsInflowWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.OutflowExceedsInflowWitness",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "outflow_exceeds_inflow_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.outflow_exceeds_inflow_wall",
+          "line": 304
+        },
+        {
+          "kind": "structure",
+          "name": "SubRankBackfireWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.SubRankBackfireWitness",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "adaptive_rank_undershoot_backfire",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.adaptive_rank_undershoot_backfire",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "rank_overshoot_drain_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rank_overshoot_drain_wall",
+          "line": 413
+        },
+        {
+          "kind": "structure",
+          "name": "SubthresholdSampleWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.SubthresholdSampleWitness",
+          "line": 422
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_sample_noise_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subthreshold_sample_noise_wall",
+          "line": 436
+        },
+        {
+          "kind": "structure",
+          "name": "FeasibleConeViabilityWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FeasibleConeViabilityWitness",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "stepState_preserves_viableGuard",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.stepState_preserves_viableGuard",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_discovery_cone_preserves_viability",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.feasible_discovery_cone_preserves_viability",
+          "line": 513
+        },
+        {
+          "kind": "def",
+          "name": "feasibleConeRun",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.feasibleConeRun",
+          "line": 535
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibleConeRun_viable",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.feasibleConeRun_viable",
+          "line": 542
+        },
+        {
+          "kind": "def",
+          "name": "coneResidualDissipative",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.coneResidualDissipative",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "coneResidualDissipative_gfp_viability",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.coneResidualDissipative_gfp_viability",
+          "line": 592
+        },
+        {
+          "kind": "def",
+          "name": "driftOutrunParams",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.driftOutrunParams",
+          "line": 619
+        },
+        {
+          "kind": "def",
+          "name": "viableStartState",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.viableStartState",
+          "line": 638
+        },
+        {
+          "kind": "theorem",
+          "name": "driftOutrunCountermodel",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.driftOutrunCountermodel",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "subRankBackfireParams",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subRankBackfireParams",
+          "line": 654
+        },
+        {
+          "kind": "theorem",
+          "name": "subRankBackfireCountermodel",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subRankBackfireCountermodel",
+          "line": 675
+        },
+        {
+          "kind": "def",
+          "name": "rankOvershootParams",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rankOvershootParams",
+          "line": 682
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOvershootCountermodel",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rankOvershootCountermodel",
+          "line": 702
+        },
+        {
+          "kind": "def",
+          "name": "feasibleConeParams",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.feasibleConeParams",
+          "line": 709
+        },
+        {
+          "kind": "theorem",
+          "name": "feasibleDiscoveryConeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.feasibleDiscoveryConeWitness",
+          "line": 730
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 15,
+        "structure": 8,
+        "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2b019eca1d11ea50026b0f06e9ddf07ac8ff7b053a14766918a8bcc3771ca10d": {
       "byte_size": 118338,
       "line_count": 2163,
@@ -233915,6 +234252,488 @@
         "def": 4,
         "inductive": 4,
         "theorem": 31
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "40ebb377c5e04b43e1e62907ec61083ba0827b6fcee95117ba26608e051aa25e": {
+      "byte_size": 94847,
+      "line_count": 1815,
+      "imports": [
+        "RealDynamics.FrobeniusResidual",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ConstructiveSynthesis.NonStationarySGDTrackingTheory",
+        "ProbabilityCore.DonskerVaradhan",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "sgn",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "chi",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "toggle",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "walshPoly",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.walshPoly",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_not",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_not",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "sgn_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sgn_sq",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_sq",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_values",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_values",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "toggle_involutive",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_involutive",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "toggle_ne_self",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggle_ne_self",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "toggleEquiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.toggleEquiv",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_toggle_mem",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_toggle_mem",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformSum_chi_eq_zero_of_nonempty",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_eq_zero_of_nonempty",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "chi_univ_mul_chi",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.chi_univ_mul_chi",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "uniformSum_chi_univ_mul_chi_eq_zero",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.uniformSum_chi_univ_mul_chi_eq_zero",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_orthogonal_to_all_strict_submonomials",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.parity_orthogonal_to_all_strict_submonomials",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_one_hypercube",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_one_hypercube",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "low_degree_approximation_l2_floor_on_parity",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.low_degree_approximation_l2_floor_on_parity",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "missing_pair_of_card_lt_half",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.missing_pair_of_card_lt_half",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "flippedParity",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.flippedParity",
+          "line": 302
+        },
+        {
+          "kind": "structure",
+          "name": "UndersampledParityFlip",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.UndersampledParityFlip",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "undersampled_parity_consistent_sign_flip",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.undersampled_parity_consistent_sign_flip",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_log_one_sub_ge_two_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.neg_log_one_sub_ge_two_sq",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_pinsker_ineq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.binary_pinsker_ineq",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_pinsker_ineq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.finite_pinsker_ineq",
+          "line": 557
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_tvDist_le_sqrt_two_kl",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.two_mul_tvDist_le_sqrt_two_kl",
+          "line": 636
+        },
+        {
+          "kind": "def",
+          "name": "iidFinDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iidFinDist",
+          "line": 650
+        },
+        {
+          "kind": "def",
+          "name": "piConsEquiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.piConsEquiv",
+          "line": 660
+        },
+        {
+          "kind": "theorem",
+          "name": "iid_absCont",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_absCont",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "iid_klDiv_eq_mul",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.iid_klDiv_eq_mul",
+          "line": 679
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_tv_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_tv_floor",
+          "line": 773
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_pinsker_bound",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_pinsker_bound",
+          "line": 837
+        },
+        {
+          "kind": "theorem",
+          "name": "lecam_two_point_sample_lower_bound",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.lecam_two_point_sample_lower_bound",
+          "line": 854
+        },
+        {
+          "kind": "theorem",
+          "name": "wald_chernoff_pinsker_sample_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.wald_chernoff_pinsker_sample_floor",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "labelProb",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.labelProb",
+          "line": 916
+        },
+        {
+          "kind": "def",
+          "name": "hypercubeLabelDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercubeLabelDist",
+          "line": 921
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_two_point_support",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sum_two_point_support",
+          "line": 946
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_tvDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_tvDist",
+          "line": 963
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_klDiv",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_klDiv",
+          "line": 1034
+        },
+        {
+          "kind": "theorem",
+          "name": "hypercube_pair_absCont",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.hypercube_pair_absCont",
+          "line": 1102
+        },
+        {
+          "kind": "structure",
+          "name": "HypercubeLeCamFloorWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.HypercubeLeCamFloorWitness",
+          "line": 1121
+        },
+        {
+          "kind": "theorem",
+          "name": "degree_d_hypercube_lecam_sample_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_d_hypercube_lecam_sample_floor",
+          "line": 1151
+        },
+        {
+          "kind": "def",
+          "name": "driftTarget",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget",
+          "line": 1187
+        },
+        {
+          "kind": "theorem",
+          "name": "driftTarget_step_norm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_step_norm",
+          "line": 1190
+        },
+        {
+          "kind": "theorem",
+          "name": "driftTarget_cadence_norm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.driftTarget_cadence_norm",
+          "line": 1200
+        },
+        {
+          "kind": "structure",
+          "name": "DriftOutrunWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOutrunWitness",
+          "line": 1212
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_velocity_cadence_outruns_gap_margin",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_velocity_cadence_outruns_gap_margin",
+          "line": 1241
+        },
+        {
+          "kind": "def",
+          "name": "nCrit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.nCrit",
+          "line": 1340
+        },
+        {
+          "kind": "structure",
+          "name": "TrackingCorridorWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.TrackingCorridorWitness",
+          "line": 1345
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_tracking_corridor_half_margin",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_tracking_corridor_half_margin",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_general_rate_tracking_corridor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_general_rate_tracking_corridor",
+          "line": 1406
+        },
+        {
+          "kind": "def",
+          "name": "cycleDelta",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleDelta",
+          "line": 1455
+        },
+        {
+          "kind": "def",
+          "name": "cycleReserve",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve",
+          "line": 1459
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleReserve_sustainable",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_sustainable",
+          "line": 1462
+        },
+        {
+          "kind": "theorem",
+          "name": "cycleReserve_drains_below_floor",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.cycleReserve_drains_below_floor",
+          "line": 1474
+        },
+        {
+          "kind": "structure",
+          "name": "ProbeDrawSqueezeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ProbeDrawSqueezeWitness",
+          "line": 1487
+        },
+        {
+          "kind": "theorem",
+          "name": "probe_draw_vs_drift_squeeze_boundary",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.probe_draw_vs_drift_squeeze_boundary",
+          "line": 1499
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayConfig",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayConfig",
+          "line": 1521
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayFeasibleCone",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayFeasibleCone",
+          "line": 1540
+        },
+        {
+          "kind": "def",
+          "name": "feasible_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_cfg",
+          "line": 1557
+        },
+        {
+          "kind": "structure",
+          "name": "FeasibleConeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FeasibleConeWitness",
+          "line": 1574
+        },
+        {
+          "kind": "theorem",
+          "name": "feasible_four_way_cone_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.feasible_four_way_cone_witness",
+          "line": 1588
+        },
+        {
+          "kind": "def",
+          "name": "sample_starvation_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_cfg",
+          "line": 1610
+        },
+        {
+          "kind": "structure",
+          "name": "SampleStarvationWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.SampleStarvationWitness",
+          "line": 1627
+        },
+        {
+          "kind": "theorem",
+          "name": "sample_starvation_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.sample_starvation_wall_witness",
+          "line": 1637
+        },
+        {
+          "kind": "def",
+          "name": "degree_explosion_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_cfg",
+          "line": 1651
+        },
+        {
+          "kind": "structure",
+          "name": "DegreeExplosionWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DegreeExplosionWitness",
+          "line": 1668
+        },
+        {
+          "kind": "theorem",
+          "name": "degree_explosion_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.degree_explosion_wall_witness",
+          "line": 1682
+        },
+        {
+          "kind": "def",
+          "name": "drift_overflow_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_overflow_cfg",
+          "line": 1701
+        },
+        {
+          "kind": "structure",
+          "name": "DriftOverflowWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.DriftOverflowWitness",
+          "line": 1718
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_speed_overflow_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.drift_speed_overflow_wall_witness",
+          "line": 1726
+        },
+        {
+          "kind": "def",
+          "name": "reserve_squeeze_cfg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_cfg",
+          "line": 1736
+        },
+        {
+          "kind": "structure",
+          "name": "ReserveSqueezeWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.ReserveSqueezeWitness",
+          "line": 1753
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_squeeze_wall_witness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.reserve_squeeze_wall_witness",
+          "line": 1761
+        },
+        {
+          "kind": "structure",
+          "name": "FourWayBoundaryMasterWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.FourWayBoundaryMasterWitness",
+          "line": 1772
+        },
+        {
+          "kind": "theorem",
+          "name": "four_way_sample_degree_drift_reserve_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall.four_way_sample_degree_drift_reserve_wall",
+          "line": 1801
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "structure": 13,
+        "theorem": 44
       },
       "textual_markers": {
         "sorry": [],
@@ -343588,6 +344407,121 @@
         "unsafe": []
       },
       "print_axioms_commands": 1
+    },
+    "61bdca045b6a983929587399f15a2b6e4fc83d33766e0558d22dd1a619b5e575": {
+      "byte_size": 17236,
+      "line_count": 281,
+      "imports": [
+        "FiniteSampleNonlinearDiscovery.SampleRankDriftCone",
+        "FiniteSampleNonlinearDiscovery.FiniteSampleSpectralGap",
+        "FiniteSampleNonlinearDiscovery.ExponentialDegreeAndDriftWall",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "DiscoveryTrace",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.DiscoveryTrace",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "discoveryPrefix",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.discoveryPrefix",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "EternallyViableTrace",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.EternallyViableTrace",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "constantViableTrace",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.constantViableTrace",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "delayedDriftBreachTrace",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.delayedDriftBreachTrace",
+          "line": 77
+        },
+        {
+          "kind": "structure",
+          "name": "DiscoveryModelWorldWall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.DiscoveryModelWorldWall",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_sample_discovery_model_world_wall",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finite_sample_discovery_model_world_wall",
+          "line": 106
+        },
+        {
+          "kind": "structure",
+          "name": "FiniteSampleDiscoverySystem",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FiniteSampleDiscoverySystem",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "FiniteSampleDiscoveryLaw",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FiniteSampleDiscoveryLaw",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "finiteSampleDiscoveryWitnessSystem",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finiteSampleDiscoveryWitnessSystem",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteSampleDiscoveryLaw_inhabited",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finiteSampleDiscoveryLaw_inhabited",
+          "line": 163
+        },
+        {
+          "kind": "structure",
+          "name": "DiscoveryEvaluativeBoundary",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.DiscoveryEvaluativeBoundary",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_sample_discovery_evaluative_boundary",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finite_sample_discovery_evaluative_boundary",
+          "line": 179
+        },
+        {
+          "kind": "structure",
+          "name": "FiniteSampleDiscoveryMasterWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.FiniteSampleDiscoveryMasterWitness",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_sample_discovery_master_synthesis",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finite_sample_discovery_master_synthesis",
+          "line": 258
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 4,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "61d1986d89fbd54b5a272961af8f9af7660fa3883fe12c820ffee7a283137013": {
       "byte_size": 607,
@@ -537069,6 +538003,295 @@
         "def": 10,
         "inductive": 2,
         "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a00c98a1e82e1ba1c9ab7681c092a4925edbdc03b94fb92b259da6a6ab3e5a46": {
+      "byte_size": 36813,
+      "line_count": 710,
+      "imports": [
+        "FiniteSampleNonlinearDiscovery.SampleRankDriftCone",
+        "RealDynamics.FrobeniusResidual",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "matAdd",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.matAdd",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "matSmul",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.matSmul",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "IsSymmetricMat",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.IsSymmetricMat",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "quadForm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "rayleighForm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rayleighForm",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "IsEigenvec",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.IsEigenvec",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "matVec_add_vec",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.matVec_add_vec",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "matVec_smul_vec",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.matVec_smul_vec",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_symm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_symm",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_add_left",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_add_left",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_add_right",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_add_right",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_smul_left",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_smul_left",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_smul_right",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_smul_right",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "quadForm_matAdd",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.quadForm_matAdd",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "rayleighForm_add_vec",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rayleighForm_add_vec",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_quadForm_le_frobNorm",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.abs_quadForm_le_frobNorm",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_rayleighForm_le_frobNorm_mul_sq",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.abs_rayleighForm_le_frobNorm_mul_sq",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "rayleighForm_perturb_abs_le",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rayleighForm_perturb_abs_le",
+          "line": 164
+        },
+        {
+          "kind": "structure",
+          "name": "SpectralSubspaceSplit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.SpectralSubspaceSplit",
+          "line": 179
+        },
+        {
+          "kind": "structure",
+          "name": "SubspaceAlignmentWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.SubspaceAlignmentWitness",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "rayleigh_gap_survives_of_two_mul_perturb_lt",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.rayleigh_gap_survives_of_two_mul_perturb_lt",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "subspace_alignment_preserved",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subspace_alignment_preserved",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "top_eigenvector_alignment_preserved",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.top_eigenvector_alignment_preserved",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "probOf",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probOf",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "expectVal",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.expectVal",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "probOf_nonneg",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probOf_nonneg",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "probOf_le_one",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probOf_le_one",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "probOf_mono",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.probOf_mono",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "markov_finDist",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.markov_finDist",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "avgMatrixErr",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.avgMatrixErr",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "avg_uncorrelated_frobSqNorm_decay",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.avg_uncorrelated_frobSqNorm_decay",
+          "line": 386
+        },
+        {
+          "kind": "def",
+          "name": "nCrit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.nCrit",
+          "line": 475
+        },
+        {
+          "kind": "structure",
+          "name": "ChebyshevNCritWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.ChebyshevNCritWitness",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_sample_chebyshev_nCrit",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.finite_sample_chebyshev_nCrit",
+          "line": 493
+        },
+        {
+          "kind": "structure",
+          "name": "JointDiscoverySpectralWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.JointDiscoverySpectralWitness",
+          "line": 560
+        },
+        {
+          "kind": "theorem",
+          "name": "cone_and_nCrit_joint_certificate",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.cone_and_nCrit_joint_certificate",
+          "line": 576
+        },
+        {
+          "kind": "def",
+          "name": "popDiagOp2",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.popDiagOp2",
+          "line": 594
+        },
+        {
+          "kind": "def",
+          "name": "noisePerturbOp2",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.noisePerturbOp2",
+          "line": 598
+        },
+        {
+          "kind": "def",
+          "name": "basis2_0",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.basis2_0",
+          "line": 605
+        },
+        {
+          "kind": "def",
+          "name": "basis2_1",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.basis2_1",
+          "line": 608
+        },
+        {
+          "kind": "def",
+          "name": "subthresholdTwoPointLaw",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subthresholdTwoPointLaw",
+          "line": 611
+        },
+        {
+          "kind": "def",
+          "name": "subthresholdSampleNoise",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subthresholdSampleNoise",
+          "line": 619
+        },
+        {
+          "kind": "structure",
+          "name": "SubthresholdInversionWitness",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.SubthresholdInversionWitness",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_sample_noise_inverts_top_eigendirection",
+          "qualified_name_hint": "FiniteSampleNonlinearDiscovery.subthreshold_sample_noise_inverts_top_eigendirection",
+          "line": 645
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 5,
+        "theorem": 23
       },
       "textual_markers": {
         "sorry": [],
