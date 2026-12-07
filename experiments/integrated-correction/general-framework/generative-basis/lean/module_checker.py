@@ -494,6 +494,22 @@ def closure(index: dict, target: str) -> list[str]:
     return order
 
 
+def resolve_common_lean_root() -> Path:
+    if (LEAN_ROOT / ".lake").is_dir():
+        return LEAN_ROOT
+    git_file = LEAN_ROOT.parents[3] / ".git"
+    if git_file.is_file():
+        txt = git_file.read_text(encoding="utf-8").strip()
+        if txt.startswith("gitdir:"):
+            gd = Path(txt.split(":", 1)[1].strip())
+            if not gd.is_absolute():
+                gd = (LEAN_ROOT.parents[3] / gd).resolve()
+            cand = gd.parent.parent.parent / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            if (cand / ".lake").is_dir():
+                return cand
+    return LEAN_ROOT
+
+
 def resolve_mathlib_project() -> Path:
     env_proj = os.environ.get("SYSTEMS_MATHLIB_PROJECT")
     if env_proj:
@@ -501,6 +517,9 @@ def resolve_mathlib_project() -> Path:
     local_pkgs = LEAN_ROOT / ".lake" / "packages"
     if (LEAN_ROOT / "lake-manifest.json").is_file() and (local_pkgs / "mathlib").is_dir():
         return LEAN_ROOT
+    common_root = resolve_common_lean_root()
+    if (common_root / "lake-manifest.json").is_file() and (common_root / ".lake/packages/mathlib").is_dir():
+        return common_root
     return Path.home() / "repos/生生不息"
 
 

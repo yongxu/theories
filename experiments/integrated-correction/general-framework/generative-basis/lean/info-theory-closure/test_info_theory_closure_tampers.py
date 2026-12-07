@@ -49,8 +49,8 @@ import check_becoming as core  # noqa: E402
 import check_info_theory_closure as citc  # noqa: E402
 import module_checker as mc  # noqa: E402
 
-OLEAN_ROOT = Path(os.environ.get("BECOMING_OLEAN_ROOT") or (LEAN_ROOT / ".lake" / "build" / "lib" / "lean"))
-LAKE_OLEAN_ROOT = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+OLEAN_ROOT = Path(os.environ.get("BECOMING_OLEAN_ROOT") or (mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"))
+LAKE_OLEAN_ROOT = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "240"))
 
 

@@ -573,7 +573,7 @@ def main() -> None:
 
         with tempfile.TemporaryDirectory(prefix="info-theory-closure-") as scratch:
             work = Path(scratch)
-            olean_root = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+            olean_root = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
             env = {
                 **os.environ,
                 "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "1"),

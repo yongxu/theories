@@ -38,6 +38,9 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+import module_checker as mc  # noqa: E402
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 RECEIPT_PATH = HERE / "probability-closure-verification.json"
 
@@ -326,21 +329,16 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
     env = os.environ.copy()
     threads = env.setdefault("LEAN_NUM_THREADS", "1")
     jobs = threads if threads.isdigit() and int(threads) >= 1 else "1"
-    if extra_lean_path is not None:
-        cmd = [
-            "lake",
-            f"+{TOOLCHAIN}",
-            "env",
-            "sh",
-            "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean -j{jobs} "$@"',
-            "sh",
-            *args,
-        ]
-    else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", f"-j{jobs}", *args]
+    lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else "lean")
+    common_olean = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
+    mpaths = mc.mathlib_path(mc.DEFAULT_MATHLIB_REVISION, TOOLCHAIN)
+    lp_parts = ([str(extra_lean_path)] if extra_lean_path is not None else []) + [
+        str(common_olean),
+        *(str(p) for p in mpaths),
+    ]
+    env["LEAN_PATH"] = ":".join(lp_parts)
     return subprocess.run(
-        cmd,
+        [lean_bin, f"-j{jobs}", *args],
         cwd=str(LEAN_ROOT),
         capture_output=True,
         text=True,

@@ -96,7 +96,7 @@ FORBIDDEN_L2_L3_PREFIXES = (
 )
 
 OLEAN_DIR = HERE / ".olean"
-LAKE_OLEAN_DIR = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+LAKE_OLEAN_DIR = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
 RECEIPT = HERE / "transition-escape-verification.json"
 TOOLCHAIN = mc.TOOLCHAIN
 DEFAULT_LEAN = mc.DEFAULT_LEAN

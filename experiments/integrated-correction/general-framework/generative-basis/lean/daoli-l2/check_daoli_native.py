@@ -50,6 +50,7 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import tomllib
 from collections import Counter
@@ -967,15 +968,13 @@ def find_lake_cwd() -> Path:
 
 
 def resolve_lean_toolchain(lake_cwd: Path) -> tuple[str, str]:
-    info = subprocess.run(
-        ["lake", "+leanprover/lean4:v4.30.0-rc2", "env", "sh", "-c", 'printf "%s\n%s" "$(which lean)" "$LEAN_PATH"'],
-        cwd=str(lake_cwd),
-        text=True,
-        capture_output=True,
-        check=True,
-    )
-    lean_bin, lake_lean_path = info.stdout.split("\n", 1)
-    return lean_bin.strip(), lake_lean_path.strip()
+    if str(LEAN_DIR) not in sys.path:
+        sys.path.insert(0, str(LEAN_DIR))
+    import module_checker as mc  # noqa: E402
+    lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean") or "lean")
+    mpaths = mc.mathlib_path(mc.DEFAULT_MATHLIB_REVISION, mc.TOOLCHAIN)
+    parts = [str(lake_cwd / ".lake/build/lib/lean"), *(str(p) for p in mpaths)]
+    return lean_bin, ":".join(parts)
 
 
 def sha256_file(path: Path) -> str:
