@@ -2144,6 +2144,20 @@
       "receipt": "approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",
       "checker": "approx-hsmi-effective-qnec/check_approx_hsmi_effective_qnec.py",
       "tamper_test": "approx-hsmi-effective-qnec/test_approx_hsmi_effective_qnec_tampers.py"
+    },
+    {
+      "module": "ApproxHSMIAndFiniteCapacityQNEC",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "perturbative-curved-qfc-approx-hsmi-and-finite-capacity-qnec",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "receipt": "approx-hsmi-finite-capacity/approx-hsmi-finite-capacity-verification.json",
+      "checker": "approx-hsmi-finite-capacity/check_approx_hsmi_finite_capacity.py",
+      "tamper_test": "approx-hsmi-finite-capacity/test_approx_hsmi_finite_capacity_tampers.py"
     }
   ]
 }

@@ -178,7 +178,7 @@
         "LightweightRuntimeTheory.late_detection_breaches_floor_wall",
         "LightweightRuntimeTheory.rollback_first_breach_cut"
       ],
-      "sha256": "03ad26e83419c331710c0f3df77cfd26847e96e43b490cd9d747c4c3e752580e"
+      "sha256": "ef91494f9dda560bd8ba6a6a132158cd524d1ba7143c39111c972a0a1fad9e71"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/DualTaintAndDAG.lean",
@@ -192,7 +192,7 @@
         "LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive",
         "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall"
       ],
-      "sha256": "0b2d69ae7770781de843492670b18a83a40d5143776a08338eaf3778cc0bba96"
+      "sha256": "e0074dc3296298eeb9f14fa43354e24ab4382e2f8c31286dac42c6265859857d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/FineGrainedTaint.lean",
@@ -228,7 +228,7 @@
         "LightweightRuntimeTheory.bounded_gain_process_le_pow",
         "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound"
       ],
-      "sha256": "151b67387ac809021439d38bf31ad90803abdbf67466086ea38325e76f1aeb91"
+      "sha256": "7036b2e35d1a15333af28d869a84d6f81cb1fdaab1cf3b49b1bb5c4f44663ca8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/LightweightRuntimeTheory/TieredRouting.lean",
@@ -239,13 +239,13 @@
         "LightweightRuntimeTheory.boundary_complete_fast_slow_preserves_viability",
         "LightweightRuntimeTheory.missed_boundary_breaks_fast_path_wall"
       ],
-      "sha256": "3648093e737472f22b70b14d9e0815468f39d70ab5ed201d2a7fff7bb7a4da68"
+      "sha256": "233d39776675d6525571d203eeffbca259e4319dc640192c18f5de3369381af4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "31e42f0e1f2de9066e1a5b24647f1e4d69b4f024e3533952ba14b6ff4810baec"
+      "sha256": "9380ae4c90418c114f0252a3a80cce7c12fbf768f2c097488925469b64bd0075"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/verify_lrt_lean.py",

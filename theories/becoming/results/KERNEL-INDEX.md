@@ -24,12 +24,12 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `272` (`27+245`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `111` (`4+107`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `275` (`27+248`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `112` (`4+108`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.EvaluativeIndependence` | `mother_kernel` | `103` (`5+98`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.Viability` | `mother_kernel` | `101` (`11+90`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
 | `Becoming.CoreHelpers` | `mother_kernel` | `72` (`35+37`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
-| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `60` (`15+45`) | `43` / `56` | `919` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
+| `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `65` (`15+50`) | `43` / `56` | `919` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
 | `Becoming.LegacyPrelude` | `legacy_debt` | `52` (`50+2`) | `5` / `7` | `73` | [LegacyPrelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LegacyPrelude.lean) |
 | `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `45` (`10+35`) | `32` / `55` | `705` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
 | `Becoming.Witnesses` | `witnesses_and_instances` | `43` (`43+0`) | `0` / `9` | `105` | [Witnesses.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Witnesses.lean) |
@@ -52,7 +52,7 @@
 
 ## 3. Extended Domains Summary (`periphery-manifest.json`)
 
-- **Total active modules:** `151` (`110` Mathlib, `41` non-Mathlib)
+- **Total active modules:** `152` (`111` Mathlib, `41` non-Mathlib)
 
 | Layer | Modules |
 |---|---:|
@@ -60,7 +60,7 @@
 | `L1-L3-constructive` | `85` |
 | `L2-continuous` | `16` |
 | `L3-operator` | `4` |
-| `bridges-domain` | `45` |
+| `bridges-domain` | `46` |
 
 ## 4. Core Subtraction & Refactoring Backlog (Rule 4 / Rule 9)
 

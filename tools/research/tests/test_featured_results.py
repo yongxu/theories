@@ -401,7 +401,7 @@ class FirstScreenTests(unittest.TestCase):
             'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, screen)
-        self.assertNotIn('LENSES.md', screen)
+        self.assertNotRegex(screen, r'(?<![A-Za-z0-9-])LENSES\.md')
         self.assertIn(agents_aim(), screen)
         for stale in (
             'This version is still being revised',

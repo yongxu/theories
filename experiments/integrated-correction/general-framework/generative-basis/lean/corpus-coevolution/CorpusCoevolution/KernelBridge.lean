@@ -103,15 +103,15 @@ def coneStorage (delta e : Nat) : Nat :=
 theorem le_coneStorage_self (delta e : Nat) : e ≤ coneStorage delta e := by
   unfold coneStorage
   cases hBle : Nat.ble e delta with
-  | true => exact nat_ble_sound e delta hBle
-  | false => exact nat_le_refl e
+  | true => exact Nat.le_of_ble_eq_true hBle
+  | false => exact Nat.le_refl e
 
 theorem delta_le_coneStorage (delta e : Nat) : delta ≤ coneStorage delta e := by
   unfold coneStorage
   cases hBle : Nat.ble e delta with
-  | true => exact nat_le_refl delta
+  | true => exact Nat.le_refl delta
   | false =>
-    cases nat_lt_or_ge delta e with
+    cases Nat.lt_or_ge delta e with
     | inl hLt => exact Nat.le_of_lt hLt
     | inr hLe =>
       have hT : Nat.ble e delta = true := by
@@ -126,7 +126,7 @@ theorem delta_le_coneStorage (delta e : Nat) : delta ≤ coneStorage delta e := 
       exact Bool.noConfusion hBle
 
 theorem coneStorage_le_iff (delta e : Nat) : coneStorage delta e ≤ delta ↔ e ≤ delta := by
-  refine ⟨fun h => nat_le_trans (le_coneStorage_self delta e) h, fun h => ?_⟩
+  refine ⟨fun h => Nat.le_trans (le_coneStorage_self delta e) h, fun h => ?_⟩
   unfold coneStorage
   have hT : Nat.ble e delta = true := by
     induction e generalizing delta with
@@ -136,34 +136,34 @@ theorem coneStorage_le_iff (delta e : Nat) : coneStorage delta e ≤ delta ↔ e
       | zero => exact False.elim (Nat.not_succ_le_zero e' h)
       | succ d' => exact ih d' (Nat.le_of_succ_le_succ h)
   rw [hT]
-  exact nat_le_refl delta
+  exact Nat.le_refl delta
 
 theorem step_cone_algebra_above (p : TrackingParams) (hCrit : MeetsCriticalBandwidth p)
     {e : Nat} (hGt : p.delta ≤ e) :
     (p.denom - p.refresh) * e + (p.denom - p.refresh) * p.eps + p.denom * p.vW ≤ p.denom * e := by
   have hMulR : p.refresh * (p.delta + p.eps) ≤ p.refresh * (e + p.eps) :=
-    nat_mul_le_mul_left p.refresh (nat_add_le_add_right hGt p.eps)
+    Nat.mul_le_mul_left p.refresh (Nat.add_le_add_right hGt p.eps)
   have hCritE : p.denom * (p.eps + p.vW) ≤ p.refresh * (e + p.eps) :=
-    nat_le_trans hCrit hMulR
-  exact step_cone_algebra { p with delta := e } hCritE (nat_le_refl e)
+    Nat.le_trans hCrit hMulR
+  exact step_cone_algebra { p with delta := e } hCritE (Nat.le_refl e)
 
 theorem coneStorage_step_nonincrease (p : TrackingParams) (hCrit : MeetsCriticalBandwidth p)
     {e e' : Nat}
     (hStep : p.denom * e' ≤ (p.denom - p.refresh) * e + (p.denom - p.refresh) * p.eps + p.denom * p.vW) :
     coneStorage p.delta e' ≤ coneStorage p.delta e := by
-  cases nat_lt_or_ge e p.delta with
+  cases Nat.lt_or_ge e p.delta with
   | inl hLt =>
     have hLe : e ≤ p.delta := Nat.le_of_lt hLt
-    have hMul : p.denom * e' ≤ p.denom * p.delta := nat_le_trans hStep (step_cone_algebra p hCrit hLe)
+    have hMul : p.denom * e' ≤ p.denom * p.delta := Nat.le_trans hStep (step_cone_algebra p hCrit hLe)
     have he' : e' ≤ p.delta := nat_le_of_mul_le_mul_left p.denom_pos hMul
-    exact nat_le_trans ((coneStorage_le_iff p.delta e').mpr he') (delta_le_coneStorage p.delta e)
+    exact Nat.le_trans ((coneStorage_le_iff p.delta e').mpr he') (delta_le_coneStorage p.delta e)
   | inr hGe =>
-    have hMul : p.denom * e' ≤ p.denom * e := nat_le_trans hStep (step_cone_algebra_above p hCrit hGe)
+    have hMul : p.denom * e' ≤ p.denom * e := Nat.le_trans hStep (step_cone_algebra_above p hCrit hGe)
     have he' : e' ≤ e := nat_le_of_mul_le_mul_left p.denom_pos hMul
     unfold coneStorage
     cases hBle' : Nat.ble e' p.delta with
     | true => exact delta_le_coneStorage p.delta e
-    | false => exact nat_le_trans he' (le_coneStorage_self p.delta e)
+    | false => exact Nat.le_trans he' (le_coneStorage_self p.delta e)
 
 /-- Packages critical-bandwidth tracking dynamics `TrackingParams` as a `DiscreteDissipative`
 component over `natOrderedScale` with neutral input/output coupling (`0 ≤ 0`). -/
@@ -217,20 +217,20 @@ theorem coev_babel_overcoinage_overflows_stock {α β : Type}
         (∀ x, x ∈ xs → f x ∈ ys) →
         (∀ x y, x ∈ xs → y ∈ xs → f x = f y → x = y) →
         False := by
-  rcases babel_overcoinage_breaches_reserve 0 1 reserveMax (nat_le_refl 1) with ⟨n, hLtRaw⟩
+  rcases babel_overcoinage_breaches_reserve 0 1 reserveMax (Nat.le_refl 1) with ⟨n, hLtRaw⟩
   have hGt : reserveMax < n := by
-    have h0 : 0 + n * 1 = n := (Nat.zero_add (n * 1)).trans (nat_mul_one n)
+    have h0 : 0 + n * 1 = n := (Nat.zero_add (n * 1)).trans (Nat.mul_one n)
     rw [h0] at hLtRaw
     exact hLtRaw
   have hMul : n ≤ n * upkeepPerWord := by
     calc
-      n = n * 1 := (nat_mul_one n).symm
-      _ ≤ n * upkeepPerWord := nat_mul_le_mul_left n hUp
-  refine ⟨n, nat_lt_of_lt_of_le hGt (nat_le_trans hMul (Nat.le_add_left (n * upkeepPerWord) floor)), ?_⟩
+      n = n * 1 := (Nat.mul_one n).symm
+      _ ≤ n * upkeepPerWord := Nat.mul_le_mul_left n hUp
+  refine ⟨n, Nat.lt_of_lt_of_le hGt (Nat.le_trans hMul (Nat.le_add_left (n * upkeepPerWord) floor)), ?_⟩
   intro xs ys f hLen hYs hDist hCov hInj
   have hShort : ys.length < xs.length := by
     rw [hLen]
-    exact nat_lt_of_le_of_lt hYs hGt
+    exact Nat.lt_of_le_of_lt hYs hGt
   exact Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list hDist f hCov hInj hShort
 
 /-- Folds `CorpusCoevolution.Boundaries.CoevConfigHolds` directly through

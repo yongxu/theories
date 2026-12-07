@@ -144,7 +144,7 @@
         "OpenCarrierEmergence.merge_collapses_earlier_openWidens",
         "OpenCarrierEmergence.openWidens_conservative_splitMerge_and_D6"
       ],
-      "sha256": "9d973573a1c2ca20f5dfdd95bda358a8fff8ee5fa2adcd3c4e878f71cf3c137b"
+      "sha256": "9320d64a3d0617bb283ac5ef91b05f8e6c63182c096d1f3734a7848470c30aa0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/OpenCarrierEmergence/MultiAgentHistory.lean",
@@ -202,7 +202,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/open-carrier-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "99de61e91477745db7b3b2ce7552d2ca4f18f56a5132725b350267c3b4c6683c"
+      "sha256": "1e4979bb4a6818ef42a38f14ce16b275fdc9c4cc50bf65f3e3b6e2cdd7d4f103"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-emergence/check_open_carrier_emergence.py",

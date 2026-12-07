@@ -1,5 +1,6 @@
 import Init
 import Becoming.Kernel.Modal
+import Becoming.Kernel.FiniteCounting
 import LivingLanguageDynamics.OpenAnalogyRu
 
 /-!
@@ -48,14 +49,6 @@ theorem ltBool_to_lt : ∀ a b : Nat, ltBool a b = true → a < b
   | _ + 1, 0, h => Bool.noConfusion h
   | 0, _ + 1, _ => Nat.zero_lt_succ _
   | a + 1, b + 1, h => Nat.succ_lt_succ (ltBool_to_lt a b h)
-
-theorem nat_lt_of_add_lt_add_left : ∀ w a b : Nat, w + a < w + b → a < b
-  | 0, a, b, h => by
-    have h' : a < b := (Nat.zero_add a) ▸ (Nat.zero_add b) ▸ h
-    exact h'
-  | w + 1, a, b, h => by
-    rw [Nat.succ_add w a, Nat.succ_add w b] at h
-    exact nat_lt_of_add_lt_add_left w a b (Nat.lt_of_succ_lt_succ h)
 
 theorem nat_sub_lt_of_pos_le : ∀ b s : Nat, 1 ≤ s → s ≤ b → b - s < b
   | 0, 0, hPos, _ => absurd hPos (Nat.not_succ_le_zero 0)
@@ -161,7 +154,7 @@ load `warnLoad`, lead margin `leadSteps`, wait delay `waitDelay`, and probe time
 theorem competing_clocks_exact_threshold (warnLoad leadSteps waitDelay probeTime : Nat) :
     ltBool (warnLoad + (waitDelay + probeTime)) (warnLoad + leadSteps) = true ↔
       waitDelay + probeTime < leadSteps :=
-  ⟨fun h => nat_lt_of_add_lt_add_left warnLoad (waitDelay + probeTime) leadSteps (ltBool_to_lt _ _ h),
+  ⟨fun h => Becoming.Naturals.lt_of_add_lt_add_left (ltBool_to_lt _ _ h),
    fun h => ltBool_of_lt _ _ (Nat.add_lt_add_left h warnLoad)⟩
 
 theorem competing_clocks_safe_below_lead (warnLoad leadSteps waitDelay probeTime : Nat)

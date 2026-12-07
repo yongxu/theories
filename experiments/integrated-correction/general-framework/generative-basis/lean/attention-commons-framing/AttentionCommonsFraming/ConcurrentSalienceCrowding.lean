@@ -193,11 +193,6 @@ theorem containsKind_threat_replicate_threat :
   | 0, h => absurd h (Nat.not_succ_le_zero 0)
   | _ + 1, _ => rfl
 
-theorem replicate_length {α : Type} (a : α) :
-    ∀ n : Nat, (List.replicate n a).length = n
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (replicate_length a n)
-
 /-- Solo receiver state (`K = 1`, `B_total = 3`): receives the complete compliant message. -/
 def soloCommonsInit (R₀ : Nat) : FramedReceiverState :=
   ⟨compliantSenderCfg.msg, R₀, 1, true, true, true, true⟩
@@ -301,7 +296,7 @@ theorem local_open_mirror_not_closed_under_parallel_composition
   have hAggTruth : ValidTruthfulMsg allTrueWorld B_total
       (concurrentMergeMsg B_total (List.replicate K compliantSenderCfg)) := by
     refine ⟨fun _ _ => rfl, ?_⟩
-    rw [hShown, replicate_length]
+    rw [hShown, Becoming.GrammarLaws.length_replicate]
     exact Nat.le_refl B_total
   let invSolo : FramedReceiverState → Prop := fun s =>
     1 ≤ s.subC ∧ s.floorC = 1 ∧ s.agency = true ∧ s.msg = compliantSenderCfg.msg

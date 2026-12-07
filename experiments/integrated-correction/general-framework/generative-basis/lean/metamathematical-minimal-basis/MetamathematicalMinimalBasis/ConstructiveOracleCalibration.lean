@@ -88,6 +88,11 @@ theorem bool_not_false_eq_true : ∀ b : Bool, (!b) = false → b = true
   | false, h => Bool.noConfusion h
   | true, _ => rfl
 
+/-- Zero-axiom reflexivity of `Nat.beq`. -/
+theorem natBeq_refl : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => natBeq_refl n
+
 theorem bool_not_of_true : ∀ b : Bool, b = true → (!b) = false
   | true, _ => rfl
   | false, h => Bool.noConfusion h

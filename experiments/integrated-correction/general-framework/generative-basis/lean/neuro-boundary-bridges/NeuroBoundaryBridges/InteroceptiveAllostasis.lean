@@ -2,6 +2,7 @@ import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
+import NeuroBoundaryBridges.DualTraceExtinction
 
 /-!
 # Interoceptive Predictive Allostasis & Chronic Allostatic Load (`NS-07`)
@@ -232,21 +233,6 @@ theorem allostasis_wear_fiber_split
     cert
     hClosed
 
-def takePrefix {α : Type} (tr : Nat → α) : Nat → List α
-  | 0 => [tr 0]
-  | n + 1 => takePrefix tr n ++ [tr (n + 1)]
-
-theorem takePrefix_eq_of_agree {α : Type} {tr₁ tr₂ : Nat → α} (T : Nat)
-    (hAgree : ∀ t, t ≤ T → tr₁ t = tr₂ t) :
-    takePrefix tr₁ T = takePrefix tr₂ T := by
-  induction T with
-  | zero =>
-    change [tr₁ 0] = [tr₂ 0]
-    rw [hAgree 0 (Nat.le_refl 0)]
-  | succ k ih =>
-    change takePrefix tr₁ k ++ [tr₁ (k + 1)] = takePrefix tr₂ k ++ [tr₂ (k + 1)]
-    rw [ih (fun t ht => hAgree t (Nat.le_succ_of_le ht)), hAgree (k + 1) (Nat.le_refl (k + 1))]
-
 def foreverViableAllostasis (tr : Nat → AllostasisState) : Prop := ∀ t : Nat, allostasisViable (tr t)
 def goodAllostasisTrace : Nat → AllostasisState := fun _ => healthyAllostasis
 def lateWearCollapseTrace (T : Nat) : Nat → AllostasisState :=
@@ -266,12 +252,13 @@ theorem lateWearCollapseTrace_unsafe (T : Nat) : ¬ foreverViableAllostasis (lat
 /-- **Model–World Boundary (`验 ⊭`, `allostasis_prefix_undecided`):** -/
 theorem allostasis_prefix_undecided (T : Nat)
     (refutes : List Nat → Bool)
-    (hSound : ∀ tr, foreverViableAllostasis tr → refutes (takePrefix (fun t => behaviorReserveObs (tr t)) T) = false) :
-    refutes (takePrefix (fun t => behaviorReserveObs (lateWearCollapseTrace T t)) T) = false := by
+    (hSound : ∀ tr, foreverViableAllostasis tr →
+      refutes (NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => behaviorReserveObs (tr t)) T) = false) :
+    refutes (NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => behaviorReserveObs (lateWearCollapseTrace T t)) T) = false := by
   have hPrefixEq :
-      takePrefix (fun t => behaviorReserveObs (goodAllostasisTrace t)) T =
-      takePrefix (fun t => behaviorReserveObs (lateWearCollapseTrace T t)) T := by
-    apply takePrefix_eq_of_agree T
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => behaviorReserveObs (goodAllostasisTrace t)) T =
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => behaviorReserveObs (lateWearCollapseTrace T t)) T := by
+    apply NeuroBoundaryBridges.DualTraceExtinction.takePrefix_eq_of_agree T
     intro t ht
     have hBle : Nat.ble t T = true := Nat.ble_eq_true_of_le ht
     change behaviorReserveObs (goodAllostasisTrace t) =
@@ -279,7 +266,8 @@ theorem allostasis_prefix_undecided (T : Nat)
     rw [hBle]
     rfl
   exact FinitePrefixFirewall.sound_prefix_monitor_passes_bad
-    (prefixOf := fun n (tr : Nat → AllostasisState) => takePrefix (fun t => behaviorReserveObs (tr t)) n)
+    (prefixOf := fun n (tr : Nat → AllostasisState) =>
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => behaviorReserveObs (tr t)) n)
     T
     hPrefixEq
     (fun _ => ⟨le_add_right_step 2 2, le_add_right_step 1 2⟩)
