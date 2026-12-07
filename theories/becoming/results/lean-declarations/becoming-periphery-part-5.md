@@ -11,6 +11,146 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 8
 
+<a id="module-801a4032590e"></a>
+
+<details>
+<summary>GenerationalRateRace.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [InstitutionalDynamics.GenerationalRateRace.rateStep_ge_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L89) | 89 |
+| [InstitutionalDynamics.GenerationalRateRace.rateStep_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L94) | 94 |
+| [InstitutionalDynamics.GenerationalRateRace.rateOrbit_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L101) | 101 |
+| [InstitutionalDynamics.GenerationalRateRace.sub_le_of_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L112) | 112 |
+| [InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L138) | 138 |
+| [InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L176) | 176 |
+| [InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L217) | 217 |
+| [InstitutionalDynamics.GenerationalRateRace.khaldunTrace_early_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L250) | 250 |
+| [InstitutionalDynamics.GenerationalRateRace.khaldunTrace_post_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L264) | 264 |
+| [InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L287) | 287 |
+| [InstitutionalDynamics.GenerationalRateRace.hongMouths_sub_hongFields_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L324) | 324 |
+| [InstitutionalDynamics.GenerationalRateRace.hongFields_lt_hongMouths_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L357) | 357 |
+| [InstitutionalDynamics.GenerationalRateRace.hongReserve_drops_post_crossover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L378) | 378 |
+| [InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L429) | 429 |
+| [InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L452) | 452 |
+| [InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L486) | 486 |
+| [InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg_satisfies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L551) | 551 |
+| [InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L564) | 564 |
+
+Definitions and types:
+
+- `def` [InstitutionalDynamics.GenerationalRateRace.ceilSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L73) (L73)
+- `def` [InstitutionalDynamics.GenerationalRateRace.rateStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L77) (L77)
+- `def` [InstitutionalDynamics.GenerationalRateRace.rateOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L81) (L81)
+- `def` [InstitutionalDynamics.GenerationalRateRace.rateStepRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L86) (L86)
+- `def` [InstitutionalDynamics.GenerationalRateRace.rateDissipativeComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L121) (L121)
+- `def` [InstitutionalDynamics.GenerationalRateRace.khaldunTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L244) (L244)
+- `def` [InstitutionalDynamics.GenerationalRateRace.hongMouths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L309) (L309)
+- `def` [InstitutionalDynamics.GenerationalRateRace.hongFields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L312) (L312)
+- `def` [InstitutionalDynamics.GenerationalRateRace.hongCrossoverStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L315) (L315)
+- `def` [InstitutionalDynamics.GenerationalRateRace.hongReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L319) (L319)
+- `def` [InstitutionalDynamics.GenerationalRateRace.ratePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L447) (L447)
+- `structure` [InstitutionalDynamics.GenerationalRateRace.RateRaceCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L526) (L526)
+- `structure` [InstitutionalDynamics.GenerationalRateRace.RateRaceValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L533) (L533)
+- `def` [InstitutionalDynamics.GenerationalRateRace.RateRaceMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L538) (L538)
+- `def` [InstitutionalDynamics.GenerationalRateRace.RateRaceNormativeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L545) (L545)
+- `def` [InstitutionalDynamics.GenerationalRateRace.rateRaceWitnessCfg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean#L548) (L548)
+
+</details>
+
+<a id="module-dd12eff2e8af"></a>
+
+<details>
+<summary>InterconnectedBecomingCore.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Recurrence`, `Becoming.Interdependence`, `Becoming.Boundaries`, `Becoming.BoundedSignificance`, `Becoming.DownstreamConcernAndMediatedReturn`, `Becoming.EvaluativeIndependence`, `Becoming.PremiseRecognition`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [InterconnectedBecoming.det_orbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L119) | 119 |
+| [InterconnectedBecoming.det_orbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L123) | 123 |
+| [InterconnectedBecoming.reach_det_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L127) | 127 |
+| [InterconnectedBecoming.stasis_never_living_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L147) | 147 |
+| [InterconnectedBecoming.collapse_never_living_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L165) | 165 |
+| [InterconnectedBecoming.non_self_boundary_relativity_and_whole_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L184) | 184 |
+| [InterconnectedBecoming.cognitive_boundary_covers_feeders_and_refutes_blindspot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L205) | 205 |
+| [InterconnectedBecoming.widening_boundary_meets_unrestricted_on_connected_whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L225) | 225 |
+| [InterconnectedBecoming.natMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L268) | 268 |
+| [InterconnectedBecoming.sub_natMin_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L274) | 274 |
+| [InterconnectedBecoming.decoupled_extractive_firewall_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L327) | 327 |
+| [InterconnectedBecoming.coupled_extractive_destroys_own_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L413) | 413 |
+| [InterconnectedBecoming.coupled_cooperation_preserves_joint_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L523) | 523 |
+| [InterconnectedBecoming.local_tom_vs_causal_interdependence_duality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L564) | 564 |
+| [InterconnectedBecoming.alternatingEnv_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L642) | 642 |
+| [InterconnectedBecoming.alternatingEnv_double_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L651) | 651 |
+| [InterconnectedBecoming.frozen_monoculture_fails_dance_and_crashes_on_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L676) | 676 |
+| [InterconnectedBecoming.diverse_dance_survives_arbitrary_env_shifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L757) | 757 |
+| [InterconnectedBecoming.collapse_stasis_dance_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L856) | 856 |
+| [InterconnectedBecoming.reexam_joy_static_sufficiency_vs_generative_dance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L918) | 918 |
+| [InterconnectedBecoming.reexam_costless_envy_sabotage_backfires_under_interdependence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L960) | 960 |
+| [InterconnectedBecoming.reexam_closed_channel_severs_dance_synchronization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1089) | 1089 |
+| [InterconnectedBecoming.reexam_nonself_preserves_dancer_vs_unbounded_transfer_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1237) | 1237 |
+| [InterconnectedBecoming.causal_dependence_three_way_exhaustive_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1374) | 1374 |
+| [InterconnectedBecoming.regime3_uncoupled_and_retired_feeder_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1445) | 1445 |
+| [InterconnectedBecoming.regime4_finite_uncoupling_never_certifies_irrelevance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1619) | 1619 |
+| [InterconnectedBecoming.exact_seat_of_shengsheng_boundary_invariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1713) | 1713 |
+| [InterconnectedBecoming.interconnected_becoming_complete_picture_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1738) | 1738 |
+
+Definitions and types:
+
+- `abbrev` [InterconnectedBecoming.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L112) (L112)
+- `abbrev` [InterconnectedBecoming.detProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L116) (L116)
+- `def` [InterconnectedBecoming.LivingDance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L138) (L138)
+- `structure` [InterconnectedBecoming.CoupledSocialState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L245) (L245)
+- `inductive` [InterconnectedBecoming.SocialPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L251) (L251)
+- `inductive` [InterconnectedBecoming.WorldCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L260) (L260)
+- `def` [InterconnectedBecoming.natMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L265) (L265)
+- `def` [InterconnectedBecoming.socialEcoStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L284) (L284)
+- `abbrev` [InterconnectedBecoming.socialEcoOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L301) (L301)
+- `abbrev` [InterconnectedBecoming.socialEcoProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L305) (L305)
+- `def` [InterconnectedBecoming.DecoupledToMAndEgoLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L310) (L310)
+- `def` [InterconnectedBecoming.JointCareTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L317) (L317)
+- `structure` [InterconnectedBecoming.DanceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L596) (L596)
+- `inductive` [InterconnectedBecoming.DanceRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L610) (L610)
+- `def` [InterconnectedBecoming.danceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L616) (L616)
+- `abbrev` [InterconnectedBecoming.danceOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L628) (L628)
+- `abbrev` [InterconnectedBecoming.danceProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L632) (L632)
+- `def` [InterconnectedBecoming.alternatingEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L638) (L638)
+- `def` [InterconnectedBecoming.constantFalseEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L657) (L657)
+- `def` [InterconnectedBecoming.constantTrueEnv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L660) (L660)
+- `def` [InterconnectedBecoming.danceViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L663) (L663)
+- `def` [InterconnectedBecoming.allBoolPhases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L667) (L667)
+- `structure` [InterconnectedBecoming.CoupledEnvyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L935) (L935)
+- `inductive` [InterconnectedBecoming.CoupledEnvyPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L939) (L939)
+- `def` [InterconnectedBecoming.coupledEnvyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L943) (L943)
+- `structure` [InterconnectedBecoming.SyncDanceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1063) (L1063)
+- `def` [InterconnectedBecoming.syncDanceStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1075) (L1075)
+- `inductive` [InterconnectedBecoming.CareBoundaryMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1206) (L1206)
+- `def` [InterconnectedBecoming.careBoundaryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1211) (L1211)
+- `def` [InterconnectedBecoming.IsPersistentFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1351) (L1351)
+- `def` [InterconnectedBecoming.IsRetiredFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1358) (L1358)
+- `def` [InterconnectedBecoming.IsNeverFeeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1363) (L1363)
+- `structure` [InterconnectedBecoming.DanceWithDownstreamState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1401) (L1401)
+- `inductive` [InterconnectedBecoming.DownstreamPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1408) (L1408)
+- `def` [InterconnectedBecoming.danceDownstreamStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1412) (L1412)
+- `def` [InterconnectedBecoming.OwnLivingDanceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1421) (L1421)
+- `def` [InterconnectedBecoming.IncludesDownstreamCare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1427) (L1427)
+- `structure` [InterconnectedBecoming.BoundaryTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1591) (L1591)
+- `def` [InterconnectedBecoming.PermanentlyUncoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1599) (L1599)
+- `def` [InterconnectedBecoming.boundaryObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingCore.lean#L1603) (L1603)
+
+</details>
+
 <a id="module-faea6a3ebb58"></a>
 
 <details>
@@ -4439,164 +4579,6 @@ Definitions and types:
 - `def` [OpenCarrierIdentity.mixedTrajA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1400) (L1400)
 - `def` [OpenCarrierIdentity.mixedTrajB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1412) (L1412)
 - `structure` [OpenCarrierIdentity.MixedTurnoverSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/OpenCarrierWidening.lean#L1554) (L1554)
-
-</details>
-
-<a id="module-024c5b81adc2"></a>
-
-<details>
-<summary>SplitMergeLineage.lean — 80 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean`
-
-Imports: `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenCarrierIdentity.spanEquiv_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L92) | 92 |
-| [OpenCarrierIdentity.spanEquiv_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L95) | 95 |
-| [OpenCarrierIdentity.spanEquiv_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L99) | 99 |
-| [OpenCarrierIdentity.spanEquiv_iff_refines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L103) | 103 |
-| [OpenCarrierIdentity.spanComp_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L109) | 109 |
-| [OpenCarrierIdentity.spanComp_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L117) | 117 |
-| [OpenCarrierIdentity.spanComp_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L124) | 124 |
-| [OpenCarrierIdentity.spanComp_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L130) | 130 |
-| [OpenCarrierIdentity.spanComp_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L138) | 138 |
-| [OpenCarrierIdentity.spanConverse_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L144) | 144 |
-| [OpenCarrierIdentity.spanConverse_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L148) | 148 |
-| [OpenCarrierIdentity.functionalStep_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L155) | 155 |
-| [OpenCarrierIdentity.LineageChain.length_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L197) | 197 |
-| [OpenCarrierIdentity.LineageChain.append_nil_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L204) | 204 |
-| [OpenCarrierIdentity.LineageChain.append_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L209) | 209 |
-| [OpenCarrierIdentity.LineageChain.collapse_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L215) | 215 |
-| [OpenCarrierIdentity.LineageChain.collapse_snoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L224) | 224 |
-| [OpenCarrierIdentity.LineageChain.collapse_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L230) | 230 |
-| [OpenCarrierIdentity.lineageTrace_to_collapse_link](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L250) | 250 |
-| [OpenCarrierIdentity.collapse_link_to_nonempty_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L256) | 256 |
-| [OpenCarrierIdentity.collapse_link_iff_nonempty_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L266) | 266 |
-| [OpenCarrierIdentity.isBirthSpan_iff_not_hasPredecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L333) | 333 |
-| [OpenCarrierIdentity.isDeathSpan_iff_not_hasSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L337) | 337 |
-| [OpenCarrierIdentity.isBirthSpan_converse_iff_isDeathSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L341) | 341 |
-| [OpenCarrierIdentity.isDeathSpan_converse_iff_isBirthSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L345) | 345 |
-| [OpenCarrierIdentity.isSplitSpan_converse_iff_isMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L349) | 349 |
-| [OpenCarrierIdentity.isChimericRecomb_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L355) | 355 |
-| [OpenCarrierIdentity.two_distinct_members_of_two_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L374) | 374 |
-| [OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L382) | 382 |
-| [OpenCarrierIdentity.IsSplitSpan.to_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L397) | 397 |
-| [OpenCarrierIdentity.IsMergeSpan.to_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L403) | 403 |
-| [OpenCarrierIdentity.birthExtensionStep_none_isBirth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L439) | 439 |
-| [OpenCarrierIdentity.deathRestrictionStep_none_isDeath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L443) | 443 |
-| [OpenCarrierIdentity.forkStep_isSplitSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L447) | 447 |
-| [OpenCarrierIdentity.mergeStep_isMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L460) | 460 |
-| [OpenCarrierIdentity.completeSpan_bool_isChimeric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L474) | 474 |
-| [OpenCarrierIdentity.chimericMixStep_bool_has_split_and_merge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L486) | 486 |
-| [OpenCarrierIdentity.spanComp_preserves_birth_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L495) | 495 |
-| [OpenCarrierIdentity.spanComp_preserves_death_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L501) | 501 |
-| [OpenCarrierIdentity.spanComp_delayed_death](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L507) | 507 |
-| [OpenCarrierIdentity.spanComp_split_propagates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L513) | 513 |
-| [OpenCarrierIdentity.spanComp_merge_propagates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L521) | 521 |
-| [OpenCarrierIdentity.spanComp_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L533) | 533 |
-| [OpenCarrierIdentity.modal_closed_iff_self_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L541) | 541 |
-| [OpenCarrierIdentity.closed_of_self_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L546) | 546 |
-| [OpenCarrierIdentity.heterogeneous_no_fixed_bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L558) | 558 |
-
-Definitions and types:
-
-- `structure` [OpenCarrierIdentity.CarrierStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L52) (L52)
-- `def` [OpenCarrierIdentity.SpanId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L56) (L56)
-- `def` [OpenCarrierIdentity.SpanComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L60) (L60)
-- `def` [OpenCarrierIdentity.SpanConverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L65) (L65)
-- `def` [OpenCarrierIdentity.SpanRefines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L69) (L69)
-- `def` [OpenCarrierIdentity.SpanEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L73) (L73)
-- `def` [OpenCarrierIdentity.functionalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L77) (L77)
-- `def` [OpenCarrierIdentity.subStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L81) (L81)
-- `def` [OpenCarrierIdentity.completeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L85) (L85)
-- `def` [OpenCarrierIdentity.emptySpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L89) (L89)
-- `inductive` [OpenCarrierIdentity.LineageChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L165) (L165)
-- `def` [OpenCarrierIdentity.LineageChain.length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L173) (L173)
-- `def` [OpenCarrierIdentity.LineageChain.collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L178) (L178)
-- `def` [OpenCarrierIdentity.LineageChain.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L183) (L183)
-- `def` [OpenCarrierIdentity.LineageChain.snoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L188) (L188)
-- `def` [OpenCarrierIdentity.LineageChain.reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L193) (L193)
-- `inductive` [OpenCarrierIdentity.LineageTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L244) (L244)
-- `def` [OpenCarrierIdentity.HasPredecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L273) (L273)
-- `def` [OpenCarrierIdentity.HasSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L277) (L277)
-- `def` [OpenCarrierIdentity.IsBirthSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L281) (L281)
-- `def` [OpenCarrierIdentity.IsDeathSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L285) (L285)
-- `def` [OpenCarrierIdentity.IsSplitPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L289) (L289)
-- `structure` [OpenCarrierIdentity.IsSplitSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L294) (L294)
-- `def` [OpenCarrierIdentity.IsMergePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L300) (L300)
-- `structure` [OpenCarrierIdentity.IsMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L305) (L305)
-- `structure` [OpenCarrierIdentity.IsChimericRecomb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L313) (L313)
-- `structure` [OpenCarrierIdentity.IsCompleteChimeric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L325) (L325)
-- `def` [OpenCarrierIdentity.birthExtensionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L412) (L412)
-- `def` [OpenCarrierIdentity.deathRestrictionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L419) (L419)
-- `def` [OpenCarrierIdentity.forkStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L425) (L425)
-- `def` [OpenCarrierIdentity.mergeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L429) (L429)
-- `def` [OpenCarrierIdentity.chimericMixStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L434) (L434)
-- `def` [OpenCarrierIdentity.SpanInherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L530) (L530)
-- `def` [OpenCarrierIdentity.heterogeneousSizeShiftChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L552) (L552)
-
-</details>
-
-<a id="module-d41c629a7152"></a>
-
-<details>
-<summary>OpenFrontier.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean`
-
-Imports: `OpenFrontier.ConcernMorphogenesis`, `OpenFrontier.EvolvingCertificatesCore`, `OpenFrontier.EvolvingCertificates`, `OpenFrontier.NonMarkovRobustness`, `OpenFrontier.BasinSelectionFirewall`, `OpenFrontier.InfiniteDimAndRecovery`, `OpenFrontier.AsymmetricZhige`, `OpenFrontier.Synthesis`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-85cf1e621c40"></a>
-
-<details>
-<summary>AsymmetricZhige.lean — 10 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean`
-
-Imports: `OverlappingBoundaries.StoppingConflictCore`, `OverlappingBoundaries.StoppingConflictDynamics`, `ResourceSpectrum.AsymptoticSpectrum`, `ResourceSpectrum.SharedObservationGeometry`, `ConstructiveSynthesis.WaldChernoffDetection`, `Becoming.EvaluativeIndependence`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L93) | 93 |
-| [OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L182) | 182 |
-| [OpenFrontier.AsymmetricZhige.endogenous_c1_discovery_flips_zerosum_to_positive_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L239) | 239 |
-| [OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L338) | 338 |
-| [OpenFrontier.AsymmetricZhige.interdependence_restores_deterrence_below_asymmetry_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L433) | 433 |
-| [OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L503) | 503 |
-| [OpenFrontier.AsymmetricZhige.asymmetric_zhige_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L599) | 599 |
-
-Definitions and types:
-
-- `def` [OpenFrontier.AsymmetricZhige.c1WidenedTemptation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L214) (L214)
-- `def` [OpenFrontier.AsymmetricZhige.asymmetryHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L413) (L413)
-- `def` [OpenFrontier.AsymmetricZhige.netPredationGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L418) (L418)
-
-</details>
-
-<a id="module-a798c6cc6dc7"></a>
-
-<details>
-<summary>BasinSelectionFirewall.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean`
-
-Imports: `OpenFrontier.BasinSelectionFirewallTheory`, `OpenFrontier.BasinSelectionFirewallWitnesses`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 
