@@ -4257,5 +4257,44 @@ Definitions and types:
 
 </details>
 
+<a id="module-e89a65bff289"></a>
+
+<details>
+<summary>HoldBeforeSteeringWitnesses.lean — 20 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean`
+
+Imports: `GenerativeViability.HoldBeforeSteeringTheory`, `GenerativeViability.HoldBeforeSteeringOrdered`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.HoldBeforeSteering.inhibitory_hold_buys_reading_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L18) | 18 |
+| [GenerativeViability.HoldBeforeSteering.holdKeepsFloorSteerFalls_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L91) | 91 |
+| [GenerativeViability.HoldBeforeSteering.nat_pred_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L99) | 99 |
+| [GenerativeViability.HoldBeforeSteering.nat_pred_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L103) | 103 |
+| [GenerativeViability.HoldBeforeSteering.nat_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L107) | 107 |
+| [GenerativeViability.HoldBeforeSteering.nat_sub_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L111) | 111 |
+| [GenerativeViability.HoldBeforeSteering.add_sub_self_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L115) | 115 |
+| [GenerativeViability.HoldBeforeSteering.preHoldReserve_balanced_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L128) | 128 |
+| [GenerativeViability.HoldBeforeSteering.chronic_false_alarms_exhaust_rescue_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L147) | 147 |
+| [GenerativeViability.HoldBeforeSteering.cappedPreHoldReserve_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L213) | 213 |
+| [GenerativeViability.HoldBeforeSteering.confirmPreHoldReserve_isolated_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L247) | 247 |
+| [GenerativeViability.HoldBeforeSteering.calibrated_hold_cap_and_two_tick_confirm_rescue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L264) | 264 |
+| [GenerativeViability.HoldBeforeSteering.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L312) | 312 |
+
+Definitions and types:
+
+- `def` [GenerativeViability.HoldBeforeSteering.witnessFlowParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L79) (L79)
+- `def` [GenerativeViability.HoldBeforeSteering.HoldKeepsFloorSteerFalls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L81) (L81)
+- `def` [GenerativeViability.HoldBeforeSteering.alarmCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L118) (L118)
+- `def` [GenerativeViability.HoldBeforeSteering.preHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L122) (L122)
+- `def` [GenerativeViability.HoldBeforeSteering.cappedPreHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L203) (L203)
+- `def` [GenerativeViability.HoldBeforeSteering.isolatedAlarms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L237) (L237)
+- `def` [GenerativeViability.HoldBeforeSteering.confirmPreHoldReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteeringWitnesses.lean#L241) (L241)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
 

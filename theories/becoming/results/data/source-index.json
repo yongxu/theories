@@ -7984,6 +7984,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
         "tools/daoli.py"
@@ -8104,6 +8105,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "tools/daoli.py"
@@ -14260,6 +14262,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -14331,6 +14334,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -15211,6 +15215,48 @@
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+      ]
+    },
+    "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md": {
+      "title": "Type III AQFT, Borchers–Wiesbrock HSMI, Connes Cocycle, and QNEC (`CFP11C`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp11-typeiii-qnec-lab/test_typeiii_qnec_lab.py",
+        "experiments/cfp11-typeiii-qnec-lab/typeiii_hsmi_cocycle_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ]
+    },
+    "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md": {
+      "title": "III 型代数量子场论、Borchers–Wiesbrock 半侧模包含、Connes 上链与 QNEC（`CFP11C`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp11-typeiii-qnec-lab/test_typeiii_qnec_lab.py",
+        "experiments/cfp11-typeiii-qnec-lab/typeiii_hsmi_cocycle_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md"
       ]
     },
     "theories/becoming/topics/UNIFICATION-FRONTIERS.md": {

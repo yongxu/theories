@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3196,
-    "distinct_byte_contents": 2819,
+    "lean_paths": 3201,
+    "distinct_byte_contents": 2824,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2002
+      "working-source": 2007
     },
-    "working_named_theorem_lemma_occurrences": 56945,
-    "working_explicit_named_declaration_occurrences": 88813,
+    "working_named_theorem_lemma_occurrences": 57001,
+    "working_explicit_named_declaration_occurrences": 88905,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 716,
+      "becoming-periphery": 720,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 189,
+      "core": 190,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -19043,7 +19043,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -27173,7 +27175,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -29187,6 +29191,63 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/HeadlineContracts.lean",
+      "sha256": "35f297963943e65a7105fe9b13dcbe72c858b3c2c70da75f0f7539805a876be9",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean",
+      "sha256": "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "sha256": "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+      "sha256": "9414821550b997cc00844cc0356214eee0a015ade89415a2b0763755e1d19d72",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+      "sha256": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -203856,6 +203917,23 @@
       },
       "print_axioms_commands": 0
     },
+    "35f297963943e65a7105fe9b13dcbe72c858b3c2c70da75f0f7539805a876be9": {
+      "byte_size": 17141,
+      "line_count": 356,
+      "imports": [
+        "TypeIIIQNEC"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "35fe68f1e18774094579738a7959a819e345507f6621ae97750fec770bcd7849": {
       "byte_size": 38936,
       "line_count": 709,
@@ -358423,6 +358501,284 @@
       },
       "print_axioms_commands": 0
     },
+    "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a": {
+      "byte_size": 34313,
+      "line_count": 719,
+      "imports": [
+        "QuantumFrontierFoundations.AlgebraicQFTAndModularFlow",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "HalfSidedModularInclusion",
+          "qualified_name_hint": "TypeIIIQNEC.HalfSidedModularInclusion",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_boost_star_eq_neg",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_boost_star_eq_neg",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_trans_star_eq_neg",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_trans_star_eq_neg",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_affine_comm_star",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_affine_comm_star",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_nested_of_le",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_nested_of_le",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_boost_scales_alg",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_boost_scales_alg",
+          "line": 131
+        },
+        {
+          "kind": "abbrev",
+          "name": "L2Real",
+          "qualified_name_hint": "TypeIIIQNEC.L2Real",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "memℓp_real_two_iff",
+          "qualified_name_hint": "TypeIIIQNEC.memℓp_real_two_iff",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "l2Real_norm_sq_eq_tsum",
+          "qualified_name_hint": "TypeIIIQNEC.l2Real_norm_sq_eq_tsum",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "permFun",
+          "qualified_name_hint": "TypeIIIQNEC.permFun",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "permFun_norm",
+          "qualified_name_hint": "TypeIIIQNEC.permFun_norm",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "permOp",
+          "qualified_name_hint": "TypeIIIQNEC.permOp",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "permOp_apply",
+          "qualified_name_hint": "TypeIIIQNEC.permOp_apply",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "permOp_refl",
+          "qualified_name_hint": "TypeIIIQNEC.permOp_refl",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "permOp_trans",
+          "qualified_name_hint": "TypeIIIQNEC.permOp_trans",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "star_permOp",
+          "qualified_name_hint": "TypeIIIQNEC.star_permOp",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "permOp_unitary",
+          "qualified_name_hint": "TypeIIIQNEC.permOp_unitary",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "boostEquiv",
+          "qualified_name_hint": "TypeIIIQNEC.boostEquiv",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "transEquiv",
+          "qualified_name_hint": "TypeIIIQNEC.transEquiv",
+          "line": 260
+        },
+        {
+          "kind": "def",
+          "name": "affineBoostOp",
+          "qualified_name_hint": "TypeIIIQNEC.affineBoostOp",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "affineTransOp",
+          "qualified_name_hint": "TypeIIIQNEC.affineTransOp",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "affineBoostOp_zero",
+          "qualified_name_hint": "TypeIIIQNEC.affineBoostOp_zero",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "affineBoostOp_add",
+          "qualified_name_hint": "TypeIIIQNEC.affineBoostOp_add",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "affineTransOp_zero",
+          "qualified_name_hint": "TypeIIIQNEC.affineTransOp_zero",
+          "line": 294
+        },
+        {
+          "kind": "theorem",
+          "name": "affineTransOp_add",
+          "qualified_name_hint": "TypeIIIQNEC.affineTransOp_add",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "affine_borchers_wiesbrock",
+          "qualified_name_hint": "TypeIIIQNEC.affine_borchers_wiesbrock",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "pointProjFun",
+          "qualified_name_hint": "TypeIIIQNEC.pointProjFun",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "pointProjFun_norm_le",
+          "qualified_name_hint": "TypeIIIQNEC.pointProjFun_norm_le",
+          "line": 334
+        },
+        {
+          "kind": "def",
+          "name": "pointProj",
+          "qualified_name_hint": "TypeIIIQNEC.pointProj",
+          "line": 348
+        },
+        {
+          "kind": "theorem",
+          "name": "pointProj_star",
+          "qualified_name_hint": "TypeIIIQNEC.pointProj_star",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "trans_conj_pointProj",
+          "qualified_name_hint": "TypeIIIQNEC.trans_conj_pointProj",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "boost_conj_pointProj",
+          "qualified_name_hint": "TypeIIIQNEC.boost_conj_pointProj",
+          "line": 398
+        },
+        {
+          "kind": "def",
+          "name": "affineAlgAt",
+          "qualified_name_hint": "TypeIIIQNEC.affineAlgAt",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_affineAlgAt_iff",
+          "qualified_name_hint": "TypeIIIQNEC.mem_affineAlgAt_iff",
+          "line": 436
+        },
+        {
+          "kind": "def",
+          "name": "affineHSMIWitness",
+          "qualified_name_hint": "TypeIIIQNEC.affineHSMIWitness",
+          "line": 450
+        },
+        {
+          "kind": "def",
+          "name": "l2RealBasis",
+          "qualified_name_hint": "TypeIIIQNEC.l2RealBasis",
+          "line": 569
+        },
+        {
+          "kind": "theorem",
+          "name": "affineTransOp_one_ne_one",
+          "qualified_name_hint": "TypeIIIQNEC.affineTransOp_one_ne_one",
+          "line": 578
+        },
+        {
+          "kind": "structure",
+          "name": "HSMIGeneratorPair",
+          "qualified_name_hint": "TypeIIIQNEC.HSMIGeneratorPair",
+          "line": 600
+        },
+        {
+          "kind": "def",
+          "name": "shiftedModularOp",
+          "qualified_name_hint": "TypeIIIQNEC.shiftedModularOp",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_anec_positivity",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_anec_positivity",
+          "line": 617
+        },
+        {
+          "kind": "theorem",
+          "name": "hsmi_modular_hamiltonian_shift",
+          "qualified_name_hint": "TypeIIIQNEC.hsmi_modular_hamiltonian_shift",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "misaligned_boost_breaks_hsmi_scaling",
+          "qualified_name_hint": "TypeIIIQNEC.misaligned_boost_breaks_hsmi_scaling",
+          "line": 689
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 12,
+        "structure": 2,
+        "theorem": 27
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "6388fd9a3ba58aedb78de84ef8c44af227e5033b4524db1085772aae1bfd22b0": {
       "byte_size": 12816,
       "line_count": 269,
@@ -402019,6 +402375,148 @@
         "unsafe": []
       },
       "print_axioms_commands": 40
+    },
+    "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d": {
+      "byte_size": 13141,
+      "line_count": 261,
+      "imports": [
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TypeIIIQNECConfig",
+          "qualified_name_hint": "TypeIIIQNEC.TypeIIIQNECConfig",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "TypeIIIQNECLaw",
+          "qualified_name_hint": "TypeIIIQNEC.TypeIIIQNECLaw",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIIIQNECLaw_holds",
+          "qualified_name_hint": "TypeIIIQNEC.typeIIIQNECLaw_holds",
+          "line": 108
+        },
+        {
+          "kind": "def",
+          "name": "typeIIIQNECConfigWitness",
+          "qualified_name_hint": "TypeIIIQNEC.typeIIIQNECConfigWitness",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIIIQNECLaw_inhabited",
+          "qualified_name_hint": "TypeIIIQNEC.typeIIIQNECLaw_inhabited",
+          "line": 135
+        },
+        {
+          "kind": "structure",
+          "name": "FourDInteractingQFTSpec",
+          "qualified_name_hint": "TypeIIIQNEC.FourDInteractingQFTSpec",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "unproved4DInteractingQFT",
+          "qualified_name_hint": "TypeIIIQNEC.unproved4DInteractingQFT",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "TypeIIIQNECWith4DQFT",
+          "qualified_name_hint": "TypeIIIQNEC.TypeIIIQNECWith4DQFT",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "FourDInteractingQFTCertified",
+          "qualified_name_hint": "TypeIIIQNEC.FourDInteractingQFTCertified",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_qnec_cannot_entail_4d_interacting_qft_existence",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence",
+          "line": 164
+        },
+        {
+          "kind": "structure",
+          "name": "CurvedSpacetimeQFCSpec",
+          "qualified_name_hint": "TypeIIIQNEC.CurvedSpacetimeQFCSpec",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "unprovedCurvedQFC",
+          "qualified_name_hint": "TypeIIIQNEC.unprovedCurvedQFC",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "TypeIIIQNECWithCurvedQFC",
+          "qualified_name_hint": "TypeIIIQNEC.TypeIIIQNECWithCurvedQFC",
+          "line": 186
+        },
+        {
+          "kind": "def",
+          "name": "CurvedSpacetimeQFCCertified",
+          "qualified_name_hint": "TypeIIIQNEC.CurvedSpacetimeQFCCertified",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_qnec_cannot_entail_general_curved_qfc",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_cut_prefix_cannot_certify_typeIII_qnec",
+          "qualified_name_hint": "TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "typeIIIQNECBoundaryWitness",
+          "qualified_name_hint": "TypeIIIQNEC.typeIIIQNECBoundaryWitness",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_qnec_evaluative_non_entails",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_qnec_evaluative_non_entails",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_qnec_cannot_entail_target",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_qnec_cannot_entail_target",
+          "line": 249
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "structure": 4,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "70c23d5f9ff3fffd45dce14c22f19d5a7548551a0513b1970737151a8c9f7221": {
       "byte_size": 23506,
@@ -514238,6 +514736,153 @@
       },
       "print_axioms_commands": 0
     },
+    "9414821550b997cc00844cc0356214eee0a015ade89415a2b0763755e1d19d72": {
+      "byte_size": 36456,
+      "line_count": 632,
+      "imports": [
+        "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ConnesCocycleFlow",
+          "qualified_name_hint": "TypeIIIQNEC.ConnesCocycleFlow",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "cocycle_flow_intertwining",
+          "qualified_name_hint": "TypeIIIQNEC.cocycle_flow_intertwining",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "cocycle_flow_preserves_algebra_expectation",
+          "qualified_name_hint": "TypeIIIQNEC.cocycle_flow_preserves_algebra_expectation",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "matrixComplexPower",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixComplexPower_zero",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower_zero",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixComplexPower_add",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower_add",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixComplexPower_conjTranspose",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower_conjTranspose",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixComplexPower_isUnitary",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower_isUnitary",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixComplexPower_eq_of_witness",
+          "qualified_name_hint": "TypeIIIQNEC.matrixComplexPower_eq_of_witness",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "matrixConnesCocycle",
+          "qualified_name_hint": "TypeIIIQNEC.matrixConnesCocycle",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixConnesCocycle_zero",
+          "qualified_name_hint": "TypeIIIQNEC.matrixConnesCocycle_zero",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixConnesCocycle_unitary",
+          "qualified_name_hint": "TypeIIIQNEC.matrixConnesCocycle_unitary",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "matrixConnesCocycle_law",
+          "qualified_name_hint": "TypeIIIQNEC.matrixConnesCocycle_law",
+          "line": 230
+        },
+        {
+          "kind": "def",
+          "name": "matrixConnesCocycleFlow",
+          "qualified_name_hint": "TypeIIIQNEC.matrixConnesCocycleFlow",
+          "line": 262
+        },
+        {
+          "kind": "def",
+          "name": "localPerturbSpectralWitness",
+          "qualified_name_hint": "TypeIIIQNEC.localPerturbSpectralWitness",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "localPerturb_isPosDef",
+          "qualified_name_hint": "TypeIIIQNEC.localPerturb_isPosDef",
+          "line": 349
+        },
+        {
+          "kind": "theorem",
+          "name": "powersCylinderState_isPosDef",
+          "qualified_name_hint": "TypeIIIQNEC.powersCylinderState_isPosDef",
+          "line": 359
+        },
+        {
+          "kind": "def",
+          "name": "powersCylinderSpectralWitness",
+          "qualified_name_hint": "TypeIIIQNEC.powersCylinderSpectralWitness",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "powersConnesCocycle_cutoff_independent",
+          "qualified_name_hint": "TypeIIIQNEC.powersConnesCocycle_cutoff_independent",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "kms_strip_sum_rule_convexity",
+          "qualified_name_hint": "TypeIIIQNEC.kms_strip_sum_rule_convexity",
+          "line": 571
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 1,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "941d6da9eb9c83acd79bc065658b45aa8896e4de85917c991fa3c778b6b9a8cd": {
       "byte_size": 1452,
       "line_count": 35,
@@ -542110,6 +542755,99 @@
         "def": 48,
         "structure": 4,
         "theorem": 129
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1": {
+      "byte_size": 25253,
+      "line_count": 468,
+      "imports": [
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "NullCutArakiSystem",
+          "qualified_name_hint": "TypeIIIQNEC.NullCutArakiSystem",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "canonicalNullCutArakiSystem",
+          "qualified_name_hint": "TypeIIIQNEC.canonicalNullCutArakiSystem",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_qnec_from_hsmi_and_anec",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_qnec_from_hsmi_and_anec",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "araki_qnec_finite_while_vn_diverges",
+          "qualified_name_hint": "TypeIIIQNEC.araki_qnec_finite_while_vn_diverges",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "araki_qnec_iff_stress_tensor_qnec",
+          "qualified_name_hint": "TypeIIIQNEC.araki_qnec_iff_stress_tensor_qnec",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "clpw_crossed_product_qnec_to_qfc",
+          "qualified_name_hint": "TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "araki_qnec_focusing_sign_matches_raychaudhuri",
+          "qualified_name_hint": "TypeIIIQNEC.araki_qnec_focusing_sign_matches_raychaudhuri",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "anec_violation_breaks_qnec_convexity",
+          "qualified_name_hint": "TypeIIIQNEC.anec_violation_breaks_qnec_convexity",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "curved_shear_breaks_exact_hsmi",
+          "qualified_name_hint": "TypeIIIQNEC.curved_shear_breaks_exact_hsmi",
+          "line": 405
+        },
+        {
+          "kind": "structure",
+          "name": "TypeIIITraceVsArakiSummary",
+          "qualified_name_hint": "TypeIIIQNEC.TypeIIITraceVsArakiSummary",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "typeIII_trace_obstruction_vs_araki_survival",
+          "qualified_name_hint": "TypeIIIQNEC.typeIII_trace_obstruction_vs_araki_survival",
+          "line": 454
+        }
+      ],
+      "declaration_counts": {
+        "def": 1,
+        "structure": 2,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
