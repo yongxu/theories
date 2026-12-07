@@ -14,7 +14,7 @@ use daoli_kernel::{
 };
 
 use crate::ast::{
-    BinderKind, DeclElabMeta, ETerm, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule,
+    BinderKind, DeclElabMeta, ETerm, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule, STactic,
 };
 use crate::error::ElabError;
 use crate::tactic;
@@ -564,6 +564,21 @@ impl<'a> ElabContext<'a> {
         None
     }
 
+    fn resolve_global_id(&self, name: &str) -> Option<ConstId> {
+        if let Some(&cid) = self.state.name_to_id.get(name) {
+            return Some(cid);
+        }
+        if let Some((lhs, rhs)) = name.split_once('之') {
+            if !lhs.is_empty() && !rhs.is_empty() {
+                let dotted = format!("{}.{}", lhs, rhs);
+                if let Some(&cid) = self.state.name_to_id.get(&dotted) {
+                    return Some(cid);
+                }
+            }
+        }
+        None
+    }
+
     /// Infer `(elaborated_term, type, taint_effect)` in `ctx`.
     pub fn infer(
         &mut self,
@@ -639,8 +654,8 @@ impl<'a> ElabContext<'a> {
                     let eff = entry.eff.clone();
                     return Ok((ETerm::Var(idx), ty, eff));
                 }
-                // Global constant lookup
-                let Some(&cid) = self.state.name_to_id.get(name) else {
+                // Global constant lookup (exact first, then classical `X之Y` -> `X.Y` fallback)
+                let Some(cid) = self.resolve_global_id(name) else {
                     return Err(ElabError::UnknownIdent(name.clone()));
                 };
                 let decl = self
@@ -1562,11 +1577,15 @@ pub fn elaborate_module_ext(
         tc.merge(&seed.tc);
     }
 
-    let expanded = expand_m53_decls(&module.decls)?;
+    let mut initial_shadowed: BTreeSet<String> = state.name_to_id.keys().cloned().collect();
+    initial_shadowed.extend(state.offers.keys().cloned());
+    initial_shadowed.extend(state.readings.keys().cloned());
+    let expanded = expand_m53_decls(&module.decls, &initial_shadowed)?;
     let last_decl = expanded.last().cloned();
 
     for decl in &expanded {
         match decl {
+            SDecl::Domain { .. } => {}
             SDecl::Import { module: mname, .. } => {
                 if imports.is_none() {
                     return Err(ElabError::UnknownModule(format!(
@@ -2064,11 +2083,97 @@ pub fn elaborate_module_ext(
     })
 }
 
-/// Desugar `构`/`类` into `Inductive` + projection marker and `例` into `Def` + registration marker.
-fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
+/// Desugar `域` contextual domains, implicit `其` carriers, `构`/`类` -> `Inductive` +
+/// projection marker, and `例` -> `Def` + registration marker.
+fn expand_m53_decls(
+    decls: &[SDecl],
+    initial_shadowed: &BTreeSet<String>,
+) -> Result<Vec<SDecl>, ElabError> {
     let mut out = Vec::with_capacity(decls.len());
+    let mut active_domains: Vec<(String, SExpr)> = Vec::new();
+    let mut shadowed: BTreeSet<String> = initial_shadowed.clone();
+
+    let shadow_name = |active: &mut Vec<(String, SExpr)>, shad: &mut BTreeSet<String>, n: &str| {
+        active.retain(|(dn, _)| dn != n);
+        shad.insert(String::from(n));
+    };
+
     for d in decls {
         match d {
+            SDecl::Prelude => {
+                for &alias in &[
+                    "DBool", "Bool", "DBool.bfalse", "bfalse", "DBool.btrue", "btrue",
+                    "DBool.rec", "DNat", "Nat", "DNat.zero", "zero", "DNat.succ", "succ",
+                    "DNat.rec", "dadd", "bnot", "band", "DEq", "Eq", "DEq.refl", "refl",
+                    "DEq.rec", "DFalse", "False", "DFalse.rec", "DTrue", "True",
+                    "DTrue.intro", "trivial", "DTrue.rec", "DAnd", "And", "DAnd.conj", "conj",
+                    "DAnd.rec", "DOr", "Or", "DOr.inl", "inl", "DOr.inr", "inr", "DOr.rec",
+                    "dnot", "Not", "然否", "否", "然否.否", "然", "然否.然", "然否.归",
+                    "数", "零", "数.零", "继", "数.继", "数.归", "加", "反", "兼",
+                    "同", "自同", "同.自同", "同.归", "悖", "悖.归", "固", "固然",
+                    "固.证", "固.归", "并", "并证", "并.证", "并.归", "择", "左择",
+                    "择.左", "右择", "择.右", "择.归", "否命",
+                ] {
+                    shadow_name(&mut active_domains, &mut shadowed, alias);
+                }
+                out.push(d.clone());
+            }
+            SDecl::Domain { names, ty } => {
+                for n in names {
+                    if shadowed.contains(n) {
+                        continue;
+                    }
+                    if let Some(entry) = active_domains.iter_mut().find(|(dn, _)| dn == n) {
+                        entry.1 = ty.clone();
+                    } else {
+                        active_domains.push((n.clone(), ty.clone()));
+                    }
+                }
+            }
+            SDecl::Offer { name, .. } | SDecl::Reading { name, .. } => {
+                shadow_name(&mut active_domains, &mut shadowed, name);
+                out.push(d.clone());
+            }
+            SDecl::Inductive {
+                name,
+                level_params,
+                eff_params,
+                declared_eff,
+                params,
+                ty,
+                ctors,
+            } => {
+                let dom_prefix = collect_decl_domain_prefix(
+                    &active_domains,
+                    &shadowed,
+                    Some(name.as_str()),
+                    params,
+                    &[ty],
+                    None,
+                    Some(ctors),
+                );
+                let mut new_params = dom_prefix;
+                new_params.extend(params.iter().cloned());
+                out.push(SDecl::Inductive {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    eff_params: eff_params.clone(),
+                    declared_eff: declared_eff.clone(),
+                    params: new_params,
+                    ty: ty.clone(),
+                    ctors: ctors.clone(),
+                });
+                shadow_name(&mut active_domains, &mut shadowed, name);
+                for c in ctors {
+                    if !c.name.contains('.') {
+                        shadow_name(&mut active_domains, &mut shadowed, &c.name);
+                        let full = format!("{}.{}", name, c.name);
+                        shadow_name(&mut active_domains, &mut shadowed, &full);
+                    } else {
+                        shadow_name(&mut active_domains, &mut shadowed, &c.name);
+                    }
+                }
+            }
             SDecl::Struct {
                 name,
                 level_params,
@@ -2077,7 +2182,7 @@ fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
                 params,
                 ty,
                 fields,
-                ..
+                is_class,
             } => {
                 if !eff_params.is_empty() {
                     return Err(ElabError::TypeMismatch(format!(
@@ -2097,12 +2202,49 @@ fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
                         }
                     }
                 }
+                let explicit_names: BTreeSet<String> =
+                    params.iter().map(|b| b.name.clone()).collect();
+                let qi_shadowed = explicit_names.contains("其")
+                    || active_domains.iter().any(|(n, _)| n == "其")
+                    || shadowed.contains("其")
+                    || name == "其";
+                let mut qi_bound = explicit_names;
+                qi_bound.insert(name.clone());
+                let needs_qi = !qi_shadowed
+                    && fields.iter().any(|f| {
+                        f.ty.as_ref()
+                            .is_some_and(|t| sexpr_mentions_free(t, "其", &qi_bound))
+                    });
+
+                let extra: Vec<&SExpr> = ty.iter().collect();
+                let dom_prefix = collect_decl_domain_prefix(
+                    &active_domains,
+                    &shadowed,
+                    Some(name.as_str()),
+                    params,
+                    &extra,
+                    Some(fields),
+                    None,
+                );
+                let mut new_params = Vec::new();
+                if needs_qi {
+                    new_params.push(SBinder {
+                        name: String::from("其"),
+                        kind: BinderKind::Explicit,
+                        role: RoleSlot::Value,
+                        dom_eff: None,
+                        ty: Some(SExpr::Sort(SLevel::Num(1))),
+                    });
+                }
+                new_params.extend(dom_prefix);
+                new_params.extend(params.iter().cloned());
+
                 out.push(SDecl::Inductive {
                     name: name.clone(),
                     level_params: level_params.clone(),
                     eff_params: eff_params.clone(),
                     declared_eff: declared_eff.clone(),
-                    params: params.clone(),
+                    params: new_params.clone(),
                     ty: ty.clone().unwrap_or(SExpr::Sort(SLevel::Num(1))),
                     ctors: vec![SCtor {
                         name: String::from("mk"),
@@ -2110,17 +2252,85 @@ fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
                         ret: None,
                     }],
                 });
-                out.push(d.clone());
+                out.push(SDecl::Struct {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    eff_params: eff_params.clone(),
+                    declared_eff: declared_eff.clone(),
+                    params: new_params,
+                    ty: ty.clone(),
+                    fields: fields.clone(),
+                    is_class: *is_class,
+                });
+                shadow_name(&mut active_domains, &mut shadowed, name);
+                shadow_name(&mut active_domains, &mut shadowed, "mk");
+                let mk_full = format!("{}.mk", name);
+                shadow_name(&mut active_domains, &mut shadowed, &mk_full);
+                for f in fields {
+                    let pfull = format!("{}.{}", name, f.name);
+                    shadow_name(&mut active_domains, &mut shadowed, &pfull);
+                }
+            }
+            SDecl::Def {
+                name,
+                level_params,
+                eff_params,
+                declared_eff,
+                totality,
+                transparent,
+                params,
+                ty,
+                val,
+                is_thm,
+            } => {
+                let dom_prefix = collect_decl_domain_prefix(
+                    &active_domains,
+                    &shadowed,
+                    None,
+                    params,
+                    &[ty, val],
+                    None,
+                    None,
+                );
+                let mut new_params = dom_prefix;
+                new_params.extend(params.iter().cloned());
+                out.push(SDecl::Def {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    eff_params: eff_params.clone(),
+                    declared_eff: declared_eff.clone(),
+                    totality: *totality,
+                    transparent: *transparent,
+                    params: new_params,
+                    ty: ty.clone(),
+                    val: val.clone(),
+                    is_thm: *is_thm,
+                });
+                shadow_name(&mut active_domains, &mut shadowed, name);
             }
             SDecl::Instance {
                 name,
                 level_params,
                 declared_eff,
                 params,
+                inst_premises,
                 ty,
                 val,
-                ..
             } => {
+                let dom_prefix = collect_decl_domain_prefix(
+                    &active_domains,
+                    &shadowed,
+                    None,
+                    params,
+                    &[ty, val],
+                    None,
+                    None,
+                );
+                let dom_len = dom_prefix.len();
+                let mut new_params = dom_prefix;
+                new_params.extend(params.iter().cloned());
+                let mut new_inst_premises = vec![false; dom_len];
+                new_inst_premises.extend(inst_premises.iter().copied());
                 out.push(SDecl::Def {
                     name: name.clone(),
                     level_params: level_params.clone(),
@@ -2128,17 +2338,263 @@ fn expand_m53_decls(decls: &[SDecl]) -> Result<Vec<SDecl>, ElabError> {
                     declared_eff: declared_eff.clone(),
                     totality: Totality::Total,
                     transparent: true,
-                    params: params.clone(),
+                    params: new_params.clone(),
                     ty: ty.clone(),
                     val: val.clone(),
                     is_thm: false,
                 });
-                out.push(d.clone());
+                out.push(SDecl::Instance {
+                    name: name.clone(),
+                    level_params: level_params.clone(),
+                    declared_eff: declared_eff.clone(),
+                    params: new_params,
+                    inst_premises: new_inst_premises,
+                    ty: ty.clone(),
+                    val: val.clone(),
+                });
+                shadow_name(&mut active_domains, &mut shadowed, name);
             }
             _ => out.push(d.clone()),
         }
     }
     Ok(out)
+}
+
+fn collect_decl_domain_prefix(
+    active_domains: &[(String, SExpr)],
+    shadowed: &BTreeSet<String>,
+    self_name: Option<&str>,
+    params: &[SBinder],
+    extra_exprs: &[&SExpr],
+    fields: Option<&[SBinder]>,
+    ctors: Option<&[SCtor]>,
+) -> Vec<SBinder> {
+    if active_domains.is_empty() {
+        return Vec::new();
+    }
+    let explicit_names: BTreeSet<String> = params.iter().map(|b| b.name.clone()).collect();
+    let n = active_domains.len();
+    let mut needed = vec![false; n];
+
+    for (i, (dname, _)) in active_domains.iter().enumerate() {
+        if shadowed.contains(dname)
+            || explicit_names.contains(dname)
+            || self_name == Some(dname.as_str())
+        {
+            continue;
+        }
+        let mut pbound = BTreeSet::new();
+        if let Some(sn) = self_name {
+            pbound.insert(String::from(sn));
+        }
+        let mut hit = false;
+        for pb in params {
+            if pb
+                .ty
+                .as_ref()
+                .is_some_and(|t| sexpr_mentions_free(t, dname, &pbound))
+            {
+                hit = true;
+                break;
+            }
+            pbound.insert(pb.name.clone());
+        }
+        if !hit {
+            for e in extra_exprs {
+                if sexpr_mentions_free(e, dname, &pbound) {
+                    hit = true;
+                    break;
+                }
+            }
+        }
+        if !hit {
+            if let Some(fs) = fields {
+                for f in fs {
+                    if f.ty
+                        .as_ref()
+                        .is_some_and(|t| sexpr_mentions_free(t, dname, &pbound))
+                    {
+                        hit = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if !hit {
+            if let Some(cs) = ctors {
+                for c in cs {
+                    let mut cbound = pbound.clone();
+                    for f in &c.fields {
+                        if f.ty
+                            .as_ref()
+                            .is_some_and(|t| sexpr_mentions_free(t, dname, &cbound))
+                        {
+                            hit = true;
+                            break;
+                        }
+                        cbound.insert(f.name.clone());
+                    }
+                    if !hit
+                        && c.ret
+                            .as_ref()
+                            .is_some_and(|r| sexpr_mentions_free(r, dname, &cbound))
+                    {
+                        hit = true;
+                    }
+                    if hit {
+                        break;
+                    }
+                }
+            }
+        }
+        needed[i] = hit;
+    }
+
+    let empty = BTreeSet::new();
+    for i in (0..n).rev() {
+        if !needed[i] {
+            continue;
+        }
+        for j in 0..i {
+            if needed[j] {
+                continue;
+            }
+            let (ref dname_j, _) = active_domains[j];
+            if shadowed.contains(dname_j)
+                || explicit_names.contains(dname_j)
+                || self_name == Some(dname_j.as_str())
+            {
+                continue;
+            }
+            if sexpr_mentions_free(&active_domains[i].1, dname_j, &empty) {
+                needed[j] = true;
+            }
+        }
+    }
+
+    let mut prefix = Vec::new();
+    for (i, (dname, dty)) in active_domains.iter().enumerate() {
+        if needed[i] {
+            prefix.push(SBinder {
+                name: dname.clone(),
+                kind: BinderKind::Explicit,
+                role: RoleSlot::Value,
+                dom_eff: None,
+                ty: Some(dty.clone()),
+            });
+        }
+    }
+    prefix
+}
+
+fn sexpr_mentions_free(e: &SExpr, target: &str, bound: &BTreeSet<String>) -> bool {
+    if bound.contains(target) {
+        return false;
+    }
+    match e {
+        SExpr::Ident { name, .. } => name == target,
+        SExpr::Sort(_) | SExpr::NatLit(_) | SExpr::Hole(_) => false,
+        SExpr::By(tacs) => tactics_mentions_free(tacs, target, bound),
+        SExpr::Pi { binder, cod, .. } => {
+            binder
+                .ty
+                .as_ref()
+                .is_some_and(|t| sexpr_mentions_free(t, target, bound))
+                || (binder.name != target && sexpr_mentions_free(cod, target, bound))
+        }
+        SExpr::Lam { binder, body, .. } => {
+            binder
+                .ty
+                .as_ref()
+                .is_some_and(|t| sexpr_mentions_free(t, target, bound))
+                || (binder.name != target && sexpr_mentions_free(body, target, bound))
+        }
+        SExpr::Let {
+            name: n,
+            ty,
+            val,
+            body,
+        } => {
+            ty.as_ref()
+                .is_some_and(|t| sexpr_mentions_free(t, target, bound))
+                || sexpr_mentions_free(val, target, bound)
+                || (n != target && sexpr_mentions_free(body, target, bound))
+        }
+        SExpr::App(a, b)
+        | SExpr::Eq(a, b)
+        | SExpr::And(a, b)
+        | SExpr::Or(a, b)
+        | SExpr::Iff(a, b)
+        | SExpr::Asc(a, b) => {
+            sexpr_mentions_free(a, target, bound) || sexpr_mentions_free(b, target, bound)
+        }
+        SExpr::Not(a) => sexpr_mentions_free(a, target, bound),
+        SExpr::UnifyCheck { lhs, rhs, body } => {
+            sexpr_mentions_free(lhs, target, bound)
+                || sexpr_mentions_free(rhs, target, bound)
+                || sexpr_mentions_free(body, target, bound)
+        }
+    }
+}
+
+fn tactics_mentions_free(tacs: &[STactic], target: &str, bound: &BTreeSet<String>) -> bool {
+    let mut local_bound = bound.clone();
+    for t in tacs {
+        if local_bound.contains(target) {
+            return false;
+        }
+        match t {
+            STactic::Intro(ns) => {
+                for (n, _) in ns {
+                    local_bound.insert(n.clone());
+                }
+            }
+            STactic::Apply(e)
+            | STactic::Exact(e)
+            | STactic::Cases(e)
+            | STactic::Induction(e)
+            | STactic::Rewrite { eq: e, .. } => {
+                if sexpr_mentions_free(e, target, &local_bound) {
+                    return true;
+                }
+            }
+            STactic::Unify(a, b) => {
+                if sexpr_mentions_free(a, target, &local_bound)
+                    || sexpr_mentions_free(b, target, &local_bound)
+                {
+                    return true;
+                }
+            }
+            STactic::Simp(es) => {
+                if es
+                    .iter()
+                    .any(|e| sexpr_mentions_free(e, target, &local_bound))
+                {
+                    return true;
+                }
+            }
+            STactic::Have { name, ty, proof } => {
+                if sexpr_mentions_free(ty, target, &local_bound)
+                    || proof
+                        .as_ref()
+                        .is_some_and(|p| sexpr_mentions_free(p, target, &local_bound))
+                {
+                    return true;
+                }
+                local_bound.insert(name.clone());
+            }
+            STactic::Calc(steps) => {
+                if steps.iter().any(|(a, b)| {
+                    sexpr_mentions_free(a, target, &local_bound)
+                        || sexpr_mentions_free(b, target, &local_bound)
+                }) {
+                    return true;
+                }
+            }
+            STactic::Rfl | STactic::Decide | STactic::Smt => {}
+        }
+    }
+    false
 }
 
 fn sexpr_mentions(e: &SExpr, name: &str) -> bool {
@@ -2706,12 +3162,19 @@ fn seed_from_env(
                 if let Some(leaf) = d.name.rsplit('.').next() {
                     state.name_to_id.entry(String::from(leaf)).or_insert(d.id);
                 }
+                let bk = match d.name.as_str() {
+                    "DEq.refl" => vec![BinderKind::Implicit],
+                    "DAnd.conj" | "DOr.inl" | "DOr.inr" => {
+                        vec![BinderKind::Implicit, BinderKind::Implicit]
+                    }
+                    _ => Vec::new(),
+                };
                 state.decl_metas.insert(
                     d.id,
                     DeclElabMeta {
                         id: d.id,
                         name: d.name.clone(),
-                        binder_kinds: Vec::new(),
+                        binder_kinds: bk,
                     },
                 );
                 continue;
@@ -2731,7 +3194,53 @@ fn seed_from_env(
             },
         );
     }
+    if state.name_to_id.contains_key("DBool") {
+        register_classical_prelude_aliases(&mut state.name_to_id);
+    }
     Ok(())
+}
+
+fn register_classical_prelude_aliases(name_to_id: &mut BTreeMap<String, ConstId>) {
+    for &(alias, id) in &[
+        ("然否", 1),
+        ("否", 2),
+        ("然否.否", 2),
+        ("然", 3),
+        ("然否.然", 3),
+        ("然否.归", 4),
+        ("数", 10),
+        ("零", 11),
+        ("数.零", 11),
+        ("继", 12),
+        ("数.继", 12),
+        ("数.归", 13),
+        ("加", 14),
+        ("反", 15),
+        ("兼", 16),
+        ("同", 20),
+        ("自同", 21),
+        ("同.自同", 21),
+        ("同.归", 22),
+        ("悖", 23),
+        ("悖.归", 24),
+        ("固", 25),
+        ("固然", 26),
+        ("固.证", 26),
+        ("固.归", 27),
+        ("并", 28),
+        ("并证", 29),
+        ("并.证", 29),
+        ("并.归", 30),
+        ("择", 31),
+        ("左择", 32),
+        ("择.左", 32),
+        ("右择", 33),
+        ("择.右", 33),
+        ("择.归", 34),
+        ("否命", 35),
+    ] {
+        name_to_id.entry(String::from(alias)).or_insert(id);
+    }
 }
 
 /// Install the standard verified prelude (`DBool`, `DNat`, `DEq`, `DFalse`, `DTrue`, `DAnd`, `DOr`,
@@ -3274,6 +3783,7 @@ pub fn install_prelude(
         vec![(35, String::from("dnot"), Some(String::from("Not")), vec![BinderKind::Explicit])],
     )?;
 
+    register_classical_prelude_aliases(&mut state.name_to_id);
     state.next_const_id = state.next_const_id.max(40);
     Ok(())
 }

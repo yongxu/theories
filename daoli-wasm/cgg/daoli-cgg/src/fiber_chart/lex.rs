@@ -377,6 +377,7 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "至", cat: LexCategory::ParticleDst, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "而", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "且", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "并", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "与", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "及", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "以及", cat: LexCategory::Conj, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -459,6 +460,9 @@ pub const CANONICAL_STATIC_LEX: &[StaticLexSpec] = &[
     StaticLexSpec { glyph: "旧绩", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "外察", cat: LexCategory::Observe, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "自盲", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "然否", cat: LexCategory::Carrier, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "固然", cat: LexCategory::Property, stratum: Stratum::S1, forbid_lean_anchors: false },
+    StaticLexSpec { glyph: "自同", cat: LexCategory::Pred, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "君", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "臣", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
     StaticLexSpec { glyph: "父", cat: LexCategory::Noun, stratum: Stratum::S1, forbid_lean_anchors: false },
@@ -829,7 +833,7 @@ pub const COMPARE_OPERATORS: &[(&str, &str)] = &[
 ];
 
 pub const FUNCTIONAL_PARTICLES: &[&str] = &[
-    "的", "之", "不", "非", "未", "莫", "匪", "而", "且", "与", "及", "和", "或", "抑或",
+    "的", "之", "不", "非", "未", "莫", "匪", "而", "且", "并", "与", "及", "和", "或", "抑或",
     "若", "则", "即", "以", "于", "自", "从", "由", "至", "使", "令", "者", "也", "矣", "如",
 ];
 

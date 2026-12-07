@@ -861,3 +861,160 @@ fn brace_free_semicolon_free_classical_wen_elaborates_verifies_and_guards() {
     .unwrap_err();
     assert_eq!(fw2_err.code(), "E-FW2-TAINT-DROP");
 }
+
+#[test]
+fn wen3_classical_prelude_aliases_and_qualified_fallback() {
+    // 1. All 20+ native Chinese prelude aliases + X之Y fallback + implicit binders on 自同/并证/左择/右择
+    let src = r#"
+序。
+名 布尔值 为 然否 曰 反 (兼 然 否)。
+名 布尔归 为 然否 曰 然否.归 (函 (_ 为 然否) => 然否) 然 否 否。
+名 自然数 为 数 曰 加 (继 零) (数之继 数之零)。
+名 数归零 为 数 曰 数.归 (函 (_ 为 数) => 数) 零 (函 (_ 积 为 数) => 继 积) 零。
+律 自同律 曰 同 (加 (继 零) 零) (继 零) 证 确 (自同 (继 零))。
+律 并择律 曰 凡 甲 乙 为 命，甲 即 乙 即 择 (并 甲 乙) 悖 证
+  入 甲 乙 证甲 证乙、
+  确 (左择 (并证 证甲 证乙))。
+律 择右固律 曰 凡 甲 为 命，择 悖 (并 甲 固) 证
+  入 甲、
+  确 (右择 (并证 (悖.归 (函 (_ 为 悖) => 甲) _) 固然))。
+"#;
+    // Wait: in 择右固律 above `_` had type `悖`, not provable from `甲`! Let's prove a valid `择`/固/否命 theorem:
+    let _ = src;
+    let valid_src = r#"
+序。
+名 布尔值 为 然否 曰 反 (兼 然 否)。
+名 布尔归 为 然否 曰 然否.归 (函 (_ 为 然否) => 然否) 然 否 否。
+名 自然数 为 数 曰 加 (继 零) (数之继 数之零)。
+名 数归零 为 数 曰 数.归 (函 (_ 为 数) => 数) 零 (函 (_ 积 为 数) => 继 积) 零。
+名 真证 为 固 曰 固.证。
+名 零同 为 同 数 零 零 曰 同.自同 零。
+律 并择律 曰 凡 甲 乙 为 命，甲 即 乙 即 择 (并 甲 乙) (否命 悖) 证
+  入 甲 乙 证甲 证乙、
+  确 (左择 (并证 证甲 证乙))。
+"#;
+    let p1 = compile_and_verify(valid_src, None, true).expect("classical prelude aliases");
+    assert_eq!(p1.goal_origin, "daoli-goal");
+    kernel_replay(&p1);
+    assert!(p1.lean4.as_ref().unwrap().contains("#print axioms "));
+
+    // 2. Test 右择, 固然, 悖.归, 固.归, 并.归, 择.归, 同.归, 否命, 然否之然, 数之零, and local 零 shadowing
+    let elim_src = r#"
+序。
+名 假例 为 然否 曰 然否之否。
+名 真例 为 然否 曰 然否之然。
+名 零值 为 数 曰 数之零。
+名 影零 (零 为 数) 为 数 曰 加 零 零。
+律 归全备 曰 凡 甲 乙 为 命，否命 悖 即 并 甲 固 即 择 悖 乙 即 固 证
+  入 甲 乙 否悖 并甲固 择乙、
+  确 固然。
+律 右择自同 曰 凡 甲 为 命，甲 即 择 悖 甲 证
+  入 甲 证甲、
+  确 (右择 证甲)。
+"#;
+    let p2 = compile_and_verify(elim_src, None, true).expect("elim & right disj");
+    assert_eq!(p2.goal_origin, "daoli-goal");
+    kernel_replay(&p2);
+
+    // 3. Test 悖.归, 固.归, 并.归, 择.归, 同.归 directly in terms
+    for (label, recs_src) in [
+        ("固归", "序。\n名 用固归 (h 为 固) 为 数 曰 固.归 (函 (_ 为 固) => 数) 零 h。"),
+        ("悖归", "序。\n名 用悖归 (h 为 悖) 为 数 曰 悖.归 (函 (_ 为 悖) => 数) h。"),
+        ("并归", "序。\n名 用并归 (甲 乙 为 命) (h 为 并 甲 乙) 为 甲 曰 并.归 甲 乙 (函 (_ 为 并 甲 乙) => 甲) (函 (x 为 甲) (_ 为 乙) => x) h。"),
+        ("择归", "序。\n名 用择归 (甲 为 命) (h 为 择 甲 甲) 为 甲 曰 择.归 甲 甲 (函 (_ 为 择 甲 甲) => 甲) (函 (x 为 甲) => x) (函 (y 为 甲) => y) h。"),
+        ("同归", "序。\n名 用同归 (x y 为 数) (h 为 同 数 x y) 为 同 数 y x 曰 同.归 数 x (函 (z 为 数) (_ 为 同 数 x z) => 同 数 z x) (自同 x) y h。"),
+    ] {
+        let p3 = compile_and_verify(recs_src, None, true).unwrap_or_else(|e| panic!("{label}: {e:?}"));
+        assert_eq!(p3.goal_origin, "daoli-goal", "{label}");
+        kernel_replay(&p3);
+    }
+}
+
+#[test]
+fn wen3_pure_classical_syntax_domains_qi_and_guards() {
+    // 1. Pure classical Wen: 愿/读 曰, pipe-free 型/构, bare 型, 为, 由...至..., X之Y, 无为/以为, 未决之如, 域, 其
+    let pure_src = r#"
+愿 生生 曰 「使未来常敞」。
+读 俗解 曰 「只看分数」。
+读 未决之如 曰 「如未兆疑。」。
+序。
+型 态 曰 存、亡。
+型 文码 曰 铭 (字 为 数)、合 (甲 乙 为 文码)。
+构 观界 曰 观 为 由 其 至 数、稳 为 由 其 至 然否。
+构 元阶 曰 词元 为 由 其 至 命、元选 为 由 命 至 命、贯通 为 命。
+名 恒存 为 态 曰 态之存。
+名 零铭 为 文码 曰 文码之铭 零。
+名 元观阶 为 型 曰 元阶 数。
+名 无为 为 数 曰 零。
+名 以为 为 数 曰 加 无为 1。
+名 取观 (g 为 观界 数) 为 数 曰 观界之观 g 零。
+名 取稳 (g 为 观界 数) 为 然否 曰 观界之稳 g 零。
+律 观界投影自同 曰 凡 (f 为 由 数 至 数) (g 为 由 数 至 然否),
+  观界之稳 («观界.mk» f g) 零 同于 g 零 证
+  入 f g、
+  自反。
+"#;
+    assert!(!pure_src.contains('{') && !pure_src.contains('}') && !pure_src.contains(';') && !pure_src.contains('|') && !pure_src.contains(':'));
+    let p_pure = compile_and_verify(pure_src, None, true).expect("pure classical Wen");
+    assert_eq!(p_pure.goal_origin, "daoli-goal");
+    kernel_replay(&p_pure);
+    assert!(p_pure.lean4.as_ref().unwrap().contains("#print axioms "));
+
+    // 2. Contextual domains (`域 主 客。`) + unused omission + concrete shadowing + dependent theorem + `引 甲 乙 丙 一 二`
+    let dom_src = r#"
+序。
+域 主 客。
+构 经纬 曰 礼界 为 由 主 至 命、忍余 为 由 客 至 命、刚阈值 为 数、庸度 为 数。
+名 某经纬 为 型 曰 经纬 数 然否。
+律 礼忍相保 曰 凡 礼 忍 为 命，礼 即 忍 即 礼 证 入 礼 忍 证礼 证忍、确 证礼。
+律 域传律 曰 凡 (j 为 经纬 主 客), 同 数 (经纬之刚阈值 j) (经纬之刚阈值 j) 证
+  入 j、
+  自反。
+"#;
+    let p_dom = compile_and_verify(dom_src, None, true).expect("contextual domains");
+    assert_eq!(p_dom.goal_origin, "daoli-goal");
+    kernel_replay(&p_dom);
+
+    // 3. Domain shadowing: concrete `型 境 曰 ...` shadows `域 境。`, so `取境` takes 0 params!
+    let shadow_src = r#"
+序。
+域 境。
+名 泛用 为 型 曰 境。
+型 境 曰 东、西。
+名 实境 为 境 曰 境之东。
+名 取境 为 型 曰 境。
+律 影律 曰 同 境 实境 境之东 证 自反。
+"#;
+    let p_shad = compile_and_verify(shadow_src, None, true).expect("domain shadowing");
+    assert_eq!(p_shad.goal_origin, "daoli-goal");
+    kernel_replay(&p_shad);
+
+    // 4. `引 甲 乙 丙 一 二` local binders + `名 未决之如` preserved (not split on `之`) + bare `型` inside app
+    let local_src = r#"
+序。
+名 未决之如 为 数 曰 1。
+律 链文 曰 凡 (甲 乙 丙 为 数), 甲 同于 乙 即 乙 同于 丙 即 甲 同于 丙 证
+  入 甲 乙 丙 一 二、
+  链 [ 甲 同于 乙 := 一; _ 同于 丙 := 二 ]。
+律 型作参 曰 同 (型 1) 型 型 证 确 (自同 型)。
+"#;
+    let p_loc = compile_and_verify(local_src, None, true).expect("local 一/二 and bare 型 app");
+    kernel_replay(&p_loc);
+
+    // 5. Negative controls: [读] 未决之如 isolation & FW2 [愿@1] taint drop in pure classical syntax
+    let read_err = compile_and_verify(
+        "序。\n读 未决之如 曰 「如未兆疑。」。\n名 漏读 为 数 曰 未决之如。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert!(matches!(read_err, ElabError::ReadImport(_)));
+
+    let fw2_err = compile_and_verify(
+        "序。\n愿 生生 曰 「使未来常敞」。\n名 高愿 [愿@1] 为 然否 曰 然。\n律 偷渡 [理] 曰 然否 曰 令 _ := 高愿、然。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(fw2_err.code(), "E-FW2-TAINT-DROP");
+}
