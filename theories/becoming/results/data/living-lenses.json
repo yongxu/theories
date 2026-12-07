@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 145,
+  "manifest_total_modules": 147,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 129,
+    "living-lens": 131,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 53,
+  "zero_fan_in_total": 54,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -220,7 +220,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 39,
+      "fan_in": 40,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -328,14 +328,14 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 21,
-      "zero_axiom_count": 11,
+      "module_count": 22,
+      "zero_axiom_count": 12,
       "mathlib_count": 10,
       "verified_pillar_coverage": {
-        "P1": 21,
-        "P2": 20,
-        "P3": 18,
-        "P4": 17
+        "P1": 22,
+        "P2": 21,
+        "P3": 19,
+        "P4": 18
       },
       "modules": [
         "BipolarOpenTower",
@@ -344,6 +344,7 @@
         "EvolutionaryWay",
         "Item12ScopePhaseBoundary",
         "LivingCoexistence",
+        "LivingMindMap",
         "MindGenesisChain",
         "OpenCarrierEmergence",
         "OpenCarrierIdentity",
@@ -465,13 +466,13 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 26,
-      "zero_axiom_count": 3,
+      "module_count": 27,
+      "zero_axiom_count": 4,
       "mathlib_count": 23,
       "verified_pillar_coverage": {
-        "P1": 23,
-        "P2": 23,
-        "P3": 21,
+        "P1": 24,
+        "P2": 24,
+        "P3": 22,
         "P4": 15
       },
       "modules": [
@@ -483,6 +484,7 @@
         "CausalMetricEquivalence",
         "CausalSpaceProjection",
         "CrossScaleUnification",
+        "DiscreteLorentzianSplitting",
         "EntropyProduction",
         "FoldBifurcation",
         "GravityAttractionBridge",
@@ -1617,7 +1619,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 39,
+      "fan_in": 40,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1906,7 +1908,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -3626,7 +3628,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -3678,7 +3680,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4143,7 +4145,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4293,6 +4295,56 @@
         "CFP9AnalyticFrontiers",
         "OperationalSpace",
         "QuantumFrontierFoundations"
+      ]
+    },
+    {
+      "module": "DiscreteLorentzianSplitting",
+      "source": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity",
+        "CausalMetricEquivalence"
+      ]
+    },
+    {
+      "module": "LivingMindMap",
+      "source": "living-mind-map/LivingMindMap.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "HumanAICoLearning",
+        "ProtoValenceGenesis"
       ]
     }
   ]
