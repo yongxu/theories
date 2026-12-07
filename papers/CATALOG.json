@@ -460,7 +460,7 @@
       "manifest_kind": "citations_json_script",
       "manifest": "papers/emergent-spacetime-and-gravity-window/citations.json",
       "verifier": "papers/emergent-spacetime-and-gravity-window/verify_citations.py",
-      "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 8 landed gravity/spacetime packages on main (CausalMetricEquivalence 0-ax, GravityAttractionBridge Mathlib, CausalContinuumPreGeometry 0-ax, LorentzianContinuumEmergence Mathlib, TypeIIIQNEC Mathlib, NonlinearNullConeGravity Mathlib, DiscreteLorentzianSplitting 0-ax, Wall2QuantumGravityNoGo Mathlib) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
+      "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 5 post-PGS1 folded gravity/spacetime packages on main (DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, LorentzianSpacetimeGravity Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib; 534 authored theorems / 1,076 declarations) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
     },
     {
       "id": "paper29",
@@ -477,7 +477,7 @@
       "manifest_kind": "citations_json_script",
       "manifest": "papers/finite-capacity-information-flow-and-relational-language/citations.json",
       "verifier": "papers/finite-capacity-information-flow-and-relational-language/verify_citations.py",
-      "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, CausalMetricEquivalence 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs."
+      "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs."
     }
   ]
 }

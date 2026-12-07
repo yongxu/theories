@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     manifest = json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
     rec_map = manifest.get("receipts", {})
     anchors_raw = manifest.get("anchors", [])
-    require(isinstance(rec_map, dict) and len(rec_map) >= 8, "Expected >= 8 receipts in Paper A manifest")
+    require(isinstance(rec_map, dict) and len(rec_map) >= 5, "Expected >= 5 receipts in Paper A manifest")
     require(isinstance(anchors_raw, list) and len(anchors_raw) >= 30, "Expected >= 30 anchors in Paper A manifest")
 
     errors: list[str] = []
