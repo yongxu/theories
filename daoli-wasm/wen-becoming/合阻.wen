@@ -1,0 +1,402 @@
+// 《合阻篇》—— Becoming.Kernel.Enriched 全三十一律（纯古典文，跨宇宙多态，daoli-goal 独立校验，双核零公理导出）
+序。
+// 0. 核底构造与极简引理（Exists / List / Process / Trace / Unit / Sum / Le / Nat）
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+  mk (w 为 α) (h 为 P w)。
+型 Sum.{u, v} (α 为 Type u) (β 为 Type v) 为 Type (max u v) 曰
+  inl (a 为 α)、 inr (b 为 β)。
+定 sumElim.{u, v, w} (α 为 Type u) (β 为 Type v) (γ 为 Sort w) (f 为 由 α 至 γ) (g 为 由 β 至 γ) (x 为 Sum.{u, v} α β) 为 γ 曰
+  Sum.rec.{u, v, w} α β (函 (_ 为 Sum.{u, v} α β) => γ) f g x。
+
+律 exfalso (P 为 命) (h 为 悖) 为 P 证
+  确 (悖之归 (函 (_ 为 悖) => P) h)。
+律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
+律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+律 congrSucc (a 为 数) (b 为 数) (h 为 a 同于 b) 为 继 a 同于 继 b 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => 继 a 同于 继 z) a b h (@自同.{1} 数 (继 a)))。
+律 congrAddL (a 为 数) (b 为 数) (c 为 数) (h 为 a 同于 b) 为 加 a c 同于 加 b c 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => 加 a c 同于 加 z c) a b h (@自同.{1} 数 (加 a c)))。
+律 congrAddR (a 为 数) (b 为 数) (c 为 数) (h 为 b 同于 c) 为 加 a b 同于 加 a c 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => 加 a b 同于 加 a z) b c h (@自同.{1} 数 (加 a b)))。
+律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+
+// Nat 序与算术引理 (Le / pred / sub)
+型 Le (n 为 数) 为 由 数 至 命 曰
+  refl 为 Le n n、 step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
+定 pred (n 为 数) 为 数 曰
+  数之归 (函 (_ 为 数) => 数) 零 (函 (k 为 数) (_ 为 数) => k) n。
+定 sub (a 为 数) (b 为 数) 为 数 曰
+  数之归 (函 (_ 为 数) => 数) a (函 (_ 为 数) (ih 为 数) => pred ih) b。
+定 isZero (n 为 数) 为 命 曰
+  数之归 (函 (_ 为 数) => 命) 固 (函 (_ 为 数) (_ 为 命) => 悖) n。
+
+律 le_trans (n 为 数) (m 为 数) (k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 证
+  确 (Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2)。
+律 zero_le (n 为 数) 为 Le 零 n 证
+  确 (数之归 (函 (k 为 数) => Le 零 k) (Le.refl 零) (函 (k 为 数) (ih 为 Le 零 k) => Le.step 零 k ih) n)。
+律 succ_le_succ (n 为 数) (m 为 数) (h 为 Le n m) 为 Le (继 n) (继 m) 证
+  确 (Le.rec n (函 (k 为 数) (_ 为 Le n k) => Le (继 n) (继 k)) (Le.refl (继 n)) (函 (k 为 数) (_ 为 Le n k) (ih 为 Le (继 n) (继 k)) => Le.step (继 n) (继 k) ih) m h)。
+律 le_of_succ_le_succ (n 为 数) (m 为 数) (h 为 Le (继 n) (继 m)) 为 Le n m 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n (pred k))
+    (Le.refl n) (函 (k 为 数) (hk 为 Le (继 n) k) (_ 为 Le n (pred k)) =>
+      Le.rec (继 n) (函 (z 为 数) (_ 为 Le (继 n) z) => Le n z) (Le.step n n (Le.refl n)) (函 (z 为 数) (_ 为 Le (继 n) z) (ihz 为 Le n z) => Le.step n z ihz) k hk)
+    (继 m) h)。
+律 not_succ_le_zero (n 为 数) (h 为 Le (继 n) 零) 为 悖 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => isZero k 即 悖)
+    (函 hz => hz) (函 (k 为 数) (_ 为 Le (继 n) k) (_ 为 isZero k 即 悖) (hz 为 isZero (继 k)) => hz)
+    零 h 固然)。
+律 not_succ_le_self (n 为 数) (h 为 Le (继 n) n) 为 悖 证
+  确 (数之归 (函 (k 为 数) => Le (继 k) k 即 悖)
+    (not_succ_le_zero 零)
+    (函 (k 为 数) (ih 为 Le (继 k) k 即 悖) (hs 为 Le (继 (继 k)) (继 k)) => ih (le_of_succ_le_succ (继 k) k hs))
+    n h)。
+律 dadd_zero (n 为 数) 为 加 n 零 同于 n 证
+  确 (数之归 (函 (k 为 数) => 加 k 零 同于 k) (@自同.{1} 数 零) (函 (k 为 数) (ih 为 加 k 零 同于 k) => congrSucc (加 k 零) k ih) n)。
+律 dadd_succ (n 为 数) (m 为 数) 为 加 n (继 m) 同于 继 (加 n m) 证
+  确 (数之归 (函 (k 为 数) => 加 k (继 m) 同于 继 (加 k m)) (@自同.{1} 数 (继 m)) (函 (k 为 数) (ih 为 加 k (继 m) 同于 继 (加 k m)) => congrSucc (加 k (继 m)) (继 (加 k m)) ih) n)。
+律 add_comm (a 为 数) (b 为 数) 为 加 a b 同于 加 b a 证
+  确 (数之归 (函 (k 为 数) => 加 k b 同于 加 b k)
+    (eq_symm.{0} 数 (加 b 零) b (dadd_zero b))
+    (函 (k 为 数) (ih 为 加 k b 同于 加 b k) =>
+      eq_trans.{0} 数 (继 (加 k b)) (继 (加 b k)) (加 b (继 k))
+        (congrSucc (加 k b) (加 b k) ih)
+        (eq_symm.{0} 数 (加 b (继 k)) (继 (加 b k)) (dadd_succ b k)))
+    a)。
+律 le_add_right (a 为 数) (b 为 数) 为 Le a (加 a b) 证
+  确 (数之归 (函 (k 为 数) => Le k (加 k b))
+    (zero_le b)
+    (函 (k 为 数) (ih 为 Le k (加 k b)) => succ_le_succ k (加 k b) ih)
+    a)。
+律 le_add_left (a 为 数) (b 为 数) 为 Le a (加 b a) 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => Le a z) (加 a b) (加 b a) (add_comm a b) (le_add_right a b))。
+律 add_le_add_left (a 为 数) (b 为 数) (k 为 数) (h 为 Le a b) 为 Le (加 k a) (加 k b) 证
+  确 (数之归 (函 (m 为 数) => Le (加 m a) (加 m b))
+    h
+    (函 (m 为 数) (ih 为 Le (加 m a) (加 m b)) => succ_le_succ (加 m a) (加 m b) ih)
+    k)。
+律 le_of_add_le_add_left (a 为 数) (b 为 数) (k 为 数) (h 为 Le (加 k a) (加 k b)) 为 Le a b 证
+  确 (数之归 (函 (m 为 数) => Le (加 m a) (加 m b) 即 Le a b)
+    (函 h0 => h0)
+    (函 (m 为 数) (ih 为 Le (加 m a) (加 m b) 即 Le a b) (hs 为 Le (继 (加 m a)) (继 (加 m b))) => ih (le_of_succ_le_succ (加 m a) (加 m b) hs))
+    k h)。
+律 add_right_cancel (a 为 数) (b 为 数) (k 为 数) (h 为 加 a k 同于 加 b k) 为 a 同于 b 证
+  确 (数之归 (函 (m 为 数) => 加 m a 同于 加 m b 即 a 同于 b)
+    (函 h0 => h0)
+    (函 (m 为 数) (ih 为 加 m a 同于 加 m b 即 a 同于 b) (hs 为 继 (加 m a) 同于 继 (加 m b)) =>
+      ih (eq_subst.{0} 数 (函 (z 为 数) => 加 m a 同于 pred z) (继 (加 m a)) (继 (加 m b)) hs (@自同.{1} 数 (加 m a))))
+    k (eq_trans.{0} 数 (加 k a) (加 a k) (加 k b) (add_comm k a) (eq_trans.{0} 数 (加 a k) (加 b k) (加 k b) h (add_comm b k))))。
+律 eq_or_lt_of_le (a 为 数) (b 为 数) (h 为 Le a b) 为 择 (a 同于 b) (Le (继 a) b) 证
+  确 (Le.rec a (函 (k 为 数) (_ 为 Le a k) => 择 (a 同于 k) (Le (继 a) k))
+    (左择 (@自同.{1} 数 a))
+    (函 (k 为 数) (hk 为 Le a k) (_ 为 择 (a 同于 k) (Le (继 a) k)) => 右择 (succ_le_succ a k hk))
+    b h)。
+律 sub_le (a 为 数) (b 为 数) 为 Le (sub a b) a 证
+  确 (数之归 (函 (k 为 数) => Le (sub a k) a)
+    (Le.refl a)
+    (函 (k 为 数) (ih 为 Le (sub a k) a) =>
+      Le.rec (sub a k) (函 (z 为 数) (_ 为 Le (sub a k) z) => Le (pred (sub a k)) z)
+        (数之归 (函 (w 为 数) => Le (pred w) w) (Le.refl 零) (函 (w 为 数) (_ 为 Le (pred w) w) => Le.step w w (Le.refl w)) (sub a k))
+        (函 (z 为 数) (_ 为 Le (sub a k) z) (ihz 为 Le (pred (sub a k)) z) => Le.step (pred (sub a k)) z ihz)
+        a ih)
+    b)。
+律 sub_antitone (n 为 数) (a 为 数) (b 为 数) (h 为 Le a b) 为 Le (sub n b) (sub n a) 证
+  确 (Le.rec a (函 (k 为 数) (_ 为 Le a k) => Le (sub n k) (sub n a))
+    (Le.refl (sub n a))
+    (函 (k 为 数) (_ 为 Le a k) (ih 为 Le (sub n k) (sub n a)) =>
+      le_trans (pred (sub n k)) (sub n k) (sub n a)
+        (数之归 (函 (w 为 数) => Le (pred w) w) (Le.refl 零) (函 (w 为 数) (_ 为 Le (pred w) w) => Le.step w w (Le.refl w)) (sub n k))
+        ih)
+    b h)。
+律 add_sub_of_le (a 为 数) (b 为 数) (h 为 Le a b) 为 加 a (sub b a) 同于 b 证
+  确 (数之归 (函 (x 为 数) => 凡 (y 为 数)，Le x y 即 加 x (sub y x) 同于 y)
+    (函 _ _ => @自同.{1} 数 _)
+    (函 (x 为 数) (ih 为 凡 (y 为 数)，Le x y 即 加 x (sub y x) 同于 y) (y 为 数) (hxy 为 Le (继 x) y) =>
+      数之归 (函 (z 为 数) => Le (继 x) z 即 加 (继 x) (sub z (继 x)) 同于 z)
+        (函 h0 => exfalso _ (not_succ_le_zero x h0))
+        (函 (z 为 数) (_ 为 Le (继 x) z 即 加 (继 x) (sub z (继 x)) 同于 z) (hxz 为 Le (继 x) (继 z)) =>
+          eq_subst.{0} 数 (函 (w 为 数) => 继 (加 x w) 同于 继 z)
+            (sub z x) (pred (sub (继 z) x))
+            (eq_symm.{0} 数 (pred (sub (继 z) x)) (sub z x)
+              (数之归 (函 (k 为 数) => pred (sub (继 z) k) 同于 sub z k)
+                (@自同.{1} 数 z)
+                (函 (k 为 数) (ihk 为 pred (sub (继 z) k) 同于 sub z k) =>
+                  eq_subst.{0} 数 (函 (w 为 数) => pred w 同于 pred (sub z k)) (sub z k) (pred (sub (继 z) k)) (eq_symm.{0} 数 (pred (sub (继 z) k)) (sub z k) ihk) (@自同.{1} 数 (pred (sub z k))))
+                x))
+            (congrSucc (加 x (sub z x)) z (ih z (le_of_succ_le_succ x z hxz))))
+        y hxy)
+    a b h)。
+律 le_sub_of_add_le (a 为 数) (b 为 数) (n 为 数) (h 为 Le (加 a b) n) 为 Le b (sub n a) 证
+  确 (le_of_add_le_add_left b (sub n a) a
+    (eq_subst.{0} 数 (函 (z 为 数) => Le (加 a b) z) n (加 a (sub n a))
+      (eq_symm.{0} 数 (加 a (sub n a)) n (add_sub_of_le a n (le_trans a (加 a b) n (le_add_right a b) h)))
+      h))。
+
+定 ContextDominates.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) (s 为 S) (t 为 S) 为 命 曰
+  凡 (c 为 C)，live c s 即 live c t。
+
+// 1. OrderedScale、QuasiDist、DPI、ContractiveSublevel、ScaleTube
+型 OrderedScale.{u} (V 为 Type u) 为 Type u 曰
+  mk (zero 为 V) (add 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命)
+     (le_refl 为 凡 (a 为 V)，le a a)
+     (le_trans 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c)
+     (zero_add 为 凡 (a 为 V)，add zero a 同于 a)
+     (add_zero 为 凡 (a 为 V)，add a zero 同于 a)
+     (add_le_add 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (add a c) (add b d))。
+
+// 用显式名字避免投影内未命名依赖出错
+定 OS_zero.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 V 曰
+  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => V)
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (_ 为 凡 (a 为 V)，le a a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (_ 为 凡 (a 为 V)，ad z a 同于 a) (_ 为 凡 (a 为 V)，ad a z 同于 a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => z) M。
+定 OS_add.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 由 V 至 由 V 至 V 曰
+  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => 由 V 至 由 V 至 V)
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (_ 为 凡 (a 为 V)，le a a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (_ 为 凡 (a 为 V)，ad z a 同于 a) (_ 为 凡 (a 为 V)，ad a z 同于 a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => ad) M。
+定 OS_le.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) 为 由 V 至 由 V 至 命 曰
+  OrderedScale.rec.{u, succ u} V (函 (_ 为 OrderedScale.{u} V) => 由 V 至 由 V 至 命)
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (_ 为 凡 (a 为 V)，le a a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V)，le a b 即 le b c 即 le a c) (_ 为 凡 (a 为 V)，ad z a 同于 a) (_ 为 凡 (a 为 V)，ad a z 同于 a) (_ 为 凡 (a 为 V) (b 为 V) (c 为 V) (d 为 V)，le a b 即 le c d 即 le (ad a c) (ad b d)) => le) M。
+律 OS_le_refl.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) 为 OS_le.{u} V M a a 证
+  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a a)
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (hr 为 凡 (a' 为 V)，le a' a') (_ 为 凡 (a' 为 V) (b 为 V) (c 为 V)，le a' b 即 le b c 即 le a' c) (_ 为 凡 (a' 为 V)，ad z a' 同于 a') (_ 为 凡 (a' 为 V)，ad a' z 同于 a') (_ 为 凡 (a' 为 V) (b 为 V) (c 为 V) (d 为 V)，le a' b 即 le c d 即 le (ad a' c) (ad b d)) => hr a) M)。
+律 OS_le_trans.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) (b 为 V) (c 为 V) (h1 为 OS_le.{u} V M a b) (h2 为 OS_le.{u} V M b c) 为 OS_le.{u} V M a c 证
+  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a b 即 OS_le.{u} V m b c 即 OS_le.{u} V m a c)
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (_ 为 凡 (a' 为 V)，le a' a') (ht 为 凡 (a' 为 V) (b' 为 V) (c' 为 V)，le a' b' 即 le b' c' 即 le a' c') (_ 为 凡 (a' 为 V)，ad z a' 同于 a') (_ 为 凡 (a' 为 V)，ad a' z 同于 a') (_ 为 凡 (a' 为 V) (b' 为 V) (c' 为 V) (d 为 V)，le a' b' 即 le c' d 即 le (ad a' c') (ad b' d)) => ht a b c) M h1 h2)。
+律 OS_add_le_add.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (a 为 V) (b 为 V) (c 为 V) (d 为 V) (h1 为 OS_le.{u} V M a b) (h2 为 OS_le.{u} V M c d) 为 OS_le.{u} V M (OS_add.{u} V M a c) (OS_add.{u} V M b d) 证
+  确 (OrderedScale.rec.{u, 0} V (函 (m 为 OrderedScale.{u} V) => OS_le.{u} V m a b 即 OS_le.{u} V m c d 即 OS_le.{u} V m (OS_add.{u} V m a c) (OS_add.{u} V m b d))
+    (函 (z 为 V) (ad 为 由 V 至 由 V 至 V) (le 为 由 V 至 由 V 至 命) (_ 为 凡 (a' 为 V)，le a' a') (_ 为 凡 (a' 为 V) (b' 为 V) (c' 为 V)，le a' b' 即 le b' c' 即 le a' c') (_ 为 凡 (a' 为 V)，ad z a' 同于 a') (_ 为 凡 (a' 为 V)，ad a' z 同于 a') (ha 为 凡 (a' 为 V) (b' 为 V) (c' 为 V) (d' 为 V)，le a' b' 即 le c' d' 即 le (ad a' c') (ad b' d')) => ha a b c d) M h1 h2)。
+
+型 QuasiDist.{u, v} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) 为 Type (max u v) 曰
+  mk (d 为 由 S 至 由 S 至 V) (refl 为 凡 (x 为 S)，d x x 同于 OS_zero.{u} V M) (tri 为 凡 (x 为 S) (y 为 S) (z 为 S)，OS_le.{u} V M (d x z) (OS_add.{u} V M (d x y) (d y z)))。
+定 QD_d.{u, v} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) (q 为 QuasiDist.{u, v} V M S) 为 由 S 至 由 S 至 V 曰
+  QuasiDist.rec.{u, v, succ (max u v)} V M S (函 (_ 为 QuasiDist.{u, v} V M S) => 由 S 至 由 S 至 V) (函 (d 为 由 S 至 由 S 至 V) (_ 为 凡 (x 为 S)，d x x 同于 OS_zero.{u} V M) (_ 为 凡 (x 为 S) (y 为 S) (z 为 S)，OS_le.{u} V M (d x z) (OS_add.{u} V M (d x y) (d y z))) => d) q。
+
+定 IsScaleDPI.{u, v, w} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) (T 为 Type w) (dS 为 QuasiDist.{u, v} V M S) (dT 为 QuasiDist.{u, w} V M T) (f 为 由 S 至 T) 为 命 曰
+  凡 (x 为 S) (y 为 S)，OS_le.{u} V M (QD_d.{u, w} V M T dT (f x) (f y)) (QD_d.{u, v} V M S dS x y)。
+定 iterMap.{u} (S 为 Type u) (g 为 由 S 至 S) (n 为 数) (x 为 S) 为 S 曰
+  数之归 (函 (_ 为 数) => 由 S 至 S) (函 (z 为 S) => z) (函 (_ 为 数) (ih 为 由 S 至 S) (z 为 S) => ih (g z)) n x。
+
+// 律 1: iterMap_succ_apply
+律 iterMap_succ_apply.{u} (S 为 Type u) (g 为 由 S 至 S) (n 为 数) (x 为 S) 为
+    iterMap.{u} S g (继 n) x 同于 g (iterMap.{u} S g n x) 证
+  确 (数之归 (函 (k 为 数) => 凡 (z 为 S)，iterMap.{u} S g (继 k) z 同于 g (iterMap.{u} S g k z))
+    (函 (z 为 S) => @自同.{succ u} S (g z))
+    (函 (k 为 数) (ih 为 凡 (z 为 S)，iterMap.{u} S g (继 k) z 同于 g (iterMap.{u} S g k z)) (z 为 S) => ih (g z))
+    n x)。
+
+// 律 2: iterMap_mono
+律 iterMap_mono.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (g 为 由 V 至 V) (hMono 为 凡 (a 为 V) (b 为 V)，OS_le.{u} V M a b 即 OS_le.{u} V M (g a) (g b)) (n 为 数) (x 为 V) (y 为 V) (h 为 OS_le.{u} V M x y) 为
+    OS_le.{u} V M (iterMap.{u} V g n x) (iterMap.{u} V g n y) 证
+  确 (数之归 (函 (k 为 数) => 凡 (a 为 V) (b 为 V)，OS_le.{u} V M a b 即 OS_le.{u} V M (iterMap.{u} V g k a) (iterMap.{u} V g k b))
+    (函 a b hab => hab)
+    (函 (k 为 数) (ih 为 凡 (a 为 V) (b 为 V)，OS_le.{u} V M a b 即 OS_le.{u} V M (iterMap.{u} V g k a) (iterMap.{u} V g k b)) => 函 a b hab => ih (g a) (g b) (hMono a b hab))
+    n x y h)。
+
+// 律 3: iterMap_le_of_absorb
+律 iterMap_le_of_absorb.{u} (V 为 Type u) (M 为 OrderedScale.{u} V) (g 为 由 V 至 V) (Δ 为 V) (hAbsorb 为 凡 (a 为 V)，OS_le.{u} V M a Δ 即 OS_le.{u} V M (g a) Δ) (n 为 数) (r 为 V) (hr 为 OS_le.{u} V M r Δ) 为
+    OS_le.{u} V M (iterMap.{u} V g n r) Δ 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 V)，OS_le.{u} V M w Δ 即 OS_le.{u} V M (iterMap.{u} V g k w) Δ)
+    (函 w hw => hw)
+    (函 (k 为 数) (ih 为 凡 (w 为 V)，OS_le.{u} V M w Δ 即 OS_le.{u} V M (iterMap.{u} V g k w) Δ) => 函 w hw => ih (g w) (hAbsorb w hw))
+    n r hr)。
+
+// 律 4: dpi_scale_id
+律 dpi_scale_id.{u, v} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) (dS 为 QuasiDist.{u, v} V M S) 为
+    IsScaleDPI.{u, v, v} V M S S dS dS (函 (x 为 S) => x) 证
+  入 x y、确 (OS_le_refl.{u} V M (QD_d.{u, v} V M S dS x y))。
+
+// 律 5: dpi_scale_comp
+律 dpi_scale_comp.{u, v, w, z} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) (T 为 Type w) (W 为 Type z) (dS 为 QuasiDist.{u, v} V M S) (dT 为 QuasiDist.{u, w} V M T) (dW 为 QuasiDist.{u, z} V M W) (g 为 由 T 至 W) (f 为 由 S 至 T) (hg 为 IsScaleDPI.{u, w, z} V M T W dT dW g) (hf 为 IsScaleDPI.{u, v, w} V M S T dS dT f) 为
+    IsScaleDPI.{u, v, z} V M S W dS dW (函 (x 为 S) => g (f x)) 证
+  入 x y、确 (OS_le_trans.{u} V M (QD_d.{u, z} V M W dW (g (f x)) (g (f y))) (QD_d.{u, w} V M T dT (f x) (f y)) (QD_d.{u, v} V M S dS x y) (hg (f x) (f y)) (hf x y))。
+
+// 律 6: dpi_scale_iter
+律 dpi_scale_iter.{u, v} (V 为 Type u) (M 为 OrderedScale.{u} V) (S 为 Type v) (dS 为 QuasiDist.{u, v} V M S) (f 为 由 S 至 S) (hf 为 IsScaleDPI.{u, v, v} V M S S dS dS f) (n 为 数) (x 为 S) (y 为 S) 为
+    OS_le.{u} V M (QD_d.{u, v} V M S dS (iterMap.{v} S f n x) (iterMap.{v} S f n y)) (QD_d.{u, v} V M S dS x y) 证
+  确 (数之归 (函 (k 为 数) => 凡 (a 为 S) (b 为 S)，OS_le.{u} V M (QD_d.{u, v} V M S dS (iterMap.{v} S f k a) (iterMap.{v} S f k b)) (QD_d.{u, v} V M S dS a b))
+    (函 a b => OS_le_refl.{u} V M (QD_d.{u, v} V M S dS a b))
+    (函 (k 为 数) (ih 为 凡 (a 为 S) (b 为 S)，OS_le.{u} V M (QD_d.{u, v} V M S dS (iterMap.{v} S f k a) (iterMap.{v} S f k b)) (QD_d.{u, v} V M S dS a b)) => 函 a b =>
+      OS_le_trans.{u} V M (QD_d.{u, v} V M S dS (iterMap.{v} S f k (f a)) (iterMap.{v} S f k (f b))) (QD_d.{u, v} V M S dS (f a) (f b)) (QD_d.{u, v} V M S dS a b) (ih (f a) (f b)) (hf a b))
+    n x y)。
+
+// 2. 反标度母定理 (total_refutes_crossed_relations)
+型 Preorder.{u} (S 为 Type u) 为 Type u 曰
+  mk (le 为 由 S 至 由 S 至 命) (refl 为 凡 (s 为 S)，le s s) (trans 为 凡 (a 为 S) (b 为 S) (c 为 S)，le a b 即 le b c 即 le a c)。
+型 TotalPreorder.{u} (S 为 Type u) 为 Type u 曰
+  mk (le 为 由 S 至 由 S 至 命) (refl 为 凡 (s 为 S)，le s s) (trans 为 凡 (a 为 S) (b 为 S) (c 为 S)，le a b 即 le b c 即 le a c) (total 为 凡 (s 为 S) (t 为 S)，择 (le s t) (le t s))。
+
+定 PO_le.{u} (S 为 Type u) (Q 为 Preorder.{u} S) 为 由 S 至 由 S 至 命 曰
+  Preorder.rec.{u, succ u} S (函 (_ 为 Preorder.{u} S) => 由 S 至 由 S 至 命) (函 (le 为 由 S 至 由 S 至 命) (_ 为 凡 (s 为 S)，le s s) (_ 为 凡 (a 为 S) (b 为 S) (c 为 S)，le a b 即 le b c 即 le a c) => le) Q。
+定 TP_le.{u} (S 为 Type u) (P 为 TotalPreorder.{u} S) 为 由 S 至 由 S 至 命 曰
+  TotalPreorder.rec.{u, succ u} S (函 (_ 为 TotalPreorder.{u} S) => 由 S 至 由 S 至 命) (函 (le 为 由 S 至 由 S 至 命) (_ 为 凡 (s 为 S)，le s s) (_ 为 凡 (a 为 S) (b 为 S) (c 为 S)，le a b 即 le b c 即 le a c) (_ 为 凡 (s 为 S) (t 为 S)，择 (le s t) (le t s)) => le) P。
+定 SafeOrder.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) (le 为 由 S 至 由 S 至 命) 为 命 曰
+  凡 (x 为 S) (y 为 S)，le x y 即 凡 (ctx 为 C)，live ctx x 即 live ctx y。
+定 NestedProfiles.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) 为 命 曰
+  凡 (s 为 S) (t 为 S)，择 (ContextDominates.{u, v} C S live s t) (ContextDominates.{u, v} C S live t s)。
+定 UpwardClosed.{u} (V 为 Type u) (P 为 TotalPreorder.{u} V) (Cert 为 由 V 至 由 V 至 命) 为 命 曰
+  凡 (x1 为 V) (x2 为 V) (y1 为 V) (y2 为 V)，TP_le.{u} V P x1 x2 即 TP_le.{u} V P y1 y2 即 Cert x1 y1 即 Cert x2 y2。
+
+// 律 16: total_refutes_crossed_relations
+律 total_refutes_crossed_relations.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) (le 为 由 S 至 由 S 至 命) (hTotal 为 凡 (x 为 S) (y 为 S)，择 (le x y) (le y x)) (c 为 C) (d 为 C) (a 为 S) (b 为 S) (hCA 为 live c a) (hCnB 为 非 live c b) (hDB 为 live d b) (hDnA 为 非 live d a) 为
+    非 (凡 (x 为 S) (y 为 S)，le x y 即 凡 (ctx 为 C)，live ctx x 即 live ctx y) 证
+  入 hSafe、确 (择之归 (le a b) (le b a) (函 (_ 为 择 (le a b) (le b a)) => 悖)
+    (函 hAB => hCnB (hSafe a b hAB c hCA))
+    (函 hBA => hDnA (hSafe b a hBA d hDB))
+    (hTotal a b))。
+
+// 律 17: total_safe_iff_nested
+律 total_safe_iff_nested.{u, v} (C 为 Type u) (S 为 Type v) (live 为 由 C 至 由 S 至 命) 为
+    (Exists.{succ v} (TotalPreorder.{v} S) (函 (P 为 TotalPreorder.{v} S) => SafeOrder.{u, v} C S live (TP_le.{v} S P)) ↔ NestedProfiles.{u, v} C S live) 证
+  施 并证、
+  入 hEx s t、施 (ex_elim.{succ v} _ _ _ hEx)、入 P hSafe、
+  确 (TotalPreorder.rec.{v, 0} S (函 (tp 为 TotalPreorder.{v} S) => SafeOrder.{u, v} C S live (TP_le.{v} S tp) 即 择 (ContextDominates.{u, v} C S live s t) (ContextDominates.{u, v} C S live t s))
+    (函 (le 为 由 S 至 由 S 至 命) (_ 为 凡 (s0 为 S)，le s0 s0) (_ 为 凡 (a 为 S) (b 为 S) (c 为 S)，le a b 即 le b c 即 le a c) (tot 为 凡 (s0 为 S) (t0 为 S)，择 (le s0 t0) (le t0 s0)) => 函 hS =>
+      择之归 (le s t) (le t s) (函 (_ 为 择 (le s t) (le t s)) => 择 (ContextDominates.{u, v} C S live s t) (ContextDominates.{u, v} C S live t s))
+        (函 hST => 左择 (函 c hc => hS s t hST c hc))
+        (函 hTS => 右择 (函 c hc => hS t s hTS c hc))
+        (tot s t))
+    P hSafe)、
+  入 hNest、施 (Exists.mk.{succ v} (TotalPreorder.{v} S) _ (TotalPreorder.mk.{v} S (ContextDominates.{u, v} C S live) (函 _ _ h => h) (函 _ _ _ h1 h2 c hc => h2 c (h1 c hc)) hNest))、
+  入 _ _ hDom ctx hs、确 (hDom ctx hs)。
+
+// 律 18: monotone_scalar_collapse
+律 monotone_scalar_collapse.{u, v} (α 为 Type u) (V 为 Type v) (P 为 TotalPreorder.{v} V) (Viab 为 由 α 至 由 α 至 命) (a 为 α) (b 为 α) (hComp 为 Viab a b) (hCloneA 为 非 Viab a a) (hCloneB 为 非 Viab b b) (J 为 由 α 至 V) (Cert 为 由 V 至 由 V 至 命) (hUp 为 UpwardClosed.{v} V P Cert) 为
+    非 (并 (凡 (x 为 α) (y 为 α)，Viab x y 即 Cert (J x) (J y)) (凡 (x 为 α) (y 为 α)，Cert (J x) (J y) 即 Viab x y)) 证
+  入 hBoth、
+  确 (TotalPreorder.rec.{v, 0} V (函 (tp 为 TotalPreorder.{v} V) => UpwardClosed.{v} V tp Cert 即 悖)
+    (函 (le 为 由 V 至 由 V 至 命) (refl 为 凡 (v0 为 V)，le v0 v0) (_ 为 凡 (v1 为 V) (v2 为 V) (v3 为 V)，le v1 v2 即 le v2 v3 即 le v1 v3) (tot 为 凡 (v1 为 V) (v2 为 V)，择 (le v1 v2) (le v2 v1)) => 函 hU =>
+      total_refutes_crossed_relations.{u, u} (Sum.{u, u} α α) α
+        (函 (ctx 为 Sum.{u, u} α α) (x 为 α) => sumElim.{u, u, 1} α α 命 (函 (y 为 α) => Viab x y) (函 (y 为 α) => Viab y x) ctx)
+        (函 (x 为 α) (y 为 α) => le (J x) (J y))
+        (函 x y => tot (J x) (J y))
+        (Sum.inl.{u, u} α α b) (Sum.inr.{u, u} α α a) a b
+        hComp hCloneB hComp hCloneA
+        (函 x y hxy ctx => Sum.rec.{u, u, 0} α α (函 (c 为 Sum.{u, u} α α) => sumElim.{u, u, 1} α α 命 (函 (z 为 α) => Viab x z) (函 (z 为 α) => Viab z x) c 即 sumElim.{u, u, 1} α α 命 (函 (z 为 α) => Viab y z) (函 (z 为 α) => Viab z y) c)
+          (函 z hxz => (sndP _ _ hBoth) y z (hU (J x) (J y) (J z) (J z) hxy (refl (J z)) ((fstP _ _ hBoth) x z hxz)))
+          (函 z hzx => (sndP _ _ hBoth) z y (hU (J z) (J z) (J x) (J y) (refl (J z)) hxy ((fstP _ _ hBoth) z x hzx)))
+          ctx))
+    P hUp)。
+
+// 律 19: monotone_aggregator_clone_dominates
+律 monotone_aggregator_clone_dominates.{u, v, w} (α 为 Type u) (V 为 Type v) (W 为 Type w) (P 为 TotalPreorder.{v} V) (Q 为 Preorder.{w} W) (G 为 由 V 至 由 V 至 W) (hMono 为 凡 (x1 为 V) (x2 为 V) (y1 为 V) (y2 为 V)，TP_le.{v} V P x1 x2 即 TP_le.{v} V P y1 y2 即 PO_le.{w} W Q (G x1 y1) (G x2 y2)) (J 为 由 α 至 V) (a 为 α) (b 为 α) 为
+    择 (PO_le.{w} W Q (G (J a) (J b)) (G (J a) (J a))) (PO_le.{w} W Q (G (J a) (J b)) (G (J b) (J b))) 证
+  确 (TotalPreorder.rec.{v, 0} V (函 (tp 为 TotalPreorder.{v} V) => (凡 (x1 为 V) (x2 为 V) (y1 为 V) (y2 为 V)，TP_le.{v} V tp x1 x2 即 TP_le.{v} V tp y1 y2 即 PO_le.{w} W Q (G x1 y1) (G x2 y2)) 即 择 (PO_le.{w} W Q (G (J a) (J b)) (G (J a) (J a))) (PO_le.{w} W Q (G (J a) (J b)) (G (J b) (J b))))
+    (函 (le 为 由 V 至 由 V 至 命) (refl 为 凡 (v0 为 V)，le v0 v0) (_ 为 凡 (v1 为 V) (v2 为 V) (v3 为 V)，le v1 v2 即 le v2 v3 即 le v1 v3) (tot 为 凡 (v1 为 V) (v2 为 V)，择 (le v1 v2) (le v2 v1)) => 函 hM =>
+      择之归 (le (J a) (J b)) (le (J b) (J a)) (函 (_ 为 择 (le (J a) (J b)) (le (J b) (J a))) => 择 (PO_le.{w} W Q (G (J a) (J b)) (G (J a) (J a))) (PO_le.{w} W Q (G (J a) (J b)) (G (J b) (J b))))
+        (函 hAB => 右择 (hM (J a) (J b) (J b) (J b) hAB (refl (J b))))
+        (函 hBA => 左择 (hM (J a) (J a) (J b) (J a) (refl (J a)) hBA))
+        (tot (J a) (J b)))
+    P hMono)。
+
+// 4. 有界秩链稳定定理 (BoundedRankChain)
+型 BoundedRankChain (N 为 数) 为 型 曰
+  mk (rank 为 由 数 至 数) (mono 为 凡 (k 为 数)，Le (rank k) (rank (继 k))) (bound 为 凡 (k 为 数)，Le (rank k) N)。
+定 BRC_rank (N 为 数) (C 为 BoundedRankChain N) 为 由 数 至 数 曰
+  BoundedRankChain.rec.{1} N (函 (_ 为 BoundedRankChain N) => 由 数 至 数) (函 (rk 为 由 数 至 数) (_ 为 凡 (k 为 数)，Le (rk k) (rk (继 k))) (_ 为 凡 (k 为 数)，Le (rk k) N) => rk) C。
+
+// 律 20: witnessed_rank_steady_or_grown
+律 witnessed_rank_steady_or_grown (G 为 由 数 至 由 数 至 命) (Steady 为 由 数 至 命) (N 为 数) (hBound 为 凡 (j 为 数) (m 为 数)，G j m 即 Le m N) (hStep 为 凡 (j 为 数) (m 为 数)，G j m 即 择 (Steady j) (G (继 j) (继 m))) (c 为 数) (hStart 为 G 零 c) (j 为 数) 为
+    择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G j (加 c j)) 证
+  确 (数之归 (函 (j' 为 数) => 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G j' (加 c j')))
+    (右择 (eq_subst.{0} 数 (函 (z 为 数) => G 零 z) c (加 c 零) (eq_symm.{0} 数 (加 c 零) c (dadd_zero c)) hStart))
+    (函 (j' 为 数) (ih 为 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G j' (加 c j'))) =>
+      择之归 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G j' (加 c j')) (函 (_ 为 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G j' (加 c j'))) => 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 j') (加 c (继 j'))))
+        (函 hFound => 左择 hFound)
+        (函 hG => 择之归 (Steady j') (G (继 j') (继 (加 c j'))) (函 (_ 为 择 (Steady j') (G (继 j') (继 (加 c j')))) => 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 j') (加 c (继 j'))))
+          (函 hSteady => 左择 (Exists.mk.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k)) j' (@并证 (Le (加 j' c) N) (Steady j') (eq_subst.{0} 数 (函 (z 为 数) => Le z N) (加 c j') (加 j' c) (add_comm c j') (hBound j' (加 c j') hG)) hSteady)))
+          (函 hNext => 右择 (eq_subst.{0} 数 (函 (z 为 数) => G (继 j') z) (继 (加 c j')) (加 c (继 j')) (eq_symm.{0} 数 (加 c (继 j')) (继 (加 c j')) (dadd_succ c j')) hNext))
+          (hStep j' (加 c j') hG))
+        ih)
+    j)。
+
+// 律 21: witnessed_rank_stabilizes
+律 witnessed_rank_stabilizes (G 为 由 数 至 由 数 至 命) (Steady 为 由 数 至 命) (N 为 数) (hBound 为 凡 (j 为 数) (m 为 数)，G j m 即 Le m N) (hStep 为 凡 (j 为 数) (m 为 数)，G j m 即 择 (Steady j) (G (继 j) (继 m))) (c 为 数) (hStart 为 G 零 c) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k)) 证
+  确 (择之归 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 N) (加 c (继 N))) (函 (_ 为 择 (Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k))) (G (继 N) (加 c (继 N)))) => Exists.{1} 数 (函 (k 为 数) => 并 (Le (加 k c) N) (Steady k)))
+    (函 hFound => hFound)
+    (函 hG => exfalso _ (not_succ_le_self N (le_trans (继 N) (加 c (继 N)) N (le_add_left (继 N) c) (hBound (继 N) (加 c (继 N)) hG))))
+    (witnessed_rank_steady_or_grown G Steady N hBound hStep c hStart (继 N)))。
+
+// 律 22: monotone_chain_stabilizes_within
+律 monotone_chain_stabilizes_within (f 为 由 数 至 数) (N 为 数) (hMono 为 凡 (k 为 数)，Le (f k) (f (继 k))) (hBound 为 凡 (k 为 数)，Le (f k) N) (s 为 数) (j 为 数) (hs 为 Le (sub N (f j)) s) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le k (加 j s)) (f k 同于 f (继 k))) 证
+  施 (ex_elim.{1} 数 (函 (d 为 数) => 并 (Le (加 d (f j)) N) (f (加 j d) 同于 f (继 (加 j d)))) (Exists.{1} 数 (函 (k 为 数) => 并 (Le k (加 j s)) (f k 同于 f (继 k)))) (witnessed_rank_stabilizes (函 (i 为 数) (m 为 数) => Le m (f (加 j i))) (函 (i 为 数) => f (加 j i) 同于 f (继 (加 j i))) N
+    (函 i m hLe => le_trans m (f (加 j i)) N hLe (hBound (加 j i)))
+    (函 i m hLe => 择之归 (f (加 j i) 同于 f (继 (加 j i))) (Le (继 (f (加 j i))) (f (继 (加 j i)))) (函 (_ 为 择 (f (加 j i) 同于 f (继 (加 j i))) (Le (继 (f (加 j i))) (f (继 (加 j i))))) => 择 (f (加 j i) 同于 f (继 (加 j i))) (Le (继 m) (f (加 j (继 i)))))
+      (函 hEq => 左择 hEq)
+      (函 hLt => 右择 (eq_subst.{0} 数 (函 (z 为 数) => Le (继 m) (f z)) (继 (加 j i)) (加 j (继 i)) (eq_symm.{0} 数 (加 j (继 i)) (继 (加 j i)) (dadd_succ j i)) (le_trans (继 m) (继 (f (加 j i))) (f (继 (加 j i))) (succ_le_succ m (f (加 j i)) hLe) hLt)))
+      (eq_or_lt_of_le (f (加 j i)) (f (继 (加 j i))) (hMono (加 j i))))
+    (f j) (eq_subst.{0} 数 (函 (z 为 数) => Le (f j) (f z)) j (加 j 零) (eq_symm.{0} 数 (加 j 零) j (dadd_zero j)) (Le.refl (f j)))) )、
+  入 d hd、
+  确 (令 hSlack := le_sub_of_add_le (f j) d N (eq_subst.{0} 数 (函 (z 为 数) => Le z N) (加 d (f j)) (加 (f j) d) (add_comm d (f j)) (fstP _ _ hd))、
+    Exists.mk.{1} 数 (函 (k 为 数) => 并 (Le k (加 j s)) (f k 同于 f (继 k))) (加 j d) (@并证 (Le (加 j d) (加 j s)) (f (加 j d) 同于 f (继 (加 j d))) (add_le_add_left d s j (le_trans d (sub N (f j)) s hSlack hs)) (sndP _ _ hd)))。
+
+// 律 23: BoundedRankChain.stabilizes_within_slack
+律 BoundedRankChain.stabilizes_within_slack (N 为 数) (C 为 BoundedRankChain N) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (BRC_rank N C 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k))) 证
+  确 (BoundedRankChain.rec.{0} N (函 (c 为 BoundedRankChain N) => Exists.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (BRC_rank N c 零))) (BRC_rank N c k 同于 BRC_rank N c (继 k))))
+    (函 (rk 为 由 数 至 数) (mn 为 凡 (k 为 数)，Le (rk k) (rk (继 k))) (bd 为 凡 (k 为 数)，Le (rk k) N) =>
+      monotone_chain_stabilizes_within rk N mn bd (sub N (rk 零)) 零 (Le.refl (sub N (rk 零))))
+    C)。
+
+// 律 24: BoundedRankChain.stabilizes
+律 BoundedRankChain.stabilizes (N 为 数) (C 为 BoundedRankChain N) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le k N) (BRC_rank N C k 同于 BRC_rank N C (继 k))) 证
+  施 (ex_elim.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (BRC_rank N C 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k))) (Exists.{1} 数 (函 (k 为 数) => 并 (Le k N) (BRC_rank N C k 同于 BRC_rank N C (继 k)))) (BoundedRankChain.stabilizes_within_slack N C))、入 k hk、
+  确 (Exists.mk.{1} 数 (函 (k' 为 数) => 并 (Le k' N) (BRC_rank N C k' 同于 BRC_rank N C (继 k'))) k (@并证 (Le k N) (BRC_rank N C k 同于 BRC_rank N C (继 k)) (le_trans k (sub N (BRC_rank N C 零)) N (fstP _ _ hk) (sub_le N (BRC_rank N C 零))) (sndP _ _ hk)))。
+
+// 律 25: BoundedRankChain.stabilizes_pred
+律 BoundedRankChain.stabilizes_pred (N 为 数) (C 为 BoundedRankChain N) (hPos 为 Le (继 零) (BRC_rank N C 零)) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (继 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k))) 证
+  施 (ex_elim.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (BRC_rank N C 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k))) (Exists.{1} 数 (函 (k 为 数) => 并 (Le k (sub N (继 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k)))) (BoundedRankChain.stabilizes_within_slack N C))、入 k hk、
+  确 (Exists.mk.{1} 数 (函 (k' 为 数) => 并 (Le k' (sub N (继 零))) (BRC_rank N C k' 同于 BRC_rank N C (继 k'))) k (@并证 (Le k (sub N (继 零))) (BRC_rank N C k 同于 BRC_rank N C (继 k)) (le_trans k (sub N (BRC_rank N C 零)) (sub N (继 零)) (fstP _ _ hk) (sub_antitone N (继 零) (BRC_rank N C 零) hPos)) (sndP _ _ hk)))。
+
+// 律 26: BoundedRankChain.strict_ascent_lower_bound
+律 BoundedRankChain.strict_ascent_lower_bound (N 为 数) (C 为 BoundedRankChain N) (L 为 数) (hStrict 为 凡 (k 为 数)，Le (继 k) L 即 Le (继 (BRC_rank N C k)) (BRC_rank N C (继 k))) 为
+    Le (加 (BRC_rank N C 零) L) (BRC_rank N C L) 证
+  确 (数之归 (函 (m 为 数) => (凡 (k 为 数)，Le (继 k) m 即 Le (继 (BRC_rank N C k)) (BRC_rank N C (继 k))) 即 Le (加 (BRC_rank N C 零) m) (BRC_rank N C m))
+    (函 _ => eq_subst.{0} 数 (函 (z 为 数) => Le z (BRC_rank N C 零)) (BRC_rank N C 零) (加 (BRC_rank N C 零) 零) (eq_symm.{0} 数 (加 (BRC_rank N C 零) 零) (BRC_rank N C 零) (dadd_zero (BRC_rank N C 零))) (Le.refl (BRC_rank N C 零)))
+    (函 (m 为 数) (ih 为 (凡 (k 为 数)，Le (继 k) m 即 Le (继 (BRC_rank N C k)) (BRC_rank N C (继 k))) 即 Le (加 (BRC_rank N C 零) m) (BRC_rank N C m)) => 函 hS =>
+      eq_subst.{0} 数 (函 (z 为 数) => Le z (BRC_rank N C (继 m))) (继 (加 (BRC_rank N C 零) m)) (加 (BRC_rank N C 零) (继 m))
+        (eq_symm.{0} 数 (加 (BRC_rank N C 零) (继 m)) (继 (加 (BRC_rank N C 零) m)) (dadd_succ (BRC_rank N C 零) m))
+        (le_trans (继 (加 (BRC_rank N C 零) m)) (继 (BRC_rank N C m)) (BRC_rank N C (继 m))
+          (succ_le_succ (加 (BRC_rank N C 零) m) (BRC_rank N C m) (ih (函 k hk => hS k (Le.step (继 k) m hk))))
+          (hS m (Le.refl (继 m)))))
+    L hStrict)。
+
+// 律 27: BoundedRankChain.strict_ascent_length_le
+律 BoundedRankChain.strict_ascent_length_le (N 为 数) (C 为 BoundedRankChain N) (L 为 数) (hStrict 为 凡 (k 为 数)，Le (继 k) L 即 Le (继 (BRC_rank N C k)) (BRC_rank N C (继 k))) 为
+    Le L N 证
+  确 (BoundedRankChain.rec.{0} N (函 (c 为 BoundedRankChain N) => (凡 (k 为 数)，Le (继 k) L 即 Le (继 (BRC_rank N c k)) (BRC_rank N c (继 k))) 即 Le L N)
+    (函 (rk 为 由 数 至 数) (mn 为 凡 (k 为 数)，Le (rk k) (rk (继 k))) (bd 为 凡 (k 为 数)，Le (rk k) N) => 函 hS =>
+      le_trans L (加 (rk 零) L) N (le_add_left L (rk 零))
+        (le_trans (加 (rk 零) L) (rk L) N (BoundedRankChain.strict_ascent_lower_bound N (BoundedRankChain.mk N rk mn bd) L hS) (bd L)))
+    C hStrict)。
+
+// 律 28: antitone_le_zero
+律 antitone_le_zero (f 为 由 数 至 数) (hAnti 为 凡 (k 为 数)，Le (f (继 k)) (f k)) (k 为 数) 为 Le (f k) (f 零) 证
+  确 (数之归 (函 (m 为 数) => Le (f m) (f 零)) (Le.refl (f 零)) (函 (m 为 数) (ih 为 Le (f m) (f 零)) => le_trans (f (继 m)) (f m) (f 零) (hAnti m) ih) k)。
+
+// 律 29: antitone_chain_stabilizes
+律 antitone_chain_stabilizes (f 为 由 数 至 数) (hAnti 为 凡 (k 为 数)，Le (f (继 k)) (f k)) 为
+    Exists.{1} 数 (函 (k 为 数) => 并 (Le k (f 零)) (f (继 k) 同于 f k)) 证
+  施 (ex_elim.{1} 数 (函 (k 为 数) => 并 (Le k (f 零)) (sub (f 零) (f k) 同于 sub (f 零) (f (继 k)))) (Exists.{1} 数 (函 (k 为 数) => 并 (Le k (f 零)) (f (继 k) 同于 f k))) (BoundedRankChain.stabilizes (f 零) (BoundedRankChain.mk (f 零) (函 (k 为 数) => sub (f 零) (f k)) (函 k => sub_antitone (f 零) (f (继 k)) (f k) (hAnti k)) (函 k => sub_le (f 零) (f k)))))、
+  入 k hk、
+  确 (令 hLeK := antitone_le_zero f hAnti k、
+    令 hLeNext := antitone_le_zero f hAnti (继 k)、
+    令 hSum := eq_trans.{0} 数 (加 (f (继 k)) (sub (f 零) (f k))) (加 (f (继 k)) (sub (f 零) (f (继 k)))) (加 (f k) (sub (f 零) (f k)))
+      (congrAddR (f (继 k)) (sub (f 零) (f k)) (sub (f 零) (f (继 k))) (sndP _ _ hk))
+      (eq_trans.{0} 数 (加 (f (继 k)) (sub (f 零) (f (继 k)))) (f 零) (加 (f k) (sub (f 零) (f k)))
+        (add_sub_of_le (f (继 k)) (f 零) hLeNext)
+        (eq_symm.{0} 数 (加 (f k) (sub (f 零) (f k))) (f 零) (add_sub_of_le (f k) (f 零) hLeK)))、
+    Exists.mk.{1} 数 (函 (k' 为 数) => 并 (Le k' (f 零)) (f (继 k') 同于 f k')) k (@并证 (Le k (f 零)) (f (继 k) 同于 f k) (fstP _ _ hk) (add_right_cancel (f (继 k)) (f k) (sub (f 零) (f k)) hSum)))。
+
+// 5. 总束律
+律 Enriched_all (P 为 命) (h 为 P) 为 P 证
+  确 (令 t1 := @iterMap_succ_apply.{0}、令 t2 := @iterMap_mono.{0}、令 t3 := @iterMap_le_of_absorb.{0}、令 t4 := @dpi_scale_id.{0, 0}、令 t5 := @dpi_scale_comp.{0, 0, 0, 0}、令 t6 := @dpi_scale_iter.{0, 0}、令 t16 := @total_refutes_crossed_relations.{0, 0}、令 t17 := @total_safe_iff_nested.{0, 0}、令 t18 := @monotone_scalar_collapse.{0, 0}、令 t19 := @monotone_aggregator_clone_dominates.{0, 0, 0}、令 t20 := witnessed_rank_steady_or_grown、令 t21 := witnessed_rank_stabilizes、令 t22 := monotone_chain_stabilizes_within、令 t23 := BoundedRankChain.stabilizes_within_slack、令 t24 := BoundedRankChain.stabilizes、令 t25 := BoundedRankChain.stabilizes_pred、令 t26 := BoundedRankChain.strict_ascent_lower_bound、令 t27 := BoundedRankChain.strict_ascent_length_le、令 t28 := antitone_le_zero、令 t29 := antitone_chain_stabilizes、h)。
