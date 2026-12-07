@@ -12,7 +12,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 594 | 27,318 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 594 | 27,392 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
 | [Becoming active periphery](lean-declarations/becoming-periphery.md) | 669 | 14,702 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
@@ -1848,7 +1848,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ThreeTierBoundary.lean](lean-declarations/becoming-periphery-part-8.md#module-9e693cc9f6a3) | Becoming active periphery |
 | [Threshold.lean](lean-declarations/becoming-periphery-part-2.md#module-6f7e5f06d68a) | Becoming active periphery |
 | [ThresholdAndAPSBridge.lean](lean-declarations/becoming-periphery-part-3.md#module-612a61cd6c1e) | Becoming active periphery |
-| [Thresholds.lean](lean-declarations/becoming-core-part-9.md#module-8a3d8d6a178b) | Becoming pure core |
+| [Thresholds.lean](lean-declarations/becoming-core-part-10.md#module-8a3d8d6a178b) | Becoming pure core |
 | [TieBreaking.lean](lean-declarations/abstraction.md#module-c67844003d2b) | Abstraction, applicability and constitution |
 | [Tier1UnifiedSpine.lean](lean-declarations/becoming-periphery-part-8.md#module-b389b71959e0) | Becoming active periphery |
 | [TieredAuditCone.lean](lean-declarations/becoming-periphery-part-1.md#module-0c23c77ab8b6) | Becoming active periphery |

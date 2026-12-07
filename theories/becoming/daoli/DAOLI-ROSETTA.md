@@ -169,7 +169,7 @@
     ```lean
     theorem indexed_stock_unheld {A : Type u} {B : Type v} {same : B → B → Prop} (hSymm : ∀ b b', same b b' → same b' b) (hTrans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (L : Nat) (r : Nat → A → B) (d : Nat → A → B) (hDiff : ∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) : ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x)
     ```
-  - `Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean` L95-L96)
+  - `Becoming.PinwheelTwoThree.coprime_phase_hits_overlap_from` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean` L84-L85)
     ```lean
     theorem coprime_phase_hits_overlap_from (T : Nat) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) : ∃ j, j < 6 ∧ (T + j) % 2 = r₂ ∧ (T + j) % 3 = r₃
     ```

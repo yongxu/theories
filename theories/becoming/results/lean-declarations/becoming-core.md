@@ -16,15 +16,15 @@ This group's 594 modules are listed on 10 parts of about equal size, the largest
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 10](../lean-declarations/becoming-core-part-1.md) | 61, from GenerativeCore.lean to ComparingCourses.lean | 2,496 |
-| [Part 2 of 10](../lean-declarations/becoming-core-part-2.md) | 65, from Composition.lean to EndogenousEmergence.lean | 2,799 |
+| [Part 2 of 10](../lean-declarations/becoming-core-part-2.md) | 65, from Composition.lean to EndogenousEmergence.lean | 2,810 |
 | [Part 3 of 10](../lean-declarations/becoming-core-part-3.md) | 58, from EndogenousHeadroomDP.lean to GrammarLaws.lean | 2,724 |
 | [Part 4 of 10](../lean-declarations/becoming-core-part-4.md) | 63, from GrammarMap.lean to Diagonal.lean | 2,801 |
 | [Part 5 of 10](../lean-declarations/becoming-core-part-5.md) | 62, from DissipativeOpen.lean to MasterSpine.lean | 2,784 |
 | [Part 6 of 10](../lean-declarations/becoming-core-part-6.md) | 47, from MatchedCourses.lean to PairForgiveness.lean | 2,662 |
-| [Part 7 of 10](../lean-declarations/becoming-core-part-7.md) | 57, from PairSelection.lean to RecognitionRaceBridges.lean | 2,658 |
+| [Part 7 of 10](../lean-declarations/becoming-core-part-7.md) | 57, from PairSelection.lean to RecognitionRaceBridges.lean | 2,708 |
 | [Part 8 of 10](../lean-declarations/becoming-core-part-8.md) | 60, from Reconfiguration.lean to ScaleTypes.lean | 2,943 |
-| [Part 9 of 10](../lean-declarations/becoming-core-part-9.md) | 62, from SchemeFamily.lean to Thresholds.lean | 2,607 |
-| [Part 10 of 10](../lean-declarations/becoming-core-part-10.md) | 59, from TimedResponse.lean to InquirySufficiency.lean | 2,844 |
+| [Part 9 of 10](../lean-declarations/becoming-core-part-9.md) | 61, from SchemeFamily.lean to Testing.lean | 2,582 |
+| [Part 10 of 10](../lean-declarations/becoming-core-part-10.md) | 60, from Thresholds.lean to InquirySufficiency.lean | 2,882 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -97,7 +97,7 @@ This group's 594 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-91b2e4c812d6"></a>[ConleySplit.lean](../lean-declarations/becoming-core-part-2.md#module-91b2e4c812d6) | part 2 | 71 |
 | <a id="module-354cdb92f8d9"></a>[ContactCourses.lean](../lean-declarations/becoming-core-part-2.md#module-354cdb92f8d9) | part 2 | 3 |
 | <a id="module-294d98ad3b6e"></a>[Contacts.lean](../lean-declarations/becoming-core-part-2.md#module-294d98ad3b6e) | part 2 | 23 |
-| <a id="module-4b7a9f8e7d24"></a>[Context.lean](../lean-declarations/becoming-core-part-2.md#module-4b7a9f8e7d24) | part 2 | 25 |
+| <a id="module-4b7a9f8e7d24"></a>[Context.lean](../lean-declarations/becoming-core-part-2.md#module-4b7a9f8e7d24) | part 2 | 36 |
 | <a id="module-da320005dfaf"></a>[ContextArrivalTraces.lean](../lean-declarations/becoming-core-part-2.md#module-da320005dfaf) | part 2 | 23 |
 | <a id="module-f0efb04c1011"></a>[ContextualRuns.lean](../lean-declarations/becoming-core-part-2.md#module-f0efb04c1011) | part 2 | 16 |
 | <a id="module-bf944b8fae01"></a>[ContingentPlans.lean](../lean-declarations/becoming-core-part-2.md#module-bf944b8fae01) | part 2 | 15 |
@@ -412,7 +412,7 @@ This group's 594 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-444ff02e3f73"></a>[Prelude.lean](../lean-declarations/becoming-core-part-7.md#module-444ff02e3f73) | part 7 | 176 |
 | <a id="module-b24ebe9cda62"></a>[PremiseRecognition.lean](../lean-declarations/becoming-core-part-7.md#module-b24ebe9cda62) | part 7 | 75 |
 | <a id="module-2bc8ef4675bf"></a>[PremiseWitnesses.lean](../lean-declarations/becoming-core-part-7.md#module-2bc8ef4675bf) | part 7 | 37 |
-| <a id="module-5515a55f2204"></a>[Premises.lean](../lean-declarations/becoming-core-part-7.md#module-5515a55f2204) | part 7 | 61 |
+| <a id="module-5515a55f2204"></a>[Premises.lean](../lean-declarations/becoming-core-part-7.md#module-5515a55f2204) | part 7 | 111 |
 | <a id="module-1194c1b73544"></a>[PremisesTogether.lean](../lean-declarations/becoming-core-part-7.md#module-1194c1b73544) | part 7 | 38 |
 | <a id="module-f832ab565d73"></a>[Presence.lean](../lean-declarations/becoming-core-part-7.md#module-f832ab565d73) | part 7 | 160 |
 | <a id="module-d9c1534690a0"></a>[Presentations.lean](../lean-declarations/becoming-core-part-7.md#module-d9c1534690a0) | part 7 | 35 |
@@ -541,7 +541,7 @@ This group's 594 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-716b4d991654"></a>[Space.lean](../lean-declarations/becoming-core-part-9.md#module-716b4d991654) | part 9 | 62 |
 | <a id="module-80d93134a87c"></a>[SpineLockedReserve.lean](../lean-declarations/becoming-core-part-9.md#module-80d93134a87c) | part 9 | 1 |
 | <a id="module-029067cb4dac"></a>[Standing.lean](../lean-declarations/becoming-core-part-9.md#module-029067cb4dac) | part 9 | 44 |
-| <a id="module-632e28ec1ab2"></a>[StandpointReports.lean](../lean-declarations/becoming-core-part-9.md#module-632e28ec1ab2) | part 9 | 21 |
+| <a id="module-632e28ec1ab2"></a>[StandpointReports.lean](../lean-declarations/becoming-core-part-9.md#module-632e28ec1ab2) | part 9 | 25 |
 | <a id="module-79f046756d3a"></a>[Standpoints.lean](../lean-declarations/becoming-core-part-9.md#module-79f046756d3a) | part 9 | 21 |
 | <a id="module-cc9803bb17cf"></a>[StepsAhead.lean](../lean-declarations/becoming-core-part-9.md#module-cc9803bb17cf) | part 9 | 44 |
 | <a id="module-3ccc0c61851a"></a>[Stock.lean](../lean-declarations/becoming-core-part-9.md#module-3ccc0c61851a) | part 9 | 45 |
@@ -559,10 +559,10 @@ This group's 594 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-8d52f633baef"></a>[Succession.lean](../lean-declarations/becoming-core-part-9.md#module-8d52f633baef) | part 9 | 6 |
 | <a id="module-79ffc4059236"></a>[SummaryFutures.lean](../lean-declarations/becoming-core-part-9.md#module-79ffc4059236) | part 9 | 3 |
 | <a id="module-1c7ca9be02ce"></a>[SurvivingDraws.lean](../lean-declarations/becoming-core-part-9.md#module-1c7ca9be02ce) | part 9 | 31 |
-| <a id="module-3c6bb3ee9ad1"></a>[Tail.lean](../lean-declarations/becoming-core-part-9.md#module-3c6bb3ee9ad1) | part 9 | 49 |
+| <a id="module-3c6bb3ee9ad1"></a>[Tail.lean](../lean-declarations/becoming-core-part-9.md#module-3c6bb3ee9ad1) | part 9 | 58 |
 | <a id="module-3ca7e3b427d3"></a>[Tasks.lean](../lean-declarations/becoming-core-part-9.md#module-3ca7e3b427d3) | part 9 | 128 |
 | <a id="module-c03ac0994493"></a>[Testing.lean](../lean-declarations/becoming-core-part-9.md#module-c03ac0994493) | part 9 | 85 |
-| <a id="module-8a3d8d6a178b"></a>[Thresholds.lean](../lean-declarations/becoming-core-part-9.md#module-8a3d8d6a178b) | part 9 | 38 |
+| <a id="module-8a3d8d6a178b"></a>[Thresholds.lean](../lean-declarations/becoming-core-part-10.md#module-8a3d8d6a178b) | part 10 | 38 |
 | <a id="module-907d8b03c01c"></a>[TimedResponse.lean](../lean-declarations/becoming-core-part-10.md#module-907d8b03c01c) | part 10 | 22 |
 | <a id="module-5bbb21d1eaf8"></a>[Tolerance.lean](../lean-declarations/becoming-core-part-10.md#module-5bbb21d1eaf8) | part 10 | 65 |
 | <a id="module-14bb83ca577e"></a>[Tower.lean](../lean-declarations/becoming-core-part-10.md#module-14bb83ca577e) | part 10 | 6 |

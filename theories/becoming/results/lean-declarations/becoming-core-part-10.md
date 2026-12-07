@@ -11,6 +11,70 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 10 of 10
 
+<a id="module-8a3d8d6a178b"></a>
+
+<details>
+<summary>Thresholds.lean — 45 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-2026-10-20.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean`
+
+Imports: `Becoming.Closing`, `Becoming.Runaway`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Thresholds.cond_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L82) | 82 |
+| [Becoming.Thresholds.pos_cond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L88) | 88 |
+| [Becoming.Thresholds.raise_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L94) | 94 |
+| [Becoming.Thresholds.same_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L101) | 101 |
+| [Becoming.ExchangeLaw.ReadsAt.respondsWithin_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L135) | 135 |
+| [Becoming.ExchangeLaw.ReadsAt.restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L146) | 146 |
+| [Becoming.ExchangeLaw.Nonanticipating.readsAt_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L159) | 159 |
+| [Becoming.ExchangeLaw.Through.readsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L167) | 167 |
+| [Becoming.ExchangeLaw.Through.policyThrough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L183) | 183 |
+| [Becoming.couplesAt_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L202) | 202 |
+| [Becoming.couplesAt_of_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L211) | 211 |
+| [Becoming.couples_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L217) | 217 |
+| [Becoming.self_coupling_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L225) | 225 |
+| [Becoming.upstream_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L231) | 231 |
+| [Becoming.not_onLoop_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L241) | 241 |
+| [Becoming.onLoop_succ_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L250) | 250 |
+| [Becoming.held_while](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L280) | 280 |
+| [Becoming.unread_carried_nowhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L316) | 316 |
+| [Becoming.break_carried_nowhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L358) | 358 |
+| [Becoming.Thresholds.le_of_not_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L375) | 375 |
+| [Becoming.ExchangeLaw.Through.readsBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L385) | 385 |
+| [Becoming.standAt_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L425) | 425 |
+| [Becoming.standAt_unmarked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L433) | 433 |
+| [Becoming.standAt_of_stands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L439) | 439 |
+| [Becoming.offStock_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L452) | 452 |
+| [Becoming.offStock_other](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L457) | 457 |
+| [Becoming.ExchangeLaw.ReadsBelow.standing_readsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L465) | 465 |
+| [Becoming.ExchangeLaw.ReadsBelow.standing_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L477) | 477 |
+| [Becoming.ExchangeLaw.ReadsBelow.standing_no_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L485) | 485 |
+| [Becoming.ExchangeLaw.Nonanticipating.standing_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L501) | 501 |
+| [Becoming.Flow.follows_standing_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L509) | 509 |
+| [Becoming.Thresholds.Draw.nonanticipating](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L533) | 533 |
+| [Becoming.Thresholds.Draw.reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L541) | 541 |
+| [Becoming.Thresholds.Draw.strength_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L551) | 551 |
+| [Becoming.Thresholds.Draw.onLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L583) | 583 |
+| [Becoming.Thresholds.Draw.only](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L591) | 591 |
+| [Becoming.Thresholds.Draw.forms_at_break](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L598) | 598 |
+| [Becoming.Thresholds.Draw.diverges_at_break](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L612) | 612 |
+
+Definitions and types:
+
+- `def` [Becoming.ExchangeLaw.ReadsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L118) (L118)
+- `def` [Becoming.restrictReads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L126) (L126)
+- `def` [Becoming.ExchangeLaw.ReadsBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L341) (L341)
+- `def` [Becoming.standAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L411) (L411)
+- `def` [Becoming.offStock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L415) (L415)
+- `def` [Becoming.ExchangeLaw.standing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L420) (L420)
+- `def` [Becoming.Thresholds.Draw.law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean#L528) (L528)
+
+</details>
+
 <a id="module-907d8b03c01c"></a>
 
 <details>

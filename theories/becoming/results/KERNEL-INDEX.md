@@ -8,16 +8,16 @@
 
 ## 1. Zero-Axiom Core Topology (`Becoming/`, `Init`-only)
 
-- **Receipt UTC:** `20261207T001119.675887Z` (`leanprover/lean4:v4.30.0-rc2`)
-- **Total `Becoming.*` files:** `610` (`481,560` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `151` · **1-importer leaves:** `126`
+- **Receipt UTC:** `20261207T023027.556951Z` (`leanprover/lean4:v4.30.0-rc2`)
+- **Total `Becoming.*` files:** `610` (`482,668` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `150` · **1-importer leaves:** `127`
 
 | Logical Layer | Files | Role in `Seeing the Way` |
 |---|---:|---|
 | `mother_kernel` | `23` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
-| `core_developments` | `417` | Mid-tier theorems & multi-step relational machinery |
+| `core_developments` | `418` | Mid-tier theorems & multi-step relational machinery |
 | `bridges_and_adapters` | `9` | Thin adapters & cross-carrier connectors |
 | `witnesses_and_instances` | `37` | Sharpness counterexamples, finite plants, runs, and witnesses |
-| `standalone_unmapped_yet` | `123` | Independent zero-importer domain developments preserved under Rule 2 |
+| `standalone_unmapped_yet` | `122` | Independent zero-importer domain developments preserved under Rule 2 |
 | `legacy_debt` | `1` | `Becoming.LegacyPrelude` compatibility tail queued for Rule 4 retirement |
 
 ## 2. Top Mother Hubs & Core Pillars
@@ -67,7 +67,7 @@
 
 - **`Becoming.LegacyPrelude`:** `73` LOC shim still imported by `52` modules.
 - **Files omitted from `Becoming.lean` root:** `1` (`Becoming.FallibleInquiry`)
-- **Zero-importer & zero-record-binding leaves (`151`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BalancedRuin`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CascadeError`, `Becoming.CatalyticDiagonal` ...
+- **Zero-importer & zero-record-binding leaves (`150`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BalancedRuin`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CascadeError`, `Becoming.CatalyticDiagonal` ...
 
 | Monolith Core Files (`>= 3,500` LOC) | LOC | Record Bindings | Source |
 |---|---:|---:|---|

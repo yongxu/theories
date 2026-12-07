@@ -3,16 +3,16 @@
     "kernel_subgroup_count": 6,
     "layer_counts": {
       "bridges_and_adapters": 9,
-      "core_developments": 417,
+      "core_developments": 418,
       "legacy_debt": 1,
       "mother_kernel": 23,
-      "standalone_unmapped_yet": 123,
+      "standalone_unmapped_yet": 122,
       "witnesses_and_instances": 37
     },
-    "one_importer_leaves": 126,
+    "one_importer_leaves": 127,
     "total_becoming_modules": 610,
-    "total_loc": 481560,
-    "zero_importer_pure_leaves": 151
+    "total_loc": 482668,
+    "zero_importer_pure_leaves": 150
   },
   "extended_domains_summary": {
     "layer_counts": {
@@ -236,7 +236,6 @@
       "Becoming.Tasks",
       "Becoming.TreeSubcritical",
       "Becoming.TurnsBothWays",
-      "Becoming.TwoCycles",
       "Becoming.UnitMatchings",
       "Becoming.Units",
       "Becoming.UnreadUnderExchange",
@@ -1122,15 +1121,15 @@
     },
     {
       "core_importers": 7,
-      "declarations": 57,
+      "declarations": 72,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 423,
+      "loc": 514,
       "module": "Becoming.Context",
       "periphery_importers": 4,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Context.lean",
-      "theorems": 25,
+      "theorems": 36,
       "total_importers": 11
     },
     {
@@ -5155,7 +5154,7 @@
       "declarations": 9,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 151,
+      "loc": 105,
       "module": "Becoming.PinwheelTwoThree",
       "periphery_importers": 0,
       "record_bindings": 0,
@@ -5373,15 +5372,15 @@
     },
     {
       "core_importers": 5,
-      "declarations": 132,
+      "declarations": 157,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 1209,
+      "loc": 2070,
       "module": "Becoming.Premises",
       "periphery_importers": 0,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Premises.lean",
-      "theorems": 61,
+      "theorems": 79,
       "total_importers": 5
     },
     {
@@ -7154,15 +7153,15 @@
     },
     {
       "core_importers": 0,
-      "declarations": 34,
+      "declarations": 37,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 360,
+      "loc": 404,
       "module": "Becoming.StandpointReports",
       "periphery_importers": 1,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
-      "theorems": 21,
+      "theorems": 24,
       "total_importers": 1
     },
     {
@@ -7388,15 +7387,15 @@
     },
     {
       "core_importers": 1,
-      "declarations": 69,
+      "declarations": 92,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 697,
+      "loc": 855,
       "module": "Becoming.Tail",
       "periphery_importers": 0,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tail.lean",
-      "theorems": 49,
+      "theorems": 57,
       "total_importers": 1
     },
     {
@@ -7608,17 +7607,17 @@
       "total_importers": 0
     },
     {
-      "core_importers": 0,
+      "core_importers": 1,
       "declarations": 12,
       "in_becoming_root": true,
-      "layer": "standalone_unmapped_yet",
+      "layer": "core_developments",
       "loc": 462,
       "module": "Becoming.TwoCycles",
       "periphery_importers": 0,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
       "theorems": 12,
-      "total_importers": 0
+      "total_importers": 1
     },
     {
       "core_importers": 3,
@@ -8180,7 +8179,7 @@
       "total_importers": 2
     }
   ],
-  "receipt_utc": "20261207T001119.675887Z",
+  "receipt_utc": "20261207T023027.556951Z",
   "rule2_policy": "zero_importer_modules_are_never_treated_as_deadwood_unmapped_yet_preserved",
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",

@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3843,
   "formal_reuse_edges": 1997,
-  "total_edges": 9443,
+  "total_edges": 9444,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1370,
    "confirmed_reverse_only": 69,
@@ -10350,7 +10350,7 @@
    "type": "module",
    "name": "Becoming.Context",
    "level": "L1",
-   "theorems": 25,
+   "theorems": 36,
    "region": "knowing",
    "base": "general",
    "on_grammar": false,
@@ -10955,7 +10955,7 @@
    "type": "module",
    "name": "Becoming.Premises",
    "level": "L1",
-   "theorems": 61,
+   "theorems": 79,
    "region": "root",
    "base": "old-base",
    "on_grammar": false,
@@ -13166,7 +13166,7 @@
    "type": "module",
    "name": "Becoming.Tail",
    "level": "L1",
-   "theorems": 49,
+   "theorems": 57,
    "region": "method",
    "base": "old-base",
    "on_grammar": false,
@@ -16125,7 +16125,7 @@
    "type": "module",
    "name": "Becoming.StandpointReports",
    "level": "",
-   "theorems": 21,
+   "theorems": 24,
    "region": "knowing",
    "base": "general",
    "on_grammar": false,
@@ -43223,6 +43223,11 @@
   {
    "from": "module:Becoming.PinwheelTwoThree",
    "to": "module:Becoming.Prelude",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.PinwheelTwoThree",
+   "to": "module:Becoming.TwoCycles",
    "type": "imports"
   },
   {
