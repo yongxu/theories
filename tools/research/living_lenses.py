@@ -313,6 +313,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "MindGenesisChain",
             "EndogenousOrderEscape",
             "ScaleIrreducibility",
+            "RemainingFormalClosures",
         ],
         "razor": {
             "native_predicament_en": "How do discrete boundaries (`物`) turn into self-maintaining life (`生`), proto-valence, compressed concern, and genuine shift from merely seeing losses to counting them—without stealing normative authority?",

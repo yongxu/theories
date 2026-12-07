@@ -1,0 +1,411 @@
+{
+  "schema_version": 2,
+  "id": "language-emergence-grounding-bottleneck-and-renewal",
+  "title": {
+    "en": "Emergent compositional bottleneck, multi-generation World-Model-Corpus renewal, and deterministic WASM grounding bridge"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F03",
+  "reviewed_at_utc": "2026-12-06T22:24:43+00:00",
+  "statement": {
+    "en": "Proves when factorized discrete channel bottlenecks yield zero-shot compositional emergence vs. holistic overfitting or narrow aliasing, establishes sufficient grounding rates for multi-generation World-Model-Corpus renewal, characterizes the boundary between verifiable grounding and unverifiable oracle walls, and folds bridges into `Becoming.Kernel.*` and `WorldModelLanguage`. (LanguageEmergenceGrounding: 5 verified Lean files, 154 authored theorems, 345 authored definitions and types under Lean v4.30.0-rc2)."
+  },
+  "laws": [
+    {
+      "en": "LanguageEmergenceGrounding.CompositionalBottleneck verified theorem group (47 authored declarations in module; key results include LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right, LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder, LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization, LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true, LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux, LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec).",
+      "declarations": [
+        "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_congr"
+      ]
+    },
+    {
+      "en": "LanguageEmergenceGrounding.MultiGenCorpusRenewal verified theorem group (47 authored declarations in module; key results include LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_concrete_separation, LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_lowers_renewal_floor, LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_eq_of_one_le, LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_le_of_le, LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound, LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_absorbs_shift).",
+      "declarations": [
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_concrete_separation",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_lowers_renewal_floor",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_eq_of_one_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_le_of_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_absorbs_shift",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.multigen_dynamics_eval_indep",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right"
+      ]
+    },
+    {
+      "en": "LanguageEmergenceGrounding.DeterministicGroundingBridge verified theorem group (17 authored declarations in module; key results include LanguageEmergenceGrounding.channelEq_eq_false_of_ne, LanguageEmergenceGrounding.channelEq_eq_true_of_eq, LanguageEmergenceGrounding.deterministic_contract_catches_verifiable_poison, LanguageEmergenceGrounding.deterministic_contract_preserves_benign_utility, LanguageEmergenceGrounding.ex8NumericClean_satisfied, LanguageEmergenceGrounding.ex8NumericPoison_violated).",
+      "declarations": [
+        "LanguageEmergenceGrounding.channelEq_eq_false_of_ne",
+        "LanguageEmergenceGrounding.channelEq_eq_true_of_eq",
+        "LanguageEmergenceGrounding.deterministic_contract_catches_verifiable_poison",
+        "LanguageEmergenceGrounding.deterministic_contract_preserves_benign_utility",
+        "LanguageEmergenceGrounding.ex8NumericClean_satisfied",
+        "LanguageEmergenceGrounding.ex8NumericPoison_violated",
+        "LanguageEmergenceGrounding.ex8_numeric_poison_closure_witness",
+        "LanguageEmergenceGrounding.ex8_oracle_wall_concrete_witness",
+        "LanguageEmergenceGrounding.ex8_same_channel_self_audit_blind_witness",
+        "LanguageEmergenceGrounding.natBeq_false_of_ne",
+        "LanguageEmergenceGrounding.natBeq_self",
+        "LanguageEmergenceGrounding.same_channel_self_audit_blind"
+      ]
+    },
+    {
+      "en": "LanguageEmergenceGrounding.KernelBridge verified theorem group (10 authored declarations in module; key results include LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold, LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold, LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold, LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold, LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold, LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold).",
+      "declarations": [
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold"
+      ]
+    },
+    {
+      "en": "LanguageEmergenceGrounding verified theorem group (1 authored declarations in module; key results include LanguageEmergenceGrounding.language_emergence_grounding_unified_witness).",
+      "declarations": [
+        "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 LanguageEmergenceGrounding package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261206T222443.456328Z)."
+    },
+    {
+      "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No purely dynamical survival, spillover, or convergence law in this package entails normative ethical standing for uncoupled one-way bearers (独 ⊭).",
+      "witness": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.multigen_dynamics_eval_indep"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite passing observation trace certifies eternal viability or stability (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "witness": "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_collapse_and_idiom_drift_concrete_witness"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether any real physical, biological, institutional, or neural system satisfies the package hypotheses remains an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+      "detail": {
+        "en": "LanguageEmergenceGrounding.CompositionalBottleneck constructs explicit counterexamples / separation witnesses including LanguageEmergenceGrounding.CompositionalBottleneck.holistic_memorization_fails_novel_pair, LanguageEmergenceGrounding.CompositionalBottleneck.holistic_table_fits_train_fails_novel, LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_factor_split_fails."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+      "detail": {
+        "en": "LanguageEmergenceGrounding.MultiGenCorpusRenewal constructs explicit counterexamples / separation witnesses including LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_collapses_within_bound, LanguageEmergenceGrounding.MultiGenCorpusRenewal.subthreshold_grounding_collapses_within_bound, LanguageEmergenceGrounding.MultiGenCorpusRenewal.synthetic_idiom_drift_hollows_meaning."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+      "detail": {
+        "en": "LanguageEmergenceGrounding.DeterministicGroundingBridge constructs explicit counterexamples / separation witnesses including LanguageEmergenceGrounding.ex8_same_channel_self_audit_blind_witness, LanguageEmergenceGrounding.same_channel_self_audit_blind, LanguageEmergenceGrounding.typed_verifier_blind_to_unparsed_paraphrase."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in language-emergence-grounding/language-emergence-grounding-verification.json (status: passed, receipt_sha256: a3dd0c9d51f1e2cbfda7f5e7e49671652ccdcef7418e02d05a5305f34be9c38e): 5 files, 154 authored theorems, 345 authored defs/types."
+  },
+  "correspondence": {
+    "en": "Formalizes Row WM3 across three frozen labs (`emergent-compositional-language-lab`, `multigen-corpus-renewal-lab`, and `ex8-wasm-grounding-lab`)."
+  },
+  "next_delta": {
+    "en": "Probe paraphrase-unparsed semantic gaps where deterministic WASM schema checks remain structurally blind."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+  "aliases": [
+    "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux",
+    "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux"
+  ],
+  "dependencies": [
+    {
+      "id": "world-model-language-colanguage-and-grounding",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Bridges multi-generation corpus renewal and compositional bottlenecks into WorldModelLanguage."
+      }
+    },
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Enforces FinitePrefixFirewall across multi-generation synthetic training runs."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+      "role": "proof",
+      "declarations": [
+        "LanguageEmergenceGrounding.CompositionalBottleneck.addMod3_zero_right",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_unique_decoder",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.compositional_bottleneck_zero_shot_generalization",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finToNatStep_true_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_none_spec",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.findHitAux_spec",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.finite_cover_undecided_outside_premise",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_false_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPairStep_true_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_at_pairIndex_aux",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_congr",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_pairIndex",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_false",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.flatToPair_step_true",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_7_13_witness",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.heterogeneous_compositional_alignment",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holisticDecode_pairIndex",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_memorization_fails_novel_pair",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.holistic_table_fits_train_fails_novel",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_3x3_witness",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.misaligned_factor_split_fails",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAddCommMulRight",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAddSubCancel",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myAppendLength",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myLeAddRight",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_eq",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_false_ne",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatBeq_refl",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_false",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_le",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_of_lt",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.myNatLt_true",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubAddCancel",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.mySubLtOfLtAdd",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_3x3_bottleneck_witness",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_forces_fiber_split",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.narrow_channel_refutes_decoder",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pairIndex_flatToPair",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_fin",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.pigeonhole_nat",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift2_shift2_Fin4",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.shift3_shift1_Fin4",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starColAux_length",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starRowAux_length",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.starSpanningList_length",
+        "LanguageEmergenceGrounding.CompositionalBottleneck.star_train_spanning_cover"
+      ],
+      "sha256": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+      "role": "proof",
+      "declarations": [
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_concrete_separation",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.anchored_archive_lowers_renewal_floor",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_eq_of_one_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.clampOne_le_of_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.contraction_to_one_bound",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_absorbs_shift",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_renewal_preserves_support_forever",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.grounded_support_eq_repeat",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.le_natMin",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.multigen_dynamics_eval_indep",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_left",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_eq_right",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_left",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natMin_le_right",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.natOrbit_succ",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_cancel",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_add_sub_le_pred_of_lt",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_add_sub_of_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_of_sub_eq_zero",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_le_sub_of_add_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_eq_zero",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_of_le_add",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_left",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_of_succ_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_sub_le_sub_right",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.nat_succ_le_add_sub_of_lt",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_offset_preserves_false",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.no_resurrection_step_preserves_false",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_clampOne",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_pureSupportStep",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.one_le_renewalSupportUpdate",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSupportStep_drops",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSyntheticStep_no_resurrection",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_eq_repeat",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_support_ge_one",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_surface_always_true",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pureSynthetic_viability_eq_repeat",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_collapse_and_idiom_drift_concrete_witness",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_collapses_within_bound",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.pure_synthetic_extinction_irreversible",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_drops_of_lt",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_preserves_of_le",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.renewalSupportUpdate_recovers_to_cap",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.sub_lt_of_pos_pos",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.subthreshold_grounding_collapses_within_bound",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.synthetic_idiom_drift_hollows_meaning",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal.viability_drain_to_zero"
+      ],
+      "sha256": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "LanguageEmergenceGrounding.channelEq_eq_false_of_ne",
+        "LanguageEmergenceGrounding.channelEq_eq_true_of_eq",
+        "LanguageEmergenceGrounding.deterministic_contract_catches_verifiable_poison",
+        "LanguageEmergenceGrounding.deterministic_contract_preserves_benign_utility",
+        "LanguageEmergenceGrounding.ex8NumericClean_satisfied",
+        "LanguageEmergenceGrounding.ex8NumericPoison_violated",
+        "LanguageEmergenceGrounding.ex8_numeric_poison_closure_witness",
+        "LanguageEmergenceGrounding.ex8_oracle_wall_concrete_witness",
+        "LanguageEmergenceGrounding.ex8_same_channel_self_audit_blind_witness",
+        "LanguageEmergenceGrounding.natBeq_false_of_ne",
+        "LanguageEmergenceGrounding.natBeq_self",
+        "LanguageEmergenceGrounding.same_channel_self_audit_blind",
+        "LanguageEmergenceGrounding.tierEq_euVault_false_of_ne",
+        "LanguageEmergenceGrounding.typedViolation_refutes_satisfied",
+        "LanguageEmergenceGrounding.typed_verifier_blind_to_unparsed_paraphrase",
+        "LanguageEmergenceGrounding.unverifiable_oracle_refutes_every_hybrid_guard",
+        "LanguageEmergenceGrounding.verifyContract_leaks_unparsed_paraphrase_witness"
+      ],
+      "sha256": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+      "role": "proof",
+      "declarations": [
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_aliasing_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_diagonal_self_audit_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_eval_indep_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_modal_exact_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_kernel_pigeonhole_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_oracle_kernel_modal_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_corpus_split_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_eval_indep_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_renewal_viable_fold",
+        "LanguageEmergenceGrounding.KernelBridge.leg_wml_grounded_tape_fold"
+      ],
+      "sha256": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "role": "proof",
+      "declarations": [
+        "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness"
+      ],
+      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "a3dd0c9d51f1e2cbfda7f5e7e49671652ccdcef7418e02d05a5305f34be9c38e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/check_language_emergence_grounding.py",
+      "role": "integration",
+      "sha256": "b5df6358421d17ec9b48d9a7e3c448b6fbbb570e437ec041169e086ea6455ff5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/test_language_emergence_grounding_tampers.py",
+      "role": "provenance",
+      "sha256": "8fe8b6b723f1227eb3e458adfafae4adf3024d85804a1244c0441957b1f5170e"
+    },
+    {
+      "path": "experiments/emergent-compositional-language-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "18553982292813779362c8f04f913a8ac79774ed9236d96831f1b64ca669f125"
+    },
+    {
+      "path": "experiments/multigen-corpus-renewal-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "0169badb80bec2e2adbc2bce068a65255e8ff7be4fda5f540fc7a9c9fe0562bb"
+    },
+    {
+      "path": "experiments/ex8-wasm-grounding-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "deb08d606915b4c9aad6c3659a91329ac63933157a892a5b5d1e83795567bdae"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "sha256_pointer": "/source_sha256/LanguageEmergenceGrounding.CompositionalBottleneck",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "sha256_pointer": "/source_sha256/LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "sha256_pointer": "/source_sha256/LanguageEmergenceGrounding.DeterministicGroundingBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "sha256_pointer": "/source_sha256/LanguageEmergenceGrounding.KernelBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
+      "sha256_pointer": "/source_sha256/LanguageEmergenceGrounding",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified LanguageEmergenceGrounding package (154 authored theorems) into THEORY-GRAPH and JOINS."
+    }
+  ]
+}

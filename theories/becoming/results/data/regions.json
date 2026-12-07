@@ -2361,6 +2361,21 @@
       "note": "U4: rows stated on the grammar under named hypotheses, each with a countermodel and a fit; outside_leaves_no_offspring (GroupEnding.Flow.all_end), descent_forms_no_dependence",
       "region": "method"
     },
+    "Becoming.RootForms.Occurrences": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms on the grammar for occurrence, web, and role boundary rows (U4B)"
+    },
+    "Becoming.RootForms.Persistence": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 persistence root forms on the grammar and Valuation.significant_iff recovery (U4B)"
+    },
+    "Becoming.RootForms.Processes": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms on the grammar for valuation, process untaken, overdetermined, and widening rows (U4B)"
+    },
     "Becoming.RouteFormation": {
       "base": "general",
       "note": "code alone supplies no route",
@@ -7336,6 +7351,71 @@
       "base": "old-base",
       "note": "World = run of its law",
       "region": "root"
+    },
+    "proto-valence-genesis-autopoietic-ladder-and-pullback": {
+      "region": "life",
+      "base": "periphery",
+      "note": "ProtoValenceGenesis: Zero-axiom autopoietic ladder (L0-L4), multi-channel anti-scalarity, anticipatory pullback, and valence-alienation duality"
+    },
+    "item12-scope-phase-boundary-coupling-stochastic-olg": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "Item12ScopePhaseBoundary: Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, and continuous percolation"
+    },
+    "compression-spillover-four-phase-scope-genesis": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "CompressionSpillover: Compression spillover, four-phase endogenous scope genesis, and scaling de-generalization wall under zero altruism"
+    },
+    "order-condensation-seeing-vs-counting-and-awakening": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "OrderCondensation: Order condensation (Li-Xin): epistemic seeing vs. veto-guarded counting, second-order drive condensation, and awakening boundaries"
+    },
+    "intersubjective-scope-widening-lexicon-ferry-mirror": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "IntersubjectiveScopeWidening: Intersubjective scope widening: role-symmetric public lexicon, aesthetic headroom ferrying, triangulated mirror, and hypocrisy walls"
+    },
+    "mind-genesis-chain-five-stage-unification-and-framing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "MindGenesisChain: Subtractive five-stage mind-genesis unification (PV1 -> IT12 -> CS1 -> OC1 -> ISW1), cross-layer compound walls, and persuasive framing guard"
+    },
+    "endogenous-order-escape-veto-order-and-wall-escapes": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "EndogenousOrderEscape: Bare-dynamics emergence of veto-guarded order and constructive escapes from the wall-building trap"
+    },
+    "evaluative-legitimacy-j4-coupling-and-capture-walls": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "EvaluativeLegitimacy: Returning-loop persistence, multi-level carrying, J4 standard legitimacy, and retrospective endorsement wall"
+    },
+    "reflexive-epistemic-game-eval-aware-mirror-steering": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "ReflexiveEpistemicGame: Reflexive epistemic games: eval-aware adversaries, mirror steering capture, AirGapCut defense, and bilateral equilibria"
+    },
+    "open-carrier-identity-split-merge-and-mixed-tradeoff": {
+      "region": "root",
+      "base": "periphery",
+      "note": "OpenCarrierIdentity: Open-carrier identity across type-changing split-merge lineages, carrier-independent widening, and mixed-part tradeoff scale"
+    },
+    "world-model-language-colanguage-and-grounding": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "WorldModelLanguage: World-model language dynamics: meta-polarity, co-language without co-blindness, performative adaptation, attention routing, and parity grokking"
+    },
+    "language-emergence-grounding-bottleneck-and-renewal": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LanguageEmergenceGrounding: Emergent compositional bottleneck, multi-generation World-Model-Corpus renewal, and deterministic WASM grounding bridge"
+    },
+    "living-language-dynamics-coevolution-and-open-lexicon": {
+      "region": "collective",
+      "base": "periphery",
+      "note": "LivingLanguageDynamics: Living language dynamics: arbiter-free co-lexicalization, reversible chunking vs. idiom drift, and provisional open morphism (Ru)"
     }
   }
 }

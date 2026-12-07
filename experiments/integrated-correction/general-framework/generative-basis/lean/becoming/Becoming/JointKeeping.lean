@@ -66,18 +66,17 @@ theorem kernel_and_iff {P : Process S A} {g₁ g₂ : S → Prop} {s : S} :
   (kernel_iff_gfp.trans
       (Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P)
         (fun x => g₁ x ∧ g₂ x) s)).trans
-    ⟨fun both =>
-       ⟨kernel_iff_gfp.mpr
-          ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mpr
-            fun y hy => (both y hy).1),
-        kernel_iff_gfp.mpr
-          ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mpr
-            fun y hy => (both y hy).2)⟩,
-     fun ⟨kept₁, kept₂⟩ y hy =>
-       ⟨(Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mp
-          (kernel_iff_gfp.mp kept₁) y hy,
-        (Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mp
-          (kernel_iff_gfp.mp kept₂) y hy⟩⟩
+    ((«所闭承之合» (Kernel.Modal.procStepRel P) g₁ g₂ s).trans
+      ⟨fun ⟨h₁, h₂⟩ =>
+         ⟨kernel_iff_gfp.mpr
+            ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mpr h₁),
+          kernel_iff_gfp.mpr
+            ((Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mpr h₂)⟩,
+       fun ⟨k₁, k₂⟩ =>
+         ⟨(Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₁ s).mp
+            (kernel_iff_gfp.mp k₁),
+          (Kernel.Modal.gfp_guardBoxOp_iff_within_closure (Kernel.Modal.procStepRel P) g₂ s).mp
+            (kernel_iff_gfp.mp k₂)⟩⟩)
 
 /-- All the guards of a list hold at a configuration. -/
 def AllOf : List (S → Prop) → S → Prop

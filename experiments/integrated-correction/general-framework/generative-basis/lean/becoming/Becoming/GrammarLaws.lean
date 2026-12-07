@@ -3224,4 +3224,85 @@ theorem unfoldExt_of_lt {A : Type u} {B : Type v} {same : B → B → Prop} {f :
 
 end KernelBridges
 
+/-! ## Derived-row relational laws -/
+
+section DerivedLaws
+
+variable {α : Type u}
+
+/-- **Conjunction of held properties (`«承之合»`).** Every condition holding `P ∧ Q` is every
+condition holding `P` and every condition holding `Q`. -/
+theorem «承之合» (R : «际» α) (P Q : α → Prop) (x : α) :
+    «承» R (fun y => P y ∧ Q y) x ↔ «承» R P x ∧ «承» R Q x :=
+  ⟨fun h => ⟨fun y hy => (h y hy).1, fun y hy => (h y hy).2⟩,
+   fun ⟨h₁, h₂⟩ y hy => ⟨h₁ y hy, h₂ y hy⟩⟩
+
+/-- **Intersection closure law (`«所闭承之合»`).** What holds throughout a closure for a meet of
+two regions holds throughout the closure for each. -/
+theorem «所闭承之合» (R : «际» α) (P Q : α → Prop) (x : α) :
+    (∀ y, «所闭» R x y → P y ∧ Q y) ↔
+      (∀ y, «所闭» R x y → P y) ∧ (∀ y, «所闭» R x y → Q y) :=
+  «承之合» («逆» («所闭» R)) P Q x
+
+/-- **Pure relational loop-closing law (`«闭成环»`).** A step from `d` to `c` with `e` in `c`'s
+closure and `d` in `e`'s closure closes a self-reach loop at `e`. -/
+theorem «闭成环» {R : «际» α} {d c e : α}
+    (step : R d c) (into : «所闭» R c e) (outOf : «所闭» R e d) : «及» R e e :=
+  have reaches : «及» R d e := «及当且仅当一步而所闭».mpr ⟨c, step, into⟩
+  match «所闭当且仅当同一或及».mp outOf with
+  | .inl same => Eq.subst (motive := fun x => «及» R x e) same.symm reaches
+  | .inr before => «及之传递» before reaches
+
+/-- **Least-closed-region characterization (`«所闭即最狭闭域»`).** Everything in `f`'s closure
+under `R` satisfies `Q` iff some `R`-closed region holding `f` lies within `Q`. -/
+theorem «所闭即最狭闭域» (R : «际» α) (f : α) (Q : α → Prop) :
+    (∀ g, «所闭» R f g → Q g) ↔ ∃ P, «闭» R P ∧ P f ∧ ∀ g, P g → Q g :=
+  ⟨fun all => ⟨«所闭» R f, «所闭之闭» R f, «所闭之自反» R f, all⟩,
+   fun ⟨P, closed, holds, within⟩ g inside => within g (inside P closed holds)⟩
+
+/-- Helper along `n` steps of `R` from `x` to `t`, keeping `«所闭» R s x` and `«所闭» R x s`. -/
+theorem GrammarLaws.loss_passes_juncture_steps {R : «际» α} {s : α}
+    (loop : «及» R s s) :
+    ∀ {n : Nat} {x t : α}, «迭» R n x t → «所闭» R s x → «所闭» R x s → ¬ «所闭» R t s →
+      ¬¬ ∃ y z, «所闭» R s y ∧ R y z ∧ «所闭» R z t ∧ ¬ «所闭» R z s ∧
+        (∃ y', R y y' ∧ «所闭» R y' s)
+  | 0, _, _, same, _, back, lost => fun _ =>
+    lost (Eq.subst (motive := fun w => «所闭» R w s) same back)
+  | n + 1, x, _, ⟨m, step, rest⟩, hx, back, lost => fun none =>
+    (fun h : ¬ («所闭» R m s ∨ ¬ «所闭» R m s) => h (.inr fun r => h (.inl r))) fun
+      | .inl back' =>
+        GrammarLaws.loss_passes_juncture_steps loop rest («所闭之传递» hx («缘在所闭» step))
+          back' lost none
+      | .inr gone =>
+        have step_back : ∃ y', R x y' ∧ «所闭» R y' s :=
+          match «所闭当且仅当同一或及».mp back with
+          | .inl same =>
+            match «及当且仅当一步而所闭».mp loop with
+            | ⟨y', r, within⟩ => ⟨y', Eq.subst (motive := fun w => R w y') same.symm r, within⟩
+          | .inr reach => «及当且仅当一步而所闭».mp reach
+        none ⟨x, m, hx, step, «所闭当且仅当有迭».mpr ⟨n, rest⟩, gone, step_back⟩
+
+/-- **Pure relational juncture law (`«失必经机»`).** Whenever `s` reaches itself under `R`, any
+closure path from `s` to `t` that cannot return to `s` passes, up to double negation, a step
+`R y z` along the path where `y` still has a step keeping `«所闭» R · s` while `z` loses it. -/
+theorem «失必经机» {R : «际» α} {s t : α}
+    (loop : «及» R s s) (path : «所闭» R s t) (lost : ¬ «所闭» R t s) :
+    ¬¬ ∃ y z, «所闭» R s y ∧ R y z ∧ «所闭» R z t ∧ ¬ «所闭» R z s ∧
+      (∃ y', R y y' ∧ «所闭» R y' s) :=
+  match «所闭当且仅当有迭».mp path with
+  | ⟨_, steps⟩ =>
+    GrammarLaws.loss_passes_juncture_steps loop steps («所闭之自反» R s) («所闭之自反» R s) lost
+
+/-- **Selection transfer across an agreement relation (`«逆闭则随选»`).** Whenever `select` is
+closed under the converse of `R` and `witness` relates `g` to `g'` via some `h` in `C` agreeing
+with `g` under `R` and matching `g'` under `E`, then `select` also holds of `h`. -/
+theorem «逆闭则随选» {R E : «际» α} {C select : α → Prop} {g g' : α}
+    (closed : «闭» («逆» R) select) (chosen : select g)
+    (witness : «而» («合» («逆» R) fun _ h => C h) E g g') :
+    «而» («合» («逆» R) fun _ h => C h ∧ select h) E g g' :=
+  match witness with
+  | ⟨h, ⟨agree, member⟩, tail⟩ => ⟨h, ⟨agree, member, closed g h chosen agree⟩, tail⟩
+
+end DerivedLaws
+
 end Becoming

@@ -1,6 +1,8 @@
 // Recursive descent over delimiter groups. Each expression consumes a prefix and
 // returns its unused suffix. Source offsets never serve as names or bindings.
 型 ParsedExpr { TookExpr(value:Expr, rest:Tokens); }
+型 ParsedArms { TookArms(arms:Arms, rest:Tokens); }
+型 TokenSplit { SplitAt(head:Tokens, rest:Tokens); }
 
 函 parseHead(xs:Tokens) -> Token {
   返 配 xs { NoTokens => Symbol(0); MoreTokens(x,tail) => x; };
@@ -28,9 +30,62 @@
   令 check = parseRequire(bytes.len(name),1,err);
   返 name;
 }
+函 canonicalType(t:Bytes) -> Bytes {
+  令 len = bytes.len(t);
+  返 若(eq(len,0),t,若(lt(bytes.get(t,0),128),t,
+    若(eq(len,3),
+      若(bytes.eq(t,"整"),"i64",
+      若(bytes.eq(t,"列"),"Vec",
+      若(bytes.eq(t,"命"),"Prop",
+      若(bytes.eq(t,"型"),"Type",t)))),
+    若(eq(len,6),
+      若(bytes.eq(t,"小整"),"i32",
+      若(bytes.eq(t,"然否"),"Bool",
+      若(bytes.eq(t,"字节"),"Bytes",
+      若(bytes.eq(t,"闭函"),"Closure",t)))),
+    t))));
+}
 函 parseType(xs:Tokens,err:Bytes) -> Bytes {
-  令 t = parseName(xs,err);
-  返 若(bytes.eq(t,"字节"),"Bytes",t);
+  返 canonicalType(parseName(xs,err));
+}
+函 isListSep(k:i64) -> i64 {
+  返 or(eq(k,44),eq(k,259));
+}
+函 isStmtSep(k:i64) -> i64 {
+  返 or(eq(k,59),eq(k,259));
+}
+函 isDeclEnd(k:i64) -> i64 {
+  返 or(eq(k,59),eq(k,260));
+}
+函 isAscribe(xs:Tokens) -> i64 {
+  返 or(eq(parseKind(xs),58),bytes.eq(parseWord(xs),"为"));
+}
+函 isRetIntro(xs:Tokens) -> i64 {
+  返 or(eq(parseKind(xs),257),or(bytes.eq(parseWord(xs),"为"),bytes.eq(parseWord(xs),"至")));
+}
+函 isAssign(xs:Tokens) -> i64 {
+  返 or(eq(parseKind(xs),61),or(eq(parseKind(xs),258),bytes.eq(parseWord(xs),"曰")));
+}
+函 isArrow(xs:Tokens) -> i64 {
+  返 or(eq(parseKind(xs),256),bytes.eq(parseWord(xs),"则"));
+}
+函 isBlockStart(xs:Tokens) -> i64 {
+  令 w = parseWord(xs);
+  返 and(or(parseIs(w,"let","令"),parseIs(w,"return","返")),lt(0,parseKind(parseTail(xs))));
+}
+函 hasArms(xs:Arms) -> i64 {
+  返 配 xs { NoArms => 0; Arm(c,n,v,r) => 1; };
+}
+函 splitPeriod(xs:Tokens, acc:Tokens, err:Bytes) -> TokenSplit {
+  返 配 xs {
+    NoTokens => {
+      令 missing = parseRequire(0,2,err);
+      返 SplitAt(lexReverse(acc,NoTokens),NoTokens);
+    };
+    MoreTokens(t,rest) => 若(eq(parseKind(xs),260),
+      SplitAt(lexReverse(acc,NoTokens),rest),
+      splitPeriod(rest,MoreTokens(t,acc),err));
+  };
 }
 函 parseExpect(xs:Tokens, code:i64, err:Bytes) -> Tokens {
   令 check = parseRequire(eq(parseKind(xs),code),2,err);
@@ -52,7 +107,8 @@
   });
 }
 函 parseListTail(xs:Tokens, err:Bytes) -> Tokens {
-  令 tail = parseExpect(xs,44,err);
+  令 checkSep = parseRequire(isListSep(parseKind(xs)),2,err);
+  令 tail = parseTail(xs);
   令 check = parseRequire(parseKind(tail),3,err);
   返 tail;
 }
@@ -61,7 +117,9 @@
 }
 函 parseParam(xs:Tokens, err:Bytes,depth:i64) -> Params {
   令 name = parseName(xs,err);
-  令 typeTok = parseExpect(parseTail(xs),58,err);
+  令 rest0 = parseTail(xs);
+  令 checkAsc = parseRequire(isAscribe(rest0),2,err);
+  令 typeTok = parseTail(rest0);
   令 ty = parseType(typeTok,err);
   令 rest = parseTail(typeTok);
   返 Param(name,ty,若(parseKind(rest),parseParams(parseListTail(rest,err),err,add(depth,1)),NoParams));
@@ -98,7 +156,7 @@
     NumberToken(n) => TookExpr(Integer(n),xs);
     StringToken(s) => TookExpr(Literal(s),xs);
     Symbol(c) => parseBadExpr(xs,err);
-    Group(k,items) => 若(eq(k,40),TookExpr(parseWhole(items,err,depth),xs),
+    Group(k,items) => 若(eq(k,40),TookExpr(若(isBlockStart(items),parseBlock(items,err,add(depth,1)),parseWhole(items,err,depth)),xs),
        若(eq(k,123),TookExpr(parseBlock(items,err,add(depth,1)),xs),parseBadExpr(xs,err)));
   };
 }
@@ -112,17 +170,28 @@
       若(or(parseIs(w,"lam","λ"),bytes.eq(w,"函")),parseLambda(xs,err,add(depth,1)),
       若(and(parseIs(w,"bytes","字节"),eq(parseKind(xs),91)),
          TookExpr(Literal(parseByteList(parseGroup(xs,91,err),vec.new(16),err)),parseTail(xs)),
-         TookExpr(Variable(w),xs)))));
+      若(and(parseIs(w,"bytes","字节"),eq(parseKind(xs),40)),
+         TookExpr(parseWhole(parseGroup(xs,40,err),err,add(depth,1)),parseTail(xs)),
+         TookExpr(Variable(w),xs))))));
 }
 函 parseLambda(xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
   令 ps = parseParams(parseGroup(xs,40,err),err,depth);
   令 body = parseTail(xs);
-  返 TookExpr(Lambda(ps,parseBlock(parseGroup(body,123,err),err,add(depth,1))),parseTail(body));
+  令 k = parseKind(body);
+  返 若(eq(k,123),
+       TookExpr(Lambda(ps,parseBlock(parseGroup(body,123,err),err,add(depth,1))),parseTail(body)),
+     若(or(eq(k,256),bytes.eq(parseWord(body),"曰")),
+       配 parseExpr(parseTail(body),err,add(depth,1)) { TookExpr(e,rest) => TookExpr(Lambda(ps,e),rest); },
+       parseBadExpr(parseTail(body),err)));
+}
+函 parseExpectListSep(xs:Tokens, err:Bytes) -> Tokens {
+  令 check = parseRequire(isListSep(parseKind(xs)),2,err);
+  返 parseTail(xs);
 }
 函 parseCond(xs:Tokens, err:Bytes,depth:i64) -> Expr {
   返 配 parseExpr(xs,err,depth) { TookExpr(c,t1) =>
-     配 parseExpr(parseExpect(t1,44,err),err,depth) { TookExpr(y,t2) =>
-       Cond(c,y,parseWhole(parseExpect(t2,44,err),err,depth)); }; };
+     配 parseExpr(parseExpectListSep(t1,err),err,depth) { TookExpr(y,t2) =>
+       Cond(c,y,parseWhole(parseExpectListSep(t2,err),err,depth)); }; };
 }
 函 parseByteList(xs:Tokens, v:Vec, err:Bytes) -> Bytes {
   返 若(parseKind(xs),配 parseHead(xs) {
@@ -141,11 +210,46 @@
   返 "";
 }
 函 parseMatch(xs:Tokens, err:Bytes,depth:i64) -> ParsedExpr {
-  返 配 parseExpr(xs,err,add(depth,1)) { TookExpr(obj,rest) => {
-     令 arms = parseGroup(rest,123,err);
-     令 check = parseRequire(parseKind(arms),6,err);
-     返 TookExpr(Cases(obj,parseArms(arms,err,add(depth,1))),parseTail(rest));
-  }; };
+  返 配 parseExpr(xs,err,add(depth,1)) { TookExpr(obj,rest) =>
+     若(eq(parseKind(rest),123),{
+       令 arms = parseGroup(rest,123,err);
+       令 check = parseRequire(parseKind(arms),6,err);
+       返 TookExpr(Cases(obj,parseArms(arms,err,add(depth,1))),parseTail(rest));
+     },若(bytes.eq(parseWord(rest),"曰"),
+       配 parseClassicalArms(parseTail(rest),err,add(depth,1)) { TookArms(arms,after) => {
+         令 check = parseRequire(hasArms(arms),6,err);
+         返 TookExpr(Cases(obj,arms),after);
+       }; },{
+       令 bad = parseRequire(0,6,err);
+       返 TookExpr(Integer(0),rest);
+     })); };
+}
+函 parseClassicalArms(xs:Tokens, err:Bytes,depth:i64) -> ParsedArms {
+  返 若(parseWithin(depth,err),
+    若(bytes.eq(parseWord(xs),"止"),TookArms(NoArms,parseTail(xs)),
+    {
+      令 ctor = parseName(xs,err);
+      令 tail = parseTail(xs);
+      令 fields = eq(parseKind(tail),40);
+      令 names = 若(fields,parseNames(parseGroup(tail,40,err),err,depth),NoNames);
+      令 sep = 若(fields,parseTail(tail),tail);
+      令 checkArrow = parseRequire(isArrow(sep),6,err);
+      令 start = parseTail(sep);
+      返 配 parseExpr(start,err,add(depth,1)) { TookExpr(value,end) =>
+        若(bytes.eq(parseWord(end),"止"),
+          TookArms(Arm(ctor,names,value,NoArms),parseTail(end)),
+        若(isStmtSep(parseKind(end)),{
+          令 next = parseTail(end);
+          返 若(bytes.eq(parseWord(next),"止"),{
+            令 trailingBad = parseRequire(0,6,err);
+            返 TookArms(Arm(ctor,names,value,NoArms),parseTail(next));
+          },配 parseClassicalArms(next,err,add(depth,1)) { TookArms(more,after) =>
+            TookArms(Arm(ctor,names,value,more),after); });
+        },{
+          令 missingEnd = parseRequire(0,6,err);
+          返 TookArms(Arm(ctor,names,value,NoArms),end);
+        })); };
+    }),TookArms(NoArms,NoTokens));
 }
 函 parseArms(xs:Tokens, err:Bytes,depth:i64) -> Arms {
   返 若(parseWithin(depth,err),若(parseKind(xs),parseArm(xs,err,depth),NoArms),NoArms);
@@ -155,7 +259,9 @@
   令 tail = parseTail(xs);
   令 fields = eq(parseKind(tail),40);
   令 names = 若(fields,parseNames(parseGroup(tail,40,err),err,depth),NoNames);
-  令 start = parseExpect(若(fields,parseTail(tail),tail),256,err);
+  令 sep = 若(fields,parseTail(tail),tail);
+  令 checkArrow = parseRequire(isArrow(sep),6,err);
+  令 start = parseTail(sep);
   返 配 parseExpr(start,err,add(depth,1)) { TookExpr(value,end) =>
        Arm(ctor,names,value,若(parseKind(end),parseArms(parseExpect(end,59,err),err,add(depth,1)),NoArms)); };
 }
@@ -164,7 +270,7 @@
   返 若(parseWithin(depth,err),若(parseIs(w,"let","令"),parseLet(parseTail(xs),err,depth),
       配 parseExpr(若(parseIs(w,"return","返"),parseTail(xs),xs),err,add(depth,1)) {
         TookExpr(e,rest) => {
-          令 end = 若(eq(parseKind(rest),59),parseTail(rest),rest);
+          令 end = 若(isStmtSep(parseKind(rest)),parseTail(rest),rest);
           令 check = parseRequire(eq(parseKind(end),0),4,err);
           返 e;
         }; }),Integer(0));
@@ -172,13 +278,14 @@
 函 parseLet(xs:Tokens, err:Bytes,depth:i64) -> Expr {
   令 n = parseName(xs,err);
   令 t = parseTail(xs);
-  令 typed = eq(parseKind(t),58);
+  令 typed = isAscribe(t);
   令 ty = 若(typed,parseType(parseTail(t),err),"");
   令 op = 若(typed,parseTail(parseTail(t)),t);
-  令 assign = parseKind(op);
-  令 check = parseRequire(or(eq(assign,61),eq(assign,258)),2,err);
-  返 配 parseExpr(parseTail(op),err,add(depth,1)) { TookExpr(v,rest) =>
-       LetIn(n,ty,v,parseBlock(parseExpect(rest,59,err),err,add(depth,1))); };
+  令 check = parseRequire(isAssign(op),2,err);
+  返 配 parseExpr(parseTail(op),err,add(depth,1)) { TookExpr(v,rest) => {
+       令 checkSep = parseRequire(isStmtSep(parseKind(rest)),2,err);
+       返 LetIn(n,ty,v,parseBlock(parseTail(rest),err,add(depth,1)));
+     }; };
 }
 
 函 parseReverse(ds:Decls, acc:Decls) -> Decls {
@@ -200,15 +307,40 @@
   令 ds = Constructor(n,family,tag,ps,acc);
   返 若(parseKind(rest),parseCtors(parseExpect(rest,59,err),family,add(tag,1),ds,err),ds);
 }
+函 parseClassicalCtor(xs:Tokens,family:Bytes,tag:i64,acc:Decls,err:Bytes) -> Decls {
+  令 n = parseName(xs,err);
+  令 tail = parseTail(xs);
+  令 has = eq(parseKind(tail),40);
+  令 ps = 若(has,parseParams(parseGroup(tail,40,err),err,0),NoParams);
+  令 rest = 若(has,parseTail(tail),tail);
+  令 ds = Constructor(n,family,tag,ps,acc);
+  返 若(parseKind(rest),{
+    令 checkSep = parseRequire(isStmtSep(parseKind(rest)),2,err);
+    令 next = parseTail(rest);
+    令 checkMore = parseRequire(parseKind(next),3,err);
+    返 若(parseKind(next),parseClassicalCtor(next,family,add(tag,1),ds,err),ds);
+  },ds);
+}
 函 parseFunction(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
   令 n = parseName(xs,err);
-  令 ps = parseParams(parseGroup(parseTail(xs),40,err),err,0);
-  令 tail = parseTail(parseTail(xs));
-  令 typed = eq(parseKind(tail),257);
+  令 afterName = parseTail(xs);
+  令 hasParams = eq(parseKind(afterName),40);
+  令 ps = 若(hasParams,parseParams(parseGroup(afterName,40,err),err,0),NoParams);
+  令 tail = 若(hasParams,parseTail(afterName),afterName);
+  令 typed = isRetIntro(tail);
   令 ty = 若(typed,parseType(parseTail(tail),err),"");
   令 body = 若(typed,parseTail(parseTail(tail)),tail);
-  令 value = parseBlock(parseGroup(body,123,err),err,0);
-  返 parseDecls(parseTail(body),entry,Function(n,ps,ty,value,acc),err);
+  返 若(eq(parseKind(body),123),{
+    令 checkGroup = parseRequire(or(hasParams,typed),2,err);
+    令 value = parseBlock(parseGroup(body,123,err),err,0);
+    返 parseDecls(parseTail(body),entry,Function(n,ps,ty,value,acc),err);
+  },{
+    令 checkBody = parseRequire(bytes.eq(parseWord(body),"曰"),2,err);
+    返 配 splitPeriod(parseTail(body),NoTokens,err) { SplitAt(bodyToks,after) => {
+      令 value = parseBlock(bodyToks,err,0);
+      返 parseDecls(after,entry,Function(n,ps,ty,value,acc),err);
+    }; };
+  });
 }
 函 parseDecls(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
   令 k = parseKind(xs);
@@ -216,21 +348,32 @@
   令 rest = parseTail(xs);
   返 若(bytes.get(err,0),ParseError(parseReason(bytes.get(err,0))),
       若(eq(k,0),ParsedModule(entry,parseReverse(acc,NoDecls)),
-      若(eq(k,59),parseDecls(rest,entry,acc,err),
+      若(isDeclEnd(k),parseDecls(rest,entry,acc,err),
       若(parseIs(w,"fn","函"),parseFunction(rest,entry,acc,err),
       若(parseIs(w,"inductive","型"),parseInductive(rest,entry,acc,err),
       若(parseIs(w,"entry","入口"),parseEntry(rest,acc,err),ParseError("E-PARSE:DECLARATION")))))));
 }
 函 parseEntry(xs:Tokens,acc:Decls,err:Bytes) -> Parsed {
   令 n = parseName(xs,err);
-  返 parseDecls(parseExpect(parseTail(xs),59,err),n,acc,err);
+  令 tail = parseTail(xs);
+  令 check = parseRequire(isDeclEnd(parseKind(tail)),2,err);
+  返 parseDecls(parseTail(tail),n,acc,err);
 }
 函 parseInductive(xs:Tokens,entry:Bytes,acc:Decls,err:Bytes) -> Parsed {
   令 family = parseName(xs,err);
   令 groupTok = parseTail(xs);
-  令 members = parseGroup(groupTok,123,err);
-  令 check = parseRequire(parseKind(members),1,err);
-  返 parseDecls(parseTail(groupTok),entry,parseCtors(members,family,0,acc,err),err);
+  返 若(eq(parseKind(groupTok),123),{
+    令 members = parseGroup(groupTok,123,err);
+    令 check = parseRequire(parseKind(members),1,err);
+    返 parseDecls(parseTail(groupTok),entry,parseCtors(members,family,0,acc,err),err);
+  },{
+    令 checkIntro = parseRequire(bytes.eq(parseWord(groupTok),"曰"),2,err);
+    返 配 splitPeriod(parseTail(groupTok),NoTokens,err) { SplitAt(members,after) => {
+      令 check = parseRequire(parseKind(members),1,err);
+      令 ds = 若(parseKind(members),parseClassicalCtor(members,family,0,acc,err),acc);
+      返 parseDecls(after,entry,ds,err);
+    }; };
+  });
 }
 函 parseReason(code:i64) -> Bytes {
   返 若(eq(code,1),"E-PARSE:NAME",若(eq(code,2),"E-PARSE:EXPECTED",

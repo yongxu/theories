@@ -340,7 +340,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "ce057a0ec043f3f8b4fcadc3b9c4fb96f39c2f4bd58d651f2c08d10b52688150",
+      "sha256": "4c84cd1ad4a56b5d7d2e3fb533c299c8ed6570b2638fe62b8422eb48f849282d",
       "declarations": []
     },
     {
@@ -356,7 +356,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "fb6f9ccc580464382c95d62aa6c549ca4959b721ea82cca14375adfcaccbb879"
+      "sha256": "bac8234c6ff11e743ea7a45ed8ee3afd92000ffd546615d3c113cbdde7ccdc05"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/CommutingBroadcast.lean",
@@ -393,7 +393,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "7484a8d8346cd7c9b5fc3d56d077f2ab8dfd9dd25667052f881d187ef63831ef"
+      "sha256": "74f5d20f7de6d0217385d6886d258b11623c6359bb1f984daafeb66262dd88e7"
     }
   ],
   "proof_bindings": [

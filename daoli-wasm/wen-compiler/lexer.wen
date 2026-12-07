@@ -49,6 +49,7 @@
 }
 
 // Non-ASCII identifiers use CJK unified ideographs or the lambda spelling.
+// Classical Wen punctuation (→ ⇒ 　 、 。 「 （ ） ， ： ； ［ ］) uses 3-byte UTF-8.
 // Strings and comments retain every well-formed Unicode scalar.
 函 lexNameWidth(s:Bytes,i:i64,c:i64) -> i64 {
   令 b = lexByte(s,add(i,1));
@@ -58,6 +59,27 @@
         返 若(or(and(le(13312,cp),le(cp,19903)),and(le(19968,cp),le(cp,40959))),3,0);
       },0));
 }
+函 lexNonAsciiPunct(s:Bytes, i:i64, c:i64) -> i64 {
+  令 b1 = lexByte(s,add(i,1));
+  令 b2 = lexByte(s,add(i,2));
+  返 若(eq(c,226),
+      若(and(eq(b1,134),eq(b2,146)),257,
+      若(and(eq(b1,135),eq(b2,146)),256,0)),
+    若(eq(c,227),
+      若(eq(b1,128),
+        若(eq(b2,128),3,
+        若(eq(b2,129),259,
+        若(eq(b2,130),260,
+        若(eq(b2,140),261,0)))),0),
+    若(and(eq(c,239),eq(b1,188)),
+      若(eq(b2,136),40,
+      若(eq(b2,137),41,
+      若(eq(b2,140),44,
+      若(eq(b2,154),58,
+      若(eq(b2,155),59,
+      若(eq(b2,187),91,
+      若(eq(b2,189),93,0))))))),0)));
+}
 函 lexWordEnd(s:Bytes, i:i64) -> i64 {
   令 c = lexByte(s,i);
   返 若(lt(c,128),{
@@ -65,7 +87,7 @@
     返 若(or(eq(k,1),eq(k,2)),lexWordEnd(s,add(i,1)),i);
   },{
     令 width = lexNameWidth(s,i,c);
-    返 若(width,lexWordEnd(s,add(i,width)),-1);
+    返 若(width,lexWordEnd(s,add(i,width)),若(lexNonAsciiPunct(s,i,c),i,-1));
   });
 }
 函 lexLineEnd(s:Bytes, i:i64) -> i64 {
@@ -80,7 +102,7 @@
   返 若(and(le(48,c),le(c,57)),
       若(or(lt(922337203685477580,n),and(eq(n,922337203685477580),lt(add(55,negative),c))),
          LexError("E-PARSE:INTEGER"),lexDigits(s,add(i,1),add(mul(n,10),sub(c,48)),negative,acc,stack)),
-      若(eq(lexClass(c),1),LexError("E-PARSE:INTEGER"),
+      若(and(eq(lexClass(c),1),eq(若(lt(c,128),0,lexNonAsciiPunct(s,i,c)),0)),LexError("E-PARSE:INTEGER"),
          lexScan(s,i,MoreTokens(NumberToken(若(negative,sub(0,n),n)),acc),stack)));
 }
 函 lexEscape(c:i64) -> i64 {
@@ -97,14 +119,22 @@
 函 lexEscaped(s:Bytes,i:i64,c:i64,v:Vec,acc:Tokens,stack:LexFrames) -> LexResult {
   返 若(eq(c,256),LexError("E-PARSE:ESCAPE"),lexString(s,add(i,2),vec.push(v,c),acc,stack));
 }
-函 lexOpen(s:Bytes,i:i64,c:i64,acc:Tokens,stack:LexFrames) -> LexResult {
+函 lexQuoteString(s:Bytes, i:i64, v:Vec, acc:Tokens, stack:LexFrames) -> LexResult {
+  返 若(eq(i,bytes.len(s)),LexError("E-PARSE:STRING"),{
+    令 c = bytes.get(s,i);
+    返 若(and(eq(c,227),and(eq(lexByte(s,add(i,1)),128),eq(lexByte(s,add(i,2)),141))),
+      lexScan(s,add(i,3),MoreTokens(StringToken(vec.bytes(v)),acc),stack),
+      lexQuoteString(s,add(i,1),vec.push(v,c),acc,stack));
+  });
+}
+函 lexOpen(s:Bytes,nextI:i64,c:i64,acc:Tokens,stack:LexFrames) -> LexResult {
   令 depth = 配 stack { TopLevel => 0; OpenGroup(o,b,p,d) => d; };
-  返 若(lt(depth,128),lexScan(s,add(i,1),NoTokens,OpenGroup(c,acc,stack,add(depth,1))),
+  返 若(lt(depth,128),lexScan(s,nextI,NoTokens,OpenGroup(c,acc,stack,add(depth,1))),
       LexError("E-LIMIT:DELIMITER-DEPTH"));
 }
-函 lexClose(s:Bytes,i:i64,c:i64,acc:Tokens,stack:LexFrames) -> LexResult {
+函 lexClose(s:Bytes,nextI:i64,c:i64,acc:Tokens,stack:LexFrames) -> LexResult {
   返 配 stack { TopLevel => LexError("E-PARSE:DELIMITER"); OpenGroup(open,before,parent,depth) =>
-    若(eq(c,add(open,若(eq(open,40),1,2))),lexScan(s,add(i,1),MoreTokens(Group(open,lexReverse(acc,NoTokens)),before),parent),
+    若(eq(c,add(open,若(eq(open,40),1,2))),lexScan(s,nextI,MoreTokens(Group(open,lexReverse(acc,NoTokens)),before),parent),
         LexError("E-PARSE:DELIMITER")); };
 }
 函 lexWord(s:Bytes,i:i64,end:i64,acc:Tokens,stack:LexFrames) -> LexResult {
@@ -130,16 +160,24 @@
   返 若(eq(i,bytes.len(s)),配 stack { TopLevel => Lexed(lexReverse(acc,NoTokens)); OpenGroup(o,b,p,d) => LexError("E-PARSE:DELIMITER"); },
       lexToken(s,i,bytes.get(s,i),acc,stack));
 }
+函 lexNonAsciiToken(s:Bytes,i:i64,np:i64,acc:Tokens,stack:LexFrames) -> LexResult {
+  令 nextI = add(i,3);
+  返 若(eq(np,3),lexScan(s,nextI,acc,stack),
+      若(eq(np,261),lexQuoteString(s,nextI,vec.new(16),acc,stack),
+      若(or(eq(np,40),eq(np,91)),lexOpen(s,nextI,np,acc,stack),
+      若(or(eq(np,41),eq(np,93)),lexClose(s,nextI,np,acc,stack),
+         lexScan(s,nextI,MoreTokens(Symbol(np),acc),stack)))));
+}
 函 lexToken(s:Bytes,i:i64,c:i64,acc:Tokens,stack:LexFrames) -> LexResult {
   令 k = lexClass(c);
-  返 若(and(eq(c,226),and(eq(lexByte(s,add(i,1)),134),eq(lexByte(s,add(i,2)),146))),
-        lexScan(s,add(i,3),MoreTokens(Symbol(257),acc),stack),
+  令 np = 若(lt(c,128),0,lexNonAsciiPunct(s,i,c));
+  返 若(np,lexNonAsciiToken(s,i,np,acc,stack),
       若(eq(k,1),lexWord(s,i,lexWordEnd(s,i),acc,stack),
       若(eq(k,2),lexDigits(s,i,0,0,acc,stack),
       若(eq(k,3),lexScan(s,add(i,1),acc,stack),
       若(eq(c,34),lexString(s,add(i,1),vec.new(16),acc,stack),
-      若(or(eq(c,40),or(eq(c,91),eq(c,123))),lexOpen(s,i,c,acc,stack),
-      若(or(eq(c,41),or(eq(c,93),eq(c,125))),lexClose(s,i,c,acc,stack),lexSymbol(s,i,c,acc,stack))))))));
+      若(or(eq(c,40),or(eq(c,91),eq(c,123))),lexOpen(s,add(i,1),c,acc,stack),
+      若(or(eq(c,41),or(eq(c,93),eq(c,125))),lexClose(s,add(i,1),c,acc,stack),lexSymbol(s,i,c,acc,stack))))))));
 }
 函 lex(s:Bytes) -> LexResult {
   返 若(lexUtf8(s,0),lexScan(s,0,NoTokens,TopLevel),LexError("E-ENCODING"));

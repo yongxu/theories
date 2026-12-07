@@ -749,3 +749,8 @@ roots = ["FiniteSampleNonlinearDiscovery"]
 name = "EvaluativeLegitimacy"
 srcDir = "evaluative-legitimacy"
 roots = ["EvaluativeLegitimacy"]
+
+[[lean_lib]]
+name = "RemainingFormalClosures"
+srcDir = "remaining-formal-closures"
+roots = ["RemainingFormalClosures"]

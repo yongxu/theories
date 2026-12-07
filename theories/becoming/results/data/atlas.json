@@ -1061,6 +1061,7 @@
     },
     "behind": {
      "modules_here": [
+      "Becoming.Junctures",
       "Becoming.Labelled"
      ],
      "modules_through": []
@@ -1437,7 +1438,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Junctures"
+     ],
      "modules_through": []
     }
    }
@@ -31100,7 +31103,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Learning"
+     ],
      "modules_through": []
     }
    }
@@ -38496,7 +38501,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Junctures"
+     ],
      "modules_through": []
     }
    }
@@ -40451,7 +40458,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Closing"
+     ],
      "modules_through": []
     }
    }
@@ -45875,7 +45884,9 @@
      "modules_here": [
       "Becoming.Amounts"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Learning"
+     ]
     }
    }
   },
@@ -54947,6 +54958,7 @@
     },
     "behind": {
      "modules_here": [
+      "Becoming.JointKeeping",
       "Becoming.Viability"
      ],
      "modules_through": []
@@ -60442,7 +60454,8 @@
       "Becoming.Labelled"
      ],
      "modules_through": [
-      "Becoming.Flow"
+      "Becoming.Flow",
+      "Becoming.JointKeeping"
      ]
     }
    }
@@ -222096,9 +222109,11 @@
   "modules_behind": [
    "Becoming",
    "Becoming.Amounts",
+   "Becoming.Boundaries",
    "Becoming.CatalyticDiagonal",
    "Becoming.CatalyticOpenComposition",
    "Becoming.ClosedCapture",
+   "Becoming.Closing",
    "Becoming.Context",
    "Becoming.DeadlineCore",
    "Becoming.DeliveryThroughBranches",
@@ -222110,11 +222125,14 @@
    "Becoming.Frame",
    "Becoming.GaleNetwork",
    "Becoming.GrammarLaws",
+   "Becoming.JointKeeping",
+   "Becoming.Junctures",
    "Becoming.Kernel.DissipativeOpen",
    "Becoming.Kernel.FiniteCounting",
    "Becoming.Kernel.Modal",
    "Becoming.Labelled",
    "Becoming.Laws",
+   "Becoming.Learning",
    "Becoming.OneEndWhateverOrder",
    "Becoming.Optimum",
    "Becoming.OrderNormal",
@@ -222125,6 +222143,10 @@
    "Becoming.RelativePosition",
    "Becoming.Remainder",
    "Becoming.Reproduction",
+   "Becoming.RootForms",
+   "Becoming.RootForms.Occurrences",
+   "Becoming.RootForms.Persistence",
+   "Becoming.RootForms.Processes",
    "Becoming.SelectionHorizon",
    "Becoming.SharedCodes",
    "Becoming.Significance",

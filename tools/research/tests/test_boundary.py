@@ -112,8 +112,9 @@ class FieldRules(unittest.TestCase):
             del s2[key]
             self.assertRefused(carrier(s2), f'missing keys: {key}')
         self.assertRefused(carrier(standing('Becoming.Flow.counted', 'amounts', law=['Becoming.«所闭之界»'])), 'keys outside the standing amounts: law')
-        self.assertRefused(carrier(standing('Becoming.Flow.counted', 'connected', relational_part='Becoming.Leaf.part')),
-                           'keys outside the standing connected: relational_part')
+        self.assertRefused(carrier(standing('Becoming.Flow.counted', 'counting', relational_part='Becoming.Leaf.part')),
+                           'keys outside the standing counting: relational_part')
+        self.assertEqual(self.errors(carrier(standing('Becoming.Flow.balanced', 'connected', relational_part='Becoming.Leaf.part'))), [])
         self.assertRefused(carrier(standing('Becoming.Flow.row', 'derived', law=['Becoming.«所闭之界»'], form='Becoming.Leaf.form')),
                            'keys outside the standing derived: form')
         for label in ('unplaced', 'premise', 'Derived'):

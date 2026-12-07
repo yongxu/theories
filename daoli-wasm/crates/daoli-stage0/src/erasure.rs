@@ -101,18 +101,56 @@ impl Saturation {
         })
     }
 }
+pub(crate) fn canonical_prop_name(name: &str) -> &str {
+    match name {
+        "固" => "True",
+        "悖" => "False",
+        _ => name,
+    }
+}
+
+pub(crate) fn is_builtin_type_name(name: &str) -> bool {
+    matches!(
+        name,
+        "i32" | "Bool" | "小整" | "然否"
+            | "i64" | "整"
+            | "Nat" | "Fin" | "数" | "限数"
+            | "Bytes" | "字节"
+            | "Vec" | "列"
+            | "Closure" | "闭函"
+            | "Prop" | "命"
+            | "Type" | "型"
+            | "True" | "固"
+            | "False" | "悖"
+    )
+}
+
 /// Alias normalization is bounded and detects cycles before classifying a field.
 pub fn normalize(name: &str, aliases: &BTreeMap<String,String>, props: &BTreeSet<String>) -> Result<Ty> {
+    if props.contains(name) {
+        return Ok(Ty::Proof(name.into()));
+    }
     let mut n = name;
     let mut seen = BTreeSet::new();
-    while let Some(next) = aliases.get(n) {
+    while let Some(next) = if is_builtin_type_name(n) { None } else { aliases.get(n) } {
         if !seen.insert(n) {
             return Err("E-TYPE:ALIAS-CYCLE");
         }
         n = next;
     }
     Ok(match n {
-        "i32" | "Bool" => Ty::I32, "i64" => Ty::I64, "Nat" | "Fin" => Ty::Nat, "Bytes" | "字节" => Ty::Bytes, "Vec" => Ty::Adt("$Vec".into()), "Closure" => Ty::Closure(None), "Prop" => Ty::Sort(0), "Type" => Ty::Sort(1), "False" | "True" => Ty::Proof(n.into()), _ if props.contains(n) => Ty::Proof(n.into()), _ => Ty::Adt(n.into()),
+        _ if props.contains(n) => Ty::Proof(n.into()),
+        "i32" | "Bool" | "小整" | "然否" => Ty::I32,
+        "i64" | "整" => Ty::I64,
+        "Nat" | "Fin" | "数" | "限数" => Ty::Nat,
+        "Bytes" | "字节" => Ty::Bytes,
+        "Vec" | "列" => Ty::Adt("$Vec".into()),
+        "Closure" | "闭函" => Ty::Closure(None),
+        "Prop" | "命" => Ty::Sort(0),
+        "Type" | "型" => Ty::Sort(1),
+        "False" | "悖" => Ty::Proof("False".into()),
+        "True" | "固" => Ty::Proof("True".into()),
+        _ => Ty::Adt(n.into()),
     })
 }
 /// Compatibility helper; literal evidence is synthesized and checked by μCIC.
@@ -136,6 +174,33 @@ pub fn fin_literal(value: i64, bound: i64) -> Result<i64> {
         assert!(!Ty::Proof("P".into()).relevant());
         assert!(Ty::I64.relevant());
         assert!(fin_literal(2,2).is_err());
+    }
+
+    #[test]
+    fn classical_chinese_types_normalize_and_preserve_relevance() {
+        let aliases = BTreeMap::new();
+        let props = BTreeSet::new();
+        for (zh, expected, relevant) in [
+            ("整", Ty::I64, true),
+            ("小整", Ty::I32, true),
+            ("然否", Ty::I32, true),
+            ("字节", Ty::Bytes, true),
+            ("列", Ty::Adt("$Vec".into()), true),
+            ("闭函", Ty::Closure(None), true),
+            ("数", Ty::Nat, true),
+            ("限数", Ty::Nat, true),
+            ("命", Ty::Sort(0), false),
+            ("型", Ty::Sort(1), false),
+            ("固", Ty::Proof("True".into()), false),
+            ("悖", Ty::Proof("False".into()), false),
+        ] {
+            let ty = normalize(zh, &aliases, &props).unwrap();
+            assert_eq!(ty, expected, "{zh}");
+            assert_eq!(ty.relevant(), relevant, "{zh}");
+            assert!(is_builtin_type_name(zh), "{zh}");
+        }
+        assert_eq!(canonical_prop_name("固"), "True");
+        assert_eq!(canonical_prop_name("悖"), "False");
     }
 }
 

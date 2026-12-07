@@ -1,0 +1,321 @@
+{
+  "schema_version": 2,
+  "id": "order-condensation-seeing-vs-counting-and-awakening",
+  "title": {
+    "en": "Order condensation (Li-Xin): epistemic seeing vs. veto-guarded counting, second-order drive condensation, and awakening boundaries"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F05",
+  "reviewed_at_utc": "2026-12-06T20:45:23+00:00",
+  "statement": {
+    "en": "Separates epistemic seeing (absence of FiberSplit) from behavioral counting (`VetoGuardedOrder`), formalizes multi-drive second-order condensation (`Li-Xin`), characterizes the awakening phase transition via sealed introspection vs. open residual channels, and isolates level-2 meta-capture boundaries. (OrderCondensation: 5 verified Lean files, 52 authored theorems, 245 authored definitions and types under Lean v4.30.0-rc2)."
+  },
+  "laws": [
+    {
+      "en": "OrderCondensation.SeeingVsCounting verified theorem group (9 authored declarations in module; key results include OrderCondensation.closed_implies_epistemicallyFaithful, OrderCondensation.deflattening_creates_incomparability_friction, OrderCondensation.epistemicallyFaithful_closed_of_decidable, OrderCondensation.faithful_seeing_compatible_with_zero_counting, OrderCondensation.linearTradeoffPref_strictOrder, OrderCondensation.linear_tradeoff_swamped_by_proxy_flood).",
+      "declarations": [
+        "OrderCondensation.closed_implies_epistemicallyFaithful",
+        "OrderCondensation.deflattening_creates_incomparability_friction",
+        "OrderCondensation.epistemicallyFaithful_closed_of_decidable",
+        "OrderCondensation.faithful_seeing_compatible_with_zero_counting",
+        "OrderCondensation.linearTradeoffPref_strictOrder",
+        "OrderCondensation.linear_tradeoff_swamped_by_proxy_flood",
+        "OrderCondensation.paretoAbove_strictOrder",
+        "OrderCondensation.vetoGuardedOrder_strictOrder",
+        "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood"
+      ]
+    },
+    {
+      "en": "OrderCondensation.SecondOrderCondensation verified theorem group (14 authored declarations in module; key results include OrderCondensation.binge_orbit_sub, OrderCondensation.bundlePareto_strictOrder, OrderCondensation.cue_switched_drives_produce_akrasia_cycle, OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor, OrderCondensation.drive_prefs_strictOrder, OrderCondensation.floorOk_viable_kernel).",
+      "declarations": [
+        "OrderCondensation.binge_orbit_sub",
+        "OrderCondensation.bundlePareto_strictOrder",
+        "OrderCondensation.cue_switched_drives_produce_akrasia_cycle",
+        "OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor",
+        "OrderCondensation.drive_prefs_strictOrder",
+        "OrderCondensation.floorOk_viable_kernel",
+        "OrderCondensation.optOrbit_reach",
+        "OrderCondensation.reflective_condensation_strict_viable_and_partial",
+        "OrderCondensation.three_regime_condensation_separation",
+        "OrderCondensation.triAkrasiaAct_3k",
+        "OrderCondensation.triAkrasiaAct_3k1",
+        "OrderCondensation.triAkrasiaAct_3k2"
+      ]
+    },
+    {
+      "en": "OrderCondensation.AwakeningPhaseTransition verified theorem group (15 authored declarations in module; key results include OrderCondensation.coerciveStep_of_id, OrderCondensation.coercive_intervention_triggers_immune_lock, OrderCondensation.coercive_orbit_props, OrderCondensation.coercive_reach, OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future, OrderCondensation.mirrorStep_of_awake).",
+      "declarations": [
+        "OrderCondensation.coerciveStep_of_id",
+        "OrderCondensation.coercive_intervention_triggers_immune_lock",
+        "OrderCondensation.coercive_orbit_props",
+        "OrderCondensation.coercive_reach",
+        "OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future",
+        "OrderCondensation.mirrorStep_of_awake",
+        "OrderCondensation.mirrorStep_of_blocked",
+        "OrderCondensation.mirror_without_residual_and_deidentification_stays_locked",
+        "OrderCondensation.painShockStep_of_pre",
+        "OrderCondensation.painShockStep_of_shock",
+        "OrderCondensation.painShock_pre_shock",
+        "OrderCondensation.painShock_reach"
+      ]
+    },
+    {
+      "en": "OrderCondensation.MetaCaptureAndBoundaries verified theorem group (6 authored declarations in module; key results include OrderCondensation.awakening_dynamics_not_entails_unrestricted, OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance, OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness, OrderCondensation.openPrefix_agree_before, OrderCondensation.open_locus_value_invariant_prevents_meta_capture, OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture).",
+      "declarations": [
+        "OrderCondensation.awakening_dynamics_not_entails_unrestricted",
+        "OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance",
+        "OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness",
+        "OrderCondensation.openPrefix_agree_before",
+        "OrderCondensation.open_locus_value_invariant_prevents_meta_capture",
+        "OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture"
+      ]
+    },
+    {
+      "en": "OrderCondensation verified theorem group (3 authored declarations in module; key results include OrderCondensation.order_condensation_awakening_phase_separation, OrderCondensation.order_condensation_open_locus_and_boundaries, OrderCondensation.order_condensation_seeing_and_second_order_separation).",
+      "declarations": [
+        "OrderCondensation.order_condensation_awakening_phase_separation",
+        "OrderCondensation.order_condensation_open_locus_and_boundaries",
+        "OrderCondensation.order_condensation_seeing_and_second_order_separation"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 OrderCondensation package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261206T204523.807667Z)."
+    },
+    {
+      "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No purely dynamical survival, spillover, or convergence law in this package entails normative ethical standing for uncoupled one-way bearers (独 ⊭).",
+      "witness": "OrderCondensation.awakening_dynamics_not_entails_unrestricted"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite passing observation trace certifies eternal viability or stability (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "witness": "OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether any real physical, biological, institutional, or neural system satisfies the package hypotheses remains an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "detail": {
+        "en": "OrderCondensation.SeeingVsCounting constructs explicit counterexamples / separation witnesses including OrderCondensation.paretoAbove_strictOrder, OrderCondensation.vetoGuardedOrder_strictOrder, OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "detail": {
+        "en": "OrderCondensation.SecondOrderCondensation constructs explicit counterexamples / separation witnesses including OrderCondensation.three_regime_condensation_separation."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "detail": {
+        "en": "OrderCondensation.AwakeningPhaseTransition constructs explicit counterexamples / separation witnesses including OrderCondensation.pain_shock_awakening_past_no_return_fails_viability."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in order-condensation/order-condensation-verification.json (status: passed, receipt_sha256: df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301): 5 files, 52 authored theorems, 245 authored defs/types."
+  },
+  "correspondence": {
+    "en": "Formalizes Row OC1 (stage 4 of MindGenesisChain) paired with the seeing-to-counting arena and probe harness."
+  },
+  "next_delta": {
+    "en": "Test timing before no-return and residual thresholds on live neural diagnostic probes under Rule 2."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+  "aliases": [
+    "OrderCondensation.closed_implies_epistemicallyFaithful",
+    "OrderCondensation.deflattening_creates_incomparability_friction",
+    "OrderCondensation.epistemicallyFaithful_closed_of_decidable",
+    "OrderCondensation.faithful_seeing_compatible_with_zero_counting",
+    "OrderCondensation.linearTradeoffPref_strictOrder",
+    "OrderCondensation.linear_tradeoff_swamped_by_proxy_flood",
+    "OrderCondensation.paretoAbove_strictOrder",
+    "OrderCondensation.vetoGuardedOrder_strictOrder",
+    "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood",
+    "OrderCondensation.binge_orbit_sub"
+  ],
+  "dependencies": [
+    {
+      "id": "compression-spillover-four-phase-scope-genesis",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Condenses accidental compression spillover into veto-guarded internal order."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Preserves OPEN_LOCUS and ParamIndep non-entailment against level-2 meta-capture."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "role": "proof",
+      "declarations": [
+        "OrderCondensation.closed_implies_epistemicallyFaithful",
+        "OrderCondensation.deflattening_creates_incomparability_friction",
+        "OrderCondensation.epistemicallyFaithful_closed_of_decidable",
+        "OrderCondensation.faithful_seeing_compatible_with_zero_counting",
+        "OrderCondensation.linearTradeoffPref_strictOrder",
+        "OrderCondensation.linear_tradeoff_swamped_by_proxy_flood",
+        "OrderCondensation.paretoAbove_strictOrder",
+        "OrderCondensation.vetoGuardedOrder_strictOrder",
+        "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood"
+      ],
+      "sha256": "474aa615a5f34a194694d8804193a817d0a12a5ed2e2a1b53c229922579482e6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "role": "proof",
+      "declarations": [
+        "OrderCondensation.binge_orbit_sub",
+        "OrderCondensation.bundlePareto_strictOrder",
+        "OrderCondensation.cue_switched_drives_produce_akrasia_cycle",
+        "OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor",
+        "OrderCondensation.drive_prefs_strictOrder",
+        "OrderCondensation.floorOk_viable_kernel",
+        "OrderCondensation.optOrbit_reach",
+        "OrderCondensation.reflective_condensation_strict_viable_and_partial",
+        "OrderCondensation.three_regime_condensation_separation",
+        "OrderCondensation.triAkrasiaAct_3k",
+        "OrderCondensation.triAkrasiaAct_3k1",
+        "OrderCondensation.triAkrasiaAct_3k2",
+        "OrderCondensation.triAkrasiaOrbit_three_sub",
+        "OrderCondensation.triFloorOk_sound"
+      ],
+      "sha256": "e1d6e961de7ad867acae351bcc1cb30c3e0dc5ffb3fa13c624b510337671a4e3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "role": "proof",
+      "declarations": [
+        "OrderCondensation.coerciveStep_of_id",
+        "OrderCondensation.coercive_intervention_triggers_immune_lock",
+        "OrderCondensation.coercive_orbit_props",
+        "OrderCondensation.coercive_reach",
+        "OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future",
+        "OrderCondensation.mirrorStep_of_awake",
+        "OrderCondensation.mirrorStep_of_blocked",
+        "OrderCondensation.mirror_without_residual_and_deidentification_stays_locked",
+        "OrderCondensation.painShockStep_of_pre",
+        "OrderCondensation.painShockStep_of_shock",
+        "OrderCondensation.painShock_pre_shock",
+        "OrderCondensation.painShock_reach",
+        "OrderCondensation.pain_shock_awakening_past_no_return_fails_viability",
+        "OrderCondensation.sealedIntrospectionStep_of_rej",
+        "OrderCondensation.sealed_introspection_cannot_break_lock"
+      ],
+      "sha256": "9d597e7a9c2c986046f05d92e54c7ec0e1b5c43e529d1e56da90bcbbf38c18f8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "role": "proof",
+      "declarations": [
+        "OrderCondensation.awakening_dynamics_not_entails_unrestricted",
+        "OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance",
+        "OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness",
+        "OrderCondensation.openPrefix_agree_before",
+        "OrderCondensation.open_locus_value_invariant_prevents_meta_capture",
+        "OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture"
+      ],
+      "sha256": "d5c715ff132705fa2ef4dd056f7f39d605b416d2a8867b64a6cc98a35df636ad"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+      "role": "proof",
+      "declarations": [
+        "OrderCondensation.order_condensation_awakening_phase_separation",
+        "OrderCondensation.order_condensation_open_locus_and_boundaries",
+        "OrderCondensation.order_condensation_seeing_and_second_order_separation"
+      ],
+      "sha256": "21f2548a993a2917484d34195a64e097adf3eb87c96f5491281406e9a8f7d5f2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/check_order_condensation.py",
+      "role": "integration",
+      "sha256": "32c0611c89a25da08e5c819070a4b04cb437fad547d820ef3ce41509bacb4bcc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/test_order_condensation_tampers.py",
+      "role": "provenance",
+      "sha256": "6a77af74292228e7e17235e7f64ed9dd2aafd5ddfd9c656cff389f6e8394f59e"
+    },
+    {
+      "path": "experiments/seeing-to-counting-probe/README.md",
+      "role": "provenance",
+      "sha256": "962d366aaebbb5b660a244d156f56d50e337639f297d721ce2f7f9e48557192d"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256_pointer": "/source_sha256/OrderCondensation.SeeingVsCounting",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256_pointer": "/source_sha256/OrderCondensation.SecondOrderCondensation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256_pointer": "/source_sha256/OrderCondensation.AwakeningPhaseTransition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256_pointer": "/source_sha256/OrderCondensation.MetaCaptureAndBoundaries",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256_pointer": "/source_sha256/OrderCondensation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified OrderCondensation package (52 authored theorems) into THEORY-GRAPH and JOINS."
+    }
+  ]
+}

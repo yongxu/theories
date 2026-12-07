@@ -13,7 +13,18 @@ impl Info {
         }
     }
 }
-type Scope=BTreeMap<alloc::string::String,Info>;
+#[derive(Clone,Debug)]
+struct ScopeEntry {
+    info: Info,
+    from_let: bool,
+}
+type Scope=BTreeMap<alloc::string::String,ScopeEntry>;
+fn bind_param(ty: Ty) -> ScopeEntry {
+    ScopeEntry { info: Info::ty(ty), from_let: false }
+}
+fn bind_let(info: Info) -> ScopeEntry {
+    ScopeEntry { info, from_let: true }
+}
 fn compatible(a:&Ty,b:&Ty)->bool {
     a==b || matches!((a,b), (Ty::Closure(_), Ty::Closure(None))) ||matches!(a,Ty::Never)||matches!(b,Ty::Never)||(matches!(a,Ty::Auto)&&b.relevant())||matches!(b,Ty::Auto)||matches!((a,b),(Ty::I32,Ty::I64)|(Ty::I64,Ty::I32))
 }
@@ -33,7 +44,7 @@ fn check_branch(a: &Info, b: &Info) -> Result<()> {
     }
 }
 enum Work {
-    Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>)
+    Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>,Scope)
 }
 #[derive(Clone,Debug)]
 pub struct Checked {
@@ -49,7 +60,7 @@ pub fn check(m:&Module)->Result<Checked> {
     for _pass in 0..m.functions.len()+2 {
         let before=rets.clone();
         for(fi,f)in m.functions.iter().enumerate() {
-            let scope:Scope=f.params.iter().map(|p|(p.name.clone(),Info::ty(p.ty.clone()))).collect();
+            let scope:Scope=f.params.iter().map(|p|(p.name.clone(),bind_param(p.ty.clone()))).collect();
             let mut work=vec![Work::Enter(f.body,scope)];
             while let Some(w)=work.pop() {
                 if fuel==0{return Err("E-LIMIT:TYPE-STEPS")}fuel-=1;
@@ -58,25 +69,31 @@ pub fn check(m:&Module)->Result<Checked> {
                     Work::Enter(id,scope)=>match &m.nodes[id].kind {
                         Kind::Nat(_)|Kind::SmallNat(_)=>infos[id]=Info::ty(Ty::Nat),
                         Kind::Int(_)=>infos[id]=Info::ty(Ty::I64),Kind::Bytes(_)=>infos[id]=Info::ty(Ty::Bytes), Kind::Var(n)=> {
-                            infos[id]=if let Some(i)=scope.get(n) {
-                                i.clone()
+                            infos[id]=if let Some(entry)=scope.get(n) {
+                                entry.info.clone()
                             }
                             else if let Some((ix,f))=m.functions.iter().enumerate().find(|(_,f)|f.name==*n) {
                                 Info::ty(Ty::function(&f.params, rets[ix].clone()))
                             }
-                            else if matches!(n.as_str(),"Prop"|"Type"|"True"|"False"|"i32"|"i64"|"Nat"|"Fin"|"Bytes") {
-                                Info::ty(Ty::Sort(if matches!(n.as_str(),"True"|"False") {
+                            else if let Some(c)=m.ctors.iter().find(|c|c.name==*n) {
+                                if !c.fields.is_empty() {
+                                    return Err("E-ARITY")
+                                }
+                                Info::ty(Ty::Adt(c.family.clone()))
+                            }
+                            else if crate::erasure::is_builtin_type_name(n) {
+                                Info::ty(Ty::Sort(if matches!(n.as_str(),"True"|"固"|"False"|"悖") {
                                     0
                                 }
                                 else {
                                     1
                                 }))
                             }
-                            else if n=="proof" {
+                            else if matches!(n.as_str(),"proof"|"固然") {
                                 Info::ty(Ty::Proof("True".into()))
                             }
-                            else if let Some(c)=m.ctors.iter().find(|c|c.name==*n&&c.fields.is_empty()) {
-                                Info::ty(Ty::Adt(c.family.clone()))
+                            else if matches!(n.as_str(),"零"|"然"|"否") {
+                                Info::ty(Ty::I64)
                             }
                             else {
                                 return Err("E-NAME:UNKNOWN")
@@ -87,7 +104,7 @@ pub fn check(m:&Module)->Result<Checked> {
                         }, Kind::Lam(ps,b)=> {
                             let mut inside=scope;
                             for p in ps {
-                                inside.insert(p.name.clone(),Info::ty(p.ty.clone()));
+                                inside.insert(p.name.clone(),bind_param(p.ty.clone()));
                             }
                             work.push(Work::Lam(id));
                             work.push(Work::Enter(*b,inside));
@@ -111,7 +128,7 @@ pub fn check(m:&Module)->Result<Checked> {
                             else {
                                 None
                             };
-                            work.push(Work::Call(id,name.clone()));
+                            work.push(Work::Call(id,name.clone(),scope.clone()));
                             for &a in args.iter().rev() {
                                 work.push(Work::Enter(a,scope.clone()));
                             }
@@ -128,7 +145,7 @@ pub fn check(m:&Module)->Result<Checked> {
                         if !matches!(b.ty, Ty::Auto | Ty::Closure(None)) {
                             i.ty=b.ty.clone()
                         }
-                        scope.insert(b.name.clone(),i);
+                        scope.insert(b.name.clone(),bind_let(i));
                         work.push(Work::Exit(id));
                         work.push(Work::Enter(*body,scope));
                     }, Work::Lam(id)=> {
@@ -149,7 +166,7 @@ pub fn check(m:&Module)->Result<Checked> {
                             }
                             let mut scope=scope.clone();
                             for(n,p)in vars.iter().zip(&ctor.fields) {
-                                scope.insert(n.clone(),Info::ty(p.ty.clone()));
+                                scope.insert(n.clone(),bind_let(Info::ty(p.ty.clone())));
                             }
                             work.push(Work::Enter(*b,scope));
                         }
@@ -172,7 +189,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                 infos[first].clone()
                             },_=>return Err("E-TYPE:INTERNAL")
                         };
-                    }, Work::Call(id,name)=> {
+                    }, Work::Call(id,name,call_scope)=> {
                         let Kind::Call(c,args)=&m.nodes[id].kind else {
                             unreachable!()
                         };
@@ -188,11 +205,12 @@ pub fn check(m:&Module)->Result<Checked> {
                                 Info::ty(Ty::Adt(ctor.family.clone()))
                             }
                             else {
-                                let arity=crate::anf::prim_arity(&n).ok_or("E-NAME:UNKNOWN")?;
+                                let cn=crate::anf::canonical_prim(&n);
+                                let arity=crate::anf::prim_arity(cn).ok_or("E-NAME:UNKNOWN")?;
                                 if args.len()!=arity {
                                     return Err("E-ARITY")
                                 }
-                                let ty=match n.as_str() {
+                                let ty=match cn {
                                     "Nat.of_u64"=>{require(&infos[args[0]].ty,&Ty::I64)?;Ty::Nat},
                                     "Nat.from_decimal"=>{require(&infos[args[0]].ty,&Ty::Bytes)?;Ty::Nat},
                                     "Nat.to_decimal"|"Nat.limbs"=>{require(&infos[args[0]].ty,&Ty::Nat)?;Ty::Bytes},
@@ -207,7 +225,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                         require(&infos[args[0]].ty,&Ty::Proof("False".into()))?;
                                         Ty::Never
                                     }, "Eq.rec"=>infos[args[0]].ty.clone(),"promote"=>infos[args[0]].ty.clone(), "field0"|"field1"|"Sigma.snd"|"Subtype.property"=> {
-                                        let slot=if n=="field0" {
+                                        let slot=if cn=="field0" {
                                             0
                                         }
                                         else {
@@ -230,7 +248,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                         field.ty.clone()
                                     }, "bytes.alloc"|"vec.new"|"bytes.leb128"=> {
                                         require(&infos[args[0]].ty,&Ty::I64)?;
-                                        if n=="vec.new" {
+                                        if cn=="vec.new" {
                                             Ty::Adt("$Vec".into())
                                         }
                                         else {
@@ -243,7 +261,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                         Ty::Bytes
                                     }, "vec.push"|"vec.append"=> {
                                         require(&infos[args[0]].ty,&Ty::Adt("$Vec".into()))?;
-                                        require(&infos[args[1]].ty,&if n=="vec.push" {
+                                        require(&infos[args[1]].ty,&if cn=="vec.push" {
                                             Ty::I64
                                         }
                                         else {
@@ -256,17 +274,17 @@ pub fn check(m:&Module)->Result<Checked> {
                                     }, "vec.len"=> {
                                         require(&infos[args[0]].ty,&Ty::Adt("$Vec".into()))?;
                                         Ty::I64
-                                    }, n if n.starts_with("bytes.")=> {
+                                    }, cn if cn.starts_with("bytes.")=> {
                                         require(&infos[args[0]].ty,&Ty::Bytes)?;
                                         for(i,&a)in args.iter().enumerate().skip(1) {
-                                            require(&infos[a].ty,&if matches!(n,"bytes.concat"|"bytes.eq")&&i==1 {
+                                            require(&infos[a].ty,&if matches!(cn,"bytes.concat"|"bytes.eq")&&i==1 {
                                                 Ty::Bytes
                                             }
                                             else {
                                                 Ty::I64
                                             })?
                                         }
-                                        if matches!(n,"bytes.concat"|"bytes.slice"|"bytes.set"|"bytes.put_u32_le") {
+                                        if matches!(cn,"bytes.concat"|"bytes.slice"|"bytes.set"|"bytes.put_u32_le") {
                                             Ty::Bytes
                                         }
                                         else {
@@ -291,8 +309,13 @@ pub fn check(m:&Module)->Result<Checked> {
                                     require(&infos[arg].ty, &params[i])?;
                                     if params[i] == Ty::Sort(0) {
                                         let Kind::Var(prop) = &m.nodes[arg].kind else { return Err("E-TYPE:PROPOSITION-INSTANCE"); };
+                                        let resolved = match call_scope.get(prop) {
+                                            Some(entry) if entry.from_let => alloc::format!("\0shadow:{prop}"),
+                                            Some(_) => prop.clone(),
+                                            None => crate::erasure::canonical_prop_name(prop).into(),
+                                        };
                                         for ty in params[i+1..].iter_mut().chain(core::iter::once(&mut result)) {
-                                            ty.instantiate_proof(&sig.names[i], prop);
+                                            ty.instantiate_proof(&sig.names[i], &resolved);
                                         }
                                     }
                                 }

@@ -695,7 +695,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-least-loss-rest](../../../chapters/02-MAP.md#r-least-loss-rest), [02-MAP.md#r-rest-by-balance](../../../chapters/02-MAP.md#r-rest-by-balance), [02-MAP.md#r-rest-from-a-finite-reading](../../../chapters/02-MAP.md#r-rest-from-a-finite-reading)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
-  - *Printed before a change.* Theorems listed here are declared in `Becoming.Amounts`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Amounts`, and their lines were printed before that module last changed. Lines here are read from the rows of theorems declared in `Becoming.Learning`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.«屡则或屡»`, in `Becoming.Amounts.rests_of_finite_reading`, listed under [The grammar's law of rest: falls that end do not recur](#falls-that-end-do-not-recur).
     - `Becoming.Amounts.rests_unrefuted_of_finite_reading`, in `Becoming.Amounts.rests_of_finite_reading`, listed under [Rest exactly where the total stops falling](#rest-exactly-where-falls-stop).

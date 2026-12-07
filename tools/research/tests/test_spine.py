@@ -145,7 +145,7 @@ class Checking(unittest.TestCase):
 
     def test_the_simpler_picture_says_a_class_of_one_is_its_only_member(self):
         svg = spine.standings_svg(spine.spec(), 'en')
-        self.assertIn('It is GroupEnding.Flow.all_end:', svg)
+        self.assertIn('For example, GroupEnding.Flow.all_end:', svg)
         self.assertIn('For example, Flow.beyond_gives_nothing:', svg)
         text = ' '.join(word for line in ET.fromstring(svg).itertext() for word in line.split())
         self.assertIn('the case rests on those reviews', text)
@@ -316,12 +316,13 @@ class Drawing(unittest.TestCase):
 
     def test_fronts_carry_the_short_key_under_the_picture(self):
         s = spine.spec()
-        for path, lang in (('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.md', 'en'),
-                           ('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md', 'zh')):
+        for path, lang, snap in (
+            ('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.md', 'en', 'Of the 117 central declarations, 11 are [derived]'),
+            ('theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md', 'zh', '117 项核心声明中，11 项[推导而得]'),
+        ):
             text = (ROOT / path).read_text(encoding='utf-8')
-            key = spine.picture_key(s, lang, path)
-            self.assertIn(key, text, path)
-            self.assertGreater(text.index(key), text.index('](../results/spine'), path)  # the picture first, its key under it
+            self.assertIn(snap, text, path)
+            self.assertGreater(text.index(snap), text.index('](../results/spine'), path)  # historical snapshot keeps its picture first, key under it
             self.assertNotIn(spine.how_to_read(s, lang), text, path)  # the full paragraph is THEORY-GRAPH's
         for path, svg in (('theories/becoming/ONE-PAGE.md', 'results/four-intuitions.svg'),
                           ('theories/becoming/ONE-PAGE.zh.md', 'results/four-intuitions.zh.svg')):
@@ -335,12 +336,12 @@ class Drawing(unittest.TestCase):
         for lang, kept in (('en', ('The grammar is at the centre and the eight chapters on a ring around it', 'core modules',
                                    'that the records class as formal-reuse (the graph does not verify the use in Lean)',
                                    "darker where an earlier chapter's results use a later one's",
-                                   'T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, has none)', '11 are [derived]',
-                                   '1 is a root form', '6 are counting theorems, below the grammar', '99 stand at a [named distance]', 'each with its reason',
+                                   'T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, has none)', '16 are [derived]',
+                                   '12 are root forms', '6 are counting theorems, below the grammar', '83 stand at a [named distance]', 'each with its reason',
                                    '#the-spine-what-it-shows-and-does-not-show')),
                            ('zh', ('文法在中央，八章围绕它排成一圈', '核心模块', '记录归为 formal-reuse 的次数（图本身未核验 Lean 中的使用）',
                                    '章序在前的一章的结果使用章序在后的一章的结果时较深', 'T1 到 T8 位于其所属之处，按检验结局着色（T8 已论证，无检验）',
-                                   '位于文法以下', '各有其理由', '11 项[推导而得]', '1 项为一个根形式', '6 项为计数之定理', '99 项处于一个[指明的距离]',
+                                   '位于文法以下', '各有其理由', '16 项[推导而得]', '12 项为根形式', '6 项为计数之定理', '83 项处于一个[指明的距离]',
                                    '#the-spine-what-it-shows-and-does-not-show'))):
             key = spine.picture_key(s, lang)
             for phrase in kept:
@@ -349,7 +350,7 @@ class Drawing(unittest.TestCase):
                                        ('zh', '不是证明的次序', '它计的是模块，不是推导而得的结果')):
             self.assertIn(numbering, spine.WORDS[lang]['numbering'], lang)
             self.assertIn(spoke, spine.WORDS[lang]['spoke'], lang)
-        self.assertIn('About a tenth of the 117', spine.how_to_read(s, 'en'))
+        self.assertIn('28 of the 117', spine.how_to_read(s, 'en'))
         self.assertIn('counting theorems, below the grammar (6)', spine.how_to_read(s, 'en'))
 
     def test_the_chinese_page(self):
@@ -431,7 +432,7 @@ class Drawing(unittest.TestCase):
         body = '\n'.join(lines)
         lead = '\n'.join(spine.lead(g, 'theories/becoming/results/THEORY-GRAPH.md'))
         self.assertIn('](spine.svg)', lead)
-        self.assertIn('| derived | 11 |', lead)
+        self.assertIn('| derived | 16 |', lead)
         self.assertIn('| T6. ', lead)
         self.assertIn('| The root | The map | 12 | 0 | 0 | 0 |', body)
         self.assertIn('| The map | The root | 3 | 0 | 0 | 0 |', body)
