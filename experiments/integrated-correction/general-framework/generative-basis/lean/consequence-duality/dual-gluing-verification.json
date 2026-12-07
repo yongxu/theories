@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261206T140145.591201Z",
+  "utc": "20261207T024547.416417Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/dual-gluing-checks/20261206T140145.591201Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/dual-gluing-checks/20261207T024547.416417Z",
   "bridge_module": "DualGluing",
   "compile_order": [
     "Becoming.Prelude",
@@ -19,19 +19,21 @@
   },
   "source_sha256": {
     "Becoming.Prelude": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
-    "Becoming.Context": "5c9abd8e7826e62410c02e25f3c2f329415875898d183373e8328d172db28758",
+    "Becoming.Context": "a5bbf6e9d65affa7b4fb254b6621fee7694f17e6bd143461a6070409f5f40c22",
     "DualGluing": "6ce72a9de5de2343f68547fe0bbd14d3d2a71a1b8fe34e3939ef9a398f6852a6"
   },
   "checker_sha256": {
     "check_dual_gluing.py": "710f9ea0dd2415cd22e94919775713c412c804a0338d163c7944d3b6b99d66b2",
-    "module_checker.py": "4fd91393f6b2a61e34112513a3a69efc838209acbbbf69156354b1677115b65c",
-    "check_becoming.py": "08fa831d9490c6d23d4c7cffad11cdf79f9558f098349ecaca815d794000505e",
+    "module_checker.py": "f11af36e61c93a95cc11ad2f230e9b19668e99dbb66feb5360c02e7713139081",
+    "check_becoming.py": "e1d6b15188bbdb0fc0ea3064f90b6f621afa7bd3c1b4c9e5725f00a71ec16348",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "e2a1dfd9d856367d25bc4062d4a0e9cc848f63d9cd6bacf975cc120b18359cf0",
+  "runner_sha256": "5e5091c91d35bdb29e9fe612ba1de3c71b8c35e0ad1f5fd3a6a2586c2dbebeeb",
   "source_commit": {
-    "main": "1298dd99514c245935ba03234d37c25f4aa1c377",
-    "copied": []
+    "main": "d15a3439f0eedd09b2757381d8d40342d29bb972",
+    "copied": [
+      "Becoming.Context.lean"
+    ]
   },
   "scope": "For finitely many contexts and claims with values in a module, each context's contributions additive in the claims' values: a witness (contexts each read through an additive map, the readings of every claim's contributions totalling nothing while those of the required totals do not) excludes every context-free reading, over commutative monoids read into any commutative monoid; over a field, linear functionals into the field suffice, and where the contributions are coefficients times values the witnesses are weights (the Fredholm alternative); over modules over ZMod p with p prime, additive readings into ZMod p suffice, and at p = 2 into ZMod 2; over every abelian group, no context-free reading exists exactly where additive readings into some abelian group form a witness, a restatement through the cokernel of the reading-to-totals map. Not stated: one witness group fixed in advance for every abelian group (characters into Q/Z), and the bridge to the core's LinearSystem. That a body of claims read in contexts has such separable constraints is a correspondence, not checked.",
   "lean_steps": {
@@ -45,28 +47,28 @@
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261206T135418.750201Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/survival-distinguishability-checks/20261206T135418.750201Z"
+        "utc": "20261207T023930.442961Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/cells-under-noise-checks/20261207T023930.442961Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261206T135530.534716Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/quantitative-transfer-checks/20261206T135530.534716Z"
+        "utc": "20261207T024013.215414Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-blankets-checks/20261207T024013.215414Z"
       }
     },
     "keys": {
       "Becoming.Prelude.log": "9f6683834df3a5be514f5412b9ed4c3e02baabe16cd55a6879b315cd70e5d9bf",
-      "Becoming.Context.log": "83e2e74d2dbc4107f1f29e9cb4cc0ccabd37feeebc4e05d457d038b4f79f4ec1",
-      "DualGluing.log": "65b614953ebfb082469ca9ea0d2138724ec1bd052c265f74c80628bb5de5be89",
-      "DualGluingAxiomAudit.log": "4fd8c71911b11332665cec35aa2661e91c77ff0fb2262445ab59192ab401ab0f",
-      "DualGluingSignatures.log": "5d29d30caa0f26affe4ed4f3ce6382cf60da99807714d45d352fccbc7d28d266"
+      "Becoming.Context.log": "8077ee4beaf92b9b7f3e2502d98ba3545a23c4dcb706253d9e251ef7b6c3a7e9",
+      "DualGluing.log": "fa8102a17a41c1f5ae4ee6eaa525df17b9e9d5d48fb2644c97bbc314f0629e34",
+      "DualGluingAxiomAudit.log": "3c3f94e94dd44bf6958238c6e77795760c310df4c58e31d9825a20ffc96fde25",
+      "DualGluingSignatures.log": "fef705cd467d222f10342b155f5f3187d890942fdf34a110df837a6c570cfbf1"
     },
     "seconds": {
-      "version.log": 0.05,
-      "DualGluing.log": 11.855,
-      "DualGluingAxiomAudit.log": 2.698,
-      "DualGluingSignatures.log": 3.958
+      "version.log": 0.045,
+      "DualGluing.log": 2.343,
+      "DualGluingAxiomAudit.log": 1.813,
+      "DualGluingSignatures.log": 1.819
     },
-    "wall_seconds": 18.581
+    "wall_seconds": 6.029
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -91,23 +93,7 @@
       "interface-bits/interface-bits-verification.json",
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
-      "layer-joins/classical-families-verification.json",
-      "layer-joins/closed-cones-verification.json",
-      "layer-joins/context-join-verification.json",
-      "layer-joins/dephasing-verification.json",
-      "layer-joins/diagonal-image-verification.json",
-      "layer-joins/disc-cone-verification.json",
-      "layer-joins/dual-closed-verification.json",
-      "layer-joins/finitely-generated-cones-verification.json",
-      "layer-joins/generated-cones-verification.json",
-      "layer-joins/global-tables-verification.json",
-      "layer-joins/pauli-compatibility-verification.json",
-      "layer-joins/quantum-cone-verification.json",
-      "layer-joins/sharp-compatibility-verification.json",
-      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "observational-fidelity/observational-fidelity-verification.json",
-      "pass-through/pass-through-verification.json",
       "physics/entropy-production-verification.json",
       "probabilistic-learning/agnostic-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -129,49 +115,17 @@
     ],
     "Becoming.Context": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
-      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
-      "frontier-b/frontier-b-verification.json",
-      "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
-      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
-      "info-theory-closure/info-theory-closure-verification.json",
-      "internal-model/learned-internal-model-verification.json",
-      "internal-model/robust-internal-model-verification.json",
-      "layer-joins/classical-families-verification.json",
-      "layer-joins/context-join-verification.json",
-      "layer-joins/dephasing-verification.json",
-      "layer-joins/diagonal-image-verification.json",
-      "layer-joins/global-tables-verification.json",
-      "layer-joins/pauli-compatibility-verification.json",
-      "layer-joins/quantum-cone-verification.json",
-      "layer-joins/sharp-compatibility-verification.json",
-      "layer-joins/sure-safety-verification.json",
-      "moving-feature-cone/moving-feature-cone-verification.json",
-      "observational-fidelity/observational-fidelity-verification.json",
-      "pass-through/pass-through-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "projection-audit/projection-audit-verification.json",
-      "quantitative-transfer/quantitative-transfer-verification.json",
       "representation/perron-gap-verification.json",
       "representation/perron-irreducible-verification.json",
       "representation/perron-primitive-verification.json",
-      "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "universal-ethics/generative-capacity/correction-inquiry-verification.json"
+      "seeing-the-way/seeing-the-way-verification.json"
     ]
   },
   "not_audited_by_name": {
@@ -281,6 +235,7 @@
     }
   ],
   "artifact_sha256": {
+    "Becoming.Context.lean": "a5bbf6e9d65affa7b4fb254b6621fee7694f17e6bd143461a6070409f5f40c22",
     "Becoming.Context.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DualGluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
