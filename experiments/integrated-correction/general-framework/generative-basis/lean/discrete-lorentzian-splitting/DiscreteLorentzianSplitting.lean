@@ -108,7 +108,7 @@ theorem discreteLorentzianSplittingLaw_holds : DiscreteLorentzianSplittingLaw wh
     ⟨fun R p q r => ⟨radarDist_self R p, radarDist_triangle R p q r⟩,
      ⟨minkowskiGrid2D_splits_isometrically.1, minkowskiGrid2D_splits_isometrically.2.1⟩⟩
   curved_cone_gap_split :=
-    ⟨by decide,
+    ⟨zero_lt_two_int,
      (curved_cone_gap_strictly_positive (fun _ => False) (fun _ h _ _ => h)).2.2.2⟩
   viability_and_proper_time_bridge :=
     ⟨fun S w => (parallel_lines_persist_in_viability_kernel S w).1,
@@ -139,12 +139,12 @@ theorem discrete_splitting_prefix_never_certifies_global
   have hAgree : LineOnlyAgree flatParallelSpace curvedConeSpace := by
     refine ⟨fun _ _ => Iff.rfl, fun s t => ?_⟩
     change t - s = (t - s) - 0
-    rw [Int.sub_zero]
+    exact (int_sub_zero_eq (t - s)).symm
   have hYes : ZeroOffLineBusemannGap flatParallelSpace := rfl
   have hNo : ¬ ZeroOffLineBusemannGap curvedConeSpace := by
     intro h
     change (2 : Int) = 0 at h
-    exact absurd h (by decide)
+    exact two_ne_zero_int h
   have hRef := FinitePrefixFirewall.agree_refutes_exact_classifier
     hAgree hYes hNo cert hClosed
   exact ⟨hMon, hRef.1, hRef.2.2⟩

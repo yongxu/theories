@@ -168,7 +168,7 @@ def causalPosetToSignedCausalSpace (C : CausalPoset) : SignedCausalSpace Nat whe
         have hy : y < C.size := (C.bounded x y hPrecXY).2
         have hz : z < C.size := (C.bounded y z hPrecYZ).2
         exact Or.inr (C.trans x y z hx hy hz hPrecXY hPrecYZ)
-  tau_nonneg x y _ := Int.natCast_nonneg (properTime C x y)
+  tau_nonneg _ := Int.natCast_nonneg _
   tau_self x := by
     rw [properTime_eq_zero_of_not_prec C (causalPoset_rel_self_false C x)]
     rfl
@@ -178,15 +178,15 @@ def causalPosetToSignedCausalSpace (C : CausalPoset) : SignedCausalSpace Nat whe
     | inl hEq =>
       rw [← hEq, properTime_eq_zero_of_not_prec C (causalPoset_rel_self_false C x)]
       change (0 : Int) + Int.ofNat (properTime C x z) ≤ Int.ofNat (properTime C x z)
-      rw [Int.zero_add]
-      exact Int.le_refl _
+      rw [int_zero_add_eq]
+      exact int_le_refl _
     | inr hPrecXY =>
       cases hyz with
       | inl hEq =>
         rw [← hEq, properTime_eq_zero_of_not_prec C (causalPoset_rel_self_false C y)]
         change Int.ofNat (properTime C x y) + (0 : Int) ≤ Int.ofNat (properTime C x y)
-        rw [Int.add_zero]
-        exact Int.le_refl _
+        rw [int_add_zero_eq]
+        exact int_le_refl _
       | inr hPrecYZ =>
         have hRev := properTime_reverse_triangle C hPrecXY hPrecYZ
         change Int.ofNat (properTime C x y) + Int.ofNat (properTime C y z) ≤
@@ -194,7 +194,7 @@ def causalPosetToSignedCausalSpace (C : CausalPoset) : SignedCausalSpace Nat whe
         have hAdd : Int.ofNat (properTime C x y) + Int.ofNat (properTime C y z) =
             Int.ofNat (properTime C x y + properTime C y z) := rfl
         rw [hAdd]
-        exact Int.ofNat_le.mpr hRev
+        exact int_ofNat_le_of_le hRev
 
 /-- **Busemann Steepness and Sandwich from `properTime_reverse_triangle` (`causalPoset_busemann_steep_from_properTime`, `0` axioms):**
 In `causalPosetToSignedCausalSpace C`, any strict causal step `C.prec x y` advances both
@@ -213,7 +213,7 @@ theorem causalPoset_busemann_steep_from_properTime (C : CausalPoset) (γ : Int �
       (causalPosetToSignedCausalSpace C).le (γ (- Int.ofNat r₁)) x →
       (causalPosetToSignedCausalSpace C).le x (γ (Int.ofNat r₂)) →
       bMinusApprox (causalPosetToSignedCausalSpace C) γ x r₁ ≤
-      bPlusApprox (causalPosetToSignedCausalSpace C) γ x r₂) :=
+      bPlusApprox (causalPosetToSignedCausalSpace C) γ x r₂) := by
   have hLe : (causalPosetToSignedCausalSpace C).le x y := Or.inr hxy
   have hSteep := busemann_steep_time_function (S := causalPosetToSignedCausalSpace C) (γ := γ) hLe
   exact ⟨hSteep.1, hSteep.2, fun _ _ hPast hFut =>

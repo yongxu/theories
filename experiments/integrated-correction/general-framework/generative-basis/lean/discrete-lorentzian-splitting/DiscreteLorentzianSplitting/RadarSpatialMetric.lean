@@ -32,22 +32,30 @@ namespace DiscreteLorentzianSplitting
 
 open Becoming.Kernel.Modal
 
-/-! ## 1. Shared `Int` Helpers and Computable Bounded Search `firstHitAux` -/
+/-! ## 1. Shared `0`-Axiom `Int` Helpers and Computable Bounded Search `firstHitAux` -/
 
 theorem int_sub_telescope (a b c : Int) : (b - a) + (c - b) = c - a := by
   rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg,
-      Int.add_comm b (-a), Int.add_assoc (-a) b (c + -b),
-      ← Int.add_assoc b c (-b), Int.add_comm b c, Int.add_assoc c b (-b),
-      Int.add_right_neg, Int.add_zero, Int.add_comm (-a) c]
+      int_add_comm b (-a), int_add_assoc (-a) b (c + -b),
+      ← int_add_assoc b c (-b), int_add_comm b c, int_add_assoc c b (-b),
+      int_add_neg_cancel, int_add_zero_eq, int_add_comm (-a) c]
 
 theorem int_sub_add_sub_pair (a b u v : Int) : (a - u) + (b - v) = (a + b) - (u + v) := by
-  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.neg_add]
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg, int_neg_add_eq]
   calc a + -u + (b + -v)
-      = a + (-u + (b + -v)) := Int.add_assoc a (-u) (b + -v)
-    _ = a + ((b + -v) + -u) := by rw [Int.add_comm (-u) (b + -v)]
-    _ = a + (b + (-v + -u)) := by rw [Int.add_assoc b (-v) (-u)]
-    _ = a + (b + (-u + -v)) := by rw [Int.add_comm (-v) (-u)]
-    _ = a + b + (-u + -v) := (Int.add_assoc a b (-u + -v)).symm
+      = a + (-u + (b + -v)) := int_add_assoc a (-u) (b + -v)
+    _ = a + ((b + -v) + -u) := by rw [int_add_comm (-u) (b + -v)]
+    _ = a + (b + (-v + -u)) := by rw [int_add_assoc b (-v) (-u)]
+    _ = a + (b + (-u + -v)) := by rw [int_add_comm (-v) (-u)]
+    _ = a + b + (-u + -v) := (int_add_assoc a b (-u + -v)).symm
+
+theorem int_sub_le_sub_left_zero {a b : Int} (c : Int) (h : a ≤ b) : c - b ≤ c - a := by
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+  exact int_add_le_add_both (int_le_refl c) (int_neg_le_neg_of_le h)
+
+theorem int_sub_le_sub_right_zero {a b : Int} (c : Int) (h : a ≤ b) : a - c ≤ b - c := by
+  rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+  exact int_add_le_add_both h (int_le_refl (-c))
 
 /-- Constructive `Bool` order check on `Int` without `propext` or `Classical`. -/
 def intBle (a b : Int) : Bool :=
@@ -61,13 +69,13 @@ theorem intBle_true_iff (a b : Int) : intBle a b = true ↔ a ≤ b := by
   | ofNat n =>
     refine ⟨fun _ => ?_, fun _ => rfl⟩
     have h0 : (0 : Int) ≤ b - a := h ▸ Int.natCast_nonneg n
-    have hAdd := Int.add_le_add_right h0 a
-    rw [Int.zero_add, Int.sub_add_cancel] at hAdd
+    have hAdd := int_add_le_add_both h0 (int_le_refl a)
+    rw [int_zero_add_eq, int_sub_add_cancel_eq] at hAdd
     exact hAdd
   | negSucc n =>
     refine ⟨fun hFalse => Bool.noConfusion hFalse, fun hLe => ?_⟩
-    have hSub := int_sub_le_sub_right a hLe
-    rw [Int.sub_self, h] at hSub
+    have hSub := int_sub_le_sub_right_zero a hLe
+    rw [int_sub_self_zero, h] at hSub
     cases hSub
 
 /-- Earliest `d` in `[k, k + fuel]` satisfying `p d = true`, defaulting to `k + fuel`. -/
@@ -199,8 +207,8 @@ theorem radarDist_triangle {X Slice : Type} (R : RadarCausalSlice X Slice) (p q 
         Int.ofNat (radarDist R q r) := by
       change (Int.ofNat (radarDist R p q) + Int.ofNat (radarDist R q r)) -
           Int.ofNat (radarDist R p q) = Int.ofNat (radarDist R q r)
-      rw [Int.add_comm (Int.ofNat (radarDist R p q)) (Int.ofNat (radarDist R q r)),
-          Int.add_sub_cancel]
+      rw [int_add_comm (Int.ofNat (radarDist R p q)) (Int.ofNat (radarDist R q r)),
+          int_add_sub_cancel_eq]
     rw [hEq]
     exact hqr0
   exact radarDist_le_of_le R (R.space.le_trans hpq hqrShift)
@@ -222,9 +230,13 @@ theorem radarDist_symm_of_time_reversal {X Slice : Type} {R : RadarCausalSlice X
       R.space.le (R.worldline b 0) (R.worldline a (Int.ofNat d)) := by
     intro a b d h
     have hRev := T.le_rev _ _ h
-    rw [T.worldline_rev, T.worldline_rev, Int.neg_zero] at hRev
+    rw [T.worldline_rev, T.worldline_rev] at hRev
+    have hNeg0 : -(0 : Int) = 0 := rfl
+    rw [hNeg0] at hRev
     have hShift := (R.shift_invariant b a (- Int.ofNat d) 0).mp hRev
-    rw [Int.zero_sub, Int.neg_neg] at hShift
+    have hSub0 : (0 : Int) - (- Int.ofNat d) = Int.ofNat d := by
+      rw [int_sub_neg_add_eq, int_zero_add_eq]
+    rw [hSub0] at hShift
     exact hShift
   have h1 : radarDist R p q ≤ radarDist R q p :=
     radarDist_le_of_le R (symm_le q p (radarDist R q p) (radarDist_hits R q p))
@@ -234,40 +246,71 @@ theorem radarDist_symm_of_time_reversal {X Slice : Type} {R : RadarCausalSlice X
 
 /-! ## 3. Concrete 2D Minkowski Lattice Isometric Splitting (`minkowskiGrid2D_splits_isometrically`) -/
 
+theorem int_natAbs_eq_parts : ∀ x : Int, Int.natAbs x = posPart x + negPart x
+  | Int.ofNat n => (Nat.add_zero n).symm
+  | Int.negSucc n => (Nat.zero_add (n + 1)).symm
+
+theorem int_natAbs_subNatNat_le (a b : Nat) : Int.natAbs (Int.subNatNat a b) ≤ a + b := by
+  cases Nat.lt_or_ge a b with
+  | inl hab =>
+    obtain ⟨k, hb, hS⟩ := subNatNat_of_lt hab
+    rw [hS]
+    change k + 1 ≤ a + b
+    rw [hb, ← Nat.add_assoc]
+    exact Nat.le_add_left (k + 1) (a + a)
+  | inr hba =>
+    rw [subNatNat_of_le hba]
+    change a - b ≤ a + b
+    exact Nat.le_trans (Nat.sub_le a b) (Nat.le_add_right a b)
+
+theorem int_natAbs_add_le_zero (x y : Int) :
+    Int.natAbs (x + y) ≤ Int.natAbs x + Int.natAbs y := by
+  rw [int_natAbs_eq_parts x, int_natAbs_eq_parts y]
+  have hEqXY : x + y = Int.subNatNat (posPart x + posPart y) (negPart x + negPart y) := by
+    calc x + y = Int.subNatNat (posPart x) (negPart x) + Int.subNatNat (posPart y) (negPart y) :=
+          (congrArg (· + y) (int_eq_subNatNat x)).trans
+            (congrArg (Int.subNatNat (posPart x) (negPart x) + ·) (int_eq_subNatNat y))
+      _ = Int.subNatNat (posPart x + posPart y) (negPart x + negPart y) :=
+          int_add_subNatNat (posPart x) (negPart x) (posPart y) (negPart y)
+  have hSum : Int.natAbs (x + y) ≤ (posPart x + posPart y) + (negPart x + negPart y) :=
+    hEqXY ▸ int_natAbs_subNatNat_le (posPart x + posPart y) (negPart x + negPart y)
+  rw [nat_add4_swap (posPart x) (posPart y) (negPart x) (negPart y)] at hSum
+  exact hSum
+
 theorem int_natAbs_sub_triangle (x y z : Int) :
     Int.natAbs (z - x) ≤ Int.natAbs (y - x) + Int.natAbs (z - y) := by
   rw [← int_sub_telescope x y z]
-  exact Int.natAbs_add_le (y - x) (z - y)
+  exact int_natAbs_add_le_zero (y - x) (z - y)
 
 /-- Concrete `2D` discrete Minkowski space on `Int × Int` (`(t, x)`). -/
 def minkowskiSpace : SignedCausalSpace (Int × Int) where
   le p q := Int.ofNat (Int.natAbs (q.2 - p.2)) ≤ q.1 - p.1
   tau p q := (q.1 - p.1) - Int.ofNat (Int.natAbs (q.2 - p.2))
   le_refl p := by
-    rw [Int.sub_self, Int.sub_self, Int.natAbs_zero]
-    exact Int.le_refl 0
+    rw [int_sub_self_zero, int_sub_self_zero, Int.natAbs_zero]
+    exact int_le_refl 0
   le_trans := by
     intro p q r hpq hqr
     have hTri : Int.ofNat (Int.natAbs (r.2 - p.2)) ≤
         Int.ofNat (Int.natAbs (q.2 - p.2)) + Int.ofNat (Int.natAbs (r.2 - q.2)) :=
-      Int.ofNat_le.mpr (int_natAbs_sub_triangle p.2 q.2 r.2)
-    have hAdd := Int.add_le_add hpq hqr
+      int_ofNat_le_of_le (int_natAbs_sub_triangle p.2 q.2 r.2)
+    have hAdd := int_add_le_add_both hpq hqr
     rw [int_sub_telescope p.1 q.1 r.1] at hAdd
-    exact Int.le_trans hTri hAdd
+    exact int_le_trans hTri hAdd
   tau_nonneg := by
     intro p q hpq
-    have hSub := int_sub_le_sub_right (Int.ofNat (Int.natAbs (q.2 - p.2))) hpq
-    rw [Int.sub_self] at hSub
+    have hSub := int_sub_le_sub_right_zero (Int.ofNat (Int.natAbs (q.2 - p.2))) hpq
+    rw [int_sub_self_zero] at hSub
     exact hSub
   tau_self p := by
-    rw [Int.sub_self, Int.sub_self, Int.natAbs_zero]
+    rw [int_sub_self_zero, int_sub_self_zero, Int.natAbs_zero]
     rfl
   reverse_triangle := by
     intro p q r _ _
     have hTri : Int.ofNat (Int.natAbs (r.2 - p.2)) ≤
         Int.ofNat (Int.natAbs (q.2 - p.2)) + Int.ofNat (Int.natAbs (r.2 - q.2)) :=
-      Int.ofNat_le.mpr (int_natAbs_sub_triangle p.2 q.2 r.2)
-    have hSub := int_sub_le_sub_left (r.1 - p.1) hTri
+      int_ofNat_le_of_le (int_natAbs_sub_triangle p.2 q.2 r.2)
+    have hSub := int_sub_le_sub_left_zero (r.1 - p.1) hTri
     rw [int_sub_add_sub_pair, int_sub_telescope p.1 q.1 r.1]
     exact hSub
 
@@ -284,24 +327,24 @@ def minkowskiSlice : RadarCausalSlice (Int × Int) Int where
   shift_invariant p q s t := by
     change (Int.ofNat (Int.natAbs (q - p)) ≤ t - s) ↔
       (Int.ofNat (Int.natAbs (q - p)) ≤ (t - s) - 0)
-    rw [Int.sub_zero]
+    rw [int_sub_zero_eq]
   bound p q := Int.natAbs (q - p)
   bound_hits p q := by
     change Int.ofNat (Int.natAbs (q - p)) ≤ Int.ofNat (Int.natAbs (q - p)) - 0
-    rw [Int.sub_zero]
-    exact Int.le_refl _
+    rw [int_sub_zero_eq]
+    exact int_le_refl _
 
 theorem minkowski_radarDist_eq (x y : Int) :
     radarDist minkowskiSlice x y = Int.natAbs (y - x) := by
   have hLe : radarDist minkowskiSlice x y ≤ Int.natAbs (y - x) := by
     apply radarDist_le_of_le
     change Int.ofNat (Int.natAbs (y - x)) ≤ Int.ofNat (Int.natAbs (y - x)) - 0
-    rw [Int.sub_zero]
-    exact Int.le_refl _
+    rw [int_sub_zero_eq]
+    exact int_le_refl _
   have hHit := radarDist_hits minkowskiSlice x y
   change Int.ofNat (Int.natAbs (y - x)) ≤ Int.ofNat (radarDist minkowskiSlice x y) - 0 at hHit
-  rw [Int.sub_zero] at hHit
-  exact Nat.le_antisymm hLe (Int.ofNat_le.mp hHit)
+  rw [int_sub_zero_eq] at hHit
+  exact Nat.le_antisymm hLe (int_le_of_ofNat_le hHit)
 
 /-- Explicit time-reversal involution `(t, x) ↦ (-t, x)` on `minkowskiSlice`. -/
 def minkowskiTimeReversal : TimeReversalInvolution minkowskiSlice where
@@ -311,10 +354,10 @@ def minkowskiTimeReversal : TimeReversalInvolution minkowskiSlice where
     change Int.ofNat (Int.natAbs (p.2 - q.2)) ≤ -p.1 - -q.1
     have hAbs : Int.natAbs (p.2 - q.2) = Int.natAbs (q.2 - p.2) := by
       have hNeg : p.2 - q.2 = -(q.2 - p.2) := by
-        rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.neg_add, Int.neg_neg, Int.add_comm]
+        rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, int_neg_add_eq, Int.neg_neg, int_add_comm]
       rw [hNeg, Int.natAbs_neg]
     have hTime : -p.1 - -q.1 = q.1 - p.1 := by
-      rw [Int.sub_neg, Int.add_comm, ← Int.sub_eq_add_neg]
+      rw [Int.sub_eq_add_neg, Int.neg_neg, int_add_comm, ← Int.sub_eq_add_neg]
     rw [hAbs, hTime]
     exact hpq
   worldline_rev _ _ := rfl
@@ -344,14 +387,14 @@ theorem minkowskiGrid2D_splits_isometrically :
     constructor
     · intro s t hst
       change Int.ofNat (Int.natAbs (σ - σ)) ≤ t - s
-      rw [Int.sub_self, Int.natAbs_zero]
-      have hSub := int_sub_le_sub_right s hst
-      rw [Int.sub_self] at hSub
+      rw [int_sub_self_zero, Int.natAbs_zero]
+      have hSub := int_sub_le_sub_right_zero s hst
+      rw [int_sub_self_zero] at hSub
       exact hSub
     · intro s t _
       change (t - s) - Int.ofNat (Int.natAbs (σ - σ)) = t - s
-      rw [Int.sub_self, Int.natAbs_zero]
-      exact Int.sub_zero (t - s)
+      rw [int_sub_self_zero, Int.natAbs_zero]
+      exact int_sub_zero_eq (t - s)
   · intro s t p q
     rw [minkowski_radarDist_eq]
     exact Iff.rfl
@@ -378,29 +421,37 @@ def boolSep : Bool → Bool → Int
   | false, true => 1
   | true, false => 1
 
+theorem boolSep_triangle (a b c : Bool) : boolSep a c ≤ boolSep a b + boolSep b c := by
+  cases a <;> cases b <;> cases c <;> exact Int.NonNeg.mk _
+
+theorem boolSep_nonneg (a b : Bool) : (0 : Int) ≤ boolSep a b := by
+  cases a <;> cases b <;> exact Int.NonNeg.mk _
+
 /-- Flat parallel two-line `SignedCausalSpace` where off-line events have zero Busemann gap. -/
 def flatParallelSpace : SignedCausalSpace TwoLineCarrier where
   le p q := boolSep p.2 q.2 ≤ q.1 - p.1
   tau p q := q.1 - p.1
   le_refl p := by
-    cases p.2 <;> change (0 : Int) ≤ p.1 - p.1 <;> rw [Int.sub_self] <;> exact Int.le_refl 0
+    cases p.2 with
+    | false =>
+      change (0 : Int) ≤ p.1 - p.1
+      rw [int_sub_self_zero]
+      exact int_le_refl 0
+    | true =>
+      change (0 : Int) ≤ p.1 - p.1
+      rw [int_sub_self_zero]
+      exact int_le_refl 0
   le_trans := by
     intro p q r hpq hqr
-    have hSep : boolSep p.2 r.2 ≤ boolSep p.2 q.2 + boolSep q.2 r.2 := by
-      cases p.2 <;> cases q.2 <;> cases r.2 <;> decide
-    have hAdd := Int.add_le_add hpq hqr
+    have hAdd := int_add_le_add_both hpq hqr
     rw [int_sub_telescope p.1 q.1 r.1] at hAdd
-    exact Int.le_trans hSep hAdd
-  tau_nonneg := by
-    intro p q hpq
-    have hSep : (0 : Int) ≤ boolSep p.2 q.2 := by
-      cases p.2 <;> cases q.2 <;> decide
-    exact Int.le_trans hSep hpq
-  tau_self p := Int.sub_self p.1
+    exact int_le_trans (boolSep_triangle p.2 q.2 r.2) hAdd
+  tau_nonneg := fun hpq => int_le_trans (boolSep_nonneg _ _) hpq
+  tau_self p := int_sub_self_zero p.1
   reverse_triangle := by
     intro p q r _ _
     rw [int_sub_telescope p.1 q.1 r.1]
-    exact Int.le_refl _
+    exact int_le_refl _
 
 /-- Curved-cone two-line `SignedCausalSpace`: identical causal order `le` and identical on-line
 proper time to `flatParallelSpace`, but pinched off-line proper time `(q.1 - p.1) - 1`. -/
@@ -411,22 +462,20 @@ def curvedConeSpace : SignedCausalSpace TwoLineCarrier where
   le_trans := flatParallelSpace.le_trans
   tau_nonneg := by
     intro p q hpq
-    have hSub := int_sub_le_sub_right (boolSep p.2 q.2) hpq
-    rw [Int.sub_self] at hSub
+    have hSub := int_sub_le_sub_right_zero (boolSep p.2 q.2) hpq
+    rw [int_sub_self_zero] at hSub
     exact hSub
   tau_self p := by
     cases hb : p.2 with
     | false =>
       change (p.1 - p.1) - boolSep false false = 0
-      rw [Int.sub_self]; rfl
+      rw [int_sub_self_zero]; rfl
     | true =>
       change (p.1 - p.1) - boolSep true true = 0
-      rw [Int.sub_self]; rfl
+      rw [int_sub_self_zero]; rfl
   reverse_triangle := by
     intro p q r _ _
-    have hSep : boolSep p.2 r.2 ≤ boolSep p.2 q.2 + boolSep q.2 r.2 := by
-      cases p.2 <;> cases q.2 <;> cases r.2 <;> decide
-    have hSub := int_sub_le_sub_left (r.1 - p.1) hSep
+    have hSub := int_sub_le_sub_left_zero (r.1 - p.1) (boolSep_triangle p.2 q.2 r.2)
     rw [int_sub_add_sub_pair, int_sub_telescope p.1 q.1 r.1]
     exact hSub
 
@@ -449,8 +498,8 @@ theorem twoLineBase_complete_flat : IsCompleteTimelikeLine flatParallelSpace two
   constructor
   · intro s t hst
     change (0 : Int) ≤ t - s
-    have hSub := int_sub_le_sub_right s hst
-    rw [Int.sub_self] at hSub
+    have hSub := int_sub_le_sub_right_zero s hst
+    rw [int_sub_self_zero] at hSub
     exact hSub
   · intro _ _ _; rfl
 
@@ -460,12 +509,16 @@ theorem twoLineBase_complete_curved : IsCompleteTimelikeLine curvedConeSpace two
     exact twoLineBase_complete_flat.causal hst
   · intro s t _
     change (t - s) - 0 = t - s
-    exact Int.sub_zero (t - s)
+    exact int_sub_zero_eq (t - s)
 
 theorem flat_vs_curved_busemann_gaps :
     busemannGap flatParallelSpace twoLineBase twoLineOff 1 1 = 0 ∧
     busemannGap curvedConeSpace twoLineBase twoLineOff 1 1 = 2 := by
   refine ⟨rfl, rfl⟩
+
+theorem zero_lt_two_int : (0 : Int) < 2 := Int.NonNeg.mk 1
+
+theorem two_ne_zero_int : (2 : Int) ≠ 0 := fun h => Int.ofNat.inj h |> Nat.noConfusion
 
 /-- **Sharp Curved-Cone Gap & Line-Only Blindness Countermodel (`curved_cone_gap_strictly_positive`, `0` axioms):**
 1. `flatParallelSpace` and `curvedConeSpace` agree identically on all causal orders and on-line
@@ -487,12 +540,12 @@ theorem curved_cone_gap_strictly_positive
   have hAgree : LineOnlyAgree flatParallelSpace curvedConeSpace := by
     refine ⟨fun _ _ => Iff.rfl, fun s t => ?_⟩
     change t - s = (t - s) - 0
-    rw [Int.sub_zero]
+    exact (int_sub_zero_eq (t - s)).symm
   have hYes : ZeroOffLineBusemannGap flatParallelSpace := rfl
   have hNo : ¬ ZeroOffLineBusemannGap curvedConeSpace := by
     intro h
     change (2 : Int) = 0 at h
-    exact absurd h (by decide)
+    exact two_ne_zero_int h
   have hRef := agree_refutes_closed_cert hAgree hYes hNo cert hClosed
   have hExactGap : ∃ c : SignedCausalSpace TwoLineCarrier → Prop,
       Closed LineAndGapAgree c ∧ ∀ S, c S ↔ ZeroOffLineBusemannGap S :=
@@ -503,6 +556,6 @@ theorem curved_cone_gap_strictly_positive
     (AgreeCoarse := LineOnlyAgree) (AgreeWide := LineAndGapAgree)
     (PropU := ZeroOffLineBusemannGap)
     (fun _ _ h => h.1) hAgree hYes hNo hExactGap
-  exact ⟨by decide, ⟨hRef.1, hRef.2.2⟩, ⟨hWide.2.1, hWide.2.2.1⟩⟩
+  exact ⟨zero_lt_two_int, ⟨hRef.1, hRef.2.2⟩, ⟨hWide.2.1, hWide.2.2.1⟩⟩
 
 end DiscreteLorentzianSplitting
