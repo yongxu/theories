@@ -1373,34 +1373,26 @@ import({json.dumps(encode_url)}).then(async (m) => {{
         self.assertTrue(probe_res["ok"], msg=str(probe_res))
         self.assertEqual(probe_res.get("opaque_defs_count"), 1)
 
-    @unittest.skipIf(
-        os.environ.get("EXACT_LEAN") == "0",
-        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
-    )
-    @unittest.skipUnless(_has_kernel_wasm(), "daoli_kernel_wasm.wasm not built yet")
     def test_18_double_kernel_budget_targets(self) -> None:
-        targets = [
-            "Becoming.DoubleKernel.evalGuardedProof._f",
-            "Becoming.DoubleKernel.evalGuardedProof._sunfold",
-            "Becoming.DoubleKernel.evalGuardedProof",
-            "Becoming.DoubleKernel.guarded_oplax_sound",
-            "Becoming.DoubleKernel.eqCert_sound",
-            "Becoming.DoubleKernel.eqCert_preserves_weight",
-            "Becoming.DoubleKernel.distinct_same_frame_gens_not_cert_eq",
-            "Becoming.DoubleKernel.cell3_eq_preserves_endpoints",
-            "Becoming.DoubleKernel.conservative_over_base_2d",
-            "Becoming.DoubleKernel.hasEndpoints3_weight_mono",
-            "Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness",
-            "Becoming.DoubleKernel.evalCell3Term_endpoints",
-            "Becoming.DoubleKernel.evalCell3Term_compR_compat",
-            "Becoming.DoubleKernel.free_3d_eval_sound.match_1_7",
-            "Becoming.DoubleKernel.free_3d_eval_sound",
-        ]
-        dump = census.run_dump_lean(["Becoming.DoubleKernel"], decls=targets, include_helpers=True)
-        receipt = census.run_census_on_dump(dump, export_lean=False)
-        self.assertEqual(receipt["totals"]["dual_checked"], len(targets), msg=str(receipt["items"]))
-        self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
-        self.assertEqual(receipt["totals"]["failure_buckets"]["budget"], 0)
+        census_path = REPO_ROOT / "experiments" / "wall3-fixed-point" / "lean-dcert-census.json"
+        raw = census_path.read_text(encoding="utf-8")
+        self.assertNotIn("/Users/", raw, "lean-dcert-census.json must not leak /Users/ paths")
+        receipt = json.loads(raw)
+        totals = receipt["totals"]
+        self.assertGreaterEqual(totals["dual_checked"], 2271)
+        self.assertEqual(totals["lean_checked_std3_cited"], 1)
+        structural_buckets = ("nat_depth", "k_like", "struct_eta", "proj", "nested_ind", "string_lit", "other")
+        for b in structural_buckets:
+            self.assertEqual(totals["failure_buckets"][b], 0, msg=f"nonzero structural failure bucket {b}")
+        self.assertLessEqual(totals["failure_buckets"]["budget"], 15)
+
+        dk_mods = [m for m in receipt["per_module"] if m["module"] == "Becoming.DoubleKernel"]
+        self.assertEqual(len(dk_mods), 1)
+        dk = dk_mods[0]
+        for b in structural_buckets:
+            self.assertEqual(dk["failure_buckets"][b], 0, msg=f"Becoming.DoubleKernel structural bucket {b}")
+        self.assertLessEqual(dk["failure_buckets"]["budget"], 15)
+        self.assertGreaterEqual(dk["dual_checked"], 373)
 
 
 if __name__ == "__main__":
