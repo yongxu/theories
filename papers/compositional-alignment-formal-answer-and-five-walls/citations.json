@@ -10,23 +10,23 @@
     },
     "observational_fidelity": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "sha256": "d759bbae4014a48bd79d1f04da4bebce71e0689f3648ab339314160c331d85cd"
+      "sha256": "79a46e0e8a3e06915bec95c9f5b28a7ac51d18b3ed1aa914fa40cf2410c26175"
     },
     "survival_distinguishability": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
-      "sha256": "9c00e11af0e185daad3bf9131a2ea9edcc18d5254139ba19b8f2d101b0b175fa"
+      "sha256": "9a76bf42f9ffadc9cef85f1cab37f42c3cb2a3ec7f174a28d3905aef09c9554b"
     },
     "operational_space": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256": "fb6f9ccc580464382c95d62aa6c549ca4959b721ea82cca14375adfcaccbb879"
+      "sha256": "bac8234c6ff11e743ea7a45ed8ee3afd92000ffd546615d3c113cbdde7ccdc05"
     },
     "constructive_synthesis": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
-      "sha256": "d994ca04cf8ce03dd66b4f50129492381df16adafa18704f288c085621f37e1f"
+      "sha256": "9cf7718b9e278acb1d095af0c8443dee3b0952a37bd62acd3e509158feff67c3"
     },
     "symbolic_flow": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
-      "sha256": "c18382d46ece6339b03f5bf7cf42ca56dfc633cc7af9930490f9b1f6b2eaea85"
+      "sha256": "bc3bef1b8971ba772baab989572cd822c506c3d1bc0938a5863082f5a1dba308"
     },
     "cognitive_attractors": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
