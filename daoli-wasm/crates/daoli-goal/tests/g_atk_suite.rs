@@ -293,7 +293,10 @@ fn positive_regression_and_struct_class_syntax() {
         "序; 构 Pair : Type := (fst : DBool) (snd : DNat); 律 pair_fst : DEq DBool (Pair.fst (Pair.mk btrue 0)) btrue := 证 { 自反 };",
         "序; 类 Carrier : Type 1 := (carrier : Type); 律 cls_ok : DEq (Type 0) (Carrier.carrier (Carrier.mk DBool)) DBool := 证 { 自反 };",
     ] {
-        let bytes = encode_goal_bundle(src).unwrap();
+        let bytes = encode_goal_bundle(src).unwrap_or_else(|e| {
+        let lines: Vec<_> = src.lines().collect();
+        panic!("err: {:?}, lines={}", e, lines.len());
+    });
         let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
         assert!(bundle.root_id >= 40);
     }
@@ -584,4 +587,70 @@ fn wen6_m1_daoli_goal_parity_and_g_atk() {
     // 3. Domain binder leakage out of scoped `域 ... 曰 { ... }` rejected by `daoli-goal`!
     let leak_err = encode_goal_bundle("序。\n域 γ 为 型 曰 { 律 内 曰 凡 (x : γ), x = x 证 自反。 }\n律 外 曰 凡 (x : γ), x = x 证 自反。").unwrap_err();
     assert_eq!(leak_err.code, "E-ELAB-UNKNOWN-IDENT");
+}
+
+#[test]
+fn wen6_w2_domain_poly_and_anon_ctor_in_goal() {
+    let src = r#"
+序。
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+律 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm.{u} {A:Type u} {x y:A} (q:x=y):y=x 证 确 (eq_subst (函 z=>z=x) q (自同 x))。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:凡 w:α,P w→G):G 证 确 (Exists.rec.{u} _ P (函 _=>G) k e)。
+律 iff_refl (P:命):P↔P 证 确 ⟨(函 h=>h),(函 h=>h)⟩。
+域.{u} {S:Type u} (R:S→S→命) 曰 {
+  定 Box (P:S→命) (x:S):命 曰 凡 y:S,R x y→P y。
+  定 Closed (P:S→命):命 曰 凡 x:S,P x→Box R P x。
+  律 box_mono (P Q:S→命) (s:凡 x:S,P x→Q x) (x:S) (b:Box R P x):Box R Q x 证 确 (函 y r=>s y (b y r))。
+  律 box_antitone_rel (R':S→S→命) (f:凡 x y:S,R' x y→R x y) (P:S→命) (x:S) (b:Box R P x):Box R' P x 证 确 (函 y r=>b y (f x y r))。
+  律 closed_iff_respects (P:S→命):Closed R P↔(凡 x y:S,R x y→P x→P y) 证 确 ⟨(函 h x y r a=>h x a y r),(函 h x a y r=>h x y r a)⟩。
+  律 closed_antitone_rel (R':S→S→命) (f:凡 x y:S,R' x y→R x y) (P:S→命) (c:Closed R P):Closed R' P 证 确 (函 x a y r=>c x a y (f x y r))。
+  律 Closed.not_entails (P T:S→命) (c:Closed R P) (e:凡 u:S,P u→T u) (u u0:S) (r:R u u0) (n:~T u0):~P u 证 确 (函 a=>n (e u0 (c u a u0 r)))。
+  律 factorizing_cert_iff_closed (P:S→命):Exists (函 (c:S→命)=>Closed R c∧(凡 u:S,c u↔P u))↔Closed R P 证
+    确 ⟨(函 e=>ex_elim e (函 c h x a y r=>(fstP (sndP h y)) ((fstP h) x ((sndP (sndP h x)) a) y r))),(函 c=>⟨P,c,(函 u=>iff_refl (P u))⟩)⟩。
+  定 MonotoneOp (F:(S→命)→S→命):命 曰 凡 P Q:S→命,(凡 x:S,P x→Q x)→凡 x:S,F P x→F Q x。
+  定 PostFixed (F:(S→命)→S→命) (K:S→命):命 曰 凡 x:S,K x→F K x。
+  定 Gfp (F:(S→命)→S→命) (x:S):命 曰 Exists (函 (K:S→命)=>PostFixed F K∧K x)。
+  律 gfp_greatest (F:(S→命)→S→命) (K:S→命) (p:PostFixed F K):凡 x:S,K x→Gfp F x 证 入 x a、确 ⟨K,p,a⟩。
+  律 gfp_postfixed (F:(S→命)→S→命) (m:MonotoneOp F):PostFixed F (Gfp F) 证 入 x g、确 (ex_elim g (函 K h=>m K (Gfp F) (gfp_greatest F K (fstP h)) x ((fstP h) x (sndP h))))。
+  定 guardBoxOp (g:S→命) (K:S→命) (x:S):命 曰 g x∧Box R K x。
+  律 guardBoxOp_mono (g:S→命):MonotoneOp (guardBoxOp R g) 证 入 P Q s x b、确 ⟨fstP b,box_mono R P Q s x (sndP b)⟩。
+  定 Diamond (P:S→命) (x:S):命 曰 Exists (函 (y:S)=>R x y∧P y)。
+  律 diamond_mono (P Q:S→命) (s:凡 x:S,P x→Q x) (x:S) (d:Diamond R P x):Diamond R Q x 证 确 (ex_elim d (函 y h=>⟨y,fstP h,s y (sndP h)⟩))。
+}
+律 ParamIndep.pair_witness.{u,v} {D:Type u} {V:Type v} (l:D→V→命) (d:D) (v:V) (h:l d v):Exists (函 (p:Prod D V)=>l (Prod.fst p) (Prod.snd p)) 证
+  确 ⟨⟨d,v⟩,h⟩。
+"#;
+    let bytes = encode_goal_bundle(src).unwrap();
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= 40);
+
+    let nested_src = r#"
+序。
+域.{u} {S:Type u} (R:S→S→命) 曰 {
+  定 Box (P:S→命) (x:S):命 曰 凡 y:S,R x y→P y。
+  定 Closed (P:S→命):命 曰 凡 x:S,P x→Box R P x。
+  域 {P Q:S→命} (F:(S→命)→S→命) (K:S→命) 曰 {
+    律 box_mono (s:凡 x:S,P x→Q x) (x:S) (b:Box R P x):Box R Q x 证 确 (函 y r=>s y (b y r))。
+    域 (R':S→S→命) 曰 {
+      律 box_antitone_rel (f:凡 x y:S,R' x y→R x y) (x:S) (b:Box R P x):Box R' P x 证 确 (函 y r=>b y (f x y r))。
+      律 closed_antitone_rel (f:凡 x y:S,R' x y→R x y) (c:Closed R P):Closed R' P 证 确 (函 x a y r=>c x a y (f x y r))。
+    }
+    律 closed_iff_respects:Closed R P↔(凡 x y:S,R x y→P x→P y) 证 确 ⟨函 h x y r a=>h x a y r,函 h x a y r=>h x y r a⟩。
+  }
+}
+"#;
+    let nested_bytes = encode_goal_bundle(nested_src).unwrap();
+    let (nested_bundle, _) = decode_dcert(&nested_bytes, &mut KernelBudget::default()).unwrap();
+    assert!(nested_bundle.root_id >= 40);
+
+    // Domain universe parameter `u` must not leak out of scoped `域.{u} ... 曰 { ... }`
+    let leak_u = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 (函 x=>自同)。",
+    )
+    .unwrap_err();
+    assert_eq!(leak_u.code, "E-ELAB-UNKNOWN-IDENT");
 }

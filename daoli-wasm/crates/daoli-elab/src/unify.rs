@@ -106,6 +106,18 @@ impl ElabState {
         }
     }
 
+    fn level_mentions_meta(l: &Level, target_param: u32) -> bool {
+        match l {
+            Level::Zero => false,
+            Level::Succ(inner) => Self::level_mentions_meta(inner, target_param),
+            Level::Max(a, b) | Level::IMax(a, b) => {
+                Self::level_mentions_meta(a, target_param)
+                    || Self::level_mentions_meta(b, target_param)
+            }
+            Level::Param(p) => *p == target_param,
+        }
+    }
+
     pub fn unify_levels(&mut self, l1: &Level, l2: &Level) -> Result<(), ElabError> {
         let zl1 = self.zonk_level(l1, false);
         let zl2 = self.zonk_level(l2, false);
@@ -113,6 +125,12 @@ impl ElabState {
             (Level::Param(p), other) if *p >= LEVEL_META_BASE => {
                 let idx = (*p - LEVEL_META_BASE) as usize;
                 if *other != Level::Param(*p) {
+                    if Self::level_mentions_meta(other, *p) {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "universe level occurs check failed: {:?} vs {:?}",
+                            zl1, zl2
+                        )));
+                    }
                     self.level_metas[idx] = Some(other.clone());
                 }
                 Ok(())
@@ -120,10 +138,17 @@ impl ElabState {
             (other, Level::Param(p)) if *p >= LEVEL_META_BASE => {
                 let idx = (*p - LEVEL_META_BASE) as usize;
                 if *other != Level::Param(*p) {
+                    if Self::level_mentions_meta(other, *p) {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "universe level occurs check failed: {:?} vs {:?}",
+                            zl1, zl2
+                        )));
+                    }
                     self.level_metas[idx] = Some(other.clone());
                 }
                 Ok(())
             }
+            (Level::Succ(a), Level::Succ(b)) => self.unify_levels(a, b),
             _ => {
                 if level_eq(&zl1, &zl2, &mut self.budget)? {
                     Ok(())

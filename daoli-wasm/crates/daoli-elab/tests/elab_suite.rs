@@ -1165,3 +1165,43 @@ fn wen6_m1_multi_binder_scoped_domain_and_macros() {
     kernel_replay(&p_mac);
     assert!(p_mac.lean4.as_ref().unwrap().contains("#print axioms "));
 }
+
+#[test]
+fn wen6_w2_domain_poly_implicit_and_anon_ctor() {
+    // 1. Universe-polymorphic `域.{u, v}` hoisting + `{...}` implicit inference + `⟨a, b⟩` sugar
+    let src = r#"
+序。
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+定 mid_imp (A:Type) {x:A} (h:x = x):A 曰 x。
+律 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm.{u} {A:Type u} {x y:A} (q:x=y):y=x 证 确 (eq_subst (函 z=>z=x) q (自同 x))。
+域.{u,v} {S:Type u} (T:Type v) 曰 {
+  定 IdS (x:S):S 曰 x。
+  律 pair_ex (x:S) (y:T) (P:S→T→命) (h:P x y):Exists (函 (p:Prod S T)=>P (Prod.fst p) (Prod.snd p)) 证
+    确 ⟨⟨x, y⟩, h⟩。
+}
+律 mid_imp_ok (y:数):y = y 证 确 (自同 (mid_imp 数 (自同 y)))。
+律 stmt_check (a b:数) (P Q:命) (hp:P) (hq:Q):Prod.fst (⟨a, b⟩ : Prod 数 数) = a ∧ (P ∧ Q) 证
+  确 ⟨自同 a, ⟨hp, hq⟩⟩。
+"#;
+    let p = compile_and_verify(src, None, true).expect("W2 features + daoli-goal parity");
+    assert_eq!(p.goal_origin, "daoli-goal");
+    kernel_replay(&p);
+
+    // 2. Negative: universe parameter `u` must not leak past `域.{u} ... 曰 { ... }`
+    let leaked_u = compile_and_verify(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 (函 x=>自同)。",
+        None,
+        false,
+    );
+    assert!(leaked_u.is_err());
+
+    // 3. Negative: `⟨a⟩` arity mismatch for DAnd must fail cleanly
+    let bad_arity = compile_and_verify(
+        "序。\n律 bad (P Q:命) (hp:P):P∧Q 证 确 ⟨hp⟩。",
+        None,
+        false,
+    );
+    assert!(bad_arity.is_err());
+}

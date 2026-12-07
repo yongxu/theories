@@ -744,6 +744,7 @@ impl Parser {
         }
         match self.toks.get(idx + 1).map(|t| &t.kind) {
             Some(k) if Self::is_ident_not_kw_op(k) => true,
+            Some(TokKind::Sym(Sym::DotLBrace)) => true,
             Some(TokKind::Sym(Sym::LParen)) => self.looks_like_binder_at(idx + 1, false),
             Some(TokKind::Sym(Sym::LBrace)) => self.looks_like_binder_at(idx + 1, true),
             _ => false,
@@ -1027,6 +1028,10 @@ impl Parser {
     }
 
     fn parse_domain(&mut self) -> Result<SDecl, ElabError> {
+        let (level_params, eff_params) = self.parse_decl_params()?;
+        if !eff_params.is_empty() {
+            return self.err("domain '域' does not support effect parameters @{...}");
+        }
         let mut binders = self.parse_binders()?;
         if binders.is_empty() {
             loop {
@@ -1105,7 +1110,11 @@ impl Parser {
         } else {
             None
         };
-        Ok(SDecl::Domain { binders, body })
+        Ok(SDecl::Domain {
+            level_params,
+            binders,
+            body,
+        })
     }
 
     fn parse_field_names(&mut self) -> Result<Vec<String>, ElabError> {
@@ -1901,7 +1910,7 @@ impl Parser {
             TokKind::Quoted(_)
             | TokKind::Num(_)
             | TokKind::Kw(Kw::Prop | Kw::Type | Kw::Sort | Kw::Hole | Kw::Contradict | Kw::Forward)
-            | TokKind::Sym(Sym::LParen | Sym::At | Sym::Underscore | Sym::Question) => true,
+            | TokKind::Sym(Sym::LParen | Sym::LAngle | Sym::At | Sym::Underscore | Sym::Question) => true,
             _ => false,
         }
     }
@@ -1969,6 +1978,19 @@ impl Parser {
             }
             self.expect_sym(Sym::RParen)?;
             return Ok(e);
+        }
+        if self.eat_sym(Sym::LAngle) {
+            let mut items = Vec::new();
+            if !self.eat_sym(Sym::RAngle) {
+                loop {
+                    items.push(self.parse_expr()?);
+                    if !self.eat_sym(Sym::Comma) && !self.eat_sym(Sym::Dunhao) {
+                        break;
+                    }
+                }
+                self.expect_sym(Sym::RAngle)?;
+            }
+            return Ok(SExpr::AnonCtor(items));
         }
         if let TokKind::Num(n) = self.peek().clone() {
             self.bump();
