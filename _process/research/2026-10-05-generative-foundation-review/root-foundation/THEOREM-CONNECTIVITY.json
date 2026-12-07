@@ -1,10 +1,10 @@
 {
- "commit": "76129c6c205a69b3624eb1a868a0b378ec21bfad",
+ "commit": "568263b31c56f9cdb1634642aeb45a7cea45615b",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261206T202656.000129Z",
+ "core_receipt_at_commit": "20261207T001119.675887Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 613,
- "constants": 90689,
+ "constants": 90688,
  "spine_theorems": 27943,
  "base": {
   "Process family": [
@@ -3379,11 +3379,11 @@
  ],
  "shared_laws": {
   "central_declarations": 126,
-  "resting_on_no_shared_law": 22,
+  "resting_on_no_shared_law": 23,
   "by_law": {
-   "closure": 49,
+   "closure": 48,
    "balance": 58,
-   "return": 13,
+   "return": 14,
    "lumping": 5,
    "order": 8
   },
@@ -3451,9 +3451,7 @@
      },
      {
       "declaration": "Becoming.Tolerance.answers_restores_iff",
-      "laws": [
-       "closure"
-      ]
+      "laws": []
      },
      {
       "declaration": "Becoming.Viability.kernel_and_iff",
@@ -3642,7 +3640,8 @@
       "declaration": "Becoming.World.comes_to_rest_unrefuted",
       "laws": [
        "balance",
-       "closure"
+       "closure",
+       "return"
       ]
      },
      {
