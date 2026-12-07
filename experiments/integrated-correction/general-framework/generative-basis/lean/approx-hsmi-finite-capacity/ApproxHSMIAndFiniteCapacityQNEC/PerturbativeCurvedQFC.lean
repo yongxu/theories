@@ -118,7 +118,7 @@ def toApproxHSMIData (c : PerturbativeNullCut) : ApproxHSMIData where
       (c.K_exp'' - 2 * Real.pi * c.A * c.T_kk)
     have hKin : |((c.θ ^ 2 / 2 - c.σSq) * c.A) / (4 * c.G)| =
         (|c.θ ^ 2 / 2 - c.σSq| * c.A) / (4 * c.G) := by
-      have hDenPos : (0 : ℝ) < 4 * c.G := by positivity
+      have hDenPos : (0 : ℝ) < 4 * c.G := mul_pos (by norm_num) c.hG
       rw [abs_div, abs_of_pos hDenPos, abs_mul, abs_of_pos c.hA]
     unfold cutErrorBudget curvedErrorBudget
     linarith [c.hModDefect]
@@ -143,7 +143,7 @@ theorem sub_expansion_shear_assists_focusing (c : PerturbativeNullCut)
   have hKin : ((c.θ ^ 2 / 2 - c.σSq) * c.A) / (4 * c.G) ≤ 0 := by
     have hDiff : c.θ ^ 2 / 2 - c.σSq ≤ 0 := sub_nonpos.mpr hShearDom
     have hNum : (c.θ ^ 2 / 2 - c.σSq) * c.A ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hDiff c.hA.le
-    have hDen : (0 : ℝ) < 4 * c.G := by positivity
+    have hDen : (0 : ℝ) < 4 * c.G := mul_pos (by norm_num) c.hG
     exact div_nonpos_of_nonpos_of_nonneg hNum hDen.le
   have hModLe := (abs_le.mp c.hModDefect).2
   have hSum := cutSGenDD_add_cutSRelDD c

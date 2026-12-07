@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CFP15 (ApproxHSMIAndFiniteCapacityQNEC): Phase-1 static/anti-drift/tamper checker (`--static-only`)
+"""CFP16 (ApproxHSMIAndFiniteCapacityQNEC): Phase-1 static/anti-drift/tamper checker (`--static-only`)
 and Phase-2 fresh snapshot compiler, environment auditor, and semantic-wall runner.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
     'Approaching Wall 2 (Perturbative Curved QFC + Approx HSMI) & Bypassing Wall 1 '
-    '(Finite-Capacity eta_S < infty Coarse-Grained QNEC) (CFP15): '
+    '(Finite-Capacity eta_S < infty Coarse-Grained QNEC) (CFP16): '
     '(1) PerturbativeCurvedQFC: explicit curvedErrorBudget (|theta^2/2 - sigma^2|*A/(4G) + '
     'R_tidal*A + hsmiDefect), canonical instantiation of Wall2QuantumGravityNoGo.ApproxHSMIData, '
     'sub_expansion_shear_assists_focusing, small_curvature_neighborhood_preserves_qfc, '
@@ -410,7 +410,7 @@ def static_only(skip_tampers: bool = False, pillar_dirs: list[Path] | None = Non
     """Phase-1 zero-Lean static, anti-drift Gate 2-4, and static tamper checks."""
     pdirs = [p.resolve() for p in (pillar_dirs or [])]
     report: dict = {
-        'row': 'CFP15',
+        'row': 'CFP16',
         'package': PACKAGE,
         'bridge_module': PACKAGE,
         'scope': SCOPE,
@@ -753,7 +753,7 @@ def compile_and_audit(build: Path, context):
 
 
 def audit_environment(build: Path, context, modules: dict, declarations: dict, decl_lines=None) -> None:
-    driver = build / 'CFP15Audit.lean'
+    driver = build / 'CFP16Audit.lean'
     driver.write_text(
         AUDIT.replace('IMPORTS', '\n'.join('import ' + mod for mod in modules))
              .replace('MODULES', ', '.join('`' + mod for mod in modules)),
@@ -844,7 +844,7 @@ def main() -> int:
         )
 
     receipt = {
-        'row': 'CFP15',
+        'row': 'CFP16',
         'package': PACKAGE,
         'bridge_module': PACKAGE,
         'scope': SCOPE,

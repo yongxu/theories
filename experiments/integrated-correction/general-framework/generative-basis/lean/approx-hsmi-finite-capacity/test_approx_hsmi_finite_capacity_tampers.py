@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run static lexical/anti-drift controls (Phase 1 `--static-only`) and full Lean audit +
-semantic-wall tamper controls (Phase 2) on ApproxHSMIAndFiniteCapacityQNEC (`CFP15`).
+semantic-wall tamper controls (Phase 2) on ApproxHSMIAndFiniteCapacityQNEC (`CFP16`).
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ open ApproxHSMIAndFiniteCapacityQNEC Becoming.Kernel.Modal OperationalSpace
 open GravityAttractionBridge QuantumFrontierFoundations TypeIIIQNEC CFP9AnalyticFrontiers
 '''
 
-# Phase-2 semantic-wall probes anchored to committed CFP15 theorem signatures.
+# Phase-2 semantic-wall probes anchored to committed CFP16 theorem signatures.
 WALLS: dict[str, tuple[str, str, str, str]] = {
     'strong_expansion_qfc_wall': (
         '''∀ (A G θ T_kk sOut'' : ℝ) (hA : 0 < A) (hG : 0 < G) (hθ : θ ≠ 0)
@@ -38,7 +38,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   dsimp only at hBreak hLe
   linarith [hBreak.2]''',
         '''intro A G θ T_kk sOut'' hA hG _ hSat
-  exact zero_le_one''',
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
     'uv_aliasing_discrete_qnec_wall': (
@@ -48,7 +48,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   have hNeg := (sub_planck_aliasing_breaks_discrete_qnec 1 one_pos).2.2
   linarith [h 1 one_pos]''',
         '''intro a _
-  exact zero_le_one''',
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
     'wall1_continuum_qft_non_entailment_wall': (
@@ -192,7 +192,7 @@ def letter' : Char := 'a'
             if (check.HERE / name).is_file()
         }
         sample = {
-            'row': 'CFP15', 'package': check.PACKAGE, 'bridge_module': check.PACKAGE,
+            'row': 'CFP16', 'package': check.PACKAGE, 'bridge_module': check.PACKAGE,
             'scope': check.SCOPE,
             'status': 'passed', 'toolchain': 'leanprover/lean4:v4.30.0-rc2',
             'allowed_axioms': sorted(check.STANDARD), 'headline_contracts_verified': True,

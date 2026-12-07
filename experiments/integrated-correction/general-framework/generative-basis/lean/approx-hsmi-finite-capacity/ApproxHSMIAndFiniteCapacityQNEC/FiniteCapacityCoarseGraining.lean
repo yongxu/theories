@@ -57,7 +57,7 @@ structure FiniteCapacityWindow where
   hScale : a < Δx
 
 def windowG (w : FiniteCapacityWindow) : ℝ :=
-  horizonNewtonConstant w.hbar w.η_S
+  InevitableLaws.horizonNewtonConstant w.hbar w.η_S
 
 def planckArea (w : FiniteCapacityWindow) : ℝ :=
   w.hbar * windowG w
@@ -77,18 +77,18 @@ theorem finite_capacity_fixes_planck_area_and_newton_G (w : FiniteCapacityWindow
     (planckArea w = 1 / (4 * w.η_S) ∧ 0 < planckArea w) ∧
     (0 < coarseRatio w ∧ coarseRatio w < 1) := by
   have hGpos : 0 < windowG w := by
-    unfold windowG horizonNewtonConstant
+    unfold windowG InevitableLaws.horizonNewtonConstant
     have h4 : (0 : ℝ) < 4 := by norm_num
     exact one_div_pos.mpr (mul_pos (mul_pos h4 w.hhbar) w.hη)
   have hProd : 4 * w.hbar * w.η_S * windowG w = 1 := by
-    unfold windowG horizonNewtonConstant
+    unfold windowG InevitableLaws.horizonNewtonConstant
     field_simp [w.hhbar.ne', w.hη.ne']
   have hPlanck : planckArea w = 1 / (4 * w.η_S) := by
-    unfold planckArea windowG horizonNewtonConstant
+    unfold planckArea windowG InevitableLaws.horizonNewtonConstant
     field_simp [w.hhbar.ne', w.hη.ne']
   have hPlanckPos : 0 < planckArea w := by
     rw [hPlanck]
-    positivity
+    exact div_pos one_pos (mul_pos (by norm_num) w.hη)
   have hΔx : 0 < w.Δx := lt_trans w.ha w.hScale
   have hRatioPos : 0 < coarseRatio w := div_pos w.ha hΔx
   have hRatioLt : coarseRatio w < 1 := (div_lt_one hΔx).mpr w.hScale
@@ -125,9 +125,7 @@ theorem symm_second_diff_le_of_second_deriv_le
         simpa [pow_one] using (hasDerivAt_id t).pow 2
       convert hSq.const_mul M using 1
       ring
-    convert ((hAdd.add hSub).sub_const (2 * f lam)).sub hQuad using 1
-    dsimp [g']
-    ring
+    simpa [g', sub_eq_add_neg] using ((hAdd.add hSub).sub_const (2 * f lam)).sub hQuad
   have hg'_deriv : ∀ t ∈ Set.Icc 0 a,
       HasDerivAt g' (f'' (lam + t) + f'' (lam - t) - 2 * M) t := by
     intro t ht
@@ -272,7 +270,7 @@ theorem finite_capacity_window_powers_cocycle_and_approx_qnec
         (powersCylinderState_isPosDef h0 n) s =
       embedCylinderMat hkn (matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s) ∧
      arakiRelEnt (localPerturbSeq lamPowers h0 k φk) (powersCylinderSeq lamPowers h0) =
-      umegakiRelEnt φk (powersCylinderState lamPowers h0 k)) ∧
+      UmegakiDPI.umegakiRelEnt φk (powersCylinderState lamPowers h0 k)) ∧
     |discreteSecondDiff f w.a lam - f'' lam| ≤ L₃ * w.a := by
   have hCap := finite_capacity_fixes_planck_area_and_newton_G w
   have hCoc := (powersConnesCocycle_cutoff_independent h0 k φk hφ s).1 hkn
@@ -298,16 +296,14 @@ theorem sub_planck_aliasing_breaks_discrete_qnec (a : ℝ) (ha : 0 < a) :
       simpa [pow_one] using (hasDerivAt_id (0 : ℝ)).pow 2
     have hFour : HasDerivAt (fun x : ℝ => (2 / a ^ 2) * x ^ 4) ((8 / a ^ 2) * (0 : ℝ) ^ 3) 0 := by
       have hp := ((hasDerivAt_id (0 : ℝ)).pow 4).const_mul (2 / a ^ 2)
-      convert hp using 1
-      ring
+      simpa using hp
     exact hSq.sub hFour
   have h2 : HasDerivAt (fun x : ℝ => 2 * x - (8 / a ^ 2) * x ^ 3) 2 0 := by
     have hLin : HasDerivAt (fun x : ℝ => 2 * x) 2 0 := by
       simpa [mul_one] using (hasDerivAt_id (0 : ℝ)).const_mul (2 : ℝ)
     have hCub : HasDerivAt (fun x : ℝ => (8 / a ^ 2) * x ^ 3) 0 0 := by
       have hp := ((hasDerivAt_id (0 : ℝ)).pow 3).const_mul (8 / a ^ 2)
-      convert hp using 1
-      ring
+      simpa using hp
     simpa using hLin.sub hCub
   have hDisc : discreteSecondDiff (fun x => x ^ 2 - (2 / a ^ 2) * x ^ 4) a 0 = -2 := by
     unfold discreteSecondDiff

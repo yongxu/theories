@@ -62,7 +62,7 @@ example : ∀ (c : PerturbativeNullCut),
     ParamIndep CrossedProductDynamicsLaw :=
   @ApproxHSMIAndFiniteCapacityQNEC.flat_stationary_limit_recovers_exact_clpw_qfc
 
-example : ∀ (A G θ T_kk sOut'' : ℝ), 0 < A → 0 < G → θ ≠ 0 →
+example : ∀ (A G θ T_kk sOut'' : ℝ) (hA : 0 < A) (hG : 0 < G), θ ≠ 0 →
     sOut'' = 2 * Real.pi * A * T_kk →
     let c : PerturbativeNullCut :=
       { A := A
@@ -75,8 +75,8 @@ example : ∀ (A G θ T_kk sOut'' : ℝ), 0 < A → 0 < G → θ ≠ 0 →
         sOut'' := sOut''
         K_exp'' := 2 * Real.pi * A * T_kk
         hsmiDefect := 0
-        hA := ‹0 < A›
-        hG := ‹0 < G›
+        hA := hA
+        hG := hG
         hσ := le_rfl
         hRtidal := le_rfl
         hDefect := le_rfl
@@ -134,7 +134,7 @@ example : ∀ (w : FiniteCapacityWindow) {lamPowers : ℝ} (h0 : 0 < lamPowers)
         (powersCylinderState_isPosDef h0 n) s =
       embedCylinderMat hkn (matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s) ∧
      arakiRelEnt (localPerturbSeq lamPowers h0 k φk) (powersCylinderSeq lamPowers h0) =
-      umegakiRelEnt φk (powersCylinderState lamPowers h0 k)) ∧
+      UmegakiDPI.umegakiRelEnt φk (powersCylinderState lamPowers h0 k)) ∧
     |discreteSecondDiff f w.a lam - f'' lam| ≤ L₃ * w.a :=
   @ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec
 
