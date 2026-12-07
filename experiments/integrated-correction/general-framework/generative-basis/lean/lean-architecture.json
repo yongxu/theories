@@ -290,7 +290,9 @@
         "CausalContinuumPreGeometry",
         "FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -379,7 +381,9 @@
         "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "compat_alias_modules": []
     }
