@@ -192,9 +192,7 @@ def rg_iter {S : Type u} {U : Unfolding S} (R : RGMorphism U U) : Nat → RGMorp
 def FiberRel {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (x y : S₁) : Prop :=
   proj x = proj y
 
-/-- A predicate `P` splits a fiber of `proj` when two states with identical projection differ on `P`. -/
-def FiberSplit {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop) : Prop :=
-  ∃ x y, proj x = proj y ∧ P x ∧ ¬ P y
+export _root_.Becoming.Kernel.Modal (FiberSplit)
 
 /-- Exact path lifting (bisimulation-style upward/downward match) across an RG morphism. -/
 def ExactLifting {S₁ : Type u} {S₂ : Type v} {U₁ : Unfolding S₁} {U₂ : Unfolding S₂}
