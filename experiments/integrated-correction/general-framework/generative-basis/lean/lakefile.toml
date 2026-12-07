@@ -789,3 +789,8 @@ roots = ["NonlinearNullConeGravity"]
 name = "Wall2QuantumGravityNoGo"
 srcDir = "wall2-qg-nogo"
 roots = ["Wall2QuantumGravityNoGo"]
+
+[[lean_lib]]
+name = "LorentzianSplittingTheorem"
+srcDir = "lorentzian-splitting-theorem"
+roots = ["LorentzianSplittingTheorem"]
