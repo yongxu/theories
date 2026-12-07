@@ -526,7 +526,7 @@
     "frozen_hashes": {
       "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
       "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
-      "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md": "9bf88a88ad3f203b8aff206aac4d1dd1c0db09538805593ec37c8e889ad2e81f",
+      "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md": "8edf404c85dab403fea03039acdff79e85b056ba71a26d3524c7fd0a68fd5c0c",
       "experiments/live-repo-oversight-dogfood-fc2/extract_telemetry_fc2.py": "af082351188a4138ce6828738d5fce7c1a0a2183f02a11fd7b081ec11cda9d3d",
       "experiments/live-repo-oversight-dogfood-fc2/run_dogfood_fc2.py": "d331bf026e1c40cefbb226ac35615f90d7a242b19e5a6c86d356ee111f01c037"
     },
