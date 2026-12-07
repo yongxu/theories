@@ -112,7 +112,7 @@ theorem wall2TripleNoGoLaw_holds (cfg : Wall2TripleNoGoConfig) :
     (shear_breaks_flat_hsmi_qnec_cancellation cfg.G cfg.σSq cfg.A₀ cfg.δ 0 0
       cfg.hG cfg.hσ cfg.hA cfg.hδ).2.2
   noUniqueBoostRef :=
-    dynamical_spacetime_no_unique_vacuum_reference cfg.ht cfg.hδ cfg.ha₁ cfg.ha₂ cfg.haNe
+    dynamical_spacetime_no_unique_vacuum_reference cfg.ht cfg.hδ cfg.haNe
   gaussBreaksMicrocausality :=
     (concrete_dressed_operator_noncommutation_witness cfg.G cfg.hG.ne').2
   areaExpansionUncertain :=

@@ -58,7 +58,7 @@ theorem shear_forbids_stationary_vacuum_horizon
       (-(1 / 2 : ℝ) * Real.sqrt (A lam0) * (σSq lam0 + Rkk lam0)) lam0 ∧
      -(1 / 2 : ℝ) * Real.sqrt (A lam0) * (σSq lam0 + Rkk lam0) < 0) ∧
     (deriv θ lam0 < 0 ∧ ¬ (∀ lam ∈ s, θ lam = 0)) := by
-  have hRay := sqrt_area_second_deriv_raychaudhuri hs hlam0 hA_pos hA_deriv hθ_deriv
+  have hRay := sqrt_area_second_deriv_raychaudhuri hs hlam0 hA_pos hA_deriv (hθ_deriv lam0 hlam0)
   have hSqrtPos : 0 < Real.sqrt (A lam0) := Real.sqrt_pos.mpr (hA_pos lam0 hlam0)
   have hSumPos : 0 < σSq lam0 + Rkk lam0 := add_pos_of_pos_of_nonneg hσ_pos hR_nn
   have hSecondNeg : -(1 / 2 : ℝ) * Real.sqrt (A lam0) * (σSq lam0 + Rkk lam0) < 0 :=
@@ -77,7 +77,7 @@ theorem shear_forbids_stationary_vacuum_horizon
       (hasDerivAt_const lam0 (0 : ℝ)).congr_of_eventuallyEq hEv
     rw [hZeroDeriv.deriv] at hDerivNeg
     exact lt_irrefl (0 : ℝ) hDerivNeg
-  exact ⟨⟨hRay.2, hSecondNeg⟩, ⟨hDerivNeg, hNotStat⟩⟩
+  exact ⟨⟨hRay.2.1, hSecondNeg⟩, ⟨hDerivNeg, hNotStat⟩⟩
 
 /-- Vacuum Caustic Bound Driven Purely by Shear (`shear_forces_vacuum_caustic_bound`):
 Even when matter vanishes identically (`∀ lam ∈ Set.Icc 0 T, Rkk lam = 0`), a congruence with
@@ -141,7 +141,7 @@ theorem shear_breaks_flat_hsmi_qnec_cancellation
    temperatures `rindlerInverseTemp a₁ ≠ rindlerInverseTemp a₂`, so no single reference temperature
    matches two dynamical local accelerations simultaneously. -/
 theorem dynamical_spacetime_no_unique_vacuum_reference
-    {t δ a₁ a₂ : ℝ} (ht : t ≠ 0) (hδ : δ ≠ 0) (ha₁ : 0 < a₁) (ha₂ : 0 < a₂) (hNe : a₁ ≠ a₂) :
+    {t δ a₁ a₂ : ℝ} (ht : t ≠ 0) (hδ : δ ≠ 0) (hNe : a₁ ≠ a₂) :
     affineBoostOp t * pointProj δ * affineBoostOp (-t) ≠ pointProj δ ∧
     rindlerInverseTemp a₁ ≠ rindlerInverseTemp a₂ := by
   constructor
@@ -154,7 +154,9 @@ theorem dynamical_spacetime_no_unique_vacuum_reference
       simp
     have hPosExp : Real.exp (-2 * Real.pi * t) ≠ 1 := by
       intro hExp
-      have hArg : -2 * Real.pi * t = 0 := Real.exp_eq_one_iff.mp hExp
+      have hArg : -2 * Real.pi * t = 0 := by
+        have hLog := congrArg Real.log hExp
+        simpa [Real.log_exp, Real.log_one] using hLog
       have hTwoPi : (-2 * Real.pi : ℝ) ≠ 0 :=
         mul_ne_zero (by norm_num) Real.pi_pos.ne'
       exact ht ((mul_eq_zero.mp hArg).resolve_left hTwoPi)
@@ -167,6 +169,8 @@ theorem dynamical_spacetime_no_unique_vacuum_reference
     have hR : (pointProj δ (l2RealBasis y)) y = (0 : ℂ) := by
       change (if y = δ then (if δ = y then (1 : ℂ) else 0) else 0) = 0
       rw [if_neg hYne]
+    dsimp only [y] at hL hR
+    dsimp only at hApp
     rw [hL, hR] at hApp
     exact one_ne_zero hApp
   · intro hTemp

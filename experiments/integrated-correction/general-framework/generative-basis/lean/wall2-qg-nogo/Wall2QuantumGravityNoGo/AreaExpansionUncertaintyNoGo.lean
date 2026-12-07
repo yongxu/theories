@@ -24,16 +24,14 @@ sharp scalar area `A(λ)` and scalar null expansion `θ(λ)` breaks once geometr
    two superposed causal-order branches (`x ≺ y` vs. `y ≺ x`) refute ANY global total scalar
    area/null-time ordering `le` preserving branch viability.
 4. `branch_mixture_shannon_entropy_excess`: Via `CausalFlowPhysics.vonNeumannEnt_pure` and
-   `vonNeumannEnt_maxMixed`, the equal mixture `(1/2)|0⟩⟨0| + (1/2)|1⟩⟨1|` carries strictly
-   positive Shannon branch-mixing entropy `Real.log 2 > 0` absent from pure semiclassical
-   `⟨Â⟩/(4G)` snapshots.
+   `CausalFlowPhysics.vonNeumannEnt_maxMixed`, the equal mixture `(1/2)|0⟩⟨0| + (1/2)|1⟩⟨1|`
+   carries strictly positive Shannon branch-mixing entropy `Real.log 2 > 0` absent from pure
+   semiclassical `⟨Â⟩/(4G)` snapshots.
 -/
 
 namespace Wall2QuantumGravityNoGo
 
-open InevitableLaws
 open QuantumOperatorLayer
-open CausalFlowPhysics
 open Becoming.Kernel.Enriched
 open scoped Matrix BigOperators
 
@@ -52,9 +50,11 @@ theorem area_expansion_uncertainty_no_go
     (hc_bound : c_grav ≤ ‖(ρ.mat * (A_hat * θ_hat - θ_hat * A_hat)).trace‖) :
     (1 / 2 : ℝ) * c_grav ≤ Real.sqrt (obsVar ρ A_hat) * Real.sqrt (obsVar ρ θ_hat) ∧
     (0 < obsVar ρ A_hat ∧ 0 < obsVar ρ θ_hat) := by
-  have hRob := heisenberg_robertson_uncertainty ρ hA hθ
-  have hMulPos : 0 < Real.sqrt (obsVar ρ A_hat) * Real.sqrt (obsVar ρ θ_hat) := by
-    have hHalf : 0 < (1 / 2 : ℝ) * c_grav := mul_pos (by norm_num) hc_pos
+  have hRob : (1 / 2 : ℝ) * ‖(ρ.mat * (A_hat * θ_hat - θ_hat * A_hat)).trace‖ ≤
+      Real.sqrt (obsVar ρ A_hat) * Real.sqrt (obsVar ρ θ_hat) :=
+    InevitableLaws.heisenberg_robertson_uncertainty ρ hA hθ
+  have hMulPos : (0 : ℝ) < Real.sqrt (obsVar ρ A_hat) * Real.sqrt (obsVar ρ θ_hat) := by
+    have hHalf : (0 : ℝ) < (1 / 2 : ℝ) * c_grav := mul_pos (by norm_num) hc_pos
     have hLeft : (1 / 2 : ℝ) * c_grav ≤ (1 / 2 : ℝ) * ‖(ρ.mat * (A_hat * θ_hat - θ_hat * A_hat)).trace‖ :=
       mul_le_mul_of_nonneg_left hc_bound (by norm_num)
     exact lt_of_lt_of_le (lt_of_lt_of_le hHalf hLeft) hRob
@@ -66,12 +66,12 @@ theorem area_expansion_uncertainty_no_go
     by_contra hLe
     have hZero : obsVar ρ A_hat = 0 := le_antisymm (not_lt.mp hLe) hVarA_nn
     rw [hZero, Real.sqrt_zero, zero_mul] at hMulPos
-    exact lt_irrefl 0 hMulPos
+    exact lt_irrefl (0 : ℝ) hMulPos
   have hT_pos : 0 < obsVar ρ θ_hat := by
     by_contra hLe
     have hZero : obsVar ρ θ_hat = 0 := le_antisymm (not_lt.mp hLe) hVarT_nn
     rw [hZero, Real.sqrt_zero, mul_zero] at hMulPos
-    exact lt_irrefl 0 hMulPos
+    exact lt_irrefl (0 : ℝ) hMulPos
   exact ⟨hLeft, hA_pos, hT_pos⟩
 
 /-- Nonzero canonical `[Â, θ̂]` expectation strictly forbids simultaneously sharp area or
@@ -84,8 +84,8 @@ theorem no_simultaneous_sharp_area_and_expansion
     ¬ (obsVar ρ A_hat = 0 ∨ obsVar ρ θ_hat = 0) := by
   have hPos := (area_expansion_uncertainty_no_go ρ hA hθ hComm le_rfl).2
   rintro (hA0 | hT0)
-  · rw [hA0] at hPos; exact lt_irrefl 0 hPos.1
-  · rw [hT0] at hPos; exact lt_irrefl 0 hPos.2
+  · rw [hA0] at hPos; exact lt_irrefl (0 : ℝ) hPos.1
+  · rw [hT0] at hPos; exact lt_irrefl (0 : ℝ) hPos.2
 
 /-- Canonical qubit quantum-area (`pauliX`) and quantum-expansion (`(ℏ * G) • pauliY`) model. -/
 def qgAreaOp : Matrix (Fin 2) (Fin 2) ℂ := pauliX
@@ -111,29 +111,33 @@ theorem concrete_area_expansion_uncertainty_witness (hbar G : ℝ) (hh : 0 < hba
   have hcPos : 0 < hbar * G := mul_pos hh hG
   have hAtt := pauli_xy_robertson_attained
   have hCommMat : qgAreaOp * qgThetaOp hbar G - qgThetaOp hbar G * qgAreaOp =
-      ((hbar * G : ℝ) : ℂ) • comm pauliX pauliY := by
-    simp [qgAreaOp, qgThetaOp, comm, Algebra.mul_smul_comm, Algebra.smul_mul_assoc, smul_sub]
+      ((hbar * G : ℝ) : ℂ) • QuantumOperatorLayer.comm pauliX pauliY := by
+    rw [qgAreaOp, qgThetaOp, QuantumOperatorLayer.comm, Algebra.mul_smul_comm,
+      Algebra.smul_mul_assoc, smul_sub]
   have hNorm : ‖(ket0State.mat * (qgAreaOp * qgThetaOp hbar G - qgThetaOp hbar G * qgAreaOp)).trace‖ =
       2 * hbar * G := by
     rw [hCommMat, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, norm_mul, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hcPos]
-    have hBaseNorm : ‖(ket0State.mat * comm pauliX pauliY).trace‖ = 2 := by
-      have hSq : ‖(ket0State.mat * comm pauliX pauliY).trace‖ ^ 2 = 2 ^ 2 := by linarith [hAtt.2.2.1]
-      nlinarith [norm_nonneg (ket0State.mat * comm pauliX pauliY).trace]
+    have hBaseNorm : ‖(ket0State.mat * QuantumOperatorLayer.comm pauliX pauliY).trace‖ = 2 := by
+      have hSq : ‖(ket0State.mat * QuantumOperatorLayer.comm pauliX pauliY).trace‖ ^ 2 = 2 ^ 2 := by
+        linarith [hAtt.2.2.1]
+      nlinarith [norm_nonneg (ket0State.mat * QuantumOperatorLayer.comm pauliX pauliY).trace]
     rw [hBaseNorm]
     ring
   have hVarA : obsVar ket0State qgAreaOp = 1 := hAtt.1
-  have hExpY : (ket0State.mat * qgThetaOp hbar G).trace.re = 0 := by
+  have hExpY : expect ket0State (qgThetaOp hbar G) = 0 := by
     have hexY : (ket0State.mat * pauliY).trace = 0 := by
-      simp [ket0State_mat_eq, projZ0, pauliY, Matrix.trace, Fin.sum_univ_two]
-    rw [qgThetaOp, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, hexY, mul_zero, Complex.zero_re]
+      norm_num [ket0State_mat_eq, projZ0, pauliY, Matrix.trace, Fin.sum_univ_two]
+    rw [expect, qgThetaOp, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, hexY, mul_zero,
+      Complex.zero_re]
   have hCentY : centeredOp ket0State (qgThetaOp hbar G) = ((hbar * G : ℝ) : ℂ) • pauliY := by
-    have hex : expVal ket0State (qgThetaOp hbar G) = 0 := hExpY
-    simp [centeredOp, hex, qgThetaOp]
+    rw [centeredOp, hExpY, qgThetaOp]
+    simp
   have hVarT : obsVar ket0State (qgThetaOp hbar G) = (hbar * G) ^ 2 := by
-    rw [obsVar, hCentY, Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul, pauliY_sq,
-      Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, ket0State.trace_one, mul_one]
-    norm_cast
+    rw [obsVar, hCentY]
+    simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul, pauliY_sq,
+      Matrix.trace_smul, smul_eq_mul, ket0State.trace_one, mul_one]
+    rw [← Complex.ofReal_mul, Complex.ofReal_re]
     ring
   refine ⟨hNorm, ⟨by rw [hVarA]; norm_num, by rw [hVarT]; exact sq_pos_of_pos hcPos⟩, ?_⟩
   rw [hVarA, hVarT, Real.sqrt_one, one_mul, Real.sqrt_sq hcPos.le]
@@ -152,13 +156,25 @@ theorem semiclassical_limit_recovers_commuting_area {hbar G : ℝ} (hLimit : hba
   have hZero : hbar * G = 0 := hLimit.elim (fun h => by simp [h]) (fun h => by simp [h])
   have hOp : qgThetaOp hbar G = 0 := by simp [qgThetaOp, hZero]
   have hVar : obsVar ket0State (qgThetaOp hbar G) = 0 := by
-    simp [hOp, obsVar, centeredOp, expVal]
+    rw [hOp]
+    simp [obsVar, centeredOp, expect]
   have hCommZ : pauliZ * ((s : ℂ) • pauliZ) - ((s : ℂ) • pauliZ) * pauliZ = 0 := by
-    rw [Algebra.mul_smul_comm, Algebra.smul_mul_assoc, sub_self]
+    simp only [Algebra.mul_smul_comm, Algebra.smul_mul_assoc, sub_self]
   have hVarZ : obsVar ket0State pauliZ = 0 := by
-    have hExpZ : expVal ket0State pauliZ = 1 := by
-      simp [expVal, ket0State_mat_eq, projZ0, pauliZ, Matrix.trace, Fin.sum_univ_two]
-    simp [obsVar, centeredOp, hExpZ, ket0State_mat_eq, projZ0, pauliZ, Matrix.trace, Fin.sum_univ_two]
+    have hExpZ : expect ket0State pauliZ = 1 := by
+      norm_num [expect, ket0State_mat_eq, projZ0, pauliZ, Matrix.trace, Fin.sum_univ_two]
+    have hTrZ : (ket0State.mat * pauliZ).trace = 1 := by
+      norm_num [ket0State_mat_eq, projZ0, pauliZ, Matrix.trace, Fin.sum_univ_two]
+    have hSqZ : (pauliZ - (1 : Matrix (Fin 2) (Fin 2) ℂ)) * (pauliZ - 1) =
+        (2 : ℂ) • (1 - pauliZ) := by
+      calc (pauliZ - (1 : Matrix (Fin 2) (Fin 2) ℂ)) * (pauliZ - 1)
+          = pauliZ * pauliZ - pauliZ - pauliZ + 1 := by noncomm_ring
+        _ = (2 : ℂ) • (1 - pauliZ) := by
+          rw [pauliZ_sq, two_smul]
+          noncomm_ring
+    rw [obsVar, centeredOp, hExpZ, Complex.ofReal_one, one_smul, hSqZ, Matrix.mul_smul,
+      Matrix.trace_smul, smul_eq_mul, Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub,
+      ket0State.trace_one, hTrZ, sub_self, mul_zero, Complex.zero_re]
   exact ⟨⟨hOp, by simp [hOp], hVar⟩, ⟨hCommZ, hVarZ⟩⟩
 
 /-- Two superposed causal-order spacetime branches: `bFwd` (`x ≺ y`) and `bRev` (`y ≺ x`). -/
@@ -212,29 +228,31 @@ set_option genSizeOfSpec false in
 /-- Summary record for `branch_mixture_shannon_entropy_excess` comparing zero pure-branch
 von Neumann entropy against strictly positive Shannon branch-mixing entropy `log 2`. -/
 structure BranchMixtureEntropySummary : Prop where
-  pure0Zero : vonNeumannEnt (DensityState.pure ket0 ket0_norm) = 0
-  pure1Zero : vonNeumannEnt (DensityState.pure ket1 ket1_norm) = 0
+  pure0Zero : CausalFlowPhysics.vonNeumannEnt (DensityState.pure ket0 ket0_norm) = 0
+  pure1Zero : CausalFlowPhysics.vonNeumannEnt (DensityState.pure ket1 ket1_norm) = 0
   mixEqMaxMixed :
     ((1 / 2 : ℝ) : ℂ) • ket0State.mat + ((1 / 2 : ℝ) : ℂ) • ket1State.mat =
       (DensityState.maxMixed (Fin 2)).mat
-  mixEntLog2 : vonNeumannEnt (DensityState.maxMixed (Fin 2)) = Real.log 2
-  mixEntPos : 0 < vonNeumannEnt (DensityState.maxMixed (Fin 2))
+  mixEntLog2 : CausalFlowPhysics.vonNeumannEnt (DensityState.maxMixed (Fin 2)) = Real.log 2
+  mixEntPos : 0 < CausalFlowPhysics.vonNeumannEnt (DensityState.maxMixed (Fin 2))
 
 /-- **Branch Mixture Shannon Entropy Excess (`branch_mixture_shannon_entropy_excess`):**
 The pure computational branch states `ket0State`, `ket1State` each have zero von Neumann entropy,
 whereas their equal branch superposition / decohered mixture equals `DensityState.maxMixed (Fin 2)`
 with strictly positive Shannon mixing entropy `Real.log 2 > 0`. -/
 theorem branch_mixture_shannon_entropy_excess : BranchMixtureEntropySummary := by
-  have h0 : vonNeumannEnt (DensityState.pure ket0 ket0_norm) = 0 := vonNeumannEnt_pure ket0 ket0_norm
-  have h1 : vonNeumannEnt (DensityState.pure ket1 ket1_norm) = 0 := vonNeumannEnt_pure ket1 ket1_norm
+  have h0 : CausalFlowPhysics.vonNeumannEnt (DensityState.pure ket0 ket0_norm) = 0 :=
+    CausalFlowPhysics.vonNeumannEnt_pure ket0 ket0_norm
+  have h1 : CausalFlowPhysics.vonNeumannEnt (DensityState.pure ket1 ket1_norm) = 0 :=
+    CausalFlowPhysics.vonNeumannEnt_pure ket1 ket1_norm
   have hMix : ((1 / 2 : ℝ) : ℂ) • ket0State.mat + ((1 / 2 : ℝ) : ℂ) • ket1State.mat =
       (DensityState.maxMixed (Fin 2)).mat := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ket0State_mat_eq, ket1State_mat_eq, projZ0, projZ1, DensityState.maxMixed]
-  have hEnt : vonNeumannEnt (DensityState.maxMixed (Fin 2)) = Real.log 2 := by
-    simpa [Fintype.card_fin] using vonNeumannEnt_maxMixed (Fin 2)
-  have hPos : 0 < vonNeumannEnt (DensityState.maxMixed (Fin 2)) := by
+      norm_num [ket0State_mat_eq, ket1State_mat_eq, projZ0, projZ1, DensityState.maxMixed]
+  have hEnt : CausalFlowPhysics.vonNeumannEnt (DensityState.maxMixed (Fin 2)) = Real.log 2 := by
+    simpa [Fintype.card_fin] using CausalFlowPhysics.vonNeumannEnt_maxMixed (Fin 2)
+  have hPos : 0 < CausalFlowPhysics.vonNeumannEnt (DensityState.maxMixed (Fin 2)) := by
     rw [hEnt]
     exact Real.log_pos (by norm_num)
   exact ⟨h0, h1, hMix, hEnt, hPos⟩

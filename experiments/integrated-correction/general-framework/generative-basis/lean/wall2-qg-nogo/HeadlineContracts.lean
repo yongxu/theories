@@ -8,8 +8,6 @@ open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
 open OperationalSpace
 open QuantumOperatorLayer
-open CausalFlowPhysics
-open InevitableLaws
 open QuantumFrontierFoundations
 open CFP9DiscreteGaugeGravity
 open TypeIIIQNEC
@@ -17,25 +15,26 @@ open scoped Matrix BigOperators
 
 /-! Wall2QuantumGravityNoGo.ShearHSMINoGo -/
 
-example : ∀ {A θ σSq Rkk : ℝ → ℝ} {s : Set ℝ} (hs : IsOpen s) {lam0 : ℝ} (hlam0 : lam0 ∈ s)
-    (hA_pos : ∀ lam ∈ s, 0 < A lam)
-    (hA_deriv : ∀ lam ∈ s, HasDerivAt A (θ lam * A lam) lam)
-    (hθ_deriv : ∀ lam ∈ s, HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - Rkk lam) lam)
-    (hσ_pos : 0 < σSq lam0) (hR_nn : 0 ≤ Rkk lam0),
+example : ∀ {A θ σSq Rkk : ℝ → ℝ} {s : Set ℝ},
+    IsOpen s → ∀ {lam0 : ℝ}, lam0 ∈ s →
+    (∀ lam ∈ s, 0 < A lam) →
+    (∀ lam ∈ s, HasDerivAt A (θ lam * A lam) lam) →
+    (∀ lam ∈ s, HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - Rkk lam) lam) →
+    0 < σSq lam0 → 0 ≤ Rkk lam0 →
     (HasDerivAt (fun lam => (1 / 2 : ℝ) * θ lam * Real.sqrt (A lam))
       (-(1 / 2 : ℝ) * Real.sqrt (A lam0) * (σSq lam0 + Rkk lam0)) lam0 ∧
      -(1 / 2 : ℝ) * Real.sqrt (A lam0) * (σSq lam0 + Rkk lam0) < 0) ∧
     (deriv θ lam0 < 0 ∧ ¬ (∀ lam ∈ s, θ lam = 0)) :=
   @Wall2QuantumGravityNoGo.shear_forbids_stationary_vacuum_horizon
 
-example : ∀ {A θ σSq Rkk : ℝ → ℝ} {T θ₀ : ℝ} (hT : 0 < T)
-    (hθ₀ : θ 0 = θ₀) (hθ₀_neg : θ₀ < 0)
-    (hA_pos : ∀ lam ∈ Set.Icc 0 T, 0 < A lam)
-    (hA_deriv : ∀ lam ∈ Set.Icc 0 T, HasDerivAt A (θ lam * A lam) lam)
-    (hθ_deriv : ∀ lam ∈ Set.Icc 0 T,
-      HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - Rkk lam) lam)
-    (hσ_pos : ∀ lam ∈ Set.Icc 0 T, 0 < σSq lam)
-    (hVac : ∀ lam ∈ Set.Icc 0 T, Rkk lam = 0),
+example : ∀ {A θ σSq Rkk : ℝ → ℝ} {T θ₀ : ℝ},
+    0 < T → θ 0 = θ₀ → θ₀ < 0 →
+    (∀ lam ∈ Set.Icc 0 T, 0 < A lam) →
+    (∀ lam ∈ Set.Icc 0 T, HasDerivAt A (θ lam * A lam) lam) →
+    (∀ lam ∈ Set.Icc 0 T,
+      HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - Rkk lam) lam) →
+    (∀ lam ∈ Set.Icc 0 T, 0 < σSq lam) →
+    (∀ lam ∈ Set.Icc 0 T, Rkk lam = 0) →
     (∀ lam ∈ Set.Icc 0 T, Real.sqrt (A lam) ≤ Real.sqrt (A 0) * (1 + (1 / 2 : ℝ) * θ₀ * lam)) ∧
     T < 2 / |θ₀| :=
   @Wall2QuantumGravityNoGo.shear_forces_vacuum_caustic_bound
@@ -51,7 +50,7 @@ example : ∀ (G σSq A₀ δ T_kk sOut'' : ℝ), 0 < G → 0 < σSq → 0 < A�
         affineTransOp (Real.exp (-2 * Real.pi * t) * lam + δ)) :=
   @Wall2QuantumGravityNoGo.shear_breaks_flat_hsmi_qnec_cancellation
 
-example : ∀ {t δ a₁ a₂ : ℝ}, t ≠ 0 → δ ≠ 0 → 0 < a₁ → 0 < a₂ → a₁ ≠ a₂ →
+example : ∀ {t δ a₁ a₂ : ℝ}, t ≠ 0 → δ ≠ 0 → a₁ ≠ a₂ →
     affineBoostOp t * pointProj δ * affineBoostOp (-t) ≠ pointProj δ ∧
     rindlerInverseTemp a₁ ≠ rindlerInverseTemp a₂ :=
   @Wall2QuantumGravityNoGo.dynamical_spacetime_no_unique_vacuum_reference
@@ -159,7 +158,7 @@ example : ∀ (cfg : Wall2TripleNoGoConfig), Wall2TripleNoGoLaw cfg :=
 example : Wall2TripleNoGoLaw wall2TripleNoGoConfigWitness :=
   @Wall2QuantumGravityNoGo.wall2TripleNoGoLaw_inhabited
 
-example : ∀ (spec : NonPerturbativeQGLawSpec),
+example : NonPerturbativeQGLawSpec →
     ParamIndep Wall2WithReplacementQG ∧
     ¬ ∀ cfg s, Wall2WithReplacementQG cfg s → ReplacementQGForbidden s :=
   @Wall2QuantumGravityNoGo.wall2_nogo_cannot_refute_nonperturbative_qg_law
@@ -174,7 +173,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
     ¬ Becoming.Unrestricted w.adverseEval :=
   @Wall2QuantumGravityNoGo.wall2_nogo_evaluative_non_entails
 
-example : ∀ {Eval : Type} (target : Eval → Prop) (v v₀ : Eval), ¬ target v₀ →
+example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval), ¬ target v₀ →
     ParamIndep (fun (cfg : Wall2TripleNoGoConfig) (_ : Eval) => Wall2TripleNoGoLaw cfg) ∧
     ¬ ∀ cfg e, Wall2TripleNoGoLaw cfg → target e :=
   @Wall2QuantumGravityNoGo.wall2_nogo_cannot_entail_target

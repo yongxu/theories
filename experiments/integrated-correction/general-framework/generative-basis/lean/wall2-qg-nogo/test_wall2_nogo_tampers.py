@@ -52,7 +52,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   · linarith [hPos.2]''',
         '''intro hbar G _ _
   right
-  exact (semiclassical_limit_recovers_commuting_area (Or.inl rfl) 0).1.2.2''',
+  exact (semiclassical_limit_recovers_commuting_area (Or.inl rfl) 0).2.2''',
         r'type mismatch',
     ),
     'nonperturbative_qg_overclaim_wall': (

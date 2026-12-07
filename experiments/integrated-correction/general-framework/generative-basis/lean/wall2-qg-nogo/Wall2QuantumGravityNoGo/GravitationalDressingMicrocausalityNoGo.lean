@@ -107,7 +107,7 @@ theorem boundaryProj_trans_commutator_nonzero :
     change (if (0 : ℝ) = 0 then (if (0 : ℝ) - 1 = (-1 : ℝ) then (1 : ℂ) else 0) else 0) = 1
     simp
   have h2 : (affineTransOp 1 * boundaryEnergyProj) (l2RealBasis (-1)) 0 = (0 : ℂ) := by
-    change (if (0 : ℝ) - 1 = (0 : ℝ) then (if (-1 : ℝ) = (0 : ℝ) then (1 : ℂ) else 0) else 0) = 0
+    change (if (0 : ℝ) - 1 = (0 : ℝ) then (if (0 : ℝ) = (-1 : ℝ) then (1 : ℂ) else 0) else 0) = 0
     have hNe : (0 : ℝ) - 1 ≠ 0 := by norm_num
     rw [if_neg hNe]
   have hSub : ((boundaryEnergyProj * affineTransOp 1 - affineTransOp 1 * boundaryEnergyProj)
@@ -116,6 +116,7 @@ theorem boundaryProj_trans_commutator_nonzero :
       (affineTransOp 1 * boundaryEnergyProj) (l2RealBasis (-1)) 0 = 1 - 0
     rw [h1, h2]
   have hZeroAt : ((0 : L2Real →L[ℂ] L2Real) (l2RealBasis (-1))) 0 = (0 : ℂ) := rfl
+  dsimp only at hApp
   rw [hSub, hZeroAt] at hApp
   norm_num at hApp
 
@@ -131,8 +132,8 @@ theorem concrete_dressed_operator_noncommutation_witness (G : ℝ) (hG : G ≠ 0
   have hComm : boundaryEnergyProj * dressedInteriorOp G - dressedInteriorOp G * boundaryEnergyProj =
       (G : ℂ) • (boundaryEnergyProj * affineTransOp 1 - affineTransOp 1 * boundaryEnergyProj) := by
     have hBare := boundaryProj_commutes_bare_interior
-    simp only [dressedInteriorOp, mul_add, add_mul, ContinuousLinearMap.mul_smul,
-      ContinuousLinearMap.smul_mul]
+    simp only [dressedInteriorOp, mul_add, add_mul, Algebra.mul_smul_comm,
+      Algebra.smul_mul_assoc]
     rw [hBare.1, hBare.2.1]
     simp only [zero_add, smul_sub]
   refine ⟨hComm, ?_⟩
