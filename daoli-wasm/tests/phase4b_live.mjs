@@ -30,8 +30,8 @@ const mutations = [
   {
     site: 'closure capture',
     source: 'fn main() -> i64 {let x=taint(9,40);let k=lam(y:i64){return add(x,y);};return k(2);}',
-    from: 'Local(n,s,若(retained,freshReg(f),0),e,inside)',
-    to: 'Local(n,s,若(retained,freshReg(f),0),NoOffers,inside)',
+    from: 'Local(n,s,若(retained,freshReg(f),0),e,fl,inside)',
+    to: 'Local(n,s,若(retained,freshReg(f),0),NoOffers,fl,inside)',
     // The parent still sees the defining let. Inspect the lifted worker here.
     select: (audit) => audit.functions.find((fn) => fn.captures === 1 && fn.name !== audit.entry),
     offer: 9,

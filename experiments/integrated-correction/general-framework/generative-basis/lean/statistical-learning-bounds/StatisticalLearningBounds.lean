@@ -4,11 +4,15 @@ import StatisticalLearningBounds.BanditBlindness
 import StatisticalLearningBounds.ImplicitBias
 import StatisticalLearningBounds.UniformStability
 import StatisticalLearningBounds.AlmostSureConsistency
+import StatisticalLearningBounds.NoStaticRegularizerWall
+import StatisticalLearningBounds.LazyRichPhaseTransition
+import StatisticalLearningBounds.MaxMarginOptimizerGeometry
+import StatisticalLearningBounds.FlatnessStability
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -29,4 +33,17 @@ Frontier F1 (Row WF0) import-only root barrel uniting:
 - `StatisticalLearningBounds.AlmostSureConsistency` (infinite product `streamDraws`, prefix
   projection, countable finite-VC uniform tail bound, Borel–Cantelli almost-sure uniform
   convergence & approximate ERM consistency, and Wall F infinite-VC memorizer failure).
+- `StatisticalLearningBounds.NoStaticRegularizerWall` (Razin–Cohen `2 × 2` matrix completion
+  rank-1 norm-divergence wall, path-dependent GD initialization non-representability joined to
+  `ImplicitBias.off_span_init_defeats_min_norm`, and cyclic choice argmin impossibility).
+- `StatisticalLearningBounds.LazyRichPhaseTransition` (Woodworth et al. diagonal-network
+  hyperbolic Bregman potential `QAlpha`, KKT global optimality, `α → ∞` lazy `ℓ₂` limit,
+  `α → 0⁺` rich `ℓ₁` limit, and concrete `![2, 1]` phase-separation witness).
+- `StatisticalLearningBounds.MaxMarginOptimizerGeometry` (exponential loss norm divergence,
+  Soudry log-loss margin ratio & directional floor, `ℓ₂` GD vs `ℓ₁` SignGD dual steepest descent,
+  and concrete 2D max-`ℓ₂` vs max-`ℓ_∞` generalization sign separation).
+- `StatisticalLearningBounds.FlatnessStability` (Edge-of-Stability `2 / η` spectral threshold
+  on `Becoming.Representation.rate`, 2-layer hyperbola normal-curvature flatness filter, tighter
+  label-noise SGD stability bound, and Wall H non-normal transient kickout via
+  `Becoming.Representation.nonnormal_damped_transient_amplification_wall`).
 -/

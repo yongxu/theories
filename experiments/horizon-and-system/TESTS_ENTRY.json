@@ -1,0 +1,30 @@
+{
+  "item": "EV19-v2",
+  "schema": "ev19-v2-tests-entry-v1",
+  "date_utc": "2026-12-07",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "ev18_plural_loop_tested": false,
+  "freeze_commit_sha": "f4841d6b1fc5d5a7b94e73575afa3ae579865e8e",
+  "freeze_spec_sha256": "524d57e03aefeec994842116225c656dbf28a9daeb21729d3caf08fbbeeaff17",
+  "external_data_doi": "10.5061/dryad.34tmpg4kw",
+  "external_data_sha256": "1509d97b97788905e0e344be6e36966920933694861340b63e84a0f91ebb3e42",
+  "loaded_counts": {
+    "clones": 2873,
+    "supernatant_clones": 700,
+    "population_rounds": 144
+  },
+  "verdicts": {
+    "H1_self_growth_blindness_vs_coupled_support": "REFUSED_VACUOUS_TARGET",
+    "H2_out_of_regime_transfer_vs_additive_rival": "DEFEATED",
+    "H3_ev17_spatial_protection_and_item10_iron_decoupling": "PASS",
+    "H4_sr3_mean_safe_tail_collapse_vs_mean_field": "PASS"
+  },
+  "daoli_trajectory_buckets": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 2,
+    "ONLINE_REFUTED": 1,
+    "UNREFUTED_WITH_SLACK": 8
+  },
+  "op14_dcert_accepted": true
+}

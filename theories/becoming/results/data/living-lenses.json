@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 142,
+  "manifest_total_modules": 144,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 126,
+    "living-lens": 128,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 57,
+  "zero_fan_in_total": 58,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -220,7 +220,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 53,
+      "fan_in": 54,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -251,7 +251,7 @@
     {
       "module": "QuantumOperatorLayer",
       "role": "spine-operational",
-      "fan_in": 21,
+      "fan_in": 22,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -477,24 +477,26 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 21,
-      "zero_axiom_count": 1,
-      "mathlib_count": 20,
+      "module_count": 23,
+      "zero_axiom_count": 2,
+      "mathlib_count": 21,
       "verified_pillar_coverage": {
-        "P1": 18,
-        "P2": 18,
-        "P3": 16,
-        "P4": 12
+        "P1": 20,
+        "P2": 20,
+        "P3": 18,
+        "P4": 13
       },
       "modules": [
         "AlgebraicCancellation",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalFlowPhysics",
+        "CausalMetricEquivalence",
         "CausalSpaceProjection",
         "CrossScaleUnification",
         "EntropyProduction",
         "FoldBifurcation",
+        "GravityAttractionBridge",
         "InevitableLaws",
         "InfiniteDimOperational",
         "MultiObserverNoGo",
@@ -837,7 +839,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -894,7 +896,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 5,
+      "fan_in": 6,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1058,7 +1060,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -1463,7 +1465,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 21,
+      "fan_in": 22,
       "file_count": 20,
       "direct_pillars": [
         "P1",
@@ -1489,7 +1491,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 53,
+      "fan_in": 54,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1841,7 +1843,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 5,
+      "fan_in": 6,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -1863,7 +1865,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -2953,7 +2955,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 7,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2968,7 +2970,8 @@
         "ProbabilisticLearning.Agnostic",
         "ProbabilisticLearning.UpdatesKeepFree",
         "ProbabilityCore",
-        "RealDynamics"
+        "RealDynamics",
+        "Representation"
       ]
     },
     {
@@ -3492,7 +3495,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3627,7 +3630,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4195,6 +4198,61 @@
         "P1"
       ],
       "periphery_deps": []
+    },
+    {
+      "module": "CausalMetricEquivalence",
+      "source": "causal-metric-equivalence/CausalMetricEquivalence.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity"
+      ]
+    },
+    {
+      "module": "GravityAttractionBridge",
+      "source": "gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "InevitableLaws",
+        "OperationalSpace",
+        "QuantumFrontierFoundations",
+        "QuantumMultiBody",
+        "QuantumOperatorLayer",
+        "UmegakiDPI"
+      ]
     }
   ]
 }

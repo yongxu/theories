@@ -1958,6 +1958,18 @@
       "quote": "> - **Certification Boundary:** `overall_certification == \"NEVER_CERTIFIED_BY_FINITE_LOGS\"`.",
       "quote_path": "experiments/seeing-to-counting-probe/README.md",
       "gloss": "Zero-paid-compute pre-registered probe lab (9/9 hypotheses supported; NEVER_CERTIFIED_BY_FINITE_LOGS) cleanly separating Probe 1 synthetic dynamics timing/residual phase walls from Probe 2 offline synthetic reference knowing-doing baseline separation."
+    },
+    {
+      "id": "EV19-v2",
+      "name": "EV19-v2: Real-world microbial evolution blind test against equally informed rivals (Figueiredo et al. 2021, CC0-1.0)",
+      "thesis": "",
+      "folder": "experiments/horizon-and-system/RESULTS-v2.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "mixed",
+      "quote": "> **Rule 2 Verbatim Scoreboard (`2 PASS`, `1 DEFEATED`, `1 REFUSED_VACUOUS_TARGET`):**",
+      "quote_path": "experiments/horizon-and-system/RESULTS-v2.md",
+      "gloss": "Pre-registered single-shot blind evaluation of EV17 spatial protection, I2891011 Item 10 iron decoupling, SR3 mean-safe vs tail-collapse splitting, and out-of-regime transfer on Figueiredo et al. (2021) P. aeruginosa (2,873 clones, 700 supernatant assays, 144 populations; freeze commit f4841d6b1f, Op 14 WASM DCERT ACCEPTED, NEVER_CERTIFIED_BY_FINITE_LOGS). H3 PASS (T7=1.2540 vs T1=0.4730, DiD=+1.5256, p=1/4001) and H4 PASS (2 mean-safe splitting regimes T2 4/16 & T4 3/16 collapses); H2 DEFEATED out-of-regime by equal-budget additive R2 (RMSE 1.2123 vs 1.0710, 32-32 pop sign test, p=0.5497 due to T3 High-Iron Low-Visc hyperproduction 2.0695); H1 REFUSED_VACUOUS_TARGET (mean_change_OD >= 0.5 yielded 0/700 negatives). EV18 disjoint-donor plural loop not tested."
     }
   ]
 }

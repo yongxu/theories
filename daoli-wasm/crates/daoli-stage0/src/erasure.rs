@@ -16,12 +16,36 @@ impl ClosureSig {
         if self.params.len() != other.params.len() { return false; }
         let outer = bound.len();
         for (i, (left, right)) in self.params.iter().zip(&other.params).enumerate() {
-            if !left.same_in(right, bound) { return false; }
-            bound.push((&self.names[i], &other.names[i]));
+            if !left.same_in(right, bound) {
+                bound.truncate(outer);
+                return false;
+            }
+            if *left == Ty::Sort(0) && *right == Ty::Sort(0) {
+                bound.push((&self.names[i], &other.names[i]));
+            }
         }
         let equal = self.result.same_in(&other.result, bound);
         bound.truncate(outer);
         equal
+    }
+
+    pub(crate) fn join_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> Option<Self> {
+        if self.params.len() != other.params.len() { return None; }
+        let outer = bound.len();
+        let mut params = Vec::with_capacity(self.params.len());
+        for (i, (left, right)) in self.params.iter().zip(&other.params).enumerate() {
+            let Some(joined) = left.join_in(right, bound) else {
+                bound.truncate(outer);
+                return None;
+            };
+            params.push(joined);
+            if *left == Ty::Sort(0) && *right == Ty::Sort(0) {
+                bound.push((&self.names[i], &other.names[i]));
+            }
+        }
+        let result = self.result.join_in(&other.result, bound);
+        bound.truncate(outer);
+        Some(Self { params, names: self.names.clone(), result: result? })
     }
 }
 
@@ -35,27 +59,136 @@ impl Ty {
         match (self, other) {
             (Self::Closure(Some(a)), Self::Closure(Some(b))) => a.same_in(b, bound),
             (Self::Proof(a), Self::Proof(b)) => {
-                match (bound.iter().rposition(|(n, _)| n == a), bound.iter().rposition(|(_, n)| n == b)) {
+                let left = a.strip_prefix('@').and_then(|n| bound.iter().rposition(|(ln, _)| *ln == n));
+                let right = b.strip_prefix('@').and_then(|n| bound.iter().rposition(|(_, rn)| *rn == n));
+                match (left, right) {
                     (None, None) => a == b,
-                    (left, right) => left == right,
+                    _ => left == right,
                 }
             }
             _ => self == other,
         }
     }
 
-    pub(crate) fn instantiate_proof(&mut self, binder: &str, proposition: &str) {
+    fn rebind_from_right(&self, bound: &[(&str, &str)]) -> Option<Self> {
+        if bound.is_empty() { return Some(self.clone()); }
         match self {
-            Self::Proof(name) if name == binder => *name = proposition.into(),
+            Self::Proof(name) => {
+                let Some(raw) = name.strip_prefix('@') else {
+                    return Some(Self::Proof(name.clone()));
+                };
+                match bound.iter().rposition(|(_, rn)| *rn == raw) {
+                    Some(idx) => {
+                        let target = bound[idx].0;
+                        if bound[idx + 1..].iter().any(|(ln, _)| *ln == target) {
+                            return None;
+                        }
+                        Some(Self::Proof(bound_prop_name(target)))
+                    }
+                    None if bound.iter().any(|(ln, _)| *ln == raw) => None,
+                    None => Some(Self::Proof(name.clone())),
+                }
+            }
+            Self::Closure(Some(sig)) => {
+                let mut inner_bound: Vec<(&str, &str)> = bound.to_vec();
+                let mut params = Vec::with_capacity(sig.params.len());
+                for (i, ty) in sig.params.iter().enumerate() {
+                    params.push(ty.rebind_from_right(&inner_bound)?);
+                    if *ty == Self::Sort(0) {
+                        inner_bound.push((&sig.names[i], &sig.names[i]));
+                    }
+                }
+                let result = sig.result.rebind_from_right(&inner_bound)?;
+                Some(Self::Closure(Some(Rc::new(ClosureSig {
+                    params,
+                    names: sig.names.clone(),
+                    result,
+                }))))
+            }
+            other => Some(other.clone()),
+        }
+    }
+
+    pub(crate) fn join_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> Option<Self> {
+        match (self, other) {
+            (Self::Closure(Some(a)), Self::Closure(Some(b))) => {
+                Some(Self::Closure(Some(Rc::new(a.join_in(b, bound)?))))
+            }
+            (Self::Closure(_), Self::Closure(_)) => None,
+            (Self::Proof(a), Self::Proof(b)) => {
+                let left = a.strip_prefix('@').and_then(|n| bound.iter().rposition(|(ln, _)| *ln == n));
+                let right = b.strip_prefix('@').and_then(|n| bound.iter().rposition(|(_, rn)| *rn == n));
+                match (left, right) {
+                    (None, None) if a == b => Some(Self::Proof(a.clone())),
+                    (Some(l), Some(r)) if l == r => Some(Self::Proof(a.clone())),
+                    _ => None,
+                }
+            }
+            (Self::Never, other) => other.rebind_from_right(bound),
+            (other, Self::Never) => Some(other.clone()),
+            (Self::Auto, other) if other.relevant() => other.rebind_from_right(bound),
+            (other, Self::Auto) if other.relevant() => Some(other.clone()),
+            (Self::I32, Self::I64) | (Self::I64, Self::I32) => Some(Self::I64),
+            _ if self == other => Some(self.clone()),
+            _ => None,
+        }
+    }
+
+    fn has_free_proof(&self, binder: &str) -> bool {
+        match self {
+            Self::Proof(name) => name == binder,
+            Self::Closure(Some(sig)) => {
+                for (name, ty) in sig.names.iter().zip(&sig.params) {
+                    if ty.has_free_proof(binder) {
+                        return true;
+                    }
+                    if *ty == Self::Sort(0) && binder.strip_prefix('@') == Some(name.as_str()) {
+                        return false;
+                    }
+                }
+                sig.result.has_free_proof(binder)
+            }
+            _ => false,
+        }
+    }
+
+    pub(crate) fn instantiate_proof(&mut self, binder: &str, proposition: &str) -> Result<()> {
+        match self {
+            Self::Proof(name) if name == binder => {
+                *name = proposition.into();
+                Ok(())
+            }
             Self::Closure(Some(sig)) => {
                 let sig = Rc::make_mut(sig);
-                for (name, ty) in sig.names.iter().zip(&mut sig.params) {
-                    ty.instantiate_proof(binder, proposition);
-                    if name == binder { return; }
+                for i in 0..sig.params.len() {
+                    sig.params[i].instantiate_proof(binder, proposition)?;
+                    if sig.params[i] == Self::Sort(0) {
+                        let bname = sig.names[i].as_str();
+                        if binder.strip_prefix('@') == Some(bname) {
+                            return Ok(());
+                        }
+                        if proposition.strip_prefix('@') == Some(bname) {
+                            let mut occurs = false;
+                            let mut shadowed = false;
+                            for j in (i + 1)..sig.params.len() {
+                                if sig.params[j].has_free_proof(binder) {
+                                    occurs = true;
+                                    break;
+                                }
+                                if sig.params[j] == Self::Sort(0) && binder.strip_prefix('@') == Some(sig.names[j].as_str()) {
+                                    shadowed = true;
+                                    break;
+                                }
+                            }
+                            if occurs || (!shadowed && sig.result.has_free_proof(binder)) {
+                                return Err("E-TYPE:MISMATCH");
+                            }
+                        }
+                    }
                 }
-                sig.result.instantiate_proof(binder, proposition);
+                sig.result.instantiate_proof(binder, proposition)
             }
-            _ => {}
+            _ => Ok(()),
         }
     }
 
@@ -101,6 +234,10 @@ impl Saturation {
         })
     }
 }
+pub(crate) fn bound_prop_name(name: &str) -> String {
+    alloc::format!("@{name}")
+}
+
 pub(crate) fn canonical_prop_name(name: &str) -> &str {
     match name {
         "固" => "True",
@@ -112,12 +249,12 @@ pub(crate) fn canonical_prop_name(name: &str) -> &str {
 pub(crate) fn is_builtin_type_name(name: &str) -> bool {
     matches!(
         name,
-        "i32" | "Bool" | "小整" | "然否"
-            | "i64" | "整"
+        "i32" | "Bool" | "然否"
+            | "i64"
             | "Nat" | "Fin" | "数" | "限数"
             | "Bytes" | "字节"
-            | "Vec" | "列"
-            | "Closure" | "闭函"
+            | "Vec"
+            | "Closure"
             | "Prop" | "命"
             | "Type" | "型"
             | "True" | "固"
@@ -140,12 +277,12 @@ pub fn normalize(name: &str, aliases: &BTreeMap<String,String>, props: &BTreeSet
     }
     Ok(match n {
         _ if props.contains(n) => Ty::Proof(n.into()),
-        "i32" | "Bool" | "小整" | "然否" => Ty::I32,
-        "i64" | "整" => Ty::I64,
+        "i32" | "Bool" | "然否" => Ty::I32,
+        "i64" => Ty::I64,
         "Nat" | "Fin" | "数" | "限数" => Ty::Nat,
         "Bytes" | "字节" => Ty::Bytes,
-        "Vec" | "列" => Ty::Adt("$Vec".into()),
-        "Closure" | "闭函" => Ty::Closure(None),
+        "Vec" => Ty::Adt("$Vec".into()),
+        "Closure" => Ty::Closure(None),
         "Prop" | "命" => Ty::Sort(0),
         "Type" | "型" => Ty::Sort(1),
         "False" | "悖" => Ty::Proof("False".into()),
@@ -181,12 +318,8 @@ pub fn fin_literal(value: i64, bound: i64) -> Result<i64> {
         let aliases = BTreeMap::new();
         let props = BTreeSet::new();
         for (zh, expected, relevant) in [
-            ("整", Ty::I64, true),
-            ("小整", Ty::I32, true),
             ("然否", Ty::I32, true),
             ("字节", Ty::Bytes, true),
-            ("列", Ty::Adt("$Vec".into()), true),
-            ("闭函", Ty::Closure(None), true),
             ("数", Ty::Nat, true),
             ("限数", Ty::Nat, true),
             ("命", Ty::Sort(0), false),
@@ -198,6 +331,27 @@ pub fn fin_literal(value: i64, bound: i64) -> Result<i64> {
             assert_eq!(ty, expected, "{zh}");
             assert_eq!(ty.relevant(), relevant, "{zh}");
             assert!(is_builtin_type_name(zh), "{zh}");
+        }
+        for removed in ["整", "小整", "列", "闭函"] {
+            assert!(!is_builtin_type_name(removed), "{removed}");
+            assert_eq!(normalize(removed, &aliases, &props).unwrap(), Ty::Adt(removed.into()), "{removed}");
+        }
+        for (ascii, expected) in [
+            ("i32", Ty::I32),
+            ("Bool", Ty::I32),
+            ("i64", Ty::I64),
+            ("Nat", Ty::Nat),
+            ("Fin", Ty::Nat),
+            ("Bytes", Ty::Bytes),
+            ("Vec", Ty::Adt("$Vec".into())),
+            ("Closure", Ty::Closure(None)),
+            ("Prop", Ty::Sort(0)),
+            ("Type", Ty::Sort(1)),
+            ("True", Ty::Proof("True".into())),
+            ("False", Ty::Proof("False".into())),
+        ] {
+            assert!(is_builtin_type_name(ascii), "{ascii}");
+            assert_eq!(normalize(ascii, &aliases, &props).unwrap(), expected, "{ascii}");
         }
         assert_eq!(canonical_prop_name("固"), "True");
         assert_eq!(canonical_prop_name("悖"), "False");

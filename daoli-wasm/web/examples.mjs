@@ -324,6 +324,58 @@ export const smtExamples={
  },
 };
 
+const wen4bExecPanorama=`// 《道枢运行篇》—— 地图原生单序无标古典「文」总览（一动无标展开、自由「与」偶、真布尔单字原语、闭包、擦除证明与污点传播）
+入口 主。
+
+型 树 曰 叶、叉(左、右)。
+型 偶 曰 与(甲、乙)。
+
+函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。
+
+函 累加(甲、积) 曰
+  返 若(不(大(甲、零))、积、累加(减(甲、一)、加(甲、积)))。
+
+函 偶否(甲) 曰 返 若(同(甲、零)、然、奇否(减(甲、一)))。
+函 奇否(甲) 曰 返 若(同(甲、零)、否、偶否(减(甲、一)))。
+
+函 求深(木) 曰
+  返 配 木 曰
+    叶 则 零、
+    叉(左、右) 则 加(一、若(大(求深(左)、求深(右))、求深(左)、求深(右)))
+  止。
+
+函 主 曰
+  令 偏置 曰 10、
+  令 合加 曰 函(甲、乙) 曰 加(偏置、加(甲、乙))、
+  令 待乙 曰 合加(3)、
+  令 树例 曰 叉(叶、叉(叶、叶))、
+  令 偶例 曰 与(2、4)、
+  令 句值 曰 (令 甲 曰 累加(5、零)、返 加(甲、偶否(12)))、
+  令 逻辑 曰 加(且(2、4)、加(并(2、4)、或(零、4)))、
+  令 证值 曰 留(固、一、染(15、固然))、
+  返 配 偶例 曰
+    与(甲、乙) 则 加(句值、加(待乙(一)、加(求深(树例)、加(加(甲、乙)、加(逻辑、证值)))))
+  止。`;
+
+const wen4bExecEmitter=`// 《铸码篇》—— 无标古典「文」搭配诚实 WASM 字节缓冲原语（bytes.*/vec.*）的实时 WASM 发射器
+// 空输入默认发射并运行 42；输入一位数字如 "8" 则实时发射并返回 8。
+入口 主。
+
+函 主(操、址、长) 曰
+  令 入文 曰 bytes.from_buffer(址、长)、
+  令 数码 曰 若(大(bytes.len(入文)、零)、减(bytes.get(入文、零)、48)、42)、
+  令 缓冲 曰 vec.new(64)、
+  令 前缀 曰 vec.append(缓冲、字节 ［
+    0、97、115、109、1、0、0、0、
+    1、5、1、96、0、1、126、
+    3、2、1、0、
+    7、7、1、3、114、117、110、0、0、
+    10、6、1、4、0、66
+  ］)、
+  令 赋码 曰 vec.push(前缀、数码)、
+  令 终码 曰 vec.push(赋码、11)、
+  返 vec.bytes(终码)。`;
+
 export const examples={
  elab:elabExamples['文 · 道律篇 (无花括号古文体)'],
  smt:smtExamples['Exact Rational QF_LRA'],
@@ -331,10 +383,12 @@ export const examples={
  surface:{source:'P',entry:'expr',scope:{declarations:[declaration('P','proposition','Prop'),declaration('Q','proposition','Prop')],facets:[],spellings:[],subtype_edges:[],topic:null,binder_default:{tag:'NamedTy',id:'Live'}}},
  referee:{model:{n:3,edges:[[0,1],[1,2]],predicate:[true,true,false]}},
  monitor:{kind:'FB4',observation_map:Object.fromEntries(['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(n=>[n,n])),premises:['canaryDisagreement','witnessDivergence','auditLoad','writeCoupling'].map(observable=>({observable,max:1,status:'OBSERVED'})),trajectory:[{canaryDisagreement:0,witnessDivergence:0,auditLoad:0,writeCoupling:0},{canaryDisagreement:0,witnessDivergence:2,auditLoad:0,writeCoupling:0}]},
- stage0:`// A recursive callback, compiled and run by BOTH Stage 0 (Rust) and Stage 2 (Self-Hosted 文)!\n函 main() → i64 {\n  返 Acc.rec(函 (n:i64, go:Closure) {\n    返 若(eq(n,0), 0, add(1,go(sub(n,1))));\n  }, 42);\n}`,
+ stage0:wen4bExecPanorama,
 };
 
 export const stageExamples={
+ '文 · 道枢运行篇 (纯文言全栈 · 擦除与污点)':wen4bExecPanorama,
+ '文 · 铸码篇 (纯文言 WASM 发射器)':wen4bExecEmitter,
  'Finite closure check':`// Check whether every selected state stays selected after the next step.
 型 Verdict { Closed; Escape(state:i64); }
 函 inspect(bits:Bytes, state:i64) → Verdict {
@@ -345,7 +399,7 @@ export const stageExamples={
 函 main() → i64 {
   返 配 inspect(字节 [1,1,0],0) { Closed => 0; Escape(n) => add(n,1); };
 }`,
- 'Recursive callback':examples.stage0,
+ 'Recursive callback':`// A recursive callback, compiled and run by BOTH Stage 0 (Rust) and Stage 2 (Self-Hosted 文)!\n函 main() → i64 {\n  返 Acc.rec(函 (n:i64, go:Closure) {\n    返 若(eq(n,0), 0, add(1,go(sub(n,1))));\n  }, 42);\n}`,
  'Closures & thunks':`fn addProof(x:i64, h:True) { return add(x,2); }\nfn main() {\n  let awaitingProof = addProof(40);\n  return awaitingProof(proof);\n}`,
  'Bytes & buffer builder':`fn main() {\n  let v = vec.new(16);\n  let a = vec.append(v, "Seeing the Way / ");\n  let b = vec.append(a, "见道");\n  return vec.bytes(b);\n}`,
  'Shared DAG':`型 Tree { Leaf; Pair(a:Tree,b:Tree); }\n函 grow(n:i64, t:Tree) → Tree {\n  返 若(eq(n,0),promote(t),grow(sub(n,1),Pair(t,t)));\n}\n函 main() → i64 {\n  令 tree = grow(30,Leaf);\n  返 配 tree { Leaf => 0; Pair(a,b) => 42; };\n}`,

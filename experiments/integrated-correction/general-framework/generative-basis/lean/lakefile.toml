@@ -754,3 +754,13 @@ roots = ["EvaluativeLegitimacy"]
 name = "RemainingFormalClosures"
 srcDir = "remaining-formal-closures"
 roots = ["RemainingFormalClosures"]
+
+[[lean_lib]]
+name = "CausalMetricEquivalence"
+srcDir = "causal-metric-equivalence"
+roots = ["CausalMetricEquivalence"]
+
+[[lean_lib]]
+name = "GravityAttractionBridge"
+srcDir = "gravity-attraction-bridge"
+roots = ["GravityAttractionBridge"]

@@ -81,14 +81,14 @@ Every track `E1–E5` below must follow the frozen pre-registration workflow bef
 
 ---
 
-## Track E5 · Real Biological & Ecological Systems Against Equally Informed Rivals (Held Rows `EV19`, `T1B`, `T2O`)
+## Track E5 · Real Biological & Ecological Systems Against Equally Informed Rivals (`EV19-v2` Scored; Held Rows `T1B`, `T2O`)
 
-- **Scientific Gap:** Requirement 5 of the evolution/relational programme: testing frozen predictions on a **real published biological or ecological dataset** against the system's own best equally informed model—where data have NOT been opened and ties/losses must be reported honestly.
-- **Already Tracked Held Rows (Cross-Referenced, Not Duplicated Here):**
-  - `EV19` — **Yeast sucrose cooperators/cheaters** (Gore, Youk & van Oudenaarden 2009; Sanchez & Gore 2013; building on `experiments/margin-measured`), **phage & *E. coli* migration** (Kerr et al. 2006), or **wrinkly-spreader mats** (Rainey & Rainey 2003); staged strictly `Scout -> Freeze -> Single-Shot Score -> TESTS.md`.
+- **Scientific Gap:** Requirement 5 of the evolution/relational programme: testing frozen predictions on a **real published biological or ecological dataset** against the system's own best equally informed model—where data are frozen before opening and ties/losses must be reported honestly.
+- **Tracked Rows:**
+  - `EV19` / `EV19-v2` (**Scored 2026-12-07 on `Figueiredo et al. 2021` `CC0-1.0` `dryad.34tmpg4kw`**, `2,873` clones / `700` supernatant assays / `144` populations; after `v1` PLOS SI audit `stage3_no_raw_numeric_table_in_plos_si`): [`RESULTS-v2.md`](../../experiments/horizon-and-system/RESULTS-v2.md) preserves **`2 PASS` (`H3`, `H4`), `1 DEFEATED` (`H2` out-of-regime vs equal-budget additive `R2`), `1 REFUSED_VACUOUS_TARGET` (`H1`)** verbatim under `NEVER_CERTIFIED_BY_FINITE_LOGS` + `Op 14` WASM `"DCERT\x01"`. `EV18` disjoint-donor plural loop remains explicitly untested (`ev18_plural_loop_tested: false`).
   - `T1B` — `T1` on published lake collapse records (`refs/salvage/t1b/kit`, held under Rule 7).
   - `T2O` — `T2` outside fish (`branch t2o`, held under Rule 7).
-- **Prerequisites to Resume:** User selection of candidate system (`EV19` Stage 1) and explicit download approval naming exact file, source, and size.
+- **Prerequisites to Resume (`T1B`, `T2O`, and future `EV18` disjoint-donor mutualism test):** User selection of candidate system and explicit download approval naming exact file, source, and size.
 
 ---
 

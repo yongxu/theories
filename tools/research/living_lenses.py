@@ -418,6 +418,8 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "SlowingDown",
             "FoldBifurcation",
             "Tier1UnifiedSpine",
+            "CausalMetricEquivalence",
+            "GravityAttractionBridge",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",

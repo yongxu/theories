@@ -9,7 +9,7 @@ import {
   materializeOverlayToWen,
   materializeOverlayToClassicalElab,
 } from '../web/worker.mjs';
-import { examples, elabExamples, cggExamples } from '../web/examples.mjs';
+import { examples, stageExamples, elabExamples, cggExamples } from '../web/examples.mjs';
 
 assert.equal(process.versions.node.split('.')[0], '23', 'Use pinned Node 23');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,6 +137,66 @@ console.log('PASS materializeOverlayToClassicalElab compiles in daoli-elab and e
   const html = readFileSync(path.join(root, 'web/index.html'), 'utf8');
   assert.match(html, /Primer · 文 3\.0 速查/);
   assert.match(html, /二十前奏/);
+  assert.match(html, /可执行古典体（行）/);
+  assert.match(html, /一动无标/);
+  assert.match(html, /入口 主。/);
+  assert.match(html, /bytes\.\*/);
+  const execPrimerLine = html.split('\n').find((line) => line.includes('可执行古典体（行）')) || '';
+  for (const removed of ['整', '小整', '闭函']) {
+    assert.ok(!execPrimerLine.includes(removed), `WEN5 executable Primer must not advertise removed type ${removed}`);
+  }
   assert.doesNotMatch(html, /https?:\/\//i, 'offline IDE must contain zero remote URLs');
+
+  // 5. WEN5 Map-native IDE executable classical canons (Stage 0 + Stage 2 parity + live Primer)
+  const panoramaTitle = '文 · 道枢运行篇 (纯文言全栈 · 擦除与污点)';
+  const emitterTitle = '文 · 铸码篇 (纯文言 WASM 发射器)';
+  assert.equal(examples.stage0, stageExamples[panoramaTitle]);
+  {
+    const src = stageExamples[panoramaTitle];
+    assert.ok(src, `missing stageExamples entry: ${panoramaTitle}`);
+    for (const forbidden of ['{', '}', ';', 'i64', 'i32', 'Bytes', 'Closure', 'fn ', 'let ', 'return ', '整', '小整', '列', '闭函', '不大于', '升']) {
+      assert.ok(!src.includes(forbidden), `${panoramaTitle} must stay WEN5 Map-native untyped without ${JSON.stringify(forbidden)}`);
+    }
+  }
+  {
+    const src = stageExamples[emitterTitle];
+    assert.ok(src, `missing stageExamples entry: ${emitterTitle}`);
+    for (const forbidden of ['{', '}', ';', 'i64', 'i32', 'Bytes', 'Closure', 'fn ', 'let ', 'return ', '整', '小整', '列', '闭函', '字节取区', '字节取', '列建', '列接', '列推', '列成']) {
+      assert.ok(!src.includes(forbidden), `${emitterTitle} must stay WEN5 honest WASM substrate without ${JSON.stringify(forbidden)}`);
+    }
+    assert.ok(src.includes('bytes.from_buffer') && src.includes('vec.bytes'), `${emitterTitle} must use honest bytes.*/vec.* substrate calls`);
+  }
+  for (const compiler of ['stage0', 'stage2']) {
+    const panoramaOut = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples[panoramaTitle],
+      runtimeInput: '',
+    });
+    assert.equal(panoramaOut.valid, true, `${compiler} panorama compile/run failed: ${panoramaOut.error}`);
+    assert.equal(panoramaOut.result, '42', `${compiler} panorama must evaluate to 42`);
+    const entry = panoramaOut.audit?.functions?.find((f) => f.name === panoramaOut.audit.entry);
+    assert.deepEqual(entry?.anf_eff, { stratum: 'S2', offers: [15], eff_vars: [] }, `${compiler} panorama ANF effect`);
+
+    const emitterDefault = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples[emitterTitle],
+      runtimeInput: '',
+    });
+    assert.equal(emitterDefault.valid, true, `${compiler} emitter default failed: ${emitterDefault.error}`);
+    const modDefault = new WebAssembly.Module(Uint8Array.from(emitterDefault.resultBytes));
+    assert.equal(new WebAssembly.Instance(modDefault).exports.run(), 42n, `${compiler} emitter empty input -> 42`);
+
+    const emitterEight = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples[emitterTitle],
+      runtimeInput: '8',
+    });
+    assert.equal(emitterEight.valid, true, `${compiler} emitter "8" failed: ${emitterEight.error}`);
+    const modEight = new WebAssembly.Module(Uint8Array.from(emitterEight.resultBytes));
+    assert.equal(new WebAssembly.Instance(modEight).exports.run(), 8n, `${compiler} emitter "8" -> 8`);
+  }
 }
-console.log('PASS all WEN4a examples, Op 15 CGG round-trips, and WEN3 Primer HTML verified');
+console.log('PASS all WEN4a/WEN5 IDE examples, Op 15 CGG round-trips, and WEN3+WEN5 Primer HTML verified');
