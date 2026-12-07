@@ -1,0 +1,12 @@
+{
+  "id": "items3512-closure-boundary",
+  "name": "Items 3, 5, 12 closure boundary lab (J4 legitimacy, mixed-tradeoff anti-scalarity, stochastic percolation & one-way bearer indifference)",
+  "thesis": "becoming",
+  "folder": "experiments/items3512-closure-boundary-lab/RESULTS.md",
+  "frozen": "2026-12-07",
+  "run": "2026-12-07",
+  "outcome": "mixed",
+  "quote": "All three surviving arms (`A1_j4_uncoerced_colearning`, `B1_lexicographic_floor_guard`, `C1_percolation_superthreshold`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal safety (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while counting uncoupled one-way bearers remains strictly `PARAM_INDEP_UNDECIDABLE` (`独 ⊭`, `max_bearer_trajectory_diff = 0.0` across all `50` seeds).",
+  "quote_path": "experiments/items3512-closure-boundary-lab/RESULTS.md",
+  "gloss": "Pre-registered pure-stdlib CPU boundary lab (N=50 unseen seeds 80001..80050, 9 arms, 450 trajectories + 50 one-way bearer invariance checks) across Items 3, 5, and 12: H1 (J4 uncoerced coupled co-learning 0/50 vs coercive shaping 50/50 collapse despite mean_later_endorsement=1.0000), H3 (lexicographic floor guard 0/50 vs linear scalarizers 50/50 breaches), and H5 (super-threshold p=0.32 percolation 0/50 vs sub-threshold p=0.04 49/50 collapse with max_bearer_trajectory_diff=0.0) SUPPORTED; naive rescue walls H2 (uncoerced uncoupled 50/50 collapse), H4 (heavy fixed linear weights w1=w2=15.0 50/50 collapse on asymmetric mixed tradeoffs), and H6 (near-critical p=0.14 > ln(N)/N 50/50 collapse under stochastic shocks) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 3 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, NEVER_CERTIFIED_BY_FINITE_LOGS, and PARAM_INDEP_UNDECIDABLE."
+}
