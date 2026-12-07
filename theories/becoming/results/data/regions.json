@@ -2361,6 +2361,21 @@
       "note": "U4: rows stated on the grammar under named hypotheses, each with a countermodel and a fit; outside_leaves_no_offspring (GroupEnding.Flow.all_end), descent_forms_no_dependence",
       "region": "method"
     },
+    "Becoming.RootForms.Occurrences": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms on the grammar for occurrence, web, and role boundary rows (U4B)"
+    },
+    "Becoming.RootForms.Persistence": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 persistence root forms on the grammar and Valuation.significant_iff recovery (U4B)"
+    },
+    "Becoming.RootForms.Processes": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms on the grammar for valuation, process untaken, overdetermined, and widening rows (U4B)"
+    },
     "Becoming.RouteFormation": {
       "base": "general",
       "note": "code alone supplies no route",
