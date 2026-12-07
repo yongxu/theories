@@ -31,6 +31,15 @@ HOTSPOT_EXACT = frozenset({
     "theories/becoming/LIVING-LENSES.md",
     "theories/becoming/LIVING-LENSES.zh.md",
     "theories/becoming/results/KERNEL-INDEX.md",
+    "theories/becoming/results/data/living-lenses.json",
+    "theories/becoming/results/data/m5_retirement_manifest.json",
+    "theories/becoming/ONE-PAGE.md",
+    "theories/becoming/ONE-PAGE.zh.md",
+    "theories/becoming/KERNEL.md",
+    "theories/becoming/KERNEL.zh.md",
+    "theories/becoming/topics/START-HERE.md",
+    "theories/becoming/topics/START-HERE.zh.md",
+    "_process/navigation/zh-editions.json",
     "FOUNDATION-FREEZE-v1.json",
     "papers/CATALOG.json",
     "sources/README.md",
@@ -77,6 +86,11 @@ def _resolve_ref(repo: Path, ref: str) -> str:
     return proc.stdout.strip()
 
 
+def _try_resolve_ref(repo: Path, ref: str) -> str | None:
+    proc = _git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}", check=False)
+    return proc.stdout.strip() if proc.returncode == 0 else None
+
+
 def _is_ancestor(repo: Path, anc: str, desc: str) -> bool:
     proc = _git(repo, "merge-base", "--is-ancestor", anc, desc, check=False)
     return proc.returncode == 0
@@ -97,9 +111,41 @@ def _lock_head(repo: Path) -> Iterator[None]:
             fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
 
-def _changed_files(repo: Path, base_sha: str, target_sha: str) -> list[str]:
-    mb = _git(repo, "merge-base", base_sha, target_sha).stdout.strip()
-    out = _git(repo, "diff", "--name-only", f"{mb}..{target_sha}").stdout
+def _changed_files_against_heads(
+    repo: Path,
+    head_sha: str,
+    branch_sha: str,
+    base_sha: str | None,
+) -> list[str]:
+    """Return paths modified by `branch_sha` excluding already-landed `head_sha` or `base_sha` commits.
+
+    Prevents false-positive hotspot rejections when a peer branches off a newer `main`
+    containing `HC1` registration commits that `integration/physics-frontier` has not synced yet.
+    """
+    mb_head = _git(repo, "merge-base", head_sha, branch_sha).stdout.strip()
+    if base_sha is not None:
+        mb_base_proc = _git(repo, "merge-base", base_sha, branch_sha, check=False)
+        if mb_base_proc.returncode == 0:
+            mb_base = mb_base_proc.stdout.strip()
+            if _is_ancestor(repo, mb_head, mb_base):
+                out = _git(repo, "diff", "--name-only", f"{mb_base}..{branch_sha}").stdout
+                return [ln.strip() for ln in out.splitlines() if ln.strip()]
+            if _is_ancestor(repo, mb_base, mb_head):
+                out = _git(repo, "diff", "--name-only", f"{mb_head}..{branch_sha}").stdout
+                return [ln.strip() for ln in out.splitlines() if ln.strip()]
+            out = _git(
+                repo,
+                "log",
+                "--no-merges",
+                "--name-only",
+                "--pretty=format:",
+                branch_sha,
+                "--not",
+                head_sha,
+                base_sha,
+            ).stdout
+            return sorted({ln.strip() for ln in out.splitlines() if ln.strip()})
+    out = _git(repo, "diff", "--name-only", f"{mb_head}..{branch_sha}").stdout
     return [ln.strip() for ln in out.splitlines() if ln.strip()]
 
 
@@ -149,13 +195,22 @@ def cmd_status(repo: Path, head_ref: str, base_ref: str) -> dict:
     base_sha = _resolve_ref(repo, base_ref)
     head_sha = _resolve_ref(repo, head_ref)
     ahead = int(_git(repo, "rev-list", "--count", f"{base_sha}..{head_sha}").stdout.strip())
-    peer_refs: dict[str, str] = {}
+    peer_refs: dict[str, dict[str, object]] = {}
     for pattern in ("refs/heads/antigravity/cfp11*", "refs/heads/antigravity/cfp12*", "refs/heads/antigravity/cfp13*"):
         out = _git(repo, "for-each-ref", "--format=%(refname:short) %(objectname)", pattern).stdout
         for ln in out.splitlines():
             parts = ln.strip().split(None, 1)
             if len(parts) == 2:
-                peer_refs[parts[0]] = parts[1]
+                bname, bsha = parts
+                merged = _is_ancestor(repo, bsha, head_sha)
+                ahead_of_head = 0 if merged else int(
+                    _git(repo, "rev-list", "--count", f"{head_sha}..{bsha}").stdout.strip()
+                )
+                peer_refs[bname] = {
+                    "sha": bsha,
+                    "merged_into_head": merged,
+                    "ahead_of_head": ahead_of_head,
+                }
     return {
         "status": "ok",
         "build_check": False,
@@ -174,13 +229,15 @@ def cmd_land(
     note: str,
     head_ref: str,
     allow_hotspots: bool,
+    base_ref: str = DEFAULT_BASE,
 ) -> dict:
     with _lock_head(repo):
         head_sha = _resolve_ref(repo, head_ref)
         branch_sha = _resolve_ref(repo, branch)
+        base_sha = _try_resolve_ref(repo, base_ref)
 
         if not allow_hotspots:
-            changed = _changed_files(repo, head_sha, branch_sha)
+            changed = _changed_files_against_heads(repo, head_sha, branch_sha, base_sha)
             violations = _find_hotspot_violations(changed)
             if violations:
                 raise FastHeadError(
@@ -280,6 +337,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_land.add_argument("--branch", required=True, help="Source branch or commit SHA to land.")
     p_land.add_argument("--note", required=True, help="Merge commit message.")
     p_land.add_argument("--head", default=DEFAULT_HEAD)
+    p_land.add_argument("--base", default=DEFAULT_BASE)
     p_land.add_argument("--allow-hotspots", action="store_true", help="Bypass hotspot guard (tests only).")
 
     p_sync = sub.add_parser("sync-main", help="Sync main into fast-head without build checks.")
@@ -295,7 +353,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "status":
             payload = cmd_status(repo, args.head, args.base)
         elif args.cmd == "land":
-            payload = cmd_land(repo, args.branch, args.note, args.head, args.allow_hotspots)
+            payload = cmd_land(repo, args.branch, args.note, args.head, args.allow_hotspots, args.base)
         elif args.cmd == "sync-main":
             payload = cmd_sync_main(repo, args.head, args.base)
         else:

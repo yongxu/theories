@@ -98,38 +98,89 @@ class PhysicsFastHeadTests(unittest.TestCase):
             self.assertEqual(res_re["status"], "already_merged")
             self.assertEqual(res_re["new_sha"], res_b["new_sha"])
 
-    def test_hotspot_guard_blocks_lakefile_and_becoming_core(self) -> None:
+    def test_hotspot_guard_blocks_all_protected_hotspots(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = self._init_temp_repo(tmp)
             head_before = _git(repo, "rev-parse", "integration/physics-frontier")
 
-            _git(repo, "checkout", "-b", "antigravity/bad-lakefile", "main")
-            _commit_file(
-                repo,
-                "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
-                "name = 'oops'\n",
-                "touch lakefile",
-            )
-
-            _git(repo, "checkout", "-b", "antigravity/bad-core", "main")
-            _commit_file(
-                repo,
-                "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Modal.lean",
-                "-- core edit\n",
-                "touch becoming core",
-            )
+            cases = [
+                (
+                    "antigravity/bad-lakefile",
+                    "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+                ),
+                (
+                    "antigravity/bad-core",
+                    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Modal.lean",
+                ),
+                (
+                    "antigravity/bad-lenses-json",
+                    "theories/becoming/results/data/living-lenses.json",
+                ),
+                (
+                    "antigravity/bad-one-page",
+                    "theories/becoming/ONE-PAGE.md",
+                ),
+                (
+                    "antigravity/bad-kernel-md",
+                    "theories/becoming/KERNEL.md",
+                ),
+            ]
+            for bname, rel in cases:
+                _git(repo, "checkout", "-b", bname, "main")
+                _commit_file(repo, rel, "bad edit\n", f"touch {rel}")
             _git(repo, "checkout", "main")
 
-            for bad_branch in ("antigravity/bad-lakefile", "antigravity/bad-core"):
+            for bname, _ in cases:
                 with self.assertRaises(physics_fast_head.FastHeadError) as ctx:
                     physics_fast_head.cmd_land(
-                        repo, bad_branch, "bad", "integration/physics-frontier", False
+                        repo, bname, "bad", "integration/physics-frontier", False
                     )
                 self.assertEqual(ctx.exception.code, "hotspot_violation")
                 self.assertEqual(
                     _git(repo, "rev-parse", "integration/physics-frontier"),
                     head_before,
                 )
+
+    def test_peer_branched_off_newer_main_with_hc1_hotspots_lands_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._init_temp_repo(tmp)
+
+            # Advance fast-head on an older main.
+            _git(repo, "checkout", "-b", "antigravity/cfp11a-old", "main")
+            _commit_file(repo, "pkg_a/A.lean", "-- A\n", "add A")
+            _git(repo, "checkout", "main")
+            physics_fast_head.cmd_land(
+                repo, "antigravity/cfp11a-old", "land A", "integration/physics-frontier", False
+            )
+
+            # Advance main with HC1 hotspot edits while integration/physics-frontier is still behind.
+            _commit_file(
+                repo,
+                "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+                "name = 'HC1'\n",
+                "HC1 update on main",
+            )
+            _commit_file(
+                repo,
+                "theories/becoming/results/data/living-lenses.json",
+                "{}\n",
+                "HC1 lens json",
+            )
+
+            # Peer branches off newer main and only edits its own disjoint path.
+            _git(repo, "checkout", "-b", "antigravity/cfp12-new-main", "main")
+            _commit_file(repo, "pkg_c/C.lean", "-- C\n", "add C")
+            _git(repo, "checkout", "main")
+
+            res = physics_fast_head.cmd_land(
+                repo, "antigravity/cfp12-new-main", "land C", "integration/physics-frontier", False
+            )
+            self.assertEqual(res["status"], "merged")
+            self.assertFalse(res["build_check"])
+            self.assertEqual(
+                _git(repo, "show", "integration/physics-frontier:pkg_c/C.lean"),
+                "-- C",
+            )
 
     def test_conflict_rejected_cleanly_without_ref_mutation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -155,12 +206,15 @@ class PhysicsFastHeadTests(unittest.TestCase):
             self.assertIn("shared/Note.md", ctx.exception.details.get("conflicts", []))
             self.assertEqual(_git(repo, "rev-parse", "integration/physics-frontier"), head_mid)
 
-    def test_sync_main_and_status_json(self) -> None:
+    def test_sync_main_and_status_peer_visibility(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = self._init_temp_repo(tmp)
 
             _git(repo, "checkout", "-b", "antigravity/cfp11a-feat", "main")
             _commit_file(repo, "feat/F.lean", "-- F\n", "add F")
+
+            _git(repo, "checkout", "-b", "antigravity/cfp11b-unlanded", "main")
+            sha_unlanded = _commit_file(repo, "feat/G.lean", "-- G\n", "add G")
             _git(repo, "checkout", "main")
 
             physics_fast_head.cmd_land(
@@ -201,7 +255,13 @@ class PhysicsFastHeadTests(unittest.TestCase):
             self.assertEqual(status_json["status"], "ok")
             self.assertFalse(status_json["build_check"])
             self.assertGreaterEqual(status_json["ahead_of_base"], 1)
-            self.assertIn("antigravity/cfp11a-feat", status_json["peer_branches"])
+
+            peers = status_json["peer_branches"]
+            self.assertTrue(peers["antigravity/cfp11a-feat"]["merged_into_head"])
+            self.assertEqual(peers["antigravity/cfp11a-feat"]["ahead_of_head"], 0)
+            self.assertEqual(peers["antigravity/cfp11b-unlanded"]["sha"], sha_unlanded)
+            self.assertFalse(peers["antigravity/cfp11b-unlanded"]["merged_into_head"])
+            self.assertEqual(peers["antigravity/cfp11b-unlanded"]["ahead_of_head"], 1)
 
     def test_python_hygiene_no_bare_asserts_or_home_paths(self) -> None:
         for py_path in (

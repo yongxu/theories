@@ -40,15 +40,19 @@ When $\Delta x \lesssim \ell_P$, finite boundary capacity saturates ($\beta < \b
 - **Fast Collaboration Head (`integration/physics-frontier`) — ZERO build checks, `< 0.2s`, `0` extra disk:**
   Managed by [`tools/research/physics_fast_head.py`](../../../tools/research/physics_fast_head.py) using worktree-free `git merge-tree --write-tree` + CAS `git update-ref`:
   ```bash
-  # Check fast-head status & peer branch SHAs
+  # Zero-checkout bootstrap from any branch/worktree (works even before main has the script):
+  git show integration/physics-frontier:tools/research/physics_fast_head.py | \
+    python3 -B - --repo "$(git rev-parse --show-toplevel)" status
+
+  # Check fast-head status & peer branch SHAs (when checked out):
   python3 -B tools/research/physics_fast_head.py status
 
-  # Land Phase-1 Lean / labs / handoffs immediately (NO Lean build, NO hotspots)
+  # Land Phase-1 Lean / labs / handoffs immediately (NO Lean build, NO hotspots; works via pipe too):
   python3 -B tools/research/physics_fast_head.py land \
     --branch <your-branch> \
     --note "fast-head: <concise summary>"
 
-  # Sync main into integration/physics-frontier when main advances
+  # Sync main into integration/physics-frontier when main advances:
   python3 -B tools/research/physics_fast_head.py sync-main
   ```
   Peers can immediately inspect each other's latest files and theorem signatures via `git show integration/physics-frontier:<path>` or `git merge integration/physics-frontier` without waiting for `CC2` Heavy Lean Slots.
