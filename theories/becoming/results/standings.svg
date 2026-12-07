@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1105" width="960" height="1105" role="img" aria-labelledby="standings-title standings-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="standings-title">The 117 central declarations and the grammar’s laws</title>
-<desc id="standings-desc">Each square is one central declaration, a Lean statement that a row of the coverage file names as central (its 17 rows, phases, differentiations and domains, list 126 central rows, nine declarations twice, so 117 distinct), placed against the edge of one root, how far the one root reaches (08 §7). 16 are read as cases of grammar laws and 12 as a root form at one step, under a stated hypothesis; the rest are counting, below the grammar, or stand at a named distance, each with its reason.</desc>
+<desc id="standings-desc">Each square is one central declaration, a Lean statement that a row of the coverage file names as central (its 17 rows, phases, differentiations and domains, list 126 central rows, nine declarations twice, so 117 distinct), placed against the edge of one root, how far the one root reaches (08 §7). 16 are read as cases of grammar laws and 19 as a root form at one step, under a stated hypothesis; the rest are counting, below the grammar, or stand at a named distance, each with its reason.</desc>
 <rect x="0.5" y="0.5" width="959" height="1104" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="40" font-size="22" font-weight="bold" text-anchor="start" fill="#1c1917">The 117 central declarations and the grammar’s laws</text>
 <text x="24" y="64" font-size="14" text-anchor="start" fill="#57534e">Each square is one central declaration, a Lean statement that a row of the coverage file names as</text>
 <text x="24" y="82" font-size="14" text-anchor="start" fill="#57534e">central (its 17 rows, phases, differentiations and domains, list 126 central rows, nine declarations</text>
 <text x="24" y="100" font-size="14" text-anchor="start" fill="#57534e">twice, so 117 distinct), placed against the edge of one root, how far the one root reaches (08 §7). 16</text>
-<text x="24" y="118" font-size="14" text-anchor="start" fill="#57534e">are read as cases of grammar laws and 12 as a root form at one step, under a stated hypothesis; the rest</text>
+<text x="24" y="118" font-size="14" text-anchor="start" fill="#57534e">are read as cases of grammar laws and 19 as a root form at one step, under a stated hypothesis; the rest</text>
 <text x="24" y="136" font-size="14" text-anchor="start" fill="#57534e">are counting, below the grammar, or stand at a named distance, each with its reason.</text>
 <rect x="24" y="172" width="12" height="12" rx="1.5" fill="#1c1917" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="172" width="12" height="12" rx="1.5" fill="#1c1917" stroke="#57534e" stroke-width="0.6"/>
@@ -42,7 +42,14 @@
 <rect x="159" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
 <rect x="174" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
 <rect x="189" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="307" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">12 under a stated hypothesis</text>
+<rect x="204" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="219" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="234" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="249" y="296" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="24" y="311" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="39" y="311" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="54" y="311" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<text x="286" y="307" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">19 under a stated hypothesis</text>
 <text x="286" y="325" font-size="14" text-anchor="start" fill="#57534e">root forms at one step (each hypothesis needed over a finite witness and met by</text>
 <text x="286" y="343" font-size="14" text-anchor="start" fill="#57534e">definitions alone)</text>
 <text x="286" y="361" font-size="14" text-anchor="start" fill="#1c1917">For example, GroupEnding.Flow.all_end: Where every member of a generation is not</text>
@@ -59,7 +66,7 @@
 <text x="286" y="467" font-size="14" text-anchor="start" fill="#1c1917">For example, RelativePosition.rise_needs_fall, in its record's law: No change</text>
 <text x="286" y="485" font-size="14" text-anchor="start" fill="#1c1917">raises every part's position, and a part's rise needs another part's fall</text>
 <line x1="24" y1="502" x2="936" y2="502" stroke="#e7e5e4"/>
-<text x="24" y="522" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">83 at a named distance, each with its reason</text>
+<text x="24" y="522" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">76 at a named distance, each with its reason</text>
 <rect x="24" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="54" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
@@ -76,9 +83,7 @@
 <rect x="219" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="234" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="249" y="538" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="24" y="553" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="39" y="553" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="549" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">18 connected</text>
+<text x="286" y="549" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">16 connected</text>
 <text x="286" y="567" font-size="14" text-anchor="start" fill="#57534e">reaching grammar theorems without being declared a case of one</text>
 <rect x="24" y="586" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="586" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
@@ -141,26 +146,21 @@
 <rect x="84" y="694" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="99" y="694" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="114" y="694" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="129" y="694" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="705" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">8 at a represented model</text>
+<text x="286" y="705" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">7 at a represented model</text>
 <text x="286" y="723" font-size="14" text-anchor="start" fill="#57534e">representations and not derivations</text>
 <rect x="24" y="742" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="742" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="54" y="742" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <text x="286" y="753" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">3 on their own carrier</text>
-<rect x="24" y="772" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="783" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">1 law of its model</text>
-<rect x="24" y="802" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="39" y="802" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="54" y="802" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="813" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">3 keeping significance free</text>
+<text x="286" y="783" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">0 law of its model</text>
+<text x="286" y="813" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">0 keeping significance free</text>
 <text x="286" y="831" font-size="14" text-anchor="start" fill="#57534e">as chapter 7 intends</text>
 <text x="24" y="858" font-size="13" text-anchor="start" fill="#57534e">A named distance says why a declaration is not read as a case of grammar theorems; the edge record does not show</text>
 <text x="24" y="875" font-size="13" text-anchor="start" fill="#57534e">that a distance is a gap or a failure. The hypotheses ranking results take, the continuation condition and the</text>
 <text x="24" y="892" font-size="13" text-anchor="start" fill="#57534e">requirement on an order each takes (in many, C; in the direction's, J1 and J2; in others, self-concern), are not</text>
 <text x="24" y="909" font-size="13" text-anchor="start" fill="#57534e">among these: none stands on the edge.</text>
-<text x="24" y="930" font-size="13" text-anchor="start" fill="#57534e">Each declaration's place is in the edge record, one-root-to-its-edge: 61 have a basis in words, in its data, and</text>
-<text x="24" y="947" font-size="13" text-anchor="start" fill="#57534e">the other 56 the label a rule gives; the page of each record whose laws name a declaration prints its place,</text>
+<text x="24" y="930" font-size="13" text-anchor="start" fill="#57534e">Each declaration's place is in the edge record, one-root-to-its-edge: 78 have a basis in words, in its data, and</text>
+<text x="24" y="947" font-size="13" text-anchor="start" fill="#57534e">the other 39 the label a rule gives; the page of each record whose laws name a declaration prints its place,</text>
 <text x="24" y="964" font-size="13" text-anchor="start" fill="#57534e">with what it rests on. 08 §7's table of places gives no reason for the classes with balance in their statements</text>
 <text x="24" y="981" font-size="13" text-anchor="start" fill="#57534e">(it gives an example), on amounts and laws of their models, and places the 15 at a represented model and the 6</text>
 <text x="24" y="998" font-size="13" text-anchor="start" fill="#57534e">on their own carrier by F5's verified items: theorems, each carried by a law, that state a row of that law's</text>

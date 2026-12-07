@@ -11,6 +11,216 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 9
 
+<a id="module-11bfbfc22cc8"></a>
+
+<details>
+<summary>ReflectiveCaptureAndOpenFutureOpenFuture.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean`
+
+Imports: `ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L28) | 28 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_mono_targets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L35) | 35 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L44) | 44 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L66) | 66 |
+| [ConstructiveSynthesis.ReflectiveCapture.irreversibleBranch_guard_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L113) | 113 |
+| [ConstructiveSynthesis.ReflectiveCapture.leftTrap_absorbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L117) | 117 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_strictly_stronger_than_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L135) | 135 |
+| [ConstructiveSynthesis.ReflectiveCapture.openBoolProcess_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L169) | 169 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_not_stronger_than_arbitrary_safety](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L183) | 183 |
+| [ConstructiveSynthesis.ReflectiveCapture.irrevCoupled_lock_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L210) | 210 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_lost_under_irreversible_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L229) | 229 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L253) | 253 |
+| [ConstructiveSynthesis.ReflectiveCapture.reach_lift_hetero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L273) | 273 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_step_lifting_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L289) | 289 |
+| [ConstructiveSynthesis.ReflectiveCapture.revocableCoupled_return_anchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L320) | 320 |
+| [ConstructiveSynthesis.ReflectiveCapture.revocable_coupling_preserves_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L326) | 326 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_independent_of_significance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L359) | 359 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L370) | 370 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L389) | 389 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_protection_duty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L405) | 405 |
+| [ConstructiveSynthesis.ReflectiveCapture.coarseContinuationProcess_reach_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L428) | 428 |
+| [ConstructiveSynthesis.ReflectiveCapture.carryingRenewal_iff_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L453) | 453 |
+| [ConstructiveSynthesis.ReflectiveCapture.keeps_iff_openFuture_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L486) | 486 |
+| [ConstructiveSynthesis.ReflectiveCapture.keeping_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L500) | 500 |
+| [ConstructiveSynthesis.ReflectiveCapture.keeping_greatest_openFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L508) | 508 |
+| [ConstructiveSynthesis.ReflectiveCapture.no_juncture_of_openFuture_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L519) | 519 |
+| [ConstructiveSynthesis.ReflectiveCapture.juncture_blocks_openFuture_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L527) | 527 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ReflectiveCapture.OpenFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L22) (L22)
+- `inductive` [ConstructiveSynthesis.ReflectiveCapture.SafeBranchState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L76) (L76)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.safeGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L82) (L82)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L85) (L85)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L107) (L107)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.branchTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L110) (L110)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.openBoolProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L163) (L163)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.boolTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L166) (L166)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.irrevCoupledStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L191) (L191)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.irrevCoupledProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L203) (L203)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.coupledBoolTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L206) (L206)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.liftTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L244) (L244)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.revocableCoupledStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L305) (L305)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.revocableCoupledProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L317) (L317)
+- `structure` [ConstructiveSynthesis.ReflectiveCapture.OpenFutureInstance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L350) (L350)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.coarseContinuationProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L419) (L419)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.renewalSource](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean#L423) (L423)
+
+</details>
+
+<a id="module-1709e45f16f8"></a>
+
+<details>
+<summary>ReflectiveCaptureAndOpenFutureTheory.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean`
+
+Imports: `Becoming.Frame`, `Becoming.Viability`, `Becoming.Diagonal`, `Becoming.RuleCapture`, `Becoming.ClosedCapture`, `Becoming.EvaluativeIndependence`, `Becoming.Significance`, `Becoming.GrammarMap`, `Becoming.Junctures`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L99) | 99 |
+| [ConstructiveSynthesis.ReflectiveCapture.readsShare_implies_stateful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L111) | 111 |
+| [ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare.reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L117) | 117 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_turn_locked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L136) | 136 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_locked_stays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L150) | 150 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_locked_rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L158) | 158 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_locked_not_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L172) | 172 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_order_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L187) | 187 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_upward_perturbation_stays_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L212) | 212 |
+| [ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist.of_respects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L296) | 296 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_coarsening_irreversible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L305) | 305 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_merges_stay_merged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L320) | 320 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L331) | 331 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L354) | 354 |
+| [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.run_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L389) | 389 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_after_coarsening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L408) | 408 |
+| [ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L461) | 461 |
+| [ConstructiveSynthesis.ReflectiveCapture.lawvere_self_refining_unfolding_never_closes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L473) | 473 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L107) (L107)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.natPreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L123) (L123)
+- `structure` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L239) (L239)
+- `structure` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L246) (L246)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L252) (L252)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L259) (L259)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.receiptAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L266) (L266)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L273) (L273)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.RespectsObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L278) (L278)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L287) (L287)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.obsReceiptAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean#L398) (L398)
+
+</details>
+
+<a id="module-640d39b0030d"></a>
+
+<details>
+<summary>ReflectiveCaptureAndOpenFutureWitnesses.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean`
+
+Imports: `ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_strictly_weaker_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L19) | 19 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L30) | 30 |
+| [ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L72) | 72 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_surviving_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L81) | 81 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_draining_substrate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L92) | 92 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_blind_from_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L103) | 103 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L121) | 121 |
+| [ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L162) | 162 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_surviving_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L170) | 170 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_draining_substrate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L179) | 179 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L198) | 198 |
+| [ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L242) | 242 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L256) | 256 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ReflectiveCapture.witnessStepSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L51) (L51)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.witnessUpdateQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L57) (L57)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L65) (L65)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.activeCoarsenQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L145) (L145)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.fullObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L151) (L151)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L155) (L155)
+
+</details>
+
+<a id="module-51c8761b6d75"></a>
+
+<details>
+<summary>StochasticDissipativity.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean`
+
+Imports: `ConstructiveSynthesis.VilleSupermartingale`, `Becoming.Kernel.DissipativeOpen`, `OperationalSpace.RealScale`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.StochasticDissipativity.stepExp_eq_treeExp_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L57) | 57 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L66) | 66 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L78) | 78 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L89) | 89 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L102) | 102 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L117) | 117 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L127) | 127 |
+| [ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L165) | 165 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L192) | 192 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L201) | 201 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L208) | 208 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L217) | 217 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L249) | 249 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L268) | 268 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L283) | 283 |
+| [ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L296) | 296 |
+| [ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L309) | 309 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.finsetSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L324) | 324 |
+| [ConstructiveSynthesis.StochasticDissipativity.finset_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L343) | 343 |
+| [ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L392) | 392 |
+| [ConstructiveSynthesis.StochasticDissipativity.fairCoin_stepExp_pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L397) | 397 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L402) | 402 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L416) | 416 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L431) | 431 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_depends_on_coin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L439) | 439 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L445) | 445 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L450) | 450 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L467) | 467 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L476) | 476 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L495) | 495 |
+
+Definitions and types:
+
+- `structure` [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L49) (L49)
+- `abbrev` [ConstructiveSynthesis.StochasticDissipativity.realOrderedScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L151) (L151)
+- `abbrev` [ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L154) (L154)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.SureDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L159) (L159)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.historyComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L181) (L181)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.fairCoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L364) (L364)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L368) (L368)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L372) (L372)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L376) (L376)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L380) (L380)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L384) (L384)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L388) (L388)
+
+</details>
+
 <a id="module-e68f334c3679"></a>
 
 <details>

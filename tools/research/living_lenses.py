@@ -276,6 +276,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "ProjectionAudit",
             "MovingFeatureCone",
             "FrontierB",
+            "AttentionCommonsFraming",
         ],
         "razor": {
             "native_predicament_en": "When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?",
@@ -425,6 +426,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "GravityAttractionBridge",
             "CausalContinuumPreGeometry",
             "LorentzianContinuumEmergence",
+            "TypeIIIQNEC",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",

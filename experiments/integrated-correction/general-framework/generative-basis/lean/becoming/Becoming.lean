@@ -88,6 +88,8 @@ import Becoming.RootForms
 import Becoming.RootForms.Occurrences
 import Becoming.RootForms.Processes
 import Becoming.RootForms.Persistence
+import Becoming.RootForms.Connected
+import Becoming.RootForms.BoundariesAndCensus
 import Becoming.Founding
 import Becoming.Drift
 import Becoming.Space

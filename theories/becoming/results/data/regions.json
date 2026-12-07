@@ -2361,6 +2361,16 @@
       "note": "U4: rows stated on the grammar under named hypotheses, each with a countermodel and a fit; outside_leaves_no_offspring (GroupEnding.Flow.all_end), descent_forms_no_dependence",
       "region": "method"
     },
+    "Becoming.RootForms.BoundariesAndCensus": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms and strict relational_part skeletons for boundary, represented-model, free-significance, and balance rows (U4C)"
+    },
+    "Becoming.RootForms.Connected": {
+      "region": "root",
+      "base": "grammar",
+      "note": "Standing 2 root forms and strict relational_part skeletons for all 14 remaining connected central rows (U4C)"
+    },
     "Becoming.RootForms.Occurrences": {
       "region": "root",
       "base": "grammar",

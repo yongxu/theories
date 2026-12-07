@@ -3,7 +3,6 @@ import Becoming.ClosedCapture
 import Becoming.RuleCapture
 import Becoming.ValuationFrames
 import Becoming.RegimeMargin
-import Becoming.PaceCore
 
 /-!
 # Persistence root forms: closed-region persistence and valuation
@@ -577,37 +576,6 @@ theorem significant_iff_at_model : type_of% @Valuation.significant_iff := by
 /-- Certificate tying `Valuation.significant_iff` to `significant_iff_at_model`. -/
 theorem significant_iff_certified :
     @Valuation.significant_iff = @significant_iff_at_model := rfl
-
-/-! ## Relational part: `Pace.rule_until_reading` -/
-
-private theorem nat_step_reaches_below (r : Nat) :
-    ∀ t, t ≤ r → «所闭» (fun m n : Nat => n = m + 1 ∧ m < r) 0 t
-  | 0, _ => «所闭之自反» _ 0
-  | t + 1, hle =>
-    «所闭之传递» (nat_step_reaches_below r t (Nat.le_of_succ_le hle))
-      («缘在所闭» ⟨rfl, hle⟩)
-
-/-- **`Pace.rule_until_reading` at its model, its relational part.** Persistence of the initial rule
-along `m → m + 1` (`m < r`) uses `Pace.paced_succ` and `Nat` step induction (`nat_step_reaches_below`). -/
-theorem rule_until_reading_at_model : type_of% @Pace.rule_until_reading := by
-  intro S R f h reads r before c t le
-  exact closed_holds_reached
-    (rel := fun m n : Nat => n = m + 1 ∧ m < r)
-    (region := fun n : Nat => (Pace.paced f h reads c n).2 = c.2)
-    (start := 0) (target := t)
-    (fun m _ hm ⟨stepEq, hLt⟩ => by
-      subst stepEq
-      have at_next : Pace.paced f h reads c (m + 1) =
-          (f (Pace.paced f h reads c m).1 (Pace.paced f h reads c m).2,
-            (Pace.paced f h reads c m).2) :=
-        (Pace.paced_succ c m).trans (congrArg (fun b => Pace.turn f h b _) (before m hLt))
-      exact (congrArg Prod.snd at_next).trans hm)
-    rfl
-    (nat_step_reaches_below r t le)
-
-/-- Certificate tying `Pace.rule_until_reading` to `rule_until_reading_at_model`. -/
-theorem rule_until_reading_certified :
-    @Pace.rule_until_reading = @rule_until_reading_at_model := rfl
 
 end Persistence
 

@@ -151,7 +151,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -197,7 +198,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ]
     },
     "L1-L3-constructive": {
@@ -290,7 +292,8 @@
         "CausalMetricEquivalence",
         "CausalContinuumPreGeometry",
         "FallibleInquiry",
-        "RenewalBridge"
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -381,7 +384,8 @@
         "CausalMetricEquivalence",
         "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
-        "RenewalBridge"
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "compat_alias_modules": []
     }
