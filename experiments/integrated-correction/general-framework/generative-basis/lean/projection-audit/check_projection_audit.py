@@ -18,6 +18,7 @@ Enforces without modifying shared `module_checker.py`:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -174,7 +175,10 @@ def _run_per_module_env_audit(receipt: dict) -> dict[str, dict]:
     return per_module
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Verify ProjectionAudit Lean 4 package.")
+    parser.add_argument("--with-tampers", action="store_true", help="Also run sibling tampers.json suite.")
+    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     for path in SOURCE_FILES:
         mc.require(path.is_file(), f"Missing ProjectionAudit source file: {path}")
         audit_source_hygiene(path)
@@ -199,6 +203,8 @@ def main() -> None:
         required_declarations=("ProjectionAudit.projection_audit_master_witnesses",),
         strict_env_audit=True,
         allow_unreceipted_deps=True,
+        tampers_file=HERE / "tampers.json",
+        with_tampers=args.with_tampers,
     )
 
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))

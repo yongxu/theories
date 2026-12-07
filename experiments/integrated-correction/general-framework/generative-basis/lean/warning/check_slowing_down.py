@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on slowing down before a condition's own end.
+"""Check the periphery module on slowing down before a condition's own end (supports --with-tampers).
 
 `SlowingDown` imports Mathlib's variance, covariance, independence, derivatives and limits, and no
 core module, so it is compiled with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'slowing_down_tampers.json',
     )
 
 

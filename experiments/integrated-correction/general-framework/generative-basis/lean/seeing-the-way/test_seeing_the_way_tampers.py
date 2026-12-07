@@ -6,14 +6,25 @@ Every negative case requires `(RuntimeError, ValueError)` with its EXACT intende
 """
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+LEAN_ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+BECOMING_DIR = LEAN_ROOT / "becoming"
+if str(BECOMING_DIR) not in sys.path:
+    sys.path.insert(0, str(BECOMING_DIR))
+import check_becoming as core  # noqa: E402
 import check_seeing_the_way as chk  # noqa: E402
+import module_checker as mc  # noqa: E402
 
 
 def expect_fail(label: str, expected_substr: str, fn) -> None:
@@ -287,7 +298,40 @@ def main() -> None:
         summary["notation_syntax_constants"] == len(chk.ALLOWED_SYNTAX_SUGAR["SeeingTheWay.Glyphs"]),
         ("Expected exact Glyphs syntax-sugar count", summary),
     )
-    print("test_seeing_the_way_tampers: PASS (27/27 negative + 1 positive)")
+
+    # 5. Real Lean negative kernel tamper (only when compiled .olean root is provided or .lake exists)
+    olean_root = (
+        Path(os.environ["BECOMING_OLEAN_ROOT"])
+        if os.environ.get("BECOMING_OLEAN_ROOT")
+        else (LEAN_ROOT / ".lake" / "build" / "lib" / "lean")
+    )
+    if olean_root.is_dir():
+        command, _, _ = core.resolve_lean(HERE, chk.TOOLCHAIN, chk.DEFAULT_LEAN)
+        env = {**os.environ, "LEAN_PATH": str(olean_root)}
+        with tempfile.TemporaryDirectory(prefix="stw-lean-tamper-") as td:
+            tdir = Path(td)
+            pos = tdir / "Pos.lean"
+            pos.write_text(
+                "import SeeingTheWay\nopen «见道»\n"
+                "example : Unrestricted «人机共见构».sig := «人机正见证».2.2.2.2.2.2.2.2.1\n",
+                encoding="utf-8",
+            )
+            p_pos = subprocess.run([*command, str(pos)], cwd=str(tdir), env=env, text=True, capture_output=True, timeout=120)
+            chk.require(p_pos.returncode == 0, ("SeeingTheWay positive control failed", p_pos.stdout + p_pos.stderr))
+
+            neg = tdir / "Neg.lean"
+            neg.write_text(
+                "import SeeingTheWay\nopen «见道»\n"
+                "example : Unrestricted «偏私关切» := «去无偏则失普遍关切».2.2.2.2.2.2.1\n",
+                encoding="utf-8",
+            )
+            p_neg = subprocess.run([*command, str(neg)], cwd=str(tdir), env=env, text=True, capture_output=True, timeout=120)
+            chk.require(p_neg.returncode != 0, "SeeingTheWay negative tamper unexpectedly compiled!")
+            low = (p_neg.stdout + p_neg.stderr).lower()
+            chk.require("unknown identifier" not in low and "unknown constant" not in low, ("Missing symbol in negative tamper", p_neg.stdout + p_neg.stderr))
+            print("test_seeing_the_way_tampers: PASS (27/27 negative + 1 positive + Lean negative tamper)")
+    else:
+        print("test_seeing_the_way_tampers: PASS (27/27 negative + 1 positive)")
 
 
 if __name__ == "__main__":

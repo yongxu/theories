@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the physical premises of the spine's balance and least loss.
+"""Check the periphery module on the physical premises of the spine's balance and least loss (supports --with-tampers).
 
 `EntropyProduction` imports the core and Mathlib's reals, integrals and measures, so it is compiled with
 Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

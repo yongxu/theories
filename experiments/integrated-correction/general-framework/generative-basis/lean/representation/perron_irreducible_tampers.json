@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_perron_irreducible",
+      "kind": "source_mutation",
+      "module": "Representation.PerronIrreducible",
+      "source_rel": "Representation/PerronIrreducible.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_negative_shift_entry",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import Representation.PerronIrreducible\n#check @Becoming.Representation.PerronIrreducible.shift_nonneg\n",
+      "body": "import Representation.PerronIrreducible\nexample {ι : Type*} [DecidableEq ι] {M : Matrix ι ι ℝ} (hn : ∀ i j, 0 ≤ M i j) (i j : ι) :\n    (1 + M) i j < 0 := by\n  linarith [Becoming.Representation.PerronIrreducible.shift_nonneg hn i j]\n"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ Enforces:
 """
 from __future__ import annotations
 
+import argparse
 from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
@@ -867,7 +868,10 @@ def shown(path: Path) -> str:
     return str(path.relative_to(HERE)) if HERE in path.parents else str(path)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Verify SeeingTheWay Lean 4 package.")
+    parser.add_argument("--with-tampers", action="store_true", help="Also run test_seeing_the_way_tampers.py.")
+    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     out_receipt, out_runs = core.output_paths(RECEIPT, RETAINED)
     retained = out_runs / stamp
@@ -928,6 +932,8 @@ def main() -> None:
         "runner_sha256": runner_id,
         "source_commit": {"main": commit, "copied": sorted(copied)},
         "scope": SCOPE,
+        "tampers_checked": False,
+        "tamper_count": 0,
     }
     steps: dict[str, object] = {
         "cache": str(core.CACHE),
@@ -1124,6 +1130,20 @@ def main() -> None:
             finally:
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
+
+            if args.with_tampers:
+                tamper_proc = subprocess.run(
+                    [sys.executable, "-B", "-O", str(HERE / "test_seeing_the_way_tampers.py")],
+                    cwd=str(HERE),
+                    env={**os.environ, "BECOMING_OLEAN_ROOT": str(work)},
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    timeout=TIMEOUT,
+                )
+                require(tamper_proc.returncode == 0, ("SeeingTheWay tamper suite failed", tamper_proc.stdout))
+                receipt["tampers_checked"] = True
+                receipt["tamper_count"] = 28
 
         module_records = []
         env_summaries: dict[str, dict] = {}

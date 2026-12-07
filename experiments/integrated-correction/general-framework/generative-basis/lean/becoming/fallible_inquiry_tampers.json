@@ -1,0 +1,31 @@
+{
+  "target": "Becoming.FallibleInquiry",
+  "cases": [
+    {
+      "name": "reject_sorry_injection",
+      "kind": "source_mutation",
+      "module": "Becoming.FallibleInquiry",
+      "source_rel": "Becoming/FallibleInquiry.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token.*sorry"
+    },
+    {
+      "name": "answer_alike_beyond_response_requires_beyond",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import Becoming.FallibleInquiry\nopen Becoming Becoming.FallibleInquiry\nexample {F C : Type} {L L' : Flow F C} {W W' : Web F C}\n    {obs : F → C → Prop} {part : F → Bool} {g : F} {t : Nat}\n    (balanced : L.Balances W) (balanced' : L'.Balances W')\n    (present : ∀ s, L.present s = L'.present s)\n    (start : ∀ h, ¬ L.WithinResponse L' W obs part h →\n      ∀ c, W.CoupledInto obs h c → W.level 0 c = W'.level 0 c)\n    (responds : L.RespondsThroughCoupling L' W W' obs part)\n    (read : (Nat → C → Nat) → Option Bool)\n    (through : ∀ l l', W.AlikeThroughUpTo obs g l l' t → read l = read l')\n    (beyond : ¬ L.WithinResponse L' W obs part g) :\n    read W.level = read W'.level :=\n  answer_alike_beyond_response balanced balanced' present start responds read through beyond\n",
+      "body": "import Becoming.FallibleInquiry\nopen Becoming Becoming.FallibleInquiry\nexample {F C : Type} {L L' : Flow F C} {W W' : Web F C}\n    {obs : F → C → Prop} {part : F → Bool} {g : F} {t : Nat}\n    (balanced : L.Balances W) (balanced' : L'.Balances W')\n    (present : ∀ s, L.present s = L'.present s)\n    (start : ∀ h, ¬ L.WithinResponse L' W obs part h →\n      ∀ c, W.CoupledInto obs h c → W.level 0 c = W'.level 0 c)\n    (responds : L.RespondsThroughCoupling L' W W' obs part)\n    (read : (Nat → C → Nat) → Option Bool)\n    (through : ∀ l l', W.AlikeThroughUpTo obs g l l' t → read l = read l')\n    (_beyond : True) :\n    read W.level = read W'.level :=\n  answer_alike_beyond_response balanced balanced' present start responds read through _beyond\n"
+    },
+    {
+      "name": "witness_false_signal_cannot_read_true",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import Becoming.FallibleInquiry\nopen Becoming.FallibleInquiry\nexample : Witness.read (Witness.web false).level = some false :=\n  Witness.correct_answers.1\n",
+      "body": "import Becoming.FallibleInquiry\nopen Becoming.FallibleInquiry\nexample : Witness.read (Witness.web false).level = some true :=\n  Witness.correct_answers.1\n"
+    }
+  ]
+}

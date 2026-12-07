@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check `ObservationalChannels` via `module_checker.run_package_check`."""
+"""Check `ObservationalChannels` via `module_checker.run_package_check` (supports --with-tampers)."""
 from __future__ import annotations
 
 from pathlib import Path

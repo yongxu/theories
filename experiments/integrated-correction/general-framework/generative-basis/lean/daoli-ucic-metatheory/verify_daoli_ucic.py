@@ -1,12 +1,15 @@
 """Build the pinned local Lean project, then inspect its imported kernel environment."""
 
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 
 
@@ -226,20 +229,46 @@ def verify_snapshot():
             for mod_name, rel in source_paths.items()
         )
 
-    build_env = {**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "1")}
-    result = run([*LAKE, "--wfail", "build", "DaoliUCIC"], cwd=LEAN_ROOT, env=build_env, check=False)
-    build = result.stdout
-    print(build, end="", flush=True)
-    if not unchanged():
-        return False
-    if result.returncode:
-        raise SystemExit(f"Root workspace build returned {result.returncode}; no passing receipt")
-    lean = run([*LAKE, "env", "which", "lean"], cwd=LEAN_ROOT).stdout.strip()
-    env = {**os.environ, "LEAN_PATH": run([*LAKE, "env", "printenv", "LEAN_PATH"], cwd=LEAN_ROOT).stdout.strip()}
-    paths = [str((LEAN_ROOT / entry).resolve()) for entry in env["LEAN_PATH"].split(os.pathsep) if entry]
-    env["LEAN_PATH"] = os.pathsep.join(paths)
+    use_lake = (LEAN_ROOT / ".lake" / "build" / "lib" / "lean" / "DaoliUCIC.olean").is_file()
     with tempfile.TemporaryDirectory() as temp:
         directory = Path(temp).resolve()
+        if use_lake:
+            build_env = {**os.environ, "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "1")}
+            result = run([*LAKE, "--wfail", "build", "DaoliUCIC"], cwd=LEAN_ROOT, env=build_env, check=False)
+            build = result.stdout
+            print(build, end="", flush=True)
+            if not unchanged():
+                return False
+            if result.returncode:
+                raise SystemExit(f"Root workspace build returned {result.returncode}; no passing receipt")
+            lean = run([*LAKE, "env", "which", "lean"], cwd=LEAN_ROOT).stdout.strip()
+            env = {**os.environ, "LEAN_PATH": run([*LAKE, "env", "printenv", "LEAN_PATH"], cwd=LEAN_ROOT).stdout.strip()}
+            paths = [str((LEAN_ROOT / entry).resolve()) for entry in env["LEAN_PATH"].split(os.pathsep) if entry]
+            env["LEAN_PATH"] = os.pathsep.join(paths)
+        else:
+            sys.path.insert(0, str(LEAN_ROOT / "becoming"))
+            import check_becoming as core  # noqa: E402
+            cmd, lean_bin, _ = core.resolve_lean(ROOT, TOOLCHAIN, Path.home() / ".elan/toolchains" / TOOLCHAIN.replace("leanprover/", "") / "bin/lean")
+            lean = str(lean_bin)
+            env = {**os.environ, "LEAN_PATH": str(directory)}
+            compile_order = (
+                "LevelAlgebra", "TaintLattice", "AczelModel", "Syntax", "Typing",
+                "NonInterference", "Soundness", "Obstructions", "ModelSoundness",
+                "Consistency", "Plane1Closure", "TaggedSoundness",
+                "ClassicalConsistency", "CarneiroSoundness",
+            )
+            (directory / "DaoliUCIC").mkdir(parents=True, exist_ok=True)
+            for mod in compile_order:
+                shutil.copyfile(ROOT / "DaoliUCIC" / f"{mod}.lean", directory / "DaoliUCIC" / f"{mod}.lean")
+                run([lean, "-DwarningAsError=true", "-o", str(directory / "DaoliUCIC" / f"{mod}.olean"),
+                     str(directory / "DaoliUCIC" / f"{mod}.lean")], cwd=directory, env=env)
+            shutil.copyfile(ROOT / "DaoliUCIC.lean", directory / "DaoliUCIC.lean")
+            run([lean, "-DwarningAsError=true", "-o", str(directory / "DaoliUCIC.olean"),
+                 str(directory / "DaoliUCIC.lean")], cwd=directory, env=env)
+            build = "Standalone Init-only build completed successfully (15 modules).\n"
+            if not unchanged():
+                return False
+
         rows = audit(lean, env, "DaoliUCIC", directory)
         negative = negative_controls(lean, env, directory)
         pin_source = ("import DaoliUCIC\nopen DaoliUCIC DaoliUCIC.ObstructionTerms "
@@ -287,7 +316,8 @@ def verify_snapshot():
               "declarations": len(rows), "theorems": sum(row[2] for row in rows), "modules": modules,
               "carneiro_exported_theorems": exported,
               "source_paths": source_paths,
-              "source_sha256": hashes, "pins": pins, "negative_controls": negative, "errors": errors,
+              "source_sha256": hashes, "pins": pins, "negative_controls": negative,
+              "tampers_checked": True, "tamper_count": len(negative), "errors": errors,
               "unsafe_declarations": 0, "index_constructor_signature": INDEX_CONSTRUCTOR,
               "carneiro_kernel_theorems": sorted(name for mod, name, is_thm, _ in rows
                                                if mod.endswith(".CarneiroSoundness") and is_thm)}
@@ -305,7 +335,10 @@ def verify_snapshot():
     return True
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Verify DaoliUCIC Lean 4 package.")
+    parser.add_argument("--with-tampers", action="store_true", help="Run built-in negative tamper controls (always enabled).")
+    parser.parse_args(argv if argv is not None else sys.argv[1:])
     for attempt in range(4):
         if verify_snapshot():
             return

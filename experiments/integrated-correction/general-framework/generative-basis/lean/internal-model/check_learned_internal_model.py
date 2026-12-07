@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on how a controller comes to carry the internal model: grown from an error-driven copy, learned from a finite record within a bound.
+"""Check the periphery module on how a controller comes to carry the internal model: grown from an error-driven copy, learned from a finite record within a bound (supports --with-tampers).
 
 `LearnedInternalModel` imports `RobustInternalModel` and Mathlib (linear maps over a field, polynomials, minimal polynomials and the shift on sequences), so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'learned_internal_model_tampers.json',
     )
 
 

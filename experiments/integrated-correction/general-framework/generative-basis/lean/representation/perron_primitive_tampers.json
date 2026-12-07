@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_perron_primitive",
+      "kind": "source_mutation",
+      "module": "Representation.PerronPrimitive",
+      "source_rel": "Representation/PerronPrimitive.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_stochastic_below_range_lower",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import Representation.PerronPrimitive\n#check @Becoming.Representation.PerronPrimitive.range_preserved\n",
+      "body": "import Representation.PerronPrimitive\nexample {ι : Type*} [Fintype ι] {P : Matrix ι ι ℝ} (hP : ∀ i j, 0 ≤ P i j)\n    (hrow : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ} {lo hi : ℝ}\n    (hlo : ∀ j, lo ≤ f j) (hhi : ∀ j, f j ≤ hi) (i : ι) :\n    (P *ᵥ f) i < lo := by\n  linarith [(Becoming.Representation.PerronPrimitive.range_preserved hP hrow hlo hhi i).1]\n"
+    }
+  ]
+}
