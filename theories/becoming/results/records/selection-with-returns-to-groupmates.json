@@ -54,7 +54,7 @@
       ]
     },
     {
-      "en": "Returns kept: where each unit a member keeps costs it K, brings s back to it alone and gives q to every member of its group, its own included, selection within goes by s against K, among groups by s + m q, and the whole selects for keeping exactly where K times its spread falls short of s times it with m q times the spread among groups.",
+      "en": "Returns kept: where each unit a member keeps takes K from it, brings s back to it alone and gives q to every member of its group, its own included, selection within goes by s against K, among groups by s + m q, and the whole selects for keeping exactly where K times its spread falls short of s times it with m q times the spread among groups.",
       "zh": "有所自留之所返：成员所留之每单位使其付 K、独返其 s、予其群每人（己亦在内）q 时，群内之选择以 s 对 K，群间以 s + m q，整体选留恰当 K 乘其离散小于 s 乘之加 m q 乘群间离散。",
       "declarations": [
         "Becoming.SelectionLevels.within_kept",

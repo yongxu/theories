@@ -268,7 +268,7 @@
       ]
     },
     {
-      "en": "Witness: dissipation paid beside the part. The fed relay adds fuel for each step, drawn on and taken a unit by each taker and required by none: it is dissipative and meets only active formations taking, the same laws hold, its required conditions conserve and no list holding them is dissipated on: dissipation as stated does not exclude the two.",
+      "en": "Witness: dissipation made up beside the part. The fed relay adds fuel for each step, drawn on and taken a unit by each taker and required by none: it is dissipative and meets only active formations taking, the same laws hold, its required conditions conserve and no list holding them is dissipated on: dissipation as stated does not exclude the two.",
       "zh": "见证：耗散付于部分之旁。供给之接力为每步添燃料，每一取者引用并取一单位，无构成需之：它耗散、满足只活跃者取用，同律成立，无列表含其条件，其所需条件守恒；故所述之耗散不排除二者并立，只要所需者不被耗散。",
       "declarations": [
         "Becoming.KindRelay.Fed.fuelNeed",
@@ -488,7 +488,7 @@
       "witness": "Becoming.KindRelay.Runs.beginnings_without_opening"
     },
     {
-      "en": "That a part under dissipation is sustained by supply from beyond: the fed relay's required conditions conserve, its loss paid by fuel no formation requires.",
+      "en": "That a part under dissipation is sustained by supply from beyond: the fed relay's required conditions conserve, its loss made up by fuel no formation requires.",
       "zh": "耗散下之部分由外之供给维持：供给之接力所需之条件守恒，其损失由无构成所需之燃料付之。",
       "kind": "non-implication",
       "witness": "Becoming.KindRelay.Fed.conserving_on_part"

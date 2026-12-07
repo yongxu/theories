@@ -86,7 +86,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That the configurations of any actual system are finitely many at the resolution its total is read: finiteness is a premise (a list), not derived.",
+      "en": "That the configurations of any actual system are finitely many at the resolution its total is read: finiteness is a premise (a list), not a conclusion.",
       "zh": "任何实际系统在其总量被读取的分辨率下构形有限：有限性是前提（一个列表），不是推出的。",
       "kind": "scope"
     },

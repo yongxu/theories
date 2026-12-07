@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Single-unit enqueue pulses recover physical site equivalence classes bijectively without site-ID oracles while retaining old protected representatives, equate valid assignments with executable schedules, discharge SwitchoverHandoffGate, and isolate static pulse limits."
+    "en": "Single-unit enqueue pulses, the only site probe used, recover physical site equivalence classes bijectively while retaining old protected representatives, equate valid assignments with executable schedules, discharge SwitchoverHandoffGate, and isolate static pulse limits."
   },
   "laws": [
     {
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "en": "Valid per-class ticket assignments hold iff a physical schedule executes cleanly, coevolution of handle pools unlocks new joint capability, and pulse budgets discharge SwitchoverHandoffGate into Viability.Kernel.",
+      "en": "Valid per-class ticket assignments hold iff a physical schedule executes cleanly, coevolution of handle pools unlocks new joint capability, and pulse schedules discharge SwitchoverHandoffGate into Viability.Kernel.",
       "declarations": [
         "Becoming.PulseSiteCapDiscovery.assignValid_iff_scheduleExecutes",
         "Becoming.PulseSiteCapDiscovery.TwoPoolCoevolutionWitness.coevolution_admits_new_joint_capability",

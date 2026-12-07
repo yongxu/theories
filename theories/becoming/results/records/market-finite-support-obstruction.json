@@ -10,7 +10,7 @@
   "family": "F06",
   "reviewed_at_utc": "2026-10-28T05:53:06+00:00",
   "statement": {
-    "en": "A start below level n of a family of levels the steps drain has no admissible history within the guard at every step through n; in the market, for every rational C₀ ≥ 5 and integer N > C₀ − 5, every seed 0 < x₀ ≤ (2/3)^N/6 of quality in [0, 1] fails by step N on every admissible schedule.",
+    "en": "Every admissible history from a start below level n of a family of levels the steps drain leaves the guard at some step through n; in the market, for every rational C₀ ≥ 5 and integer N > C₀ − 5, every seed 0 < x₀ ≤ (2/3)^N/6 of quality in [0, 1] fails by step N on every admissible schedule.",
     "zh": "低于诸步所耗竭层族第 n 层的起点，没有可容许历史在直到第 n 步的每一步都留在守卫之内；在市场中，对每个有理 C₀ ≥ 5 与整数 N > C₀ − 5，每个品质在 [0, 1] 之内的种子 0 < x₀ ≤ (2/3)^N/6 在每个可容许日程下至迟在第 N 步失败。"
   },
   "laws": [

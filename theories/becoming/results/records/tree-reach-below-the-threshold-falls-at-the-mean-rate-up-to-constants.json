@@ -45,7 +45,7 @@
   ],
   "does_not_show": [
     {
-      "en": "For 0 < p < q, whether the share divided by (2p/(p+q))^n never rises, and the value of its limit, remain open in this module.",
+      "en": "For 0 < p < q, whether the share divided by (2p/(p+q))^n never rises, and the value of its limit, are left undecided in this module.",
       "kind": "scope"
     },
     {

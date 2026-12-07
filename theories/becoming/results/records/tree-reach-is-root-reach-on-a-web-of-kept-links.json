@@ -108,7 +108,7 @@
   ],
   "does_not_show": [
     {
-      "en": "WebEnsembles proves positive association under product weights that may vary by course position. The tree coding here preserves event mass for a common natural pair p:q. Its extension to separate weights for each link remains open here.",
+      "en": "WebEnsembles proves positive association under product weights that may vary by course position. The tree coding here preserves event mass for a common natural pair p:q. Its extension to separate weights for each link is not given here.",
       "kind": "scope"
     },
     {
@@ -120,7 +120,7 @@
       "kind": "scope"
     },
     {
-      "en": "The exact weighted count of kept lines is proved in TreeThreshold. Equating lines t with the number of kept root-to-leaf chains on code t and deriving that count from the web’s kept-chain moment remain open here.",
+      "en": "The exact weighted count of kept lines is proved in TreeThreshold. Equating lines t with the number of kept root-to-leaf chains on code t and deriving that count from the web’s kept-chain moment are not given here.",
       "kind": "scope"
     },
     {
