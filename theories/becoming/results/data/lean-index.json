@@ -22287,7 +22287,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md"
+        "RESULTS.md",
+        "theories/becoming/chapters/08-METHOD.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24826,7 +24827,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/chapters/08-METHOD.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25483,7 +25486,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/chapters/08-METHOD.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
