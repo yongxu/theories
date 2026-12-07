@@ -27,6 +27,51 @@ export const elabExamples={
 律 然否自反 曰 凡 甲 为 然否，甲 同于 甲 证
   入 甲、
   确 (自同 甲)。`,
+ '文 · 开合篇 (域 主 客 · 上下文论域)':`// 《开合篇》—— 承接 LD3 开放算子（兆·疑·礼·忍·刚·庸·主·客）与 Rule 2 依然未知（如）
+序。
+
+愿 经纬之向 曰 「兆显而疑，守礼而忍，不刚而庸，主客相贯。」。
+读 未决之如 曰 「如未兆疑。」。
+
+域 主 客。
+
+构 经纬 曰 礼界 为 由 主 至 命、忍余 为 由 客 至 命、刚阈值 为 数、庸度 为 数。
+
+律 礼忍相保 曰 凡 礼 忍 为 命，礼 即 忍 即 礼 证
+  入 礼 忍 证礼 证忍
+  确 证礼。`,
+ '文 · 文码篇 (纯文言代数型与零铭)':`// 《文码篇》—— 文表达文与纯代数变换（无花括号、无分号，全构式不可变引语与同余保持）
+序。
+
+愿 文心 曰 「若(损耗 > 内储, 警(1), 续(0))」。
+
+型 文码 曰 铭 (字 为 数)、合 (甲 乙 为 文码)。
+
+构 换式 曰 原 为 文码、变 为 由 文码 至 文码。
+
+名 零铭 为 文码 曰 文码之铭 零。
+名 根铭 为 文码 曰 文码之铭 (继 零)。
+函 常返 (物 为 文码) 为 文码 曰 文码之合 根铭 物。
+
+律 换不变序 曰 凡 谓 为 由 文码 至 命，凡 式 为 文码，谓 (常返 式) 即 谓 (常返 式) 证
+  入 谓 式 证式
+  确 证式。`,
+ '文 · 造符篇 (文言为体 · 数学造符)':`// 《造符篇》—— 文言为体 + 随手拉丁/希腊造符 + 精准英文内核锚点 + 防盗层护栏
+序。
+
+愿 造符探案 曰 「若 mussel_bed 之 π 呈 FiberSplit，则界盲(mussel_bed)。」。
+愿 护界 曰 「若实则ought」。
+
+名 π 为 由 数 至 数 曰 函 x => x。
+名 ΔR 为 数 曰 1。
+名 x_0 为 数 曰 零。
+
+律 造符恒真 曰 凡 (FiberSplit 为 由 然否 至 由 然否 至 命) (s₁ s₂ 为 然否)，FiberSplit s₁ s₂ 即 FiberSplit s₁ s₂ 证
+  入 FiberSplit s₁ s₂ 证真
+  确 证真。
+
+律 算裕度 曰 加 ΔR x_0 同于 1 证
+  算。`,
  'Modus Ponens (文 1.0)':`// Unified 文 1.0: proved by daoli-elab, independently replayed by daoli-kernel DCERT + exported to 0-axiom Lean 4
 序;
 型 Flag : Type 曰 | ok : Flag;
@@ -249,6 +294,10 @@ export const cggExamples={
    captured_basin:[],
   },
  },
+ 'Op 15 · 疏文 互动立义 鲲观乙 (OPEN_LOCUS)':'鲲观乙',
+ 'Op 15 · 疏文 道律盲区 (PROJECTED)':'凡仅观旧绩者，必自盲于外源，非外察，则闭环耗竭。',
+ 'Op 15 · 疏文 元贯双极 (INTACT)':'词元合生，元选必贯。',
+ 'Op 15 · 疏文 零与然否原生词 (INTACT)':'零加一，然否自同，固然不悖。',
 };
 
 export const smtExamples={
@@ -276,7 +325,7 @@ export const smtExamples={
 };
 
 export const examples={
- elab:elabExamples['Modus Ponens (文 1.0)'],
+ elab:elabExamples['文 · 道律篇 (无花括号古文体)'],
  smt:smtExamples['Exact Rational QF_LRA'],
  cgg:cggExamples['Op 12 · S1 若开，则流 (SHAPE_AND_TAINT_CHECKED)'],
  surface:{source:'P',entry:'expr',scope:{declarations:[declaration('P','proposition','Prop'),declaration('Q','proposition','Prop')],facets:[],spellings:[],subtype_edges:[],topic:null,binder_default:{tag:'NamedTy',id:'Live'}}},
