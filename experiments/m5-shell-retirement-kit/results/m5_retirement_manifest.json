@@ -281,11 +281,10 @@
     "lakefile_lean_libs": 143,
     "active_layers": {
       "L0-universal": 1,
-      "L1-L3-constructive": 83,
+      "L1-L3-constructive": 85,
       "L2-continuous": 16,
       "L3-operator": 4,
-      "bridges-domain": 40,
-      "bridges-legacy": 2
+      "bridges-domain": 40
     },
     "foundation_freeze_count_mode": "dynamic",
     "foundation_freeze_floor_ok": true,
@@ -934,11 +933,10 @@
       "active_non_mathlib": 41,
       "active_layers": {
         "L0-universal": 1,
-        "L1-L3-constructive": 83,
+        "L1-L3-constructive": 85,
         "L2-continuous": 16,
         "L3-operator": 4,
-        "bridges-domain": 40,
-        "bridges-legacy": 2
+        "bridges-domain": 40
       },
       "missing_required_mother_modules": [],
       "floor_ok": true
