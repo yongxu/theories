@@ -13647,10 +13647,10 @@
       "local_links": [
         "README.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
@@ -13664,10 +13664,10 @@
       "local_links": [
         "README.zh.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
@@ -14697,43 +14697,15 @@
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md"
       ]
     },
-    "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md": {
-      "title": "Neuro-Executive Control, Memory Consolidation & Predictive Allostasis (`NS-06 -> NS-05 -> NS-07`): `10/10` Neuroscience Crosswalk Closure",
-      "local_links": [
-        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
-        "experiments/neuro-executive-allostasis-lab/RESULTS.md",
-        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
-        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
-      ]
-    },
-    "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md": {
-      "title": "神经执行控制、互补记忆重放与预测性稳态（`NS-06 -> NS-05 -> NS-07`）：神经科学对照表 `10/10` 闭环",
-      "local_links": [
-        "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
-        "experiments/neuro-executive-allostasis-lab/RESULTS.md",
-        "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
-        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md"
-      ]
-    },
     "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md": {
       "title": "Open Operators Full-Picture Integration: Four Insights, Perspective Shift, & Final Wisdom Candidates (`Pillar II × Daoli-Wen Full Map` · `LD1 → LD2 → LD3`)",
       "local_links": [
         "README.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
@@ -14749,10 +14721,10 @@
       "local_links": [
         "README.zh.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",

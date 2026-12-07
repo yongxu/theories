@@ -1808,7 +1808,7 @@
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "zero-axiom-open-analogy-ru-diachronic-drift-and-co-lexicalization-living-language-dynamics",
+      "role": "zero-axiom-living-language-open-analogy-discovery-phase-and-perspective-operators",
       "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
@@ -1823,7 +1823,7 @@
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "zero-axiom-dual-trace-extinction-renewal-neuromodulator-routing-and-functional-consciousness-architecture-bounds",
+      "role": "zero-axiom-dual-trace-extinction-renewal-neuromodulator-routing-functional-architecture-cls-pbwm-evc-and-interoceptive-allostasis",
       "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
@@ -1861,34 +1861,6 @@
       "tamper_test": "unification-frontiers/test_unification_frontiers_tampers.py"
     },
     {
-      "module": "NeuroExecutiveAllostasis",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-executive-gating-evc-complementary-learning-replay-and-interoceptive-allostasis",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-      "receipt": "neuro-executive-allostasis/neuro-executive-allostasis-verification.json",
-      "checker": "neuro-executive-allostasis/check_neuro_executive_allostasis.py",
-      "tamper_test": "neuro-executive-allostasis/test_neuro_executive_allostasis_tampers.py"
-    },
-    {
-      "module": "DiscoveryAndPhaseOperators",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-discovery-loop-phase-arrow-and-coupled-engine-operators",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-      "receipt": "discovery-and-phase-operators/discovery-and-phase-operators-verification.json",
-      "checker": "discovery-and-phase-operators/check_discovery_and_phase_operators.py",
-      "tamper_test": "discovery-and-phase-operators/test_discovery_and_phase_operators_tampers.py"
-    },
-    {
       "module": "OpenCarrierIdentity",
       "region": "knowing",
       "layer": "L1-L3-constructive",
@@ -1902,20 +1874,6 @@
       "checker": "open-carrier-identity/check_open_carrier_identity.py",
       "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py",
       "record": "open-carrier-identity-split-merge-and-mixed-tradeoff"
-    },
-    {
-      "module": "OpenOperatorsFullPicture",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-open-operators-full-picture-four-insights-perspective-shift-and-wisdom-candidates",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "open-operators-full-picture/OpenOperatorsFullPicture.lean",
-      "receipt": "open-operators-full-picture/open-operators-full-picture-verification.json",
-      "checker": "open-operators-full-picture/check_open_operators_full_picture.py",
-      "tamper_test": "open-operators-full-picture/test_open_operators_full_picture_tampers.py"
     },
     {
       "module": "MindGenesisChain",

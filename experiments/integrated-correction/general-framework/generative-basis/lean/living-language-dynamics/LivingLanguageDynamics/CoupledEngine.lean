@@ -1,13 +1,15 @@
 import Init
 import Becoming.Kernel.Modal
-import DiscoveryAndPhaseOperators.DiscoveryLoop
-import DiscoveryAndPhaseOperators.PhaseArrow
+import LivingLanguageDynamics.OpenAnalogyRu
+import LivingLanguageDynamics.DiscoveryLoop
+import LivingLanguageDynamics.PhaseArrow
 
 /-!
 # Coupled Discovery–Phase Engine (`DiscoveryAndPhaseOperators.CoupledEngine`)
 
-AI-written (Row `LD2`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.Modal`
-synthesis coupling Route A (**`疑 · 试 · 竟 · 虽/却`**) with Route B (**`未 · 待 · 渐 · 顿 · 兆 · 迹`**):
+AI-written (Row `LD2`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.Modal` synthesis coupling Route A (**`疑 · 试 · 竟 · 虽/却`**) with
+Route B (**`未 · 待 · 渐 · 顿 · 兆 · 迹`**):
 
 1. **`兆 → 疑` (`precursor_triggers_doubt_before_flip`):**
    - Before macro collapse `顿` strikes (`latentLoad = 4`), a rising precursor (`latentLoad = 2`)
@@ -30,6 +32,7 @@ synthesis coupling Route A (**`疑 · 试 · 竟 · 虽/却`**) with Route B (**
 namespace DiscoveryAndPhaseOperators.CoupledEngine
 
 open Becoming.Kernel.Modal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 open DiscoveryAndPhaseOperators.DiscoveryLoop
 open DiscoveryAndPhaseOperators.PhaseArrow
 
