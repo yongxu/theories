@@ -18,8 +18,8 @@
   "bridge_module": "Wall2QuantumGravityNoGo",
   "checker_files": {
     "HeadlineContracts.lean": "219019958bbdcf504ac1f9cf4687343db9905d3b9b6b8cff70ee7a30abe1d3bf",
-    "check_wall2_nogo.py": "a45a4568011f3871e918bfab9d3e641cfb8a416f87b508cc40ebbb2e8ef8e1db",
-    "test_wall2_nogo_tampers.py": "5b54e8c034fe9b7096150a91d0baadca61be0d2cac361eb710fa0366351ad479"
+    "check_wall2_nogo.py": "174a7246c335e952559d9f7891f31064e890642d3d8b40c4b3e986feb3c84fa3",
+    "test_wall2_nogo_tampers.py": "8e9ea7f39ef72c7f07142fb80c0e4f49141cc94c66884a9ec4f7e0f18f5fd2d1"
   },
   "counts": {
     "def": 12,
@@ -27,7 +27,10 @@
     "type": 9
   },
   "frozen": {
-    "diff_main_tip": [],
+    "diff_main_tip": [
+      "papers/CATALOG.json",
+      "papers/README.md"
+    ],
     "diff_merge_base": [],
     "frozen_lean_paths": [
       "GenerativeCore.lean",
@@ -54,8 +57,8 @@
       "papers/README.md",
       "_process/FOUNDATION-FREEZE-v1.json"
     ],
-    "head": "8ea096bd062c036ab9f4bbd25ca39ee828945ca4",
-    "main": "d7feac706b01ffd3861ec83cb25f3d76c7494175",
+    "head": "3aab8eed886075a8fc6335bdc5cf510119d3f8d3",
+    "main": "282cd99c7ed0b48e091722872e448da164df026e",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
@@ -1772,6 +1775,6 @@
     "mode": "verified_lake_cache",
     "rehash_enabled": true
   },
-  "utc": "20261207T212932Z",
+  "utc": "20261207T213450Z",
   "zero_axiom_expected": []
 }

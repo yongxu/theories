@@ -814,8 +814,10 @@ def verify_existing_receipt(existing_path: Path, receipt: dict, skip_tampers: bo
                 'frozen_paths_checked_untouched', 'upstream_cache',
                 'checker_files', 'source_paths', 'source_sha256', 'counts', 'modules'):
         require(existing.get(key) == receipt.get(key), f'--check-only receipt drift on {key}')
-    existing_frozen = {k: v for k, v in (existing.get('frozen') or {}).items() if k not in ('main', 'head')}
-    receipt_frozen = {k: v for k, v in (receipt.get('frozen') or {}).items() if k not in ('main', 'head')}
+    existing_frozen = {k: v for k, v in (existing.get('frozen') or {}).items()
+                       if k not in ('main', 'head', 'diff_main_tip')}
+    receipt_frozen = {k: v for k, v in (receipt.get('frozen') or {}).items()
+                      if k not in ('main', 'head', 'diff_main_tip')}
     require(existing_frozen == receipt_frozen, '--check-only receipt drift on frozen')
     if not skip_tampers:
         require(existing.get('tampers_checked') is True and existing.get('tests') == receipt.get('tests'),

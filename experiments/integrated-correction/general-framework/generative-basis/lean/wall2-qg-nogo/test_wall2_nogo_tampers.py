@@ -207,8 +207,10 @@ def letter' : Char := 'a'
         }
         probe = build / 'check-only-receipt.json'
         probe.write_text(json.dumps(sample), encoding='utf-8')
-        # Exclude main/head drift in --check-only just like post-commit verification.
-        shifted_git = {**sample, 'frozen': {'main': '2' * 40, 'head': '3' * 40, 'diff_merge_base': [], 'status': []}}
+        # Exclude main/head/diff_main_tip drift in --check-only when unrelated commits land on main.
+        shifted_git = {**sample, 'frozen': {'main': '2' * 40, 'head': '3' * 40,
+                                            'diff_main_tip': ['papers/CATALOG.json'],
+                                            'diff_merge_base': [], 'status': []}}
         check.verify_existing_receipt(probe, shifted_git, skip_tampers=False)
         for drift_key, drift_val in (('counts', {**sample['counts'], 'theorem': 0}),
                                      ('headline_contract_count', -1),
