@@ -154,7 +154,7 @@
         "BatchCoordination.deferred_reduce_eq_eager_reduce",
         "BatchCoordination.deferred_reduce_saves_global_draws"
       ],
-      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7"
+      "sha256": "b5433b9e29a44e2bae38d2b6944541ecbdd44101d03d12a86ac57b53df3b6b8d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
@@ -190,7 +190,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d81db2714a42d95fba60c1a0cf0f74bd6ca4606c4ed74616657b73b6a2619fb6"
+      "sha256": "1198280d173cb4d805d872b099ebad844c1fe6b4bd65d3d4df63b5fd4e13a369"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/check_batch_coordination.py",

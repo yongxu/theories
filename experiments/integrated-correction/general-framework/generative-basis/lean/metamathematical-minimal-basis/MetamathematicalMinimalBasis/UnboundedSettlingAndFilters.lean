@@ -50,11 +50,6 @@ open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
 open ConstructiveOracleCalibration
 
-/-- Zero-axiom reflexivity of `Nat.beq`. -/
-theorem natBeq_refl : ∀ n : Nat, Nat.beq n n = true
-  | 0 => rfl
-  | n + 1 => natBeq_refl n
-
 /-- Zero-axiom maximum of two naturals via `leBool`. -/
 def natMax (a b : Nat) : Nat :=
   match leBool a b with

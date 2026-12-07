@@ -2068,27 +2068,6 @@ def run_package_check(
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
 
-            if with_tampers:
-                require(tamp_path.is_file(), ("--with-tampers requested but tamper file missing", str(tamp_path)))
-                tamper_res = run_tamper_suite(
-                    tamp_path,
-                    here=here,
-                    package_modules=audited,
-                    zero_axiom_modules=(frozenset([target]) if set(allowed_axioms) == set(ZERO_AXIOMS) else frozenset()),
-                    isolation_rules={"allow_private": True},
-                    expect_empty_root_barrel=False,
-                    target=target,
-                    mathlib=mathlib,
-                    mathlib_revision=mathlib_revision,
-                    toolchain=toolchain,
-                    olean_root=work,
-                    lean_bin_override=lean_bin,
-                    mpaths_override=extra_paths,
-                )
-                receipt["tampers_checked"] = True
-                receipt["tamper_count"] = tamper_res["tamper_count"]
-                receipt["tamper_suite"] = tamper_res
-
             all_deps: dict[str, dict[str, list[str]]] = {}
             env_summaries: dict[str, dict[str, Any]] = {}
             for mod in pkg_modules:

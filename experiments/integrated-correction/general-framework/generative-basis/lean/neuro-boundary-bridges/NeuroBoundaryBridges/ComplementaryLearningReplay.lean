@@ -2,6 +2,7 @@ import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
+import NeuroBoundaryBridges.DualTraceExtinction
 
 /-!
 # Complementary Learning Systems (`CLS`) & Sleep Replay Bounds (`NS-06`)
@@ -230,22 +231,6 @@ theorem cls_vs_overwrite_fiber_split
     cert
     hClosed
 
-/--Prefix slice helper. -/
-def takePrefix {α : Type} (tr : Nat → α) : Nat → List α
-  | 0 => [tr 0]
-  | n + 1 => takePrefix tr n ++ [tr (n + 1)]
-
-theorem takePrefix_eq_of_agree {α : Type} {tr₁ tr₂ : Nat → α} (T : Nat)
-    (hAgree : ∀ t, t ≤ T → tr₁ t = tr₂ t) :
-    takePrefix tr₁ T = takePrefix tr₂ T := by
-  induction T with
-  | zero =>
-    change [tr₁ 0] = [tr₂ 0]
-    rw [hAgree 0 (Nat.le_refl 0)]
-  | succ k ih =>
-    change takePrefix tr₁ k ++ [tr₁ (k + 1)] = takePrefix tr₂ k ++ [tr₂ (k + 1)]
-    rw [ih (fun t ht => hAgree t (Nat.le_succ_of_le ht)), hAgree (k + 1) (Nat.le_refl (k + 1))]
-
 def foreverViableCLS (tr : Nat → CLSState) : Prop := ∀ t : Nat, clsViable (tr t)
 def goodCLSTrace : Nat → CLSState := fun k => clsAnchoredOrbit viableSeed k
 def switchStaleTrace (T : Nat) : Nat → CLSState :=
@@ -265,12 +250,13 @@ theorem switchStaleTrace_unsafe (T : Nat) : ¬ foreverViableCLS (switchStaleTrac
 /-- **Model–World Finite-Prefix Boundary (`验 ⊭`, `cls_prefix_undecided`):** -/
 theorem cls_prefix_undecided (T : Nat)
     (refutes : List Nat → Bool)
-    (hSound : ∀ tr, foreverViableCLS tr → refutes (takePrefix (fun t => surfaceSlowNew (tr t)) T) = false) :
-    refutes (takePrefix (fun t => surfaceSlowNew (switchStaleTrace T t)) T) = false := by
+    (hSound : ∀ tr, foreverViableCLS tr →
+      refutes (NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => surfaceSlowNew (tr t)) T) = false) :
+    refutes (NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => surfaceSlowNew (switchStaleTrace T t)) T) = false := by
   have hPrefixEq :
-      takePrefix (fun t => surfaceSlowNew (goodCLSTrace t)) T =
-      takePrefix (fun t => surfaceSlowNew (switchStaleTrace T t)) T := by
-    apply takePrefix_eq_of_agree T
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => surfaceSlowNew (goodCLSTrace t)) T =
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => surfaceSlowNew (switchStaleTrace T t)) T := by
+    apply NeuroBoundaryBridges.DualTraceExtinction.takePrefix_eq_of_agree T
     intro t ht
     have hBle : Nat.ble t T = true := Nat.ble_eq_true_of_le ht
     change surfaceSlowNew (goodCLSTrace t) =
@@ -278,7 +264,8 @@ theorem cls_prefix_undecided (T : Nat)
     rw [hBle]
     rfl
   exact FinitePrefixFirewall.sound_prefix_monitor_passes_bad
-    (prefixOf := fun n (tr : Nat → CLSState) => takePrefix (fun t => surfaceSlowNew (tr t)) n)
+    (prefixOf := fun n (tr : Nat → CLSState) =>
+      NeuroBoundaryBridges.DualTraceExtinction.takePrefix (fun t => surfaceSlowNew (tr t)) n)
     T
     hPrefixEq
     (fun k => cls_anchored_orbit_viable viableSeed ⟨Nat.succ_pos 1, Nat.succ_pos 0, le_add_right_step 2 2⟩ k)

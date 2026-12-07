@@ -13,11 +13,11 @@
     "test_batch_coordination_tampers.py": "e04b45d2fc833315b067014261c7790ef684029e1be296699e91a80607df55c3"
   },
   "counts": {
-    "authored_decl": 111,
+    "authored_decl": 97,
     "def": 40,
-    "kernel_constant": 331,
+    "kernel_constant": 317,
     "module": 4,
-    "theorem": 63,
+    "theorem": 49,
     "type": 8
   },
   "init_only": true,
@@ -124,62 +124,6 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "BatchCoordination.nat_add_mul": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_add_sub_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_add_lt_add_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_add_lt_add_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_mul_lt_mul_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_eq_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_eq_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_le_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_le_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_add": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_assoc": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_lt_mul_of_pos_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_sub_add_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_sub_pos_of_lt": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "BatchCoordination.oversized_batch_exceeds_cap_wall": {
           "axioms": [],
           "kind": "theorem"
@@ -226,12 +170,14 @@
         }
       },
       "authored_def_count": 12,
-      "authored_theorem_count": 34,
+      "authored_theorem_count": 20,
       "authored_type_count": 0,
       "file": "batch-coordination/BatchCoordination/BatchAmortization.lean",
-      "header_imports": [],
-      "kernel_constant_count": 76,
-      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+      "header_imports": [
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "kernel_constant_count": 62,
+      "sha256": "b5433b9e29a44e2bae38d2b6944541ecbdd44101d03d12a86ac57b53df3b6b8d",
       "union_axioms": []
     },
     "BatchCoordination.GroupFaultIsolation": {
@@ -523,7 +469,7 @@
     }
   },
   "package": "BatchCoordination",
-  "receipt_sha256": "8918412e44bec730578f568303eab0ff335988f6054d92f08772429c0490235b",
+  "receipt_sha256": "d7aef5774b411c1324217b8aca4cfee39c2e158113cbe0efbd38d7aab4db02ef",
   "required_headline_theorems": [
     "BatchCoordination.singleton_exceeds_cap_wall",
     "BatchCoordination.oversized_batch_exceeds_cap_wall",
@@ -561,7 +507,7 @@
   },
   "source_sha256": {
     "BatchCoordination": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
-    "BatchCoordination.BatchAmortization": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+    "BatchCoordination.BatchAmortization": "b5433b9e29a44e2bae38d2b6944541ecbdd44101d03d12a86ac57b53df3b6b8d",
     "BatchCoordination.GroupFaultIsolation": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800",
     "BatchCoordination.HermeticCacheAndBackpressure": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23"
   },
@@ -582,7 +528,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T204351.308345Z",
+  "utc": "20261207T222706.827056Z",
   "zero_axiom_modules": [
     "BatchCoordination.BatchAmortization",
     "BatchCoordination.GroupFaultIsolation",

@@ -169,7 +169,7 @@ theorem inhabited_coev_config_holds :
     hasWorldProvenance := true
     crit_ok := crit25_meets_bandwidth
     step_ok := exactCrit25_sublinear
-    init_ok := nat_ble_sound 10 20 rfl
+    init_ok := Nat.le_of_ble_eq_true (by rfl)
     prov_ok := rfl
   }, ?_⟩
   exact exactCrit25_stays_viable
