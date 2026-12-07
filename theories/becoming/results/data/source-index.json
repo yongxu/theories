@@ -8061,6 +8061,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/history/KERNEL-2026-12-07.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
         "tools/daoli.py"
@@ -8080,6 +8081,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/history/KERNEL-2026-12-07.zh.md",
         "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
         "tools/daoli.py"
