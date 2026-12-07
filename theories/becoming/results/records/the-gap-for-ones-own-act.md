@@ -17,7 +17,7 @@
    - *Place of `Becoming.Flow.act_unselected`, by the rule:* balance in its statement (`Becoming.Flow.Balances` in its statement).
 3. With both acts laws of what has stood, the first reading through its members' coupling and the two agreeing on every condition coupled into the closure drawn through the two courses, the courses the law generates with each act, where feasible, are selected alike through every member of the closure: neither the second flow, nor the response, nor the levels are supplied. (`Becoming.ExchangeLaw.withAct_take_of_part`, `Becoming.ExchangeLaw.withAct_give_of_part`, `Becoming.act_courses_unselected`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar; the measure counts central declaration `Becoming.act_courses_unselected` as following from a shared law (by reaching the grammar).
-   - *Place of `Becoming.act_courses_unselected`, by the rule:* connected (it reaches `Becoming.«所闭之传递»` and `Becoming.«缘在所闭»` among its reasons; not declared a case of one).
+   - *Place of `Becoming.act_courses_unselected`:* connected, a reading: It reaches grammar laws through coupling closure, while its relational part is RootForms.Connected.act_courses_unselected_form (passing Tests 1–8; Test 9 fails because recovery uses Flow.alike_within_coupling, Flow.Balances.on, and ExchangeLaw.withAct_* identities) ([REVIEW-U4C-LIFTING-2026-12-07.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-LIFTING-2026-12-07.md)); the rule gives the same; its relational part: `Becoming.RootForms.Connected.act_courses_unselected_form`.
 
 <a id="conditions--条件"></a>
 ## Conditions

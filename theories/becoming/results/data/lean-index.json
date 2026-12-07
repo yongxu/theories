@@ -20,21 +20,21 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3189,
-    "distinct_byte_contents": 2812,
+    "lean_paths": 3191,
+    "distinct_byte_contents": 2814,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1995
+      "working-source": 1997
     },
-    "working_named_theorem_lemma_occurrences": 56623,
-    "working_explicit_named_declaration_occurrences": 88274,
+    "working_named_theorem_lemma_occurrences": 56910,
+    "working_explicit_named_declaration_occurrences": 88657,
     "working_groups": {
       "abstraction": 45,
-      "becoming-core": 597,
+      "becoming-core": 599,
       "becoming-periphery": 711,
       "becoming-ring": 19,
       "concern": 15,
@@ -8598,7 +8598,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
-      "sha256": "db3e4cc9f7756b0e040e5193a8c13bf649cb895ff6361d69913555f8c653661f",
+      "sha256": "58d13017d8c1bae1be24c37818ea214cec80965f3647f6ada8adef73b9f24215",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -16252,7 +16252,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms.lean",
-      "sha256": "c25dab4a5651b33a0a04a39621aca0a968232a5f283e4c829e683bc9b7bed1cd",
+      "sha256": "282b99b0881942aba4fefbe41d89226cf4ada4cd6511b0723d78986d36d9e684",
       "role": "working-source",
       "group": "becoming-core",
       "receipt_layer": "core",
@@ -16264,6 +16264,28 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.zh.md",
         "theories/becoming/chapters/08-METHOD.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/BoundariesAndCensus.lean",
+      "sha256": "8199885695f5b293fdd34fe76e0c55654554f793ffcc0fcb8e12df322770cef6",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Connected.lean",
+      "sha256": "cec64a13e84975cbfc6243ad5950bf419508b3c00b71a7c285741df72fe3d0c5",
+      "role": "working-source",
+      "group": "becoming-core",
+      "receipt_layer": "core",
+      "receipt_bytes_match": true,
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -167855,6 +167877,286 @@
         "inductive": 1,
         "structure": 2,
         "theorem": 98
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "282b99b0881942aba4fefbe41d89226cf4ada4cd6511b0723d78986d36d9e684": {
+      "byte_size": 15665,
+      "line_count": 302,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.Transmission",
+        "Becoming.GroupEnding",
+        "Becoming.RootForms.Occurrences",
+        "Becoming.RootForms.Processes",
+        "Becoming.RootForms.Persistence",
+        "Becoming.RootForms.Connected",
+        "Becoming.RootForms.BoundariesAndCensus"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "everywhere",
+          "qualified_name_hint": "Becoming.RootForms.everywhere",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "nowhere",
+          "qualified_name_hint": "Becoming.RootForms.nowhere",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "allRelated",
+          "qualified_name_hint": "Becoming.RootForms.allRelated",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "noneRelated",
+          "qualified_name_hint": "Becoming.RootForms.noneRelated",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "oneListed",
+          "qualified_name_hint": "Becoming.RootForms.oneListed",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "oneOffspring",
+          "qualified_name_hint": "Becoming.RootForms.oneOffspring",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "GivenTo",
+          "qualified_name_hint": "Becoming.RootForms.GivenTo",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "Inherits",
+          "qualified_name_hint": "Becoming.RootForms.Inherits",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "UndependedFrom",
+          "qualified_name_hint": "Becoming.RootForms.UndependedFrom",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "given_everywhere",
+          "qualified_name_hint": "Becoming.RootForms.given_everywhere",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "inherits_vacuous",
+          "qualified_name_hint": "Becoming.RootForms.inherits_vacuous",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "inherits_everywhere",
+          "qualified_name_hint": "Becoming.RootForms.inherits_everywhere",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "undepended_vacuous",
+          "qualified_name_hint": "Becoming.RootForms.undepended_vacuous",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "undepended_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.undepended_nowhere",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "some_depends",
+          "qualified_name_hint": "Becoming.RootForms.some_depends",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.needs_given",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_given",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.given_needed",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.given_needed",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.needs_inherits",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_inherits",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.inherits_needed",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.inherits_needed",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.needs_undepended",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_undepended",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "descent_forms_no_dependence.undepended_needed",
+          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.undepended_needed",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "no_new_dependence_at_model",
+          "qualified_name_hint": "Becoming.RootForms.no_new_dependence_at_model",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "no_new_dependence_certified",
+          "qualified_name_hint": "Becoming.RootForms.no_new_dependence_certified",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "GivesFrom",
+          "qualified_name_hint": "Becoming.RootForms.GivesFrom",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "ListedWithin",
+          "qualified_name_hint": "Becoming.RootForms.ListedWithin",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "Outside",
+          "qualified_name_hint": "Becoming.RootForms.Outside",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "length_zero_of_none",
+          "qualified_name_hint": "Becoming.RootForms.length_zero_of_none",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "gives_from_everywhere",
+          "qualified_name_hint": "Becoming.RootForms.gives_from_everywhere",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "gives_from_vacuous",
+          "qualified_name_hint": "Becoming.RootForms.gives_from_vacuous",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "listed_within_all",
+          "qualified_name_hint": "Becoming.RootForms.listed_within_all",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.outside_nowhere",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "one_offspring",
+          "qualified_name_hint": "Becoming.RootForms.one_offspring",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.needs_gate",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_gate",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.gate_needed",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.gate_needed",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.needs_descent",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_descent",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.descent_needed",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.descent_needed",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.needs_outside",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_outside",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_leaves_no_offspring.outside_needed",
+          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.outside_needed",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "all_end_at_model",
+          "qualified_name_hint": "Becoming.RootForms.all_end_at_model",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "all_end_certified",
+          "qualified_name_hint": "Becoming.RootForms.all_end_certified",
+          "line": 298
+        }
+      ],
+      "declaration_counts": {
+        "def": 12,
+        "theorem": 30
       },
       "textual_markers": {
         "sorry": [],
@@ -319524,6 +319826,636 @@
       },
       "print_axioms_commands": 0
     },
+    "58d13017d8c1bae1be24c37818ea214cec80965f3647f6ada8adef73b9f24215": {
+      "byte_size": 553657,
+      "line_count": 5917,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarReadings",
+        "Becoming.GrammarMap",
+        "Becoming.GrammarTesting",
+        "Becoming.GrammarCandidates",
+        "Becoming.MapInstances",
+        "Becoming.MapRegions",
+        "Becoming.GrammarLaws",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.LegacyPrelude",
+        "Becoming.PinwheelTwoThree",
+        "Becoming.DissipativeOpenWitnesses",
+        "Becoming.GrammarWitnesses",
+        "Becoming.GrammarMapWitnesses",
+        "Becoming.CommonResponseWitnesses",
+        "Becoming.RelSpanWitnesses",
+        "Becoming.GrammarConditionals",
+        "Becoming.CommonResponse",
+        "Becoming.GrammarTransport",
+        "Becoming.ShownOrder",
+        "Becoming.World",
+        "Becoming.Witnesses",
+        "Becoming.Frame",
+        "Becoming.Laws",
+        "Becoming.Labelled",
+        "Becoming.Inquiry",
+        "Becoming.Derivation",
+        "Becoming.ClassifiedBeliefProcesses",
+        "Becoming.MoveOutcomeProcesses",
+        "Becoming.Recurrence",
+        "Becoming.Diagonal",
+        "Becoming.Context",
+        "Becoming.ContextArrivalTraces",
+        "Becoming.Quantum",
+        "Becoming.Renewal",
+        "Becoming.Dependence",
+        "Becoming.Restoration",
+        "Becoming.Horizon",
+        "Becoming.Joint",
+        "Becoming.Experiment",
+        "Becoming.Mechanism",
+        "Becoming.Unfolding",
+        "Becoming.LawAlongRun",
+        "Becoming.Irreversibility",
+        "Becoming.Histories",
+        "Becoming.Branching",
+        "Becoming.Listing",
+        "Becoming.Stuttering",
+        "Becoming.Reordering",
+        "Becoming.IdleRemoval",
+        "Becoming.OneEndWhateverOrder",
+        "Becoming.OrderNormal",
+        "Becoming.OneStep",
+        "Becoming.Weighted",
+        "Becoming.Transmission",
+        "Becoming.Succession",
+        "Becoming.Attraction",
+        "Becoming.Substitution",
+        "Becoming.Arising",
+        "Becoming.Flow",
+        "Becoming.LevelsRelated",
+        "Becoming.Stock",
+        "Becoming.Change",
+        "Becoming.Population",
+        "Becoming.Identity",
+        "Becoming.Persistence",
+        "Becoming.ContinuedClasses",
+        "Becoming.RelationalIdentity",
+        "Becoming.WorldRepresentation",
+        "Becoming.Wholes",
+        "Becoming.Dissipation",
+        "Becoming.Locality",
+        "Becoming.Seeking",
+        "Becoming.Roles",
+        "Becoming.LabelledRoles",
+        "Becoming.Reserve",
+        "Becoming.Evolution",
+        "Becoming.Capture",
+        "Becoming.SelectionTerm",
+        "Becoming.Reproduction",
+        "Becoming.SelectionLevels",
+        "Becoming.GroupEnding",
+        "Becoming.RootForms",
+        "Becoming.RootForms.Occurrences",
+        "Becoming.RootForms.Processes",
+        "Becoming.RootForms.Persistence",
+        "Becoming.RootForms.Connected",
+        "Becoming.RootForms.BoundariesAndCensus",
+        "Becoming.Founding",
+        "Becoming.Drift",
+        "Becoming.Space",
+        "Becoming.Premises",
+        "Becoming.Sampling",
+        "Becoming.Tower",
+        "Becoming.Openness",
+        "Becoming.Decidedness",
+        "Becoming.Refinement",
+        "Becoming.Kernel.PredicateIteration",
+        "Becoming.RisingIteration",
+        "Becoming.CensusTable",
+        "Becoming.Counting",
+        "Becoming.Standing",
+        "Becoming.Resolution",
+        "Becoming.Amounts",
+        "Becoming.LeastLoss",
+        "Becoming.WholeAmounts",
+        "Becoming.InAmounts",
+        "Becoming.Entropy",
+        "Becoming.SelectionPace",
+        "Becoming.Units",
+        "Becoming.Imbalance",
+        "Becoming.Continuity",
+        "Becoming.GaleNetwork",
+        "Becoming.Continuation",
+        "Becoming.RenewalFlow",
+        "Becoming.Admission",
+        "Becoming.Exclusion",
+        "Becoming.Exhaustion",
+        "Becoming.Regions",
+        "Becoming.EventualWidening",
+        "Becoming.ReachableRanges",
+        "Becoming.HeldPossible",
+        "Becoming.Tasks",
+        "Becoming.CausalGrowth",
+        "Becoming.Presence",
+        "Becoming.ReorderingGrowth",
+        "Becoming.FreeEnergyGuarantees",
+        "Becoming.Blanket",
+        "Becoming.BlanketWeights",
+        "Becoming.BlanketCouplings",
+        "Becoming.LumpedSeeking",
+        "Becoming.FreeEnergyCounting",
+        "Becoming.ModelStatements",
+        "Becoming.Growth",
+        "Becoming.Retaining",
+        "Becoming.OwnWidening",
+        "Becoming.Clearing",
+        "Becoming.Extension",
+        "Becoming.Metaethics",
+        "Becoming.Lifting",
+        "Becoming.Ranking",
+        "Becoming.ActiveReading",
+        "Becoming.LossMatching",
+        "Becoming.StrictTransport",
+        "Becoming.MatchedCourses",
+        "Becoming.Correspondence",
+        "Becoming.Descent",
+        "Becoming.Standpoints",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Significance",
+        "Becoming.ValuationFrames",
+        "Becoming.RelativePosition",
+        "Becoming.PositionTerms",
+        "Becoming.Interdependence",
+        "Becoming.Feeding",
+        "Becoming.Feedback",
+        "Becoming.BoundedSignificance",
+        "Becoming.Cuts",
+        "Becoming.EdgeClosure",
+        "Becoming.SeedReach",
+        "Becoming.ScopedReach",
+        "Becoming.Boundaries",
+        "Becoming.ConveyanceBoundaries",
+        "Becoming.BalanceRegions",
+        "Becoming.Weightings",
+        "Becoming.Relevance",
+        "Becoming.Testing",
+        "Becoming.Runaway",
+        "Becoming.Response",
+        "Becoming.TimedResponse",
+        "Becoming.CensusFirewall",
+        "Becoming.Latency",
+        "Becoming.FiniteCycles",
+        "Becoming.Centers",
+        "Becoming.Counterfactual",
+        "Becoming.Regrouping",
+        "Becoming.Selection",
+        "Becoming.Learning",
+        "Becoming.Unread",
+        "Becoming.Cascade",
+        "Becoming.ReachedCascade",
+        "Becoming.RevisionRoutes",
+        "Becoming.ReadStages",
+        "Becoming.PropositionIdentity",
+        "Becoming.Hexagrams",
+        "Becoming.HexagramPlaces",
+        "Becoming.HexagramLaws",
+        "Becoming.HexagramSites",
+        "Becoming.HexagramSequences",
+        "Becoming.Withholding",
+        "Becoming.LoopReturn",
+        "Becoming.Pace",
+        "Becoming.RuleCapture",
+        "Becoming.ClosedCapture",
+        "Becoming.RuleShaping",
+        "Becoming.ChoiceCountCapture",
+        "Becoming.DrawnShaping",
+        "Becoming.DrawnReplacement",
+        "Becoming.ReadInTime",
+        "Becoming.PoolFromCourse",
+        "Becoming.PatternPassing",
+        "Becoming.JointKeeping",
+        "Becoming.KeepableStep",
+        "Becoming.Undecided",
+        "Becoming.Junctures",
+        "Becoming.Commuting",
+        "Becoming.WeightedCommuting",
+        "Becoming.HexagramCommuting",
+        "Becoming.Tolerance",
+        "Becoming.Revision",
+        "Becoming.Contacts",
+        "Becoming.RegroupingSelection",
+        "Becoming.ReferencePlan",
+        "Becoming.ContinuingRevision",
+        "Becoming.Description",
+        "Becoming.Identification",
+        "Becoming.Learnable",
+        "Becoming.Assurance",
+        "Becoming.AssurancePlans",
+        "Becoming.Integers",
+        "Becoming.Segmentation",
+        "Becoming.Readout",
+        "Becoming.Dephasing",
+        "Becoming.ProjectedLaws",
+        "Becoming.JointPhase",
+        "Becoming.SummaryFutures",
+        "Becoming.Gated",
+        "Becoming.Viability",
+        "Becoming.Keeping",
+        "Becoming.ReflexivePrediction",
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Ideals",
+        "Becoming.ContingentPlans",
+        "Becoming.Actuation",
+        "Becoming.TreeSearch",
+        "Becoming.Dispatch",
+        "Becoming.FaultEnvelopes",
+        "Becoming.Transactions",
+        "Becoming.Reconfiguration",
+        "Becoming.PooledEnvelopes",
+        "Becoming.WitnessRefinement",
+        "Becoming.WitnessRefinementRuns",
+        "Becoming.ChanceFloors",
+        "Becoming.IntegerOrder",
+        "Becoming.Acceptance",
+        "Becoming.ControlKernel",
+        "Becoming.ObservedControl",
+        "Becoming.GuardHorizon",
+        "Becoming.OpenedCorrection",
+        "Becoming.Countdown",
+        "Becoming.Lasting",
+        "Becoming.Copying",
+        "Becoming.Retrodiction",
+        "Becoming.CrossSituational",
+        "Becoming.Likeness",
+        "Becoming.Distinguishing",
+        "Becoming.JointPlans",
+        "Becoming.Composition",
+        "Becoming.Joining",
+        "Becoming.Granularity",
+        "Becoming.HistoryLanguages",
+        "Becoming.HistoryIdeals",
+        "Becoming.HistoryIdealsTraces",
+        "Becoming.Verification",
+        "Becoming.RecordExtension",
+        "Becoming.EventualWideningInstances",
+        "Becoming.ComparingCourses",
+        "Becoming.WideningOrder",
+        "Becoming.Coverage",
+        "Becoming.Presentations",
+        "Becoming.Carriers",
+        "Becoming.BranchingCorrespondence",
+        "Becoming.JointCorrespondence",
+        "Becoming.ListFootprints",
+        "Becoming.Fragments",
+        "Becoming.LocalUnits",
+        "Becoming.JoiningContexts",
+        "Becoming.JoiningCodes",
+        "Becoming.JoiningRoles",
+        "Becoming.Postponement",
+        "Becoming.OpeningCarrier",
+        "Becoming.Novelty",
+        "Becoming.Reading",
+        "Becoming.PlaceTransitionNets",
+        "Becoming.SharedCodes",
+        "Becoming.CountedCodes",
+        "Becoming.ExchangePremises",
+        "Becoming.OverExchange",
+        "Becoming.Readings",
+        "Becoming.MoveFormation",
+        "Becoming.Sensitivity",
+        "Becoming.Tail",
+        "Becoming.Courses",
+        "Becoming.Parting",
+        "Becoming.Onward",
+        "Becoming.Typicality",
+        "Becoming.ConditionalWeights",
+        "Becoming.BalancedRuin",
+        "Becoming.Situations",
+        "Becoming.Propagation",
+        "Becoming.Regulation",
+        "Becoming.ReadingAge",
+        "Becoming.FixedShareReading",
+        "Becoming.ReadingNoise",
+        "Becoming.ReadingWindow",
+        "Becoming.ReadingSchedule",
+        "Becoming.BandRest",
+        "Becoming.RegimeMargin",
+        "Becoming.RunTurns",
+        "Becoming.LeftOfRenewal",
+        "Becoming.TurnsBothWays",
+        "Becoming.RingTurns",
+        "Becoming.DrawHistory",
+        "Becoming.RoomNet",
+        "Becoming.RoomRuns",
+        "Becoming.ReaderRebuilding",
+        "Becoming.RuleRebuilding",
+        "Becoming.ListingRefutations",
+        "Becoming.Loops",
+        "Becoming.Remainder",
+        "Becoming.Routes",
+        "Becoming.Closing",
+        "Becoming.Thresholds",
+        "Becoming.Observation",
+        "Becoming.Frequency",
+        "Becoming.MutualDependence",
+        "Becoming.Gain",
+        "Becoming.KeepingWidening",
+        "Becoming.RenewalOpening",
+        "Becoming.SelectionShift",
+        "Becoming.LineageRegions",
+        "Becoming.LineageRegimes",
+        "Becoming.LineageDrawdown",
+        "Becoming.WideningOnTheMap",
+        "Becoming.Gluing",
+        "Becoming.Runs",
+        "Becoming.CourseWorlds",
+        "Becoming.LearnableRuns",
+        "Becoming.PartialReadout",
+        "Becoming.CodeAcquisition",
+        "Becoming.RouteFormation",
+        "Becoming.ResponseLearning",
+        "Becoming.LearnedGrouping",
+        "Becoming.ParityReadings",
+        "Becoming.FinerTraces",
+        "Becoming.HistorySums",
+        "Becoming.FormedLoops",
+        "Becoming.AttractionRuns",
+        "Becoming.ContactCourses",
+        "Becoming.ContextualRuns",
+        "Becoming.ContinuingRuns",
+        "Becoming.CopyCourses",
+        "Becoming.CounterfactualRuns",
+        "Becoming.CouplingTraces",
+        "Becoming.CourseRoles",
+        "Becoming.HorizonWebs",
+        "Becoming.IdentificationRuns",
+        "Becoming.LastingRuns",
+        "Becoming.LearningRuns",
+        "Becoming.ListedWebs",
+        "Becoming.ReferencePlanTraces",
+        "Becoming.RouteTraces",
+        "Becoming.SeekingRuns",
+        "Becoming.SelectionRuns",
+        "Becoming.SensitivityWebs",
+        "Becoming.SituationTraces",
+        "Becoming.StrengthFlows",
+        "Becoming.TypicalRuns",
+        "Becoming.WeightedTraces",
+        "Becoming.LevelCoupling",
+        "Becoming.Interleavings",
+        "Becoming.CensusCounts",
+        "Becoming.CensusBinding",
+        "Becoming.Unrolling",
+        "Becoming.Labels",
+        "Becoming.Enough",
+        "Becoming.Settling",
+        "Becoming.LastChange",
+        "Becoming.LimitVerification",
+        "Becoming.SelectionGap",
+        "Becoming.SelectionReach",
+        "Becoming.UnitMatchings",
+        "Becoming.UnreadStandings",
+        "Becoming.UnreadUnderExchange",
+        "Becoming.DrawnBeyond",
+        "Becoming.ExcessElsewhere",
+        "Becoming.WindowedWaiting",
+        "Becoming.PairSelection",
+        "Becoming.PairFlow",
+        "Becoming.PairChance",
+        "Becoming.JointDraw",
+        "Becoming.Optimum",
+        "Becoming.OptimumSeason",
+        "Becoming.CoupledDrawers",
+        "Becoming.SetPointOptimum",
+        "Becoming.SelectionPool",
+        "Becoming.SampledSelection",
+        "Becoming.PoolResponse",
+        "Becoming.Training",
+        "Becoming.PoolCourse",
+        "Becoming.Rejoining",
+        "Becoming.Lexical",
+        "Becoming.Frontier",
+        "Becoming.FrontierFrames",
+        "Becoming.FrontierWorlds",
+        "Becoming.Direction",
+        "Becoming.ScoreRepresentation",
+        "Becoming.Alternatives",
+        "Becoming.Bundles",
+        "Becoming.ActivationCapacity",
+        "Becoming.Narrowing",
+        "Becoming.NarrowingRuns",
+        "Becoming.SurvivingDraws",
+        "Becoming.UnseenOnAverage",
+        "Becoming.FreeMass",
+        "Becoming.SeekingOffSupport",
+        "Becoming.VotedElimination",
+        "Becoming.ReadingLoop",
+        "Becoming.RevisionPlans",
+        "Becoming.HeldForReading",
+        "Becoming.RuleAndWeighing",
+        "Becoming.ListingValuation",
+        "Becoming.SecuredContent",
+        "Becoming.ProfileReach",
+        "Becoming.RenewalBound",
+        "Becoming.Handoff",
+        "Becoming.RuleHandoff",
+        "Becoming.GrammarCourse",
+        "Becoming.GrammarRegularity",
+        "Becoming.ProcessRepresentation",
+        "Becoming.GrammarScope",
+        "Becoming.GrammarCases",
+        "Becoming.GrammarCrossing",
+        "Becoming.PremiseWitnesses",
+        "Becoming.PremisesTogether",
+        "Becoming.GrammarPath",
+        "Becoming.GuardedStep",
+        "Becoming.RoutesToC",
+        "Becoming.FlowCenters",
+        "Becoming.PersistingChoices",
+        "Becoming.BeyondCoupling",
+        "Becoming.OwnClass",
+        "Becoming.ConditionInTime",
+        "Becoming.ReadingsPersist",
+        "Becoming.FromTheDynamics",
+        "Becoming.ReadOffInTime",
+        "Becoming.TurningInTime",
+        "Becoming.LevelAlone",
+        "Becoming.WayUnderARule",
+        "Becoming.LineOnAStock",
+        "Becoming.WayOfUnits",
+        "Becoming.LineOnAStockCases",
+        "Becoming.ReadingsSpread",
+        "Becoming.SignificanceStatements",
+        "Becoming.AdaptiveLoops",
+        "Becoming.PacedStock",
+        "Becoming.MultiScaleViability",
+        "Becoming.OpenComposition",
+        "Becoming.PolyComposition",
+        "Becoming.CausalAbstraction",
+        "Becoming.ActiveInquiryLoop",
+        "Becoming.TransformativeViability",
+        "Becoming.StockFlowBridge",
+        "Becoming.EndogenousTurning",
+        "Becoming.UnifiedDrawdown",
+        "Becoming.SelectionHorizon",
+        "Becoming.WholeFlows",
+        "Becoming.WhatLasts",
+        "Becoming.MovingWholes",
+        "Becoming.JoinedInTime",
+        "Becoming.WholesLasting",
+        "Becoming.WholesLastingChecks",
+        "Becoming.FoundedWholes",
+        "Becoming.FoundedWholesEnding",
+        "Becoming.NeededParts",
+        "Becoming.FoundedWholesCases",
+        "Becoming.FoundedWholesLimits",
+        "Becoming.UnitsOfSelection",
+        "Becoming.GroupMixing",
+        "Becoming.GroupReturns",
+        "Becoming.NormalEquations",
+        "Becoming.CovariationUnits",
+        "Becoming.SampledGenerations",
+        "Becoming.SampledFixation",
+        "Becoming.LineageInflow",
+        "Becoming.LineageInflowCases",
+        "Becoming.SelectionPaceCarriers",
+        "Becoming.StepsAhead",
+        "Becoming.ReadingsSelected",
+        "Becoming.CatalyticDiagonal",
+        "Becoming.CatalyticBlockViability",
+        "Becoming.CatalyticOpenComposition",
+        "Becoming.OpenSiteCapDiscovery",
+        "Becoming.PassThroughDiscovery",
+        "Becoming.EvolutionaryDrawdown",
+        "Becoming.ScopeDynamics",
+        "Becoming.EndogenousOrder",
+        "Becoming.AlignmentSpine",
+        "Becoming.LockedReserve",
+        "Becoming.LockedReserveCases",
+        "Becoming.SpineLockedReserve",
+        "Becoming.MasterSpine",
+        "Becoming.RelSpan",
+        "Becoming.OplaxHistory",
+        "Becoming.DoubleKernel",
+        "Becoming.EndogenousEmergence",
+        "Becoming.EndogenousDetectionRace",
+        "Becoming.OpenEndedComposition",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.PremiseRecognition",
+        "Becoming.PerformativeRecognition",
+        "Becoming.CausalConeDownstream",
+        "Becoming.HandoffOptionEntry",
+        "Becoming.SeamLoop",
+        "Becoming.SeamLoopSwitchoverBridge",
+        "Becoming.EndogenousHeadroomDP",
+        "Becoming.PulseSiteCapDiscovery",
+        "Becoming.AffectedPartyVerification",
+        "Becoming.DynamicSiteCapDiscovery",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.EvaluativeBridge",
+        "Becoming.MultiScaleTowerBridge",
+        "Becoming.LaxChain",
+        "Becoming.LaxChainWitness",
+        "Becoming.OplaxHistoryBridges",
+        "Becoming.PolyCompositionCore",
+        "Becoming.OpenLaxComposition",
+        "Becoming.SealedLaxComposition",
+        "Becoming.StridedLaxComposition",
+        "Becoming.LaxCoarsening",
+        "Becoming.StrideTube",
+        "Becoming.FamilyLaxViability",
+        "Becoming.OpenEndedTransformBridge",
+        "Becoming.UnifiedDrawdownBridges",
+        "Becoming.RecognitionRaceBridges",
+        "Becoming.StrainWorldConeBridge",
+        "Becoming.DownstreamFirewall",
+        "Becoming.CausalConeScopeBridge",
+        "Becoming.StrainWorldCore",
+        "Becoming.PaceCore",
+        "Becoming.LumpingCore",
+        "Becoming.WayStepCore",
+        "Becoming.StockFlowCore",
+        "Becoming.SelectionPoolCore",
+        "Becoming.DeadlineCore",
+        "Becoming.FormedKinds",
+        "Becoming.ExtensionOverExchange",
+        "Becoming.RuinAndTime",
+        "Becoming.PooledDraws",
+        "Becoming.JudgingTogether",
+        "Becoming.CascadeError",
+        "Becoming.ArrowAggregation",
+        "Becoming.Reversal",
+        "Becoming.Measure",
+        "Becoming.PairForgiveness",
+        "Becoming.AnsweredBreach",
+        "Becoming.PassingOn",
+        "Becoming.KeptAllAlong",
+        "Becoming.Soundness",
+        "Becoming.DivisionAcrossConditions",
+        "Becoming.StandpointReports",
+        "Becoming.SinkTriangleFirings",
+        "Becoming.NamesLostInATotal",
+        "Becoming.TwoCycles",
+        "Becoming.DeliveryThroughBranches",
+        "Becoming.LobFrame",
+        "Becoming.LobDerivability",
+        "Becoming.ModalAgents",
+        "Becoming.StrategyProof",
+        "Becoming.RightsAndUnanimity",
+        "Becoming.ScaleTypes",
+        "Becoming.LevelComparability",
+        "Becoming.PooledShares",
+        "Becoming.PooledSelection",
+        "Becoming.Unilateral",
+        "Becoming.Equilibria",
+        "Becoming.RequisiteVariety",
+        "Becoming.ShareMixing",
+        "Becoming.Hysteresis",
+        "Becoming.Correlation",
+        "Becoming.WebEnsembles",
+        "Becoming.OpenGames",
+        "Becoming.OpenGamesOneShot",
+        "Becoming.PerfectInTurn",
+        "Becoming.PerfectStopping",
+        "Becoming.RobustReading",
+        "Becoming.ShortDescriptions",
+        "Becoming.LinearGluing",
+        "Becoming.FieldElimination",
+        "Becoming.LinearGluingCases",
+        "Becoming.CircleAggregation",
+        "Becoming.ConleySplit",
+        "Becoming.NoFreeSearch",
+        "Becoming.InternalModel",
+        "Becoming.ConleyResolution",
+        "Becoming.TreeThreshold",
+        "Becoming.GridFixedPoint",
+        "Becoming.DescriptionComplexity",
+        "Becoming.InternalModelSufficiency",
+        "Becoming.ListedReadings",
+        "Becoming.ConleyListed",
+        "Becoming.TreeSubcritical",
+        "Becoming.GridSperner",
+        "Becoming.DescriptionPairing",
+        "Becoming.HaltingGap",
+        "Becoming.SchemeFamily",
+        "Becoming.SchemeUniversal",
+        "Becoming.WebSubcritical",
+        "Becoming.TreeWeb"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "58d46268db83ebf6e2995b52665f40a63477604e6dec11bba97072b1cf4e1fd9": {
       "byte_size": 8961,
       "line_count": 211,
@@ -455128,6 +456060,813 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "8199885695f5b293fdd34fe76e0c55654554f793ffcc0fcb8e12df322770cef6": {
+      "byte_size": 55562,
+      "line_count": 1014,
+      "imports": [
+        "Becoming.Grammar",
+        "Becoming.GrammarLaws",
+        "Becoming.Significance",
+        "Becoming.Relevance",
+        "Becoming.MoveFormation",
+        "Becoming.Optimum",
+        "Becoming.Response"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "everywhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.everywhere",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "nowhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.nowhere",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "allRel",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.allRel",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "noneRel",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.noneRel",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "allSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.allSteps",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "noSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.noSteps",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "punitConst",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.punitConst",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "copyActionStep",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.copyActionStep",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "sndBoolMove",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.sndBoolMove",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "coupledCopySnd",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledCopySnd",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "admitsBoolTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.admitsBoolTrue",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "realizedBoolTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.realizedBoolTrue",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "LivingPoint",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.LivingPoint",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "significance_undetermined_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.significance_undetermined_form",
+          "line": 108
+        },
+        {
+          "kind": "theorem",
+          "name": "sig_undetermined_fails_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.sig_undetermined_fails_nowhere",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "significance_undetermined_form.needs_alive",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.significance_undetermined_form.needs_alive",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "significance_undetermined_form.alive_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.significance_undetermined_form.alive_needed",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "significance_undetermined_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.significance_undetermined_at_model",
+          "line": 143
+        },
+        {
+          "kind": "theorem",
+          "name": "significance_undetermined_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.significance_undetermined_certified",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "PartDetermined",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.PartDetermined",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "MoveLumped",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.MoveLumped",
+          "line": 162
+        },
+        {
+          "kind": "def",
+          "name": "CoupledSpec",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.CoupledSpec",
+          "line": 166
+        },
+        {
+          "kind": "def",
+          "name": "AlikeProj",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.AlikeProj",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "BothSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.BothSteps",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "lift_false_ne_true",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.lift_false_ne_true",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "stayPartStep",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.stayPartStep",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "coupledStayPart",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledStayPart",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "moveLumped_punit",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.moveLumped_punit",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledSpec_allSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledSpec_allSteps",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "partDetermined_copyAction",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partDetermined_copyAction",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledSpec_copySnd",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledSpec_copySnd",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "partDetermined_noSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partDetermined_noSteps",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "partDetermined_stayPart",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partDetermined_stayPart",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledSpec_stayPart",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledSpec_stayPart",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledSpec_noSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coupledSpec_noSteps",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "alikeProj_refl_false",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.alikeProj_refl_false",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "bothSteps_allSteps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.bothSteps_allSteps",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "alikeProj_copySnd",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.alikeProj_copySnd",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "bothSteps_copySnd",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.bothSteps_copySnd",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "bothSteps_stayPart",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.bothSteps_stayPart",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.needs_determined",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.needs_determined",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.determined_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.determined_needed",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.needs_own",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.needs_own",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.own_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.own_needed",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.needs_coupledSpec",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.needs_coupledSpec",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.coupledSpec_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.coupledSpec_needed",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.needs_alike",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.needs_alike",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.alike_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.alike_needed",
+          "line": 333
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.needs_steps",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.needs_steps",
+          "line": 339
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_form.steps_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_form.steps_needed",
+          "line": 351
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_at_model",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "partForms_goAlike_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.partForms_goAlike_certified",
+          "line": 369
+        },
+        {
+          "kind": "def",
+          "name": "SomewhereRealized",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.SomewhereRealized",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "AllLiving",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.AllLiving",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_form",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "allLiving_unit",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.allLiving_unit",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "somewhere_unit",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.somewhere_unit",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_false_not_vacuous",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_false_not_vacuous",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_false_not_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_false_not_nowhere",
+          "line": 406
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_form.needs_somewhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_form.needs_somewhere",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_form.somewhere_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_form.somewhere_needed",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_form.needs_all",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_form.needs_all",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_form.all_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_form.all_needed",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_at_model",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_iff_livingSignificance_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.unrestricted_iff_livingSignificance_certified",
+          "line": 449
+        },
+        {
+          "kind": "def",
+          "name": "UnrestrictedSig",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.UnrestrictedSig",
+          "line": 455
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_iff_retains_adds_form",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_true_not_retains_false",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_true_not_retains_false",
+          "line": 472
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds_form.needs_unrestricted",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_iff_retains_adds_form.needs_unrestricted",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds_form.unrestricted_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_iff_retains_adds_form.unrestricted_needed",
+          "line": 491
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_iff_retains_adds_at_model",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_iff_retains_adds_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.widens_iff_retains_adds_certified",
+          "line": 505
+        },
+        {
+          "kind": "def",
+          "name": "RealizesAs",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.RealizesAs",
+          "line": 511
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "realizesAs_boolTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.realizesAs_boolTrue",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "one_object_fails_somewhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.one_object_fails_somewhere",
+          "line": 547
+        },
+        {
+          "kind": "theorem",
+          "name": "one_object_fails_realizes",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.one_object_fails_realizes",
+          "line": 558
+        },
+        {
+          "kind": "theorem",
+          "name": "one_object_fails_all",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.one_object_fails_all",
+          "line": 573
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.needs_somewhere",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.needs_somewhere",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.somewhere_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.somewhere_needed",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.needs_realizes",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.needs_realizes",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.realizes_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.realizes_needed",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.needs_all",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.needs_all",
+          "line": 637
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_form.all_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_form.all_needed",
+          "line": 654
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_at_model",
+          "line": 661
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.paths_one_object_certified",
+          "line": 672
+        },
+        {
+          "kind": "def",
+          "name": "RisingRel",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.RisingRel",
+          "line": 678
+        },
+        {
+          "kind": "def",
+          "name": "RoomRel",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.RoomRel",
+          "line": 682
+        },
+        {
+          "kind": "def",
+          "name": "OptimumAt",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.OptimumAt",
+          "line": 686
+        },
+        {
+          "kind": "def",
+          "name": "StepMet",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.StepMet",
+          "line": 690
+        },
+        {
+          "kind": "def",
+          "name": "BelowOrder",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.BelowOrder",
+          "line": 694
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form",
+          "line": 700
+        },
+        {
+          "kind": "def",
+          "name": "falseLtTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.falseLtTrue",
+          "line": 713
+        },
+        {
+          "kind": "def",
+          "name": "falseZeroRel",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.falseZeroRel",
+          "line": 714
+        },
+        {
+          "kind": "def",
+          "name": "onlyBoolFalse",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.onlyBoolFalse",
+          "line": 715
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_true_fails_below",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_true_fails_below",
+          "line": 717
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_nowhere_fails",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_nowhere_fails",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "stepMet_false_fails",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.stepMet_false_fails",
+          "line": 725
+        },
+        {
+          "kind": "theorem",
+          "name": "roomRel_vacuous_none",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.roomRel_vacuous_none",
+          "line": 729
+        },
+        {
+          "kind": "theorem",
+          "name": "optimumAt_true_falseZero",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimumAt_true_falseZero",
+          "line": 733
+        },
+        {
+          "kind": "theorem",
+          "name": "optimumAt_true_none",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimumAt_true_none",
+          "line": 737
+        },
+        {
+          "kind": "theorem",
+          "name": "belowOrder_falseLtTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.belowOrder_falseLtTrue",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.needs_rising",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.needs_rising",
+          "line": 748
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.rising_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.rising_needed",
+          "line": 759
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.needs_room",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.needs_room",
+          "line": 765
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.room_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.room_needed",
+          "line": 775
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.needs_optimum",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.needs_optimum",
+          "line": 781
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.optimum_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.optimum_needed",
+          "line": 791
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.needs_stepMet",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.needs_stepMet",
+          "line": 797
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.stepMet_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.stepMet_needed",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.needs_belowOrder",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.needs_belowOrder",
+          "line": 815
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_form.belowOrder_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_form.belowOrder_needed",
+          "line": 825
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_at_model",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "optimum_broken_iff_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.optimum_broken_iff_certified",
+          "line": 852
+        },
+        {
+          "kind": "def",
+          "name": "CoversOutside",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.CoversOutside",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "SameOrOutside",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.SameOrOutside",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_form",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_form",
+          "line": 871
+        },
+        {
+          "kind": "def",
+          "name": "reqAll",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.reqAll",
+          "line": 900
+        },
+        {
+          "kind": "def",
+          "name": "metFalse",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.metFalse",
+          "line": 901
+        },
+        {
+          "kind": "def",
+          "name": "metTrue",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.metTrue",
+          "line": 902
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_fails_false_true",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_fails_false_true",
+          "line": 904
+        },
+        {
+          "kind": "theorem",
+          "name": "sameOrOutside_true",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.sameOrOutside_true",
+          "line": 925
+        },
+        {
+          "kind": "theorem",
+          "name": "coversOutside_vacuous",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.coversOutside_vacuous",
+          "line": 929
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_form.needs_covers",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_form.needs_covers",
+          "line": 933
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_form.covers_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_form.covers_needed",
+          "line": 947
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_form.needs_agrees",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_form.needs_agrees",
+          "line": 953
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_form.agrees_needed",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_form.agrees_needed",
+          "line": 967
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_at_model",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_at_model",
+          "line": 975
+        },
+        {
+          "kind": "theorem",
+          "name": "comparison_within_response_certified",
+          "qualified_name_hint": "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_certified",
+          "line": 1007
+        }
+      ],
+      "declaration_counts": {
+        "def": 37,
+        "theorem": 93
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -666403,284 +668142,6 @@
       },
       "print_axioms_commands": 0
     },
-    "c25dab4a5651b33a0a04a39621aca0a968232a5f283e4c829e683bc9b7bed1cd": {
-      "byte_size": 15583,
-      "line_count": 300,
-      "imports": [
-        "Becoming.Grammar",
-        "Becoming.Transmission",
-        "Becoming.GroupEnding",
-        "Becoming.RootForms.Occurrences",
-        "Becoming.RootForms.Processes",
-        "Becoming.RootForms.Persistence"
-      ],
-      "declarations": [
-        {
-          "kind": "def",
-          "name": "everywhere",
-          "qualified_name_hint": "Becoming.RootForms.everywhere",
-          "line": 62
-        },
-        {
-          "kind": "def",
-          "name": "nowhere",
-          "qualified_name_hint": "Becoming.RootForms.nowhere",
-          "line": 65
-        },
-        {
-          "kind": "def",
-          "name": "allRelated",
-          "qualified_name_hint": "Becoming.RootForms.allRelated",
-          "line": 68
-        },
-        {
-          "kind": "def",
-          "name": "noneRelated",
-          "qualified_name_hint": "Becoming.RootForms.noneRelated",
-          "line": 71
-        },
-        {
-          "kind": "def",
-          "name": "oneListed",
-          "qualified_name_hint": "Becoming.RootForms.oneListed",
-          "line": 74
-        },
-        {
-          "kind": "def",
-          "name": "oneOffspring",
-          "qualified_name_hint": "Becoming.RootForms.oneOffspring",
-          "line": 77
-        },
-        {
-          "kind": "def",
-          "name": "GivenTo",
-          "qualified_name_hint": "Becoming.RootForms.GivenTo",
-          "line": 82
-        },
-        {
-          "kind": "def",
-          "name": "Inherits",
-          "qualified_name_hint": "Becoming.RootForms.Inherits",
-          "line": 87
-        },
-        {
-          "kind": "def",
-          "name": "UndependedFrom",
-          "qualified_name_hint": "Becoming.RootForms.UndependedFrom",
-          "line": 91
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence",
-          "line": 97
-        },
-        {
-          "kind": "theorem",
-          "name": "given_everywhere",
-          "qualified_name_hint": "Becoming.RootForms.given_everywhere",
-          "line": 104
-        },
-        {
-          "kind": "theorem",
-          "name": "inherits_vacuous",
-          "qualified_name_hint": "Becoming.RootForms.inherits_vacuous",
-          "line": 108
-        },
-        {
-          "kind": "theorem",
-          "name": "inherits_everywhere",
-          "qualified_name_hint": "Becoming.RootForms.inherits_everywhere",
-          "line": 112
-        },
-        {
-          "kind": "theorem",
-          "name": "undepended_vacuous",
-          "qualified_name_hint": "Becoming.RootForms.undepended_vacuous",
-          "line": 116
-        },
-        {
-          "kind": "theorem",
-          "name": "undepended_nowhere",
-          "qualified_name_hint": "Becoming.RootForms.undepended_nowhere",
-          "line": 120
-        },
-        {
-          "kind": "theorem",
-          "name": "some_depends",
-          "qualified_name_hint": "Becoming.RootForms.some_depends",
-          "line": 124
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.needs_given",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_given",
-          "line": 129
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.given_needed",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.given_needed",
-          "line": 136
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.needs_inherits",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_inherits",
-          "line": 141
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.inherits_needed",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.inherits_needed",
-          "line": 148
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.needs_undepended",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.needs_undepended",
-          "line": 154
-        },
-        {
-          "kind": "theorem",
-          "name": "descent_forms_no_dependence.undepended_needed",
-          "qualified_name_hint": "Becoming.RootForms.descent_forms_no_dependence.undepended_needed",
-          "line": 161
-        },
-        {
-          "kind": "theorem",
-          "name": "no_new_dependence_at_model",
-          "qualified_name_hint": "Becoming.RootForms.no_new_dependence_at_model",
-          "line": 173
-        },
-        {
-          "kind": "theorem",
-          "name": "no_new_dependence_certified",
-          "qualified_name_hint": "Becoming.RootForms.no_new_dependence_certified",
-          "line": 186
-        },
-        {
-          "kind": "def",
-          "name": "GivesFrom",
-          "qualified_name_hint": "Becoming.RootForms.GivesFrom",
-          "line": 191
-        },
-        {
-          "kind": "def",
-          "name": "ListedWithin",
-          "qualified_name_hint": "Becoming.RootForms.ListedWithin",
-          "line": 196
-        },
-        {
-          "kind": "def",
-          "name": "Outside",
-          "qualified_name_hint": "Becoming.RootForms.Outside",
-          "line": 200
-        },
-        {
-          "kind": "theorem",
-          "name": "length_zero_of_none",
-          "qualified_name_hint": "Becoming.RootForms.length_zero_of_none",
-          "line": 204
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring",
-          "line": 211
-        },
-        {
-          "kind": "theorem",
-          "name": "gives_from_everywhere",
-          "qualified_name_hint": "Becoming.RootForms.gives_from_everywhere",
-          "line": 219
-        },
-        {
-          "kind": "theorem",
-          "name": "gives_from_vacuous",
-          "qualified_name_hint": "Becoming.RootForms.gives_from_vacuous",
-          "line": 223
-        },
-        {
-          "kind": "theorem",
-          "name": "listed_within_all",
-          "qualified_name_hint": "Becoming.RootForms.listed_within_all",
-          "line": 227
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_nowhere",
-          "qualified_name_hint": "Becoming.RootForms.outside_nowhere",
-          "line": 231
-        },
-        {
-          "kind": "theorem",
-          "name": "one_offspring",
-          "qualified_name_hint": "Becoming.RootForms.one_offspring",
-          "line": 235
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.needs_gate",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_gate",
-          "line": 240
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.gate_needed",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.gate_needed",
-          "line": 247
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.needs_descent",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_descent",
-          "line": 252
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.descent_needed",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.descent_needed",
-          "line": 259
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.needs_outside",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.needs_outside",
-          "line": 266
-        },
-        {
-          "kind": "theorem",
-          "name": "outside_leaves_no_offspring.outside_needed",
-          "qualified_name_hint": "Becoming.RootForms.outside_leaves_no_offspring.outside_needed",
-          "line": 273
-        },
-        {
-          "kind": "theorem",
-          "name": "all_end_at_model",
-          "qualified_name_hint": "Becoming.RootForms.all_end_at_model",
-          "line": 285
-        },
-        {
-          "kind": "theorem",
-          "name": "all_end_certified",
-          "qualified_name_hint": "Becoming.RootForms.all_end_certified",
-          "line": 296
-        }
-      ],
-      "declaration_counts": {
-        "def": 12,
-        "theorem": 30
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "c26958c5779d96254a579597a29704812acb82387b3d8e8c22f339b0681aadad": {
       "byte_size": 2875,
       "line_count": 52,
@@ -703216,6 +704677,1555 @@
       ],
       "declaration_counts": {
         "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "cec64a13e84975cbfc6243ad5950bf419508b3c00b71a7c285741df72fe3d0c5": {
+      "byte_size": 114135,
+      "line_count": 2131,
+      "imports": [
+        "Becoming.GrammarLaws",
+        "Becoming.Amounts",
+        "Becoming.Learnable",
+        "Becoming.LearnableRuns",
+        "Becoming.PaceCore",
+        "Becoming.RegimeMargin",
+        "Becoming.Reserve",
+        "Becoming.Arising",
+        "Becoming.Boundaries",
+        "Becoming.SelectionGap",
+        "Becoming.Weightings"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "everywhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.everywhere",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "nowhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.nowhere",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "allRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.allRel",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "noneRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.noneRel",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "onlyFalse",
+          "qualified_name_hint": "Becoming.RootForms.Connected.onlyFalse",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "onlyTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.onlyTrue",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "liftOnlyTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.liftOnlyTrue",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "trueToFalse",
+          "qualified_name_hint": "Becoming.RootForms.Connected.trueToFalse",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "falseToTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falseToTrue",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "falseSelf",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falseSelf",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "sharesAlways",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sharesAlways",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "sharesNever",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sharesNever",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "true_ne_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.true_ne_false",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "false_ne_true",
+          "qualified_name_hint": "Becoming.RootForms.Connected.false_ne_true",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "lift_false_ne_true",
+          "qualified_name_hint": "Becoming.RootForms.Connected.lift_false_ne_true",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "HeldRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.HeldRel",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "SharesRule",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SharesRule",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_form",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "sharesRule_always_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sharesRule_always_none",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "heldRel_everywhere_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.heldRel_everywhere_all",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "sig_none_not_iff_sharesAlways",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sig_none_not_iff_sharesAlways",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "sig_all_not_iff_sharesNever",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sig_all_not_iff_sharesNever",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_form.needs_held",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_form.needs_held",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_form.held_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_form.held_needed",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_form.needs_sharesSpec",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_form.needs_sharesSpec",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_form.sharesSpec_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_form.sharesSpec_needed",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_at_model",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "selfValuation_significant_iff_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.selfValuation_significant_iff_certified",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "SubRelId",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SubRelId",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_iff_center_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.forced_iff_center_form",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "centerTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.centerTrue",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "not_forced_allRel_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_forced_allRel_false",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_iff_center_form.needs_subId",
+          "qualified_name_hint": "Becoming.RootForms.Connected.forced_iff_center_form.needs_subId",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_iff_center_form.subId_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.forced_iff_center_form.subId_needed",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_iff_center_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.forced_iff_center_at_model",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "forced_iff_center_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.forced_iff_center_certified",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "ProgressOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ProgressOrder",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "ReachesAlong",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ReachesAlong",
+          "line": 284
+        },
+        {
+          "kind": "def",
+          "name": "LosesAt",
+          "qualified_name_hint": "Becoming.RootForms.Connected.LosesAt",
+          "line": 288
+        },
+        {
+          "kind": "def",
+          "name": "EndsFrom",
+          "qualified_name_hint": "Becoming.RootForms.Connected.EndsFrom",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring_aux",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring_aux",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring",
+          "line": 316
+        },
+        {
+          "kind": "def",
+          "name": "optBool",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optBool",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "optStep",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optStep",
+          "line": 333
+        },
+        {
+          "kind": "def",
+          "name": "optOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optOrder",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesAlong_optOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.reachesAlong_optOrder",
+          "line": 343
+        },
+        {
+          "kind": "theorem",
+          "name": "losesAt_optOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.losesAt_optOrder",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "endsFrom_trueToFalse_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.endsFrom_trueToFalse_none",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "recurs_optOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.recurs_optOrder",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "not_not_recurs_optOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_not_recurs_optOrder",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "progressOrder_bool_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.progressOrder_bool_all",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "losesAt_falseSelf_bool",
+          "qualified_name_hint": "Becoming.RootForms.Connected.losesAt_falseSelf_bool",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "endsFrom_falseSelf_true",
+          "qualified_name_hint": "Becoming.RootForms.Connected.endsFrom_falseSelf_true",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "recurs_bool_onlyFalse",
+          "qualified_name_hint": "Becoming.RootForms.Connected.recurs_bool_onlyFalse",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "not_not_recurs_bool_onlyFalse",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_not_recurs_bool_onlyFalse",
+          "line": 389
+        },
+        {
+          "kind": "theorem",
+          "name": "progressOrder_unit_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.progressOrder_unit_all",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesAlong_unit_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.reachesAlong_unit_none",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "losesAt_unit_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.losesAt_unit_all",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "endsFrom_unit_noneRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.endsFrom_unit_noneRel",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "recurs_unit_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.recurs_unit_all",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "not_not_recurs_unit_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_not_recurs_unit_all",
+          "line": 407
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.needs_progress",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.needs_progress",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.progress_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.progress_needed",
+          "line": 419
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.needs_reaches",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.needs_reaches",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.reaches_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.reaches_needed",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.needs_loses",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.needs_loses",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.loses_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.loses_needed",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.needs_ends",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.needs_ends",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "ends_not_recurring.ends_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ends_not_recurring.ends_needed",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_le_reaches_from",
+          "qualified_name_hint": "Becoming.RootForms.Connected.nat_le_reaches_from",
+          "line": 466
+        },
+        {
+          "kind": "theorem",
+          "name": "rests_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.rests_at_model",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "rests_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.rests_certified",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "active_not_recurring_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.active_not_recurring_at_model",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "active_not_recurring_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.active_not_recurring_certified",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "unceasing_rises_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.unceasing_rises_at_model",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "unceasing_rises_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.unceasing_rises_certified",
+          "line": 527
+        },
+        {
+          "kind": "theorem",
+          "name": "activeRenewer_recurs_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.activeRenewer_recurs_at_model",
+          "line": 531
+        },
+        {
+          "kind": "theorem",
+          "name": "activeRenewer_recurs_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.activeRenewer_recurs_certified",
+          "line": 553
+        },
+        {
+          "kind": "def",
+          "name": "ClosedRegion",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ClosedRegion",
+          "line": 559
+        },
+        {
+          "kind": "def",
+          "name": "HoldsAt",
+          "qualified_name_hint": "Becoming.RootForms.Connected.HoldsAt",
+          "line": 563
+        },
+        {
+          "kind": "def",
+          "name": "Reaches",
+          "qualified_name_hint": "Becoming.RootForms.Connected.Reaches",
+          "line": 567
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "holds_lift_true",
+          "qualified_name_hint": "Becoming.RootForms.Connected.holds_lift_true",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_lift_all_true_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.reaches_lift_all_true_false",
+          "line": 578
+        },
+        {
+          "kind": "theorem",
+          "name": "reaches_lift_refl_punit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.reaches_lift_refl_punit",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_lift_vacuous_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_lift_vacuous_nowhere",
+          "line": 585
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_lift_vacuous_onlyTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_lift_vacuous_onlyTrue",
+          "line": 588
+        },
+        {
+          "kind": "theorem",
+          "name": "not_liftOnlyTrue_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_liftOnlyTrue_false",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "not_nowhere_punit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_nowhere_punit",
+          "line": 594
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.needs_closed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.needs_closed",
+          "line": 597
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.closed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.closed_needed",
+          "line": 604
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.needs_holds",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.needs_holds",
+          "line": 609
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.holds_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.holds_needed",
+          "line": 616
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.needs_reaches",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.needs_reaches",
+          "line": 621
+        },
+        {
+          "kind": "theorem",
+          "name": "closed_holds_reached.reaches_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closed_holds_reached.reaches_needed",
+          "line": 628
+        },
+        {
+          "kind": "theorem",
+          "name": "orbit_step_reaches",
+          "qualified_name_hint": "Becoming.RootForms.Connected.orbit_step_reaches",
+          "line": 633
+        },
+        {
+          "kind": "theorem",
+          "name": "rule_until_reading_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.rule_until_reading_at_model",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "rule_until_reading_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.rule_until_reading_certified",
+          "line": 657
+        },
+        {
+          "kind": "def",
+          "name": "DirectedOrder",
+          "qualified_name_hint": "Becoming.RootForms.Connected.DirectedOrder",
+          "line": 663
+        },
+        {
+          "kind": "def",
+          "name": "SameObs",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SameObs",
+          "line": 667
+        },
+        {
+          "kind": "def",
+          "name": "CanonicalFrom",
+          "qualified_name_hint": "Becoming.RootForms.Connected.CanonicalFrom",
+          "line": 671
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form",
+          "line": 676
+        },
+        {
+          "kind": "def",
+          "name": "liftBoolConst",
+          "qualified_name_hint": "Becoming.RootForms.Connected.liftBoolConst",
+          "line": 702
+        },
+        {
+          "kind": "def",
+          "name": "liftUnitOnUnit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.liftUnitOnUnit",
+          "line": 704
+        },
+        {
+          "kind": "def",
+          "name": "valTri",
+          "qualified_name_hint": "Becoming.RootForms.Connected.valTri",
+          "line": 706
+        },
+        {
+          "kind": "def",
+          "name": "liftUnitOnOpt",
+          "qualified_name_hint": "Becoming.RootForms.Connected.liftUnitOnOpt",
+          "line": 717
+        },
+        {
+          "kind": "theorem",
+          "name": "sameObs_tri",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sameObs_tri",
+          "line": 719
+        },
+        {
+          "kind": "theorem",
+          "name": "canon_tri_eq",
+          "qualified_name_hint": "Becoming.RootForms.Connected.canon_tri_eq",
+          "line": 722
+        },
+        {
+          "kind": "theorem",
+          "name": "agree_tri_eq",
+          "qualified_name_hint": "Becoming.RootForms.Connected.agree_tri_eq",
+          "line": 727
+        },
+        {
+          "kind": "theorem",
+          "name": "valTri_neq_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.valTri_neq_none",
+          "line": 739
+        },
+        {
+          "kind": "theorem",
+          "name": "valTri_neq_true",
+          "qualified_name_hint": "Becoming.RootForms.Connected.valTri_neq_true",
+          "line": 744
+        },
+        {
+          "kind": "theorem",
+          "name": "valTri_neq_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.valTri_neq_false",
+          "line": 749
+        },
+        {
+          "kind": "theorem",
+          "name": "not_learnable_tri_eq",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_learnable_tri_eq",
+          "line": 754
+        },
+        {
+          "kind": "theorem",
+          "name": "directedOrder_unit_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.directedOrder_unit_all",
+          "line": 774
+        },
+        {
+          "kind": "theorem",
+          "name": "directedOrder_bool_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.directedOrder_bool_all",
+          "line": 777
+        },
+        {
+          "kind": "theorem",
+          "name": "canon_bool_id",
+          "qualified_name_hint": "Becoming.RootForms.Connected.canon_bool_id",
+          "line": 780
+        },
+        {
+          "kind": "theorem",
+          "name": "not_learnable_sameObs_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_learnable_sameObs_false",
+          "line": 785
+        },
+        {
+          "kind": "theorem",
+          "name": "sameObs_unit_const",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sameObs_unit_const",
+          "line": 795
+        },
+        {
+          "kind": "theorem",
+          "name": "not_learnable_canon_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_learnable_canon_false",
+          "line": 798
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.needs_directed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.needs_directed",
+          "line": 809
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.directed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.directed_needed",
+          "line": 819
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.needs_sameObs",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.needs_sameObs",
+          "line": 824
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.sameObs_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.sameObs_needed",
+          "line": 835
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.needs_canon",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.needs_canon",
+          "line": 840
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_form.canon_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_form.canon_needed",
+          "line": 851
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_at_model",
+          "line": 857
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_certified",
+          "line": 895
+        },
+        {
+          "kind": "def",
+          "name": "ObsFixed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ObsFixed",
+          "line": 901
+        },
+        {
+          "kind": "def",
+          "name": "FixedAgrees",
+          "qualified_name_hint": "Becoming.RootForms.Connected.FixedAgrees",
+          "line": 906
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form",
+          "line": 910
+        },
+        {
+          "kind": "theorem",
+          "name": "fixedAgrees_tri_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.fixedAgrees_tri_false",
+          "line": 936
+        },
+        {
+          "kind": "theorem",
+          "name": "obsFixed_tri_const",
+          "qualified_name_hint": "Becoming.RootForms.Connected.obsFixed_tri_const",
+          "line": 941
+        },
+        {
+          "kind": "theorem",
+          "name": "not_tracks_tri_eq",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_tracks_tri_eq",
+          "line": 947
+        },
+        {
+          "kind": "theorem",
+          "name": "not_tracks_obsFixed_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_tracks_obsFixed_false",
+          "line": 968
+        },
+        {
+          "kind": "theorem",
+          "name": "canon_bool_const_obs",
+          "qualified_name_hint": "Becoming.RootForms.Connected.canon_bool_const_obs",
+          "line": 978
+        },
+        {
+          "kind": "theorem",
+          "name": "not_tracks_fixedAgrees_bool",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_tracks_fixedAgrees_bool",
+          "line": 983
+        },
+        {
+          "kind": "theorem",
+          "name": "not_tracks_canon_bool",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_tracks_canon_bool",
+          "line": 994
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.needs_directed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.needs_directed",
+          "line": 1006
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.directed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.directed_needed",
+          "line": 1019
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.needs_obsFixed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.needs_obsFixed",
+          "line": 1025
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.obsFixed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.obsFixed_needed",
+          "line": 1039
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.needs_fixedAgrees",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.needs_fixedAgrees",
+          "line": 1049
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.fixedAgrees_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.fixedAgrees_needed",
+          "line": 1062
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.needs_canon",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.needs_canon",
+          "line": 1070
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_form.canon_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_form.canon_needed",
+          "line": 1083
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_at_model",
+          "line": 1091
+        },
+        {
+          "kind": "theorem",
+          "name": "learnable_iff_tracks_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.learnable_iff_tracks_certified",
+          "line": 1139
+        },
+        {
+          "kind": "def",
+          "name": "ReachesFixed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ReachesFixed",
+          "line": 1145
+        },
+        {
+          "kind": "def",
+          "name": "FixedIsRest",
+          "qualified_name_hint": "Becoming.RootForms.Connected.FixedIsRest",
+          "line": 1149
+        },
+        {
+          "kind": "def",
+          "name": "StillFromFixed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.StillFromFixed",
+          "line": 1153
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form",
+          "line": 1159
+        },
+        {
+          "kind": "theorem",
+          "name": "reachesFixed_unit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.reachesFixed_unit",
+          "line": 1167
+        },
+        {
+          "kind": "theorem",
+          "name": "fixedIsRest_unit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.fixedIsRest_unit",
+          "line": 1170
+        },
+        {
+          "kind": "theorem",
+          "name": "stillFromFixed_unit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.stillFromFixed_unit",
+          "line": 1173
+        },
+        {
+          "kind": "theorem",
+          "name": "not_comes_to_rest_nowhere_bound",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_comes_to_rest_nowhere_bound",
+          "line": 1177
+        },
+        {
+          "kind": "theorem",
+          "name": "not_comes_to_rest_nowhere_rest",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_comes_to_rest_nowhere_rest",
+          "line": 1181
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.needs_reaches",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.needs_reaches",
+          "line": 1185
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.reaches_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.reaches_needed",
+          "line": 1195
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.needs_fixedRest",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.needs_fixedRest",
+          "line": 1201
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.fixedRest_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.fixedRest_needed",
+          "line": 1211
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.needs_stillFixed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.needs_stillFixed",
+          "line": 1217
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_form.stillFixed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_form.stillFixed_needed",
+          "line": 1227
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_at_model",
+          "line": 1236
+        },
+        {
+          "kind": "theorem",
+          "name": "comes_to_rest_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.comes_to_rest_certified",
+          "line": 1270
+        },
+        {
+          "kind": "def",
+          "name": "ClosedDownIn",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ClosedDownIn",
+          "line": 1276
+        },
+        {
+          "kind": "def",
+          "name": "ExactInBand",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ExactInBand",
+          "line": 1280
+        },
+        {
+          "kind": "def",
+          "name": "InBandCut",
+          "qualified_name_hint": "Becoming.RootForms.Connected.InBandCut",
+          "line": 1285
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form",
+          "line": 1289
+        },
+        {
+          "kind": "theorem",
+          "name": "closedDownIn_unit_everywhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.closedDownIn_unit_everywhere",
+          "line": 1298
+        },
+        {
+          "kind": "theorem",
+          "name": "exactInBand_bool_onlyTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.exactInBand_bool_onlyTrue",
+          "line": 1302
+        },
+        {
+          "kind": "theorem",
+          "name": "cut_bool_onlyTrue",
+          "qualified_name_hint": "Becoming.RootForms.Connected.cut_bool_onlyTrue",
+          "line": 1305
+        },
+        {
+          "kind": "theorem",
+          "name": "not_onlyTrue_true_iff_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_onlyTrue_true_iff_none",
+          "line": 1309
+        },
+        {
+          "kind": "theorem",
+          "name": "not_everywhere_unit_iff_none",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_everywhere_unit_iff_none",
+          "line": 1312
+        },
+        {
+          "kind": "theorem",
+          "name": "not_nowhere_unit_iff_all",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_nowhere_unit_iff_all",
+          "line": 1315
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.needs_closed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.needs_closed",
+          "line": 1318
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.closed_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.closed_needed",
+          "line": 1325
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.needs_exact",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.needs_exact",
+          "line": 1330
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.exact_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.exact_needed",
+          "line": 1337
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.needs_cut",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.needs_cut",
+          "line": 1343
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_form.cut_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_form.cut_needed",
+          "line": 1350
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_at_model",
+          "line": 1356
+        },
+        {
+          "kind": "theorem",
+          "name": "falls_iff_below_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.falls_iff_below_certified",
+          "line": 1380
+        },
+        {
+          "kind": "def",
+          "name": "AntiMonotone",
+          "qualified_name_hint": "Becoming.RootForms.Connected.AntiMonotone",
+          "line": 1386
+        },
+        {
+          "kind": "def",
+          "name": "BelowThreshold",
+          "qualified_name_hint": "Becoming.RootForms.Connected.BelowThreshold",
+          "line": 1390
+        },
+        {
+          "kind": "def",
+          "name": "NotAtThreshold",
+          "qualified_name_hint": "Becoming.RootForms.Connected.NotAtThreshold",
+          "line": 1394
+        },
+        {
+          "kind": "def",
+          "name": "OrderSplit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.OrderSplit",
+          "line": 1398
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form",
+          "line": 1402
+        },
+        {
+          "kind": "theorem",
+          "name": "antiMonotone_unit_everywhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.antiMonotone_unit_everywhere",
+          "line": 1410
+        },
+        {
+          "kind": "theorem",
+          "name": "antiMonotone_unit_nowhere",
+          "qualified_name_hint": "Becoming.RootForms.Connected.antiMonotone_unit_nowhere",
+          "line": 1413
+        },
+        {
+          "kind": "theorem",
+          "name": "not_noneRel_unit",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_noneRel_unit",
+          "line": 1416
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.needs_anti",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.needs_anti",
+          "line": 1418
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.anti_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.anti_needed",
+          "line": 1426
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.needs_belowQ",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.needs_belowQ",
+          "line": 1432
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.belowQ_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.belowQ_needed",
+          "line": 1440
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.needs_notP",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.needs_notP",
+          "line": 1446
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.notP_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.notP_needed",
+          "line": 1454
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.needs_split",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.needs_split",
+          "line": 1460
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_form.split_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_form.split_needed",
+          "line": 1468
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_at_model",
+          "line": 1475
+        },
+        {
+          "kind": "theorem",
+          "name": "threshold_falls_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.threshold_falls_certified",
+          "line": 1508
+        },
+        {
+          "kind": "def",
+          "name": "WithinNext",
+          "qualified_name_hint": "Becoming.RootForms.Connected.WithinNext",
+          "line": 1514
+        },
+        {
+          "kind": "def",
+          "name": "StepAlong",
+          "qualified_name_hint": "Becoming.RootForms.Connected.StepAlong",
+          "line": 1518
+        },
+        {
+          "kind": "def",
+          "name": "SplitStep",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SplitStep",
+          "line": 1522
+        },
+        {
+          "kind": "def",
+          "name": "ClimbsExclusive",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ClimbsExclusive",
+          "line": 1526
+        },
+        {
+          "kind": "def",
+          "name": "SinksExclusive",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SinksExclusive",
+          "line": 1530
+        },
+        {
+          "kind": "def",
+          "name": "StepMono",
+          "qualified_name_hint": "Becoming.RootForms.Connected.StepMono",
+          "line": 1534
+        },
+        {
+          "kind": "def",
+          "name": "ReachesShift",
+          "qualified_name_hint": "Becoming.RootForms.Connected.ReachesShift",
+          "line": 1538
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form",
+          "line": 1542
+        },
+        {
+          "kind": "theorem",
+          "name": "splitStep_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.splitStep_false",
+          "line": 1583
+        },
+        {
+          "kind": "theorem",
+          "name": "climbEx_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.climbEx_false",
+          "line": 1596
+        },
+        {
+          "kind": "theorem",
+          "name": "sinkEx_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.sinkEx_false",
+          "line": 1604
+        },
+        {
+          "kind": "theorem",
+          "name": "not_run_shape_bool_mono_fail'",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_run_shape_bool_mono_fail'",
+          "line": 1612
+        },
+        {
+          "kind": "theorem",
+          "name": "not_run_shape_bool_shift_fail'",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_run_shape_bool_shift_fail'",
+          "line": 1623
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_within",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_within",
+          "line": 1631
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.within_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.within_needed",
+          "line": 1659
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_step",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_step",
+          "line": 1669
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.step_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.step_needed",
+          "line": 1697
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_split",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_split",
+          "line": 1707
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.split_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.split_needed",
+          "line": 1734
+        },
+        {
+          "kind": "def",
+          "name": "optStepRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optStepRel",
+          "line": 1743
+        },
+        {
+          "kind": "def",
+          "name": "optClimb",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optClimb",
+          "line": 1748
+        },
+        {
+          "kind": "def",
+          "name": "optSink",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optSink",
+          "line": 1749
+        },
+        {
+          "kind": "def",
+          "name": "optWithin",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optWithin",
+          "line": 1750
+        },
+        {
+          "kind": "theorem",
+          "name": "not_optClimb_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_optClimb_false",
+          "line": 1752
+        },
+        {
+          "kind": "theorem",
+          "name": "not_optSink_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_optSink_false",
+          "line": 1770
+        },
+        {
+          "kind": "theorem",
+          "name": "optStepAlong",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optStepAlong",
+          "line": 1788
+        },
+        {
+          "kind": "theorem",
+          "name": "optSplitStep",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optSplitStep",
+          "line": 1794
+        },
+        {
+          "kind": "theorem",
+          "name": "optSplitStep_swap",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optSplitStep_swap",
+          "line": 1803
+        },
+        {
+          "kind": "theorem",
+          "name": "optSinksEx",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optSinksEx",
+          "line": 1812
+        },
+        {
+          "kind": "theorem",
+          "name": "optClimbsEx_swap",
+          "qualified_name_hint": "Becoming.RootForms.Connected.optClimbsEx_swap",
+          "line": 1815
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_climbEx",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_climbEx",
+          "line": 1818
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.climbEx_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.climbEx_needed",
+          "line": 1845
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_sinkEx",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_sinkEx",
+          "line": 1854
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.sinkEx_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.sinkEx_needed",
+          "line": 1881
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_mono",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_mono",
+          "line": 1890
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.mono_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.mono_needed",
+          "line": 1918
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.needs_shift",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.needs_shift",
+          "line": 1928
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_form.shift_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_form.shift_needed",
+          "line": 1957
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_at_model",
+          "line": 1968
+        },
+        {
+          "kind": "theorem",
+          "name": "run_shape_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.run_shape_certified",
+          "line": 1997
+        },
+        {
+          "kind": "def",
+          "name": "WithinRel",
+          "qualified_name_hint": "Becoming.RootForms.Connected.WithinRel",
+          "line": 2003
+        },
+        {
+          "kind": "def",
+          "name": "AlikeOnClosure",
+          "qualified_name_hint": "Becoming.RootForms.Connected.AlikeOnClosure",
+          "line": 2007
+        },
+        {
+          "kind": "def",
+          "name": "SelectsAlike",
+          "qualified_name_hint": "Becoming.RootForms.Connected.SelectsAlike",
+          "line": 2012
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form",
+          "line": 2017
+        },
+        {
+          "kind": "theorem",
+          "name": "not_true_iff_false",
+          "qualified_name_hint": "Becoming.RootForms.Connected.not_true_iff_false",
+          "line": 2024
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.needs_within",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.needs_within",
+          "line": 2027
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.within_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.within_needed",
+          "line": 2037
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.needs_onClosure",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.needs_onClosure",
+          "line": 2045
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.onClosure_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.onClosure_needed",
+          "line": 2054
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.needs_selects",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.needs_selects",
+          "line": 2061
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_form.selects_needed",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_form.selects_needed",
+          "line": 2070
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_at_model",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_at_model",
+          "line": 2078
+        },
+        {
+          "kind": "theorem",
+          "name": "act_courses_unselected_certified",
+          "qualified_name_hint": "Becoming.RootForms.Connected.act_courses_unselected_certified",
+          "line": 2124
+        }
+      ],
+      "declaration_counts": {
+        "def": 59,
+        "theorem": 194
       },
       "textual_markers": {
         "sorry": [],
@@ -745160,634 +748170,6 @@
         "structure": 1,
         "theorem": 26
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "db3e4cc9f7756b0e040e5193a8c13bf649cb895ff6361d69913555f8c653661f": {
-      "byte_size": 553575,
-      "line_count": 5915,
-      "imports": [
-        "Becoming.Grammar",
-        "Becoming.GrammarReadings",
-        "Becoming.GrammarMap",
-        "Becoming.GrammarTesting",
-        "Becoming.GrammarCandidates",
-        "Becoming.MapInstances",
-        "Becoming.MapRegions",
-        "Becoming.GrammarLaws",
-        "Becoming.Kernel.Modal",
-        "Becoming.Kernel.DissipativeOpen",
-        "Becoming.Kernel.Enriched",
-        "Becoming.Kernel.Diagonal",
-        "Becoming.Kernel.FiniteCounting",
-        "Becoming.LegacyPrelude",
-        "Becoming.PinwheelTwoThree",
-        "Becoming.DissipativeOpenWitnesses",
-        "Becoming.GrammarWitnesses",
-        "Becoming.GrammarMapWitnesses",
-        "Becoming.CommonResponseWitnesses",
-        "Becoming.RelSpanWitnesses",
-        "Becoming.GrammarConditionals",
-        "Becoming.CommonResponse",
-        "Becoming.GrammarTransport",
-        "Becoming.ShownOrder",
-        "Becoming.World",
-        "Becoming.Witnesses",
-        "Becoming.Frame",
-        "Becoming.Laws",
-        "Becoming.Labelled",
-        "Becoming.Inquiry",
-        "Becoming.Derivation",
-        "Becoming.ClassifiedBeliefProcesses",
-        "Becoming.MoveOutcomeProcesses",
-        "Becoming.Recurrence",
-        "Becoming.Diagonal",
-        "Becoming.Context",
-        "Becoming.ContextArrivalTraces",
-        "Becoming.Quantum",
-        "Becoming.Renewal",
-        "Becoming.Dependence",
-        "Becoming.Restoration",
-        "Becoming.Horizon",
-        "Becoming.Joint",
-        "Becoming.Experiment",
-        "Becoming.Mechanism",
-        "Becoming.Unfolding",
-        "Becoming.LawAlongRun",
-        "Becoming.Irreversibility",
-        "Becoming.Histories",
-        "Becoming.Branching",
-        "Becoming.Listing",
-        "Becoming.Stuttering",
-        "Becoming.Reordering",
-        "Becoming.IdleRemoval",
-        "Becoming.OneEndWhateverOrder",
-        "Becoming.OrderNormal",
-        "Becoming.OneStep",
-        "Becoming.Weighted",
-        "Becoming.Transmission",
-        "Becoming.Succession",
-        "Becoming.Attraction",
-        "Becoming.Substitution",
-        "Becoming.Arising",
-        "Becoming.Flow",
-        "Becoming.LevelsRelated",
-        "Becoming.Stock",
-        "Becoming.Change",
-        "Becoming.Population",
-        "Becoming.Identity",
-        "Becoming.Persistence",
-        "Becoming.ContinuedClasses",
-        "Becoming.RelationalIdentity",
-        "Becoming.WorldRepresentation",
-        "Becoming.Wholes",
-        "Becoming.Dissipation",
-        "Becoming.Locality",
-        "Becoming.Seeking",
-        "Becoming.Roles",
-        "Becoming.LabelledRoles",
-        "Becoming.Reserve",
-        "Becoming.Evolution",
-        "Becoming.Capture",
-        "Becoming.SelectionTerm",
-        "Becoming.Reproduction",
-        "Becoming.SelectionLevels",
-        "Becoming.GroupEnding",
-        "Becoming.RootForms",
-        "Becoming.RootForms.Occurrences",
-        "Becoming.RootForms.Processes",
-        "Becoming.RootForms.Persistence",
-        "Becoming.Founding",
-        "Becoming.Drift",
-        "Becoming.Space",
-        "Becoming.Premises",
-        "Becoming.Sampling",
-        "Becoming.Tower",
-        "Becoming.Openness",
-        "Becoming.Decidedness",
-        "Becoming.Refinement",
-        "Becoming.Kernel.PredicateIteration",
-        "Becoming.RisingIteration",
-        "Becoming.CensusTable",
-        "Becoming.Counting",
-        "Becoming.Standing",
-        "Becoming.Resolution",
-        "Becoming.Amounts",
-        "Becoming.LeastLoss",
-        "Becoming.WholeAmounts",
-        "Becoming.InAmounts",
-        "Becoming.Entropy",
-        "Becoming.SelectionPace",
-        "Becoming.Units",
-        "Becoming.Imbalance",
-        "Becoming.Continuity",
-        "Becoming.GaleNetwork",
-        "Becoming.Continuation",
-        "Becoming.RenewalFlow",
-        "Becoming.Admission",
-        "Becoming.Exclusion",
-        "Becoming.Exhaustion",
-        "Becoming.Regions",
-        "Becoming.EventualWidening",
-        "Becoming.ReachableRanges",
-        "Becoming.HeldPossible",
-        "Becoming.Tasks",
-        "Becoming.CausalGrowth",
-        "Becoming.Presence",
-        "Becoming.ReorderingGrowth",
-        "Becoming.FreeEnergyGuarantees",
-        "Becoming.Blanket",
-        "Becoming.BlanketWeights",
-        "Becoming.BlanketCouplings",
-        "Becoming.LumpedSeeking",
-        "Becoming.FreeEnergyCounting",
-        "Becoming.ModelStatements",
-        "Becoming.Growth",
-        "Becoming.Retaining",
-        "Becoming.OwnWidening",
-        "Becoming.Clearing",
-        "Becoming.Extension",
-        "Becoming.Metaethics",
-        "Becoming.Lifting",
-        "Becoming.Ranking",
-        "Becoming.ActiveReading",
-        "Becoming.LossMatching",
-        "Becoming.StrictTransport",
-        "Becoming.MatchedCourses",
-        "Becoming.Correspondence",
-        "Becoming.Descent",
-        "Becoming.Standpoints",
-        "Becoming.EvaluativeIndependence",
-        "Becoming.Significance",
-        "Becoming.ValuationFrames",
-        "Becoming.RelativePosition",
-        "Becoming.PositionTerms",
-        "Becoming.Interdependence",
-        "Becoming.Feeding",
-        "Becoming.Feedback",
-        "Becoming.BoundedSignificance",
-        "Becoming.Cuts",
-        "Becoming.EdgeClosure",
-        "Becoming.SeedReach",
-        "Becoming.ScopedReach",
-        "Becoming.Boundaries",
-        "Becoming.ConveyanceBoundaries",
-        "Becoming.BalanceRegions",
-        "Becoming.Weightings",
-        "Becoming.Relevance",
-        "Becoming.Testing",
-        "Becoming.Runaway",
-        "Becoming.Response",
-        "Becoming.TimedResponse",
-        "Becoming.CensusFirewall",
-        "Becoming.Latency",
-        "Becoming.FiniteCycles",
-        "Becoming.Centers",
-        "Becoming.Counterfactual",
-        "Becoming.Regrouping",
-        "Becoming.Selection",
-        "Becoming.Learning",
-        "Becoming.Unread",
-        "Becoming.Cascade",
-        "Becoming.ReachedCascade",
-        "Becoming.RevisionRoutes",
-        "Becoming.ReadStages",
-        "Becoming.PropositionIdentity",
-        "Becoming.Hexagrams",
-        "Becoming.HexagramPlaces",
-        "Becoming.HexagramLaws",
-        "Becoming.HexagramSites",
-        "Becoming.HexagramSequences",
-        "Becoming.Withholding",
-        "Becoming.LoopReturn",
-        "Becoming.Pace",
-        "Becoming.RuleCapture",
-        "Becoming.ClosedCapture",
-        "Becoming.RuleShaping",
-        "Becoming.ChoiceCountCapture",
-        "Becoming.DrawnShaping",
-        "Becoming.DrawnReplacement",
-        "Becoming.ReadInTime",
-        "Becoming.PoolFromCourse",
-        "Becoming.PatternPassing",
-        "Becoming.JointKeeping",
-        "Becoming.KeepableStep",
-        "Becoming.Undecided",
-        "Becoming.Junctures",
-        "Becoming.Commuting",
-        "Becoming.WeightedCommuting",
-        "Becoming.HexagramCommuting",
-        "Becoming.Tolerance",
-        "Becoming.Revision",
-        "Becoming.Contacts",
-        "Becoming.RegroupingSelection",
-        "Becoming.ReferencePlan",
-        "Becoming.ContinuingRevision",
-        "Becoming.Description",
-        "Becoming.Identification",
-        "Becoming.Learnable",
-        "Becoming.Assurance",
-        "Becoming.AssurancePlans",
-        "Becoming.Integers",
-        "Becoming.Segmentation",
-        "Becoming.Readout",
-        "Becoming.Dephasing",
-        "Becoming.ProjectedLaws",
-        "Becoming.JointPhase",
-        "Becoming.SummaryFutures",
-        "Becoming.Gated",
-        "Becoming.Viability",
-        "Becoming.Keeping",
-        "Becoming.ReflexivePrediction",
-        "Becoming.Prelude",
-        "Becoming.CoreHelpers",
-        "Becoming.Ideals",
-        "Becoming.ContingentPlans",
-        "Becoming.Actuation",
-        "Becoming.TreeSearch",
-        "Becoming.Dispatch",
-        "Becoming.FaultEnvelopes",
-        "Becoming.Transactions",
-        "Becoming.Reconfiguration",
-        "Becoming.PooledEnvelopes",
-        "Becoming.WitnessRefinement",
-        "Becoming.WitnessRefinementRuns",
-        "Becoming.ChanceFloors",
-        "Becoming.IntegerOrder",
-        "Becoming.Acceptance",
-        "Becoming.ControlKernel",
-        "Becoming.ObservedControl",
-        "Becoming.GuardHorizon",
-        "Becoming.OpenedCorrection",
-        "Becoming.Countdown",
-        "Becoming.Lasting",
-        "Becoming.Copying",
-        "Becoming.Retrodiction",
-        "Becoming.CrossSituational",
-        "Becoming.Likeness",
-        "Becoming.Distinguishing",
-        "Becoming.JointPlans",
-        "Becoming.Composition",
-        "Becoming.Joining",
-        "Becoming.Granularity",
-        "Becoming.HistoryLanguages",
-        "Becoming.HistoryIdeals",
-        "Becoming.HistoryIdealsTraces",
-        "Becoming.Verification",
-        "Becoming.RecordExtension",
-        "Becoming.EventualWideningInstances",
-        "Becoming.ComparingCourses",
-        "Becoming.WideningOrder",
-        "Becoming.Coverage",
-        "Becoming.Presentations",
-        "Becoming.Carriers",
-        "Becoming.BranchingCorrespondence",
-        "Becoming.JointCorrespondence",
-        "Becoming.ListFootprints",
-        "Becoming.Fragments",
-        "Becoming.LocalUnits",
-        "Becoming.JoiningContexts",
-        "Becoming.JoiningCodes",
-        "Becoming.JoiningRoles",
-        "Becoming.Postponement",
-        "Becoming.OpeningCarrier",
-        "Becoming.Novelty",
-        "Becoming.Reading",
-        "Becoming.PlaceTransitionNets",
-        "Becoming.SharedCodes",
-        "Becoming.CountedCodes",
-        "Becoming.ExchangePremises",
-        "Becoming.OverExchange",
-        "Becoming.Readings",
-        "Becoming.MoveFormation",
-        "Becoming.Sensitivity",
-        "Becoming.Tail",
-        "Becoming.Courses",
-        "Becoming.Parting",
-        "Becoming.Onward",
-        "Becoming.Typicality",
-        "Becoming.ConditionalWeights",
-        "Becoming.BalancedRuin",
-        "Becoming.Situations",
-        "Becoming.Propagation",
-        "Becoming.Regulation",
-        "Becoming.ReadingAge",
-        "Becoming.FixedShareReading",
-        "Becoming.ReadingNoise",
-        "Becoming.ReadingWindow",
-        "Becoming.ReadingSchedule",
-        "Becoming.BandRest",
-        "Becoming.RegimeMargin",
-        "Becoming.RunTurns",
-        "Becoming.LeftOfRenewal",
-        "Becoming.TurnsBothWays",
-        "Becoming.RingTurns",
-        "Becoming.DrawHistory",
-        "Becoming.RoomNet",
-        "Becoming.RoomRuns",
-        "Becoming.ReaderRebuilding",
-        "Becoming.RuleRebuilding",
-        "Becoming.ListingRefutations",
-        "Becoming.Loops",
-        "Becoming.Remainder",
-        "Becoming.Routes",
-        "Becoming.Closing",
-        "Becoming.Thresholds",
-        "Becoming.Observation",
-        "Becoming.Frequency",
-        "Becoming.MutualDependence",
-        "Becoming.Gain",
-        "Becoming.KeepingWidening",
-        "Becoming.RenewalOpening",
-        "Becoming.SelectionShift",
-        "Becoming.LineageRegions",
-        "Becoming.LineageRegimes",
-        "Becoming.LineageDrawdown",
-        "Becoming.WideningOnTheMap",
-        "Becoming.Gluing",
-        "Becoming.Runs",
-        "Becoming.CourseWorlds",
-        "Becoming.LearnableRuns",
-        "Becoming.PartialReadout",
-        "Becoming.CodeAcquisition",
-        "Becoming.RouteFormation",
-        "Becoming.ResponseLearning",
-        "Becoming.LearnedGrouping",
-        "Becoming.ParityReadings",
-        "Becoming.FinerTraces",
-        "Becoming.HistorySums",
-        "Becoming.FormedLoops",
-        "Becoming.AttractionRuns",
-        "Becoming.ContactCourses",
-        "Becoming.ContextualRuns",
-        "Becoming.ContinuingRuns",
-        "Becoming.CopyCourses",
-        "Becoming.CounterfactualRuns",
-        "Becoming.CouplingTraces",
-        "Becoming.CourseRoles",
-        "Becoming.HorizonWebs",
-        "Becoming.IdentificationRuns",
-        "Becoming.LastingRuns",
-        "Becoming.LearningRuns",
-        "Becoming.ListedWebs",
-        "Becoming.ReferencePlanTraces",
-        "Becoming.RouteTraces",
-        "Becoming.SeekingRuns",
-        "Becoming.SelectionRuns",
-        "Becoming.SensitivityWebs",
-        "Becoming.SituationTraces",
-        "Becoming.StrengthFlows",
-        "Becoming.TypicalRuns",
-        "Becoming.WeightedTraces",
-        "Becoming.LevelCoupling",
-        "Becoming.Interleavings",
-        "Becoming.CensusCounts",
-        "Becoming.CensusBinding",
-        "Becoming.Unrolling",
-        "Becoming.Labels",
-        "Becoming.Enough",
-        "Becoming.Settling",
-        "Becoming.LastChange",
-        "Becoming.LimitVerification",
-        "Becoming.SelectionGap",
-        "Becoming.SelectionReach",
-        "Becoming.UnitMatchings",
-        "Becoming.UnreadStandings",
-        "Becoming.UnreadUnderExchange",
-        "Becoming.DrawnBeyond",
-        "Becoming.ExcessElsewhere",
-        "Becoming.WindowedWaiting",
-        "Becoming.PairSelection",
-        "Becoming.PairFlow",
-        "Becoming.PairChance",
-        "Becoming.JointDraw",
-        "Becoming.Optimum",
-        "Becoming.OptimumSeason",
-        "Becoming.CoupledDrawers",
-        "Becoming.SetPointOptimum",
-        "Becoming.SelectionPool",
-        "Becoming.SampledSelection",
-        "Becoming.PoolResponse",
-        "Becoming.Training",
-        "Becoming.PoolCourse",
-        "Becoming.Rejoining",
-        "Becoming.Lexical",
-        "Becoming.Frontier",
-        "Becoming.FrontierFrames",
-        "Becoming.FrontierWorlds",
-        "Becoming.Direction",
-        "Becoming.ScoreRepresentation",
-        "Becoming.Alternatives",
-        "Becoming.Bundles",
-        "Becoming.ActivationCapacity",
-        "Becoming.Narrowing",
-        "Becoming.NarrowingRuns",
-        "Becoming.SurvivingDraws",
-        "Becoming.UnseenOnAverage",
-        "Becoming.FreeMass",
-        "Becoming.SeekingOffSupport",
-        "Becoming.VotedElimination",
-        "Becoming.ReadingLoop",
-        "Becoming.RevisionPlans",
-        "Becoming.HeldForReading",
-        "Becoming.RuleAndWeighing",
-        "Becoming.ListingValuation",
-        "Becoming.SecuredContent",
-        "Becoming.ProfileReach",
-        "Becoming.RenewalBound",
-        "Becoming.Handoff",
-        "Becoming.RuleHandoff",
-        "Becoming.GrammarCourse",
-        "Becoming.GrammarRegularity",
-        "Becoming.ProcessRepresentation",
-        "Becoming.GrammarScope",
-        "Becoming.GrammarCases",
-        "Becoming.GrammarCrossing",
-        "Becoming.PremiseWitnesses",
-        "Becoming.PremisesTogether",
-        "Becoming.GrammarPath",
-        "Becoming.GuardedStep",
-        "Becoming.RoutesToC",
-        "Becoming.FlowCenters",
-        "Becoming.PersistingChoices",
-        "Becoming.BeyondCoupling",
-        "Becoming.OwnClass",
-        "Becoming.ConditionInTime",
-        "Becoming.ReadingsPersist",
-        "Becoming.FromTheDynamics",
-        "Becoming.ReadOffInTime",
-        "Becoming.TurningInTime",
-        "Becoming.LevelAlone",
-        "Becoming.WayUnderARule",
-        "Becoming.LineOnAStock",
-        "Becoming.WayOfUnits",
-        "Becoming.LineOnAStockCases",
-        "Becoming.ReadingsSpread",
-        "Becoming.SignificanceStatements",
-        "Becoming.AdaptiveLoops",
-        "Becoming.PacedStock",
-        "Becoming.MultiScaleViability",
-        "Becoming.OpenComposition",
-        "Becoming.PolyComposition",
-        "Becoming.CausalAbstraction",
-        "Becoming.ActiveInquiryLoop",
-        "Becoming.TransformativeViability",
-        "Becoming.StockFlowBridge",
-        "Becoming.EndogenousTurning",
-        "Becoming.UnifiedDrawdown",
-        "Becoming.SelectionHorizon",
-        "Becoming.WholeFlows",
-        "Becoming.WhatLasts",
-        "Becoming.MovingWholes",
-        "Becoming.JoinedInTime",
-        "Becoming.WholesLasting",
-        "Becoming.WholesLastingChecks",
-        "Becoming.FoundedWholes",
-        "Becoming.FoundedWholesEnding",
-        "Becoming.NeededParts",
-        "Becoming.FoundedWholesCases",
-        "Becoming.FoundedWholesLimits",
-        "Becoming.UnitsOfSelection",
-        "Becoming.GroupMixing",
-        "Becoming.GroupReturns",
-        "Becoming.NormalEquations",
-        "Becoming.CovariationUnits",
-        "Becoming.SampledGenerations",
-        "Becoming.SampledFixation",
-        "Becoming.LineageInflow",
-        "Becoming.LineageInflowCases",
-        "Becoming.SelectionPaceCarriers",
-        "Becoming.StepsAhead",
-        "Becoming.ReadingsSelected",
-        "Becoming.CatalyticDiagonal",
-        "Becoming.CatalyticBlockViability",
-        "Becoming.CatalyticOpenComposition",
-        "Becoming.OpenSiteCapDiscovery",
-        "Becoming.PassThroughDiscovery",
-        "Becoming.EvolutionaryDrawdown",
-        "Becoming.ScopeDynamics",
-        "Becoming.EndogenousOrder",
-        "Becoming.AlignmentSpine",
-        "Becoming.LockedReserve",
-        "Becoming.LockedReserveCases",
-        "Becoming.SpineLockedReserve",
-        "Becoming.MasterSpine",
-        "Becoming.RelSpan",
-        "Becoming.OplaxHistory",
-        "Becoming.DoubleKernel",
-        "Becoming.EndogenousEmergence",
-        "Becoming.EndogenousDetectionRace",
-        "Becoming.OpenEndedComposition",
-        "Becoming.FinitePrefixFirewall",
-        "Becoming.PremiseRecognition",
-        "Becoming.PerformativeRecognition",
-        "Becoming.CausalConeDownstream",
-        "Becoming.HandoffOptionEntry",
-        "Becoming.SeamLoop",
-        "Becoming.SeamLoopSwitchoverBridge",
-        "Becoming.EndogenousHeadroomDP",
-        "Becoming.PulseSiteCapDiscovery",
-        "Becoming.AffectedPartyVerification",
-        "Becoming.DynamicSiteCapDiscovery",
-        "Becoming.DownstreamConcernAndMediatedReturn",
-        "Becoming.EvaluativeBridge",
-        "Becoming.MultiScaleTowerBridge",
-        "Becoming.LaxChain",
-        "Becoming.LaxChainWitness",
-        "Becoming.OplaxHistoryBridges",
-        "Becoming.PolyCompositionCore",
-        "Becoming.OpenLaxComposition",
-        "Becoming.SealedLaxComposition",
-        "Becoming.StridedLaxComposition",
-        "Becoming.LaxCoarsening",
-        "Becoming.StrideTube",
-        "Becoming.FamilyLaxViability",
-        "Becoming.OpenEndedTransformBridge",
-        "Becoming.UnifiedDrawdownBridges",
-        "Becoming.RecognitionRaceBridges",
-        "Becoming.StrainWorldConeBridge",
-        "Becoming.DownstreamFirewall",
-        "Becoming.CausalConeScopeBridge",
-        "Becoming.StrainWorldCore",
-        "Becoming.PaceCore",
-        "Becoming.LumpingCore",
-        "Becoming.WayStepCore",
-        "Becoming.StockFlowCore",
-        "Becoming.SelectionPoolCore",
-        "Becoming.DeadlineCore",
-        "Becoming.FormedKinds",
-        "Becoming.ExtensionOverExchange",
-        "Becoming.RuinAndTime",
-        "Becoming.PooledDraws",
-        "Becoming.JudgingTogether",
-        "Becoming.CascadeError",
-        "Becoming.ArrowAggregation",
-        "Becoming.Reversal",
-        "Becoming.Measure",
-        "Becoming.PairForgiveness",
-        "Becoming.AnsweredBreach",
-        "Becoming.PassingOn",
-        "Becoming.KeptAllAlong",
-        "Becoming.Soundness",
-        "Becoming.DivisionAcrossConditions",
-        "Becoming.StandpointReports",
-        "Becoming.SinkTriangleFirings",
-        "Becoming.NamesLostInATotal",
-        "Becoming.TwoCycles",
-        "Becoming.DeliveryThroughBranches",
-        "Becoming.LobFrame",
-        "Becoming.LobDerivability",
-        "Becoming.ModalAgents",
-        "Becoming.StrategyProof",
-        "Becoming.RightsAndUnanimity",
-        "Becoming.ScaleTypes",
-        "Becoming.LevelComparability",
-        "Becoming.PooledShares",
-        "Becoming.PooledSelection",
-        "Becoming.Unilateral",
-        "Becoming.Equilibria",
-        "Becoming.RequisiteVariety",
-        "Becoming.ShareMixing",
-        "Becoming.Hysteresis",
-        "Becoming.Correlation",
-        "Becoming.WebEnsembles",
-        "Becoming.OpenGames",
-        "Becoming.OpenGamesOneShot",
-        "Becoming.PerfectInTurn",
-        "Becoming.PerfectStopping",
-        "Becoming.RobustReading",
-        "Becoming.ShortDescriptions",
-        "Becoming.LinearGluing",
-        "Becoming.FieldElimination",
-        "Becoming.LinearGluingCases",
-        "Becoming.CircleAggregation",
-        "Becoming.ConleySplit",
-        "Becoming.NoFreeSearch",
-        "Becoming.InternalModel",
-        "Becoming.ConleyResolution",
-        "Becoming.TreeThreshold",
-        "Becoming.GridFixedPoint",
-        "Becoming.DescriptionComplexity",
-        "Becoming.InternalModelSufficiency",
-        "Becoming.ListedReadings",
-        "Becoming.ConleyListed",
-        "Becoming.TreeSubcritical",
-        "Becoming.GridSperner",
-        "Becoming.DescriptionPairing",
-        "Becoming.HaltingGap",
-        "Becoming.SchemeFamily",
-        "Becoming.SchemeUniversal",
-        "Becoming.WebSubcritical",
-        "Becoming.TreeWeb"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
