@@ -148,8 +148,8 @@
       ]
     },
     {
-      "en": "Process, valuation, overdetermination, and widening root forms (RootForms.Processes): held-relation significance (significant_iff_held_form) for Valuation.significant_iff_held, untaken-step non-fixing (not_fixes_of_untaken_form) for Run.not_fixes_of_untaken, overdetermined joint difference-making (only_together_form, with Init-only bridge nat_lt_iff_not_le) for Dependence.Overdetermined.only_together, and coordinate-realized widening (extension_iff_widens_form) for Web.paths_extension_iff_widens and Direction.extension_iff_widens.",
-      "zh": "过程、评价、过决与扩大根形式（RootForms.Processes）：持关系显著性（significant_iff_held_form）用于 Valuation.significant_iff_held，未取步不定性（not_fixes_of_untaken_form）用于 Run.not_fixes_of_untaken，过决联合差效（only_together_form，经 Init 桥接 nat_lt_iff_not_le）用于 Dependence.Overdetermined.only_together，及坐标实现扩大（extension_iff_widens_form）用于 Web.paths_extension_iff_widens 与 Direction.extension_iff_widens。",
+      "en": "Process, valuation, overdetermination, standpoint-center, and widening root forms (RootForms.Processes): held-relation significance (significant_iff_held_form) for Valuation.significant_iff_held and Web.selfValuation_significant_iff, untaken-step non-fixing (not_fixes_of_untaken_form) for Run.not_fixes_of_untaken, overdetermined joint difference-making (only_together_form, with Init-only bridge nat_lt_iff_not_le) for Dependence.Overdetermined.only_together, coordinate-realized widening (extension_iff_widens_form) for Web.paths_extension_iff_widens and Direction.extension_iff_widens, own-center standpoint invariance (forced_iff_center_form, with Init-only bridges subTrue_empty_boundary_iff and standpointInvariant_iff_closed) for forced_iff_center, and living-event significance indeterminacy (significance_undetermined_form) for Web.significance_undetermined.",
+      "zh": "过程、评价、过决、立场中心与扩大根形式（RootForms.Processes）：持关系显著性（significant_iff_held_form）用于 Valuation.significant_iff_held 与 Web.selfValuation_significant_iff，未取步不定性（not_fixes_of_untaken_form）用于 Run.not_fixes_of_untaken，过决联合差效（only_together_form，经 Init 桥接 nat_lt_iff_not_le）用于 Dependence.Overdetermined.only_together，坐标实现扩大（extension_iff_widens_form）用于 Web.paths_extension_iff_widens 与 Direction.extension_iff_widens，立场中心不变性（forced_iff_center_form，经 Init 桥接 subTrue_empty_boundary_iff 与 standpointInvariant_iff_closed）用于 forced_iff_center，及活事件显著性未定（significance_undetermined_form）用于 Web.significance_undetermined。",
       "declarations": [
         "Becoming.RootForms.Processes.everywhere",
         "Becoming.RootForms.Processes.nowhere",
@@ -245,12 +245,43 @@
         "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model",
         "Becoming.RootForms.Processes.paths_extension_iff_widens_certified",
         "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model",
-        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified"
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified",
+        "Becoming.RootForms.Processes.selfValuation_significant_iff_at_model",
+        "Becoming.RootForms.Processes.selfValuation_significant_iff_certified",
+        "Becoming.RootForms.Processes.OwnCenter",
+        "Becoming.RootForms.Processes.InvariantAcross",
+        "Becoming.RootForms.Processes.forced_iff_center_form",
+        "Becoming.RootForms.Processes.constTrue",
+        "Becoming.RootForms.Processes.idBool",
+        "Becoming.RootForms.Processes.ownFalse",
+        "Becoming.RootForms.Processes.invClosed",
+        "Becoming.RootForms.Processes.ownCenterBool",
+        "Becoming.RootForms.Processes.invAlways",
+        "Becoming.RootForms.Processes.invClosed_spec",
+        "Becoming.RootForms.Processes.ownCenterBool_spec",
+        "Becoming.RootForms.Processes.not_forced_ownFalse",
+        "Becoming.RootForms.Processes.not_forced_invAlways",
+        "Becoming.RootForms.Processes.forced_iff_center_form.needs_ownSpec",
+        "Becoming.RootForms.Processes.forced_iff_center_form.ownSpec_needed",
+        "Becoming.RootForms.Processes.forced_iff_center_form.needs_invSpec",
+        "Becoming.RootForms.Processes.forced_iff_center_form.invSpec_needed",
+        "Becoming.RootForms.Processes.subTrue_empty_boundary_iff",
+        "Becoming.RootForms.Processes.standpointInvariant_iff_closed",
+        "Becoming.RootForms.Processes.forced_iff_center_at_model",
+        "Becoming.RootForms.Processes.forced_iff_center_certified",
+        "Becoming.RootForms.Processes.LivingEvent",
+        "Becoming.RootForms.Processes.significance_undetermined_form",
+        "Becoming.RootForms.Processes.admitsUnit",
+        "Becoming.RootForms.Processes.not_undetermined_nowhere",
+        "Becoming.RootForms.Processes.significance_undetermined_form.needs_alive",
+        "Becoming.RootForms.Processes.significance_undetermined_form.alive_needed",
+        "Becoming.RootForms.Processes.significance_undetermined_at_model",
+        "Becoming.RootForms.Processes.significance_undetermined_certified"
       ]
     },
     {
-      "en": "Closed-region persistence and connected valuation root forms (RootForms.Persistence): connected-claim living significance (valuation_significant_iff, with bridge reach_relations_iff_withinClosure) for Valuation.significant_iff under a stated hypothesis; and parameterized «闭含所闭» persistence forms (closed_holds_reached, closed_holds_along) giving the relational parts of RegimeMargin.Coupled.Indexed.ends_downstream, ClosedCapture.lock_outlives_loss, RuleCapture.uniform_locks, and RuleCapture.favouring_locks (Tests 1–8 pass; Test 9 obstructed by Nat arithmetic).",
-      "zh": "闭域持存与连通评价根形式（RootForms.Persistence）：连通主张之活显著性（valuation_significant_iff，经桥接 reach_relations_iff_withinClosure）使 Valuation.significant_iff 居于所述假设之下；参数化「闭含所闭」持存根形（closed_holds_reached、closed_holds_along）给出 RegimeMargin.Coupled.Indexed.ends_downstream、ClosedCapture.lock_outlives_loss、RuleCapture.uniform_locks 与 RuleCapture.favouring_locks 之关系之部（第 1–8 试通过，第 9 试阻于 Nat 算术）。",
+      "en": "Closed-region persistence and connected valuation root forms (RootForms.Persistence): connected-claim living significance (valuation_significant_iff, with bridge reach_relations_iff_withinClosure) for Valuation.significant_iff under a stated hypothesis; and parameterized «闭含所闭» persistence forms (closed_holds_reached, closed_holds_along) giving the relational parts of RegimeMargin.Coupled.Indexed.ends_downstream, ClosedCapture.lock_outlives_loss, RuleCapture.uniform_locks, RuleCapture.favouring_locks, and Pace.rule_until_reading (Tests 1–8 pass; Test 9 obstructed by Nat arithmetic).",
+      "zh": "闭域持存与连通评价根形式（RootForms.Persistence）：连通主张之活显著性（valuation_significant_iff，经桥接 reach_relations_iff_withinClosure）使 Valuation.significant_iff 居于所述假设之下；参数化「闭含所闭」持存根形（closed_holds_reached、closed_holds_along）给出 RegimeMargin.Coupled.Indexed.ends_downstream、ClosedCapture.lock_outlives_loss、RuleCapture.uniform_locks、RuleCapture.favouring_locks 与 Pace.rule_until_reading 之关系之部（第 1–8 试通过，第 9 试阻于 Nat 算术）。",
       "declarations": [
         "Becoming.RootForms.Persistence.everywhere",
         "Becoming.RootForms.Persistence.nowhere",
@@ -317,7 +348,9 @@
         "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed",
         "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure",
         "Becoming.RootForms.Persistence.significant_iff_at_model",
-        "Becoming.RootForms.Persistence.significant_iff_certified"
+        "Becoming.RootForms.Persistence.significant_iff_certified",
+        "Becoming.RootForms.Persistence.rule_until_reading_at_model",
+        "Becoming.RootForms.Persistence.rule_until_reading_certified"
       ]
     }
   ],
@@ -755,9 +788,40 @@
         "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model",
         "Becoming.RootForms.Processes.paths_extension_iff_widens_certified",
         "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model",
-        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified"
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified",
+        "Becoming.RootForms.Processes.selfValuation_significant_iff_at_model",
+        "Becoming.RootForms.Processes.selfValuation_significant_iff_certified",
+        "Becoming.RootForms.Processes.OwnCenter",
+        "Becoming.RootForms.Processes.InvariantAcross",
+        "Becoming.RootForms.Processes.forced_iff_center_form",
+        "Becoming.RootForms.Processes.constTrue",
+        "Becoming.RootForms.Processes.idBool",
+        "Becoming.RootForms.Processes.ownFalse",
+        "Becoming.RootForms.Processes.invClosed",
+        "Becoming.RootForms.Processes.ownCenterBool",
+        "Becoming.RootForms.Processes.invAlways",
+        "Becoming.RootForms.Processes.invClosed_spec",
+        "Becoming.RootForms.Processes.ownCenterBool_spec",
+        "Becoming.RootForms.Processes.not_forced_ownFalse",
+        "Becoming.RootForms.Processes.not_forced_invAlways",
+        "Becoming.RootForms.Processes.forced_iff_center_form.needs_ownSpec",
+        "Becoming.RootForms.Processes.forced_iff_center_form.ownSpec_needed",
+        "Becoming.RootForms.Processes.forced_iff_center_form.needs_invSpec",
+        "Becoming.RootForms.Processes.forced_iff_center_form.invSpec_needed",
+        "Becoming.RootForms.Processes.subTrue_empty_boundary_iff",
+        "Becoming.RootForms.Processes.standpointInvariant_iff_closed",
+        "Becoming.RootForms.Processes.forced_iff_center_at_model",
+        "Becoming.RootForms.Processes.forced_iff_center_certified",
+        "Becoming.RootForms.Processes.LivingEvent",
+        "Becoming.RootForms.Processes.significance_undetermined_form",
+        "Becoming.RootForms.Processes.admitsUnit",
+        "Becoming.RootForms.Processes.not_undetermined_nowhere",
+        "Becoming.RootForms.Processes.significance_undetermined_form.needs_alive",
+        "Becoming.RootForms.Processes.significance_undetermined_form.alive_needed",
+        "Becoming.RootForms.Processes.significance_undetermined_at_model",
+        "Becoming.RootForms.Processes.significance_undetermined_certified"
       ],
-      "sha256": "5fbed8c15c0cda5fdd1e77bc930dd3baa982b964220615ab22cf3c3b65565392"
+      "sha256": "735ecda35af0017e3a69553fe240a3475bd02c4fb4338eda9016bca92a9c603a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Persistence.lean",
@@ -828,14 +892,22 @@
         "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed",
         "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure",
         "Becoming.RootForms.Persistence.significant_iff_at_model",
-        "Becoming.RootForms.Persistence.significant_iff_certified"
+        "Becoming.RootForms.Persistence.significant_iff_certified",
+        "Becoming.RootForms.Persistence.rule_until_reading_at_model",
+        "Becoming.RootForms.Persistence.rule_until_reading_certified"
       ],
-      "sha256": "27c36923d2e57e0bc71672de39f2ef8cc745a99dbb373e136dfc6b1d1dea9c42"
+      "sha256": "c1331378457a226d6875c0dc36f203b7e7f77eb22d66e38267a7b1ec6714dee6"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
       "role": "review",
       "sha256": "d3adff3454294562cc9985f8253bed0d9bfe411ce7e1a1370c1032dae1021d6f",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-WAVE2-2026-12-07.md",
+      "role": "review",
+      "sha256": "626c4c0dbbc1772010c2077b31b7101d6d29f2291e49510e697ff7d724f0c96d",
       "declarations": []
     }
   ],
@@ -945,6 +1017,10 @@
     {
       "en": "7 December 2026, board item U4B (Item 1 Model-to-Grammar Lifting Closure): 5 purely relational rows (Viability.kernel_and_iff, onLoop_of_closing, presupposition_scopes, Branching.loss_passes_juncture, Learning.Training.unselected_beyond_data) promoted to derived via new 0-axiom laws in Becoming.GrammarLaws; 11 central rows (5 in RootForms.Occurrences, 5 in RootForms.Processes including Direction.extension_iff_widens previously at its model, and Valuation.significant_iff in RootForms.Persistence) lifted to under a stated hypothesis passing all 9 tests of boundary_check.lean; and 4 connected rows (RegimeMargin.Coupled.Indexed.ends_downstream, ClosedCapture.lock_outlives_loss, RuleCapture.uniform_locks, RuleCapture.favouring_locks) gain strict relational_part root forms in RootForms.Persistence passing Tests 1–8. Counts move from 11/1/6/99 to 16/12/6/83 across the 117 central declarations (REVIEW-U4B-LIFTING-2026-12-07.md).",
       "zh": "2026年12月7日，工作板条目 U4B（第 1 项模型到文法提升收束）：5 项纯关系行（Viability.kernel_and_iff、onLoop_of_closing、presupposition_scopes、Branching.loss_passes_juncture、Learning.Training.unselected_beyond_data）经 Becoming.GrammarLaws 新零公理之律升为「推导而得」；11 项中心行（RootForms.Occurrences 5 项、RootForms.Processes 5 项含原在「为其模型之律」的 Direction.extension_iff_widens、RootForms.Persistence 中 Valuation.significant_iff 1 项）升为「在一个所述的假设之下」，全过 boundary_check.lean 九试；4 项相连行（RegimeMargin.Coupled.Indexed.ends_downstream、ClosedCapture.lock_outlives_loss、RuleCapture.uniform_locks、RuleCapture.favouring_locks）于 RootForms.Persistence 补入关系之部，过第 1–8 试。117 项核心声明之计数由 11/1/6/99 变为 16/12/6/83（REVIEW-U4B-LIFTING-2026-12-07.md）。"
+    },
+    {
+      "en": "7 December 2026, Wave 2 Item #5 (shared-laws.json boundary lifting): 3 additional rows (Web.selfValuation_significant_iff, forced_iff_center, Web.significance_undetermined) lifted to under a stated hypothesis in RootForms.Processes; Pace.rule_until_reading gains its closed_holds_reached relational_part in RootForms.Persistence; and all remaining 16 connected and 11 local-model rows have verified sharp Test 2 / Test 9 lower-bound obstructions recorded in REVIEW-U4B-WAVE2-2026-12-07.md (pending Heavy Slot 24 Lean verification).",
+      "zh": "2026年12月7日，Wave 2 第 5 项（shared-laws.json 边界提升）：新增 3 行（Web.selfValuation_significant_iff、forced_iff_center、Web.significance_undetermined）于 RootForms.Processes 升为「在一个所述的假设之下」；Pace.rule_until_reading 于 RootForms.Persistence 补入 closed_holds_reached 关系之部；其余 16 项相连行与 11 项局部模型行均于 REVIEW-U4B-WAVE2-2026-12-07.md 记明精确之第 2 / 第 9 试下界阻障（待 Heavy Slot 24 Lean 核验）。"
     }
   ],
   "boundary": {
@@ -1838,6 +1914,83 @@
         },
         "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
         "relational_part": "Becoming.RootForms.Persistence.closed_holds_along"
+      },
+      {
+        "declaration": "Becoming.Web.selfValuation_significant_iff",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.significant_iff_held_form instantiated at Web.selfValuation, where Held holds constructively by WithinClosure.refl and standpoint neutrality matches SharesRule by definition."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-WAVE2-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.significant_iff_held_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.HeldRel",
+            "countermodel": "Becoming.RootForms.Processes.significant_iff_held_form.needs_held",
+            "fit": "Becoming.RootForms.Processes.significant_iff_held_form.held_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.SharesRule",
+            "countermodel": "Becoming.RootForms.Processes.significant_iff_held_form.needs_sharesSpec",
+            "fit": "Becoming.RootForms.Processes.significant_iff_held_form.sharesSpec_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.selfValuation_significant_iff_at_model",
+        "certificate": "Becoming.RootForms.Processes.selfValuation_significant_iff_certified"
+      },
+      {
+        "declaration": "Becoming.forced_iff_center",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.forced_iff_center_form via the Init-only equivalence bridges subTrue_empty_boundary_iff and standpointInvariant_iff_closed, with OwnCenter and InvariantAcross each needed over finite Bool/Unit witnesses."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-WAVE2-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.forced_iff_center_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.OwnCenter",
+            "countermodel": "Becoming.RootForms.Processes.forced_iff_center_form.needs_ownSpec",
+            "fit": "Becoming.RootForms.Processes.forced_iff_center_form.ownSpec_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.InvariantAcross",
+            "countermodel": "Becoming.RootForms.Processes.forced_iff_center_form.needs_invSpec",
+            "fit": "Becoming.RootForms.Processes.forced_iff_center_form.invSpec_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.forced_iff_center_at_model",
+        "certificate": "Becoming.RootForms.Processes.forced_iff_center_certified",
+        "bridges": [
+          "Becoming.RootForms.Processes.subTrue_empty_boundary_iff",
+          "Becoming.RootForms.Processes.standpointInvariant_iff_closed"
+        ]
+      },
+      {
+        "declaration": "Becoming.Web.significance_undetermined",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.significance_undetermined_form, with LivingEvent needed over Unit and met directly by definition without Nat arithmetic."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-WAVE2-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.significance_undetermined_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.LivingEvent",
+            "countermodel": "Becoming.RootForms.Processes.significance_undetermined_form.needs_alive",
+            "fit": "Becoming.RootForms.Processes.significance_undetermined_form.alive_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.significance_undetermined_at_model",
+        "certificate": "Becoming.RootForms.Processes.significance_undetermined_certified"
+      },
+      {
+        "declaration": "Becoming.Pace.rule_until_reading",
+        "standing": "connected",
+        "basis": {
+          "en": "It reaches grammar laws through closed-region persistence, while its relational part is RootForms.Persistence.closed_holds_reached (passing Tests 1–8; Test 9 fails because recovery uses Pace.paced_succ and Nat step induction)."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-WAVE2-2026-12-07.md",
+        "relational_part": "Becoming.RootForms.Persistence.closed_holds_reached"
       }
     ],
     "premises_of_the_ethics": [

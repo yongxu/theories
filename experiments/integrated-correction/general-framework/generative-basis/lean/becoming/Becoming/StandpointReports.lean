@@ -34,54 +34,12 @@ abbrev Answers (n : Nat) (Q : Type u) := Fin n → Q → Option Bool
 def Conflict (a : Answers n Q) (i j : Fin n) : Prop :=
   ∃ q x y, a i q = some x ∧ a j q = some y ∧ x ≠ y
 
-/-- A context gives at most one answer to a question and cannot conflict with itself. -/
-theorem conflict_irrefl (a : Answers n Q) (i : Fin n) : ¬ Conflict a i i :=
-  fun ⟨_, _, _, hx, hy, diff⟩ => diff (Option.some.inj (hx.symm.trans hy))
-
-/-- Two different answers to a shared question witness conflict in either order. -/
-theorem conflict_symm {a : Answers n Q} {i j : Fin n} : Conflict a i j → Conflict a j i :=
-  fun ⟨q, x, y, hx, hy, diff⟩ => ⟨q, y, x, hy, hx, Ne.symm diff⟩
-
 def Proper (adj : Fin n → Fin n → Prop) (colour : Fin n → Fin k) : Prop :=
   ∀ i j, adj i j → colour i ≠ colour j
 
 def Reporting (a : Answers n Q) (k : Nat) : Prop :=
   ∃ (colour : Fin n → Fin k) (report : Fin k → Q → Bool),
     ∀ i q b, a i q = some b → report (colour i) q = b
-
-/-- A colour answers yes exactly when one of its contexts answers yes. -/
-def colourReport (a : Answers n Q) (colour : Fin n → Fin k) (c : Fin k) (q : Q) : Bool :=
-  if ∀ j, colour j = c → a j q ≠ some true then false else true
-
-/-- A proper colouring combines every context's answers within its assigned report. -/
-theorem colourReport_fits {a : Answers n Q} {colour : Fin n → Fin k}
-    (proper : Proper (Conflict a) colour) (i : Fin n) (q : Q) (b : Bool)
-    (ans : a i q = some b) : colourReport a colour (colour i) q = b := by
-  unfold colourReport
-  cases b with
-  | false =>
-    apply if_pos
-    intro j same yes
-    exact proper i j ⟨q, false, true, ans, yes, Bool.false_ne_true⟩ same.symm
-  | true => exact if_neg (fun no => no i rfl ans)
-
-/-- Reports preserve every local answer exactly when the conflict graph admits their colours. -/
-theorem reporting_iff_colourable (a : Answers n Q) (k : Nat) :
-    Reporting a k ↔ ∃ colour : Fin n → Fin k, Proper (Conflict a) colour := by
-  constructor
-  · intro ⟨colour, report, fits⟩
-    refine ⟨colour, ?_⟩
-    intro i j ⟨q, x, y, hx, hy, diff⟩ same
-    exact diff (((fits i q x hx).symm.trans (congrArg (fun c => report c q) same)).trans
-      (fits j q y hy))
-  · intro ⟨colour, proper⟩
-    exact ⟨colour, colourReport a colour, colourReport_fits proper⟩
-
-/-- Any family of n contexts fits n reports by extending each context's own answers. -/
-theorem reporting_by_context (a : Answers n Q) : Reporting a n := by
-  refine ⟨id, fun i q => (a i q).getD false, ?_⟩
-  intro i q b h
-  exact congrArg (fun o : Option Bool => o.getD false) h
 
 /-- The context covers exactly the questions on which it gives an answer. -/
 def contextual (a : Answers n Q) : Contextual Unit (Fin n) Q Bool where
@@ -112,11 +70,38 @@ theorem conflict_iff_contextual (a : Answers n Q) (i j : Fin n) :
         rw [hx, hy] at neq
         exact neq
 
+/-- A context gives at most one answer to a question and cannot conflict with itself
+(`Contextual.conflict_irrefl`). -/
+theorem conflict_irrefl (a : Answers n Q) (i : Fin n) : ¬ Conflict a i i :=
+  fun h => (contextual a).conflict_irrefl () i ((conflict_iff_contextual a i i).mp h)
+
+/-- Two different answers to a shared question witness conflict in either order
+(`Contextual.conflict_symm`). -/
+theorem conflict_symm {a : Answers n Q} {i j : Fin n} : Conflict a i j → Conflict a j i :=
+  fun h => (conflict_iff_contextual a j i).mpr
+    ((contextual a).conflict_symm ((conflict_iff_contextual a i j).mp h))
+
 /-- Finite proper colouring on `Conflict a` is `Contextual.Proper` on `contextual a`. -/
 theorem proper_iff_contextual (a : Answers n Q) (colour : Fin n → Fin k) :
     Proper (Conflict a) colour ↔ (contextual a).Proper () colour :=
   ⟨fun h i j hij => h i j ((conflict_iff_contextual a i j).mpr hij),
    fun h i j hij => h i j ((conflict_iff_contextual a i j).mp hij)⟩
+
+/-- A colour answers yes exactly when one of its contexts answers yes. -/
+def colourReport (a : Answers n Q) (colour : Fin n → Fin k) (c : Fin k) (q : Q) : Bool :=
+  if ∀ j, colour j = c → a j q ≠ some true then false else true
+
+/-- A proper colouring combines every context's answers within its assigned report. -/
+theorem colourReport_fits {a : Answers n Q} {colour : Fin n → Fin k}
+    (proper : Proper (Conflict a) colour) (i : Fin n) (q : Q) (b : Bool)
+    (ans : a i q = some b) : colourReport a colour (colour i) q = b := by
+  unfold colourReport
+  cases b with
+  | false =>
+    apply if_pos
+    intro j same yes
+    exact proper i j ⟨q, false, true, ans, yes, Bool.false_ne_true⟩ same.symm
+  | true => exact if_neg (fun no => no i rfl ans)
 
 /-- Finite `k`-report realization on `Answers n Q` is `Contextual.Reports (Fin k)` on
 `contextual a`. -/
@@ -140,6 +125,21 @@ theorem reporting_iff_contextual_reports (a : Answers n Q) (k : Nat) :
     rw [hq] at h
     exact h
 
+/-- Reports preserve every local answer exactly when the conflict graph admits their colours
+(forward direction via `Contextual.Reports.proper` and `proper_iff_contextual`). -/
+theorem reporting_iff_colourable (a : Answers n Q) (k : Nat) :
+    Reporting a k ↔ ∃ colour : Fin n → Fin k, Proper (Conflict a) colour :=
+  ⟨fun r =>
+     match ((reporting_iff_contextual_reports a k).mp r).proper with
+     | ⟨colour, hProp⟩ => ⟨colour, (proper_iff_contextual a colour).mpr hProp⟩,
+   fun ⟨colour, proper⟩ => ⟨colour, colourReport a colour, colourReport_fits proper⟩⟩
+
+/-- Any family of n contexts fits n reports by extending each context's own answers. -/
+theorem reporting_by_context (a : Answers n Q) : Reporting a n := by
+  refine ⟨id, fun i q => (a i q).getD false, ?_⟩
+  intro i q b h
+  exact congrArg (fun o : Option Bool => o.getD false) h
+
 private theorem reports_fin1_iff_unit (a : Answers n Q) :
     (contextual a).Reports (Fin 1) () ↔ (contextual a).Reports Unit () := by
   constructor
@@ -157,26 +157,23 @@ theorem one_reporting_iff_glues (a : Answers n Q) :
   (reporting_iff_contextual_reports a 1).trans
     ((reports_fin1_iff_unit a).trans ((contextual a).one_reports_iff_glues ()))
 
+/-- For finitely many contexts given by Boolean answers, one-colour reporting derives
+the stock gluing equivalence without the coverage premise (via `Contextual.Glues.agree` and
+`Contextual.proper_unit_iff_agree`). -/
+theorem glues_iff_agree_of_answers (a : Answers n Q) :
+    (contextual a).Glues () ↔ (contextual a).Agree () :=
+  ⟨Contextual.Glues.agree, fun agree =>
+    have hProp : (contextual a).Proper () (fun _ => ()) :=
+      ((contextual a).proper_unit_iff_agree ()).mpr agree
+    have hPropFin : Proper (Conflict a) (fun _ : Fin n => (⟨0, Nat.zero_lt_one⟩ : Fin 1)) :=
+      (proper_iff_contextual a _).mpr fun i j hConf _ => hProp i j hConf rfl
+    (one_reporting_iff_glues a).mp ((reporting_iff_colourable a 1).mpr ⟨_, hPropFin⟩)⟩
+
 /-- One report suffices exactly when the contexts agree wherever their domains overlap.
 Questions outside every domain are allowed. -/
 theorem one_reporting_iff_agree (a : Answers n Q) :
-    Reporting a 1 ↔ (contextual a).Agree () := by
-  refine ⟨fun h => ((one_reporting_iff_glues a).mp h).agree, ?_⟩
-  intro agree
-  apply (reporting_iff_colourable a 1).mpr
-  refine ⟨fun _ => ⟨0, by decide⟩, ?_⟩
-  intro i j ⟨q, x, y, hx, hy, diff⟩ _
-  have wi : (a i q).isSome = true := hx ▸ rfl
-  have wj : (a j q).isSome = true := hy ▸ rfl
-  have same : (a i q).getD false = (a j q).getD false := agree i j q wi wj
-  rw [hx, hy] at same
-  exact diff same
-
-/-- For finitely many contexts given by Boolean answers, one-colour reporting derives
-the stock gluing equivalence without the coverage premise. -/
-theorem glues_iff_agree_of_answers (a : Answers n Q) :
-    (contextual a).Glues () ↔ (contextual a).Agree () :=
-  (one_reporting_iff_glues a).symm.trans (one_reporting_iff_agree a)
+    Reporting a 1 ↔ (contextual a).Agree () :=
+  (one_reporting_iff_glues a).trans (glues_iff_agree_of_answers a)
 
 /-! ## One question per edge -/
 

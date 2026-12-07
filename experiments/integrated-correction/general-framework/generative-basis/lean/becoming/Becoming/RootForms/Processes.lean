@@ -6,6 +6,9 @@ import Becoming.Experiment
 import Becoming.Joint
 import Becoming.Extension
 import Becoming.Direction
+import Becoming.Boundaries
+import Becoming.Weightings
+import Becoming.Significance
 
 /-!
 # Root forms for processes, valuation, joint difference-making, and widening
@@ -681,6 +684,204 @@ theorem direction_extension_iff_widens_at_model : type_of% @Direction.extension_
 
 theorem direction_extension_iff_widens_certified :
     @Direction.extension_iff_widens = @direction_extension_iff_widens_at_model := rfl
+
+/-! ## 5. `Becoming.Web.selfValuation_significant_iff` -/
+
+/-- **`Web.selfValuation_significant_iff` at its model.** Reuses `significant_iff_held_form`
+directly; `(W.selfValuation rel sig).Held` holds by `fun e _ _ => ⟨e.1, fun _ _ h => h⟩`
+(`WithinClosure.refl`) and standpoint neutrality matches `SharesRule` by definition. -/
+theorem selfValuation_significant_iff_at_model :
+    type_of% @Web.selfValuation_significant_iff := by
+  intro F C W rel sig
+  exact significant_iff_held_form
+    (shares := (W.selfValuation rel sig).shares)
+    (fun e _ _ => ⟨e.1, fun _ _ h => h⟩)
+    (fun _ _ _ => Iff.rfl)
+
+theorem selfValuation_significant_iff_certified :
+    @Web.selfValuation_significant_iff = @selfValuation_significant_iff_at_model := rfl
+
+/-! ## 6. `Becoming.forced_iff_center` -/
+
+/-- Every standpoint `q` holds `center q` at every step `t` under `sig`. -/
+def OwnCenter {Pos I F : Type} (center : Pos → F)
+    (ownReq : (Pos → I → F → Prop) → Pos → Prop) : Prop :=
+  ∀ sig q, ownReq sig q ↔ ∀ t, sig q t (center q)
+
+/-- Standpoint invariance: `sig` is closed (`«闭»`) under changing standpoint at fixed `(t, g)`. -/
+def InvariantAcross {Pos I F : Type}
+    (invReq : (Pos → I → F → Prop) → Prop) : Prop :=
+  ∀ sig, invReq sig ↔
+    «闭» (fun (a b : Pos × I × F) => a.2 = b.2) (fun x => sig x.1 x.2.1 x.2.2)
+
+/-- **Root form of `forced_iff_center`.** Across all `sig` satisfying each standpoint's own-center
+requirement and standpoint-invariance (`«闭»`), `sig p t g` is forced iff `g` is some standpoint's
+center. -/
+theorem forced_iff_center_form {Pos I F : Type}
+    {ownReq : (Pos → I → F → Prop) → Pos → Prop}
+    {invReq : (Pos → I → F → Prop) → Prop}
+    {center : Pos → F} {p : Pos} {t : I} {g : F}
+    (ownSpec : OwnCenter center ownReq) (invSpec : InvariantAcross invReq) :
+    (∀ sig : Pos → I → F → Prop, (∀ q, ownReq sig q) → invReq sig → sig p t g) ↔
+      ∃ q, center q = g :=
+  ⟨fun forced =>
+     forced (fun _ _ x => ∃ q, center q = x)
+       (fun q => (ownSpec (fun _ _ x => ∃ q', center q' = x) q).mpr fun _ => ⟨q, rfl⟩)
+       ((invSpec (fun _ _ x => ∃ q', center q' = x)).mpr
+         fun _ _ ⟨q', hq'⟩ hEq => congrArg Prod.snd hEq ▸ ⟨q', hq'⟩),
+   fun ⟨q, hq⟩ sig hOwn hInv =>
+     hq ▸ ((invSpec sig).mp hInv (q, t, center q) (p, t, center q)
+       ((ownSpec sig q).mp (hOwn q) t) rfl)⟩
+
+def constTrue : Unit → Bool := fun _ => true
+def idBool : Bool → Bool := fun b => b
+def ownFalse : (Unit → Unit → Bool → Prop) → Unit → Prop := fun _ _ => False
+def invClosed : (Unit → Unit → Bool → Prop) → Prop :=
+  fun sig => «闭» (fun (a b : Unit × Unit × Bool) => a.2 = b.2) (fun x => sig x.1 x.2.1 x.2.2)
+def ownCenterBool : (Bool → Unit → Bool → Prop) → Bool → Prop :=
+  fun sig q => ∀ t : Unit, sig q t (idBool q)
+def invAlways : (Bool → Unit → Bool → Prop) → Prop := fun _ => True
+
+theorem invClosed_spec : InvariantAcross invClosed := fun _ => Iff.rfl
+
+theorem ownCenterBool_spec : OwnCenter idBool ownCenterBool := fun _ _ => Iff.rfl
+
+theorem not_forced_ownFalse :
+    ¬ ((∀ sig : Unit → Unit → Bool → Prop,
+          (∀ q, ownFalse sig q) → invClosed sig → sig () () false) ↔
+        ∃ q : Unit, constTrue q = false) :=
+  fun h =>
+    match h.mp (fun _ hOwn _ => False.elim (hOwn ())) with
+    | ⟨_, heq⟩ => Bool.noConfusion heq
+
+theorem not_forced_invAlways :
+    ¬ ((∀ sig : Bool → Unit → Bool → Prop,
+          (∀ q, ownCenterBool sig q) → invAlways sig → sig true () false) ↔
+        ∃ q : Bool, idBool q = false) :=
+  fun h =>
+    Bool.noConfusion (h.mpr ⟨false, rfl⟩ (fun q _ x => q = x) (fun _ _ => rfl) trivial)
+
+theorem forced_iff_center_form.needs_ownSpec :
+    ¬ ∀ {Pos I F : Type}
+        {ownReq : (Pos → I → F → Prop) → Pos → Prop}
+        {invReq : (Pos → I → F → Prop) → Prop}
+        {center : Pos → F} {p : Pos} {t : I} {g : F},
+      InvariantAcross invReq →
+      ((∀ sig : Pos → I → F → Prop, (∀ q, ownReq sig q) → invReq sig → sig p t g) ↔
+        ∃ q, center q = g) :=
+  fun h => not_forced_ownFalse
+    (@h Unit Unit Bool ownFalse invClosed constTrue () () false invClosed_spec)
+
+theorem forced_iff_center_form.ownSpec_needed :
+    ¬ OwnCenter constTrue ownFalse :=
+  fun ownSpec => not_forced_ownFalse (forced_iff_center_form ownSpec invClosed_spec)
+
+theorem forced_iff_center_form.needs_invSpec :
+    ¬ ∀ {Pos I F : Type}
+        {ownReq : (Pos → I → F → Prop) → Pos → Prop}
+        {invReq : (Pos → I → F → Prop) → Prop}
+        {center : Pos → F} {p : Pos} {t : I} {g : F},
+      OwnCenter center ownReq →
+      ((∀ sig : Pos → I → F → Prop, (∀ q, ownReq sig q) → invReq sig → sig p t g) ↔
+        ∃ q, center q = g) :=
+  fun h => not_forced_invAlways
+    (@h Bool Unit Bool ownCenterBool invAlways idBool true () false ownCenterBool_spec)
+
+theorem forced_iff_center_form.invSpec_needed :
+    ¬ InvariantAcross (Pos := Bool) (I := Unit) (F := Bool) invAlways :=
+  fun invSpec => not_forced_invAlways (forced_iff_center_form ownCenterBool_spec invSpec)
+
+/-- Pure `0`-theorem equivalence bridge reading `SubTrue (Boundary (fun _ _ => False) (center q))`
+along `SignificantWithin`. -/
+theorem subTrue_empty_boundary_iff {Pos F : Type} (center : Pos → F)
+    (sig : Pos → Nat → F → Prop) (q : Pos) :
+    SubTrue (Boundary (fun _ _ => False) (center q)) (SignificantWithin sig q) ↔
+      ∀ t, sig q t (center q) :=
+  ⟨fun ⟨_, boundary, holds⟩ t => holds (center q) boundary.2 t,
+   fun own => ⟨fun g => g = center q, ⟨fun _ _ _ no => no.elim, rfl⟩,
+     fun _ same t => Eq.subst (motive := fun x => sig q t x) same.symm (own t)⟩⟩
+
+/-- Pure `0`-theorem equivalence bridge reading `StandpointInvariant` as `«闭»` along fixed `(t, g)`. -/
+theorem standpointInvariant_iff_closed {Pos F : Type} (sig : Pos → Nat → F → Prop) :
+    StandpointInvariant sig ↔
+      «闭» (fun (a b : Pos × Nat × F) => a.2 = b.2) (fun x => sig x.1 x.2.1 x.2.2) :=
+  ⟨fun inv a b ha hEq => hEq ▸ inv a.1 b.1 a.2.1 a.2.2 ha,
+   fun closed p q t g h => closed (p, t, g) (q, t, g) h rfl⟩
+
+/-- **`Becoming.forced_iff_center` at its model.** Meets `OwnCenter` and `InvariantAcross` via the
+pure equivalence bridges `subTrue_empty_boundary_iff` and `standpointInvariant_iff_closed`. -/
+theorem forced_iff_center_at_model : type_of% @forced_iff_center := by
+  intro F Pos center p t g
+  exact forced_iff_center_form
+    (ownReq := fun sig q =>
+      SubTrue (Boundary (fun _ _ => False) (center q)) (SignificantWithin sig q))
+    (invReq := StandpointInvariant)
+    (p := p) (t := t) (g := g)
+    (fun sig q => subTrue_empty_boundary_iff center sig q)
+    standpointInvariant_iff_closed
+
+theorem forced_iff_center_certified :
+    @forced_iff_center = @forced_iff_center_at_model := rfl
+
+/-! ## 7. `Becoming.Web.significance_undetermined` -/
+
+/-- A designated event `e` lives in `living`, stated with `«则»`. -/
+def LivingEvent {E : Type} (living : E → Prop) (e : E) : Prop :=
+  «则» (fun _ _ : E => True) (fun _ _ => living e)
+
+/-- **Root form of `Web.significance_undetermined`.** With a living event `e` and an inhabited
+standpoint `p`, the empty significance leaves every `Retains` vacuous and every `Adds` impossible,
+universal significance holds vacuously, and empty significance is refuted. -/
+theorem significance_undetermined_form {Pos I F L E : Type}
+    {admits : L → I → F → Prop} {living : E → Prop} {p : Pos} {e : E}
+    (alive : LivingEvent living e) :
+    (∀ l l' : L,
+      (∀ (t : I) (f : F), False → admits l' t f → admits l t f) ∧
+      ¬ ∃ (t : I) (f : F), False ∧ admits l t f ∧ ¬ admits l' t f) ∧
+    (∀ (_ : Pos) (c : E), living c → True) ∧
+    ¬ ∀ (_ : Pos) (c : E), living c → False :=
+  ⟨fun _ _ => ⟨fun _ _ no => False.elim no, fun ⟨_, _, no, _⟩ => no⟩,
+   fun _ _ _ => trivial,
+   fun all => all p e (alive e e trivial)⟩
+
+def admitsUnit : Unit → Unit → Unit → Prop := fun _ _ _ => True
+
+theorem not_undetermined_nowhere :
+    ¬ ((∀ l l' : Unit,
+          (∀ (t f : Unit), False → admitsUnit l' t f → admitsUnit l t f) ∧
+          ¬ ∃ (t f : Unit), False ∧ admitsUnit l t f ∧ ¬ admitsUnit l' t f) ∧
+        (∀ (_ : Unit) (c : Unit), nowhere c → True) ∧
+        ¬ ∀ (_ : Unit) (c : Unit), nowhere c → False) :=
+  fun h => h.2.2 fun _ _ hc => hc
+
+theorem significance_undetermined_form.needs_alive :
+    ¬ ∀ {Pos I F L E : Type}
+        {admits : L → I → F → Prop} {living : E → Prop} {p : Pos} {e : E},
+      (∀ l l' : L,
+        (∀ (t : I) (f : F), False → admits l' t f → admits l t f) ∧
+        ¬ ∃ (t : I) (f : F), False ∧ admits l t f ∧ ¬ admits l' t f) ∧
+      (∀ (_ : Pos) (c : E), living c → True) ∧
+      ¬ ∀ (_ : Pos) (c : E), living c → False :=
+  fun h => not_undetermined_nowhere (@h Unit Unit Unit Unit Unit admitsUnit nowhere () ())
+
+theorem significance_undetermined_form.alive_needed :
+    ¬ LivingEvent (nowhere : Unit → Prop) () :=
+  fun alive => not_undetermined_nowhere
+    (significance_undetermined_form (Pos := Unit) (I := Unit) (F := Unit) (L := Unit)
+      (admits := admitsUnit) (p := ()) alive)
+
+/-- **`Becoming.Web.significance_undetermined` at its model.** Meets `LivingEvent` by definition,
+with zero extra proofs. -/
+theorem significance_undetermined_at_model : type_of% @Web.significance_undetermined := by
+  intro F C Pos W own p e alive
+  exact significance_undetermined_form
+    (admits := fun (l : Nat → C → Nat) t f => W.Admits (l t) t f)
+    (living := fun c : F × Nat => W.active c.2 c.1 ∧ ¬ W.UnderminingAt c.2 c.1)
+    (p := p) (e := e)
+    (fun _ _ _ => alive)
+
+theorem significance_undetermined_certified :
+    @Web.significance_undetermined = @significance_undetermined_at_model := rfl
 
 end Processes
 
