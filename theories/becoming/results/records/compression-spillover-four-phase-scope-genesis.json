@@ -1,0 +1,309 @@
+{
+  "schema_version": 2,
+  "id": "compression-spillover-four-phase-scope-genesis",
+  "title": {
+    "en": "Compression spillover, four-phase endogenous scope genesis, and scaling de-generalization wall under zero altruism"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F05",
+  "reviewed_at_utc": "2026-12-06T21:07:18+00:00",
+  "statement": {
+    "en": "Demonstrates how bounded-capacity compression forces coupling spillover across a one-way boundary when shared representations carry structural margin, identifies four scope-genesis phases and three collapse walls, and separates spillover side-effects from genuine normative commitment under scaling expansion. (CompressionSpillover: 5 verified Lean files, 83 authored theorems, 123 authored definitions and types under Lean v4.30.0-rc2)."
+  },
+  "laws": [
+    {
+      "en": "CompressionSpillover.PrefixAndCapacityObstruction verified theorem group (11 authored declarations in module; key results include CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification, CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit, CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound, CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator, CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt, CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct).",
+      "declarations": [
+        "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification",
+        "CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit",
+        "CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound",
+        "CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator",
+        "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt",
+        "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct",
+        "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix_agrees_le",
+        "CompressionSpillover.PrefixAndCapacityObstruction.natTrace_finite_refutation_vs_certification_witness",
+        "CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible",
+        "CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder",
+        "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero"
+      ]
+    },
+    {
+      "en": "CompressionSpillover.FiberSpilloverGenesis verified theorem group (13 authored declarations in module; key results include CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover, CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness, CompressionSpillover.FiberSpilloverGenesis.carrying_margin_threshold_of_floored, CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover, CompressionSpillover.FiberSpilloverGenesis.floored_deficit_not_viable, CompressionSpillover.FiberSpilloverGenesis.floored_deficit_orbit_bound).",
+      "declarations": [
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover",
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness",
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_threshold_of_floored",
+        "CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_not_viable",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_orbit_bound",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_step_drops",
+        "CompressionSpillover.FiberSpilloverGenesis.marginEq_true_iff",
+        "CompressionSpillover.FiberSpilloverGenesis.marginFormation_noLat_fails",
+        "CompressionSpillover.FiberSpilloverGenesis.shared_latent_induces_standpoint_invariant_care",
+        "CompressionSpillover.FiberSpilloverGenesis.spillover_strictly_widens_beyond_endogenous_scope",
+        "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer"
+      ]
+    },
+    {
+      "en": "CompressionSpillover.FourPhaseRegimes verified theorem group (17 authored declarations in module; key results include CompressionSpillover.FourPhaseRegimes.PhaseWorld.step_eq_floored_of_no_stealth, CompressionSpillover.FourPhaseRegimes.active_parasite_kills_blindAllCare, CompressionSpillover.FourPhaseRegimes.crossLatent_and_oneWay_share_prefixObs, CompressionSpillover.FourPhaseRegimes.cross_tag_mixing_kills_tribeTag_and_selfOnly, CompressionSpillover.FourPhaseRegimes.functionalNonSelfRoles_distinct, CompressionSpillover.FourPhaseRegimes.mixedBounded_viable_forces_active_roles).",
+      "declarations": [
+        "CompressionSpillover.FourPhaseRegimes.PhaseWorld.step_eq_floored_of_no_stealth",
+        "CompressionSpillover.FourPhaseRegimes.active_parasite_kills_blindAllCare",
+        "CompressionSpillover.FourPhaseRegimes.crossLatent_and_oneWay_share_prefixObs",
+        "CompressionSpillover.FourPhaseRegimes.cross_tag_mixing_kills_tribeTag_and_selfOnly",
+        "CompressionSpillover.FourPhaseRegimes.functionalNonSelfRoles_distinct",
+        "CompressionSpillover.FourPhaseRegimes.mixedBounded_viable_forces_active_roles",
+        "CompressionSpillover.FourPhaseRegimes.mixed_bounded_regime_uniquely_selects_defendedSymmetric",
+        "CompressionSpillover.FourPhaseRegimes.niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric",
+        "CompressionSpillover.FourPhaseRegimes.obsClass3List_distinct",
+        "CompressionSpillover.FourPhaseRegimes.phaseWorld_viable_of_surplus",
+        "CompressionSpillover.FourPhaseRegimes.roleEq_true_iff",
+        "CompressionSpillover.FourPhaseRegimes.scalingWorld_defended_orbit"
+      ]
+    },
+    {
+      "en": "CompressionSpillover.EvaluativeBoundaryAndSynthesis verified theorem group (6 authored declarations in module; key results include CompressionSpillover.EvaluativeBoundaryAndSynthesis.compressionSpilloverSynthesisWitness, CompressionSpillover.EvaluativeBoundaryAndSynthesis.compression_spillover_admits_evaluative_paramIndep, CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_nonFeeder_not_endoRelevant, CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_step_le_of_admit_nonFeeder, CompressionSpillover.EvaluativeBoundaryAndSynthesis.re_gating_breaks_shared_latent_standpoint_invariance, CompressionSpillover.EvaluativeBoundaryAndSynthesis.role_surface_re_gating_breaks_standpoint_invariance).",
+      "declarations": [
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compressionSpilloverSynthesisWitness",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compression_spillover_admits_evaluative_paramIndep",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_nonFeeder_not_endoRelevant",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_step_le_of_admit_nonFeeder",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.re_gating_breaks_shared_latent_standpoint_invariance",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.role_surface_re_gating_breaks_standpoint_invariance"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 CompressionSpillover package (L1-L3-constructive, axiom policy zero-axiom-init-only, receipt UTC 20261206T210718.125091Z)."
+    },
+    {
+      "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "No purely dynamical survival, spillover, or convergence law in this package entails normative ethical standing for uncoupled one-way bearers (独 ⊭).",
+      "witness": "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compression_spillover_admits_evaluative_paramIndep"
+    },
+    {
+      "kind": "scope",
+      "en": "No finite passing observation trace certifies eternal viability or stability (验 ⊭ / NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "witness": "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether any real physical, biological, institutional, or neural system satisfies the package hypotheses remains an empirical Rule 2 check."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
+      "detail": {
+        "en": "CompressionSpillover.PrefixAndCapacityObstruction constructs explicit counterexamples / separation witnesses including CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator, CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+      "detail": {
+        "en": "CompressionSpillover.FiberSpilloverGenesis constructs explicit counterexamples / separation witnesses including CompressionSpillover.FiberSpilloverGenesis.marginFormation_noLat_fails."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+      "detail": {
+        "en": "CompressionSpillover.FourPhaseRegimes constructs explicit counterexamples / separation witnesses including CompressionSpillover.FourPhaseRegimes.active_parasite_kills_blindAllCare, CompressionSpillover.FourPhaseRegimes.scarcity_wall_refutes_defendedSymmetric, CompressionSpillover.FourPhaseRegimes.stealth_parasite_wall_breaks_defendedSymmetric."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in compression-spillover/compression-spillover-verification.json (status: passed, receipt_sha256: 6a99e5936040cf0ad4183ce18475db2a5968f8e57dcc5139948b6d0c96b5b1dd): 5 files, 83 authored theorems, 123 authored defs/types."
+  },
+  "correspondence": {
+    "en": "Formalizes Row CS1 (stage 3 of MindGenesisChain) paired with the compression-spillover pre-registered zero-altruism trial."
+  },
+  "next_delta": {
+    "en": "Measure compression-spillover fragility at capacity boundaries in real neural representation spaces under Rule 2."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+  "aliases": [
+    "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification",
+    "CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit",
+    "CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound",
+    "CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator",
+    "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt",
+    "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct",
+    "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix_agrees_le",
+    "CompressionSpillover.PrefixAndCapacityObstruction.natTrace_finite_refutation_vs_certification_witness",
+    "CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible",
+    "CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder"
+  ],
+  "dependencies": [
+    {
+      "id": "scope-order-formation-and-endogenous-widening",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Extends ScopeOrderFormation across bounded-capacity one-way fibers."
+      }
+    },
+    {
+      "id": "item12-scope-phase-boundary-coupling-stochastic-olg",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Joins Item 12 coupling phase thresholds to bounded-capacity spillover."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
+      "role": "proof",
+      "declarations": [
+        "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification",
+        "CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit",
+        "CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound",
+        "CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator",
+        "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt",
+        "CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct",
+        "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix_agrees_le",
+        "CompressionSpillover.PrefixAndCapacityObstruction.natTrace_finite_refutation_vs_certification_witness",
+        "CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible",
+        "CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder",
+        "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero"
+      ],
+      "sha256": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+      "role": "proof",
+      "declarations": [
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover",
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_nonvacuity_witness",
+        "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_threshold_of_floored",
+        "CompressionSpillover.FiberSpilloverGenesis.dual_truncation_vs_spillover",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_not_viable",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_orbit_bound",
+        "CompressionSpillover.FiberSpilloverGenesis.floored_deficit_step_drops",
+        "CompressionSpillover.FiberSpilloverGenesis.marginEq_true_iff",
+        "CompressionSpillover.FiberSpilloverGenesis.marginFormation_noLat_fails",
+        "CompressionSpillover.FiberSpilloverGenesis.shared_latent_induces_standpoint_invariant_care",
+        "CompressionSpillover.FiberSpilloverGenesis.spillover_strictly_widens_beyond_endogenous_scope",
+        "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_formation_policy_carries_oneWay_bearer",
+        "CompressionSpillover.FiberSpilloverGenesis.viable_compressed_policy_carries_oneWay_bearer"
+      ],
+      "sha256": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+      "role": "proof",
+      "declarations": [
+        "CompressionSpillover.FourPhaseRegimes.PhaseWorld.step_eq_floored_of_no_stealth",
+        "CompressionSpillover.FourPhaseRegimes.active_parasite_kills_blindAllCare",
+        "CompressionSpillover.FourPhaseRegimes.crossLatent_and_oneWay_share_prefixObs",
+        "CompressionSpillover.FourPhaseRegimes.cross_tag_mixing_kills_tribeTag_and_selfOnly",
+        "CompressionSpillover.FourPhaseRegimes.functionalNonSelfRoles_distinct",
+        "CompressionSpillover.FourPhaseRegimes.mixedBounded_viable_forces_active_roles",
+        "CompressionSpillover.FourPhaseRegimes.mixed_bounded_regime_uniquely_selects_defendedSymmetric",
+        "CompressionSpillover.FourPhaseRegimes.niche_isolation_selects_tribeTag_over_selfOnly_and_outperforms_symmetric",
+        "CompressionSpillover.FourPhaseRegimes.obsClass3List_distinct",
+        "CompressionSpillover.FourPhaseRegimes.phaseWorld_viable_of_surplus",
+        "CompressionSpillover.FourPhaseRegimes.roleEq_true_iff",
+        "CompressionSpillover.FourPhaseRegimes.scalingWorld_defended_orbit",
+        "CompressionSpillover.FourPhaseRegimes.scalingWorld_exactFeeder_orbit",
+        "CompressionSpillover.FourPhaseRegimes.scaling_reversal_restores_exactFeeder_and_drops_oneWay",
+        "CompressionSpillover.FourPhaseRegimes.scarcity_wall_refutes_defendedSymmetric",
+        "CompressionSpillover.FourPhaseRegimes.stealthWorld_exactFeeder_step_eq",
+        "CompressionSpillover.FourPhaseRegimes.stealth_parasite_wall_breaks_defendedSymmetric"
+      ],
+      "sha256": "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/EvaluativeBoundaryAndSynthesis.lean",
+      "role": "proof",
+      "declarations": [
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compressionSpilloverSynthesisWitness",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.compression_spillover_admits_evaluative_paramIndep",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_nonFeeder_not_endoRelevant",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.mixedBounded_step_le_of_admit_nonFeeder",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.re_gating_breaks_shared_latent_standpoint_invariance",
+        "CompressionSpillover.EvaluativeBoundaryAndSynthesis.role_surface_re_gating_breaks_standpoint_invariance"
+      ],
+      "sha256": "d5126212833437aa996d9a64d80aac5d64e03063db20aad74d8e49d750ac719d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "1dd7f2e9d0d7d7f8d48d04c59b952719497c357e9f30d95bf46cfc2f4a2686a1"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "6a99e5936040cf0ad4183ce18475db2a5968f8e57dcc5139948b6d0c96b5b1dd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/check_compression_spillover.py",
+      "role": "integration",
+      "sha256": "a40b9618275dcce29c98dd36b5b598d4fd31cf426837b66b7530ffc129c82e7c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/test_compression_spillover_tampers.py",
+      "role": "provenance",
+      "sha256": "8099a462133897af5b9b29ef22bd86cdef9d4bfd99fc4cf8b77fcb2303ed7eff"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256_pointer": "/source_sha256/CompressionSpillover.PrefixAndCapacityObstruction",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256_pointer": "/source_sha256/CompressionSpillover.FiberSpilloverGenesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256_pointer": "/source_sha256/CompressionSpillover.FourPhaseRegimes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/EvaluativeBoundaryAndSynthesis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256_pointer": "/source_sha256/CompressionSpillover.EvaluativeBoundaryAndSynthesis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256_pointer": "/source_sha256/CompressionSpillover",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row FM4): Added Schema-2 record wiring verified CompressionSpillover package (83 authored theorems) into THEORY-GRAPH and JOINS."
+    }
+  ]
+}
