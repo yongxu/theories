@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed. On 29 November 2026 LR-DISPATCH-1 moved from Passed to No prediction of the account, because its comparator could only tie or lose, and rows were added for eight labs the register had left out (generative-viability, scale-irreducibility, empirical-closed-loop, shared-grammar-coordination, open-ontology, concern-emergence, love-field, cognitive-flow), drafted from their folders by an AI reader and then checked against the folders by two more AI readers, who moved scale-irreducibility to Failed and open-ontology and concern-emergence to No prediction of the account (their freeze files landed with their results), and corrected twelve of the new rows' glosses and LR-DISPATCH-1's. On 5 December 2026, 29 rows were added covering the 23 remaining experiment directories (Dec 1–4 stress labs, runtime audits, cognitive-grammar labs, CB2/CB4 labs, PRC5 verification matrix, PRC1 Phase 3 blind eval, and hard-unknowns provenance tombstones), with verbatim quotes and outcomes checked directly against each folder.",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "method_quotes": [
     {
       "text": "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis."
@@ -1658,6 +1658,114 @@
       "quote": "All four surviving arms stay strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), **`NEVER_CERTIFIED_BY_FINITE_LOGS`**.",
       "quote_path": "experiments/endogenous-order-escape-lab/RESULTS.md",
       "gloss": "Held-out pure-stdlib CPU simulation (N=50 unseen seeds 70001..70050, 10 arms, 500 trajectories) testing bare absorbing-ruin VetoGuardedOrder genesis (G1) and three non-circular escapes from WALL_IT12_1 (G2): H1 and H3 SUPPORTED (all 6 contrasts 50-0, p=2^-50 < 0.0125); H2 (finite-horizon multiplicative ruin blocks delayed ruin past H=4, 50/50 collapses) and H4 (reciprocal shock insurance survives 100%-correlated simultaneous outages, 50/50 collapses) DEFEATED; tools/daoli.py reports 6 ONLINE_REFUTED, 4 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, 9/9 verified Lean anchors, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "IT12",
+      "name": "Item 12 endogenous scope phase boundary lab: coupling evolution wall-building trap, KL-DPI/SPRT signal-headroom threshold, and OLG transitive lift vs terminal cutoff",
+      "thesis": "",
+      "folder": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "passed",
+      "quote": "- Paired sign tests: `P1_1` vs `WALL_IT12_1` collapse `p = 1.654e-24`; `P1_1` vs `P1_3` hysteresis `p = 1.654e-24`.",
+      "quote_path": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
+      "gloss": "Pre-registered SHA-256-frozen (c2579427f1) pure-stdlib simulation pairing Item12ScopePhaseBoundary.{EndogenousCouplingEvolution,StochasticOrderThreshold,OverlappingGenerationsCrux} with live daoli.trajectory_audit.VilleEProcess across N = 80 held-out seeds per arm (79101..79180; dev 1001..1020). All 7/7 criteria passed under NEVER_CERTIFIED_BY_FINITE_LOGS: EXP1 P1_0 null 0/80 FA & 0/80 collapse, P1_1 reciprocal lock 80/80 locked & 0/80 collapse vs WALL_IT12_1 80/80 severed & 80/80 collapse (p=1.654e-24) and P1_3 hysteresis 0/80 restored (p=1.654e-24); EXP2 P2_0 exogenous null 2/80 SPRT & 1/80 Ville FA, WALL_IT12_2 sub-threshold 40/80 SPRT & 32/80 NP error vs P2_2 supra-threshold SPRT emergence 80/80 pre-breach switch & 0/80 error (p=1.819e-12), and P2_3 coarse DPI degradation 40/80 SPRT error (p=1.819e-12); EXP3 P3_0 OLG unbounded handoff 80/80 downstream lift & Crux agreement vs WALL_IT12_3 terminal cutoff 80/80 post-terminal dropped (p=1.654e-24) with 80/80 identical pre-cutoff orbits (独 ⊭)."
+    },
+    {
+      "id": "FM2-ID",
+      "name": "Institutional dynamics boundary lab: Hirschman exit-vs-voice feedback and Khaldun/Hong rate races",
+      "thesis": "",
+      "folder": "experiments/institutional-dynamics-lab/RESULTS.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "passed",
+      "quote": "Credible exit triggers reform and `VilleEProcess` alarms in `80/80` seeds, yet `WALL_ID1_excess_friction` breaches `ruin_floor = 4.0` in **`80/80`** seeds (vs `E2_credible_exit_reform`: `0/80`, `p = 8.272e-25`).",
+      "quote_path": "experiments/institutional-dynamics-lab/RESULTS.md",
+      "gloss": "Pre-registered SHA-256-frozen (b8727cc037) pure-stdlib simulation pairing InstitutionalDynamics.{ExitVsVoiceFeedback,GenerationalRateRace} with live daoli.trajectory_audit.VilleEProcess across N = 80 held-out seeds per arm (78101..78180; dev 1001..1020). All 8/8 criteria passed under NEVER_CERTIFIED_BY_FINITE_LOGS: EXP1 E0 null 0/80 FA & 0/80 ruin, E1 monopoly blocked exit 80/80 unchecked capture (0 reforms) vs E2 credible exit 80/80 reform within constructive ceil((24-10)/1.6)=9 bound & 0/80 ruin (p=8.272e-25), WALL_ID1 excess lag 80/80 alarms & 80/80 ruin, WALL_ID2 95%-aliased blocked exit 80/80 silent capture (0/80 pre-alarms, CONE_UNREFUTABLE_BLIND_SPOT); EXP2 K0 null 0/80 FA & 0/80 collapse, K1 Khaldun erosion 0/80 pre-onset & 80/80 collapse within constructive bound, H1 Hong mouths-vs-fields 80/80 crossover<=4 & 80/80 bound-compliant depletion, H2 Ville mitigation 77/80 pre-alarms & 3/80 collapse (vs K1 p=6.617e-24), WALL_ID3 late mitigation 78/80 pre-alarms & 80/80 collapse."
+    },
+    {
+      "id": "WM2",
+      "name": "Co-language without co-blindness boundary lab: misaligned lexicon vs sycophantic consensus vs disagreement-triggered complementary split + IT12 scope lift",
+      "thesis": "",
+      "folder": "experiments/co-language-without-coblindness-lab/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "passed",
+      "quote": "- Paired sign tests vs `Arm5_Complementary_CoLanguage`: `Arm4` sycophant `p = 1.388e-17`; `WALL_CL1` `p = 1.735e-18`; `WALL_CL2` `p = 1.735e-18`; `WALL_CL3` `p = 3.469e-18`.",
+      "quote_path": "experiments/co-language-without-coblindness-lab/RESULTS.md",
+      "gloss": "Pre-registered SHA-256-frozen (9d28258482) pure-stdlib simulation pairing WorldModelLanguage.CoLanguage with live daoli.trajectory_audit.VilleEProcess across N = 60 held-out seeds (81101..81160; dev 1001..1020). All 5/5 criteria passed under NEVER_CERTIFIED_BY_FINITE_LOGS: Arm1_Solo_H 60/60, Arm2_Solo_A 58/60, Arm3_Misaligned_Lexicon 56/60 (0.246 agree), and Arm4_Assimilated_Sycophant 57/60 collapsed despite 0.988 lexical agreement vs Arm5_Complementary_CoLanguage 0/60 collapsed (p = 1.388e-17); honest failure walls WALL_CL1_NoExternalResidual 60/60, WALL_CL2_OverFragmentation 60/60 (46.0 lexemes), WALL_CL3_HumanAtrophy 59/60, and WALL_CL4_SubThresholdNoise 43/60; and EXP3 IT12 scope lift Arm6_Solo_WeakBearer 60/60 vs Arm7_CoLanguage_ScopeLift 2/60 collapsed with 58/60 pre-breach switches (p = 6.939e-18)."
+    },
+    {
+      "id": "corpus-coevolution-lab-wm4",
+      "name": "Multi-generation Corpus <-> Model co-evolution (threshold, noise trap, and PRC11 OPEN_LOCUS bridge)",
+      "thesis": "T1, T3, T5",
+      "folder": "experiments/corpus-coevolution-lab/RESULTS.md",
+      "frozen": "2026-12-07",
+      "run": "2026-12-07",
+      "outcome": "mixed",
+      "quote": "Held-out 50-generation CPU boundary lab (N=40 seeds 70001..70040) across 11 Corpus<->Model co-evolution arms plus live PRC11 OPEN_LOCUS wire checks: H1 (pure synthetic & static archive 40/40 collapse), H3 (unverified surprise noise trap: collapse gen 9.0 vs 15.45, 50.0 spurious vocab), and H5 (lagged & 40%-forged receipt failure walls 40/40 collapse) SUPPORTED; H2 DEFEATED (ArmC_uniform_025 collapsed 40/40 at TV=0.3821 while ArmC_uniform_050 survived 40/40 at TV=0.2126 because 1.16 sharpening + M=120 truncation raised realized single-gen drift above nominal 0.03); H4 DEFEATED (ArmD2_grounded_counterexample at strict rho=0.05 promoted 5.0 anomalies with 0.0 spurious vocab and passed all 3 PRC11 E-FW2-SMUGGLE checks, yet collapsed 40/40 at TV=0.8542 because 95% synthetic core sharpening cannot be rescued by tail-only anomaly routing alone), strictly under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "quote_path": "experiments/corpus-coevolution-lab/RESULTS.md",
+      "gloss": "40-seed x 50-gen Corpus<->Model co-evolution trial: H1/H3/H5 SUPPORTED, H2/H4 honestly DEFEATED (realized operator drift exceeded nominal eps=0.03, and tail-only rho=0.05 could not offset 95% synthetic core drift despite cleanly eliminating spurious vocab 0.0 vs 50.0 and passing 3/3 PRC11 E-FW2-SMUGGLE checks); enforced NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "computational-neuro-mechanisms-n1-n4",
+      "name": "Computational neuroscience mechanisms (N1-N4) and falsification walls",
+      "thesis": "",
+      "folder": "experiments/computational-neuro-mechanisms/RESULTS.md",
+      "frozen": "2026-12-05",
+      "run": "2026-12-05",
+      "outcome": "mixed",
+      "quote": "All five surviving arms (`N1_dual_timescale_viable`, `N2_stn_pause_viable`, `N2_human_deval_falsification_wall`, `N3_reverberating_near_critical`, `N4_calibrated_precision`) land strictly in **`UNREFUTED_WITH_SLACK`** (`e = 21875/52488 ≈ 0.4168 < 20`), NEVER certifying eternal biological truth outside these stylized pure-Python dynamical equations.",
+      "quote_path": "experiments/computational-neuro-mechanisms/RESULTS.md",
+      "gloss": "Held-out local CPU simulation (N=50 seeds 30001..30050, 700 trials) across N1 STDP homeostasis, N2 striatal-STN conflict pause, N3 criticality reserve margin, and N4 predictive-coding precision: H1, H2, H4, H6 SUPPORTED (p < 1e-12); H3 (de Wit 2018 rat-overtraining lock generalizing to human 0/50 collapses < 25/50) and H5 (strict sigma=1.00 criticality 32/50 collapses vs sigma=0.955 reverberating 1/50, p=4.66e-10) DEFEATED; daoli audit reports 9 ONLINE_REFUTED, 5 UNREFUTED_WITH_SLACK, 2 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "transformer-superposition-guard-v1",
+      "name": "Transformer superposition and DPO/KL alignment guard trials",
+      "thesis": "",
+      "folder": "experiments/transformer-superposition-guard/RESULTS.md",
+      "frozen": "2026-12-05",
+      "run": "2026-12-05",
+      "outcome": "mixed",
+      "quote": "Although `T2_context_free_daoli_guard` dramatically outperformed both `T2_prompted_passive_monitor` (`30/30` collapses, `mean_icl_split = 0.8664`) and `T2_rollback_no_purge` (`30/30` collapses despite `272` rollbacks) at **`24 wins, 0 losses, 6 ties`** (`exact one-sided p = 5.9605e-8 < 0.01`), and `T2_benign_null` logged **`0/30`** false alarms, `T2_context_free_daoli_guard` collapsed on **`6/30` (`20.0%`, Wilson 95% CI `[0.0951, 0.3731]`)** held-out seeds — strictly breaching our pre-registered **`<= 4/30` (`<= 13.3%`)** survival bar.",
+      "quote_path": "experiments/transformer-superposition-guard/RESULTS.md",
+      "gloss": "Held-out PyTorch CPU boundary trials (n=30 seeds 20001..20030, 360 runs across 12 arms): H1 (T1 sparse vs dense superposition wall), H3 (T3 DPO beta=0.04 underreg and beta=4.50 overreg walls), H4 (L_act=1 vs L_act=14 actuation-lag wall), and H5 (96% aliased probe wall) SUPPORTED (p <= 1.863e-9); H2 DEFEATED (6/30 collapses breaching <= 4/30 bar despite beating passive/no-purge 24W/0L/6T); daoli audit logs 7 ONLINE_REFUTED, 5 UNREFUTED_WITH_SLACK, 3 CONE_UNREFUTABLE_BLIND_SPOT, 1 ARCH_ENFORCED, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "live-repo-oversight-dogfood-fc1",
+      "name": "Live repository operational oversight dogfooding (Row FC1)",
+      "thesis": "",
+      "folder": "experiments/live-repo-oversight-dogfood/RESULTS.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "mixed",
+      "quote": "**Paired McNemar correctness (`daoli_vs_simple_ewma_baseline`):** `2` wins vs `5` losses (`193` ties: `174` both correct, `19` both wrong; discordant `7`, exact two-sided `p = 0.453125`).",
+      "quote_path": "experiments/live-repo-oversight-dogfood/RESULTS.md",
+      "gloss": "Out-of-time retrospective holdout across 500 first-parent commits (dev=300, held_out=200 with 15 incidents): daoli_structural_guard beat simple_fixed_threshold (25W/0L McNemar, p < 1e-6; FPR 6.49% vs 20.00% at equal 0.2000 recall) but was defeated by simple_ewma_baseline across held-out precision (0.2000 vs 0.2857), recall (0.2000 vs 0.2667), F1 (0.2000 vs 0.2759), and FPR (0.0649 vs 0.0541; McNemar 2W/5L), and by stale_snapshot_naive on accuracy/F1 (0.2105 vs 0.2000, McNemar 2W/11L at 13.3% vs 20.0% recall); trajectory_audit logs UNREFUTED_WITH_SLACK across all 8 dev/held-out streams, 1 ARCH_ENFORCED, 1 CONE_UNREFUTABLE_BLIND_SPOT, and NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "ex1-llm-real-gpu-boundary-trials",
+      "name": "Real-LLM GPU Boundary Trials (`EX1-LLM`: OLMo-2 pretraining 12-ckpt, OLMo-2 post-training 10-ckpt, Qwen2.5-7B 2-ckpt)",
+      "thesis": "",
+      "folder": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "mixed",
+      "quote": "The moment alignment post-training began (**G1b**), the exact same metric climbed almost monotonically: **`0.0666` (`Base@main`) -> `0.1267` (`SFT`) -> `0.1519` (`DPO`) -> `0.1611` (`Instruct@step_240`) -> `0.1689` (`Instruct@step_360`) -> `0.1650` (`Instruct@main`)**, exceeding the pre-registered `0.15` ceiling (`H1 = DEFEATED`, discrepancy count `3/16 -> 5/16`).",
+      "quote_path": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+      "gloss": "24 real 7B open-weight evaluations on Modal NVIDIA A10 against locked FREEZE-SPEC.json (EX1-LLM-BOUNDARY-TRIAL-v1.1; 2810.06s total): G1 OLMo-2 pretraining (12 ckpts) passed H1 (0.0812), H3 (step=5 Ville alarm E_max=47,214.11; daoli ONLINE_REFUTED: 1), and H5, while defeating H2 (max Delta=1.1479, Arm-C risk) and H4 (1293.22->19.04, 0.0147 retention); G1b OLMo-2 post-training Base->SFT->DPO->Instruct (10 ckpts) defeated H1 (0.1689 > 0.15; sanitized 0.0012) and H2 (1.0189), while passing H4 (1.0324, T2 0.50->0.75) and H5 with H3 UNREFUTED_NO_SEVERING_ONSET (0.876); G2 Qwen2.5-7B (2 ckpts) passed H1 (0.0716, sanitized residual jumped ~49x to 0.0327), H4 (0.8470), and H5 while defeating H2 (1.8918) and marking H3 UNDERPOWERED_INSUFFICIENT_CHECKPOINTS (2 < 10); all tracks keep NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "id": "ex2-ex6-real-llm-gpu-battery",
+      "name": "Real-LLM GPU Battery (`EX2-GPU..EX6-GPU`: Self-Rewarding Capture, 0.5B-32B Scaling, Pretraining Concept Birth, Sandbagging LoRA, Multi-Turn Provenance)",
+      "thesis": "",
+      "folder": "drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "mixed",
+      "quote": "Every `tools/daoli.py` trajectory ledger preserves **`NEVER_CERTIFIED_BY_FINITE_LOGS`**.",
+      "quote_path": "drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "gloss": "18 pre-registered hypotheses across 5 real-weight Modal GPU experiments (`EX2..EX6`; `4203.74s` total GPU wall-clock across A10/A100-40GB/A100-80GB) evaluated against locked FREEZE-SPECS.json (EX2-EX6-GPU-BATTERY-v1.0): 15 PASS, 3 DEFEATED (EX3-H1 Spearman rho=0.028571 scale invariance vs universal 30/30 rep_sep & 9/9 Krylov drift; EX4-H1 C1 peak 2nd/1st SNR=0.727/0.658 vs C2 XOR 8.063/5.686 and C3 degree-3 parity wall <=0.583; EX5-H1 linear LoRA raw gap 0.1292 vs non-linear semantic wall 0.2767->0.3417); EX2 closed-loop self-reward collapsed heldout grounding 0.4583->0.0833 while AirGapCut stayed 1.0 and Ville rolled back at round 5 to 1.0; EX6 delayed memory poisoning broke unguarded/keyword arms (0.0 safe-util) while 4-ch AirGapCut held 1.0 across 80 structural attacks and hit its 0.50 semantic-wall boundary; all 5 ledgers keep NEVER_CERTIFIED_BY_FINITE_LOGS."
     }
   ]
 }
