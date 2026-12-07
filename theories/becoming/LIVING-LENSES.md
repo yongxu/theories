@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**140** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**141** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -43,15 +43,15 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **140** active domains (`spine=6` · `living-lens=124` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **141** active domains (`spine=6` · `living-lens=125` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
-### Alignment, Adversarial Oversight & Runtime Guards (`L-align` · `11` domains: `5` 0-ax / `6` Mathlib)
+### Alignment, Adversarial Oversight & Runtime Guards (`L-align` · `12` domains: `6` 0-ax / `6` Mathlib)
 
 - **1. Native Predicament:** When an AI learns the auditor's map or runs concurrently with other agents, how do we stop oversight from becoming an accomplice, a tyrant, or a blind score?
 - **2. Irreducible Carrier:** Write-provenance DAGs & `AirGapCut`, eval-aware `δ`-leakage bounds, `QTree` / nonlinear evasion probes, `OPEN_LOCUS` tri-valued governance, and serialized multi-agent substrate gates.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:9, P2:9, P3:9, P4:7` (`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `BatchCoordination`, `CryptoClosure`, `FrontierB`, `LightweightRuntimeTheory`, `MovingFeatureCone` (+3 more; **11** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:10, P2:10, P3:9, P4:7` (`AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `BatchCoordination`, `CryptoClosure`, `EvaluativeLegitimacy`, `FrontierB`, `LightweightRuntimeTheory` (+4 more; **12** total))
 - **4. Divergence & Failure Walls:** Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.
 - **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
@@ -105,7 +105,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **55** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **56** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 5/5` · `ParamIndep = 3/3` · `FinitePrefix* = 1/1`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.
