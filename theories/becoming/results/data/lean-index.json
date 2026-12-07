@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3225,
-    "distinct_byte_contents": 2848,
+    "lean_paths": 3230,
+    "distinct_byte_contents": 2853,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2031
+      "working-source": 2036
     },
-    "working_named_theorem_lemma_occurrences": 57359,
-    "working_explicit_named_declaration_occurrences": 89610,
+    "working_named_theorem_lemma_occurrences": 57400,
+    "working_explicit_named_declaration_occurrences": 89681,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 741,
+      "becoming-periphery": 745,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 193,
+      "core": 194,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -8465,6 +8465,63 @@
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
+      "sha256": "3f6995e4d70fa31ea7c83fd1b368d7af4922747075064f852742686a97f3fd03",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGrainedQNEC.lean",
+      "sha256": "b64c67906fc947139c7d4d04ac51555d36ef79a8cbcb3fe9d025f3124de527fb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/TwoSidedWindowAndMotherFold.lean",
+      "sha256": "cedc61101b8f0056913ded0ccbf033e378313106a7b9ceef490dde166415b6ab",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean",
+      "sha256": "9ce08089e76224cd4aa8702fc028531fcd5c6096521058a89bc2c55d6d2b5843",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/HeadlineContracts.lean",
+      "sha256": "2c4dbef05d1b25247ff2053dbedc884f33136f4a8e36b0f6206a0d8b92afec95",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -18818,6 +18875,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
       ],
@@ -18928,6 +18987,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
       ],
@@ -19092,7 +19153,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -23017,6 +23081,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
       ],
@@ -25228,6 +25294,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
@@ -29454,6 +29522,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.zh.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
       ],
@@ -180379,6 +180449,23 @@
       },
       "print_axioms_commands": 0
     },
+    "2c4dbef05d1b25247ff2053dbedc884f33136f4a8e36b0f6206a0d8b92afec95": {
+      "byte_size": 12882,
+      "line_count": 255,
+      "imports": [
+        "ApproxHSMIAndEffectiveQNEC"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2c56072f566f77c676a827699fae924288c3a4e7ee27429c685cbada878fb4ad": {
       "byte_size": 542,
       "line_count": 19,
@@ -237021,6 +237108,160 @@
         "def": 12,
         "structure": 2,
         "theorem": 39
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3f6995e4d70fa31ea7c83fd1b368d7af4922747075064f852742686a97f3fd03": {
+      "byte_size": 15789,
+      "line_count": 339,
+      "imports": [
+        "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI",
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC",
+        "ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ApproxHSMIEffectiveQNECConfig",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig",
+          "line": 75
+        },
+        {
+          "kind": "structure",
+          "name": "ApproxHSMIEffectiveQNECLaw",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "approxHSMIEffectiveQNECLaw_holds",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_holds",
+          "line": 132
+        },
+        {
+          "kind": "def",
+          "name": "approxHSMIEffectiveQNECConfigWitness",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "approxHSMIEffectiveQNECLaw_inhabited",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_inhabited",
+          "line": 185
+        },
+        {
+          "kind": "structure",
+          "name": "FourDContinuumQFTSpec",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTSpec",
+          "line": 195
+        },
+        {
+          "kind": "def",
+          "name": "unproved4DContinuumQFT",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.unproved4DContinuumQFT",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "EffectiveWindowWith4DQFT",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.EffectiveWindowWith4DQFT",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "FourDContinuumQFTCertified",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTCertified",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "effective_window_cannot_entail_4d_continuum_qft",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.effective_window_cannot_entail_4d_continuum_qft",
+          "line": 215
+        },
+        {
+          "kind": "structure",
+          "name": "StrongNonPerturbativeQGSpec",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGSpec",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "unprovedStrongNonPerturbativeQG",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.unprovedStrongNonPerturbativeQG",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "EffectiveWindowWithStrongQG",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.EffectiveWindowWithStrongQG",
+          "line": 239
+        },
+        {
+          "kind": "def",
+          "name": "StrongNonPerturbativeQGCertified",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGCertified",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "WindowDefectLogAgree",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.WindowDefectLogAgree",
+          "line": 269
+        },
+        {
+          "kind": "def",
+          "name": "EternalEffectiveWindowLog",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.EternalEffectiveWindowLog",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_window_defect_logs_never_certify_eternal_effective_law",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "approxHSMIBoundaryWitness",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approxHSMIBoundaryWitness",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_evaluative_non_entails",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approx_hsmi_evaluative_non_entails",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_cannot_entail_target",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approx_hsmi_cannot_entail_target",
+          "line": 325
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "structure": 4,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -547660,6 +547901,221 @@
       },
       "print_axioms_commands": 0
     },
+    "9ce08089e76224cd4aa8702fc028531fcd5c6096521058a89bc2c55d6d2b5843": {
+      "byte_size": 39563,
+      "line_count": 810,
+      "imports": [
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ApproxHSMI",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.ApproxHSMI",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "irDefect",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.irDefect",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "irDefect_nonneg",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.irDefect_nonneg",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "irDefect_tendsto_zero",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.irDefect_tendsto_zero",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "ApproxHSMI.toExact",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.ApproxHSMI.toExact",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "exactHSMIToApprox",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.exactHSMIToApprox",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "approxHSMI_zero_defect_eq_exact",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approxHSMI_zero_defect_eq_exact",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "shearPhaseFun",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseFun",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseFun_norm",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseFun_norm",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "shearPhaseOp",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_apply",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_apply",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_zero",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_zero",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_add",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_add",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "star_shearPhaseOp",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.star_shearPhaseOp",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_unitary",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_unitary",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_comm_pointProj",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_comm_pointProj",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_mem_affineAlgAt",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_mem_affineAlgAt",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_opNorm_le",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_opNorm_le",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "permOp_opNorm_le",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.permOp_opNorm_le",
+          "line": 280
+        },
+        {
+          "kind": "theorem",
+          "name": "shearPhaseOp_sub_one_opNorm_le",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearPhaseOp_sub_one_opNorm_le",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "shearedBoostOp",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedBoostOp",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "shearedBoostOp_zero",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedBoostOp_zero",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "shearedBoostOp_add",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedBoostOp_add",
+          "line": 324
+        },
+        {
+          "kind": "theorem",
+          "name": "shearedBoostOp_unitary",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedBoostOp_unitary",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "clm_conjugate_defect_le",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.clm_conjugate_defect_le",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "shearedL2ApproxHSMI",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedL2ApproxHSMI",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "shearedL2ApproxHSMI_breaks_exact_hsmi",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shearedL2ApproxHSMI_breaks_exact_hsmi",
+          "line": 485
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_implies_approx_qnec",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.approx_hsmi_implies_approx_qnec",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "weakly_curved_clpw_approx_qfc",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.weakly_curved_clpw_approx_qfc",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "shear_focusing_margin_vs_hsmi_defect",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.shear_focusing_margin_vs_hsmi_defect",
+          "line": 744
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_curvature_breaks_approx_qfc_window",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.strong_curvature_breaks_approx_qfc_window",
+          "line": 765
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9cf5c48a7810ed9b4677559430ddb5fdc85236c76107d7f4e6fda5d975ba5ef8": {
       "byte_size": 51210,
       "line_count": 1214,
@@ -630585,6 +631041,77 @@
       },
       "print_axioms_commands": 0
     },
+    "b64c67906fc947139c7d4d04ac51555d36ef79a8cbcb3fe9d025f3124de527fb": {
+      "byte_size": 21606,
+      "line_count": 423,
+      "imports": [
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "LorentzianContinuumEmergence.KRPhaseSuppression",
+        "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "planck_length_from_finite_entropy_capacity",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.planck_length_from_finite_entropy_capacity",
+          "line": 58
+        },
+        {
+          "kind": "def",
+          "name": "discreteSecondDiff",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.discreteSecondDiff",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "uvDefect",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.uvDefect",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "discreteSecondDiff_ge_of_deriv4_bound",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.discreteSecondDiff_ge_of_deriv4_bound",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_capacity_coarse_qnec_uv_bound",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.finite_capacity_coarse_qnec_uv_bound",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_planck_uv_window_breaks_effective_qnec",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.sub_planck_uv_window_breaks_effective_qnec",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "subcritical_kr_phase_destroys_coarse_window",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.subcritical_kr_phase_destroys_coarse_window",
+          "line": 405
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b6518a29b8c5dcf81629b3bb21f0970b5d89d7e6ef824e7534cbd21f23dff801": {
       "byte_size": 18332,
       "line_count": 440,
@@ -712087,6 +712614,108 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "cedc61101b8f0056913ded0ccbf033e378313106a7b9ceef490dde166415b6ab": {
+      "byte_size": 17644,
+      "line_count": 372,
+      "imports": [
+        "ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI",
+        "ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "totalWindowDefect",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.totalWindowDefect",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "optimalWindowScale",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.optimalWindowScale",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "minWindowDefect",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.minWindowDefect",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "optimalWindowScale_pos",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.optimalWindowScale_pos",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "optimalWindowScale_pow_four",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.optimalWindowScale_pow_four",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "two_sided_effective_window_optimal_scale",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.two_sided_effective_window_optimal_scale",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "two_sided_window_nonempty_iff",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.two_sided_window_nonempty_iff",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "breakdown_at_both_uv_and_ir_walls",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.breakdown_at_both_uv_and_ir_walls",
+          "line": 238
+        },
+        {
+          "kind": "structure",
+          "name": "EffectiveWindowState",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.EffectiveWindowState",
+          "line": 285
+        },
+        {
+          "kind": "def",
+          "name": "canonicalEffectiveWindowState",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.canonicalEffectiveWindowState",
+          "line": 304
+        },
+        {
+          "kind": "def",
+          "name": "effectiveWindowMotherSystem",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.effectiveWindowMotherSystem",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveWindowMotherSystem_holds",
+          "qualified_name_hint": "ApproxHSMIAndEffectiveQNEC.effectiveWindowMotherSystem_holds",
+          "line": 354
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 1,
+        "theorem": 6
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
