@@ -6,27 +6,27 @@
   "lean_receipts": {
     "becoming": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256": "7f974a7ec9db4bd679842aa7e33af0adca16aa55a30adc0946dfefc33a7c0b98"
+      "sha256": "dc8501805d2c161928fc234bb2165636c630553062ab1de73ab89ff8b82d3ed3"
     },
     "observational_fidelity": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
-      "sha256": "488ce12a963971d27ac4f74a35b57a770e8cfdfbc43f70d299b89f36ab935d6f"
+      "sha256": "056dd607bf8be7ce9df068dc83053a5b588d989c3fd96959892ac1ef508d757e"
     },
     "survival_distinguishability": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
-      "sha256": "d85e9a2b3dceb79416cbc386de1214c147cc937702d5413b86213aa7778b1ce5"
+      "sha256": "9c00e11af0e185daad3bf9131a2ea9edcc18d5254139ba19b8f2d101b0b175fa"
     },
     "operational_space": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
-      "sha256": "0651945b9efd9cfc754e084edd1fc41438f01af11ecb4f65744f07479dc81bb5"
+      "sha256": "fb6f9ccc580464382c95d62aa6c549ca4959b721ea82cca14375adfcaccbb879"
     },
     "constructive_synthesis": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
-      "sha256": "0c2fc847b772eae6b4731aec12ea3bf4eee37cdcd0714a31562d14ddf2aed4c6"
+      "sha256": "8cefef48518010c214dff9fbe108b0f909f9561b6597bfbe1b5771d702a98969"
     },
     "symbolic_flow": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/symbolic-flow-verification.json",
-      "sha256": "e10c7a9129c82807222545e1a6d810686ddab48d433a45d88ecd5f097df61a15"
+      "sha256": "fb83bba1906db89b260dbe52a86353c656481ea2f141b79bde80e9f24a8313ad"
     },
     "cognitive_attractors": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
@@ -34,7 +34,7 @@
     },
     "cognitive_grammar_alignment": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "sha256": "29f77e9d94763905d7ae6b71458eb92767517b39e1e8c4fa5f9ac5dad71eaeb0"
+      "sha256": "d13f9f72e121308319e54c0cac6cfbde3c38a68c9a7e9897b264a121a2dccdff"
     }
   },
   "empirical_receipts": {

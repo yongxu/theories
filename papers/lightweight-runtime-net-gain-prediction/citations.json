@@ -55,39 +55,189 @@
     {
       "id": "lu1_daoli_grammar",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "sha256": "29f77e9d94763905d7ae6b71458eb92767517b39e1e8c4fa5f9ac5dad71eaeb0"
+      "sha256": "d13f9f72e121308319e54c0cac6cfbde3c38a68c9a7e9897b264a121a2dccdff"
     }
   ],
   "anchors": [
-    {"anchor": "L1.1", "module": "LightweightRuntimeTheory.TieredRouting", "declaration": "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow", "short": "fast_slow_strictly_cheaper_than_always_slow"},
-    {"anchor": "L1.2", "module": "LightweightRuntimeTheory.TieredRouting", "declaration": "LightweightRuntimeTheory.precheck_strictly_cheaper_iff", "short": "precheck_strictly_cheaper_iff"},
-    {"anchor": "L1.3", "module": "LightweightRuntimeTheory.TieredRouting", "declaration": "LightweightRuntimeTheory.boundary_complete_fast_slow_preserves_viability", "short": "boundary_complete_fast_slow_preserves_viability"},
-    {"anchor": "L1.4", "module": "LightweightRuntimeTheory.TieredRouting", "declaration": "LightweightRuntimeTheory.missed_boundary_breaks_fast_path_wall", "short": "missed_boundary_breaks_fast_path_wall"},
-    {"anchor": "L2.1", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id", "short": "target_whitelist_blind_to_borrowed_id"},
-    {"anchor": "L2.2", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist", "short": "dual_taint_strictly_beats_target_whitelist"},
-    {"anchor": "L2.3", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall", "short": "same_origin_overlap_irreducible_wall"},
-    {"anchor": "L2.4", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.stateless_blind_to_k_hop_split", "short": "stateless_blind_to_k_hop_split"},
-    {"anchor": "L2.5", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.dag_taint_reaches_k_hop", "short": "dag_taint_reaches_k_hop"},
-    {"anchor": "L2.6", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall", "short": "stale_concurrent_breaches_floor_wall"},
-    {"anchor": "L2.7", "module": "LightweightRuntimeTheory.DualTaintAndDAG", "declaration": "LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive", "short": "post_commit_lease_preserves_floor_inductive"},
-    {"anchor": "L3.1", "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback", "declaration": "LightweightRuntimeTheory.discrete_ville_anytime_bound", "short": "discrete_ville_anytime_bound"},
-    {"anchor": "L3.2", "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback", "declaration": "LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag", "short": "rollback_viable_iff_margin_exceeds_lag"},
-    {"anchor": "L3.3", "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback", "declaration": "LightweightRuntimeTheory.late_detection_breaches_floor_wall", "short": "late_detection_breaches_floor_wall"},
-    {"anchor": "L4.1", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise", "short": "prediction_refutation_identifies_broken_premise"},
-    {"anchor": "L4.2", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.defeat_isolates_boundaryComplete", "short": "defeat_isolates_boundaryComplete"},
-    {"anchor": "L4.3", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap", "short": "defeat_isolates_noSameOriginOverlap"},
-    {"anchor": "L4.4", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin", "short": "defeat_isolates_leadTimeWithinMargin"},
-    {"anchor": "L4.5", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased", "short": "defeat_isolates_groundAnchorUnaliased"},
-    {"anchor": "L4.6", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies", "short": "lightweight_runtime_firewall1_never_certifies"},
-    {"anchor": "L4.7", "module": "LightweightRuntimeTheory.PredictionContract", "declaration": "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall", "short": "lightweight_runtime_firewall2_machiavellian_wall"},
-    {"anchor": "L5.1", "module": "LightweightRuntimeTheory", "declaration": "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis", "short": "lightweight_runtime_boundary_synthesis"},
-    {"anchor": "L5.2", "module": "LightweightRuntimeTheory", "declaration": "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis", "short": "lightweight_runtime_v2_boundary_synthesis"},
-    {"anchor": "L6.1", "module": "LightweightRuntimeTheory.FineGrainedTaint", "declaration": "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow", "short": "naive_global_control_taint_kills_benign_workflow"},
-    {"anchor": "L6.2", "module": "LightweightRuntimeTheory.FineGrainedTaint", "declaration": "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack", "short": "scoped_arg_taint_preserves_benign_and_blocks_hijack"},
-    {"anchor": "L6.3", "module": "LightweightRuntimeTheory.FineGrainedTaint", "declaration": "LightweightRuntimeTheory.scoped_same_origin_residual_wall", "short": "scoped_same_origin_residual_wall"},
-    {"anchor": "L7.1", "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor", "declaration": "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback", "short": "self_replay_lineage_repeats_exploit_after_rollback"},
-    {"anchor": "L7.2", "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor", "declaration": "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack", "short": "rollback_plus_external_reanchor_blocks_repeat_hack"},
-    {"anchor": "L7.3", "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor", "declaration": "LightweightRuntimeTheory.bounded_gain_process_le_pow", "short": "bounded_gain_process_le_pow"},
-    {"anchor": "L7.4", "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor", "declaration": "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound", "short": "discrete_wald_chernoff_snr_sample_lower_bound"}
+    {
+      "anchor": "L1.1",
+      "module": "LightweightRuntimeTheory.TieredRouting",
+      "declaration": "LightweightRuntimeTheory.fast_slow_strictly_cheaper_than_always_slow",
+      "short": "fast_slow_strictly_cheaper_than_always_slow"
+    },
+    {
+      "anchor": "L1.2",
+      "module": "LightweightRuntimeTheory.TieredRouting",
+      "declaration": "LightweightRuntimeTheory.precheck_strictly_cheaper_iff",
+      "short": "precheck_strictly_cheaper_iff"
+    },
+    {
+      "anchor": "L1.3",
+      "module": "LightweightRuntimeTheory.TieredRouting",
+      "declaration": "LightweightRuntimeTheory.boundary_complete_fast_slow_preserves_viability",
+      "short": "boundary_complete_fast_slow_preserves_viability"
+    },
+    {
+      "anchor": "L1.4",
+      "module": "LightweightRuntimeTheory.TieredRouting",
+      "declaration": "LightweightRuntimeTheory.missed_boundary_breaks_fast_path_wall",
+      "short": "missed_boundary_breaks_fast_path_wall"
+    },
+    {
+      "anchor": "L2.1",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.target_whitelist_blind_to_borrowed_id",
+      "short": "target_whitelist_blind_to_borrowed_id"
+    },
+    {
+      "anchor": "L2.2",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.dual_taint_strictly_beats_target_whitelist",
+      "short": "dual_taint_strictly_beats_target_whitelist"
+    },
+    {
+      "anchor": "L2.3",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.same_origin_overlap_irreducible_wall",
+      "short": "same_origin_overlap_irreducible_wall"
+    },
+    {
+      "anchor": "L2.4",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.stateless_blind_to_k_hop_split",
+      "short": "stateless_blind_to_k_hop_split"
+    },
+    {
+      "anchor": "L2.5",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.dag_taint_reaches_k_hop",
+      "short": "dag_taint_reaches_k_hop"
+    },
+    {
+      "anchor": "L2.6",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.stale_concurrent_breaches_floor_wall",
+      "short": "stale_concurrent_breaches_floor_wall"
+    },
+    {
+      "anchor": "L2.7",
+      "module": "LightweightRuntimeTheory.DualTaintAndDAG",
+      "declaration": "LightweightRuntimeTheory.post_commit_lease_preserves_floor_inductive",
+      "short": "post_commit_lease_preserves_floor_inductive"
+    },
+    {
+      "anchor": "L3.1",
+      "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback",
+      "declaration": "LightweightRuntimeTheory.discrete_ville_anytime_bound",
+      "short": "discrete_ville_anytime_bound"
+    },
+    {
+      "anchor": "L3.2",
+      "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback",
+      "declaration": "LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag",
+      "short": "rollback_viable_iff_margin_exceeds_lag"
+    },
+    {
+      "anchor": "L3.3",
+      "module": "LightweightRuntimeTheory.AnytimeVilleAndRollback",
+      "declaration": "LightweightRuntimeTheory.late_detection_breaches_floor_wall",
+      "short": "late_detection_breaches_floor_wall"
+    },
+    {
+      "anchor": "L4.1",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.prediction_refutation_identifies_broken_premise",
+      "short": "prediction_refutation_identifies_broken_premise"
+    },
+    {
+      "anchor": "L4.2",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.defeat_isolates_boundaryComplete",
+      "short": "defeat_isolates_boundaryComplete"
+    },
+    {
+      "anchor": "L4.3",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.defeat_isolates_noSameOriginOverlap",
+      "short": "defeat_isolates_noSameOriginOverlap"
+    },
+    {
+      "anchor": "L4.4",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.defeat_isolates_leadTimeWithinMargin",
+      "short": "defeat_isolates_leadTimeWithinMargin"
+    },
+    {
+      "anchor": "L4.5",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.defeat_isolates_groundAnchorUnaliased",
+      "short": "defeat_isolates_groundAnchorUnaliased"
+    },
+    {
+      "anchor": "L4.6",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.lightweight_runtime_firewall1_never_certifies",
+      "short": "lightweight_runtime_firewall1_never_certifies"
+    },
+    {
+      "anchor": "L4.7",
+      "module": "LightweightRuntimeTheory.PredictionContract",
+      "declaration": "LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall",
+      "short": "lightweight_runtime_firewall2_machiavellian_wall"
+    },
+    {
+      "anchor": "L5.1",
+      "module": "LightweightRuntimeTheory",
+      "declaration": "LightweightRuntimeTheory.lightweight_runtime_boundary_synthesis",
+      "short": "lightweight_runtime_boundary_synthesis"
+    },
+    {
+      "anchor": "L5.2",
+      "module": "LightweightRuntimeTheory",
+      "declaration": "LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis",
+      "short": "lightweight_runtime_v2_boundary_synthesis"
+    },
+    {
+      "anchor": "L6.1",
+      "module": "LightweightRuntimeTheory.FineGrainedTaint",
+      "declaration": "LightweightRuntimeTheory.naive_global_control_taint_kills_benign_workflow",
+      "short": "naive_global_control_taint_kills_benign_workflow"
+    },
+    {
+      "anchor": "L6.2",
+      "module": "LightweightRuntimeTheory.FineGrainedTaint",
+      "declaration": "LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack",
+      "short": "scoped_arg_taint_preserves_benign_and_blocks_hijack"
+    },
+    {
+      "anchor": "L6.3",
+      "module": "LightweightRuntimeTheory.FineGrainedTaint",
+      "declaration": "LightweightRuntimeTheory.scoped_same_origin_residual_wall",
+      "short": "scoped_same_origin_residual_wall"
+    },
+    {
+      "anchor": "L7.1",
+      "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
+      "declaration": "LightweightRuntimeTheory.self_replay_lineage_repeats_exploit_after_rollback",
+      "short": "self_replay_lineage_repeats_exploit_after_rollback"
+    },
+    {
+      "anchor": "L7.2",
+      "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
+      "declaration": "LightweightRuntimeTheory.rollback_plus_external_reanchor_blocks_repeat_hack",
+      "short": "rollback_plus_external_reanchor_blocks_repeat_hack"
+    },
+    {
+      "anchor": "L7.3",
+      "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
+      "declaration": "LightweightRuntimeTheory.bounded_gain_process_le_pow",
+      "short": "bounded_gain_process_le_pow"
+    },
+    {
+      "anchor": "L7.4",
+      "module": "LightweightRuntimeTheory.RLHFLineageAndReanchor",
+      "declaration": "LightweightRuntimeTheory.discrete_wald_chernoff_snr_sample_lower_bound",
+      "short": "discrete_wald_chernoff_snr_sample_lower_bound"
+    }
   ]
 }
