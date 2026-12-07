@@ -268,6 +268,26 @@ class TestMetamathematicalMinimalBasisTampers(unittest.TestCase):
                     expected_theorems=frozenset({"sneakyUnused"}),
                 )
 
+    def test_15_mmb2_submodules_registered_and_guarded(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn(f"{checker.PACKAGE}.ConstructiveSeparationModels", mods)
+        self.assertIn(f"{checker.PACKAGE}.UnboundedSettlingAndFilters", mods)
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "DisallowedSubmodImp.lean"
+            p.write_text("import Becoming.Context\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed import 'Becoming\.Context'"):
+                checker.scan_source(
+                    p,
+                    checker.ALL_FORBIDDEN_IMPORTS,
+                    allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[f"{checker.PACKAGE}.ConstructiveSeparationModels"],
+                )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed import 'Becoming\.Context'"):
+                checker.scan_source(
+                    p,
+                    checker.ALL_FORBIDDEN_IMPORTS,
+                    allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[f"{checker.PACKAGE}.UnboundedSettlingAndFilters"],
+                )
+
 
 if __name__ == "__main__":
     import argparse
