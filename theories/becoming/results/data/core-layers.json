@@ -17,14 +17,14 @@
   "extended_domains_summary": {
     "layer_counts": {
       "L0-universal": 1,
-      "L1-L3-constructive": 86,
+      "L1-L3-constructive": 83,
       "L2-continuous": 16,
       "L3-operator": 4,
       "bridges-domain": 41
     },
     "mathlib": 106,
-    "non_mathlib": 42,
-    "total": 148
+    "non_mathlib": 39,
+    "total": 145
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
@@ -3606,11 +3606,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 232,
+      "periphery_importers": 230,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 259
+      "total_importers": 257
     },
     {
       "core_importers": 7,
@@ -8253,11 +8253,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 232,
+      "periphery_importers": 230,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 259
+      "total_importers": 257
     },
     {
       "core_importers": 4,
