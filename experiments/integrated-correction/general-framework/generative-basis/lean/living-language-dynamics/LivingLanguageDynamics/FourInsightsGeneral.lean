@@ -1,12 +1,14 @@
 import Init
 import Becoming.Kernel.Modal
+import LivingLanguageDynamics.OpenAnalogyRu
 
 /-!
 # Universal Proofs of the Four Emergent Insights (`OpenOperatorsFullPicture.FourInsightsGeneral`)
 
-AI-written (Row `LD3`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.Modal`
-formalization lifting the four structural insights discovered by coupling `LD1` (`如`) and `LD2`
-(`Route A × Route B`) to arbitrary parameter-general theorems across finite and abstract carriers:
+AI-written (Row `LD3`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.Modal` formalization lifting the four structural insights discovered by
+coupling `LD1` (`如`) and `LD2` (`Route A × Route B`) to arbitrary parameter-general theorems
+across finite and abstract carriers:
 
 1. **Insight 1 (`兆 ↔ 疑` Universal Duality & Anti-Flattening):**
    - `precursor_implies_coarse_doubt`: any `CoarsePrecursorSplit obs Precursor sCalm sWarn` induces
@@ -37,35 +39,15 @@ formalization lifting the four structural insights discovered by coupling `LD1` 
 namespace OpenOperatorsFullPicture.FourInsightsGeneral
 
 open Becoming.Kernel.Modal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 
 /-! ## Shared `0`-Axiom `Init`-Only Arithmetic & Iteration Helpers -/
-
-/-- Structural strict-less-than Boolean predicate (`0`-axiom `Init`-only helper). -/
-def ltBool : Nat → Nat → Bool
-  | _, 0 => false
-  | 0, _ + 1 => true
-  | a + 1, b + 1 => ltBool a b
-
-theorem ltBool_of_lt : ∀ a b : Nat, a < b → ltBool a b = true
-  | _, 0, h => absurd h (Nat.not_lt_zero _)
-  | 0, _ + 1, _ => rfl
-  | a + 1, b + 1, h => ltBool_of_lt a b (Nat.lt_of_succ_lt_succ h)
 
 theorem ltBool_to_lt : ∀ a b : Nat, ltBool a b = true → a < b
   | 0, 0, h => Bool.noConfusion h
   | _ + 1, 0, h => Bool.noConfusion h
   | 0, _ + 1, _ => Nat.zero_lt_succ _
   | a + 1, b + 1, h => Nat.succ_lt_succ (ltBool_to_lt a b h)
-
-theorem ltBool_self : ∀ n : Nat, ltBool n n = false
-  | 0 => rfl
-  | n + 1 => ltBool_self n
-
-theorem ltBool_false_of_le : ∀ b a : Nat, b ≤ a → ltBool a b = false
-  | 0, 0, _ => rfl
-  | 0, _ + 1, _ => rfl
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | b + 1, a + 1, h => ltBool_false_of_le b a (Nat.le_of_succ_le_succ h)
 
 theorem nat_lt_of_add_lt_add_left : ∀ w a b : Nat, w + a < w + b → a < b
   | 0, a, b, h => by

@@ -154,8 +154,8 @@
             "axiom_badge": "0 axioms (Init)",
             "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
             "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-            "line_start": 388,
-            "line_end": 397,
+            "line_start": 389,
+            "line_end": 398,
             "signature": "theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R \u2192 Prop} {fA : A \u2192 R \u2192 A} {fB : A \u00d7 Nat \u2192 R \u2192 Nat} {hA : A \u2192 R \u2192 R} {reads : Nat \u2192 Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : \u2200 {g g'}, M.le g g' \u2192 favours g \u2192 favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t \u2264 (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 \u2227 Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) \u2227 P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 \u2227 M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2"
           },
           "Becoming.MasterSpine.whole_becoming_master_theorem": {
@@ -230,8 +230,8 @@
             "axiom_badge": "0 axioms (Init)",
             "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
             "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-            "line_start": 1704,
-            "line_end": 1742,
+            "line_start": 1745,
+            "line_end": 1783,
             "signature": "theorem unrecoverable_cadence_impossibility {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {N Y H\u2081 H\u2082 y\u2082 : Nat} {x_o y_o : O} (nGe2 : 2 \u2264 N) (two : x_o \u2260 y_o) (nothing : RegimeMargin.FromNothing giving) (most : RegimeMargin.AtMost giving Y) (yLtH1 : Y < H\u2081) (h1Le : H\u2081 \u2264 H\u2082 + y\u2082) (short2 : RegimeMargin.Short giving H\u2082 y\u2082) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) {g_bad : R} {w\u2080 : List U} {x\u2080 : Nat} (lower : LowerDrawWhileMet H\u2081 need kids giving use g_bad w\u2080 x\u2080 (2 * N - 1)) (floorDraw : \u2200 w, w \u2260 [] \u2192 H\u2082 \u2264 LineOnAStock.taken use w) (underBudget : x\u2080 < (H\u2082 + y\u2082) + (H\u2081 - Y) * (2 * N - 1)) : (\u2200 L, L < 2 * N - 1 \u2192 \u00ac Pace.StretchFixes O N L \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 (\u2200 t, t < L \u2192 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t = Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t) \u2227 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2) \u2260 Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2)) \u2227 (\u2200 (L : Nat) (\u03c3 : Nat \u2192 Nat) (reads : Nat \u2192 Bool) (h : StockState A U \u2192 R \u2192 R) (a\u2080 : A), 2 * N - 1 \u2264 L \u2192 \u03c3 0 = 0 \u2192 \u03c3 1 = L \u2192 Becoming.Strict \u03c3 \u2192 ReadAtSpanEnd \u03c3 reads \u2192 let c : StockState A U \u00d7 R := ((a\u2080, (w\u2080, x\u2080)), g_bad) ((\u2200 t, t < L \u2192 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2) \u2192 (pacedCourse fA need kids giving use h reads c L).1.2.2 < H\u2082 + y\u2082) \u2227 \u2203 t, \u00ac LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2)"
           }
         }
@@ -377,8 +377,8 @@
             "axiom_badge": "0 axioms (Init)",
             "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
             "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-            "line_start": 388,
-            "line_end": 397,
+            "line_start": 389,
+            "line_end": 398,
             "signature": "theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R \u2192 Prop} {fA : A \u2192 R \u2192 A} {fB : A \u00d7 Nat \u2192 R \u2192 Nat} {hA : A \u2192 R \u2192 R} {reads : Nat \u2192 Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : \u2200 {g g'}, M.le g g' \u2192 favours g \u2192 favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t \u2264 (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 \u2227 Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) \u2227 P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 \u2227 M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2"
           },
           "Becoming.MasterSpine.whole_becoming_master_theorem": {
@@ -453,8 +453,8 @@
             "axiom_badge": "0 axioms (Init)",
             "source_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
             "receipt_rel": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-            "line_start": 1704,
-            "line_end": 1742,
+            "line_start": 1745,
+            "line_end": 1783,
             "signature": "theorem unrecoverable_cadence_impossibility {A U R O : Type} {fA : A \u2192 R \u2192 A} {need : U \u2192 Nat} {kids : R \u2192 U \u2192 List U} {giving : Nat \u2192 Nat} {use : U \u2192 Nat} {N Y H\u2081 H\u2082 y\u2082 : Nat} {x_o y_o : O} (nGe2 : 2 \u2264 N) (two : x_o \u2260 y_o) (nothing : RegimeMargin.FromNothing giving) (most : RegimeMargin.AtMost giving Y) (yLtH1 : Y < H\u2081) (h1Le : H\u2081 \u2264 H\u2082 + y\u2082) (short2 : RegimeMargin.Short giving H\u2082 y\u2082) (needsPos : \u2200 u, 0 < need u \u2227 need u \u2264 H\u2082 + y\u2082) {g_bad : R} {w\u2080 : List U} {x\u2080 : Nat} (lower : LowerDrawWhileMet H\u2081 need kids giving use g_bad w\u2080 x\u2080 (2 * N - 1)) (floorDraw : \u2200 w, w \u2260 [] \u2192 H\u2082 \u2264 LineOnAStock.taken use w) (underBudget : x\u2080 < (H\u2082 + y\u2082) + (H\u2081 - Y) * (2 * N - 1)) : (\u2200 L, L < 2 * N - 1 \u2192 \u00ac Pace.StretchFixes O N L \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 StatesBelow (Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0) N \u2227 (\u2200 t, t < L \u2192 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t = Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 t) \u2227 Pace.heldCourse Pace.lassoStep (0, (N - 2) + 1) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2) \u2260 Pace.heldCourse Pace.lassoStep (1, N - 2) (fun p => if p = (N - 2) + 1 then y_o else x_o) 0 (2 * N - 2)) \u2227 (\u2200 (L : Nat) (\u03c3 : Nat \u2192 Nat) (reads : Nat \u2192 Bool) (h : StockState A U \u2192 R \u2192 R) (a\u2080 : A), 2 * N - 1 \u2264 L \u2192 \u03c3 0 = 0 \u2192 \u03c3 1 = L \u2192 Becoming.Strict \u03c3 \u2192 ReadAtSpanEnd \u03c3 reads \u2192 let c : StockState A U \u00d7 R := ((a\u2080, (w\u2080, x\u2080)), g_bad) ((\u2200 t, t < L \u2192 LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2) \u2192 (pacedCourse fA need kids giving use h reads c L).1.2.2 < H\u2082 + y\u2082) \u2227 \u2203 t, \u00ac LineOnAStock.Goes need (pacedCourse fA need kids giving use h reads c t).1.2)"
           }
         }

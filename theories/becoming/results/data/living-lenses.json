@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 148,
+  "manifest_total_modules": 145,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 132,
+    "living-lens": 129,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 56,
+  "zero_fan_in_total": 53,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -387,14 +387,14 @@
       "id": "L-language-cognition",
       "en": "Mind, Neural Dynamics, Language & World Models",
       "zh": "心智、神经、语言与世界模型",
-      "module_count": 43,
-      "zero_axiom_count": 11,
+      "module_count": 40,
+      "zero_axiom_count": 8,
       "mathlib_count": 32,
       "verified_pillar_coverage": {
-        "P1": 38,
-        "P2": 31,
-        "P3": 15,
-        "P4": 21
+        "P1": 35,
+        "P2": 30,
+        "P3": 14,
+        "P4": 20
       },
       "modules": [
         "AffectiveAttractors",
@@ -404,7 +404,6 @@
         "CompressionSpillover",
         "ContinuousConceptEmergence",
         "CorpusCoevolution",
-        "DiscoveryAndPhaseOperators",
         "EndogenousDiscovery",
         "ExpectedFreeEnergyReals",
         "FiniteSampleNonlinearDiscovery",
@@ -420,8 +419,6 @@
         "MultiLevelCodes",
         "NeuralCognitiveDynamics",
         "NeuroBoundaryBridges",
-        "NeuroExecutiveAllostasis",
-        "OpenOperatorsFullPicture",
         "PlaneFixedPoint",
         "ProbabilisticLearning.Agnostic",
         "ProbabilisticLearning.Hedge",
@@ -3857,7 +3854,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P3",
@@ -3879,7 +3876,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3945,48 +3942,6 @@
       ]
     },
     {
-      "module": "NeuroExecutiveAllostasis",
-      "source": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": []
-    },
-    {
-      "module": "DiscoveryAndPhaseOperators",
-      "source": "discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1",
-        "P3",
-        "P4"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": []
-    },
-    {
       "module": "OpenCarrierIdentity",
       "source": "open-carrier-identity/OpenCarrierIdentity.lean",
       "package": "BecomingConstructive",
@@ -4007,24 +3962,6 @@
         "P2",
         "P3",
         "P4"
-      ],
-      "periphery_deps": []
-    },
-    {
-      "module": "OpenOperatorsFullPicture",
-      "source": "open-operators-full-picture/OpenOperatorsFullPicture.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1"
-      ],
-      "transitive_pillars": [
-        "P1"
       ],
       "periphery_deps": []
     },

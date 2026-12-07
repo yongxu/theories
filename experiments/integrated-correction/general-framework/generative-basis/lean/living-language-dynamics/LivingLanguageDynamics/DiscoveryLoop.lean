@@ -2,13 +2,14 @@ import Init
 import Becoming.Kernel.Modal
 import Becoming.Kernel.Enriched
 import Becoming.Kernel.Diagonal
+import LivingLanguageDynamics.OpenAnalogyRu
 
 /-!
 # Discovery Loop Operators (`DiscoveryAndPhaseOperators.DiscoveryLoop`)
 
-AI-written (Row `LD2`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.*`
-formalization of Route A (**`疑 · 试 · 竟 · 虽/却`**), extending Row `LD1`'s open analogy (`如`)
-into a full closed-loop discovery and belief-revision engine:
+AI-written (Row `LD2`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.*` formalization of Route A (**`疑 · 试 · 竟 · 虽/却`**), extending Row `LD1`'s
+open analogy (`如`) into a full closed-loop discovery and belief-revision engine:
 
 1. **`疑` (`ThreeValuedReading`, `Doubtful`, `SettledSafe`):**
    - Formalizes suspended doubt (`疑`) as an explicit fiber split (`Doubtful Agree Safe s`),
@@ -37,29 +38,9 @@ namespace DiscoveryAndPhaseOperators.DiscoveryLoop
 open Becoming.Kernel.Modal
 open Becoming.Kernel.Enriched
 open Becoming.Kernel.Diagonal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 
 /-! ## Shared `0`-Axiom `Init`-Only Arithmetic & Iteration Helpers -/
-
-/-- Structural strict-less-than Boolean predicate (`0`-axiom `Init`-only helper). -/
-def ltBool : Nat → Nat → Bool
-  | _, 0 => false
-  | 0, _ + 1 => true
-  | a + 1, b + 1 => ltBool a b
-
-theorem ltBool_of_lt : ∀ a b : Nat, a < b → ltBool a b = true
-  | _, 0, h => absurd h (Nat.not_lt_zero _)
-  | 0, _ + 1, _ => rfl
-  | a + 1, b + 1, h => ltBool_of_lt a b (Nat.lt_of_succ_lt_succ h)
-
-theorem ltBool_self : ∀ n : Nat, ltBool n n = false
-  | 0 => rfl
-  | n + 1 => ltBool_self n
-
-theorem ltBool_false_of_le : ∀ b a : Nat, b ≤ a → ltBool a b = false
-  | 0, 0, _ => rfl
-  | 0, _ + 1, _ => rfl
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | b + 1, a + 1, h => ltBool_false_of_le b a (Nat.le_of_succ_le_succ h)
 
 /-- Structural equality on `Nat` (`0`-axiom `Init`-only helper). -/
 def eqBool : Nat → Nat → Bool

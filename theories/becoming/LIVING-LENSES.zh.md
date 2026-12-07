@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](LIVING-LENSES.md) · [形式数学核](KERNEL.zh.md) · [快速入门](topics/START-HERE.zh.md) · [现行术语](../../TERMINOLOGY.md) · [智慧内核](daoli/WISDOM-KERNEL.md) · [实验检验](../../TESTS.zh.md) · [研究方向](../../_process/DIRECTION.md)
 
-> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **148** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `149` 个包装包，不触碰核心哈希，只把真实结构照亮。
+> **一干四柱为经，开放活棱镜为纬，公共桥面贯通其中。** 本文档由 [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) 直接静态扫描 `periphery-manifest.json`（当前 **145** 个活跃扩展域）与全部 `.lean` 实际 `import` 生成，不新建第 `146` 个包装包，不触碰核心哈希，只把真实结构照亮。
 
 ## 1. 三扇门入口（按你的来意走进来）
 
@@ -43,7 +43,7 @@
 
 ## 4. 纬轴：开放情境棱镜（独见四底牌 + 公共桥面 `公 ⇄`）
 
-当前活跃 `periphery-manifest.json` 共 **148** 域：`spine=6` · `living-lens=132`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
+当前活跃 `periphery-manifest.json` 共 **145** 域：`spine=6` · `living-lens=129`（暂聚 `6` 组，**表列永远敞开，拒绝封死为固定学科抽屉**）· `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`。
 
 每一面活棱镜必须交出**四张底牌（独见剃刀）**：*(1) 本域真问 · (2) 不可约载体独见 · (3) 静态 `import` 实证所映母柱 · (4) 与主干相分及 `TESTS.md` 失败墙*。
 
@@ -63,11 +63,11 @@
 - **④ 相分与失败墙：** 面粉甲虫反驳试验（`UE31b`）以 `0.83` 对比 `0.004` 推翻了过粗三指标摘要；`CS1` 揭示容量扩大后反而出现“精准算计抛弃无回馈者”的逆泛化墙。
 - **直接入口：** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
-### 心智、神经、语言与世界模型（`L-language-cognition` · `43` 域：`11` 零公理 / `32` Mathlib）
+### 心智、神经、语言与世界模型（`L-language-cognition` · `40` 域：`8` 零公理 / `32` Mathlib）
 
 - **① 本域真问：** 神经网络叠加激活如何凝结为符号？多代语料自训何时滑向回音锁死？羞耻闭口与愧疚修补如何分岔？公共语言与互镜为何能扩心却也能沦为宣传与伪善？
 - **② 不可约载体独见：** 叠加态相干字典（`M > d` 混叠墙）、快慢双时间尺度可塑性管、`X → X元 ↔ 元X` 语料沉淀回流、情绪端口门控与五墙言行分裂探针。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:38, P2:31, P3:15, P4:21`（覆盖域：`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `DiscoveryAndPhaseOperators` 等共 **43** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:35, P2:30, P3:14, P4:20`（覆盖域：`AffectiveAttractors`, `CellsUnderNoise`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `EndogenousDiscovery` 等共 **40** 域）
 - **④ 相分与失败墙：** `B4`/`B5` 神经压力试验出现 25–50% 护轨失效与 4/11 预测落空；`ISW1` 试界场精确测出探测代价低于阈值 `m*` 时“满口对称却行榨取”的伪善相变墙。
 - **直接入口：** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 
@@ -105,7 +105,7 @@
 
 ## 5. 净减法账本与反膨胀准入门槛
 
-- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **56** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
+- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **53** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
 - **重复原语棘轮基线（非 Becoming 核心 `.lean` 声明数，只许降不许升）：** `FiberSplit = 1/1` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`。由 `test_living_lenses.py` 强制锁定，随 `WM7`/`KD1`/后续折叠逐步消零。
 - **Rule 2 未知保留区（`unmapped_yet`）：** 当前 `0` 域。未来未归类探索先诚实静置在此，不乱并、不静默删除。
 - **新建工作“三问准入门槛”（新增包前必须先答一问）：** *(a) 把四柱中某一柱削得更尖？* *(b) 带来现有棱镜没有的不可约载体与真实辨认眼？* *(c) 拿非自造的外部真实反例撞破现有假设？* —— 三者皆非，直接并入既有棱镜或向下折叠进 [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)。
