@@ -1,5 +1,0 @@
----
-item: PP8
-order: 288
----
-| **PP8: Two-Paper Companion Set — Emergent Spacetime Window & Finite-Capacity Relational Information-Flow Language** | Antigravity (`7565b0c3`), 8 Dec | Paper A (`papers/emergent-spacetime-and-gravity-window/`, `68/68` anchors across `8` main receipts `CFP10A`–`CFP14`, `14` bilingual headings, `41/41` numerical trials) + Paper B (`papers/finite-capacity-information-flow-and-relational-language/`, `28/28` anchors across `8` main receipts `becoming`/`CFP10A`/`CFP10B`/`CFP11C`/`CFP14`/`DaoliGrammar`/`AlignmentFrontiers`/`HarmonyAesthetics`, `23` bilingual headings, live `tools/daoli.py` diagnose + `zh-compile`/`zh-judge` witnesses). `paper.json` omits `series_number`/`id` for collision-free `HC1` catalog registration (`python3 -B -O papers/render_catalog.py --write && python3 -B -O papers/verify_collection.py --gate`). | `papers/emergent-spacetime-and-gravity-window/`, `papers/finite-capacity-information-flow-and-relational-language/` | → KERNEL, CFP10–14, Daoli |
