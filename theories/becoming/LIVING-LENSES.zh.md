@@ -59,7 +59,7 @@
 
 - **① 本域真问：** 无生命之物如何先长出边界屏蔽与自维持，再长出趋避、压缩泛化、以及从“看见损失”到“真正计入排序”的跃迁，同时始终守住律不推义？
 - **② 不可约载体独见：** 内生边界屏蔽（`物→生`）、载体分裂合并谱系、复制子分岔阈值、缩放逆泛化墙（`CS1`）与四墙包络（`BipolarOpenTower`）。
-- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:20, P2:20, P3:17, P4:17`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `Item12ScopePhaseBoundary`, `LivingCoexistence`, `MindGenesisChain`, `OpenCarrierEmergence` 等共 **20** 域）
+- **③ 实扫所映母柱（静态 `import` 计数）：** `P1:20, P2:20, P3:18, P4:17`（覆盖域：`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `Item12ScopePhaseBoundary`, `LivingCoexistence`, `MindGenesisChain`, `OpenCarrierEmergence` 等共 **20** 域）
 - **④ 相分与失败墙：** 面粉甲虫反驳试验（`UE31b`）以 `0.83` 对比 `0.004` 推翻了过粗三指标摘要；`CS1` 揭示容量扩大后反而出现“精准算计抛弃无回馈者”的逆泛化墙。
 - **直接入口：** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
