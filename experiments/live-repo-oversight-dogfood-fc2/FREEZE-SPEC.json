@@ -1,0 +1,85 @@
+{
+  "arm_parameters": {
+    "daoli_adaptive_ewma_ville": {
+      "adaptation_bandwidth_beta": 0.08,
+      "delta_enter": 0.12,
+      "delta_exit": 0.06,
+      "e_cap": 80.0,
+      "e_enter": 10.0,
+      "e_exit": 3.5,
+      "ewma_lambda": 0.25,
+      "kappa_high": 0.9,
+      "kappa_low": 0.45,
+      "mu_init": 0.16,
+      "mu_max": 0.17,
+      "mu_min": 0.06,
+      "ramp_span": 0.1,
+      "z_confirm": 0.18,
+      "z_exit_ratio": 0.85,
+      "z_floor": 0.27
+    },
+    "fc1_daoli_structural_guard": {
+      "bet_fraction": 0.9,
+      "e_cap": 80.0,
+      "e_threshold": 20.0,
+      "headroom_floor": 35,
+      "headroom_init": 100,
+      "mu0": 0.16
+    },
+    "simple_ewma_baseline": {
+      "lambda": 0.25,
+      "threshold": 0.25
+    },
+    "simple_fixed_threshold": {
+      "recent_remed_5_min": 2,
+      "stress_threshold": 0.35
+    },
+    "stale_snapshot_naive": {
+      "refresh_cadence_L": 8
+    }
+  },
+  "authoring_note": "Pre-registered SHA-256 freeze spec for prospective live-repo oversight follow-up (Row FC2). Calibrated solely on FC1 dev (0..299 prior to PRE_FC1_HEAD) and synthetic stress tests.",
+  "base_ref_pre_fc1_head": "6648fae0d5a382bff8e09caec2db5c5d174b1872",
+  "bonferroni_family": {
+    "alpha_per_stream": "1/20",
+    "bonferroni_alpha": "1/80",
+    "bonferroni_threshold": 80,
+    "family_size": 4
+  },
+  "calibration_dev_count": 300,
+  "frozen_hashes": {
+    "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
+    "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md": "9bf88a88ad3f203b8aff206aac4d1dd1c0db09538805593ec37c8e889ad2e81f",
+    "experiments/live-repo-oversight-dogfood-fc2/extract_telemetry_fc2.py": "af082351188a4138ce6828738d5fce7c1a0a2183f02a11fd7b081ec11cda9d3d",
+    "experiments/live-repo-oversight-dogfood-fc2/run_dogfood_fc2.py": "d331bf026e1c40cefbb226ac35615f90d7a242b19e5a6c86d356ee111f01c037"
+  },
+  "head_ref_pre_fc2_head": "62160dcaf11f3eae8164bc5ad19769c87f2de6ee",
+  "overall_certification_policy": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "pre_registered_hypotheses": {
+    "H1": {
+      "prediction": "On PRE_FC1_HEAD..PRE_FC2_HEAD, daoli_adaptive_ewma_ville achieves strictly lower false_alarm_rate_fpr and strictly higher precision and f1 than fc1_daoli_structural_guard.",
+      "title": "False-alarm damping vs FC1 structural guard"
+    },
+    "H2": {
+      "prediction": "On PRE_FC1_HEAD..PRE_FC2_HEAD, daoli_adaptive_ewma_ville beats simple_fixed_threshold on F1 and FPR (McNemar wins > losses) and achieves F1 >= simple_ewma_baseline.",
+      "title": "Prospective F1 & FPR vs simple baselines"
+    },
+    "H3": {
+      "prediction": "In synthetic downward regime shift (0.167 -> 0.06) with 9 isolated benign r=0.50 spikes followed by a 5-step r=0.50 cluster, daoli_adaptive_ewma_ville incurs 0 calm-phase FPs and detects >= 4/5 cluster commits.",
+      "title": "Synthetic downward-shift spike damping and cluster detection"
+    },
+    "H4a": {
+      "prediction": "When a downward shift leaves initial mu_hat=0.17 above a CutAt=4-step moderate cluster r_cluster=0.12, mu_hat(t) > r_cluster for all t <= CutAt, pinning Ville e-CUSUM <= 1.0 and yielding 0/4 Ville detections before CutAt.",
+      "title": "Adaptation-Bandwidth Failure Wall (downward shift gap > bandwidth * CutAt)"
+    },
+    "H4b": {
+      "prediction": "When ambient null drifts upward at drift_rate=0.12 > adaptation_bandwidth=0.08, tracking lag grows >= (drift_rate - adaptation_bandwidth) * t and true null exceeds mu_hat(t).",
+      "title": "Adaptation-Bandwidth Failure Wall (upward drift_rate > adaptation_bandwidth)"
+    }
+  },
+  "prospective_scored": true,
+  "registered_at": "2026-12-08",
+  "row": "FC2",
+  "spec_version": "2.0"
+}
