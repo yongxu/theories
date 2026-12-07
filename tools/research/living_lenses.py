@@ -344,6 +344,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "EndogenousDiscovery",
             "DiscoveryAndPhaseOperators",
             "ContinuousConceptEmergence",
+            "FiniteSampleNonlinearDiscovery",
             "CharacterPolymorphism",
             "CompressionSpillover",
             "MultiLevelCodes",

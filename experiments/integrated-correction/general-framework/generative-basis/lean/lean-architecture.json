@@ -294,7 +294,8 @@
         "OpenOperatorsFullPicture",
         "MindGenesisChain",
         "EndogenousOrderEscape",
-        "MetamathematicalMinimalBasis"
+        "MetamathematicalMinimalBasis",
+        "FiniteSampleNonlinearDiscovery"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -378,7 +379,8 @@
         "OpenOperatorsFullPicture",
         "MindGenesisChain",
         "EndogenousOrderEscape",
-        "MetamathematicalMinimalBasis"
+        "MetamathematicalMinimalBasis",
+        "FiniteSampleNonlinearDiscovery"
       ],
       "compat_alias_modules": []
     }
