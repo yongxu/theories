@@ -8,7 +8,7 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`613` closure / `591` core / `39,994` decls / `28,057` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`616` closure / `594` core / `40,237` decls / `28,233` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
 | [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`141/141`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `83/83` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |

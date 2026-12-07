@@ -10,7 +10,7 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`613` 闭包／`591` 核心／`39,994` 声明／`28,057` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`616` 闭包／`594` 核心／`40,237` 声明／`28,233` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`141/141`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `83/83` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
