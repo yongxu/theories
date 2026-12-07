@@ -11,6 +11,56 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 9
 
+<a id="module-86b1d5aab4a9"></a>
+
+<details>
+<summary>WaveParticleDecoherenceRG.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean) · [Theory](../../topics/SCALE-RENORMALIZATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean`
+
+Imports: `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `OperationalSpace.SimplexBase`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.Dephasing`, `ScaleRenormalization.RenormalizationCore`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ScaleRenormalization.WaveParticleDecoherenceRG.qubit_wave_particle_tradeoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L54) | 54 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.ketPlus_wave_pole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L112) | 112 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.ket0_particle_pole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L127) | 127 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_apply_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L164) | 164 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_obeys_baseDist_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L217) | 217 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_step_visibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L224) | 224 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_iter_visibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L235) | 235 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_iter_visibility_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L249) | 249 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel_fixes_particle_bias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L260) | 260 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.dephase_zero_eq_pinch_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L277) | 277 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.pinch_is_rg_idempotent_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L291) | 291 |
+| [ScaleRenormalization.WaveParticleDecoherenceRG.quantum_to_classical_rg_axis_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L319) | 319 |
+
+Definitions and types:
+
+- `def` [ScaleRenormalization.WaveParticleDecoherenceRG.qubitWaveVisibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L45) (L45)
+- `def` [ScaleRenormalization.WaveParticleDecoherenceRG.qubitParticleBias](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L49) (L49)
+- `def` [ScaleRenormalization.WaveParticleDecoherenceRG.dephaseChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L136) (L136)
+- `def` [ScaleRenormalization.WaveParticleDecoherenceRG.iterDephase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/WaveParticleDecoherenceRG.lean#L210) (L210)
+
+</details>
+
+<a id="module-101c9fdffc10"></a>
+
+<details>
+<summary>ScopeOrderFormation.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/ScopeOrderFormation.lean`
+
+Imports: `ScopeOrderFormation.EndogenousOrder`, `ScopeOrderFormation.WideningAndFirewall`, `ScopeOrderFormation.CrossTrackPullback`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-085d74a279bc"></a>
 
 <details>

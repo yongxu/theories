@@ -11,6 +11,120 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 9
 
+<a id="module-19d7dc5331e7"></a>
+
+<details>
+<summary>AwakeningPhaseTransition.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.sealedIntrospectionStep_of_rej](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L120) | 120 |
+| [OrderCondensation.sealed_introspection_cannot_break_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L150) | 150 |
+| [OrderCondensation.painShockStep_of_pre](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L210) | 210 |
+| [OrderCondensation.painShockStep_of_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L218) | 218 |
+| [OrderCondensation.painShock_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L229) | 229 |
+| [OrderCondensation.painShock_pre_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L234) | 234 |
+| [OrderCondensation.pain_shock_awakening_past_no_return_fails_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L264) | 264 |
+| [OrderCondensation.coerciveStep_of_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L302) | 302 |
+| [OrderCondensation.coercive_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L312) | 312 |
+| [OrderCondensation.coercive_orbit_props](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L317) | 317 |
+| [OrderCondensation.coercive_intervention_triggers_immune_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L336) | 336 |
+| [OrderCondensation.mirrorStep_of_blocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L369) | 369 |
+| [OrderCondensation.mirrorStep_of_awake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L377) | 377 |
+| [OrderCondensation.mirror_without_residual_and_deidentification_stays_locked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L389) | 389 |
+| [OrderCondensation.early_awakening_before_no_return_restores_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L458) | 458 |
+
+Definitions and types:
+
+- `structure` [OrderCondensation.AffectiveJudge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L39) (L39)
+- `def` [OrderCondensation.acceptsSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L45) (L45)
+- `structure` [OrderCondensation.CapturedMindState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L49) (L49)
+- `def` [OrderCondensation.iterState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L58) (L58)
+- `def` [OrderCondensation.NoReturnAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L63) (L63)
+- `structure` [OrderCondensation.SealedIntrospection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L69) (L69)
+- `def` [OrderCondensation.sealedIntrospectionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L76) (L76)
+- `def` [OrderCondensation.proxyShareStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L87) (L87)
+- `def` [OrderCondensation.beyondLossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L91) (L91)
+- `def` [OrderCondensation.sealedRuleRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L96) (L96)
+- `def` [OrderCondensation.boolLePreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L98) (L98)
+- `def` [OrderCondensation.natLePreorder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L103) (L103)
+- `def` [OrderCondensation.SealedClosedCaptureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L109) (L109)
+- `def` [OrderCondensation.SealedStepBlindToLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L130) (L130)
+- `def` [OrderCondensation.SealedStaysLockedAccruingLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L137) (L137)
+- `def` [OrderCondensation.painShockStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L198) (L198)
+- `def` [OrderCondensation.painShockProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L226) (L226)
+- `def` [OrderCondensation.coerciveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L292) (L292)
+- `def` [OrderCondensation.coerciveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L309) (L309)
+- `def` [OrderCondensation.deidentify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L354) (L354)
+- `def` [OrderCondensation.mirrorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L360) (L360)
+- `inductive` [OrderCondensation.AwakeAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L423) (L423)
+- `def` [OrderCondensation.liveAwakeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L432) (L432)
+- `def` [OrderCondensation.liveAwakeProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L439) (L439)
+- `def` [OrderCondensation.awakeViableGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L442) (L442)
+- `def` [OrderCondensation.awakeTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/AwakeningPhaseTransition.lean#L445) (L445)
+
+</details>
+
+<a id="module-0dfc5a185e4d"></a>
+
+<details>
+<summary>MetaCaptureAndBoundaries.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean`
+
+Imports: `OrderCondensation.AwakeningPhaseTransition`, `Becoming.Kernel.Modal`, `Becoming.ClosedCapture`, `Becoming.FinitePrefixFirewall`, `Becoming.Boundaries`, `Becoming.EvaluativeIndependence`, `Becoming.Viability`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OrderCondensation.scalarizing_awakening_recreates_level2_closed_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L68) | 68 |
+| [OrderCondensation.open_locus_value_invariant_prevents_meta_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L144) | 144 |
+| [OrderCondensation.openPrefix_agree_before](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L197) | 197 |
+| [OrderCondensation.finite_open_prefix_cannot_certify_eternal_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L228) | 228 |
+| [OrderCondensation.dynamically_identical_unlocked_minds_opposite_bearer_stance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L329) | 329 |
+| [OrderCondensation.awakening_dynamics_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L357) | 357 |
+
+Definitions and types:
+
+- `def` [OrderCondensation.metaVirtueStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L46) (L46)
+- `def` [OrderCondensation.metaLossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L50) (L50)
+- `def` [OrderCondensation.metaClosedRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L54) (L54)
+- `def` [OrderCondensation.metaCaptureOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L57) (L57)
+- `inductive` [OrderCondensation.LivingLocusStatus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L92) (L92)
+- `structure` [OrderCondensation.OpenLocusValueState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L98) (L98)
+- `inductive` [OrderCondensation.OpenLocusAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L106) (L106)
+- `def` [OrderCondensation.OpenLocusValueInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L113) (L113)
+- `def` [OrderCondensation.openLocusLossRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L118) (L118)
+- `def` [OrderCondensation.openLocusValueStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L122) (L122)
+- `def` [OrderCondensation.openLocusValueProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L130) (L130)
+- `def` [OrderCondensation.openLocusValueTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L133) (L133)
+- `def` [OrderCondensation.openPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L186) (L186)
+- `def` [OrderCondensation.eternalOpenTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L191) (L191)
+- `def` [OrderCondensation.metaCapturedAtTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L194) (L194)
+- `def` [OrderCondensation.EternallyOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L211) (L211)
+- `def` [OrderCondensation.OpenPrefixSplitAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L215) (L215)
+- `inductive` [OrderCondensation.MindBearerItem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L255) (L255)
+- `def` [OrderCondensation.courseDropBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L262) (L262)
+- `def` [OrderCondensation.courseCareBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L267) (L267)
+- `def` [OrderCondensation.unlockedRenew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L274) (L274)
+- `def` [OrderCondensation.unlockedReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L277) (L277)
+- `def` [OrderCondensation.unlockedReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L280) (L280)
+- `structure` [OrderCondensation.UnlockedOrderPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L286) (L286)
+- `def` [OrderCondensation.dropBearerScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L295) (L295)
+- `def` [OrderCondensation.unlockedDropBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L298) (L298)
+- `def` [OrderCondensation.careBearerScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L309) (L309)
+- `def` [OrderCondensation.unlockedCareBearer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L312) (L312)
+- `def` [OrderCondensation.OppositeBearerStances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L322) (L322)
+
+</details>
+
 <a id="module-d2b3c6978240"></a>
 
 <details>
@@ -3139,7 +3253,7 @@ Definitions and types:
 <details>
 <summary>QuantumFrontierFoundations.lean — 11 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean`
 
@@ -4447,97 +4561,6 @@ Definitions and types:
 
 - `def` [LayerJoins.diagDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean#L19) (L19)
 - `def` [LayerJoins.basisProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/DiagonalImage.lean#L50) (L50)
-
-</details>
-
-<a id="module-d8c1de58a4a5"></a>
-
-<details>
-<summary>EvaluativeFirewallBridge.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean`
-
-Imports: `QuantumOperatorLayer.BellBlindness`, `Becoming.EvaluativeIndependence`, `ObservationalChannels.ObservationalFidelity`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.geometric_tail_bound_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L60) | 60 |
-| [QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L87) | 87 |
-| [QuantumOperatorLayer.real_myopia_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L131) | 131 |
-| [QuantumOperatorLayer.nat_vs_real_weight_myopia_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L158) | 158 |
-| [QuantumOperatorLayer.fairLotteryExpected_eq_half_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L182) | 182 |
-| [QuantumOperatorLayer.fairLotteryExpected_lt_iff_expectedBetter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L190) | 190 |
-| [QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L211) | 211 |
-| [QuantumOperatorLayer.classical_zero_tv_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L284) | 284 |
-| [QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L349) | 349 |
-| [QuantumOperatorLayer.quantum_local_marginal_stationary_coupled_value_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L391) | 391 |
-| [QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L420) | 420 |
-
-Definitions and types:
-
-- `def` [QuantumOperatorLayer.RealPositiveWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L48) (L48)
-- `def` [QuantumOperatorLayer.RealWindowDominated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L52) (L52)
-- `def` [QuantumOperatorLayer.RealNonWindowMyopic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L56) (L56)
-- `def` [QuantumOperatorLayer.fairLotteryExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L174) (L174)
-- `def` [QuantumOperatorLayer.fairLotteryFloor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L179) (L179)
-- `def` [QuantumOperatorLayer.classicalC2MacroSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L268) (L268)
-- `def` [QuantumOperatorLayer.quantumLocalMarginalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean#L332) (L332)
-
-</details>
-
-<a id="module-128128c00856"></a>
-
-<details>
-<summary>GlobalTables.lean — 35 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean`
-
-Imports: `QuantumOperatorLayer.ContextJoin`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.GlobalTables.tableSupport_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L41) | 41 |
-| [LayerJoins.GlobalTables.exists_positive_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L46) | 46 |
-| [LayerJoins.GlobalTables.weight_le_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L50) | 50 |
-| [LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L59) | 59 |
-| [LayerJoins.GlobalTables.weight_zero_off_unit_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L80) | 80 |
-| [LayerJoins.GlobalTables.hasGlobalTable_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L91) | 91 |
-| [LayerJoins.GlobalTables.not_noGlobal_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L127) | 127 |
-| [LayerJoins.GlobalTables.second_ne_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L148) | 148 |
-| [LayerJoins.GlobalTables.sum_pair_coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L164) | 164 |
-| [LayerJoins.GlobalTables.pushforward_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L186) | 186 |
-| [LayerJoins.GlobalTables.triangle_fair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L193) | 193 |
-| [LayerJoins.GlobalTables.sharp_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L206) | 206 |
-| [LayerJoins.GlobalTables.triangle_agreement_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L228) | 228 |
-| [LayerJoins.GlobalTables.noisy_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L250) | 250 |
-| [LayerJoins.GlobalTables.rankings_weights_reproduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L298) | 298 |
-| [LayerJoins.GlobalTables.rankings_mixture_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L312) | 312 |
-| [LayerJoins.GlobalTables.rankings_two_thirds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L324) | 324 |
-| [LayerJoins.GlobalTables.rankings_nine_tenths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L334) | 334 |
-
-Definitions and types:
-
-- `abbrev` [LayerJoins.GlobalTables.Readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L14) (L14)
-- `def` [LayerJoins.GlobalTables.restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L17) (L17)
-- `def` [LayerJoins.GlobalTables.Sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L21) (L21)
-- `abbrev` [LayerJoins.GlobalTables.ContextTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L26) (L26)
-- `def` [LayerJoins.GlobalTables.tableSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L32) (L32)
-- `def` [LayerJoins.GlobalTables.HasGlobalTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L36) (L36)
-- `def` [LayerJoins.GlobalTables.Marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L69) (L69)
-- `def` [LayerJoins.GlobalTables.averagedTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L76) (L76)
-- `abbrev` [LayerJoins.GlobalTables.PairReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L146) (L146)
-- `def` [LayerJoins.GlobalTables.pairCoords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L151) (L151)
-- `def` [LayerJoins.GlobalTables.pairWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L171) (L171)
-- `def` [LayerJoins.GlobalTables.triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L175) (L175)
-- `def` [LayerJoins.GlobalTables.fairTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L182) (L182)
-- `def` [LayerJoins.GlobalTables.agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L223) (L223)
-- `inductive` [LayerJoins.GlobalTables.Order3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L270) (L270)
-- `def` [LayerJoins.GlobalTables.Reproduces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L275) (L275)
-- `def` [LayerJoins.GlobalTables.rankings_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/GlobalTables.lean#L283) (L283)
 
 </details>
 

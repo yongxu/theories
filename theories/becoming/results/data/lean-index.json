@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3179,
-    "distinct_byte_contents": 2802,
+    "lean_paths": 3189,
+    "distinct_byte_contents": 2812,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1985
+      "working-source": 1995
     },
-    "working_named_theorem_lemma_occurrences": 56478,
-    "working_explicit_named_declaration_occurrences": 88050,
+    "working_named_theorem_lemma_occurrences": 56623,
+    "working_explicit_named_declaration_occurrences": 88274,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 597,
-      "becoming-periphery": 702,
+      "becoming-periphery": 711,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 188,
+      "core": 189,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18743,6 +18743,54 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
+      "sha256": "9dc854c332d0377df3d1e03b6065932f093f10a389f9af159f11e8668e433e15",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean",
+      "sha256": "b4a2b264605dcc5c82873ee853876aa1d27565c7341be3cb2ac93134ab4fbaae",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean",
+      "sha256": "1d1a56229a1ea809fca02358506fb61bac6c07b5ae9f3549723ec4b4907d99f7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean",
+      "sha256": "ff4fbf9d08cfd1bad6506b889d2741c91e53dab374cf09beff27eef0fcdc77f7",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",
       "sha256": "83d2874aabc05172816ee6cbddb48a964a3febd1f13c5c03f8d9dcd24d90bdf5",
       "role": "working-source",
@@ -18924,7 +18972,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -18978,7 +19029,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24933,6 +24987,75 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean",
+      "sha256": "2ecdff55ebf40f5ac490b09600a859b073ffab444e41245afd9521f76db34c10",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
+      "sha256": "2315d1f70a2ecfde3e8d02b45546d628a37407d3bd94fdf21691993e0f2547a8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean",
+      "sha256": "6830a2390c0b1456b28390bfe36da2c4c1954d70599f63fddab2abfbd24a3ddf",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean",
+      "sha256": "a4eff4ef6c54b2007d1708565b5846244801ab56f7507d1483884465e220bec1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean",
+      "sha256": "70c23d5f9ff3fffd45dce14c22f19d5a7548551a0513b1970737151a8c9f7221",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean",
+      "sha256": "c321f30a966db10c18981ccb63ce630621d59405757b0a3b9daa886f7296f688",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
       "sha256": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6",
       "role": "working-source",
@@ -26979,7 +27102,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -127556,6 +127682,426 @@
       },
       "print_axioms_commands": 0
     },
+    "1d1a56229a1ea809fca02358506fb61bac6c07b5ae9f3549723ec4b4907d99f7": {
+      "byte_size": 44610,
+      "line_count": 879,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "DiscreteLorentzianSpace",
+          "qualified_name_hint": "CausalContinuumPreGeometry.DiscreteLorentzianSpace",
+          "line": 41
+        },
+        {
+          "kind": "def",
+          "name": "IsCausalChain",
+          "qualified_name_hint": "CausalContinuumPreGeometry.IsCausalChain",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_prec",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_prec",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_append",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_append",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_mem_prec",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_mem_prec",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_mem_lt",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_mem_lt",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_distinct",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_distinct",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalChain_length_le",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isCausalChain_length_le",
+          "line": 107
+        },
+        {
+          "kind": "def",
+          "name": "chainStep",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainStep",
+          "line": 119
+        },
+        {
+          "kind": "def",
+          "name": "chainIter",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainIter",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "longestChainTau",
+          "qualified_name_hint": "CausalContinuumPreGeometry.longestChainTau",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_cases",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natMax_cases",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "foldNatMax_attains_pos",
+          "qualified_name_hint": "CausalContinuumPreGeometry.foldNatMax_attains_pos",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "foldNatMax_mono",
+          "qualified_name_hint": "CausalContinuumPreGeometry.foldNatMax_mono",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "chainIter_mono_succ",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainIter_mono_succ",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "chainIter_mono",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainIter_mono",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "chainIter_sound",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainIter_sound",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "chainIter_complete",
+          "qualified_name_hint": "CausalContinuumPreGeometry.chainIter_complete",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "longestChainTau_ge_chain",
+          "qualified_name_hint": "CausalContinuumPreGeometry.longestChainTau_ge_chain",
+          "line": 256
+        },
+        {
+          "kind": "structure",
+          "name": "PosetEvent",
+          "qualified_name_hint": "CausalContinuumPreGeometry.PosetEvent",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "posetEvent_ext",
+          "qualified_name_hint": "CausalContinuumPreGeometry.posetEvent_ext",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "listLengthAppend",
+          "qualified_name_hint": "CausalContinuumPreGeometry.listLengthAppend",
+          "line": 272
+        },
+        {
+          "kind": "def",
+          "name": "causalPosetToLorentzian",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causalPosetToLorentzian",
+          "line": 279
+        },
+        {
+          "kind": "structure",
+          "name": "TimeFunc",
+          "qualified_name_hint": "CausalContinuumPreGeometry.TimeFunc",
+          "line": 320
+        },
+        {
+          "kind": "structure",
+          "name": "CausalMesh",
+          "qualified_name_hint": "CausalContinuumPreGeometry.CausalMesh",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "buildPosetEvents",
+          "qualified_name_hint": "CausalContinuumPreGeometry.buildPosetEvents",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_buildPosetEvents",
+          "qualified_name_hint": "CausalContinuumPreGeometry.mem_buildPosetEvents",
+          "line": 338
+        },
+        {
+          "kind": "def",
+          "name": "causalPosetMesh",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causalPosetMesh",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "natDist",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "natDist_self",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist_self",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "natDist_symm",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist_symm",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "natDist_triangle",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist_triangle",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "natDist_eq_sub_of_lt",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist_eq_sub_of_lt",
+          "line": 387
+        },
+        {
+          "kind": "def",
+          "name": "ZigzagPath",
+          "qualified_name_hint": "CausalContinuumPreGeometry.ZigzagPath",
+          "line": 392
+        },
+        {
+          "kind": "def",
+          "name": "pathNullLen",
+          "qualified_name_hint": "CausalContinuumPreGeometry.pathNullLen",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzag_append",
+          "qualified_name_hint": "CausalContinuumPreGeometry.zigzag_append",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzag_rev_aux",
+          "qualified_name_hint": "CausalContinuumPreGeometry.zigzag_rev_aux",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzag_rev",
+          "qualified_name_hint": "CausalContinuumPreGeometry.zigzag_rev",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "natDist_le_pathNullLen",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natDist_le_pathNullLen",
+          "line": 452
+        },
+        {
+          "kind": "def",
+          "name": "memBool",
+          "qualified_name_hint": "CausalContinuumPreGeometry.memBool",
+          "line": 465
+        },
+        {
+          "kind": "theorem",
+          "name": "memBool_true_iff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.memBool_true_iff",
+          "line": 469
+        },
+        {
+          "kind": "def",
+          "name": "isDistinctBool",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isDistinctBool",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "isDistinctBool_true_iff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.isDistinctBool_true_iff",
+          "line": 487
+        },
+        {
+          "kind": "def",
+          "name": "splitAfterDup",
+          "qualified_name_hint": "CausalContinuumPreGeometry.splitAfterDup",
+          "line": 509
+        },
+        {
+          "kind": "theorem",
+          "name": "splitAfterDup_spec",
+          "qualified_name_hint": "CausalContinuumPreGeometry.splitAfterDup_spec",
+          "line": 513
+        },
+        {
+          "kind": "def",
+          "name": "findDupStep",
+          "qualified_name_hint": "CausalContinuumPreGeometry.findDupStep",
+          "line": 543
+        },
+        {
+          "kind": "theorem",
+          "name": "findDupStep_spec",
+          "qualified_name_hint": "CausalContinuumPreGeometry.findDupStep_spec",
+          "line": 549
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzag_shortcut_aux",
+          "qualified_name_hint": "CausalContinuumPreGeometry.zigzag_shortcut_aux",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzag_shortcut",
+          "qualified_name_hint": "CausalContinuumPreGeometry.zigzag_shortcut",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "nullSentinel",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullSentinel",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "nullDistDP",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP",
+          "line": 606
+        },
+        {
+          "kind": "def",
+          "name": "nullDist",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_cases",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natMin_cases",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_foldr_le_init",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natMin_foldr_le_init",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_foldr_le_of_mem",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natMin_foldr_le_of_mem",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_foldr_attains_lt",
+          "qualified_name_hint": "CausalContinuumPreGeometry.natMin_foldr_attains_lt",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDistDP_le_sentinel",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP_le_sentinel",
+          "line": 655
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDistDP_mono_succ",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP_mono_succ",
+          "line": 665
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDistDP_mono",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP_mono",
+          "line": 670
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDistDP_sound",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP_sound",
+          "line": 677
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDistDP_le_path",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDistDP_le_path",
+          "line": 746
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDist_le_of_path",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist_le_of_path",
+          "line": 788
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDist_self",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist_self",
+          "line": 797
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDist_symm",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist_symm",
+          "line": 802
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDist_triangle",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist_triangle",
+          "line": 823
+        },
+        {
+          "kind": "theorem",
+          "name": "nullDist_causal_eq_time_diff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.nullDist_causal_eq_time_diff",
+          "line": 846
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "structure": 4,
+        "theorem": 45
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1d29aeadeff6b36b4137a9226e6b983549fe67e72bcb668a53f900545e479092": {
       "byte_size": 39142,
       "line_count": 711,
@@ -148780,6 +149326,123 @@
       "declaration_counts": {
         "abbrev": 2,
         "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2315d1f70a2ecfde3e8d02b45546d628a37407d3bd94fdf21691993e0f2547a8": {
+      "byte_size": 15549,
+      "line_count": 285,
+      "imports": [
+        "Mathlib.Tactic",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "ScaleRenormalization.ContinuousTimeScaling",
+        "CausalFlowPhysics.CurieWeissSSB",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "LorentzianContinuumEmergence.KRPhaseSuppression",
+        "LorentzianContinuumEmergence.LorentzianGHAndNullDistance",
+        "LorentzianContinuumEmergence.SyntheticTCDAndManifoldRegularity",
+        "LorentzianContinuumEmergence.FourDimViabilitySelection"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LorentzianContinuumEmergenceConfig",
+          "qualified_name_hint": "LorentzianContinuumEmergence.LorentzianContinuumEmergenceConfig",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "lorentzianContinuumConfigWitness",
+          "qualified_name_hint": "LorentzianContinuumEmergence.lorentzianContinuumConfigWitness",
+          "line": 99
+        },
+        {
+          "kind": "structure",
+          "name": "LorentzianContinuumEmergenceLaw",
+          "qualified_name_hint": "LorentzianContinuumEmergence.LorentzianContinuumEmergenceLaw",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzianContinuumEmergenceLaw_holds",
+          "qualified_name_hint": "LorentzianContinuumEmergence.lorentzianContinuumEmergenceLaw_holds",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzianContinuumEmergenceLaw_inhabited",
+          "qualified_name_hint": "LorentzianContinuumEmergence.lorentzianContinuumEmergenceLaw_inhabited",
+          "line": 173
+        },
+        {
+          "kind": "structure",
+          "name": "FourStageContinuumEmergenceChain",
+          "qualified_name_hint": "LorentzianContinuumEmergence.FourStageContinuumEmergenceChain",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "four_stage_continuum_emergence_chain",
+          "qualified_name_hint": "LorentzianContinuumEmergence.four_stage_continuum_emergence_chain",
+          "line": 191
+        },
+        {
+          "kind": "structure",
+          "name": "ContinuumEmpiricalBoundary",
+          "qualified_name_hint": "LorentzianContinuumEmergence.ContinuumEmpiricalBoundary",
+          "line": 201
+        },
+        {
+          "kind": "theorem",
+          "name": "continuum_emergence_finite_prefix_wall",
+          "qualified_name_hint": "LorentzianContinuumEmergence.continuum_emergence_finite_prefix_wall",
+          "line": 217
+        },
+        {
+          "kind": "structure",
+          "name": "ContinuumOpenFrontiersUnentailed",
+          "qualified_name_hint": "LorentzianContinuumEmergence.ContinuumOpenFrontiersUnentailed",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "continuum_emergence_open_frontiers_not_entailed",
+          "qualified_name_hint": "LorentzianContinuumEmergence.continuum_emergence_open_frontiers_not_entailed",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "continuumEvaluativeWitness",
+          "qualified_name_hint": "LorentzianContinuumEmergence.continuumEvaluativeWitness",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "continuum_emergence_evaluative_non_entails",
+          "qualified_name_hint": "LorentzianContinuumEmergence.continuum_emergence_evaluative_non_entails",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "continuum_emergence_cannot_entail_target",
+          "qualified_name_hint": "LorentzianContinuumEmergence.continuum_emergence_cannot_entail_target",
+          "line": 277
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "structure": 5,
+        "theorem": 7
       },
       "textual_markers": {
         "sorry": [],
@@ -182564,6 +183227,23 @@
         "def": 8,
         "theorem": 30
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2ecdff55ebf40f5ac490b09600a859b073ffab444e41245afd9521f76db34c10": {
+      "byte_size": 16002,
+      "line_count": 317,
+      "imports": [
+        "LorentzianContinuumEmergence"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -368291,6 +368971,141 @@
       },
       "print_axioms_commands": 0
     },
+    "6830a2390c0b1456b28390bfe36da2c4c1954d70599f63fddab2abfbd24a3ddf": {
+      "byte_size": 15584,
+      "line_count": 338,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Tactic",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "weylComponents",
+          "qualified_name_hint": "LorentzianContinuumEmergence.weylComponents",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "twelve_dvd_weyl_numerator",
+          "qualified_name_hint": "LorentzianContinuumEmergence.twelve_dvd_weyl_numerator",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "weylComponents_three_eq_zero",
+          "qualified_name_hint": "LorentzianContinuumEmergence.weylComponents_three_eq_zero",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "weylComponents_four_eq_ten",
+          "qualified_name_hint": "LorentzianContinuumEmergence.weylComponents_four_eq_ten",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "weylComponents_pos_iff_ge_four",
+          "qualified_name_hint": "LorentzianContinuumEmergence.weylComponents_pos_iff_ge_four",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "effPot",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effPot",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "effPotDeriv1",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effPotDeriv1",
+          "line": 111
+        },
+        {
+          "kind": "def",
+          "name": "effPotDeriv2",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effPotDeriv2",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "hasDerivAt_inv_pow_nat",
+          "qualified_name_hint": "LorentzianContinuumEmergence.hasDerivAt_inv_pow_nat",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "effective_potential_first_deriv",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effective_potential_first_deriv",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "effective_potential_second_deriv",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effective_potential_second_deriv",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "effective_potential_second_deriv_at_orbit",
+          "qualified_name_hint": "LorentzianContinuumEmergence.effective_potential_second_deriv_at_orbit",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "stable_bound_orbit_iff_spatial_dim_three",
+          "qualified_name_hint": "LorentzianContinuumEmergence.stable_bound_orbit_iff_spatial_dim_three",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "spacetime_4d_unique_viable_gravity_dimension",
+          "qualified_name_hint": "LorentzianContinuumEmergence.spacetime_4d_unique_viable_gravity_dimension",
+          "line": 279
+        },
+        {
+          "kind": "structure",
+          "name": "GravityDimensionData",
+          "qualified_name_hint": "LorentzianContinuumEmergence.GravityDimensionData",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "GravityDimConditionalLaw",
+          "qualified_name_hint": "LorentzianContinuumEmergence.GravityDimConditionalLaw",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "gravityDimConditionalLaw_paramIndep",
+          "qualified_name_hint": "LorentzianContinuumEmergence.gravityDimConditionalLaw_paramIndep",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "dimension_selection_conditional_not_absolute",
+          "qualified_name_hint": "LorentzianContinuumEmergence.dimension_selection_conditional_not_absolute",
+          "line": 327
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 1,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "683603367fe671c211e1aaf9cdc985e3b34a721201c3aa629275b90a4a219f46": {
       "byte_size": 77882,
       "line_count": 1235,
@@ -399881,6 +400696,227 @@
         "unsafe": []
       },
       "print_axioms_commands": 40
+    },
+    "70c23d5f9ff3fffd45dce14c22f19d5a7548551a0513b1970737151a8c9f7221": {
+      "byte_size": 23506,
+      "line_count": 465,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "ScaleRenormalization.ContinuousTimeScaling"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LorentzianLengthSpace",
+          "qualified_name_hint": "LorentzianContinuumEmergence.LorentzianLengthSpace",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "minkPrec",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkPrec",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "minkPrec_refl",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkPrec_refl",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "minkPrec_trans",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkPrec_trans",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "minkTau",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkTau",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "minkPrec_lightcone_nonneg",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkPrec_lightcone_nonneg",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "minkTau_reverse_triangle",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkTau_reverse_triangle",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "minkowski2DSpace",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkowski2DSpace",
+          "line": 124
+        },
+        {
+          "kind": "inductive",
+          "name": "CausalZigzag",
+          "qualified_name_hint": "LorentzianContinuumEmergence.CausalZigzag",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "CausalZigzag.concat",
+          "qualified_name_hint": "LorentzianContinuumEmergence.CausalZigzag.concat",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "CausalZigzag.rev",
+          "qualified_name_hint": "LorentzianContinuumEmergence.CausalZigzag.rev",
+          "line": 155
+        },
+        {
+          "kind": "def",
+          "name": "zigzagLength",
+          "qualified_name_hint": "LorentzianContinuumEmergence.zigzagLength",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagLength_nonneg",
+          "qualified_name_hint": "LorentzianContinuumEmergence.zigzagLength_nonneg",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagLength_concat",
+          "qualified_name_hint": "LorentzianContinuumEmergence.zigzagLength_concat",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagLength_rev",
+          "qualified_name_hint": "LorentzianContinuumEmergence.zigzagLength_rev",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_diff_le_zigzagLength",
+          "qualified_name_hint": "LorentzianContinuumEmergence.abs_diff_le_zigzagLength",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "nullLengthSet",
+          "qualified_name_hint": "LorentzianContinuumEmergence.nullLengthSet",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "nullLengthSet_bddBelow",
+          "qualified_name_hint": "LorentzianContinuumEmergence.nullLengthSet_bddBelow",
+          "line": 219
+        },
+        {
+          "kind": "def",
+          "name": "realNullDist",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "realNullDist_nonneg",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist_nonneg",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "realNullDist_self",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist_self",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "realNullDist_symm",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist_symm",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "realNullDist_triangle",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist_triangle",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "realNullDist_eq_time_diff_on_causal",
+          "qualified_name_hint": "LorentzianContinuumEmergence.realNullDist_eq_time_diff_on_causal",
+          "line": 276
+        },
+        {
+          "kind": "structure",
+          "name": "ConnectedLorentzianTimeSpace",
+          "qualified_name_hint": "LorentzianContinuumEmergence.ConnectedLorentzianTimeSpace",
+          "line": 294
+        },
+        {
+          "kind": "def",
+          "name": "ConnectedLorentzianTimeSpace.toDistinguishability",
+          "qualified_name_hint": "LorentzianContinuumEmergence.ConnectedLorentzianTimeSpace.toDistinguishability",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "minkowski2DTimeSpace",
+          "qualified_name_hint": "LorentzianContinuumEmergence.minkowski2DTimeSpace",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_sprinkling_converges_to_lorentzian_limit",
+          "qualified_name_hint": "LorentzianContinuumEmergence.discrete_sprinkling_converges_to_lorentzian_limit",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "limit_preserves_reverse_triangle",
+          "qualified_name_hint": "LorentzianContinuumEmergence.limit_preserves_reverse_triangle",
+          "line": 398
+        },
+        {
+          "kind": "def",
+          "name": "limitLorentzianSpace",
+          "qualified_name_hint": "LorentzianContinuumEmergence.limitLorentzianSpace",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "scale_stable_volume_fixes_continuum_dim",
+          "qualified_name_hint": "LorentzianContinuumEmergence.scale_stable_volume_fixes_continuum_dim",
+          "line": 436
+        },
+        {
+          "kind": "theorem",
+          "name": "scale_factor_unique_dim_exponent",
+          "qualified_name_hint": "LorentzianContinuumEmergence.scale_factor_unique_dim_exponent",
+          "line": 455
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "7105d9d506367dc010b68b176c1844bb568ea686274574e8ca7a6e0ebbf4cd5f": {
       "byte_size": 8026,
@@ -542878,6 +543914,63 @@
       },
       "print_axioms_commands": 0
     },
+    "9dc854c332d0377df3d1e03b6065932f093f10a389f9af159f11e8668e433e15": {
+      "byte_size": 11282,
+      "line_count": 178,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability",
+        "Becoming.Significance",
+        "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+        "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+        "CausalContinuumPreGeometry.CoarseGrainingStability"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CausalContinuumPreGeometryLaw",
+          "qualified_name_hint": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "causalContinuumPreGeometryLaw_holds",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causalContinuumPreGeometryLaw_holds",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp11a_finite_prefix_never_certifies_eternal",
+          "qualified_name_hint": "CausalContinuumPreGeometry.cfp11a_finite_prefix_never_certifies_eternal",
+          "line": 134
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp11a_dynamics_not_entails_normative",
+          "qualified_name_hint": "CausalContinuumPreGeometry.cfp11a_dynamics_not_entails_normative",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp11a_pregeometry_leaves_significance_open",
+          "qualified_name_hint": "CausalContinuumPreGeometry.cfp11a_pregeometry_leaves_significance_open",
+          "line": 167
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9e026d4696228592ef13cc35a6604a8413555e4a2044ce31eb868196f75a15ab": {
       "byte_size": 51686,
       "line_count": 949,
@@ -561595,6 +562688,141 @@
         "unsafe": []
       },
       "print_axioms_commands": 147
+    },
+    "a4eff4ef6c54b2007d1708565b5846244801ab56f7507d1483884465e220bec1": {
+      "byte_size": 15639,
+      "line_count": 294,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic",
+        "InevitableLaws.HorizonThermodynamicsAndGravity"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "criticalBetaKR",
+          "qualified_name_hint": "LorentzianContinuumEmergence.criticalBetaKR",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "criticalBetaKR_pos",
+          "qualified_name_hint": "LorentzianContinuumEmergence.criticalBetaKR_pos",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "krCombinatorialEntropy",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krCombinatorialEntropy",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "krQuadraticAction",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krQuadraticAction",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "krEffectiveExponent",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krEffectiveExponent",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "krPartitionWeight",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krPartitionWeight",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "manifoldEntropy",
+          "qualified_name_hint": "LorentzianContinuumEmergence.manifoldEntropy",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "manifoldAction",
+          "qualified_name_hint": "LorentzianContinuumEmergence.manifoldAction",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "manifoldPartitionWeight",
+          "qualified_name_hint": "LorentzianContinuumEmergence.manifoldPartitionWeight",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "krToManifoldRatio",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krToManifoldRatio",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "krToManifoldRatio_pos",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krToManifoldRatio_pos",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "krToManifoldRatio_eq_exp",
+          "qualified_name_hint": "LorentzianContinuumEmergence.krToManifoldRatio_eq_exp",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_log_le_two_rpow_three_halves",
+          "qualified_name_hint": "LorentzianContinuumEmergence.nat_mul_log_le_two_rpow_three_halves",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "subleading_abs_bound",
+          "qualified_name_hint": "LorentzianContinuumEmergence.subleading_abs_bound",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "subleading_dominated_by_quadratic",
+          "qualified_name_hint": "LorentzianContinuumEmergence.subleading_dominated_by_quadratic",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "kr_exponential_suppression_above_critical_beta",
+          "qualified_name_hint": "LorentzianContinuumEmergence.kr_exponential_suppression_above_critical_beta",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "kr_dominates_below_critical_beta",
+          "qualified_name_hint": "LorentzianContinuumEmergence.kr_dominates_below_critical_beta",
+          "line": 235
+        },
+        {
+          "kind": "theorem",
+          "name": "kr_suppressed_with_horizon_area_law",
+          "qualified_name_hint": "LorentzianContinuumEmergence.kr_suppressed_with_horizon_area_law",
+          "line": 282
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "a550b735d6a0910fb390d8e2f1889891fd67e7cb47bd60938e2918f332358f92": {
       "byte_size": 10017,
@@ -616407,6 +617635,117 @@
       },
       "print_axioms_commands": 0
     },
+    "b4a2b264605dcc5c82873ee853876aa1d27565c7341be3cb2ac93134ab4fbaae": {
+      "byte_size": 17979,
+      "line_count": 298,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+        "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CausalRGMorphism",
+          "qualified_name_hint": "CausalContinuumPreGeometry.CausalRGMorphism",
+          "line": 45
+        },
+        {
+          "kind": "structure",
+          "name": "CoarseChainLift",
+          "qualified_name_hint": "CausalContinuumPreGeometry.CoarseChainLift",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_rg_induced_reverse_triangle",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causal_rg_induced_reverse_triangle",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_rg_preserves_reverse_triangle",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causal_rg_preserves_reverse_triangle",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "ForwardSim",
+          "qualified_name_hint": "CausalContinuumPreGeometry.ForwardSim",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "BackwardSim",
+          "qualified_name_hint": "CausalContinuumPreGeometry.BackwardSim",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_rg_preserves_gfp_viability",
+          "qualified_name_hint": "CausalContinuumPreGeometry.causal_rg_preserves_gfp_viability",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "HasFourChain",
+          "qualified_name_hint": "CausalContinuumPreGeometry.HasFourChain",
+          "line": 160
+        },
+        {
+          "kind": "def",
+          "name": "SizeOnlyAgree",
+          "qualified_name_hint": "CausalContinuumPreGeometry.SizeOnlyAgree",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "diamondGrid2D_hasFourChain",
+          "qualified_name_hint": "CausalContinuumPreGeometry.diamondGrid2D_hasFourChain",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_graining_kr_height_obstruction",
+          "qualified_name_hint": "CausalContinuumPreGeometry.coarse_graining_kr_height_obstruction",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrov_doubling_volume_sandwich",
+          "qualified_name_hint": "CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "rgFiberVolume",
+          "qualified_name_hint": "CausalContinuumPreGeometry.rgFiberVolume",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "rg_alexandrov_volume_sandwich",
+          "qualified_name_hint": "CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich",
+          "line": 278
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 2,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b4b97b7c3d6bfbf517037a215ee58a6794651b22168340767d299988802170f1": {
       "byte_size": 11800,
       "line_count": 214,
@@ -667707,6 +669046,159 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c321f30a966db10c18981ccb63ce630621d59405757b0a3b9daa886f7296f688": {
+      "byte_size": 26268,
+      "line_count": 495,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Tactic",
+        "Becoming.Kernel.Modal",
+        "ScaleRenormalization.ContinuousTimeScaling"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "boltzmannDensity",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensity",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "boltzmannDensityDeriv1",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensityDeriv1",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "boltzmannDensityDeriv2",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensityDeriv2",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "boltzmannDensity_pos",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensity_pos",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "boltzmannDensity_hasDerivAt",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensity_hasDerivAt",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "boltzmannDensityDeriv1_hasDerivAt",
+          "qualified_name_hint": "LorentzianContinuumEmergence.boltzmannDensityDeriv1_hasDerivAt",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_entropic_convexity_iff_raychaudhuri_concavity",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_entropic_convexity_iff_raychaudhuri_concavity",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_zero_implies_brunn_minkowski_concavity",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_zero_implies_brunn_minkowski_concavity",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_bishop_gromov_volume_ratio_nonincreasing",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_bishop_gromov_volume_ratio_nonincreasing",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_zero_bishop_gromov_euclidean_ratio",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_zero_bishop_gromov_euclidean_ratio",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_positive_implies_timelike_bonnet_myers_bound",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_positive_implies_timelike_bonnet_myers_bound",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "alexandrov_volume_extracts_scalar_curvature",
+          "qualified_name_hint": "LorentzianContinuumEmergence.alexandrov_volume_extracts_scalar_curvature",
+          "line": 374
+        },
+        {
+          "kind": "structure",
+          "name": "TCDWithTangentConeUniqueness",
+          "qualified_name_hint": "LorentzianContinuumEmergence.TCDWithTangentConeUniqueness",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_plus_tangent_cone_uniqueness_gives_local_chart",
+          "qualified_name_hint": "LorentzianContinuumEmergence.tcd_plus_tangent_cone_uniqueness_gives_local_chart",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "conical_singularity_breaks_smooth_manifold_chart",
+          "qualified_name_hint": "LorentzianContinuumEmergence.conical_singularity_breaks_smooth_manifold_chart",
+          "line": 433
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_ballistic_fractal_breaks_tangent_smoothness",
+          "qualified_name_hint": "LorentzianContinuumEmergence.sub_ballistic_fractal_breaks_tangent_smoothness",
+          "line": 455
+        },
+        {
+          "kind": "structure",
+          "name": "SyntheticTCDData",
+          "qualified_name_hint": "LorentzianContinuumEmergence.SyntheticTCDData",
+          "line": 462
+        },
+        {
+          "kind": "def",
+          "name": "SyntheticTCDHolds",
+          "qualified_name_hint": "LorentzianContinuumEmergence.SyntheticTCDHolds",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "syntheticTCDHolds_paramIndep",
+          "qualified_name_hint": "LorentzianContinuumEmergence.syntheticTCDHolds_paramIndep",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "unconditional_lorentzian_cheeger_colding_open_boundary",
+          "qualified_name_hint": "LorentzianContinuumEmergence.unconditional_lorentzian_cheeger_colding_open_boundary",
+          "line": 481
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 2,
+        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],
@@ -863871,6 +865363,252 @@
         "inductive": 1,
         "structure": 5,
         "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "ff4fbf9d08cfd1bad6506b889d2741c91e53dab374cf09beff27eef0fcdc77f7": {
+      "byte_size": 45298,
+      "line_count": 895,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "linkCount",
+          "qualified_name_hint": "CausalContinuumPreGeometry.linkCount",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_mask_congr",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_mask_congr",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "one_le_sumUpTo_of_witness",
+          "qualified_name_hint": "CausalContinuumPreGeometry.one_le_sumUpTo_of_witness",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_split",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_split",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_const_true",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_const_true",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_le_const_mul",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_le_const_mul",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_le_one_of_unique",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_le_one_of_unique",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "sumUpTo_le_two_of_two_candidates",
+          "qualified_name_hint": "CausalContinuumPreGeometry.sumUpTo_le_two_of_two_candidates",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "krLayer",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krLayer",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "krLayer_le_two",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krLayer_le_two",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "krRel",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krRel",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "krPoset",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_height_le_three",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_height_le_three",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "krLayer_zero_iff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krLayer_zero_iff",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "krLayer_one_iff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krLayer_one_iff",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "krLayer_two_iff",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krLayer_two_iff",
+          "line": 315
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_alexandrov_zero_01",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_alexandrov_zero_01",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_alexandrov_zero_12",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_alexandrov_zero_12",
+          "line": 352
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_alexandrov_pos_02",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_alexandrov_pos_02",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_link_for_bottom",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_link_for_bottom",
+          "line": 404
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_link_for_mid",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_link_for_mid",
+          "line": 477
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_link_for_top",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_link_for_top",
+          "line": 529
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_link_count_quadratic",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_link_count_quadratic",
+          "line": 546
+        },
+        {
+          "kind": "theorem",
+          "name": "krPoset_violates_area_law_cut_budget",
+          "qualified_name_hint": "CausalContinuumPreGeometry.krPoset_violates_area_law_cut_budget",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "gridRel",
+          "qualified_name_hint": "CausalContinuumPreGeometry.gridRel",
+          "line": 613
+        },
+        {
+          "kind": "def",
+          "name": "diamondGrid2D",
+          "qualified_name_hint": "CausalContinuumPreGeometry.diamondGrid2D",
+          "line": 623
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_coord_lt",
+          "qualified_name_hint": "CausalContinuumPreGeometry.grid_coord_lt",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_mod_mul_add",
+          "qualified_name_hint": "CausalContinuumPreGeometry.grid_mod_mul_add",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_pair_lt",
+          "qualified_name_hint": "CausalContinuumPreGeometry.grid_pair_lt",
+          "line": 714
+        },
+        {
+          "kind": "theorem",
+          "name": "grid_witness_between",
+          "qualified_name_hint": "CausalContinuumPreGeometry.grid_witness_between",
+          "line": 720
+        },
+        {
+          "kind": "theorem",
+          "name": "diamondGrid2D_link_candidates",
+          "qualified_name_hint": "CausalContinuumPreGeometry.diamondGrid2D_link_candidates",
+          "line": 757
+        },
+        {
+          "kind": "theorem",
+          "name": "diamondGrid2D_link_count_le",
+          "qualified_name_hint": "CausalContinuumPreGeometry.diamondGrid2D_link_count_le",
+          "line": 820
+        },
+        {
+          "kind": "theorem",
+          "name": "kr_vs_manifold_action_gap",
+          "qualified_name_hint": "CausalContinuumPreGeometry.kr_vs_manifold_action_gap",
+          "line": 836
+        },
+        {
+          "kind": "def",
+          "name": "AreaLawGuard",
+          "qualified_name_hint": "CausalContinuumPreGeometry.AreaLawGuard",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "areaLawRegulatedProcess",
+          "qualified_name_hint": "CausalContinuumPreGeometry.areaLawRegulatedProcess",
+          "line": 862
+        },
+        {
+          "kind": "theorem",
+          "name": "areaLaw_regulated_kernel_contains_diamond",
+          "qualified_name_hint": "CausalContinuumPreGeometry.areaLaw_regulated_kernel_contains_diamond",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "kr_excluded_from_area_law_viability_kernel",
+          "qualified_name_hint": "CausalContinuumPreGeometry.kr_excluded_from_area_law_viability_kernel",
+          "line": 882
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 29
       },
       "textual_markers": {
         "sorry": [],
