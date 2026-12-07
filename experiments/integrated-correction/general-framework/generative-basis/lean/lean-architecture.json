@@ -152,7 +152,12 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo",
+        "LorentzianSplittingTheorem",
+        "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -199,7 +204,12 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo",
+        "LorentzianSplittingTheorem",
+        "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC"
       ]
     },
     "L1-L3-constructive": {
@@ -290,7 +300,9 @@
         "CausalContinuumPreGeometry",
         "FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -379,7 +391,9 @@
         "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "compat_alias_modules": []
     }

@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T204933.842056Z",
+  "utc": "20261207T223921.431652Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2, I67 & MMB3` (`MetamathematicalMinimalBasis`) across eight strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`, `InfiniteSentenceRevision`, `ExpressiveMinimalityAndFragment`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, fixed-benchmark expressive minimality and benchmark-relativity meta-boundary, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`), arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, infinite-sentence Kleene revision (`omega_limit_is_least_fixed`, `infChain_never_settles_finitely`, `exact_k_undecided_fixed_point`, `infLiarChain_every_fixed_leaves_infinitely_many_undecided`, `LPO`/`WLPO` calibration), automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, mutual interpretation between `CorpusRelFrag` and `TypedFinVal` across all finite scales with the Cantor no-internal-unbounded-power obstruction, united in `MetamathematicalFormalClosureWitness` and `MetamathematicalBasisMasterWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability or global infinite-sentence stabilization (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, minimality is relative to a declared resource benchmark rather than benchmark-free, full higher-order Lean dependent type theory / internal powerset lies outside first-order relational carriers, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
   "source_paths": {
@@ -22,11 +22,11 @@
   },
   "source_sha256": {
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "248c1ab1dd7639c5b26b309074229b248844ec4a9f666e30fb73e4632eb62022",
-    "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751",
+    "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "047e8c0384cfd5e7647a0eb524a3764db35de89c52cb1a94ccb564ad2c85f08c",
     "MetamathematicalMinimalBasis.RelationalExpressibilityLimits": "bead3dd6d52b5ab390abf2e5dcf3e9119e2356f4d036a123825d42710d38163d",
     "MetamathematicalMinimalBasis.DenseRestCalibration": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
-    "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
-    "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
+    "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "358dabc63b430902672e3484c761517f78ca7eeb7bc62a544febfac9ceb8e162",
+    "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "0409379b0bab6a6520f9a1868342f19ea1502fe49ade3f8cc4a4273d53f4bcc2",
     "MetamathematicalMinimalBasis.InfiniteSentenceRevision": "eac731f4f0050137db985284bbeb54bfc381cf7fa7b5003c88acbdea85ac4ee7",
     "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment": "b8490a3b9651b3afd4523794207f1e6ebb5bfe5abbe4a45ace12de2cd96132b8",
     "MetamathematicalMinimalBasis": "216f11c9c0416b520602c455594e3a1d76dcf7e1074a51bdd4d0224264777c91"
@@ -1246,7 +1246,7 @@
     {
       "module": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean",
-      "sha256": "ab6ca26bb9de7331db784d3365250a1656195c7519c84e1deeb8ecb1e9ba3751",
+      "sha256": "047e8c0384cfd5e7647a0eb524a3764db35de89c52cb1a94ccb564ad2c85f08c",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -1256,10 +1256,10 @@
         "Init"
       ],
       "transitive_import_count": 590,
-      "total_env_constants": 142,
-      "authored_theorem_count": 36,
-      "authored_def_and_type_count": 48,
-      "compiler_helper_count": 58,
+      "total_env_constants": 145,
+      "authored_theorem_count": 37,
+      "authored_def_and_type_count": 49,
+      "compiler_helper_count": 59,
       "authored_theorems": {
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.OraclePhaseBoundaryWitness.bounded_decidable": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.OraclePhaseBoundaryWitness.eternal_iff_lpo": [],
@@ -1291,6 +1291,7 @@
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_monotone": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_floor_breach_dichotomy_iff_lpo": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_non_eternal_refutation_dichotomy_iff_wlpo": [],
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.natBeq_refl": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.nat_le_or_gt": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.non_eternal_refutation_dichotomy_iff_wlpo": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.oracle_phase_boundary_calibration": [],
@@ -1340,6 +1341,7 @@
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_false_iff._f": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_true_iff._f": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf": [],
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.natBeq_refl._f": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.nat_le_or_gt._f": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool": [],
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool._f": [],
@@ -1496,6 +1498,11 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_non_eternal_refutation_dichotomy_iff_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.natBeq_refl",
           "kind": "theorem",
           "axioms": []
         },
@@ -1731,6 +1738,11 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ConstructiveOracleCalibration.natBeq_refl._f",
           "kind": "definition",
           "axioms": []
         },
@@ -3973,7 +3985,7 @@
     {
       "module": "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
-      "sha256": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
+      "sha256": "358dabc63b430902672e3484c761517f78ca7eeb7bc62a544febfac9ceb8e162",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -3984,10 +3996,10 @@
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
       ],
       "transitive_import_count": 591,
-      "total_env_constants": 294,
-      "authored_theorem_count": 67,
-      "authored_def_and_type_count": 117,
-      "compiler_helper_count": 110,
+      "total_env_constants": 291,
+      "authored_theorem_count": 66,
+      "authored_def_and_type_count": 116,
+      "compiler_helper_count": 109,
       "authored_theorems": {
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.DecLocConst.eval_tail": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.K2FinSeparationWitness.fin_wlpo": [],
@@ -4037,7 +4049,6 @@
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lpo_implies_llpo": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.mp_iff_mpNotNot": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel": [],
-        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_all_false": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_forces_not_not_exists_true": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.ninf_diagSeq_not_forces_exists_true": [],
@@ -4171,7 +4182,6 @@
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.k2FinBool_true_iff._f": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.lateHitZero": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel._f": [],
-        "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl._f": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ._f": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.univNInf": [],
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels.wedgeRightDiag": []
@@ -4414,11 +4424,6 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natAddRightCancel",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl",
           "kind": "theorem",
           "axioms": []
         },
@@ -5078,11 +5083,6 @@
           "axioms": []
         },
         {
-          "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.natBeq_refl._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "MetamathematicalMinimalBasis.ConstructiveSeparationModels.two_mul_ne_two_mul_succ._f",
           "kind": "definition",
           "axioms": []
@@ -5104,7 +5104,7 @@
     {
       "module": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
-      "sha256": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
+      "sha256": "0409379b0bab6a6520f9a1868342f19ea1502fe49ade3f8cc4a4273d53f4bcc2",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -5117,10 +5117,10 @@
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
       ],
       "transitive_import_count": 594,
-      "total_env_constants": 208,
-      "authored_theorem_count": 53,
-      "authored_def_and_type_count": 62,
-      "compiler_helper_count": 93,
+      "total_env_constants": 205,
+      "authored_theorem_count": 52,
+      "authored_def_and_type_count": 61,
+      "compiler_helper_count": 92,
       "authored_theorems": {
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.bot_nonmem": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.DecidedNonPrincipalUltrafilter.complement_mem": [],
@@ -5158,7 +5158,6 @@
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.lpo2_implies_lpo": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt": [],
-        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.nonconstant_tail_exists_iff_freeTailRule": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.oneStepRun_at_most_one_change": [],
@@ -5224,7 +5223,6 @@
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.decidedUltrafilter_gives_freeTailRule": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_map_of_mem._f": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt._f": [],
-        "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl._f": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natExistsAddOfLe._f": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natMax": [],
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natPrefix": [],
@@ -5418,11 +5416,6 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl",
           "kind": "theorem",
           "axioms": []
         },
@@ -5738,11 +5731,6 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.mem_natPrefix_of_lt._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters.natBeq_refl._f",
           "kind": "definition",
           "axioms": []
         },
@@ -8480,7 +8468,7 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 534,
-  "total_authored_declarations": 1364,
-  "total_env_constants": 2106
+  "total_authored_theorems": 533,
+  "total_authored_declarations": 1362,
+  "total_env_constants": 2103
 }

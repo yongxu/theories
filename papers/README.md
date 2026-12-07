@@ -16,7 +16,7 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
 
-## 一、论文总目录（Papers 1–26）
+## 一、论文总目录（Papers 1–29）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -46,8 +46,11 @@
 | **Paper 24** | *从看见到计入：偏序凝结、封闭自省不可能与不可逆点前的醒悟相变* | ZH+EN | 看见与计入（`Seeing vs. Counting`）、`VetoGuardedOrder` 与不可比认知摩擦、多驱力三态凝结分离（`立心` 偏序凝结 vs `CueSwitched` vs `DictatorialFlatten`）、`ClosedCapture + AffectiveJudge` 封闭自省不可能、不可逆点 `NoReturnAt` 前互镜与反事实去认同醒悟相变（含残余非零必要性）、二级道德元捕获与 `OPEN_LOCUS` / `验 ⊭` / `独 ⊭`（`OC1`） | `OC1` · **`on_main`** | [seeing-to-counting-and-awakening/paper-zh.md](seeing-to-counting-and-awakening/paper-zh.md) | `papers/seeing-to-counting-and-awakening/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 25** | *心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量* | ZH+EN | 五阶心智发生与异化链（`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`）、`GenesisStage` / `StageLift` 拉回态射、最弱环节断链崩溃、跨层复合剧场与四重联合免疫、真理论非强制框架操控墙（`F1`–`F3`）、敞镜四不变量两两非冗余、以及 `验 ⊭` / `独 ⊭` 双边界（`MG1`） | `MG1` · **`on_main`** | [mind-genesis-chain-and-persuasive-framing/paper-zh.md](mind-genesis-chain-and-persuasive-framing/paper-zh.md) | `papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 26** | *多发送方并发注意力公地悲剧与聚合敞镜门控：并发显著性挤出、竞争囚徒困境与双边界* | ZH+EN | 多发送方并发注意力公地（`PolyComposition` × `PersuasiveFramingWall`）、局部合规 `OpenMirror` 并行非封闭性（`Wall C1`–`Wall C2`）、接收方四不变量聚合注意力门控及其两两非冗余性、高唤醒短真话与低频慢危害的竞争囚徒困境（`Wall C3`）、低预算与拒收诚实墙（`Wall C4`）、序列化跨通道配额稳定化，以及 `验 ⊭` / `独 ⊭` 双边界（`ACF1`） | `ACF1` · **`on_main`** | [attention-commons-and-concurrent-framing/paper-zh.md](attention-commons-and-concurrent-framing/paper-zh.md) | `papers/attention-commons-and-concurrent-framing/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 27** | *活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合* | ZH+EN | 成长蜕变（`学/习/教/育/改/悟/误`）、内生注意双路与动态疲劳/周期元注意（`注/意/专/散/疲/休/观/止`）、七情失落解绑与远虑/反刍二分（`哀/舍/放/忧/思`）、六欲五外感饱和门与第六 `意` 门无界代理棘轮（`眼色…身触/意法/贪/澄/静`）、57 字三层诚实拟合坐标图谱（`exact_operator / structural_locus / partial_open_edge`），以及 `验 ⊭` / `独 ⊭` / `Rule 2` 双边界（`LMM1`） | `LMM1` · **`on_main`** | [living-mind-full-map/paper-zh.md](living-mind-full-map/paper-zh.md) | `papers/living-mind-full-map/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 28** | *Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls* | EN+ZH | 作为介观信息窗口的涌现时空：0公理因果前几何、DPI/Type-III HSMI 吸引聚焦、非线性广义相对论与量子引力 Wall 2 三重不可行定理（`PP8` · Paper A） | `PP8` · **`on_main`** | [emergent-spacetime-and-gravity-window/paper-en.md](emergent-spacetime-and-gravity-window/paper-en.md) | `papers/emergent-spacetime-and-gravity-window/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 29** | *Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language* | EN+ZH | 穿透有限容量：贯通涌现引力、非标量表征与可执行关系信息流语言的四条结构不变量（`PP8` · Paper B） | `PP8` · **`on_main`** | [finite-capacity-information-flow-and-relational-language/paper-en.md](finite-capacity-information-flow-and-relational-language/paper-en.md) | `papers/finite-capacity-information-flow-and-relational-language/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–26 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 26 篇论文与绑定收据。)*
+*(注：Papers 1–29 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 29 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 ---
 

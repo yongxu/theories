@@ -1,6 +1,7 @@
 {
   "allowed_axioms": [],
   "allowed_imports": [
+    "BatchCoordination.AdaptiveVilleBoundary",
     "BatchCoordination.BatchAmortization",
     "BatchCoordination.GroupFaultIsolation",
     "BatchCoordination.HermeticCacheAndBackpressure",
@@ -9,16 +10,16 @@
     "Init"
   ],
   "checker_files": {
-    "check_batch_coordination.py": "c37f5ad62c8c1ccf0241e6b908b64f5c56ba8c93a7c80257e07da32807b5cf2b",
+    "check_batch_coordination.py": "362a133e7131834ef6e250bf8e38e91e1a1ff7698dff0c1313eff9ca76472cf4",
     "test_batch_coordination_tampers.py": "e04b45d2fc833315b067014261c7790ef684029e1be296699e91a80607df55c3"
   },
   "counts": {
-    "authored_decl": 111,
-    "def": 40,
-    "kernel_constant": 331,
-    "module": 4,
-    "theorem": 63,
-    "type": 8
+    "authored_decl": 157,
+    "def": 56,
+    "kernel_constant": 473,
+    "module": 5,
+    "theorem": 91,
+    "type": 10
   },
   "init_only": true,
   "mathlib": false,
@@ -32,10 +33,263 @@
       "header_imports": [
         "BatchCoordination.BatchAmortization",
         "BatchCoordination.GroupFaultIsolation",
-        "BatchCoordination.HermeticCacheAndBackpressure"
+        "BatchCoordination.HermeticCacheAndBackpressure",
+        "BatchCoordination.AdaptiveVilleBoundary"
       ],
       "kernel_constant_count": 0,
-      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
+      "sha256": "d4829ae2c52e4ceeccf86dc00db3efd1cc9255dece9fe8ba19176c44e133e9bf",
+      "union_axioms": []
+    },
+    "BatchCoordination.AdaptiveVilleBoundary": {
+      "authored": {
+        "AdaptiveVilleBoundary.PredictableVillePlugin": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "AdaptiveVilleBoundary.QNonneg": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "AdaptiveVilleBoundary.QNonneg.add": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.add_le_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.le": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.le_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.le_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.le_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.lt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.maxOne": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.maxOne_of_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_assoc_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_assoc_le_symm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_comm_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_le_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_le_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_maxOne_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.mul_one_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.not_le_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.QNonneg.ofNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.one": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.QNonneg.zero": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.adaptiveCusumAt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.bounded_downward_decay": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.crossingMass": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.downward_shift_blindness_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.drift_exceeds_bandwidth_lag": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.ewma_qnonneg_slew_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.ewma_step_slew_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.expectedStopped": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.fc2_nat_add_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.fc2_nat_mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.fc2_nat_sub_add_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.fc2_nat_sub_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.mul_qSum_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_lt_of_mul_lt_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_mul_four_swap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_mul_left_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_mul_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_mul_right_comm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nat_sub_add_le_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.nullProb": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.predictable_step_supermartingale": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.qSum": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.qSum_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.qSum_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.qSum_ofNat_div_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.q_distrib_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.stepFactor": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.stepFactorNum": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.stepFactor_le_one_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.stopped_supermartingale_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.sumNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "AdaptiveVilleBoundary.sumNat_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.sumNat_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.sumNat_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.sumNat_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.thresh_mul_crossingMass_le_expectedStopped": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "AdaptiveVilleBoundary.ville_maximal_inequality": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 16,
+      "authored_theorem_count": 42,
+      "authored_type_count": 2,
+      "file": "batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean",
+      "header_imports": [],
+      "kernel_constant_count": 156,
+      "sha256": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
       "union_axioms": []
     },
     "BatchCoordination.BatchAmortization": {
@@ -124,62 +378,6 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "BatchCoordination.nat_add_mul": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_add_sub_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_add_lt_add_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_add_lt_add_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_lt_of_mul_lt_mul_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_eq_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_eq_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_le_left": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_min_le_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_add": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_assoc": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_mul_lt_mul_of_pos_right": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_sub_add_cancel": {
-          "axioms": [],
-          "kind": "theorem"
-        },
-        "BatchCoordination.nat_sub_pos_of_lt": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "BatchCoordination.oversized_batch_exceeds_cap_wall": {
           "axioms": [],
           "kind": "theorem"
@@ -226,12 +424,14 @@
         }
       },
       "authored_def_count": 12,
-      "authored_theorem_count": 34,
+      "authored_theorem_count": 20,
       "authored_type_count": 0,
       "file": "batch-coordination/BatchCoordination/BatchAmortization.lean",
-      "header_imports": [],
-      "kernel_constant_count": 76,
-      "sha256": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+      "header_imports": [
+        "Becoming.Kernel.FiniteCounting"
+      ],
+      "kernel_constant_count": 62,
+      "sha256": "b5433b9e29a44e2bae38d2b6944541ecbdd44101d03d12a86ac57b53df3b6b8d",
       "union_axioms": []
     },
     "BatchCoordination.GroupFaultIsolation": {
@@ -523,7 +723,7 @@
     }
   },
   "package": "BatchCoordination",
-  "receipt_sha256": "8918412e44bec730578f568303eab0ff335988f6054d92f08772429c0490235b",
+  "receipt_sha256": "1ae9c830c1330618a30ff24b700a6be9e3c280c48527bd8aa1fe61be5023be98",
   "required_headline_theorems": [
     "BatchCoordination.singleton_exceeds_cap_wall",
     "BatchCoordination.oversized_batch_exceeds_cap_wall",
@@ -548,20 +748,29 @@
     "BatchCoordination.salvage_preserves_recovery_reach",
     "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
     "BatchCoordination.finite_green_trains_never_certify_eternal",
-    "BatchCoordination.throughput_optimality_not_entails_care"
+    "BatchCoordination.throughput_optimality_not_entails_care",
+    "AdaptiveVilleBoundary.predictable_step_supermartingale",
+    "AdaptiveVilleBoundary.stopped_supermartingale_le",
+    "AdaptiveVilleBoundary.ville_maximal_inequality",
+    "AdaptiveVilleBoundary.ewma_step_slew_le",
+    "AdaptiveVilleBoundary.ewma_qnonneg_slew_le",
+    "AdaptiveVilleBoundary.drift_exceeds_bandwidth_lag",
+    "AdaptiveVilleBoundary.downward_shift_blindness_wall"
   ],
   "row": "BO9",
   "schema_version": 3,
-  "scope": "BatchCoordination (Row BO9, 0-axiom Init-only L1 constructive package): formalizes multi-agent batch coordination laws across three modules importing only Init, Becoming.Kernel.Modal, and Becoming.Kernel.FiniteCounting: (1) BatchAmortization: micro-batch amortization viability cone (totalDraw, avgDrawLt, singleton_exceeds_cap_wall, oversized_batch_exceeds_cap_wall, microbatch_viability_cone_sandwich), bottleneck migration over nonempty capacity lists (raise_non_bottleneck_preserves_minCap, raise_unique_bottleneck_migrates_to_second), and sharded single-writer + deferred derived view separation (disjoint_shard_updates_commute, deferred_reduce_eq_eager_reduce, deferred_reduce_saves_global_draws); (2) GroupFaultIsolation: logarithmic fault bisection (bisect_isolates_fault_within_log), Drop-on-Red healthy landing vs. collective rollback (drop_on_red_lands_all_healthy, collective_rollback_lands_zero_witness), and the pairwise interaction fault wall (pairwise_interaction_wall, solo_attribution_blind_to_pairwise_interaction, pairwise_conflict_minimal_witness); (3) HermeticCacheAndBackpressure: hermetic content-addressed caching via Becoming.Kernel.Modal (hermetic_cache_sound_iff_factors, undeclared_env_breaks_cache_wall), monotonic lower-bound contracts (atLeast_closed_under_growth, exactCount_breaks_on_growth_witness), headroom-gated backpressure viability (headroom_backpressure_gate_preserves_viability, unthrottled_thrashing_cliff_collapses_wall), lossless salvage reachability via Becoming.Kernel.FiniteCounting.Reach (salvage_preserves_recovery_reach, unsalvaged_destructive_clean_irreversible_wall), and both non-entailments (finite_green_trains_never_certify_eternal, throughput_optimality_not_entails_care). Not proved and outside this package (Rule 2 limitations): empirical calibration of overhead G, linear work L, contention c, or reserve floors on live multi-agent systems; completeness of real build cache keys against hidden ambient environment; certification of eternal batch health from finite green prefixes; or deriving normative care obligations from throughput metrics.",
+  "scope": "BatchCoordination (Row BO9, 0-axiom Init-only L1 constructive package): formalizes multi-agent batch coordination laws across four modules importing only Init, Becoming.Kernel.Modal, and Becoming.Kernel.FiniteCounting: (1) BatchAmortization: micro-batch amortization viability cone (totalDraw, avgDrawLt, singleton_exceeds_cap_wall, oversized_batch_exceeds_cap_wall, microbatch_viability_cone_sandwich), bottleneck migration over nonempty capacity lists (raise_non_bottleneck_preserves_minCap, raise_unique_bottleneck_migrates_to_second), and sharded single-writer + deferred derived view separation (disjoint_shard_updates_commute, deferred_reduce_eq_eager_reduce, deferred_reduce_saves_global_draws); (2) GroupFaultIsolation: logarithmic fault bisection (bisect_isolates_fault_within_log), Drop-on-Red healthy landing vs. collective rollback (drop_on_red_lands_all_healthy, collective_rollback_lands_zero_witness), and the pairwise interaction fault wall (pairwise_interaction_wall, solo_attribution_blind_to_pairwise_interaction, pairwise_conflict_minimal_witness); (3) HermeticCacheAndBackpressure: hermetic content-addressed caching via Becoming.Kernel.Modal (hermetic_cache_sound_iff_factors, undeclared_env_breaks_cache_wall), monotonic lower-bound contracts (atLeast_closed_under_growth, exactCount_breaks_on_growth_witness), headroom-gated backpressure viability (headroom_backpressure_gate_preserves_viability, unthrottled_thrashing_cliff_collapses_wall), lossless salvage reachability via Becoming.Kernel.FiniteCounting.Reach (salvage_preserves_recovery_reach, unsalvaged_destructive_clean_irreversible_wall), and both non-entailments (finite_green_trains_never_certify_eternal, throughput_optimality_not_entails_care); and (4) AdaptiveVilleBoundary (Row FC2): predictable-plugin supermartingale invariance and finite-horizon Ville maximal inequality (predictable_step_supermartingale, stopped_supermartingale_le, ville_maximal_inequality), and the adaptation-bandwidth failure wall (ewma_step_slew_le, ewma_qnonneg_slew_le, drift_exceeds_bandwidth_lag, downward_shift_blindness_wall). Not proved and outside this package (Rule 2 limitations): empirical calibration of overhead G, linear work L, contention c, or reserve floors on live multi-agent systems; completeness of real build cache keys against hidden ambient environment; certification of eternal batch health from finite green prefixes; or deriving normative care obligations from throughput metrics.",
   "source_paths": {
     "BatchCoordination": "batch-coordination/BatchCoordination.lean",
+    "BatchCoordination.AdaptiveVilleBoundary": "batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean",
     "BatchCoordination.BatchAmortization": "batch-coordination/BatchCoordination/BatchAmortization.lean",
     "BatchCoordination.GroupFaultIsolation": "batch-coordination/BatchCoordination/GroupFaultIsolation.lean",
     "BatchCoordination.HermeticCacheAndBackpressure": "batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean"
   },
   "source_sha256": {
-    "BatchCoordination": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
-    "BatchCoordination.BatchAmortization": "e5fad36da617d46b5d0cbfe2573bd883fe98665baf745d1fdb5ed99c54d6fea7",
+    "BatchCoordination": "d4829ae2c52e4ceeccf86dc00db3efd1cc9255dece9fe8ba19176c44e133e9bf",
+    "BatchCoordination.AdaptiveVilleBoundary": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
+    "BatchCoordination.BatchAmortization": "b5433b9e29a44e2bae38d2b6944541ecbdd44101d03d12a86ac57b53df3b6b8d",
     "BatchCoordination.GroupFaultIsolation": "ed766e91a1c30034775847a157f9923b761127addace016de3e4effe26a6a800",
     "BatchCoordination.HermeticCacheAndBackpressure": "3c5fec194ffecc6eced3a4b7d73883c41755054a1c91493f9133869743626e23"
   },
@@ -582,11 +791,12 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T204351.308345Z",
+  "utc": "20261207T232520.681324Z",
   "zero_axiom_modules": [
     "BatchCoordination.BatchAmortization",
     "BatchCoordination.GroupFaultIsolation",
     "BatchCoordination.HermeticCacheAndBackpressure",
+    "BatchCoordination.AdaptiveVilleBoundary",
     "BatchCoordination"
   ]
 }

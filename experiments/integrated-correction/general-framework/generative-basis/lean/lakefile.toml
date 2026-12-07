@@ -769,3 +769,38 @@ roots = ["AttentionCommonsFraming"]
 name = "TypeIIIQNEC"
 srcDir = "typeiii-qnec"
 roots = ["TypeIIIQNEC"]
+
+[[lean_lib]]
+name = "DiscreteLorentzianSplitting"
+srcDir = "discrete-lorentzian-splitting"
+roots = ["DiscreteLorentzianSplitting"]
+
+[[lean_lib]]
+name = "LivingMindMap"
+srcDir = "living-mind-map"
+roots = ["LivingMindMap"]
+
+[[lean_lib]]
+name = "NonlinearNullConeGravity"
+srcDir = "nonlinear-nullcone-gravity"
+roots = ["NonlinearNullConeGravity"]
+
+[[lean_lib]]
+name = "Wall2QuantumGravityNoGo"
+srcDir = "wall2-qg-nogo"
+roots = ["Wall2QuantumGravityNoGo"]
+
+[[lean_lib]]
+name = "LorentzianSplittingTheorem"
+srcDir = "lorentzian-splitting-theorem"
+roots = ["LorentzianSplittingTheorem"]
+
+[[lean_lib]]
+name = "ApproxHSMIAndEffectiveQNEC"
+srcDir = "approx-hsmi-effective-qnec"
+roots = ["ApproxHSMIAndEffectiveQNEC"]
+
+[[lean_lib]]
+name = "ApproxHSMIAndFiniteCapacityQNEC"
+srcDir = "approx-hsmi-finite-capacity"
+roots = ["ApproxHSMIAndFiniteCapacityQNEC"]

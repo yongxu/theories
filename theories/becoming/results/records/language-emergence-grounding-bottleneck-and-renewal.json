@@ -332,18 +332,18 @@
       "declarations": [
         "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness"
       ],
-      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc"
+      "sha256": "5a82425d358ecddf3d96f2747e0ff390a1382473332f19cc9c74f5eed85a0256"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "1e0779efbc0edaafc36e3afddb1c06792de0963c0b4db8aa4e9ba10d7e927b45"
+      "sha256": "9d61c9c9170b45f7c224a08fba95914051d95a0e85b1c210b8f4c23fd090040d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/check_language_emergence_grounding.py",
       "role": "integration",
-      "sha256": "395bb956690edb6c3a5858011d885bf50ea3d34c20edfd6fa1e7bef51e2ccb2c"
+      "sha256": "06ebc0ab5186c948d426ef731e1e46d06b3f42d785953de00702ab1b737403c5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/test_language_emergence_grounding_tampers.py",

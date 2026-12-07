@@ -139,11 +139,12 @@ theorem q4_atemporal_cadence_witness (n switchCost r₀ floor : Nat)
     r₀ - (2 * n - 1 + switchCost) < floor := by
   cases Nat.lt_or_ge r₀ (2 * n - 1 + switchCost) with
   | inl hLt =>
-    have hZero : r₀ - (2 * n - 1 + switchCost) = 0 := nat_sub_eq_zero_of_le (Nat.le_of_lt hLt)
+    have hZero : r₀ - (2 * n - 1 + switchCost) = 0 :=
+      Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)
     rw [hZero]
     exact hFloorPos
   | inr hGe =>
-    exact nat_sub_lt_left_of_lt_add hGe (Nat.add_comm floor _ ▸ hExceeds)
+    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hExceeds)
 
 /-- `Q5` witness: two releases each drawing `2` from shared reserve `3` are each solo-viable
 (`3 - 2 ≥ 1`), yet concurrent unserialized execution exhausts reserve below `1` (`3 - 4 = 0 < 1`). -/
@@ -221,10 +222,10 @@ theorem ea2_unbounded_tom_burn_breaches_floor
   unfold ea2StepReserve
   cases Nat.lt_or_ge reserve (baseDraw + tomDepth * burnPerDepth) with
   | inl hLt =>
-    rw [nat_sub_eq_zero_of_le (Nat.le_of_lt hLt)]
+    rw [Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)]
     exact hFloorPos
   | inr hGe =>
-    exact nat_sub_lt_left_of_lt_add hGe (Nat.add_comm floor _ ▸ hBurnExceeds)
+    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hBurnExceeds)
 
 /-- Concrete EA2 depth witness: for any `reserve`, `tomDepth = reserve + 1` with `burnPerDepth = 1`
 always breaches any positive `floor`. -/
@@ -278,10 +279,10 @@ theorem grammar_typing_cannot_prevent_physical_deficit
     s.reserve - s.mandatoryDraw < s.floor := by
   cases Nat.lt_or_ge s.reserve s.mandatoryDraw with
   | inl hLt =>
-    rw [nat_sub_eq_zero_of_le (Nat.le_of_lt hLt)]
+    rw [Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)]
     exact hFloorPos
   | inr hGe =>
-    exact nat_sub_lt_left_of_lt_add hGe (Nat.add_comm s.floor s.mandatoryDraw ▸ hDeficit)
+    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl _) hGe (Nat.add_comm _ _ ▸ hDeficit)
 
 /-- Concrete 100%-provenance-typed agent specification hitting the physical resource wall. -/
 def concreteCleanTypedDeficitAgent : AlignmentGrammarSpec where

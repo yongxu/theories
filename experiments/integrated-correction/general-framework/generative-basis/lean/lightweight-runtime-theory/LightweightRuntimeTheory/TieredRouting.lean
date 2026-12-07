@@ -1,3 +1,5 @@
+import Becoming.Kernel.FiniteCounting
+
 /-!
 # LightweightRuntimeTheory.TieredRouting
 
@@ -22,108 +24,6 @@ fast/slow routing cost-latency frontiers and boundary-completeness viability bou
 
 namespace LightweightRuntimeTheory
 
-/-! ## 0. Strictly `0`-Axiom `Nat` Arithmetic Helpers -/
-
-theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
-  induction a with
-  | zero =>
-    rw [Nat.zero_add, Nat.zero_mul, Nat.zero_add]
-  | succ k ih =>
-    rw [Nat.succ_add, Nat.succ_mul, ih, Nat.succ_mul, Nat.add_assoc, Nat.add_comm (b * c) c, Nat.add_assoc]
-
-theorem nat_mul_lt_mul_of_pos_left {a b c : Nat} (hab : a < b) (hc : 0 < c) :
-    c * a < c * b := by
-  induction c with
-  | zero => cases Nat.not_lt_zero _ hc
-  | succ k ih =>
-    cases k with
-    | zero =>
-      rw [Nat.one_mul, Nat.one_mul]
-      exact hab
-    | succ m =>
-      have hSub : (m + 1) * a < (m + 1) * b := ih (Nat.succ_pos m)
-      rw [Nat.succ_mul (m + 1) a, Nat.succ_mul (m + 1) b]
-      exact Nat.add_lt_add hSub hab
-
-theorem nat_sub_add_cancel {a b : Nat} (h : a ≤ b) : (b - a) + a = b := by
-  induction a generalizing b with
-  | zero => rw [Nat.sub_zero, Nat.add_zero]
-  | succ k ih =>
-    cases b with
-    | zero => cases Nat.not_lt_zero _ h
-    | succ m =>
-      rw [Nat.succ_sub_succ, Nat.add_succ]
-      exact congrArg Nat.succ (ih (Nat.le_of_succ_le_succ h))
-
-theorem nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a := by
-  induction a generalizing b with
-  | zero =>
-    rw [Nat.sub_zero]
-    exact h
-  | succ k ih =>
-    cases b with
-    | zero => cases Nat.not_lt_zero _ h
-    | succ m =>
-      rw [Nat.succ_sub_succ]
-      exact ih (Nat.lt_of_succ_lt_succ h)
-
-theorem nat_le_sub_of_add_le {a b c : Nat} (h : a + b ≤ c) : a ≤ c - b := by
-  induction b generalizing a c with
-  | zero =>
-    rw [Nat.sub_zero]
-    rw [Nat.add_zero] at h
-    exact h
-  | succ k ih =>
-    cases c with
-    | zero =>
-      rw [Nat.add_succ] at h
-      cases Nat.not_lt_zero _ h
-    | succ m =>
-      rw [Nat.succ_sub_succ]
-      rw [Nat.add_succ] at h
-      exact ih (Nat.le_of_succ_le_succ h)
-
-theorem nat_add_le_of_le_sub {a b c : Nat} (hbc : b ≤ c) (h : a ≤ c - b) : a + b ≤ c := by
-  induction b generalizing a c with
-  | zero =>
-    rw [Nat.sub_zero] at h
-    rw [Nat.add_zero]
-    exact h
-  | succ k ih =>
-    cases c with
-    | zero => cases Nat.not_lt_zero _ hbc
-    | succ m =>
-      rw [Nat.succ_sub_succ] at h
-      rw [Nat.add_succ]
-      exact Nat.succ_le_succ (ih (Nat.le_of_succ_le_succ hbc) h)
-
-theorem nat_sub_eq_zero_of_le {a b : Nat} (h : a ≤ b) : a - b = 0 := by
-  induction b generalizing a with
-  | zero =>
-    cases a with
-    | zero => rfl
-    | succ k => cases Nat.not_lt_zero _ h
-  | succ k ih =>
-    cases a with
-    | zero => exact Nat.zero_sub _
-    | succ m =>
-      rw [Nat.succ_sub_succ]
-      exact ih (Nat.le_of_succ_le_succ h)
-
-theorem nat_sub_lt_left_of_lt_add {k n m : Nat} (hkn : k ≤ n) (h : n < k + m) : n - k < m := by
-  induction k generalizing n m with
-  | zero =>
-    rw [Nat.sub_zero]
-    rw [Nat.zero_add] at h
-    exact h
-  | succ j ih =>
-    cases n with
-    | zero => cases Nat.not_lt_zero _ hkn
-    | succ p =>
-      rw [Nat.succ_sub_succ]
-      rw [Nat.succ_add] at h
-      exact ih (Nat.le_of_succ_le_succ hkn) (Nat.lt_of_succ_lt_succ h)
-
 /-! ## 1. Exact Latency-Cost Algebra for Two-Tier Fast/Slow Routing -/
 
 /-- Total cost of routing `T - K` calls on the fast path (`cFast`) and `K` calls on the slow path (`cSlow`). -/
@@ -136,10 +36,10 @@ def precheckCost (cFast cSlow T K : Nat) : Nat :=
 
 theorem always_slow_split (cSlow T K : Nat) (hKT : K ≤ T) :
     T * cSlow = (T - K) * cSlow + K * cSlow := by
-  have hSum : (T - K) + K = T := nat_sub_add_cancel hKT
+  have hSum : (T - K) + K = T := Becoming.Naturals.sub_add_cancel hKT
   calc
     T * cSlow = ((T - K) + K) * cSlow := by rw [hSum]
-    _ = (T - K) * cSlow + K * cSlow := nat_add_mul (T - K) K cSlow
+    _ = (T - K) * cSlow + K * cSlow := Becoming.add_mul_split (T - K) K cSlow
 
 /-- **Exact Tiered-Routing Speedup (`fast_slow_strictly_cheaper_than_always_slow`):**
 Whenever `cFast < cSlow` and at least one call stays on the fast path (`K < T`),
@@ -150,9 +50,10 @@ theorem fast_slow_strictly_cheaper_than_always_slow
     (hSomeFast : K < T) :
     tieredCost cFast cSlow T K < T * cSlow := by
   have hLe : K ≤ T := Nat.le_of_lt hSomeFast
-  have hPos : 0 < T - K := nat_sub_pos_of_lt hSomeFast
+  have hPos : 0 < T - K :=
+    (Becoming.CoreHelpers.positiveFloor Nat.zero_lt_one).mpr (Nat.add_comm K 1 ▸ hSomeFast)
   have hLeft : (T - K) * cFast < (T - K) * cSlow :=
-    nat_mul_lt_mul_of_pos_left hCheaper hPos
+    Becoming.Naturals.mul_lt_mul_of_pos hPos hCheaper
   have hStep : (T - K) * cFast + K * cSlow < (T - K) * cSlow + K * cSlow :=
     Nat.add_lt_add_right hLeft (K * cSlow)
   rw [← always_slow_split cSlow T K hLe] at hStep
@@ -226,7 +127,7 @@ theorem single_step_preserves_floor
     cases hRoom : Nat.ble (floor + s.draw) reserve
     · exact hRes
     · have hLe : floor + s.draw ≤ reserve := Nat.le_of_ble_eq_true hRoom
-      exact nat_le_sub_of_add_le hLe
+      exact Becoming.Naturals.le_sub_of_add_le (Nat.add_comm s.draw floor ▸ hLe)
 
 /-- **Boundary-Complete Inductive Viability (`boundary_complete_fast_slow_preserves_viability`):**
 If `floor ≤ reserve` initially, non-boundary fast-path calls carry zero net drain, and every
@@ -253,14 +154,12 @@ theorem nat_sub_lt_of_lt_add_pos_floor {floor reserve draw : Nat}
     reserve - draw < floor := by
   cases Nat.lt_or_ge reserve draw with
   | inl hLt =>
-    have hZero : reserve - draw = 0 := nat_sub_eq_zero_of_le (Nat.le_of_lt hLt)
+    have hZero : reserve - draw = 0 := Becoming.sub_eq_zero_of_le (Nat.le_of_lt hLt)
     rw [hZero]
     exact hPos
   | inr hGe =>
-    have hDrain' : reserve < draw + floor := by
-      rw [Nat.add_comm]
-      exact hDrain
-    exact nat_sub_lt_left_of_lt_add hGe hDrain'
+    exact Becoming.CoreHelpers.sub_lt_of_lt_add (Nat.le_refl draw) hGe
+      (Nat.add_comm floor draw ▸ hDrain)
 
 /-- **Missed-Boundary Converse Wall (`missed_boundary_breaks_fast_path_wall`):**
 If `0 < floor` and even one boundary-crossing step with `reserve < floor + draw` slips past

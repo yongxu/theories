@@ -66,7 +66,7 @@ class DaoliGrammarTamperTests(unittest.TestCase):
             tdir = Path(td)
             pos = tdir / "Pos.lean"
             pos.write_text(
-                "import DaoliGrammar.Substrate\n"
+                "import DaoliGrammar.SemiringFieldFiber\n"
                 "example : ¬ CognitiveSubstrate.Idempotent CognitiveSubstrate.gf2Field.toValueBase :=\n"
                 "  CognitiveSubstrate.idempotent_base_cannot_be_field CognitiveSubstrate.gf2Field\n",
                 encoding="utf-8",
@@ -76,7 +76,7 @@ class DaoliGrammarTamperTests(unittest.TestCase):
 
             neg = tdir / "Neg.lean"
             neg.write_text(
-                "import DaoliGrammar.Substrate\n"
+                "import DaoliGrammar.SemiringFieldFiber\n"
                 "example : CognitiveSubstrate.Idempotent CognitiveSubstrate.gf2Field.toValueBase :=\n"
                 "  CognitiveSubstrate.idempotent_base_cannot_be_field CognitiveSubstrate.gf2Field\n",
                 encoding="utf-8",

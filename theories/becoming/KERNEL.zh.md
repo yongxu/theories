@@ -71,7 +71,7 @@
 - **零依赖 WASM 与中文语义接口**：无导入 `wasm32` 内核（`daoli-kernel` v1.1 零公理校验、`daoli-smt`、`daoli-cgg` `Op 14`/`Op 15` 四态中文解析器，严格保留 `OPEN_LOCUS` 未知词）支撑 [`tools/daoli.py`](../../tools/daoli.py) 与 [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md)。
 - **10 秒上手检验**：`python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`
 - **完整索引与历史归档**：
-  - 经纬活镜（一动四柱 × 145 活跃扩展域实扫工具箱）：**[LIVING-LENSES.zh.md](LIVING-LENSES.zh.md)**
+  - 经纬活镜（一动四柱 × 152 活跃扩展域实扫工具箱）：**[LIVING-LENSES.zh.md](LIVING-LENSES.zh.md)**
   - 全量 `Becoming.*` 逻辑分层、扇入榜与待折叠清单：**[KERNEL-INDEX.md](results/KERNEL-INDEX.md)**
   - 三层分级 816 条结果登记：**[RESULTS.md](../../RESULTS.md)** · 理论关联图：**[THEORY-GRAPH.zh.md](results/THEORY-GRAPH.zh.md)**
   - 2026 年 12 月 7 日瘦身前全文完整归档：**[history/KERNEL-2026-12-07.zh.md](history/KERNEL-2026-12-07.zh.md)**

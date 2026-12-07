@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 145,
+  "manifest_total_modules": 152,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 129,
+    "living-lens": 136,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 53,
+  "zero_fan_in_total": 55,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 56,
+      "fan_in": 61,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -220,7 +220,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 39,
+      "fan_in": 40,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -241,7 +241,7 @@
     {
       "module": "QuantumOperatorLayer",
       "role": "spine-operational",
-      "fan_in": 22,
+      "fan_in": 23,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -328,14 +328,14 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 21,
-      "zero_axiom_count": 11,
+      "module_count": 22,
+      "zero_axiom_count": 12,
       "mathlib_count": 10,
       "verified_pillar_coverage": {
-        "P1": 21,
-        "P2": 20,
-        "P3": 18,
-        "P4": 17
+        "P1": 22,
+        "P2": 21,
+        "P3": 19,
+        "P4": 18
       },
       "modules": [
         "BipolarOpenTower",
@@ -344,6 +344,7 @@
         "EvolutionaryWay",
         "Item12ScopePhaseBoundary",
         "LivingCoexistence",
+        "LivingMindMap",
         "MindGenesisChain",
         "OpenCarrierEmergence",
         "OpenCarrierIdentity",
@@ -465,17 +466,19 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 26,
-      "zero_axiom_count": 3,
-      "mathlib_count": 23,
+      "module_count": 32,
+      "zero_axiom_count": 4,
+      "mathlib_count": 28,
       "verified_pillar_coverage": {
-        "P1": 23,
-        "P2": 23,
-        "P3": 21,
-        "P4": 15
+        "P1": 29,
+        "P2": 29,
+        "P3": 27,
+        "P4": 20
       },
       "modules": [
         "AlgebraicCancellation",
+        "ApproxHSMIAndEffectiveQNEC",
+        "ApproxHSMIAndFiniteCapacityQNEC",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalContinuumPreGeometry",
@@ -483,13 +486,16 @@
         "CausalMetricEquivalence",
         "CausalSpaceProjection",
         "CrossScaleUnification",
+        "DiscreteLorentzianSplitting",
         "EntropyProduction",
         "FoldBifurcation",
         "GravityAttractionBridge",
         "InevitableLaws",
         "InfiniteDimOperational",
         "LorentzianContinuumEmergence",
+        "LorentzianSplittingTheorem",
         "MultiObserverNoGo",
+        "NonlinearNullConeGravity",
         "QuantumDeepFoundations",
         "QuantumFrontierFoundations",
         "QuantumMultiBody",
@@ -500,7 +506,8 @@
         "SlowingDown",
         "Tier1UnifiedSpine",
         "TypeIIIQNEC",
-        "UmegakiDPI"
+        "UmegakiDPI",
+        "Wall2QuantumGravityNoGo"
       ],
       "razor": {
         "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",
@@ -830,7 +837,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 8,
+      "fan_in": 9,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -887,7 +894,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 7,
+      "fan_in": 10,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1456,7 +1463,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 22,
+      "fan_in": 23,
       "file_count": 20,
       "direct_pillars": [
         "P1",
@@ -1482,7 +1489,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 56,
+      "fan_in": 61,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1617,7 +1624,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 39,
+      "fan_in": 40,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1906,7 +1913,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2825,7 +2832,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -3491,7 +3498,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 6,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3626,7 +3633,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 4,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -3678,7 +3685,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3701,7 +3708,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P3"
@@ -3779,7 +3786,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P3",
@@ -4047,7 +4054,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 4,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4143,7 +4150,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4167,7 +4174,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 5,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4222,7 +4229,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4277,7 +4284,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4293,6 +4300,199 @@
         "CFP9AnalyticFrontiers",
         "OperationalSpace",
         "QuantumFrontierFoundations"
+      ]
+    },
+    {
+      "module": "DiscreteLorentzianSplitting",
+      "source": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity",
+        "CausalMetricEquivalence"
+      ]
+    },
+    {
+      "module": "LivingMindMap",
+      "source": "living-mind-map/LivingMindMap.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "ConstructiveSynthesis",
+        "HumanAICoLearning",
+        "ProtoValenceGenesis"
+      ]
+    },
+    {
+      "module": "NonlinearNullConeGravity",
+      "source": "nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge",
+        "OperationalSpace"
+      ]
+    },
+    {
+      "module": "Wall2QuantumGravityNoGo",
+      "source": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 1,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity",
+        "CausalFlowPhysics",
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "OperationalSpace",
+        "QuantumFrontierFoundations",
+        "QuantumOperatorLayer",
+        "TypeIIIQNEC"
+      ]
+    },
+    {
+      "module": "LorentzianSplittingTheorem",
+      "source": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "OperationalSpace",
+        "ScaleRenormalization"
+      ]
+    },
+    {
+      "module": "ApproxHSMIAndEffectiveQNEC",
+      "source": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "LorentzianContinuumEmergence",
+        "OperationalSpace",
+        "TypeIIIQNEC"
+      ]
+    },
+    {
+      "module": "ApproxHSMIAndFiniteCapacityQNEC",
+      "source": "approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge",
+        "OperationalSpace",
+        "QuantumFrontierFoundations",
+        "TypeIIIQNEC",
+        "Wall2QuantumGravityNoGo"
       ]
     }
   ]

@@ -2894,6 +2894,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-784e3e15d799"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/HeadlineContracts.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/HeadlineContracts.lean`
+
+Imports: `LorentzianSplittingTheorem`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-619dc251989d"></a>
 
 <details>
@@ -3363,6 +3378,21 @@ Contains 25 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-974992016cf5"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean`
+
+Imports: `NonlinearNullConeGravity`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-1114c518d8b7"></a>
 
 <details>
@@ -3398,7 +3428,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>ProbabilisticLearning.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean`
 
@@ -3549,6 +3579,21 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 `experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/HeadlineContracts.lean`
 
 Imports: `TypeIIIQNEC`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-2f5b063b25d2"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/HeadlineContracts.lean`
+
+Imports: `Wall2QuantumGravityNoGo`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 

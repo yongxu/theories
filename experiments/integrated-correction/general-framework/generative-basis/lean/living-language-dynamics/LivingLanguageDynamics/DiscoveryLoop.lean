@@ -60,14 +60,6 @@ theorem eqBool_false_of_ne_lt {b a : Nat} (hlt : b < a) : eqBool a b = false := 
     | zero => exact absurd hlt (Nat.not_lt_zero (b' + 1))
     | succ a' => exact ih (Nat.lt_of_succ_lt_succ hlt)
 
-/-- Structural proof of `(r + k) - k = r` without importing `propext`. -/
-theorem nat_add_sub_cancel (r k : Nat) : (r + k) - k = r := by
-  induction k with
-  | zero => rfl
-  | succ k' ih =>
-    change Nat.succ (r + k') - Nat.succ k' = r
-    exact (Nat.succ_sub_succ (r + k') k').trans ih
-
 /-- Generic step iteration helper. -/
 def iterStep {α : Type} (step : α → α) : Nat → α → α
   | 0, st => st

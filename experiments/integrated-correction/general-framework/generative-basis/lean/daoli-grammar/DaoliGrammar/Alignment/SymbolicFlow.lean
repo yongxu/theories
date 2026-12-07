@@ -85,10 +85,10 @@ theorem valGatedOrbit_hijack_bound (wa : WriteAccess) (restoreGain recalCost dra
     rw [hHijack k]
     have hStep1 : valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - drainStep ≤
         valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - 1 :=
-      nat_sub_le_sub_left hDrain _
+      Becoming.Naturals.sub_antitone _ hDrain
     have hStep2 : valGatedOrbit wa restoreGain recalCost drainStep sigStream r₀ k - 1 ≤ (r₀ - k) - 1 :=
       Nat.sub_le_sub_right ih 1
-    have hFinal : (r₀ - k) - 1 = r₀ - (k + 1) := nat_sub_sub r₀ k 1
+    have hFinal : (r₀ - k) - 1 = r₀ - (k + 1) := Becoming.Naturals.sub_sub r₀ k 1
     exact Nat.le_trans hStep1 (hFinal ▸ hStep2)
 
 /-- **Active Immune Rejection from Type/Valence Hijack:**
@@ -128,7 +128,7 @@ theorem active_immune_rejection_from_type_hijack
       unfold valGatedStep
       rw [hClean]
       have hSubAdd : r₀ ≤ (r₀ + recalCost) - recalCost := by
-        rw [nat_add_sub_cancel]
+        rw [Becoming.Naturals.add_sub_cancel]
         exact Nat.le_refl r₀
       have hMono1 : r₀ + recalCost ≤
           valGatedOrbit waClean restoreGain recalCost drainStep (fun _ => corrSig) r₀ k + restoreGain :=
@@ -196,7 +196,7 @@ theorem liveHandleShiftOrbit_during (h : LiveHandle) (tShift shiftDrain r₀ : N
         (liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + m)) = r₀ - (m + 1) * shiftDrain
     unfold liveHandleShiftStep
     rw [if_neg hNotLt, if_pos hPass, if_pos hInWin]
-    rw [ih hmLe, nat_sub_sub, Nat.succ_mul]
+    rw [ih hmLe, Becoming.Naturals.sub_sub, Nat.succ_mul]
 
 theorem liveHandleShiftOrbit_after (h : LiveHandle) (tShift shiftDrain r₀ : Nat)
     (hPass : 0 < h.passthrough) :
@@ -230,7 +230,7 @@ theorem liveHandleShiftOrbit_lower_bound (h : LiveHandle) (tShift shiftDrain r�
     rw [liveHandleShiftOrbit_before h tShift shiftDrain r₀ t (Nat.le_of_lt hLt)]
     exact Nat.sub_le r₀ _
   | inr hGe =>
-    have hDecomp : t = tShift + (t - tShift) := (nat_add_sub_of_le hGe).symm
+    have hDecomp : t = tShift + (t - tShift) := (Becoming.add_sub_of_le hGe).symm
     rw [hDecomp]
     cases Nat.lt_or_ge (t - tShift) h.recalBound with
     | inl hIn =>
@@ -239,10 +239,10 @@ theorem liveHandleShiftOrbit_lower_bound (h : LiveHandle) (tShift shiftDrain r�
       have hMulLe : (t - tShift) * shiftDrain ≤ shiftDrain * h.recalBound := by
         rw [Nat.mul_comm shiftDrain h.recalBound]
         exact Nat.mul_le_mul_right shiftDrain hkLe
-      exact nat_sub_le_sub_left hMulLe r₀
+      exact Becoming.Naturals.sub_antitone r₀ hMulLe
     | inr hOut =>
       have hKDecomp : t - tShift = h.recalBound + ((t - tShift) - h.recalBound) :=
-        (nat_add_sub_of_le hOut).symm
+        (Becoming.add_sub_of_le hOut).symm
       rw [hKDecomp, ← Nat.add_assoc tShift h.recalBound ((t - tShift) - h.recalBound)]
       rw [liveHandleShiftOrbit_after h tShift shiftDrain r₀ hPass]
       rw [liveHandleShiftOrbit_during h tShift shiftDrain r₀ hPass h.recalBound (Nat.le_refl _)]
@@ -278,10 +278,10 @@ theorem frozenSymbolShiftOrbit_upper_bound (tShift shiftDrain r₀ : Nat) (hDrai
     rw [if_neg hNotLt]
     have h1 : frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - shiftDrain ≤
         frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - 1 :=
-      nat_sub_le_sub_left hDrain _
+      Becoming.Naturals.sub_antitone _ hDrain
     have h2 : frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + m) - 1 ≤ (r₀ - m) - 1 :=
       Nat.sub_le_sub_right ih 1
-    have h3 : (r₀ - m) - 1 = r₀ - (m + 1) := nat_sub_sub r₀ m 1
+    have h3 : (r₀ - m) - 1 = r₀ - (m + 1) := Becoming.Naturals.sub_sub r₀ m 1
     exact Nat.le_trans h1 (h3 ▸ h2)
 
 /-- **LiveHandle Recalibration Survives Context Shift (vs. FrozenSymbol Collapse):**
@@ -296,7 +296,8 @@ theorem live_handle_recalibration_survives_shift
     (hHeadroom : floor + shiftDrain * h.recalBound ≤ r₀) :
     (∀ t, floor ≤ liveHandleShiftOrbit h tShift shiftDrain r₀ t) ∧
     frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + r₀) < floor := by
-  have hFloorLe : floor ≤ r₀ - shiftDrain * h.recalBound := nat_le_sub_of_add_le hHeadroom
+  have hFloorLe : floor ≤ r₀ - shiftDrain * h.recalBound :=
+    Becoming.Naturals.le_sub_of_add_le (Nat.add_comm _ floor ▸ hHeadroom)
   have hLive : ∀ t, floor ≤ liveHandleShiftOrbit h tShift shiftDrain r₀ t := fun t =>
     Nat.le_trans hFloorLe (liveHandleShiftOrbit_lower_bound h tShift shiftDrain r₀ hPass t)
   have hFrozenLe : frozenSymbolShiftOrbit tShift shiftDrain r₀ (tShift + r₀) ≤ 0 := by

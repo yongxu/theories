@@ -230,7 +230,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/living-language-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c42f9aa541875d98a0bbe445f78f9c3d6727d9743dc292ffe0c22a22a808e4b5"
+      "sha256": "91a71914f8467940b6e92ea2a4e3d38b5a17cf2aec3322ced7c5cb4547ee3eba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/check_living_language_dynamics.py",

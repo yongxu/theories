@@ -427,6 +427,57 @@
       "manifest": "papers/attention-commons-and-concurrent-framing/citations.json",
       "verifier": "papers/attention-commons-and-concurrent-framing/verify_citations.py",
       "notes": "ACF1 AttentionCommonsFraming strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 96 kernel-audited theorems / 361 kernel-audited decls, [] axioms, 13/13 tampers, receipt SHA-256 58b86e369602e6e6b3187fa0235a050f222478add804c04002e7758d493206c4) + 720-episode pre-registered pure-stdlib boundary lab (18 conditions x 40 held-out seeds x 120 steps, 8/8 hypotheses SUPPORTED, ablation_breaks=4, summary SHA-256 6eab8490b5c4f1b22632354bab0102bca94fcb3af5ef59cc342f6c3b35fb0ebb; NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    {
+      "id": "paper27",
+      "series_number": 27,
+      "title": "活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合",
+      "language": "zh+en",
+      "row": "LMM1",
+      "status": "on_main",
+      "directory": "papers/living-mind-full-map",
+      "manuscripts": [
+        "papers/living-mind-full-map/paper-zh.md",
+        "papers/living-mind-full-map/paper-en.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/living-mind-full-map/citations.json",
+      "verifier": "papers/living-mind-full-map/verify_citations.py",
+      "notes": "LMM1 LivingMindMap strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 195 kernel-audited theorems / 736 kernel-audited decls, [] axioms, 13/13 tampers, receipt SHA-256 5683a68d066edbd09d29a1adacfcbc8314214fbf7dc6a86a1020bbce74d28f1a) + 1,000-episode pre-registered pure-stdlib boundary lab (25 regimes x 40 held-out seeds x 120 steps, 9/9 hypotheses SUPPORTED, summary SHA-256 6359373f4ca933ddc6e2c8aa60353dd351f1e87d38ec006fc5d8b978bb16438d; NEVER_CERTIFIED_BY_FINITE_LOGS) + 57-character honest Full-Map atlas (12 exact_operator / 23 structural_locus / 22 partial_open_edge; daoli-glyph-dag.json untouched)."
+    },
+    {
+      "id": "paper28",
+      "series_number": 28,
+      "title": "Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls",
+      "language": "en+zh",
+      "row": "PP8",
+      "status": "on_main",
+      "directory": "papers/emergent-spacetime-and-gravity-window",
+      "manuscripts": [
+        "papers/emergent-spacetime-and-gravity-window/paper-en.md",
+        "papers/emergent-spacetime-and-gravity-window/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/emergent-spacetime-and-gravity-window/citations.json",
+      "verifier": "papers/emergent-spacetime-and-gravity-window/verify_citations.py",
+      "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 8 landed gravity/spacetime packages on main (CausalMetricEquivalence 0-ax, GravityAttractionBridge Mathlib, CausalContinuumPreGeometry 0-ax, LorentzianContinuumEmergence Mathlib, TypeIIIQNEC Mathlib, NonlinearNullConeGravity Mathlib, DiscreteLorentzianSplitting 0-ax, Wall2QuantumGravityNoGo Mathlib) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
+    },
+    {
+      "id": "paper29",
+      "series_number": 29,
+      "title": "Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language",
+      "language": "en+zh",
+      "row": "PP8",
+      "status": "on_main",
+      "directory": "papers/finite-capacity-information-flow-and-relational-language",
+      "manuscripts": [
+        "papers/finite-capacity-information-flow-and-relational-language/paper-en.md",
+        "papers/finite-capacity-information-flow-and-relational-language/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/finite-capacity-information-flow-and-relational-language/citations.json",
+      "verifier": "papers/finite-capacity-information-flow-and-relational-language/verify_citations.py",
+      "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, CausalMetricEquivalence 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs."
     }
   ]
 }

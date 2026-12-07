@@ -16,11 +16,11 @@
   "lean_receipt": {
     "package": "LightweightRuntimeTheory",
     "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
-    "sha256": "31e42f0e1f2de9066e1a5b24647f1e4d69b4f024e3533952ba14b6ff4810baec",
+    "sha256": "9380ae4c90418c114f0252a3a80cce7c12fbf768f2c097488925469b64bd0075",
     "expected_toolchain": "leanprover/lean4:v4.30.0-rc2",
-    "expected_total_theorems": 59,
-    "expected_total_declarations": 102,
-    "expected_total_constants": 308,
+    "expected_total_theorems": 48,
+    "expected_total_declarations": 91,
+    "expected_total_constants": 297,
     "expected_axioms": []
   },
   "wasm_receipt": {
@@ -55,7 +55,7 @@
     {
       "id": "lu1_daoli_grammar",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "sha256": "4c244acf7bfb0c7d35f65c9d5f80825dd6d9f25d43edc473a012ecc7929dec32"
+      "sha256": "d294f3a6bfb141379dfb692c1930f66d1b3ce79c9191ef1ff1f5f550d1752496"
     }
   ],
   "anchors": [
