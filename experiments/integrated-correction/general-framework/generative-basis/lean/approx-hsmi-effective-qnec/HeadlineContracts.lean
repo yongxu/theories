@@ -14,6 +14,7 @@ open LorentzianContinuumEmergence
 open QuantumFrontierFoundations
 open CFP9AnalyticFrontiers
 open TypeIIIQNEC
+open UmegakiDPI
 open Filter Topology
 open scoped BigOperators Topology
 
@@ -154,7 +155,7 @@ example : ∀ (f f' f'' f''' f'''' : ℝ → ℝ) (lam : ℝ)
     (∀ x : ℝ, HasDerivAt f'' (f''' x) x) →
     (∀ x : ℝ, HasDerivAt f''' (f'''' x) x) →
     (∀ x ∈ Set.Icc (lam - ℓ_P / Δx) (lam + ℓ_P / Δx), |f'''' x| ≤ 12 * c_UV) →
-    ∀ {lamP : ℝ}, 0 < lamP → ∀ (k : ℕ) (φk : DensityState (QubitConfig k)),
+    ∀ {lamP : ℝ} (h0P : 0 < lamP) (k : ℕ) (φk : DensityState (QubitConfig k)),
     (∃ (γ : ℝ) (N₀ : ℕ), 0 < γ ∧ 1 ≤ N₀ ∧
       (∀ n : ℕ, N₀ ≤ n → (Δx / ℓ_P) ^ 2 ≤ (n : ℝ) ^ 2 →
         -c_KR * krToManifoldRatio β c_act C_kr c_m0 C_m n ≤ f'' lam →
@@ -200,8 +201,8 @@ example : ∀ (cUV cIR ℓP Lcurv : ℝ),
 
 example : ∀ (cUV cIR ℓP Lcurv τ : ℝ),
     0 < cUV → 0 < cIR → 0 < ℓP → 0 < Lcurv →
-    (∃ Δx : ℝ, 0 < Δx ∧ totalWindowDefect cUV cIR ℓP Lcurv Δx ≤ τ) ↔
-      minWindowDefect cUV cIR ℓP Lcurv ≤ τ :=
+    ((∃ Δx : ℝ, 0 < Δx ∧ totalWindowDefect cUV cIR ℓP Lcurv Δx ≤ τ) ↔
+      minWindowDefect cUV cIR ℓP Lcurv ≤ τ) :=
   @ApproxHSMIAndEffectiveQNEC.two_sided_window_nonempty_iff
 
 example : ∀ (cUV cIR ℓP Lcurv : ℝ),

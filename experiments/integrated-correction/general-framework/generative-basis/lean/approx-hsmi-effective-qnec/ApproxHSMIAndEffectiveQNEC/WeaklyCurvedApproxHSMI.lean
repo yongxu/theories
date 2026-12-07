@@ -93,11 +93,10 @@ theorem irDefect_nonneg {cσ cR σSq : ℝ} (hcσ : 0 ≤ cσ) (hcR : 0 ≤ cR)
 
 theorem irDefect_tendsto_zero (cσ cR σSq R : ℝ) :
     Tendsto (irDefect cσ cR σSq R) (𝓝 0) (𝓝 0) := by
-  unfold irDefect
-  have h0 : (cσ * σSq * (0 : ℝ) ^ 2 + cR * |R| * (0 : ℝ) ^ 2) = 0 := by ring
-  simpa only [h0] using
-    ((tendsto_const_nhds.mul (tendsto_id.pow 2)).add
-      (tendsto_const_nhds.mul (tendsto_id.pow 2)))
+  have hC : Continuous (irDefect cσ cR σSq R) := by
+    unfold irDefect
+    fun_prop
+  simpa only [irDefect, zero_pow (by norm_num : 2 ≠ 0), mul_zero, add_zero] using hC.tendsto 0
 
 /-- Recover an exact `TypeIIIQNEC.HalfSidedModularInclusion` from `ApproxHSMI` when `ε_IR = 0`. -/
 noncomputable def ApproxHSMI.toExact {H : Type*} [NormedAddCommGroup H]
@@ -238,12 +237,12 @@ theorem star_shearPhaseOp (δ : ℝ) : star (shearPhaseOp δ) = shearPhaseOp (-�
   rw [ContinuousLinearMap.adjoint_inner_right, lp.inner_eq_tsum, lp.inner_eq_tsum]
   refine tsum_congr fun x => ?_
   rw [shearPhaseOp_apply, shearPhaseOp_apply]
-  change inner ℂ (f x) (((if x = 1 then Complex.exp (Complex.I * ((-δ : ℝ) : ℂ)) else 1) : ℂ) • g x) =
-    inner ℂ (((if x = 1 then Complex.exp (Complex.I * (δ : ℂ)) else 1) : ℂ) • f x) (g x)
-  rw [inner_smul_right, inner_smul_left]
+  change inner ℂ (((if x = 1 then Complex.exp (Complex.I * (δ : ℂ)) else 1) : ℂ) • f x) (g x) =
+    inner ℂ (f x) (((if x = 1 then Complex.exp (Complex.I * ((-δ : ℝ) : ℂ)) else 1) : ℂ) • g x)
+  rw [inner_smul_left, inner_smul_right]
   congr 1
   split_ifs
-  · rw [Complex.star_def, ← Complex.exp_conj]
+  · rw [← Complex.exp_conj]
     congr 1
     simp [mul_neg]
   · simp
@@ -352,6 +351,81 @@ theorem shearedBoostOp_unitary (δ t : ℝ) :
     shearedBoostOp_zero]
   exact ⟨rfl, rfl⟩
 
+theorem clm_conjugate_defect_le {H : Type*} [NormedAddCommGroup H]
+    [NormedSpace ℂ H]
+    (W W' U U' V X : H →L[ℂ] H) (δ : ℝ)
+    (hδ : 0 ≤ δ) (hUV : U * V * U' = X)
+    (hW : ‖W‖ ≤ 1) (hW' : ‖W'‖ ≤ 1) (hU : ‖U‖ ≤ 1) (hU' : ‖U'‖ ≤ 1)
+    (hV : ‖V‖ ≤ 1) (hX : ‖X‖ ≤ 1) (hWm : ‖W - 1‖ ≤ δ) (hW'm : ‖W' - 1‖ ≤ δ) :
+    ‖(W * U * W') * V * (W * U' * W') - X‖ ≤ 4 * δ := by
+  have hMid : W' * V * W - V = (W' - 1) * V * W + V * (W - 1) := by
+    simp only [sub_mul, mul_sub, one_mul, mul_one]
+    abel
+  have hOuter : W * X * W' - X = (W - 1) * X * W' + X * (W' - 1) := by
+    simp only [sub_mul, mul_sub, one_mul, mul_one]
+    abel
+  have hDecomp :
+      (W * U * W') * V * (W * U' * W') - X =
+        W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W' +
+          ((W - 1) * X * W' + X * (W' - 1)) := by
+    rw [← hMid, ← hOuter]
+    calc
+      (W * U * W') * V * (W * U' * W') - X
+          = W * U * (W' * V * W - V) * U' * W' + (W * (U * V * U') * W' - X) := by
+            simp only [mul_sub, sub_mul, mul_assoc]
+            abel
+      _ = W * U * (W' * V * W - V) * U' * W' + (W * X * W' - X) := by rw [hUV]
+  have hMul3 : ∀ A B C : H →L[ℂ] H, ‖A * B * C‖ ≤ ‖A‖ * ‖B‖ * ‖C‖ := fun A B C =>
+    (ContinuousLinearMap.opNorm_comp_le (A * B) C).trans
+      (mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_comp_le A B) (norm_nonneg C))
+  have hMidN : ‖(W' - 1) * V * W + V * (W - 1)‖ ≤ 2 * δ := by
+    have h1 : ‖(W' - 1) * V * W‖ ≤ δ :=
+      (hMul3 (W' - 1) V W).trans (by
+        calc
+          ‖W' - 1‖ * ‖V‖ * ‖W‖ ≤ δ * 1 * 1 :=
+            mul_le_mul (mul_le_mul hW'm hV (norm_nonneg _) hδ) hW (norm_nonneg _)
+              (mul_nonneg hδ zero_le_one)
+          _ = δ := by ring)
+    have h2 : ‖V * (W - 1)‖ ≤ δ :=
+      (ContinuousLinearMap.opNorm_comp_le V (W - 1)).trans (by
+        calc
+          ‖V‖ * ‖W - 1‖ ≤ 1 * δ := mul_le_mul hV hWm (norm_nonneg _) zero_le_one
+          _ = δ := by ring)
+    exact (norm_add_le _ _).trans (by linarith)
+  have hOutN : ‖(W - 1) * X * W' + X * (W' - 1)‖ ≤ 2 * δ := by
+    have h1 : ‖(W - 1) * X * W'‖ ≤ δ :=
+      (hMul3 (W - 1) X W').trans (by
+        calc
+          ‖W - 1‖ * ‖X‖ * ‖W'‖ ≤ δ * 1 * 1 :=
+            mul_le_mul (mul_le_mul hWm hX (norm_nonneg _) hδ) hW' (norm_nonneg _)
+              (mul_nonneg hδ zero_le_one)
+          _ = δ := by ring)
+    have h2 : ‖X * (W' - 1)‖ ≤ δ :=
+      (ContinuousLinearMap.opNorm_comp_le X (W' - 1)).trans (by
+        calc
+          ‖X‖ * ‖W' - 1‖ ≤ 1 * δ := mul_le_mul hX hW'm (norm_nonneg _) zero_le_one
+          _ = δ := by ring)
+    exact (norm_add_le _ _).trans (by linarith)
+  have hWU : ‖W * U‖ ≤ 1 :=
+    (ContinuousLinearMap.opNorm_comp_le W U).trans
+      (by simpa only [one_mul] using mul_le_mul hW hU (norm_nonneg _) zero_le_one)
+  have hU'W' : ‖U' * W'‖ ≤ 1 :=
+    (ContinuousLinearMap.opNorm_comp_le U' W').trans
+      (by simpa only [one_mul] using mul_le_mul hU' hW' (norm_nonneg _) zero_le_one)
+  have hTerm1 : ‖W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W'‖ ≤ 2 * δ := by
+    calc
+      ‖W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W'‖
+          = ‖(W * U) * ((W' - 1) * V * W + V * (W - 1)) * (U' * W')‖ := by
+            simp only [mul_assoc]
+      _ ≤ ‖W * U‖ * ‖(W' - 1) * V * W + V * (W - 1)‖ * ‖U' * W'‖ :=
+          hMul3 (W * U) ((W' - 1) * V * W + V * (W - 1)) (U' * W')
+      _ ≤ 1 * (2 * δ) * 1 :=
+          mul_le_mul (mul_le_mul hWU hMidN (norm_nonneg _) zero_le_one) hU'W' (norm_nonneg _)
+            (by positivity)
+      _ = 2 * δ := by ring
+  rw [hDecomp]
+  exact (norm_add_le _ _).trans (by linarith)
+
 /-- **Concrete Inhabited Sheared Operator Witness (`shearedL2ApproxHSMI`):**
 Perturbs `TypeIIIQNEC.affineHSMIWitness` on `L2Real` by the unitary shear phase `shearPhaseOp δ`,
 yielding a non-trivial `ApproxHSMI L2Real` with `ε_IR = 4 * |δ|`. -/
@@ -368,109 +442,20 @@ noncomputable def shearedL2ApproxHSMI (δ : ℝ) : ApproxHSMI L2Real where
   V_zero := affineTransOp_zero
   V_add := affineTransOp_add
   approx_affine_comm t lam := by
-    let W := shearPhaseOp δ
-    let W' := shearPhaseOp (-δ)
-    let U := affineBoostOp t
-    let U' := affineBoostOp (-t)
-    let V := affineTransOp lam
-    let X := affineTransOp (Real.exp (-2 * Real.pi * t) * lam)
-    have hWX : U * V * U' = X := affine_borchers_wiesbrock t lam
-    have hW_inv : W' * W = 1 := by
-      change shearPhaseOp (-δ) * shearPhaseOp δ = 1
-      rw [← shearPhaseOp_add, neg_add_cancel, shearPhaseOp_zero]
-    have hW_inv2 : W * W' = 1 := by
-      change shearPhaseOp δ * shearPhaseOp (-δ) = 1
-      rw [← shearPhaseOp_add, add_neg_cancel, shearPhaseOp_zero]
-    have hDecomp :
-        shearedBoostOp δ t * V * shearedBoostOp δ (-t) - X =
-          W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W' +
-            ((W - 1) * X * W' + X * (W' - 1)) := by
-      have hMid : W' * V * W - V = (W' - 1) * V * W + V * (W - 1) := by
-        simp only [sub_mul, mul_sub, one_mul, mul_one]
-        abel
-      have hOuter : W * X * W' - X = (W - 1) * X * W' + X * (W' - 1) := by
-        simp only [sub_mul, mul_sub, one_mul, mul_one]
-        abel
-      have hMain :
-          W * U * W' * V * W * U' * W' - X =
-            W * U * (W' * V * W - V) * U' * W' + (W * X * W' - X) := by
-        calc
-          W * U * W' * V * W * U' * W' - X
-              = W * U * (W' * V * W - V) * U' * W' + (W * (U * V * U') * W' - X) := by
-                simp only [mul_sub, sub_mul, mul_assoc]
-                abel
-          _ = W * U * (W' * V * W - V) * U' * W' + (W * X * W' - X) := by
-                rw [hWX]
-      rw [← hMid, ← hOuter]
-      exact hMain
-    have hW_n : ‖W‖ ≤ 1 := shearPhaseOp_opNorm_le δ
-    have hW'_n : ‖W'‖ ≤ 1 := shearPhaseOp_opNorm_le (-δ)
-    have hU_n : ‖U‖ ≤ 1 := permOp_opNorm_le (boostEquiv t)
-    have hU'_n : ‖U'‖ ≤ 1 := permOp_opNorm_le (boostEquiv (-t))
-    have hV_n : ‖V‖ ≤ 1 := permOp_opNorm_le (transEquiv lam)
-    have hX_n : ‖X‖ ≤ 1 := permOp_opNorm_le (transEquiv (Real.exp (-2 * Real.pi * t) * lam))
-    have hWm : ‖W - 1‖ ≤ |δ| := shearPhaseOp_sub_one_opNorm_le δ
-    have hW'm : ‖W' - 1‖ ≤ |δ| := by
-      simpa only [abs_neg] using shearPhaseOp_sub_one_opNorm_le (-δ)
-    have hMidN : ‖(W' - 1) * V * W + V * (W - 1)‖ ≤ 2 * |δ| := by
-      have h1 : ‖(W' - 1) * V * W‖ ≤ |δ| := by
-        calc
-          ‖(W' - 1) * V * W‖ ≤ ‖(W' - 1) * V‖ * ‖W‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ (‖W' - 1‖ * ‖V‖) * ‖W‖ :=
-            mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_mul_le _ _) (norm_nonneg _)
-          _ ≤ (|δ| * 1) * 1 :=
-            mul_le_mul (mul_le_mul hW'm hV_n (norm_nonneg _) (abs_nonneg _)) hW_n (norm_nonneg _)
-              (mul_nonneg (abs_nonneg _) zero_le_one)
-          _ = |δ| := by ring
-      have h2 : ‖V * (W - 1)‖ ≤ |δ| := by
-        calc
-          ‖V * (W - 1)‖ ≤ ‖V‖ * ‖W - 1‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ 1 * |δ| := mul_le_mul hV_n hWm (norm_nonneg _) zero_le_one
-          _ = |δ| := by ring
-      exact (norm_add_le _ _).trans (by linarith)
-    have hOutN : ‖(W - 1) * X * W' + X * (W' - 1)‖ ≤ 2 * |δ| := by
-      have h1 : ‖(W - 1) * X * W'‖ ≤ |δ| := by
-        calc
-          ‖(W - 1) * X * W'‖ ≤ ‖(W - 1) * X‖ * ‖W'‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ (‖W - 1‖ * ‖X‖) * ‖W'‖ :=
-            mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_mul_le _ _) (norm_nonneg _)
-          _ ≤ (|δ| * 1) * 1 :=
-            mul_le_mul (mul_le_mul hWm hX_n (norm_nonneg _) (abs_nonneg _)) hW'_n (norm_nonneg _)
-              (mul_nonneg (abs_nonneg _) zero_le_one)
-          _ = |δ| := by ring
-      have h2 : ‖X * (W' - 1)‖ ≤ |δ| := by
-        calc
-          ‖X * (W' - 1)‖ ≤ ‖X‖ * ‖W' - 1‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ 1 * |δ| := mul_le_mul hX_n hW'm (norm_nonneg _) zero_le_one
-          _ = |δ| := by ring
-      exact (norm_add_le _ _).trans (by linarith)
-    have hTerm1 : ‖W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W'‖ ≤ 2 * |δ| := by
-      have hWU : ‖W * U‖ ≤ 1 := by
-        calc
-          ‖W * U‖ ≤ ‖W‖ * ‖U‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ 1 * 1 := mul_le_mul hW_n hU_n (norm_nonneg _) zero_le_one
-          _ = 1 := one_mul 1
-      have hU'W' : ‖U' * W'‖ ≤ 1 := by
-        calc
-          ‖U' * W'‖ ≤ ‖U'‖ * ‖W'‖ := ContinuousLinearMap.opNorm_mul_le _ _
-          _ ≤ 1 * 1 := mul_le_mul hU'_n hW'_n (norm_nonneg _) zero_le_one
-          _ = 1 := one_mul 1
-      calc
-        ‖W * U * ((W' - 1) * V * W + V * (W - 1)) * U' * W'‖
-            = ‖(W * U * ((W' - 1) * V * W + V * (W - 1))) * (U' * W')‖ := by
-              simp only [mul_assoc]
-        _ ≤ ‖W * U * ((W' - 1) * V * W + V * (W - 1))‖ * ‖U' * W'‖ :=
-            ContinuousLinearMap.opNorm_mul_le _ _
-        _ ≤ (‖W * U‖ * ‖(W' - 1) * V * W + V * (W - 1)‖) * ‖U' * W'‖ :=
-            mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_mul_le _ _) (norm_nonneg _)
-        _ ≤ (1 * (2 * |δ|)) * 1 :=
-            mul_le_mul (mul_le_mul hWU hMidN (norm_nonneg _) zero_le_one) hU'W' (norm_nonneg _)
-              (by positivity)
-        _ = 2 * |δ| := by ring
-    have hTotal : ‖shearedBoostOp δ t * V * shearedBoostOp δ (-t) - X‖ ≤ 4 * |δ| := by
-      change ‖shearedBoostOp δ t * V * shearedBoostOp δ (-t) - X‖ ≤ 4 * |δ|
-      rw [hDecomp]
-      exact (norm_add_le _ _).trans (by linarith)
+    have hTotal :
+        ‖shearedBoostOp δ t * affineTransOp lam * shearedBoostOp δ (-t) -
+            affineTransOp (Real.exp (-2 * Real.pi * t) * lam)‖ ≤
+          4 * |δ| :=
+      clm_conjugate_defect_le
+        (shearPhaseOp δ) (shearPhaseOp (-δ)) (affineBoostOp t) (affineBoostOp (-t))
+        (affineTransOp lam) (affineTransOp (Real.exp (-2 * Real.pi * t) * lam)) |δ|
+        (abs_nonneg δ) (affine_borchers_wiesbrock t lam)
+        (shearPhaseOp_opNorm_le δ) (shearPhaseOp_opNorm_le (-δ))
+        (permOp_opNorm_le (boostEquiv t)) (permOp_opNorm_le (boostEquiv (-t)))
+        (permOp_opNorm_le (transEquiv lam))
+        (permOp_opNorm_le (transEquiv (Real.exp (-2 * Real.pi * t) * lam)))
+        (shearPhaseOp_sub_one_opNorm_le δ)
+        (by simpa only [abs_neg] using shearPhaseOp_sub_one_opNorm_le (-δ))
     have hScale : 1 ≤ 1 + |lam| * Real.exp (-2 * Real.pi * t) := by
       have hnn : 0 ≤ |lam| * Real.exp (-2 * Real.pi * t) :=
         mul_nonneg (abs_nonneg lam) (Real.exp_pos _).le
@@ -512,11 +497,11 @@ theorem shearedL2ApproxHSMI_breaks_exact_hsmi {δ : ℝ} (hδ0 : 0 < δ) (hδpi 
     dsimp [y]
     rw [mul_one, Real.exp_lt_one_iff]
     nlinarith [Real.pi_pos]
-  have hy_ne0 : y ≠ 0 := hy_pos.ne'
   have hy_ne1 : y ≠ 1 := hy_lt.ne
   have hApp := congrArg (fun op : L2Real →L[ℂ] L2Real => (op (l2RealBasis 0)) y) h11
   dsimp only [shearedL2ApproxHSMI] at hApp
   have hZeroEval : ∀ x : ℝ, (l2RealBasis 0) x = if x = 0 then (1 : ℂ) else 0 := fun _ => rfl
+  have hOneEval : ∀ x : ℝ, (l2RealBasis 1) x = if x = 1 then (1 : ℂ) else 0 := fun _ => rfl
   have hStep1 : (shearPhaseOp (-δ) (l2RealBasis 0)) = l2RealBasis 0 := by
     apply lp.ext; funext x
     rw [shearPhaseOp_apply, hZeroEval]
@@ -525,12 +510,12 @@ theorem shearedL2ApproxHSMI_breaks_exact_hsmi {δ : ℝ} (hδ0 : 0 < δ) (hδpi 
     · simp [hx0]
   have hStep2 : affineBoostOp (-1) (l2RealBasis 0) = l2RealBasis 0 := by
     apply lp.ext; funext x
-    change (l2RealBasis 0) (Real.exp (2 * Real.pi * (-1)) * x) = (l2RealBasis 0) x
-    rw [hZeroEval, hZeroEval]
+    change (if Real.exp (2 * Real.pi * (-1)) * x = 0 then (1 : ℂ) else 0) =
+      if x = 0 then (1 : ℂ) else 0
     have hExpPos : 0 < Real.exp (2 * Real.pi * (-1)) := Real.exp_pos _
-    have hIff : Real.exp (2 * Real.pi * (-1)) * x = 0 ↔ x = 0 := by
-      simp [hExpPos.ne']
-    simp [hIff]
+    have hIff : Real.exp (2 * Real.pi * (-1)) * x = 0 ↔ x = 0 :=
+      mul_eq_zero.trans (or_iff_right hExpPos.ne')
+    simp only [hIff]
   have hStep3 : shearPhaseOp δ (l2RealBasis 0) = l2RealBasis 0 := by
     apply lp.ext; funext x
     rw [shearPhaseOp_apply, hZeroEval]
@@ -539,10 +524,9 @@ theorem shearedL2ApproxHSMI_breaks_exact_hsmi {δ : ℝ} (hδ0 : 0 < δ) (hδpi 
     · simp [hx0]
   have hStep4 : affineTransOp 1 (l2RealBasis 0) = l2RealBasis 1 := by
     apply lp.ext; funext x
-    change (l2RealBasis 0) (x - 1) = (l2RealBasis 1) x
-    rw [hZeroEval, hZeroEval]
+    change (if x - 1 = 0 then (1 : ℂ) else 0) = if x = 1 then (1 : ℂ) else 0
     have hIff : x - 1 = 0 ↔ x = 1 := ⟨fun h => by linarith, fun h => by linarith⟩
-    simp [hIff]
+    simp only [hIff]
   have hLHS :
       ((shearedBoostOp δ 1 * affineTransOp 1 * shearedBoostOp δ (-1)) (l2RealBasis 0)) y =
         Complex.exp (Complex.I * ((-δ : ℝ) : ℂ)) := by
@@ -557,9 +541,9 @@ theorem shearedL2ApproxHSMI_breaks_exact_hsmi {δ : ℝ} (hδ0 : 0 < δ) (hδpi 
     change (shearPhaseOp (-δ) (l2RealBasis 1)) (Real.exp (2 * Real.pi * 1) * y) = _
     have hArg1 : Real.exp (2 * Real.pi * 1) * y = 1 := by
       dsimp [y]
-      rw [mul_one, ← Real.exp_add]
+      rw [mul_one, mul_one, ← Real.exp_add]
       simp
-    rw [hArg1, shearPhaseOp_apply, if_pos rfl, hZeroEval, if_pos rfl, mul_one]
+    rw [hArg1, shearPhaseOp_apply, if_pos rfl, hOneEval, if_pos rfl, mul_one]
   have hRHS : (affineTransOp y (l2RealBasis 0)) y = (1 : ℂ) := by
     change (l2RealBasis 0) (y - y) = 1
     rw [sub_self, hZeroEval, if_pos rfl]
@@ -647,6 +631,7 @@ theorem approx_hsmi_implies_approx_qnec
     have hSq : HasDerivAt (fun y : ℝ => (1 / 2 : ℝ) * ε_IR * y ^ 2) (ε_IR * x) x := by
       have hPow := ((hasDerivAt_id x).pow 2).const_mul ((1 / 2 : ℝ) * ε_IR)
       convert hPow using 1
+      dsimp only [id_eq]
       ring
     exact (hRel1 x).add hSq
   have hg2 : ∀ x : ℝ, HasDerivAt g' (S_rel'' x + ε_IR) x := by
@@ -742,7 +727,11 @@ theorem weakly_curved_clpw_approx_qfc
   have hBound :
       -σSq * A lam0 / (4 * G) - 2 * Real.pi * A lam0 * T_kk lam0 + sOut'' lam0 ≤
         ε_IR - σSq * A lam0 / (4 * G) := by
-    linarith
+    calc
+      -σSq * A lam0 / (4 * G) - 2 * Real.pi * A lam0 * T_kk lam0 + sOut'' lam0
+          ≤ -σSq * A lam0 / (4 * G) - 2 * Real.pi * A lam0 * T_kk lam0 +
+              (2 * Real.pi * A lam0 * T_kk lam0 + ε_IR) := by gcongr
+      _ = ε_IR - σSq * A lam0 / (4 * G) := by ring
   have hShift : ∀ x : ℝ, S_gen_II cShift' x - S_gen_II cShift x = cShift' - cShift := by
     intro x
     simp only [S_gen_II, typeIIRenormGenEntropy, generalizedEntropy]
@@ -791,6 +780,7 @@ theorem strong_curvature_breaks_approx_qfc_window
   have hRel0 : HasDerivAt (fun x => -(1 / 2 : ℝ) * ε_IR * x ^ 2) (-ε_IR * 0) 0 := by
     have hPow := ((hasDerivAt_id (0 : ℝ)).pow 2).const_mul (-(1 / 2 : ℝ) * ε_IR)
     convert hPow using 1
+    dsimp only [id_eq]
     ring
   have hGen1 : ∀ x : ℝ, HasDerivAt S_gen_II (S_gen_II' x) x := by
     intro x
@@ -804,7 +794,7 @@ theorem strong_curvature_breaks_approx_qfc_window
     have hPow := (((hasDerivAt_id x).pow 2).const_mul
       ((1 / 2 : ℝ) * (ε_IR - σSq * A₀ / (4 * G)))).const_add (A₀ / (4 * G) + clockTerm + cShift)
     convert hPow using 1
-    dsimp only [S_gen_II']
+    dsimp only [S_gen_II', id_eq]
     ring
   have hGen2 : HasDerivAt S_gen_II' (ε_IR - σSq * A₀ / (4 * G)) 0 := by
     have hFun : S_gen_II' = fun y : ℝ => (ε_IR - σSq * A₀ / (4 * G)) * y := by

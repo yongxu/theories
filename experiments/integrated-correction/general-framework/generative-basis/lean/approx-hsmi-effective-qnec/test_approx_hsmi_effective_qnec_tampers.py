@@ -23,16 +23,16 @@ open OperationalSpace InevitableLaws LorentzianContinuumEmergence QuantumFrontie
 # Phase-2 semantic-wall probes anchored to the committed CFP15 theorem signatures.
 WALLS: dict[str, tuple[str, str, str, str]] = {
     'strong_curvature_qfc_wall': (
-        '''∀ (A₀ G σSq ε_IR clockTerm cShift : ℝ),
+        '''∀ (A₀ G σSq ε_IR : ℝ),
           0 < G → σSq * A₀ / (4 * G) < ε_IR →
           HasDerivAt (fun x => -(σSq * A₀ / (4 * G)) * x + ε_IR * x) (ε_IR - σSq * A₀ / (4 * G)) 0 →
           ε_IR - σSq * A₀ / (4 * G) ≤ 0''',
         '''intro h
   have hS := strong_curvature_breaks_approx_qfc_window 1 1 1 1 0 0 one_pos (by norm_num)
   dsimp only at hS
-  have hLe := h 1 1 1 1 0 0 one_pos (by norm_num) hS.2.2.1
+  have hLe := h 1 1 1 1 one_pos (by norm_num) hS.2.2.1
   linarith [hS.2.2.2]''',
-        '''intro A₀ G σSq ε_IR clockTerm cShift _ _ _
+        '''intro _ _ _ _ _ _ _
   exact (le_refl (0 : ℝ))''',
         r'type mismatch',
     ),
@@ -289,9 +289,12 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
         driver.write_text(body, encoding='utf-8')
         return driver
 
-    def audit_expecting(body: str, fragment: str) -> None:
-        driver = write_driver('TamperAudit.lean', check.AUDIT.replace('IMPORTS', body).replace('MODULES', ''))
-        rejects(lambda: check.clean(check.lean(context, build, driver)), fragment)
+    def audit_probe(source: str, expected: str) -> None:
+        module = 'AuditProbe'
+        path = write_driver(f'{module}.lean', source)
+        check.clean(check.lean(context, build, '-o', path.with_suffix('.olean'), path))
+        entry = {'header_imports': [], 'authored': {}, 'other_constants': {}, 'expected_theorems': []}
+        rejects(lambda: check.audit_environment(build, context, {module: entry}, {module: {}}), expected)
 
     def unused_warning() -> None:
         probe = write_driver('Unused.lean', 'theorem unusedProbe (n : Nat) : True := trivial\n')
@@ -312,25 +315,21 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
         rejects(lambda: check.clean(check.lean(context, build, audit)), 'forbidden constant kind')
 
     def unused_premise() -> None:
-        probe = write_driver('UnusedPremise.lean', 'theorem bad (h : 1 = 1) : True := trivial\n')
-        check.clean(check.lean(context, build, '-o', build / 'UnusedPremise.olean', probe))
-        audit = write_driver('UnusedPremiseAudit.lean',
-                             check.AUDIT.replace('IMPORTS', 'import UnusedPremise').replace('MODULES', '`UnusedPremise'))
-        rejects(lambda: check.clean(check.lean(context, build, audit)), 'unused theorem premise')
+        audit_probe('theorem ignored (_h : False) : True := trivial\n', 'unused theorem premise: ignored')
 
     def attribute_check() -> None:
-        check.require('ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI' in modules, 'missing WeaklyCurvedApproxHSMI')
-        audit_expecting('import ApproxHSMIAndEffectiveQNEC\n@[simp] def attrProbe : Nat := 0', 'constant kind')
+        audit_probe('@[extern "untrusted"] def badFlag : Nat := 0\n', 'forbidden constant flags: badFlag')
 
     def extern_check() -> None:
-        audit_expecting('@[extern "c_probe"] opaque extProbe : Nat', 'constant kind')
+        audit_probe('def lateFlag : Nat := 0\nattribute [extern "f"] lateFlag\n',
+                    'forbidden constant flags: lateFlag')
 
     def implemented_by_check() -> None:
-        audit_expecting('def implTarget : Nat := 0\n@[implemented_by implTarget] def implProbe : Nat := 1',
-                        'forbidden constant flags')
+        audit_probe('def fast : Nat := 1\n@[implemented_by fast] def slow : Nat := 0\n',
+                    'forbidden constant flags: slow')
 
     def unsafe_check() -> None:
-        audit_expecting('unsafe def unsafeProbe : Nat := 0', 'forbidden constant flags')
+        audit_probe('unsafe def risky : Nat := 0\n', 'forbidden constant flags: risky')
 
     def headline_drift() -> None:
         contracts = write_driver('BadContracts.lean', 'import ApproxHSMIAndEffectiveQNEC\nexample : True := trivial\n')
@@ -338,8 +337,11 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
                 'direct theorem reference')
 
     def positive_control() -> None:
-        for name, target in (('Unused.lean', 'unused variable'), ('UnusedPremise.lean', 'unused theorem premise')):
-            check.require((build / name).exists(), f'missing tamper fixture: {name}: {target}')
+        check.require(set(modules) == set(check.EXPECTED), 'missing audited module')
+        for mod, entry in modules.items():
+            check.require(entry['sha256'] == check.digest(check.HERE / check.relative(mod)),
+                          f'stale snapshot: {mod}')
+        check.check_frozen(check.frozen_evidence())
 
     extra_cases = {
         'unused_variable_warning': unused_warning,

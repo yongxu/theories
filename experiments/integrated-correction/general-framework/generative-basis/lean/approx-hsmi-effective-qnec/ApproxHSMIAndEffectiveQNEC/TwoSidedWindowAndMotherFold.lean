@@ -46,7 +46,7 @@ section TwoSidedWindow
 
 /-- Total two-sided effective QNEC defect combining UV coarse-graining (`(ℓ_P / Δx)²`) and
 IR curvature/shear (`(Δx / L_curv)²`) penalties. -/
-def totalWindowDefect (cUV cIR ℓP Lcurv Δx : ℝ) : ℝ :=
+noncomputable def totalWindowDefect (cUV cIR ℓP Lcurv Δx : ℝ) : ℝ :=
   cUV * (ℓP / Δx) ^ 2 + cIR * (Δx / Lcurv) ^ 2
 
 /-- Unique optimal mesoscopic scale `Δx_* = (cUV / cIR)^(1/4) * √(ℓP * Lcurv)`. -/
@@ -113,12 +113,12 @@ theorem two_sided_effective_window_optimal_scale
     have hSq : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
       have h2 := (hasDerivAt_id x).pow 2
       convert h2 using 1
+      dsimp only [id_eq]
       ring
     have hInv : HasDerivAt (fun y : ℝ => (y ^ 2)⁻¹) (-2 / x ^ 3) x := by
       have hI := hSq.inv (pow_ne_zero 2 hx)
       convert hI using 1
       field_simp [hx]
-      ring
     have hT1 : HasDerivAt (fun y : ℝ => (cUV * ℓP ^ 2) * (y ^ 2)⁻¹)
         (-2 * cUV * ℓP ^ 2 / x ^ 3) x := by
       have hM := hInv.const_mul (cUV * ℓP ^ 2)
@@ -140,7 +140,6 @@ theorem two_sided_effective_window_optimal_scale
       have hEq : -2 * cUV * ℓP ^ 2 / Δx_opt ^ 3 + 2 * cIR * Δx_opt / Lcurv ^ 2 =
           (-2 * cUV * ℓP ^ 2 * Lcurv ^ 2 + 2 * cIR * Δx_opt ^ 4) / (Δx_opt ^ 3 * Lcurv ^ 2) := by
         field_simp [hOptPos.ne', hL.ne']
-        ring
       rw [hEq, hNum, zero_div]
     exact hZero ▸ hD
   have hAMGM : ∀ Δx : ℝ, 0 < Δx →
@@ -169,7 +168,7 @@ theorem two_sided_effective_window_optimal_scale
     have hSum : totalWindowDefect cUV cIR ℓP Lcurv Δx - minWindowDefect cUV cIR ℓP Lcurv =
         (a - b) ^ 2 := by
       unfold totalWindowDefect minWindowDefect
-      rw [← ha_sq, ← hb_sq, ← hab_eq]
+      rw [← ha_sq, ← hb_sq, mul_assoc, ← hab_eq]
       ring
     have hGe : minWindowDefect cUV cIR ℓP Lcurv ≤ totalWindowDefect cUV cIR ℓP Lcurv Δx := by
       linarith [sq_nonneg (a - b), hSum]
@@ -177,7 +176,7 @@ theorem two_sided_effective_window_optimal_scale
     constructor
     · intro hEq
       have hSqZ : (a - b) ^ 2 = 0 := by linarith
-      have hab : a = b := sub_eq_zero.mp (pow_eq_zero hSqZ)
+      have hab : a = b := sub_eq_zero.mp (sq_eq_zero_iff.mp hSqZ)
       have hSqEq : cUV * (ℓP / Δx) ^ 2 = cIR * (Δx / Lcurv) ^ 2 := by
         rw [← ha_sq, ← hb_sq, hab]
       have h4 : Δx ^ 4 = Δx_opt ^ 4 := by
@@ -190,7 +189,6 @@ theorem two_sided_effective_window_optimal_scale
             field_simp [hΔ.ne']
           have hRhs : (cIR * (Δx / Lcurv) ^ 2) * (Δx ^ 2 * Lcurv ^ 2) = cIR * Δx ^ 4 := by
             field_simp [hL.ne']
-            ring
           linarith
         field_simp [hcIR.ne']
         nlinarith [hCross]
@@ -207,7 +205,7 @@ theorem two_sided_effective_window_optimal_scale
         calc
           cUV * ℓP ^ 2 * Lcurv ^ 2 = cUV * (ℓP * Lcurv) ^ 2 := by ring
           _ = cIR * Δx_opt ^ 4 := hM.symm
-          _ = cIR * Δx_opt ^ 2 * Δx_opt ^ 2 := by ring
+          _ = Δx_opt ^ 4 * cIR := by ring
       have hab : a = b := by
         dsimp only [a, b]
         rw [hCross]
@@ -363,7 +361,10 @@ theorem effectiveWindowMotherSystem_holds (τ : ℝ) (s : EffectiveWindowState) 
   have hLaw : (effectiveWindowMotherSystem τ).anchorLaw s c₀ :=
     ⟨Real.exp_pos c₀, hOpt.1⟩
   have hNonEntail := (mother_anchor_non_entails_target (effectiveWindowMotherSystem τ)
-    hLaw (fun c : ℝ => c = c₀) (a₁ := c₀ + 1) (fun h => by linarith)).2
+    hLaw (fun c : ℝ => c = c₀) (a₁ := c₀ + 1) (fun h => by
+      have h' : c₀ + 1 - c₀ = c₀ - c₀ := congrArg (· - c₀) h
+      rw [add_sub_cancel_left, sub_self] at h'
+      exact one_ne_zero h')).2
   exact ⟨hProp, hLaw, hNonEntail⟩
 
 end MotherFold

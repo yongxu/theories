@@ -63,6 +63,7 @@ open InevitableLaws
 open LorentzianContinuumEmergence
 open QuantumFrontierFoundations
 open CFP9AnalyticFrontiers
+open UmegakiDPI
 
 /-! ## Section 1: Inhabited Root Configuration & Joint `ApproxHSMIEffectiveQNECLaw` -/
 

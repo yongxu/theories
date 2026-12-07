@@ -45,6 +45,7 @@ open InevitableLaws
 open LorentzianContinuumEmergence
 open CFP9AnalyticFrontiers
 open QuantumOperatorLayer
+open UmegakiDPI
 
 /-! ## Section 1: Planck Length from Finite Horizon Entropy Capacity -/
 
@@ -82,7 +83,9 @@ theorem planck_length_from_finite_entropy_capacity
       funext η_S
       ring
     rw [hEq]
-    simpa only [mul_zero] using (tendsto_inv_atTop_zero.const_mul (4 * c ^ 3)⁻¹)
+    have hM := tendsto_inv_atTop_zero.const_mul (4 * c ^ 3)⁻¹
+    rw [mul_zero] at hM
+    exact hM
   have hLimSq : Tendsto
       (fun η_S : ℝ => (planckLength hbar (horizonNewtonConstant hbar η_S) c) ^ 2)
       atTop (𝓝 0) := by
@@ -109,12 +112,12 @@ end PlanckFromCapacity
 section CoarseGrainedQNEC
 
 /-- Symmetric discrete second difference `Δ_h² f(λ) = (f(λ + h) - 2 f(λ) + f(λ - h)) / h²`. -/
-def discreteSecondDiff (f : ℝ → ℝ) (lam h : ℝ) : ℝ :=
+noncomputable def discreteSecondDiff (f : ℝ → ℝ) (lam h : ℝ) : ℝ :=
   (f (lam + h) - 2 * f lam + f (lam - h)) / h ^ 2
 
 /-- Combined UV coarse-graining defect: discrete finite-difference remainder `c_UV (ℓ_P / Δx)²`
 plus Loomis–Carlip Kleitman–Rothschild pancake suppression `c_KR exp(-γ (Δx / ℓ_P)²)`. -/
-def uvDefect (c_UV c_KR γ ℓ_P Δx : ℝ) : ℝ :=
+noncomputable def uvDefect (c_UV c_KR γ ℓ_P Δx : ℝ) : ℝ :=
   c_UV * (ℓ_P / Δx) ^ 2 + c_KR * Real.exp (-γ * (Δx / ℓ_P) ^ 2)
 
 /-- **Taylor/MVT 4th-Order Discrete Second-Difference Lower Bound
@@ -151,10 +154,12 @@ theorem discreteSecondDiff_ge_of_deriv4_bound
     have hSq : HasDerivAt (fun s : ℝ => f'' lam * s ^ 2) (2 * f'' lam * t) t := by
       have h2 := ((hasDerivAt_id t).pow 2).const_mul (f'' lam)
       convert h2 using 1
+      dsimp only [id_eq]
       ring
     have hQu : HasDerivAt (fun s : ℝ => (1 / 12 : ℝ) * M₄ * s ^ 4) ((1 / 3 : ℝ) * M₄ * t ^ 3) t := by
       have h4 := ((hasDerivAt_id t).pow 4).const_mul ((1 / 12 : ℝ) * M₄)
       convert h4 using 1
+      dsimp only [id_eq]
       ring
     have hSum := (((hP.add hM).sub_const (2 * f lam)).sub hSq).add hQu
     convert hSum using 1
@@ -169,6 +174,7 @@ theorem discreteSecondDiff_ge_of_deriv4_bound
     have hCu : HasDerivAt (fun s : ℝ => (1 / 3 : ℝ) * M₄ * s ^ 3) (M₄ * t ^ 2) t := by
       have h3 := ((hasDerivAt_id t).pow 3).const_mul ((1 / 3 : ℝ) * M₄)
       convert h3 using 1
+      dsimp only [id_eq]
       ring
     have hSum := ((hP.sub hM).sub hLin).add hCu
     convert hSum using 1
@@ -181,6 +187,7 @@ theorem discreteSecondDiff_ge_of_deriv4_bound
     have hSq : HasDerivAt (fun s : ℝ => M₄ * s ^ 2) (2 * M₄ * t) t := by
       have h2 := ((hasDerivAt_id t).pow 2).const_mul M₄
       convert h2 using 1
+      dsimp only [id_eq]
       ring
     have hSum := ((hP.add hM).sub_const (2 * f'' lam)).add hSq
     convert hSum using 1
@@ -222,7 +229,7 @@ theorem discreteSecondDiff_ge_of_deriv4_bound
       (fun t _ => (hφ3 t).continuousAt.continuousWithinAt)
       (fun t _ => (hφ3 t).differentiableAt.differentiableWithinAt)
       (fun t ht => by rw [(hφ3 t).deriv]; exact hNonneg3 t (interior_subset ht))
-  have hφ''_0 : φ'' 0 = 0 := by simp [φ'']
+  have hφ''_0 : φ'' 0 = 0 := by dsimp [φ'']; simp; ring
   have hNonneg2 : ∀ t ∈ Set.Icc 0 h, 0 ≤ φ'' t := by
     intro t ht
     have hle := hMono2 h0mem ht ht.1
@@ -242,12 +249,13 @@ theorem discreteSecondDiff_ge_of_deriv4_bound
       (fun t _ => (hφ1 t).continuousAt.continuousWithinAt)
       (fun t _ => (hφ1 t).differentiableAt.differentiableWithinAt)
       (fun t ht => by rw [(hφ1 t).deriv]; exact hNonneg1 t (interior_subset ht))
-  have hφ_0 : φ 0 = 0 := by simp [φ]
+  have hφ_0 : φ 0 = 0 := by dsimp [φ]; simp; ring
   have hhmem : h ∈ Set.Icc 0 h := ⟨hh.le, le_rfl⟩
   have hφ_h : 0 ≤ φ h := by
     have hle := hMono0 h0mem hhmem hh.le
     linarith [hφ_0]
   have hSqPos : 0 < h ^ 2 := sq_pos_of_pos hh
+  unfold discreteSecondDiff
   rw [le_div_iff₀ hSqPos]
   dsimp only [φ] at hφ_h
   have hExpand :
