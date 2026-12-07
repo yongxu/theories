@@ -11,6 +11,44 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 9
 
+<a id="module-640d39b0030d"></a>
+
+<details>
+<summary>ReflectiveCaptureAndOpenFutureWitnesses.lean — 19 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean`
+
+Imports: `ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_strictly_weaker_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L19) | 19 |
+| [ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L30) | 30 |
+| [ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L72) | 72 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_surviving_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L81) | 81 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_draining_substrate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L92) | 92 |
+| [ConstructiveSynthesis.ReflectiveCapture.witness_blind_from_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L103) | 103 |
+| [ConstructiveSynthesis.ReflectiveCapture.self_blinding_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L121) | 121 |
+| [ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L162) | 162 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_surviving_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L170) | 170 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_draining_substrate_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L179) | 179 |
+| [ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L198) | 198 |
+| [ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L242) | 242 |
+| [ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L256) | 256 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ReflectiveCapture.witnessStepSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L51) (L51)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.witnessUpdateQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L57) (L57)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L65) (L65)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.activeCoarsenQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L145) (L145)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.fullObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L151) (L151)
+- `def` [ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean#L155) (L155)
+
+</details>
+
 <a id="module-51c8761b6d75"></a>
 
 <details>

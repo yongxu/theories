@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3230,
-    "distinct_byte_contents": 2853,
+    "lean_paths": 3234,
+    "distinct_byte_contents": 2857,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2036
+      "working-source": 2040
     },
-    "working_named_theorem_lemma_occurrences": 57327,
-    "working_explicit_named_declaration_occurrences": 89605,
+    "working_named_theorem_lemma_occurrences": 57351,
+    "working_explicit_named_declaration_occurrences": 89655,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 745,
+      "becoming-periphery": 748,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 194,
+      "core": 195,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -8517,6 +8517,51 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/HeadlineContracts.lean",
       "sha256": "2c4dbef05d1b25247ff2053dbedc884f33136f4a8e36b0f6206a0d8b92afec95",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "sha256": "c2677ac6e26d6fec94166bae4c14c308582cb62c1c6897bd7574414cc6dcafcc",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean",
+      "sha256": "b465d14a09ab0c77d738ae78fa1de83e411656a3e026ff1e4cb61fa20254f353",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean",
+      "sha256": "1b9449c41af8326e9c08a187edbd55b715afed483bedc66d60b2ee02acbf74bb",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
+        "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/HeadlineContracts.lean",
+      "sha256": "467a5307f7c46fc6d38b24f5e696e17e17e293674d506db7f955fb5512e3ca9b",
       "role": "working-source",
       "group": "core",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -125272,6 +125317,130 @@
       "declaration_counts": {
         "def": 12,
         "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "1b9449c41af8326e9c08a187edbd55b715afed483bedc66d60b2ee02acbf74bb": {
+      "byte_size": 12634,
+      "line_count": 252,
+      "imports": [
+        "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "curvedErrorBudget",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "curvedErrorBudget_nonneg",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget_nonneg",
+          "line": 48
+        },
+        {
+          "kind": "structure",
+          "name": "PerturbativeNullCut",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.PerturbativeNullCut",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "cutAreaDD",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD",
+          "line": 83
+        },
+        {
+          "kind": "def",
+          "name": "cutSGenDD",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "cutSRelDD",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutSRelDD",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "cutErrorBudget",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutErrorBudget",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "cutAreaDD_eq_einstein_split",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD_eq_einstein_split",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "cutSGenDD_add_cutSRelDD",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD_add_cutSRelDD",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "toApproxHSMIData",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.toApproxHSMIData",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "perturbative_curved_cut_realizes_approx_hsmi",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.perturbative_curved_cut_realizes_approx_hsmi",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_expansion_shear_assists_focusing",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.sub_expansion_shear_assists_focusing",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "small_curvature_neighborhood_preserves_qfc",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.small_curvature_neighborhood_preserves_qfc",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "perturbative_approx_hsmi_operator_bound",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.perturbative_approx_hsmi_operator_bound",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_stationary_limit_recovers_exact_clpw_qfc",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.flat_stationary_limit_recovers_exact_clpw_qfc",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "strong_expansion_tidal_defect_breaks_perturbative_qfc",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc",
+          "line": 215
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 1,
+        "theorem": 9
       },
       "textual_markers": {
         "sorry": [],
@@ -260303,6 +260472,23 @@
       "imports": [
         "Becoming.Identity",
         "Becoming.MapInstances"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "467a5307f7c46fc6d38b24f5e696e17e17e293674d506db7f955fb5512e3ca9b": {
+      "byte_size": 9677,
+      "line_count": 192,
+      "imports": [
+        "ApproxHSMIAndFiniteCapacityQNEC"
       ],
       "declarations": [],
       "declaration_counts": {},
@@ -623433,6 +623619,106 @@
       },
       "print_axioms_commands": 0
     },
+    "b465d14a09ab0c77d738ae78fa1de83e411656a3e026ff1e4cb61fa20254f353": {
+      "byte_size": 17842,
+      "line_count": 322,
+      "imports": [
+        "GravityAttractionBridge.QuantumFocusingAndQNEC",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+        "ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "FiniteCapacityWindow",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityWindow",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "windowG",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.windowG",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "planckArea",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.planckArea",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "coarseRatio",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.coarseRatio",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "discreteSecondDiff",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.discreteSecondDiff",
+          "line": 69
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_capacity_fixes_planck_area_and_newton_G",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_fixes_planck_area_and_newton_G",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "symm_second_diff_le_of_second_deriv_le",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.symm_second_diff_le_of_second_deriv_le",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_second_diff_between_bounds",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_between_bounds",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_second_diff_qnec_error_bound",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_qnec_error_bound",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_grained_dimensionless_error_shrinks",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.coarse_grained_dimensionless_error_shrinks",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_capacity_window_powers_cocycle_and_approx_qnec",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_planck_aliasing_breaks_discrete_qnec",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.sub_planck_aliasing_breaks_discrete_qnec",
+          "line": 286
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 1,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45": {
       "byte_size": 14039,
       "line_count": 251,
@@ -673566,6 +673852,165 @@
         "abbrev": 1,
         "def": 7,
         "inductive": 1,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c2677ac6e26d6fec94166bae4c14c308582cb62c1c6897bd7574414cc6dcafcc": {
+      "byte_size": 15347,
+      "line_count": 313,
+      "imports": [
+        "ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC",
+        "ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityCoarseGraining",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ApproxHSMIFiniteCapacityConfig",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityConfig",
+          "line": 64
+        },
+        {
+          "kind": "structure",
+          "name": "ApproxHSMIFiniteCapacityLaw",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityLaw",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "approxHSMIFiniteCapacityLaw_holds",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_holds",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "approxHSMIFiniteCapacityConfigWitness",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityConfigWitness",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "approxHSMIFiniteCapacityLaw_inhabited",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_inhabited",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "joint_wall1_bypass_wall2_approach_qfc",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.joint_wall1_bypass_wall2_approach_qfc",
+          "line": 153
+        },
+        {
+          "kind": "structure",
+          "name": "FourDContinuumQFTSpec",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumQFTSpec",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "unproved4DContinuumQFT",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.unproved4DContinuumQFT",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "ApproxLawWith4DContinuum",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWith4DContinuum",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "FourDContinuumCertified",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumCertified",
+          "line": 189
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_finite_capacity_cannot_entail_4d_continuum_qft",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_4d_continuum_qft",
+          "line": 195
+        },
+        {
+          "kind": "structure",
+          "name": "StrongQGNonPerturbativeSpec",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.StrongQGNonPerturbativeSpec",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "unprovedStrongQG",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.unprovedStrongQG",
+          "line": 213
+        },
+        {
+          "kind": "def",
+          "name": "ApproxLawWithStrongQG",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWithStrongQG",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "StrongQGCertified",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.StrongQGCertified",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_finite_capacity_cannot_entail_nonperturbative_strong_qg",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_nonperturbative_strong_qg",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "boundedErrorForever",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.boundedErrorForever",
+          "line": 244
+        },
+        {
+          "kind": "def",
+          "name": "errorPrefixAgree",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.errorPrefixAgree",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_window_error_check_cannot_certify_global_approx_qfc",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.finite_window_error_check_cannot_certify_global_approx_qfc",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "approxHSMIBoundaryWitness",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approxHSMIBoundaryWitness",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_finite_capacity_evaluative_non_entails",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_evaluative_non_entails",
+          "line": 286
+        },
+        {
+          "kind": "theorem",
+          "name": "approx_hsmi_finite_capacity_cannot_entail_target",
+          "qualified_name_hint": "ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_target",
+          "line": 296
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "structure": 4,
         "theorem": 8
       },
       "textual_markers": {
