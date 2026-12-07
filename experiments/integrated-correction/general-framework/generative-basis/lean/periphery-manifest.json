@@ -87,7 +87,7 @@
       "source": "physics/EntropyProduction.lean",
       "receipt": "physics/entropy-production-verification.json",
       "checker": "physics/check_entropy_production.py",
-      "record": "entropy-production-over-reals"
+      "record": "least-loss-from-entropy-production"
     },
     {
       "module": "CausalFlowPhysics",
@@ -962,7 +962,7 @@
       "source": "probability-core/ProbabilityCore.lean",
       "receipt": "probability-core/probability-core-verification.json",
       "checker": "probability-core/check_probability_core.py",
-      "record": "probability-core"
+      "record": "finite-probability-and-krylov-foundation"
     },
     {
       "module": "ObservationalChannels",
@@ -976,7 +976,7 @@
       "source": "observational-channels/ObservationalChannels.lean",
       "receipt": "observational-channels/observational-channels-verification.json",
       "checker": "observational-channels/check_observational_channels.py",
-      "record": "observational-channels"
+      "record": "observational-fidelity-and-multi-regime-error"
     },
     {
       "module": "RealDynamics",
@@ -2016,7 +2016,8 @@
       "source": "remaining-formal-closures/RemainingFormalClosures.lean",
       "receipt": "remaining-formal-closures/remaining-formal-closures-verification.json",
       "checker": "remaining-formal-closures/check_remaining_formal_closures.py",
-      "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py"
+      "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py",
+      "record": "remaining-formal-closures-items-2-8-9-10-11"
     },
     {
       "module": "CausalMetricEquivalence",
