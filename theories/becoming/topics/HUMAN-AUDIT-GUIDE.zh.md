@@ -41,10 +41,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261207T023027.556951Z`、`prelude_only= True`。
-- `closure= 613`、`core= 591`、`decls= 39994`、`thms= 28057`，且 `authored_axioms= 0`。
-- `generated_axiom_entries= 468`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `613` 个闭包模块（`591` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself)。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261207T055349.198632Z`、`prelude_only= True`。
+- `closure= 616`、`core= 594`、`decls= 40237`、`thms= 28233`，且 `authored_axioms= 0`。
+- `generated_axiom_entries= 469`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `616` 个闭包模块（`594` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself)。
 
 ---
 

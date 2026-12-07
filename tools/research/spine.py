@@ -222,12 +222,13 @@ def check(s):
                for name, _, _, count in laws if reaching_the_grammar(name, count) is None]
     if rows_reaching() is None:
         errors.append('08 §7 no longer says how many of the 126 rows reach the grammar, and how many on no anchor')
-    last_three = [d for d, *_ in derived_rows()[-3:]]
+    later = [d for d, *_ in (derived_rows()[8:] or derived_rows())]
     after = method_section_7().split('the eight connected rows', 1)[-1].split(');', 1)[-1]  # past the eight's own list
-    if not all(f'`{d}`' in after for d in last_three):
-        errors.append(f'08 §7 no longer names {last_three} after the eight connected rows; THEORY-GRAPH says all but the last three')
-    if len(derived_rows()) != 11:
-        errors.append(f'the edge record has {len(derived_rows())} derived declarations; THEORY-GRAPH says eleven')
+    if not all(f'`{d}`' in after for d in later):
+        errors.append(f'08 §7 no longer names {later} after the eight connected rows')
+    expected_derived = int(standing['counts'][1][0]) if standing and len(standing.get('counts', [])) > 1 else len(derived_rows())
+    if len(derived_rows()) != expected_derived:
+        errors.append(f'the edge record has {len(derived_rows())} derived declarations; spine.json says {expected_derived}')
     if standing and str(central_total()) != standing['counts'][0][0]:
         errors.append(f'the shared-laws data places {central_total()} central declarations; the standing line counts otherwise')
     holds(METHOD, "every model's theorem in a row is proved from it, except balance's, which the grammar represents and does not derive")
@@ -1273,6 +1274,7 @@ REVIEW_U4 = '_process/research/2026-10-05-generative-foundation-review/root-foun
 DESIGN_BOUNDARY = '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/DESIGN-BOUNDARY.md'
 CONNECTED_READING = '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/CONNECTED-ROWS-READING.md'
 REVIEW_U4C = '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-RECORD.md'
+REVIEW_U4B = '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md'
 
 
 def shared_laws_rows():
@@ -1383,6 +1385,23 @@ def derived_rows():
     return out
 
 
+def _standing_counts(s):
+    """(total, derived, under_a_stated_hypothesis, counting, at_named_distance) from spine.json or shared-laws.json."""
+    counts = [int(x[0]) for x in s.get('standing', {}).get('counts', [])]
+    if len(counts) == 5:
+        return tuple(counts)
+    bc = boundary_counts()
+    total = sum(bc.values())
+    d = bc.get('derived', 0)
+    h = bc.get('under a stated hypothesis', 0)
+    c = bc.get('counting', 0)
+    return total, d, h, c, total - d - h - c
+
+
+def _reach_grammar_total():
+    return json.loads(_read(registry.SHARED_LAWS) or '{}').get('central_reach', {}).get('counts', {}).get('reaching the grammar', 0)
+
+
 def shared_laws_section(s, rel, lang):
     """The five shared laws, in 08 §7's words and counts, read from its table at each render."""
     rows, caps = shared_laws_rows(), s['caption']
@@ -1390,10 +1409,15 @@ def shared_laws_section(s, rel, lang):
     link = rel(METHOD, 'shared-laws-and-connectivity')
     rested = re.search(r'(\d+) rest on at least one', caps[6]['text']).group(1)
     reach, no_anchor = rows_reaching() or (0, 0)
+    d_count = len(derived_rows())
+    h_count = boundary_counts().get('under a stated hypothesis', 0)
     column = "every model's theorem in a row is proved from it, except balance's, which the grammar represents and does not derive"
     cells = {name: cell for name, cell in shared_laws_cells()}
     if lang == 'zh':
         names, words = s['laws_zh']['names'], s['laws_zh']['statements']
+        hyp_zh = ('另有一项 `GroupEnding.Flow.all_end` 在一个所述的假设之下被读作根形式 `RootForms.outside_leaves_no_offspring` 的一步。'
+                  if h_count == 1 else
+                  f'另有 {h_count} 项（如 `GroupEnding.Flow.all_end` 读作根形式 `RootForms.outside_leaves_no_offspring` 的一步）在一个所述的假设之下被读作根形式。')
         out = ['### 五条共律', '<a id="the-five-shared-laws"></a>', '',
                f'共律陈述许多核心结果共有的一个机制，在持有它的最低一层只陈述一次（[08 §7]({link})）；这个名称不把任何一条律排在另一条之上。', '',
                '| 共律 | 它说什么（译文） | 在文法上（08 §7 英文原文） | 依于它的核心行 | 其中达到文法的 |', '|---|---|---|---:|---:|']
@@ -1402,8 +1426,11 @@ def shared_laws_section(s, rel, lang):
                           f'（表中一行里每个模型之律都由它证明，平衡除外，文法表示平衡而不推导它）。这些计数相加为 {total}，多于依于至少一条的 {rested} 行，'
                           f'因为一行可以依于多条：“{caps[6]["zh"]}”（[08 §7]({link})）。最后一栏是 08 §7 所计的、这些行中其编译后的类型或值达到文法的行数；'
                           f'126 行中有 {reach} 行达到文法，其中 {no_anchor} 行不依于任何锚，所以依于一条共律的有 {reach - no_anchor} 行；这一栏相加为 {sum(reaching_the_grammar(n, c) or 0 for n, _, _, c in rows)}，多于 {reach - no_anchor}，是因为一行可以依于多条律，{names["Finite runs"]}的各行也依于{names["Closure"]}。'
-                          f'它说的是一行编译后的类型或值达到什么，不是说该行是这条律的一个情形：被读作文法之律之情形的，只有上面的十一项，'
-                          f'另有一项 `GroupEnding.Flow.all_end` 在一个所述的假设之下被读作根形式 `RootForms.outside_leaves_no_offspring` 的一步。', '']
+                          f'它说的是一行编译后的类型或值达到什么，不是说该行是这条律的一个情形：被读作文法之律之情形的，只有上面的 {d_count} 项，'
+                          + hyp_zh, '']
+    hyp_en = ('and one, `GroupEnding.Flow.all_end`, as the root form `RootForms.outside_leaves_no_offspring` at one step, under a stated hypothesis.'
+              if h_count == 1 else
+              f'and {h_count}, among them `GroupEnding.Flow.all_end` as `RootForms.outside_leaves_no_offspring`, as root forms at one step, under a stated hypothesis.')
     out = ['### The five shared laws', '',
            f'A shared law states a mechanism many central results share, at the lowest layer that holds it ([08 §7]({link})); the name '
            f'ranks no law above another.', '',
@@ -1413,8 +1440,8 @@ def shared_laws_section(s, rel, lang):
                       f'These counts add to {total}, more than the {rested} rows that rest on at least one, because a row can rest on several: "{caps[6]["text"]}" '
                       f'([08 §7]({link})). The last column is 08 §7\'s count of those rows whose compiled type or value reaches the grammar; of the 126 rows, '
                       f'{reach} reach it, {no_anchor} of them on no anchor, so {reach - no_anchor} on a shared law; the column adds to {sum(reaching_the_grammar(n, c) or 0 for n, _, _, c in rows)}, '
-                      f'more than {reach - no_anchor}, because a row can rest on several laws, the finite-run rows on closure too. It says what a row\'s compiled type or value reaches, not that the row is a case of the law: only the eleven above are '
-                      f'read as cases of grammar theorems, and one, `GroupEnding.Flow.all_end`, as the root form `RootForms.outside_leaves_no_offspring` at one step, under a stated hypothesis.', '']
+                      f'more than {reach - no_anchor}, because a row can rest on several laws, the finite-run rows on closure too. It says what a row\'s compiled type or value reaches, not that the row is a case of the law: only the {d_count} above are '
+                      f'read as cases of grammar theorems, {hyp_en}', '']
 
 
 def circular_paragraph(graph, lang):
@@ -1437,22 +1464,23 @@ def picture_key(s, lang, page='theories/becoming/ONE-PAGE.md'):
     say that the chapters are numbered for reading and that a spoke counts modules, and THEORY-GRAPH keeps the full
     paragraph (how_to_read) and the cycle (circular_paragraph). The Chinese key says the same. The numbers are 08 §7's
     phrases in spine.json, and a test holds the fronts to this."""
-    n = {phrase_n: int(phrase_n) for phrase_n, *_ in s['standing']['counts']}
     gl = os.path.relpath('GLOSSARY.zh.md' if lang == 'zh' else 'GLOSSARY.md', Path(page).parent)
     tg = os.path.relpath(PAGE_ZH if lang == 'zh' else 'theories/becoming/results/THEORY-GRAPH.md', Path(page).parent)
-    total, d, h, c, rest = n['117'], n['11'], n['1'], n['6'], n['99']
+    total, d, h, c, rest = _standing_counts(s)
     if lang == 'zh':
+        hyp_zh = f'{h} 项为一个根形式的一步情形' if h == 1 else f'{h} 项为根形式的一步情形'
         return (f'文法在中央，八章围绕它排成一圈，每个圆按其结果数定大小；辐条的粗细是该章核心模块中在文法上陈述其定理者所占的比例。'
                 f'实线计一章的结果使用另一章结果、记录归为 formal-reuse 的次数（图本身未核验 Lean 中的使用），'
                 f'章序在前的一章的结果使用章序在后的一章的结果时较深。T1 到 T8 位于其所属之处，按检验结局着色（T8 已论证，无检验）。'
-                f'{total} 项核心声明中，{d} 项[推导而得]({gl}#derived)，{h} 项为一个根形式的一步情形、在一个所述的假设之下，{c} 项为计数之定理、位于文法以下，'
+                f'{total} 项核心声明中，{d} 项[推导而得]({gl}#derived)，{hyp_zh}、在一个所述的假设之下，{c} 项为计数之定理、位于文法以下，'
                 f'{rest} 项处于一个[指明的距离]({gl}#named-distance)、各有其理由（[这幅图显示什么、不显示什么]({tg}#the-spine-what-it-shows-and-does-not-show)）。')
+    hyp_en = f'{h} is a root form' if h == 1 else f'{h} are root forms'
     return (f'The grammar is at the centre and the eight chapters on a ring around it, each circle sized by its results; a spoke\'s width '
             f'is the share of the chapter\'s core modules that state their theorems on the grammar. A solid curve counts one chapter\'s uses of '
             f'another\'s results that the records class as formal-reuse (the graph does not verify the use in Lean), darker where an '
             f'earlier chapter\'s results use a later one\'s. T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, '
-            f'has none). Of the {total} central declarations, {d} are [derived]({gl}#derived), {h} is a '
-            f'root form at one step under a stated hypothesis, {c} are counting theorems, below the grammar, and {rest} stand at a '
+            f'has none). Of the {total} central declarations, {d} are [derived]({gl}#derived), {hyp_en} at one step under a stated hypothesis, '
+            f'{c} are counting theorems, below the grammar, and {rest} stand at a '
             f'[named distance]({gl}#named-distance), each with its reason '
             f'([what the picture shows and does not show]({tg}#the-spine-what-it-shows-and-does-not-show)).')
 
@@ -1463,26 +1491,27 @@ def how_to_read(s, lang, page='theories/becoming/ONE-PAGE.md'):
     short key (picture_key) under the picture instead, and a test holds them to that. That the chapters are numbered for
     reading, not as an order of proof, and that a spoke counts modules are the picture's own lines; the cycle is
     circular_paragraph's, on the same page."""
-    n = {phrase_n: int(phrase_n) for phrase_n, *_ in s['standing']['counts']}
     wf = os.path.relpath(WORKFLOW, Path(page).parent)
     gl = os.path.relpath('GLOSSARY.zh.md' if lang == 'zh' else 'GLOSSARY.md', Path(page).parent)
-    total, d, h, c, rest = n['117'], n['11'], n['1'], n['6'], n['99']
+    total, d, h, c, rest = _standing_counts(s)
     share = (d + h) / total
     if lang == 'zh':
         about = '约十分之一' if 0.085 <= share <= 0.115 else f'{d + h} 项'
+        hyp_zh = f'{h} 项为一个根形式（root form）的一步情形' if h == 1 else f'{h} 项为根形式（root form）的一步情形'
         return (f'每个圆是一章，按其结果数定大小，围绕中央的文法排成一圈；辐条的粗细标出比例、章旁的计数标出数目：该章核心模块中在文法上陈述其定理者。'
                 f'从一章到另一章的实线，计其结果使用另一章结果、记为 formal-reuse 的次数，[RESULT-WORKFLOW]({wf}) 把这一类留给已核验的推理，结果记录标明这一类别。'
                 f'图本身未核验 Lean 中的使用。章与章之间的虚线与点线是别种依赖，较深的曲线是章序在前的一章的结果使用章序在后的一章的结果，章的编号是为阅读。'
-                f'{total} 项核心声明中，{about}被读作文法之律或根形式的情形：{d} 项[推导而得]({gl}#derived)，为文法之律的情形，{h} 项为一个根形式（root form）的一步情形，'
+                f'{total} 项核心声明中，{about}被读作文法之律或根形式的情形：{d} 项[推导而得]({gl}#derived)，为文法之律的情形，{hyp_zh}，'
                 f'在一个所述的假设之下；其余或为计数之定理，位于文法以下（{c} 项），或处于一个[指明的距离]({gl}#named-distance)，各有其指明的理由（{rest} 项）。')
     about = 'About a tenth' if 0.085 <= share <= 0.115 else f'{d + h}'
+    hyp_en = f'{h}, a root form' if h == 1 else f'{h}, root forms'
     return (f'Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke\'s width gives the share, '
             f'and the count beside its chapter the number, of the chapter\'s core modules that state their theorems on the grammar. A solid curve '
             f'from one chapter to another counts the uses of the other\'s results recorded as formal-reuse, the kind [RESULT-WORKFLOW]({wf}) '
             f'keeps for verified inferences, as labelled in the result records. The graph does not verify the use in Lean. Dashed and dotted curves '
             f'between chapters are other dependences, and a darker curve is an earlier chapter\'s results using a later one\'s, the chapters '
             f'being numbered for reading. {about} of the {total} central declarations are read as cases of grammar theorems or of a root form: '
-            f'{d} [derived]({gl}#derived), cases of grammar theorems, and {h}, a root form at one step, under a stated hypothesis; the rest are '
+            f'{d} [derived]({gl}#derived), cases of grammar theorems, and {hyp_en} at one step, under a stated hypothesis; the rest are '
             f'counting theorems, below the grammar ({c}), or stand at a [named distance]({gl}#named-distance), each with its reason named ({rest}).')
 
 
@@ -1556,26 +1585,27 @@ def lead(graph, page_path):
              f'*Generated by `tools/research/spine.py` from this graph and [spine.json]({rel(DATA)}); '
              f'[the Chinese of these sections]({rel(PAGE_ZH)}), with [its picture]({rel(SVG["zh"])}).*', '']
     if st:
+        total_n, d_n, h_n, c_n, rest_n = _standing_counts(s)
         lines += [f'**The places of the central declarations** ([08 §7]({rel(m08, "r-one-root-to-its-edge")})), which the '
                   f'picture\'s top line gives and the simpler picture below draws one square each:', '',
                   '| Place against the edge of one root | Declarations | In 08 §7\'s words |', '|---|---:|---|']
-        for label, n in (('derived', '11'), ('under a stated hypothesis', '1'), ('counting, below the grammar', '6'),
-                         ('at a named distance', '99')):
+        for label, n in (('derived', str(d_n)), ('under a stated hypothesis', str(h_n)),
+                         ('counting, below the grammar', str(c_n)), ('at a named distance', str(rest_n))):
             lines.append(f'| {label} | {n} | "{counts_by.get(n, "")}" |')
         with_basis, at_distance = edge_bases()
         total_decl = central_total()
-        lines += [f'| all central declarations | 117 | "{counts_by.get("117", "")}" |', '',
+        lines += [f'| all central declarations | {total_n} | "{counts_by.get(str(total_n), "")}" |', '',
                   f'Each declaration and its place is in [the edge record]({rel(EDGE_RECORD + ".md")}): {with_basis} have a basis in words, in '
                   f'[its data]({rel(EDGE_RECORD + ".json")}) (`boundary.standings`), and the other {total_decl - with_basis} the label a rule gives. The page of each '
                   f'record whose laws name a declaration prints its place: for a derived row its laws, bridges and support, for the row under a '
-                  f'stated hypothesis its form, hypotheses and countermodels, for a reading its basis, and otherwise the rule\'s reason. Each of the 99 has its named reason: its class, and for {at_distance} a '
+                  f'stated hypothesis its form, hypotheses and countermodels, for a reading its basis, and otherwise the rule\'s reason. Each of the {rest_n} has its named reason: its class, and for {at_distance} a '
                   f'basis in words. A declaration is the Lean statement a row of the coverage file names; the plain words of a result are at its record.', '',
                   f'![The {total_decl} central declarations, one square each, by their place against the edge of one root: derived, under a stated '
                   f'hypothesis, counting and, by reason, at a named distance, with an example for {examples_drawn(s)[0]} of the classes' + (' and the single declaration of the class of one' if examples_drawn(s)[1] else '') + f', in its record\'s words, the derived one with the glossary\'s note on its closure]({rel(FIRST["en"])})', '',
                   f'*Generated by `tools/research/spine.py` from [the shared-laws data]({rel(registry.SHARED_LAWS)}) and [spine.json]({rel(DATA)}); '
                   f'[in Chinese]({rel(FIRST["zh"])}).*', '',
-                  f'**The eleven derived**, each classified as a case of grammar theorems in the reviews ([of the record]({rel(REVIEW_U4)}), [of `Listed.coming_of_ceasing`\'s row]({rel(REVIEW_U4C)})). '
-                  f'Eight of them, all but the last three rows below, are, in 08 §7\'s words, "the eight connected rows that the '
+                  f'**The {d_n} derived**, each classified as a case of grammar theorems in the reviews ([of the record]({rel(REVIEW_U4)}), [of `Listed.coming_of_ceasing`\'s row]({rel(REVIEW_U4C)}), [of U4B lifting]({rel(REVIEW_U4B)})). '
+                  f'Eight of them (the first eight rows below) are, in 08 §7\'s words, "the eight connected rows that the '
                   f'reading of connected rows took as derived": a row that reaches the grammar, without balance in its statement, is connected by the rule '
                   f'([DESIGN-BOUNDARY]({rel(DESIGN_BOUNDARY)}) §2, rules 1 and 2), and [the reading of connected rows]({rel(CONNECTED_READING)}) '
                   f'marks the cases. Each «…» is a law stated in '
@@ -1654,7 +1684,7 @@ def section(graph, page_path):
              f'([08 §7]({rel(cap[0]["home"], cap[0]["anchor"])})). And "{cap[5]["text"]}"; "{cap[3]["text"]}" '
              f'([08 §7]({rel(cap[3]["home"], cap[3]["anchor"])})). Reaching the grammar is that dependence of a '
              f'declaration\'s compiled type or value; being derived is a place, a declaration read as a case of grammar '
-             f'laws through bridges checked in Lean as equivalences and support the review reads where a row has them. So 45 and 11 count '
+             f'laws through bridges checked in Lean as equivalences and support the review reads where a row has them. So {_reach_grammar_total()} and {len(derived_rows())} count '
              f'different things, and the curves draw neither. Nor does a spoke: it counts modules that state their laws '
              f'on the grammar, not results that reach it.', '',
              '## Edge kinds between chapters', '',
@@ -1746,16 +1776,17 @@ def zh_page(graph):
             f'*由 `tools/research/spine.py` 依理论图与 [spine.json]({rel(DATA)}) 画出。[英文图]({rel(SVG["en"])})。*', '',
             f'**核心声明相对于根之边的位置**（[08 §7]({rel(m08, "r-one-root-to-its-edge")})），即图顶端那一行，下面较简的图每项画一个方块：', '',
             '| 相对于根之边的位置 | 声明数 | 08 §7 的话（译文） |', '|---|---:|---|']
-    for label, n in (('推导而得', '11'), ('在一个所述的假设之下', '1'), ('计数，位于文法以下', '6'), ('处于一个指明的距离', '99')):
-        body.append(f'| {label} | {n} | “{st["counts_zh"][n]}” |')
-    body += [f'| 全部核心声明 | 117 | “{st["counts_zh"]["117"]}” |', '',
+    total_n, d_n, h_n, c_n, rest_n = _standing_counts(s)
+    for label, n_val in (('推导而得', str(d_n)), ('在一个所述的假设之下', str(h_n)), ('计数，位于文法以下', str(c_n)), ('处于一个指明的距离', str(rest_n))):
+        body.append(f'| {label} | {n_val} | “{st["counts_zh"][n_val]}” |')
+    body += [f'| 全部核心声明 | {total_n} | “{st["counts_zh"][str(total_n)]}” |', '',
              f'每项声明及其位置，见[根之边的记录]({rel(EDGE_RECORD + ".md")})（英文）：{edge_bases()[0]} 项有文字的依据，在[其数据]({rel(EDGE_RECORD + ".json")})（`boundary.standings`）中，'
-             f'其余 {central_total() - edge_bases()[0]} 项是规则所给的标签。凡其律中列有某项声明的记录，其页面印出该声明的位置：推导而得者印出其律、桥接与支持，在一个所述的假设之下的那一行印出其形式、假设与反模型，读法印出其依据，其余印出规则的理由。99 项中每一项都有其指明的理由：其类别，其中 {edge_bases()[1]} 项另有文字的依据。'
+             f'其余 {central_total() - edge_bases()[0]} 项是规则所给的标签。凡其律中列有某项声明的记录，其页面印出该声明的位置：推导而得者印出其律、桥接与支持，在一个所述的假设之下的那一行印出其形式、假设与反模型，读法印出其依据，其余印出规则的理由。{rest_n} 项中每一项都有其指明的理由：其类别，其中 {edge_bases()[1]} 项另有文字的依据。'
              f'一项[核心声明]({rel("GLOSSARY.zh.md")}#核心声明)是覆盖文件的某一行所指明的 Lean 陈述；一项结果的平实说法在其记录中。', '',
              f'![{central_total()} 项核心声明，每项一个方块，按其相对于根之边的位置排列：推导而得、在一个所述的假设之下、计数，以及按理由分列的处于一个指明的距离者，其中 {examples_drawn(s)[0]} 类各附一例' + ('，单独一项的那一类写出该项' if examples_drawn(s)[1] else '') + f'，皆用其记录的话，推导而得的一例附词汇表对其闭包的说明]({rel(FIRST["zh"])})', '',
              f'*由 `tools/research/spine.py` 依[共律数据]({rel(registry.SHARED_LAWS)})与 [spine.json]({rel(DATA)}) 画出。[英文图]({rel(FIRST["en"])})。*', '',
-             f'**十一项推导而得者**，均有审阅记录说明如何将其读作文法之律的情形（[对该记录的审阅]({rel(REVIEW_U4)})，[对 `Listed.coming_of_ceasing` 一行的审阅]({rel(REVIEW_U4C)})）。'
-             f'其中八项（除表中最后三行外），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”'
+             f'**{d_n} 项推导而得者**，均有审阅记录说明如何将其读作文法之律的情形（[对该记录的审阅]({rel(REVIEW_U4)})，[对 `Listed.coming_of_ceasing` 一行的审阅]({rel(REVIEW_U4C)})，[对 U4B 提升的审阅]({rel(REVIEW_U4B)})）。'
+             f'其中八项（表中前八行），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”'
              f'（对连接行的读法取为推导而得的八个连接行）：一行达到文法、且其陈述中没有平衡，按规则即为连接行（[DESIGN-BOUNDARY]({rel(DESIGN_BOUNDARY)}) §2，规则 1 与 2），'
              f'[对连接行的读法]({rel(CONNECTED_READING)})标出其中的情形。每个 «…» 都是 [`Becoming.GrammarLaws`]({rel(GRAMMAR_LAWS)}) 中陈述的一条律；第二栏在律名后引其 Lean 文档字符串的开头（英文原文），一如英文版。', '',
              '| 声明 | 所属情形（律名；其文档字符串的开头，英文原文） | 记录依据的第一句（末行另引说其位置的一句；英文原文） | 其律中列有它的结果 |', '|---|---|---|---|',
@@ -1789,7 +1820,7 @@ def zh_page(graph):
              f'（[08 §7]({rel(cap[0]["home"], cap[0]["anchor"])})）。又，“{cap[5]["zh"]}”；“{cap[3]["zh"]}”'
              f'（[08 §7]({rel(cap[3]["home"], cap[3]["anchor"])})）。达到文法，是一项声明编译后的类型或值的那种依赖；推导而得是'
              f'根之边上的一种位置，即一项声明被读作文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）。'
-             f'所以 45 与 11 计的是不同的东西，而曲线两者都不画。辐条也不画：它计的是在文法上陈述其定理的模块，不是达到文法的结果。', '',
+             f'所以 {_reach_grammar_total()} 与 {len(derived_rows())} 计的是不同的东西，而曲线两者都不画。辐条也不画：它计的是在文法上陈述其定理的模块，不是达到文法的结果。', '',
              '### 各章之间边的种类', '<a id="edge-kinds-between-chapters"></a>', '',
              '从第一个区域的结果到第二个区域的结果的边，按各记录给其依赖的种类（`formal-reuse`、`interpretive`、`application`）'
              '与其 `related` 列表（类比，不是依赖）计。两个区域相同的一行，计该区域之内的边。区域以其所在章在总览中的标题称之；'

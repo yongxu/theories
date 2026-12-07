@@ -40,10 +40,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261207T023027.556951Z`, `prelude_only= True`.
-- `closure= 613`, `core= 591`, `decls= 39994`, `thms= 28057`, and `authored_axioms= 0`.
-- `generated_axiom_entries= 468` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
-- *(Optional, outside the 60-minute window)*: to rebuild all `613` closure modules (`591` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself).
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261207T055349.198632Z`, `prelude_only= True`.
+- `closure= 616`, `core= 594`, `decls= 40237`, `thms= 28233`, and `authored_axioms= 0`.
+- `generated_axiom_entries= 469` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
+- *(Optional, outside the 60-minute window)*: to rebuild all `616` closure modules (`594` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../../MAP.md#check-the-proofs-yourself).
 
 ---
 

@@ -48,6 +48,7 @@ FIELD_KEYS = ('standings', 'premises_of_the_ethics')
 COMMON = ('declaration', 'standing', 'basis', 'review')
 OWN_KEYS = {'derived': ('law', 'bridges', 'support'),
             'under a stated hypothesis': ('form', 'hypotheses', 'recovery', 'certificate', 'bridges'),
+            'connected': ('relational_part',),
             'balance in its statement': ('relational_part',)}
 REQUIRED = {'derived': ('law',), 'under a stated hypothesis': ('form', 'hypotheses', 'recovery', 'certificate')}
 HYPOTHESIS_KEYS = ('hypothesis', 'countermodel', 'fit')
