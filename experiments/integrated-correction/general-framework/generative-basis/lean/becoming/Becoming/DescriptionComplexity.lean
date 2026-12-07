@@ -44,7 +44,7 @@ least `k` with `w < 2 ^ k`, `size_le_iff`).
   `e + 2` gives `e`), with a universal member and one computed description.
 * **Walls.** Soundness cannot be dropped (`soundness_needed`: the identity is not sound and
   outputs on every input). The input must be charged by its size, not its value
-  (`input_by_value_no_overhead`, `invariance_fails_when_input_charged_by_value`): the swapped
+  (`input_by_value_no_overhead`, `invariance_fails_when_input_counted_by_value`): the swapped
   pairing `word w e` charges the input `w` by `w` itself; it meets no overhead bound
   `size w + o e`, and a family universal under it has values described by index `1` within
   `size x` bits and by its universal member within no `size x + c`, for every `c`.
@@ -578,11 +578,11 @@ theorem wall_universal : Universal wall 0 (fun e w => word w e) := fun e w x =>
         agrees (Nat.decEq _ _)).trans
        (Eq.subst (motive := fun p : Nat × Nat => wallRun f p.2 p.1 = some x) dec.symm h)⟩⟩
 
-/-- **Invariance fails when the input is charged by its value.** The wall family is monotone in
+/-- **Invariance fails when the input is counted by its value.** The wall family is monotone in
 fuel and universal under the swapped pairing `word w e`, which meets no overhead bound
 (`input_by_value_no_overhead`). For every `c`, some value is described by the identity within
 `size x` bits and by the universal member within no `size x + c` bits. -/
-theorem invariance_fails_when_input_charged_by_value :
+theorem invariance_fails_when_input_counted_by_value :
     FuelMonotone wall ∧ Universal wall 0 (fun e w => word w e) ∧
       ¬ (∃ o, Overhead (fun e w => word w e) o) ∧
       ∀ c, ∃ x, Described wall 1 (size x) x ∧ ¬ Described wall 0 (size x + c) x :=

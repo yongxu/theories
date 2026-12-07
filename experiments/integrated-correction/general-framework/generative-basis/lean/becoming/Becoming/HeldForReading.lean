@@ -1254,7 +1254,7 @@ inductive Seen where
   | stop
   | release
 
-instance : DecidableEq Seen
+instance instDecidableEqSeen : DecidableEq Seen
   | .plain, .plain => isTrue rfl
   | .stop, .stop => isTrue rfl
   | .release, .release => isTrue rfl

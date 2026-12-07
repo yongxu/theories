@@ -92,7 +92,7 @@
     {
       "en": "The overhead premise cannot be dropped: the swapped pairing counts the input at its value, meets no overhead bound, and under it a universal member describes within no size x + c a value the identity describes within size x.",
       "kind": "non-implication",
-      "witness": "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+      "witness": "Becoming.DescriptionComplexity.invariance_fails_when_input_counted_by_value"
     },
     {
       "en": "Under word' the bound grows linearly in the bit length of the certifier's index, with factor four; the classical shape, its own size plus a constant, is not reached: the room proved is size n + 2·size s + 1 ≤ n. In part in the record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms: under the length-first pairing word'', with a member universal for it, a sound certifier s is silent from H(s) + size(H(s)) + 1 on, where H(s) = size s + 2·size(size s) + 1, its own size plus logarithmic terms; and no pairing that is one to one on pairs has overhead size e + c for a constant c.",
@@ -223,7 +223,7 @@
         "Becoming.DescriptionComplexity.wall",
         "Becoming.DescriptionComplexity.wall_universal",
         "Becoming.DescriptionComplexity.wall_lower",
-        "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+        "Becoming.DescriptionComplexity.invariance_fails_when_input_counted_by_value"
       ]
     },
     {

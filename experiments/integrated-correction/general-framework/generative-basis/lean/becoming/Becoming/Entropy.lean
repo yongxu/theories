@@ -867,7 +867,7 @@ def Web.config (W : Web F C) (cs : List C) (t : Nat) : List Nat :=
 def Web.Changes (W : Web F C) (cs : List C) (t : Nat) : Prop :=
   ¬ W.config cs (t + 1) = W.config cs t
 
-instance (W : Web F C) (cs : List C) (t : Nat) : Decidable (W.Changes cs t) :=
+instance instDecidableWebChanges (W : Web F C) (cs : List C) (t : Nat) : Decidable (W.Changes cs t) :=
   instDecidableNot
 
 /-- The family revisits a configuration from `T` on: at some step its configuration is the

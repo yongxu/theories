@@ -650,7 +650,7 @@ namespace Replacement
 /-- Both kinds present among `M + 1` members. -/
 def Mixed (M i : Nat) : Prop := 0 < i ∧ i < M + 1
 
-instance (M i : Nat) : Decidable (Mixed M i) := inferInstanceAs (Decidable (0 < i ∧ i < M + 1))
+instance instDecidableMixed (M i : Nat) : Decidable (Mixed M i) := inferInstanceAs (Decidable (0 < i ∧ i < M + 1))
 
 /-! ### Weights read from the count -/
 

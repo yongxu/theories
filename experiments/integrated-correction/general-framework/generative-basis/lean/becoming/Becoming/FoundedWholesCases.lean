@@ -32,7 +32,7 @@ namespace Becoming.FoundedWholes
 open FiniteCycles
 open NeededParts
 
-local instance [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
+local instance instDecidableMemFoundedWholesCases [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
 
 abbrev PairMember := Bool × Bool
 abbrev pairs : List Bool := [true, false]
@@ -342,7 +342,7 @@ abbrev feeders : List PairMember := [b, c, d₀]
 abbrev others : List PairMember := [c, d₀]
 def cap (_ : Nat) (x : PairMember) : Nat := if sideOf x then 0 else 1
 
-local instance (t : Nat) (x : PairMember) : Decidable (Wd.active t x) := isTrue trivial
+local instance instDecidableWdActive (t : Nat) (x : PairMember) : Decidable (Wd.active t x) := isTrue trivial
 
 /-- With the resident alternative capped at zero, the ring draws through a and stays within the
 listed capacities after the switch for at least two steps. -/
@@ -496,7 +496,7 @@ theorem course :
         exact Nat.lt_add_of_pos_right pos
     exact ⟨Nat.le_trans (by decide : 1 ≤ 2) late, old, liveAsOne_of_two (fun _ _ _ g _ _ => ListTests.mem_bools _) (dep true) (dep false)⟩
 
-local instance (t : Nat) (x : PairMember) : Decidable (web.active t x) :=
+local instance instDecidableWebActive (t : Nat) (x : PairMember) : Decidable (web.active t x) :=
   inferInstanceAs (Decidable (x.2 = true ∨ t < 2))
 
 /-- For either consumer, both two-step windows admit the actual drawing flow. The outside consumer

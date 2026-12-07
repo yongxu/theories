@@ -704,7 +704,7 @@ transmission among the members, the wholes' own descent raises more than it lowe
 wholes of the step, exactly where concordance within the wholes exceeds discordance within them,
 and as much as it lowers exactly where the two are equal. A common size across the step is
 needed in general:
-in `TwoListings` nothing is selected within (`TwoListings.spent`) and the wholes of the second
+in `TwoListings` nothing is selected within (`TwoListings.within_zero`) and the wholes of the second
 listing, of sizes four, one and one at the next step, are not in balance
 (`TwoListings.transmission_unlike`). -/
 theorem Composes.transmits_iff {G : Generations α} {H : Generations ι}
@@ -1598,7 +1598,7 @@ theorem equal : ∀ g, g ∈ [[0, 2], [1, 3]] → g.length = 2
   | _, .tail _ (.head _) => rfl
 
 /-- Nothing is selected within the wholes: each is uniform. -/
-theorem spent :
+theorem within_zero :
     concordWithin ([[0, 2], [1, 3]].map fun g => g) (G.offspringNumber 0) (G.amount 0) = 0 ∧
       discordWithin ([[0, 2], [1, 3]].map fun g => g) (G.offspringNumber 0) (G.amount 0) = 0 :=
   ⟨rfl, rfl⟩
@@ -1614,7 +1614,7 @@ theorem sizedE : ∀ g, g ∈ HE.family 0 →
 term is positive. -/
 theorem own_verdict : G.Raises 0 ↔ HE.discordAt 0 < HE.concordAt 0 :=
   composesE.raises_iff_own (m := 2) (m' := 2) (by decide) equal sizedE exact_members
-    (spent.1.trans spent.2.symm)
+    (within_zero.1.trans within_zero.2.symm)
 
 /-- In the second listing no one mean size holds of both broods: one whole of four against two
 of one. It is the one premise of `Composes.raises_iff_own` that fails there. -/
@@ -1656,7 +1656,7 @@ theorem unit_of_size {m' : Nat} (pos : 0 < m')
     (sized : ∀ g, g ∈ HU.family 0 →
       (total (HU.kids 0 g) fun j => j.length) = m' * (HU.kids 0 g).length) :
     G.Raises 0 ↔ HU.discordAt 0 < HU.concordAt 0 :=
-  composesU.raises_iff_own (m := 2) pos equal sized exact_members (spent.1.trans spent.2.symm)
+  composesU.raises_iff_own (m := 2) pos equal sized exact_members (within_zero.1.trans within_zero.2.symm)
 
 /-- **The size at the next step is needed for `Composes.transmits_iff`.** In the second listing
 nothing is selected within the wholes, and the wholes, read by their totals, are not in balance
@@ -1665,7 +1665,7 @@ theorem transmission_unlike :
     ¬ (HU.raisedAt 0 = HU.loweredAt 0 ↔
       concordWithin ((HU.family 0).map fun g => g) (G.offspringNumber 0) (G.amount 0) =
         discordWithin ((HU.family 0).map fun g => g) (G.offspringNumber 0) (G.amount 0)) :=
-  fun same => absurd (same.mpr (spent.1.trans spent.2.symm)) (by decide)
+  fun same => absurd (same.mpr (within_zero.1.trans within_zero.2.symm)) (by decide)
 
 /-- Read by the common value of their members, the wholes of the second listing transmit exactly
 and their mean falls (from a half to a third) while the members' mean rises. -/
@@ -1832,7 +1832,7 @@ theorem sized : ∀ g, g ∈ H.family 0 →
 
 /-- Selection within being spent is the one premise of `Composes.raises_iff_own` that fails
 here: every other premise holds, so with it the law would give the change of unit. -/
-theorem not_spent :
+theorem within_unequal :
     concordWithin ((H.family 0).map fun g => g) (G.offspringNumber 0) (G.amount 0) ≠
       discordWithin ((H.family 0).map fun g => g) (G.offspringNumber 0) (G.amount 0) :=
   fun spent => not_own (composes.raises_iff_own (m := 2) (m' := 2) (by decide) equal sized

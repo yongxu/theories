@@ -230,7 +230,7 @@ theorem AnswersWithin.eventually {d : Nat} {g : F → Nat → Prop} {x y : F}
 /-- One of `a`, `b` withholds at `t`. -/
 def PairWithholds (g : F → Nat → Prop) (a b : F) (t : Nat) : Prop := ¬ g a t ∨ ¬ g b t
 
-instance {g : F → Nat → Prop} [∀ x t, Decidable (g x t)] {a b : F} :
+instance instDecidablePairWithholds {g : F → Nat → Prop} [∀ x t, Decidable (g x t)] {a b : F} :
     DecidablePred (PairWithholds g a b) :=
   fun t => inferInstanceAs (Decidable (¬ g a t ∨ ¬ g b t))
 

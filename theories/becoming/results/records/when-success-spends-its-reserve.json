@@ -15,14 +15,14 @@
     {
       "en": "Demand rises with success and each unit taken adds one to success. Balance bounds first depletion n by 2 ≤ n ≤ r(0) + 1. Take rises on the first step, and the stop rule sets it to zero at n. Comparing successive takes finds a weak rise followed immediately by a strict fall by n.",
       "declarations": [
-        "Becoming.Reversal.funded_turn"
+        "Becoming.Reversal.capped_turn"
       ]
     },
     {
       "en": "With exactly b supplied, consecutive drawing steps satisfy r(t+1) + a(t) = r(t) + b. Take falls from t to t+1 exactly when 2a(t) > r(t) + 2b. At the first request above the available amount r(k) + b, the formation takes that amount and the next reserve is zero.",
       "declarations": [
         "Becoming.Reversal.drawing_accounts",
-        "Becoming.Reversal.paid_fall_iff"
+        "Becoming.Reversal.take_fall_iff"
       ]
     },
     {
@@ -35,7 +35,7 @@
     {
       "en": "On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero.",
       "declarations": [
-        "Becoming.Reversal.two_rest_cost",
+        "Becoming.Reversal.two_rest_pushes",
         "Becoming.Reversal.two_rest_stays"
       ],
       "zh": "在 0 至 H 的带上，设 H > 0，步单调，恰以 0 与 H 为不动点。设 θ 为带内到达 H 的最小起点。对带内任一起点 x 及任意 n ≥ H，若 x < θ 则状态为 0，否则为 H。向下和向上切换的最小推量分别为 H−θ+1 和 θ。向下推量较小当且仅当 H+1 < 2θ，向上推量较小当且仅当 2θ ≤ H。若 θ > 1，从 θ−1 增一到达高端，从零增一则回到零。"
@@ -111,11 +111,11 @@
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean",
   "aliases": [
-    "Becoming.Reversal.funded_turn",
-    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.capped_turn",
+    "Becoming.Reversal.take_fall_iff",
     "Becoming.Reversal.course_balances",
     "Becoming.Reversal.cycle",
-    "Becoming.Reversal.two_rest_cost"
+    "Becoming.Reversal.two_rest_pushes"
   ],
   "dependencies": [
     {
@@ -186,12 +186,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.Reversal.funded_turn",
+        "Becoming.Reversal.capped_turn",
         "Becoming.Reversal.course_balances",
         "Becoming.Reversal.drawing_accounts",
-        "Becoming.Reversal.paid_fall_iff",
+        "Becoming.Reversal.take_fall_iff",
         "Becoming.Reversal.cycle",
-        "Becoming.Reversal.two_rest_cost",
+        "Becoming.Reversal.two_rest_pushes",
         "Becoming.Reversal.frozen_run",
         "Becoming.Reversal.rises_until_empty",
         "Becoming.Reversal.matching_inflow",

@@ -1706,7 +1706,7 @@ namespace Vee
 /-- Three elements: `0` below `1` and `2`. -/
 def vee : Causet := ⟨3, fun a b => a = 0 ∧ (b = 1 ∨ b = 2)⟩
 
-instance (a b : Nat) : Decidable (vee.prec a b) :=
+instance instDecidableVeePrec (a b : Nat) : Decidable (vee.prec a b) :=
   inferInstanceAs (Decidable (a = 0 ∧ (b = 1 ∨ b = 2)))
 
 theorem ordered : vee.Ordered where
@@ -1779,7 +1779,7 @@ namespace Diamond
 def diamond : Causet :=
   ⟨4, fun a b => (a = 0 ∧ (b = 1 ∨ b = 2 ∨ b = 3)) ∨ ((a = 1 ∨ a = 2) ∧ b = 3)⟩
 
-instance (a b : Nat) : Decidable (diamond.prec a b) :=
+instance instDecidableDiamondPrec (a b : Nat) : Decidable (diamond.prec a b) :=
   inferInstanceAs (Decidable ((a = 0 ∧ (b = 1 ∨ b = 2 ∨ b = 3)) ∨ ((a = 1 ∨ a = 2) ∧ b = 3)))
 
 theorem prec_below {a b : Nat} (pair : diamond.prec a b) : a < 4 ∧ b < 4 := by
@@ -1806,7 +1806,7 @@ other. -/
 def PastOrPair (a b : Nat) : Prop :=
   a = b ∨ diamond.prec b a ∨ (a = 1 ∧ b = 2) ∨ (a = 2 ∧ b = 1)
 
-instance (a b : Nat) : Decidable (PastOrPair a b) :=
+instance instDecidablePastOrPair (a b : Nat) : Decidable (PastOrPair a b) :=
   inferInstanceAs (Decidable (a = b ∨ diamond.prec b a ∨ (a = 1 ∧ b = 2) ∨ (a = 2 ∧ b = 1)))
 
 theorem pastOrPair_refl (a : Nat) : PastOrPair a a := .inl rfl
@@ -1978,7 +1978,7 @@ namespace SameFuture
 future and different pasts. -/
 def sameFuture : Causet := ⟨4, fun a b => (a = 0 ∧ (b = 1 ∨ b = 3)) ∨ ((a = 1 ∨ a = 2) ∧ b = 3)⟩
 
-instance (a b : Nat) : Decidable (sameFuture.prec a b) :=
+instance instDecidableSameFuturePrec (a b : Nat) : Decidable (sameFuture.prec a b) :=
   inferInstanceAs (Decidable ((a = 0 ∧ (b = 1 ∨ b = 3)) ∨ ((a = 1 ∨ a = 2) ∧ b = 3)))
 
 theorem prec_below {a b : Nat} (pair : sameFuture.prec a b) : a < 4 ∧ b < 4 := by

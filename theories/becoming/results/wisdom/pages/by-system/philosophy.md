@@ -21,7 +21,7 @@
 
 - `s-economics-infinite-growth-finite-planet` · independent line `s-economics-infinite-growth-finite-planet` · [eng](../by-language/eng.md)
 - Source: Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption., Project corpus, 01-writings-2025, caboc.md
-- [w-reversal](../w-reversal.md) · **contrary-reading** · **checked** by a second reader — Judged on the reported content, in each open reading. Infinite growth on a finite planet can be, that is, take can rise without end. It is held to be so, that is, take rises without end. Or it is to be had, a demanded outcome claimed attainable. Where the two stocks balance, demand rises with success and the inflow is capped at the first request, every course reaches zero take by step r(0)+1 (Reversal.funded_turn; witness Reversal.rises_until_empty, takes 1, 2, 4, 7, then 0).
+- [w-reversal](../w-reversal.md) · **contrary-reading** · **checked** by a second reader — Judged on the reported content, in each open reading. Infinite growth on a finite planet can be, that is, take can rise without end. It is held to be so, that is, take rises without end. Or it is to be had, a demanded outcome claimed attainable. Where the two stocks balance, demand rises with success and the inflow is capped at the first request, every course reaches zero take by step r(0)+1 (Reversal.capped_turn; witness Reversal.rises_until_empty, takes 1, 2, 4, 7, then 0).
 
 
 ## philosophy/human-solutions-museum

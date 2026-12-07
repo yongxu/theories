@@ -671,7 +671,7 @@ namespace Fork
 inductive Site where
   | source | junction | leftFarm | rightFarm
 
-instance : DecidableEq Site := by
+instance instDecidableEqSite : DecidableEq Site := by
   intro a b
   cases a <;> cases b <;> first | exact isTrue rfl | exact isFalse (fun h => nomatch h)
 

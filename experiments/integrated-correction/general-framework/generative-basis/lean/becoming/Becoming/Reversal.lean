@@ -19,9 +19,9 @@ refill, restart and clearing separately. On a monotone band with only two rests,
 boundary fixes both switching pushes. The threshold selects the same endpoint at
 every time from H onward (`two_rest_stays`). Either push can be smaller, or they can tie.
 
-Joins by proof: funded_turn uses more_accumulates, rise_lowers_beyond_inflow and
-RunTurns.turns_where_order_breaks on the time index, comparing its paid takes. The cycle calls
-funded_turn, Flow.restores and Law.orbit_mul. The band calls BandRest.rests_on_band and
+Joins by proof: capped_turn uses more_accumulates, rise_lowers_beyond_inflow and
+RunTurns.turns_where_order_breaks on the time index, comparing its drawn takes. The cycle calls
+capped_turn, Flow.restores and Law.orbit_mul. The band calls BandRest.rests_on_band and
 RegimeMargin.leading_exact. TurningInTime (rising use meets stock) and EvolutionaryDrawdown
 (selection depletes a cohort) are neighbouring mechanisms, with no case identification.
 -/
@@ -36,7 +36,7 @@ def TurnAt (r a : Nat → Nat) (n : Nat) : Prop :=
   2 ≤ n ∧ n ≤ r 0 + 1 ∧ r n = 0 ∧ a n = 0 ∧ (∀ i, i < n → 0 < r i) ∧
   a 0 < a 1 ∧ ∃ k, k + 1 < n ∧ a k ≤ a (k + 1) ∧ a (k + 2) < a (k + 1)
 
-theorem funded_turn {F : Type} (L : Flow F Bool) (W : Web F Bool) (f : F) (q : Nat → Nat)
+theorem capped_turn {F : Type} (L : Flow F Bool) (W : Web F Bool) (f : F) (q : Nat → Nat)
     (balance : L.Balances W) (rising : ∀ x y, x < y → q x < q y) :
     let s := fun t => W.level t true
     let r := fun t => W.level t false
@@ -147,7 +147,7 @@ def start (M : Nat) : State := ⟨true, 0, M⟩
 def draw (q supply : Nat → Nat) (x : State) : Nat :=
   min (q x.success) (x.reserve + supply x.success)
 
-def paidTake (q supply : Nat → Nat) (x : State) : Nat :=
+def activeTake (q supply : Nat → Nat) (x : State) : Nat :=
   if x.drawing then draw q supply x else 0
 
 def step (q supply : Nat → Nat) (release : State → State) (x : State) : State :=
@@ -170,7 +170,7 @@ def web (x : Nat → State) : Web Unit Bool :=
    fun _ _ => True, fun _ _ _ => False, fun _ _ _ => 0, fun _ _ _ => False⟩
 
 def flow (q : Nat → Nat) (x : Nat → State) : Flow Unit Bool :=
-  let a := fun t => paidTake q (fun _ => q 0) (x t)
+  let a := fun t => activeTake q (fun _ => q 0) (x t)
   ⟨fun _ => [()], fun t _ c =>
     if c then (if (x t).drawing then 0 else (x t).success) else a t,
    fun t _ c => if c then a t else (if (x t).drawing then q 0 else 1)⟩
@@ -180,10 +180,10 @@ theorem course_balances (q : Nat → Nat) (M : Nat) :
   intro t c
   let x := course q M t
   change (if c then (step q _ (refill M) x).success else (step q _ (refill M) x).reserve) +
-    (if c then (if x.drawing then 0 else x.success) else paidTake q _ x) =
+    (if c then (if x.drawing then 0 else x.success) else activeTake q _ x) =
     (if c then x.success else x.reserve) +
-      (if c then paidTake q _ x else (if x.drawing then q 0 else 1))
-  dsimp only [step, paidTake]
+      (if c then activeTake q _ x else (if x.drawing then q 0 else 1))
+  dsimp only [step, activeTake]
   cases c <;> cases h : x.drawing
   · rfl
   · exact Naturals.sub_add_cancel (RegimeMargin.Peaked.min_le_right' _ _)
@@ -192,22 +192,22 @@ theorem course_balances (q : Nat → Nat) (M : Nat) :
 
 theorem drawing_accounts (q : Nat → Nat) (M i : Nat) :
     let x := course q M
-    let a := paidTake q (fun _ => q 0) (x i)
+    let a := activeTake q (fun _ => q 0) (x i)
     (x i).drawing = true → (x (i+1)).reserve + a = (x i).reserve + q 0 ∧
       a = draw q (fun _ => q 0) (x i) ∧ (x (i+1)).success = (x i).success + a := by
   intro x a on
-  change (step q _ (refill M) (x i)).reserve + paidTake q _ (x i) = _ ∧
-    paidTake q _ (x i) = _ ∧ (step q _ (refill M) (x i)).success = _ + paidTake q _ (x i)
-  dsimp only [step, paidTake]
+  change (step q _ (refill M) (x i)).reserve + activeTake q _ (x i) = _ ∧
+    activeTake q _ (x i) = _ ∧ (step q _ (refill M) (x i)).success = _ + activeTake q _ (x i)
+  dsimp only [step, activeTake]
   rw [on]
   exact ⟨Naturals.sub_add_cancel (RegimeMargin.Peaked.min_le_right' _ _), rfl, rfl⟩
 
 /-- On consecutive drawing steps the exact reserve balance decides the sign of the change in
-payment. A request above all available stock spends it all, so the following reserve is zero. -/
-theorem paid_fall_iff (q : Nat → Nat) (M t : Nat) (rising : ∀ u v, u < v → q u < q v) :
+take. A request above all available stock takes it all, so the following reserve is zero. -/
+theorem take_fall_iff (q : Nat → Nat) (M t : Nat) (rising : ∀ u v, u < v → q u < q v) :
     let x := course q M
     let r := fun i => (x i).reserve
-    let a := fun i => paidTake q (fun _ => q 0) (x i)
+    let a := fun i => activeTake q (fun _ => q 0) (x i)
     let b := q 0
     (x t).drawing = true → (x (t+1)).drawing = true →
       (r (t+1) + b < q (x (t+1)).success → a (t+1) = r (t+1) + b ∧ r (t+2) = 0) ∧
@@ -244,7 +244,7 @@ theorem paid_fall_iff (q : Nat → Nat) (M t : Nat) (rising : ∀ u v, u < v →
 theorem cycle (q : Nat → Nat) (M : Nat) (rising : ∀ x y, x < y → q x < q y)
     (base : 0 < q 0) (capacity : 0 < M) :
     let x := course q M
-    ∃ n, TurnAt (fun t => (x t).reserve) (fun t => paidTake q (fun _ => q 0) (x t)) n ∧
+    ∃ n, TurnAt (fun t => (x t).reserve) (fun t => activeTake q (fun _ => q 0) (x t)) n ∧
       ∀ j, x ((n + M) * j) = start M := by
   intro x
   let supply := fun (_ : Nat) => q 0
@@ -279,18 +279,18 @@ theorem cycle (q : Nat → Nat) (M : Nat) (rising : ∀ x y, x < y → q x < q y
       rw [if_pos on] at pos ⊢
       exact decide_eq_true pos
   have balance := course_balances q M
-  obtain ⟨n, turn⟩ := funded_turn (flow q x) (web x) () q balance
+  obtain ⟨n, turn⟩ := capped_turn (flow q x) (web x) () q balance
     rising base capacity
     (show 0 < (x 1).reserve from firstReserve ▸ capacity) (fun t hz => by
-      change paidTake q supply (x t) = 0
-      rw [paidTake, off t hz]; rfl) (by
+      change activeTake q supply (x t) = 0
+      rw [activeTake, off t hz]; rfl) (by
       intro t p
       have on := onPath t p
       refine ⟨?_, (drawing_accounts q M t on).2⟩
-      change excess (paidTake q supply (x t) + (if (x t).drawing then q 0 else 1))
-        ((if (x t).drawing then 0 else (x t).success) + paidTake q supply (x t)) ≤ q 0
+      change excess (activeTake q supply (x t) + (if (x t).drawing then q 0 else 1))
+        ((if (x t).drawing then 0 else (x t).success) + activeTake q supply (x t)) ≤ q 0
       rw [on]
-      change excess (_ + q 0) (0 + paidTake q supply (x t)) ≤ q 0
+      change excess (_ + q 0) (0 + activeTake q supply (x t)) ≤ q 0
       rw [Nat.zero_add]
       exact excess_le_of_le_add (Nat.le_refl _))
   have empty : (x n).reserve = 0 := turn.2.2.1
@@ -310,8 +310,8 @@ theorem cycle (q : Nat → Nat) (M : Nat) (rising : ∀ x y, x < y → q x < q y
     intro k lt _
     change k < M - (x n).reserve at lt
     rw [empty, Nat.sub_zero] at lt
-    change paidTake q supply (x (n+k)) < (if (x (n+k)).drawing then q 0 else 1)
-    rw [paidTake, (resting k lt).1]
+    change activeTake q supply (x (n+k)) < (if (x (n+k)).drawing then q 0 else 1)
+    rw [activeTake, (resting k lt).1]
     exact Nat.zero_lt_succ 0)
   change M ≤ (x (n + (M - (x n).reserve))).reserve at restored
   rw [empty, Nat.sub_zero] at restored
@@ -341,7 +341,7 @@ structure TwoRests (g : Nat → Nat) (H : Nat) : Prop where
   high : g H = H
   onlyEnds : ∀ x, x ≤ H → g x = x → x = 0 ∨ x = H
 
-theorem two_rest_cost (g : Nat → Nat) (H : Nat) (rests : TwoRests g H) :
+theorem two_rest_pushes (g : Nat → Nat) (H : Nat) (rests : TwoRests g H) :
     let θ := threshold g H
     let endAt := fun x => Law.orbit g x H
     0 < θ ∧ θ ≤ H ∧ (∀ x, x ≤ H → endAt x = if x < θ then 0 else H) ∧
@@ -415,7 +415,7 @@ theorem two_rest_stays (g : Nat → Nat) (H : Nat) (rests : TwoRests g H)
     {x n : Nat} (within : x ≤ H) (late : H ≤ n) :
     Law.orbit g x n = if x < threshold g H then 0 else H := by
   induction late with
-  | refl => exact (two_rest_cost g H rests).2.2.1 x within
+  | refl => exact (two_rest_pushes g H rests).2.2.1 x within
   | step _ ih =>
     change g (Law.orbit g x _) = _
     rw [ih]
@@ -427,19 +427,19 @@ theorem two_rest_stays (g : Nat → Nat) (H : Nat) (rests : TwoRests g H)
 
 theorem frozen_run :
     let x := course Nat.succ 5
-    ([0,1,2,3,4].map fun t => paidTake Nat.succ (fun _ => 1) (x t)) = [1,2,4,2,0] ∧
+    ([0,1,2,3,4].map fun t => activeTake Nat.succ (fun _ => 1) (x t)) = [1,2,4,2,0] ∧
     ([0,1,2,3,4].map fun t => (x t).reserve) = [5,5,4,1,0] ∧
     ([0,1,2,3].map fun t => decide ((x t).reserve + 1 < (x t).success + 1)) =
       [false,false,false,true] ∧
     x 4 = ⟨false,9,0⟩ ∧ x 9 = start 5 ∧ x 18 = start 5 ∧
-    paidTake Nat.succ (fun _ => 1) (x 3) < paidTake Nat.succ (fun _ => 1) (x 2) := by
+    activeTake Nat.succ (fun _ => 1) (x 3) < activeTake Nat.succ (fun _ => 1) (x 2) := by
   refine ⟨by decide, by decide, by decide, rfl, rfl, rfl, ?_⟩
-  exact (paid_fall_iff Nat.succ 5 2 (fun _ _ => Nat.succ_lt_succ) rfl rfl).2.mpr (by decide)
+  exact (take_fall_iff Nat.succ 5 2 (fun _ _ => Nat.succ_lt_succ) rfl rfl).2.mpr (by decide)
 
-/-- With the same request rule and ten reserve units, payment first falls at the stop. -/
+/-- With the same request rule and ten reserve units, take first falls at the stop. -/
 theorem rises_until_empty :
     let x := course Nat.succ 10
-    ([0,1,2,3,4].map fun t => paidTake Nat.succ (fun _ => 1) (x t)) = [1,2,4,7,0] ∧
+    ([0,1,2,3,4].map fun t => activeTake Nat.succ (fun _ => 1) (x t)) = [1,2,4,7,0] ∧
     ([0,1,2,3,4].map fun t => (x t).reserve) = [10,10,9,6,0] := by decide
 
 /-- Matching every request keeps the initial reserve for the whole orbit, for any release rule. -/
@@ -483,7 +483,7 @@ theorem uncleared_restart :
 
 def thresholdStep (t x : Nat) : Nat := if x < t then 0 else 5
 
-/-- Every indicated step satisfies the hypotheses of two_rest_cost, including at the endpoints. -/
+/-- Every indicated step satisfies the hypotheses of two_rest_pushes, including at the endpoints. -/
 theorem three_orders :
     (∀ t, 0 < t → t ≤ 5 → TwoRests (thresholdStep t) 5) ∧
     ([2,3,4].map fun t => let θ := threshold (thresholdStep t) 5; (5-θ+1, θ)) =

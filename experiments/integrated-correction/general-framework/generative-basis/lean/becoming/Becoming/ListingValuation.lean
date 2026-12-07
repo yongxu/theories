@@ -2147,7 +2147,7 @@ inductive World where
   | first
   | second
 
-instance : DecidableEq World
+instance instDecidableEqWorld : DecidableEq World
   | .first, .first => isTrue rfl
   | .second, .second => isTrue rfl
   | .first, .second => isFalse fun same => nomatch same
@@ -2159,7 +2159,7 @@ inductive Val where
   | raised
   | reversed
 
-instance : DecidableEq Val
+instance instDecidableEqVal : DecidableEq Val
   | .agree, .agree => isTrue rfl
   | .raised, .raised => isTrue rfl
   | .reversed, .reversed => isTrue rfl

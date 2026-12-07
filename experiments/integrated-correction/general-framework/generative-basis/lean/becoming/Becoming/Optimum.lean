@@ -1734,7 +1734,7 @@ namespace Drain
 open Diversion DrawnBeyond
 
 /-- Equality of formations is decided. -/
-instance : DecidableEq Formation
+instance instDecidableEqFormation : DecidableEq Formation
   | .taker, .taker => isTrue rfl
   | .dweller, .dweller => isTrue rfl
   | .taker, .dweller => isFalse fun same => nomatch same
@@ -2048,7 +2048,7 @@ inductive Member where
   | dweller
 
 /-- Equality of members is decided. -/
-instance : DecidableEq Member
+instance instDecidableEqMember : DecidableEq Member
   | .taker true, .taker true => isTrue rfl
   | .taker false, .taker false => isTrue rfl
   | .taker true, .taker false => isFalse fun same => nomatch same

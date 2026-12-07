@@ -147,10 +147,10 @@ theorem schedules_agree_by_rank (choices : X → List X) (covers : ∀ {x y}, R 
     exact unique _ path fun _ step => Nat.not_lt_zero _ (Nat.lt_of_lt_of_le (lowers step) zero)
 
 -- Give the four example positions directly, without modular numeral conversion.
-local instance : OfNat (Fin 4) 0 := ⟨⟨0, by decide⟩⟩
-local instance : OfNat (Fin 4) 1 := ⟨⟨1, by decide⟩⟩
-local instance : OfNat (Fin 4) 2 := ⟨⟨2, by decide⟩⟩
-local instance : OfNat (Fin 4) 3 := ⟨⟨3, by decide⟩⟩
+local instance instOfNatFin4Zero : OfNat (Fin 4) 0 := ⟨⟨0, by decide⟩⟩
+local instance instOfNatFin4One : OfNat (Fin 4) 1 := ⟨⟨1, by decide⟩⟩
+local instance instOfNatFin4Two : OfNat (Fin 4) 2 := ⟨⟨2, by decide⟩⟩
+local instance instOfNatFin4Three : OfNat (Fin 4) 3 := ⟨⟨3, by decide⟩⟩
 
 namespace CompetingRules
 

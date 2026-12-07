@@ -703,7 +703,7 @@ inductive Value where
   | mid
   | high
 
-instance : DecidableEq Value
+instance instDecidableEqValue : DecidableEq Value
   | .low, .low => isTrue rfl
   | .mid, .mid => isTrue rfl
   | .high, .high => isTrue rfl
