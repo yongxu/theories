@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 152,
+  "manifest_total_modules": 148,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 136,
+    "living-lens": 132,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 55,
+  "zero_fan_in_total": 53,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 61,
+      "fan_in": 59,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -466,14 +466,14 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 32,
-      "zero_axiom_count": 4,
-      "mathlib_count": 28,
+      "module_count": 28,
+      "zero_axiom_count": 2,
+      "mathlib_count": 26,
       "verified_pillar_coverage": {
-        "P1": 29,
-        "P2": 29,
-        "P3": 27,
-        "P4": 20
+        "P1": 25,
+        "P2": 25,
+        "P3": 23,
+        "P4": 18
       },
       "modules": [
         "AlgebraicCancellation",
@@ -481,21 +481,17 @@
         "ApproxHSMIAndFiniteCapacityQNEC",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
-        "CausalContinuumPreGeometry",
         "CausalFlowPhysics",
-        "CausalMetricEquivalence",
         "CausalSpaceProjection",
         "CrossScaleUnification",
-        "DiscreteLorentzianSplitting",
+        "DiscreteCausalSpacetime",
         "EntropyProduction",
         "FoldBifurcation",
         "GravityAttractionBridge",
         "InevitableLaws",
         "InfiniteDimOperational",
-        "LorentzianContinuumEmergence",
-        "LorentzianSplittingTheorem",
+        "LorentzianSpacetimeGravity",
         "MultiObserverNoGo",
-        "NonlinearNullConeGravity",
         "QuantumDeepFoundations",
         "QuantumFrontierFoundations",
         "QuantumMultiBody",
@@ -894,7 +890,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 10,
+      "fan_in": 9,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1489,7 +1485,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 61,
+      "fan_in": 59,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -2832,7 +2828,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 3,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -3633,7 +3629,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 2,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4143,30 +4139,6 @@
       "periphery_deps": []
     },
     {
-      "module": "CausalMetricEquivalence",
-      "source": "causal-metric-equivalence/CausalMetricEquivalence.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 1,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "periphery_deps": [
-        "CFP9DiscreteGaugeGravity"
-      ]
-    },
-    {
       "module": "GravityAttractionBridge",
       "source": "gravity-attraction-bridge/GravityAttractionBridge.lean",
       "package": "BecomingBridges",
@@ -4174,7 +4146,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 5,
+      "fan_in": 4,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4195,58 +4167,6 @@
         "QuantumMultiBody",
         "QuantumOperatorLayer",
         "UmegakiDPI"
-      ]
-    },
-    {
-      "module": "CausalContinuumPreGeometry",
-      "source": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "periphery_deps": [
-        "CFP9DiscreteGaugeGravity"
-      ]
-    },
-    {
-      "module": "LorentzianContinuumEmergence",
-      "source": "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 1,
-      "file_count": 6,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": [
-        "CausalFlowPhysics",
-        "InevitableLaws",
-        "OperationalSpace",
-        "QuantumFrontierFoundations",
-        "ScaleRenormalization"
       ]
     },
     {
@@ -4303,30 +4223,6 @@
       ]
     },
     {
-      "module": "DiscreteLorentzianSplitting",
-      "source": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
-      "package": "BecomingConstructive",
-      "layer": "L1-L3-constructive",
-      "mathlib": false,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 4,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3"
-      ],
-      "periphery_deps": [
-        "CFP9DiscreteGaugeGravity",
-        "CausalMetricEquivalence"
-      ]
-    },
-    {
       "module": "LivingMindMap",
       "source": "living-mind-map/LivingMindMap.lean",
       "package": "BecomingConstructive",
@@ -4350,32 +4246,6 @@
         "ConstructiveSynthesis",
         "HumanAICoLearning",
         "ProtoValenceGenesis"
-      ]
-    },
-    {
-      "module": "NonlinearNullConeGravity",
-      "source": "nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 5,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": [
-        "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge",
-        "OperationalSpace"
       ]
     },
     {
@@ -4411,33 +4281,6 @@
       ]
     },
     {
-      "module": "LorentzianSplittingTheorem",
-      "source": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 6,
-      "direct_pillars": [
-        "P1",
-        "P2"
-      ],
-      "transitive_pillars": [
-        "P1",
-        "P2",
-        "P3",
-        "P4"
-      ],
-      "periphery_deps": [
-        "GravityAttractionBridge",
-        "InevitableLaws",
-        "OperationalSpace",
-        "ScaleRenormalization"
-      ]
-    },
-    {
       "module": "ApproxHSMIAndEffectiveQNEC",
       "source": "approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
       "package": "BecomingBridges",
@@ -4461,9 +4304,62 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "InevitableLaws",
-        "LorentzianContinuumEmergence",
         "OperationalSpace",
         "TypeIIIQNEC"
+      ]
+    },
+    {
+      "module": "DiscreteCausalSpacetime",
+      "source": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity"
+      ]
+    },
+    {
+      "module": "LorentzianSpacetimeGravity",
+      "source": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "CausalFlowPhysics",
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "OperationalSpace",
+        "QuantumFrontierFoundations",
+        "ScaleRenormalization"
       ]
     },
     {

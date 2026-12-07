@@ -4,7 +4,7 @@
 
 ## 摘要
 
-在物理学、计算科学、语言学与 AI 对齐之间做跨领域类比向来容易提出却极难核验。作为姊妹篇[*作为介观信息窗口的涌现时空*](../emergent-spacetime-and-gravity-window/paper-zh.md)的延伸与总括，本文将启发式隐喻收束为四条在同一个零公理 Lean 4 内核（`Becoming.Kernel`）上证明的结构不变量，并在三个具体领域完成统一实例化：涌现时空物理（`CFP10A`–`CFP14`）、复调律学与生态维续（`HarmonyAesthetics`），以及可执行关系语言与 AI 监督体系（`DaoliGrammar`、`AlignmentFrontiers`、`tools/daoli.py`）。
+在物理学、计算科学、语言学与 AI 对齐之间做跨领域类比向来容易提出却极难核验。作为姊妹篇[*作为介观信息窗口的涌现时空*](../emergent-spacetime-and-gravity-window/paper-zh.md)的延伸与总括，本文将启发式隐喻收束为四条在同一个零公理 Lean 4 内核（`Becoming.Kernel`）上证明的结构不变量，并在三个具体领域完成统一实例化：涌现时空物理（`DiscreteCausalSpacetime` [整合原 `CFP10A`/`CFP11A`/`CFP13A`]、`CFP10B`、`LorentzianSpacetimeGravity` [整合原 `CFP11B`/`CFP12`/`CFP13B`]、`CFP11C`、`CFP14`）、复调律学与生态维续（`HarmonyAesthetics`），以及可执行关系语言与 AI 监督体系（`DaoliGrammar`、`AlignmentFrontiers`、`tools/daoli.py`）。
 
 这四条不变量刻画了任何有限容量关系系统无法绕开的结构制约：**（P1）观测纤维盲区**（`agree_refutes_closed_cert`，`B1`）——粗粒化读数会将不同世界坍缩到同一纤维内；**（P2）有限容量单调耦合与耗散维续**（`cyclic_pair_dissipative_invariant`，`B3`）——有限信道容量强迫信息收缩（`UmegakiDPI`）与反作用耦合（在引力中表现为 $G > 0$，在 AI 监督中表现为未经隔离写回边造成的评判污染）；**（P3）非标量交叉语境阻障**（`total_refutes_crossed_relations`，`B4`）——相互交叉的生存或因果序语境会证伪任何单一全序标量指标；**（P4）自指对角未言缺口**（`gap_unsaid`，`B5`）——封闭内部读数必定留下对角盲点，唯有引入外部边界或时钟才能恢复有限性。
 
@@ -18,9 +18,9 @@
 
 > **若连时空曲率本身都是有限边界面容量与双向耦合反作用的几何表现，那么究竟是哪几条不变量在支配“一切有限容量表征”——包括人类自然语言与机器内部表达？**
 
-本文不借用模糊的物理词汇，而是直接证明涌现时空（`CFP10A`、`CFP10B`、`CFP11C`、`CFP14`）、复调美学（`HarmonyAesthetics`）、AI 监督图（`AlignmentFrontiers`）与关系语法核（`DaoliGrammar`）共同实例化了零公理内核 `Becoming.Kernel`（`B1`–`B6`）中的同一组定理签名：
+本文不借用模糊的物理词汇，而是直接证明涌现时空（`DiscreteCausalSpacetime`、`CFP10B`、`CFP11C`、`CFP14`）、复调美学（`HarmonyAesthetics`）、AI 监督图（`AlignmentFrontiers`）与关系语法核（`DaoliGrammar`）共同实例化了零公理内核 `Becoming.Kernel`（`B1`–`B6`）中的同一组定理签名：
 
-1. **物理侧（`CFP10A`–`CFP14`）：** 仅靠因果序无法分辨共形体积纤维（`B7`）；有限正值熵容 $\eta_S > 0$ 通过量子数据处理单调性（`UmegakiDPI`）迫出吸引聚焦（`B11`–`B12`），而 $\eta_S \to \infty$ 则令引力退耦（$G \to 0$，`B13`）；高斯定律反作用禁止严格的背景/内部隔离（`B17`）；叠加因果序直接证伪标量面积序（`B18`）。
+1. **物理侧（`DiscreteCausalSpacetime` + `CFP10B`–`CFP14`）：** 仅靠因果序无法分辨共形体积纤维（`B7`）；有限正值熵容 $\eta_S > 0$ 通过量子数据处理单调性（`UmegakiDPI`）迫出吸引聚焦（`B11`–`B12`），而 $\eta_S \to \infty$ 则令引力退耦（$G \to 0$，`B13`）；高斯定律反作用禁止严格的背景/内部隔离（`B17`）；叠加因果序直接证伪标量面积序（`B18`）。
 2. **监督与 AI 对齐侧（`AlignmentFrontiers`）：** 缺乏隔离边界的写回边会污染评判器（`B24`），并把自迭代拟合模型锁死在闭合墙内（`B25`）；而空气间隙因果截断（air-gap cut）能够保持外源真值信号贯通（`B23`）。
 3. **可执行关系语言侧（`DaoliGrammar` + `tools/daoli.py`）：** 价值尺度与非对称准度量在零公理下分别实例化 `OrderedScale`（`B20`）与 `QuasiDist`（`B21`），由 `unified_substrate_synthesis`（`B22`）合成统一底盘，使自然中文句子无需被强压为单一实数标量即可直接编译为带显式 `OPEN_LOCUS` 的可执行关系图。
 
@@ -35,7 +35,7 @@
 任何有限测量、压缩摘要或离散语言符号都定义了一个商映射 $\pi : W \to O$，把完整的因果展开 $W$ 投射到可观测编码 $O$。只要两个结构迥异的历程落入同一可观测纤维——一个尚可维续，另一个正在崩解——任何只读取 $O$ 的闭合判定器都注定失效。
 
 - **内核定理（`B1`）：** `agree_refutes_closed_cert` 在 `0` 条逻辑公理下证明：若两个状态在所有可观测纤维上完全一致却在维续性上分歧，任何 `Modal.Closed` 静态证书必定被反例击穿。
-- **引力域实例化（`B7`、`B8`、`B9`）：** 在 `CFP10A` 中，仅有因果偏序会丢失共形体积纤维信息（`order_alone_misses_conformal_volume`，`B7`）；由于局域轨迹读数对粒子载体结构盲视，**载体盲区**直接诱导出弱等效原理（`weak_equivalence_principle_from_carrier_blindness`，`B8`）；单条世界线看似局域平直，唯有成对测地线偏离才会暴露潮汐曲率（`local_flatness_vs_global_tidal_deviation`，`B9`）。
+- **引力域实例化（`B7`、`B8`、`B9`）：** 在 `DiscreteCausalSpacetime` 中，仅有因果偏序会丢失共形体积纤维信息（`order_alone_misses_conformal_volume`，`B7`）；由于局域轨迹读数对粒子载体结构盲视，**载体盲区**直接诱导出弱等效原理（`weak_equivalence_principle_from_carrier_blindness`，`B8`）；单条世界线看似局域平直，唯有成对测地线偏离才会暴露潮汐曲率（`local_flatness_vs_global_tidal_deviation`，`B9`）。
 - **AI 监督实例化（`B23`、`B24`、`B25`）：** 在 `AlignmentFrontiers` 中，若评判器只读取干预后的表面代理指标，就会对智能体篡改采样通道的行为陷入纤维盲视（`unprotected_backedge_taints_judge`，`B24`）；只有建立空气间隙溯源截断（`airgap_cut_preserves_external_passthrough`，`B23`）才能保住外源反馈通道。
 
 **信息流启示：** 只要某种表征语言把高维关系网络投影到低维代理读数而不追踪跨纤维耦合，系统就会在指标尚亮时在盲纤维内部先行坍塌。
@@ -169,7 +169,7 @@ Checks:
 第 1 至第 5 节的每一项形式陈述均锚定于 `main` 分支以下 8 份零 `sorryAx` 的 Lean 校验回执（下列 12 位 SHA-256 前缀与声明规模均经实测核验）：
 
 - `becoming/becoming-verification.json`（`371bb4e194cb`，`40,617` decls）——`B1`–`B6`
-- `causal-metric-equivalence/causal-metric-equivalence-verification.json`（`d905016bbf2d`，`192` decls）——`B7`–`B10`
+- `discrete-causal-spacetime/discrete-causal-spacetime-verification.json`（`e0329bc3b2f3`，`265` thms / `606` decls）——`B7`–`B10`
 - `gravity-attraction-bridge/gravity-attraction-bridge-verification.json`（`01d6df6ed610`，`49` thms / `22` defs / `3` types）——`B11`–`B14`
 - `typeiii-qnec/typeiii-qnec-verification.json`（`ef7d53a1040a`，`56` thms / `27` defs / `9` types）——`B15`–`B16`
 - `wall2-qg-nogo/wall2-qg-nogo-verification.json`（`60b86a9d1dc6`，`27` thms / `12` defs / `9` types）——`B17`–`B19`
@@ -192,7 +192,7 @@ python3 -B tools/daoli.py zh-judge --situation ai_healthy "此系统可维续。
 
 ## 7. 与姊妹篇论文 A 的协同关系
 
-姊妹篇论文 A（[*作为介观信息窗口的涌现时空*](../emergent-spacetime-and-gravity-window/paper-zh.md)）聚焦 `CFP10A`–`CFP14` 的完整物理推演（`68` 条形式定理锚点 `A1`–`A68`，覆盖 5 个数值边界实验室共 `41/41` 项通过检验），展示因果序、共形度规等价、量子聚焦、CLPW 时钟正则化、非线性零锥与 Wall-2 禁行定理如何拼接为同一介观信息窗口。本文（论文 B）则提炼出该物理窗口背后的零公理骨架（`B1`–`B6`），并证明其在 `DaoliGrammar`（`B20`–`B22`）、`AlignmentFrontiers`（`B23`–`B25`）与 `HarmonyAesthetics`（`B26`–`B28`）中的同构重用，将引力涌现的结构规律转化为面向语言与信息流表达的可执行理论工程。
+姊妹篇论文 A（[*作为介观信息窗口的涌现时空*](../emergent-spacetime-and-gravity-window/paper-zh.md)）聚焦 `DiscreteCausalSpacetime`、`CFP10B`、`LorentzianSpacetimeGravity`、`CFP11C` 与 `CFP14` 的完整物理推演（`68` 条形式定理锚点 `A1`–`A68`，覆盖 5 个数值边界实验室共 `41/41` 项通过检验），展示因果序、共形度规等价、量子聚焦、CLPW 时钟正则化、非线性零锥与 Wall-2 禁行定理如何拼接为同一介观信息窗口。本文（论文 B）则提炼出该物理窗口背后的零公理骨架（`B1`–`B6`），并证明其在 `DaoliGrammar`（`B20`–`B22`）、`AlignmentFrontiers`（`B23`–`B25`）与 `HarmonyAesthetics`（`B26`–`B28`）中的同构重用，将引力涌现的结构规律转化为面向语言与信息流表达的可执行理论工程。
 
 ## 参考文献与完整引用锚点表（`B1`–`B28`）
 
@@ -204,10 +204,10 @@ python3 -B tools/daoli.py zh-judge --situation ai_healthy "此系统可维续。
 | `B4` | `becoming` | `[]` (`0` ax) | [`total_refutes_crossed_relations`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean#L385) | P3: Crossed survival contexts refute any uniform total scalar order (0 axioms) |
 | `B5` | `becoming` | `[]` (`0` ax) | [`gap_unsaid`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L44) | P4: Every total self-referential readout leaves an unsaid diagonal gap (0 axioms) |
 | `B6` | `becoming` | `[]` (`0` ax) | [`sound_prefix_monitor_passes_bad`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean#L63) | Boundary 1: Passing finite observation prefixes never certify eternal safety (0 axioms) |
-| `B7` | `CFP10A` | `[]` (`0` ax) | [`order_alone_misses_conformal_volume`](../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L618) | Physics P1: Causal order alone collapses conformal-volume fibers (0 axioms) |
-| `B8` | `CFP10A` | `[]` (`0` ax) | [`weak_equivalence_principle_from_carrier_blindness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L102) | Physics P1/P2: Carrier-blindness induces universal free-fall equivalence (0 axioms) |
-| `B9` | `CFP10A` | `[]` (`0` ax) | [`local_flatness_vs_global_tidal_deviation`](../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L383) | Physics P1/P3: Single-worldline flatness blinds curvature; paired geodesics reveal tidal deviation (0 axioms) |
-| `B10` | `CFP10A` | `[]` (`0` ax) | [`spacelike_cannot_influence`](../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L95) | Physics P3: Spacelike separation enforces no causal path and local update commutation (0 axioms) |
+| `B7` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`order_alone_misses_conformal_volume`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean#L621) | Physics P1: Causal order alone collapses conformal-volume fibers (0 axioms) |
+| `B8` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`weak_equivalence_principle_from_carrier_blindness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean#L726) | Physics P1/P2: Carrier-blindness induces universal free-fall equivalence (0 axioms) |
+| `B9` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`local_flatness_vs_global_tidal_deviation`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean#L1007) | Physics P1/P3: Single-worldline flatness blinds curvature; paired geodesics reveal tidal deviation (0 axioms) |
+| `B10` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`spacelike_cannot_influence`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean#L1089) | Physics P3: Spacelike separation enforces no causal path and local update commutation (0 axioms) |
 | `B11` | `CFP10B` | `Std 3` | [`tripartite_ssa_from_umegaki_dpi`](../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean#L140) | Physics P2: Quantum data processing (UmegakiDPI) entails tripartite strong subadditivity |
 | `B12` | `CFP10B` | `Std 3` | [`dpi_qnec_forces_null_focusing`](../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean#L471) | Physics P2: Finite positive boundary capacity eta_S > 0 + QNEC force attractive focusing |
 | `B13` | `CFP10B` | `Std 3` | [`infinite_entropy_capacity_decouples_gravity`](../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean#L514) | Physics P2 sharpness: Infinite boundary capacity eta_S -> infinity drives G -> 0 (gravity vanishes) |
