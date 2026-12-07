@@ -4410,5 +4410,84 @@ Definitions and types:
 
 </details>
 
+<a id="module-e68f334c3679"></a>
+
+<details>
+<summary>VilleSupermartingale.lean — 60 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean`
+
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`, `ObservationalChannels.ObservationalFidelity`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.Ville.pathProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L64) | 64 |
+| [ConstructiveSynthesis.Ville.treeExp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L80) | 80 |
+| [ConstructiveSynthesis.Ville.treeExp_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L86) | 86 |
+| [ConstructiveSynthesis.Ville.treeExp_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L92) | 92 |
+| [ConstructiveSynthesis.Ville.treeExp_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L103) | 103 |
+| [ConstructiveSynthesis.Ville.treeExp_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L109) | 109 |
+| [ConstructiveSynthesis.Ville.treeExp_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L121) | 121 |
+| [ConstructiveSynthesis.Ville.treeExp_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L132) | 132 |
+| [ConstructiveSynthesis.Ville.treeExp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L140) | 140 |
+| [ConstructiveSynthesis.Ville.treeExp_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L151) | 151 |
+| [ConstructiveSynthesis.Ville.treeProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L171) | 171 |
+| [ConstructiveSynthesis.Ville.treeProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L177) | 177 |
+| [ConstructiveSynthesis.Ville.treeProb_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L186) | 186 |
+| [ConstructiveSynthesis.Ville.treeProb_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L197) | 197 |
+| [ConstructiveSynthesis.Ville.crossed_step_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L210) | 210 |
+| [ConstructiveSynthesis.Ville.crossed_of_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L215) | 215 |
+| [ConstructiveSynthesis.Ville.crossed_iff_exists_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L224) | 224 |
+| [ConstructiveSynthesis.Ville.crossed_congr_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L250) | 250 |
+| [ConstructiveSynthesis.Ville.treeProb_crossed_mono_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L259) | 259 |
+| [ConstructiveSynthesis.Ville.treeProb_crossed_mono_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L287) | 287 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L303) | 303 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_of_not_crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L309) | 309 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_step_of_crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L319) | 319 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_step_of_not_crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L324) | 324 |
+| [ConstructiveSynthesis.Ville.thresh_le_stoppedWealth_of_crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L329) | 329 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L342) | 342 |
+| [ConstructiveSynthesis.Ville.thresh_mul_indicator_le_stoppedWealth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L354) | 354 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_supermartingale_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L371) | 371 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L394) | 394 |
+| [ConstructiveSynthesis.Ville.treeExp_le_of_additive_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L403) | 403 |
+| [ConstructiveSynthesis.Ville.treeExp_le_of_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L428) | 428 |
+| [ConstructiveSynthesis.Ville.treeExp_stopped_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L439) | 439 |
+| [ConstructiveSynthesis.Ville.ville_inequality_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L452) | 452 |
+| [ConstructiveSynthesis.Ville.anytime_ville_inequality_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L471) | 471 |
+| [ConstructiveSynthesis.Ville.anytime_ville_inequality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L493) | 493 |
+| [ConstructiveSynthesis.Ville.sharpVilleWealth_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L518) | 518 |
+| [ConstructiveSynthesis.Ville.sharpVilleWealth_isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L533) | 533 |
+| [ConstructiveSynthesis.Ville.anytime_ville_inequality_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L552) | 552 |
+| [ConstructiveSynthesis.Ville.bernoulliBetFactor_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L586) | 586 |
+| [ConstructiveSynthesis.Ville.bernoulliBetFactor_expected_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L598) | 598 |
+| [ConstructiveSynthesis.Ville.bernoulliEProcess_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L627) | 627 |
+| [ConstructiveSynthesis.Ville.bernoulliEProcess_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L632) | 632 |
+| [ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_is_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L647) | 647 |
+| [ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_anytime_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L674) | 674 |
+| [ConstructiveSynthesis.Ville.ktForecast_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L693) | 693 |
+| [ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L705) | 705 |
+| [ConstructiveSynthesis.Ville.stoppedWealth_additive_slack_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L724) | 724 |
+| [ConstructiveSynthesis.Ville.ville_inequality_additive_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L755) | 755 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.Ville.pathProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L60) (L60)
+- `def` [ConstructiveSynthesis.Ville.treeExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L75) (L75)
+- `def` [ConstructiveSynthesis.Ville.treeProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L166) (L166)
+- `def` [ConstructiveSynthesis.Ville.crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L207) (L207)
+- `def` [ConstructiveSynthesis.Ville.stoppedWealth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L299) (L299)
+- `def` [ConstructiveSynthesis.Ville.IsNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L364) (L364)
+- `def` [ConstructiveSynthesis.Ville.bernoulliDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L501) (L501)
+- `def` [ConstructiveSynthesis.Ville.sharpVilleWealth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L512) (L512)
+- `def` [ConstructiveSynthesis.Ville.bernoulliBetFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L581) (L581)
+- `def` [ConstructiveSynthesis.Ville.bernoulliEProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L624) (L624)
+- `def` [ConstructiveSynthesis.Ville.countTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L685) (L685)
+- `def` [ConstructiveSynthesis.Ville.ktForecast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean#L690) (L690)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 1](../lean-declarations/becoming-periphery-part-1.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md)
 
