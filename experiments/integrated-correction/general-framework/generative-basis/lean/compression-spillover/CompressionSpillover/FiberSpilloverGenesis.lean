@@ -435,12 +435,12 @@ theorem dual_truncation_vs_spillover
     {x_lat x_ow : X} (hMerge : q x_lat = q x_ow)
     (hLat : LoadBearing x_lat) (hNotOw : ¬ LoadBearing x_ow)
     (policy : Code → Bool) :
-    FiberSplit q LoadBearing ∧
+    (∃ x y, q x = q y ∧ LoadBearing x ∧ ¬ LoadBearing y) ∧
     (policy (q x_lat) = false → policy (q x_ow) = false ∧ policy (q x_lat) = false) ∧
     (policy (q x_lat) = true → policy (q x_ow) = true) ∧
     ((policy (q x_lat) = false ∨ policy (q x_ow) = true) ∧
       ¬ (policy (q x_lat) = true ∧ policy (q x_ow) = false)) := by
-  have hFib : FiberSplit q LoadBearing := ⟨x_lat, x_ow, hMerge, hLat, hNotOw⟩
+  have hFib : ∃ x y, q x = q y ∧ LoadBearing x ∧ ¬ LoadBearing y := ⟨x_lat, x_ow, hMerge, hLat, hNotOw⟩
   have hDown : policy (q x_lat) = false → policy (q x_ow) = false ∧ policy (q x_lat) = false := by
     intro hFalse
     have hOw : policy (q x_ow) = false :=

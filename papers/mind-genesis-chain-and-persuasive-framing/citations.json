@@ -2,7 +2,7 @@
   "schema_version": 1,
   "row": "MG1",
   "package": "MindGenesisChain",
-  "receipt_sha256": "7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1",
+  "receipt_sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a",
   "anchors": [
     {
       "module": "MindGenesisChain.UnifiedGenesisFunctor",

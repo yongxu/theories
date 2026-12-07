@@ -146,7 +146,7 @@ flowchart TD
 
 ### 5.4 根模块综合总定理（`OrderCondensation`）
 
-根模块 `OrderCondensation.lean`（总计 `52` 条作者定理 = `47` 条已证定理 + `5` 个结构 `Prop` 投影，`297` 条作者声明，`427` 个内核常量，零公理 `[]`，收据 SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`）将全套证明收束为三条综合定理：
+根模块 `OrderCondensation.lean`（总计 `52` 条作者定理 = `47` 条已证定理 + `5` 个结构 `Prop` 投影，`296` 条作者声明，`426` 个内核常量，零公理 `[]`，收据 SHA-256 `01645804b42af700fe4501c2a9b20ac2247df34ccbe44f18bc39ebf85f751c87`）将全套证明收束为三条综合定理：
 - **`order_condensation_seeing_and_second_order_separation`：** 联合 `VetoGuardedOrder` 的反代理洪流性、交叉维度去压平不可比较性、与 `triBundle` 三态分离；
 - **`order_condensation_awakening_phase_separation`：** 联合封闭自省自锁、晚于 `NoReturnAt` 的痛觉失败墙、与早于 `NoReturnAt` 的渠道 B+C 恢复 `Viability.Kernel` 与 `OpenFuture`；
 - **`order_condensation_open_locus_and_boundaries`：** 联合活体 `立心` 的 `OPEN_LOCUS` 抗二级元捕获、`验 ⊭` 有限前缀边界、与 `独 ⊭` 无强制立向边界。

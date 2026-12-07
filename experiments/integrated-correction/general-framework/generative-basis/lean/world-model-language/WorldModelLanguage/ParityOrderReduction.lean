@@ -2659,7 +2659,7 @@ theorem parityOrderWitness_holds : ∃ c : ParityOrderConfig, ParityOrderLaw c :
 admits a bounded rival, and never entails `Unrestricted`. -/
 theorem parity_eval_indep :
     let boundedRival : Bool → Prop := fun b => b = true
-    ParamIndep (fun (c : ParityOrderConfig) (_ : Bool → Prop) => ParityOrderLaw c) ∧
+    Becoming.Kernel.Modal.ParamIndep (fun (c : ParityOrderConfig) (_ : Bool → Prop) => ParityOrderLaw c) ∧
     (∃ c : ParityOrderConfig, ParityOrderLaw c ∧ ¬ Unrestricted boundedRival) ∧
     ¬ (∀ (c : ParityOrderConfig) (sig : Bool → Prop), ParityOrderLaw c → Unrestricted sig) := by
   intro boundedRival

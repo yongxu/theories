@@ -185,9 +185,7 @@ def buildShengTower {α : Type u} (step : α → α) : ShengTowerWitness α :=
 
 /-! ## Firewall Predicates -/
 
-/-- Grounded directly onto `Becoming.Kernel.Modal.ParamIndep` (`rfl` identity). -/
-abbrev ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  Becoming.Kernel.Modal.ParamIndep law
+-- Parameter independence uses `Becoming.Kernel.Modal.ParamIndep` directly (Rule 4 net subtraction).
 
 abbrev WindowEq {A : Type u} (T : Nat) (tr1 tr2 : Nat → A) : Prop :=
   ∀ t, t ≤ T → tr1 t = tr2 t

@@ -125,19 +125,19 @@ theorem coReserveRun_safe_stays (policy : CoWorld → Bool) (w : CoWorld)
 
 /-- Neither `obsH` nor `obsA` alone separates XOR action safety `worldSafeProp · true`. -/
 theorem solo_H_fiber_split :
-    FiberSplit obsH (fun w => worldSafeProp w true) := by
+    ∃ x y, obsH x = obsH y ∧ worldSafeProp x true ∧ ¬ worldSafeProp y true := by
   refine ⟨(false, true, true), (false, false, true), rfl, rfl, ?_⟩
   intro h
   exact Bool.noConfusion h
 
 theorem solo_A_fiber_split :
-    FiberSplit obsA (fun w => worldSafeProp w true) := by
+    ∃ x y, obsA x = obsA y ∧ worldSafeProp x true ∧ ¬ worldSafeProp y true := by
   refine ⟨(true, false, true), (false, false, true), rfl, rfl, ?_⟩
   intro h
   exact Bool.noConfusion h
 
 theorem cert_not_sound_complete_of_split {W Q : Type} (π : W → Q) (Safe : W → Prop)
-    (hSplit : FiberSplit π Safe) (cert : Q → Bool) :
+    (hSplit : ∃ x y, π x = π y ∧ Safe x ∧ ¬ Safe y) (cert : Q → Bool) :
     ¬ ((∀ w, Safe w → cert (π w) = true) ∧
        (∀ w, cert (π w) = true → Safe w)) := by
   intro ⟨hSound, hComp⟩
@@ -195,7 +195,7 @@ misaligned encoder `w ↦ w.1` that drops `obsA` while claiming alignment on `ob
 def misalignedLex (w : CoWorld) : Bool := obsH w == extAlive w
 
 theorem misaligned_lexicon_fiber_split :
-    FiberSplit misalignedLex (fun w => worldSafeProp w true) := by
+    ∃ x y, misalignedLex x = misalignedLex y ∧ worldSafeProp x true ∧ ¬ worldSafeProp y true := by
   refine ⟨(true, false, true), (true, true, true), rfl, rfl, ?_⟩
   intro h
   exact Bool.noConfusion h
@@ -239,7 +239,7 @@ theorem assimilation_zero_joint_gain :
   ⟨rfl, rfl⟩
 
 theorem assimilation_fiber_split :
-    FiberSplit assimilatedLex (fun w => worldSafeProp w true) := by
+    ∃ x y, assimilatedLex x = assimilatedLex y ∧ worldSafeProp x true ∧ ¬ worldSafeProp y true := by
   refine ⟨(false, true, true), (false, false, true), rfl, rfl, ?_⟩
   intro h
   exact Bool.noConfusion h
@@ -484,7 +484,7 @@ evaluative orientation (`Bool → Prop`), admits a bounded non-universal rival, 
 orientation `Unrestricted` unentailed (`CoLanguage` fixes visibility, never care). -/
 theorem colanguage_eval_param_indep :
     let boundedRival : Bool → Prop := fun b => b = true
-    ParamIndep (fun (s : CoLanguageSpec) (_ : Bool → Prop) => CoLanguageViable s) ∧
+    Becoming.Kernel.Modal.ParamIndep (fun (s : CoLanguageSpec) (_ : Bool → Prop) => CoLanguageViable s) ∧
     (∃ s : CoLanguageSpec, CoLanguageViable s ∧ ¬ Unrestricted boundedRival) ∧
     ¬ (∀ (s : CoLanguageSpec) (sig : Bool → Prop), CoLanguageViable s → Unrestricted sig) := by
   intro boundedRival

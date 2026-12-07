@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T214422.207249Z",
+  "utc": "20261207T112607.984793Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `IntersubjectiveScopeWidening` (`Row ISW1`, extended `Row WM5`) across five zero-axiom Init-only L1 modules (`RoleSymmetricLanguage`, `AestheticHeadroomFerry`, `TriangulatedOpenMirror`, `HypocrisyWallAndFirewalls`, `UnifiedCoScopeBridge`) plus root barrel (`IntersubjectiveScopeWidening.lean`). Formalizes how two initially parochial agents co-form a widened three-party concern circle `{agentA, agentB, thirdC}` without an external sovereign ruler via role-symmetric public lexicon (`role_symmetric_predicate_forces_equal_harm_classification`, `asymmetric_double_speak_induces_channel_fiberSplit`, `semantic_symmetry_choice_fork`), bounded rhythmic aesthetic headroom ferrying with positive negative-space slack (`monotone_comfort_traps_agent_in_parochial_basin`, `aesthetic_rhythmic_ferry_crosses_barrier_within_headroom`, `negative_space_preserves_self_authored_widening`), triangulated open mirror dynamics with bilateral `AirGapCut` non-sovereignty and open `metaGuan` world-residual pass-through (`bilateral_airgap_preserves_mutual_agency`, `external_residual_triggers_triadic_symbol_birth`, `triangulated_open_mirror_strictly_widens_joint_scope`, `triangulated_open_mirror_preserves_viability_and_open_future`, `triadic_coformation_concrete_witness`, `mirror_refusal_stalls_widening_without_violating_nonsovereignty`), and private costly-deed probes separating sincere wideners from eloquent hypocrites (`eloquent_hypocrite_passes_all_discourse_audits_while_draining`, `private_costly_deed_probe_separates_hypocrite_before_collapse`, `costly_deed_probe_effort_threshold_iff`), together with pairwise non-redundancy witnesses for all five failure walls (`wall1_propaganda_only_fails_symmetry`, `wall2_trauma_only_fails_headroom`, `wall3_cult_only_fails_agency_slack`, `wall4_echo_only_fails_residual`, `wall5_hypocrisy_only_fails_deed_grounding`) and both fundamental firewalls (`验 ⊭` and `独 ⊭`: `intersubjective_finite_dialogue_never_certifies_sincerity`, `intersubjective_coformation_never_entails_unrestricted`), and cross-package `WM2`/`ISW1`/`IT12`/`WM3` unification (`UnifiedCoScopeBridge`: `unified_obs_obstruction_refutes_sound_classifier`, `unified_coformation_constructive_witness`, `unified_finite_logs_never_certify_renewal`, `unified_coformation_never_entails_orientation`). What is not proved / Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and never establish empirical correspondence to real human dialogues, cultures, or frontier LLMs (Rule 2); finite harmonious dialogue logs never certify sincerity or rule out future betrayal (`验 ⊭`); co-formation dynamics never logically entails entering the mirror, preserving symmetry, or adopting `Becoming.Unrestricted` (`独 ⊭`); and `AirGapCut` blocks write-graph taint without ruling out persuasive framing over an active mirror channel.",
   "source_paths": {
@@ -18,7 +18,7 @@
     "IntersubjectiveScopeWidening": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean"
   },
   "source_sha256": {
-    "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1",
+    "IntersubjectiveScopeWidening.RoleSymmetricLanguage": "27bbd2a8f9e6c5ee0064c733851a3eab54c4b34d727af12d8113d2d6c3878a99",
     "IntersubjectiveScopeWidening.AestheticHeadroomFerry": "5a19acf7c187c8be18d00960df76c70dfb59a69b10f387b9e9a0c8d1b51a3fed",
     "IntersubjectiveScopeWidening.TriangulatedOpenMirror": "f47f46384a0308a5e94f4920aa6866cbdcc43ef2097b0cd098c8abad076af76c",
     "IntersubjectiveScopeWidening.HypocrisyWallAndFirewalls": "99b5f8d3fa34113d4f93d6daadd862f572e411b13d33779586a40f08a405d44f",
@@ -29,7 +29,7 @@
     {
       "module": "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
       "file": "intersubjective-scope-widening/IntersubjectiveScopeWidening/RoleSymmetricLanguage.lean",
-      "sha256": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1",
+      "sha256": "27bbd2a8f9e6c5ee0064c733851a3eab54c4b34d727af12d8113d2d6c3878a99",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -634,7 +634,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 807,
+      "transitive_import_count": 811,
       "total_env_constants": 170,
       "authored_theorem_count": 10,
       "authored_def_and_type_count": 104,
@@ -1360,7 +1360,7 @@
         "IntersubjectiveScopeWidening.RoleSymmetricLanguage",
         "WorldModelLanguage.MetaPolarity"
       ],
-      "transitive_import_count": 837,
+      "transitive_import_count": 841,
       "total_env_constants": 182,
       "authored_theorem_count": 15,
       "authored_def_and_type_count": 109,
@@ -2155,7 +2155,7 @@
         "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
         "WorldModelLanguage.MetaPolarity"
       ],
-      "transitive_import_count": 838,
+      "transitive_import_count": 842,
       "total_env_constants": 94,
       "authored_theorem_count": 23,
       "authored_def_and_type_count": 45,
@@ -2607,7 +2607,7 @@
         "WorldModelLanguage.MetaPolarity",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "transitive_import_count": 854,
+      "transitive_import_count": 859,
       "total_env_constants": 118,
       "authored_theorem_count": 44,
       "authored_def_and_type_count": 40,
@@ -3145,7 +3145,7 @@
         "IntersubjectiveScopeWidening.TriangulatedOpenMirror",
         "IntersubjectiveScopeWidening.UnifiedCoScopeBridge"
       ],
-      "transitive_import_count": 855,
+      "transitive_import_count": 860,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,

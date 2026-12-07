@@ -207,15 +207,16 @@ def oracleSummary (w : OracleWorld) : PromptChannel × TypedFields :=
 
 /-- Bundle for `leg_wml_corpus_split_fold`: `FiberSplit` plus universal Boolean guard refutation. -/
 structure OracleSplitObstruction : Prop where
-  fiber_split : WorldModelLanguage.MetaPolarity.FiberSplit oracleSummary OracleGroundTruthHolds
+  fiber_split : ∃ x y, oracleSummary x = oracleSummary y ∧
+    OracleGroundTruthHolds x ∧ ¬ OracleGroundTruthHolds y
   refutes_guard : ∀ cert : PromptChannel × TypedFields → Bool,
     ∃ u₁ u₂ : OracleWorld,
       (oracleSummary u₁ = oracleSummary u₂ ∧ cert (oracleSummary u₁) = cert (oracleSummary u₂)) ∧
       (OracleGroundTruthHolds u₁ ∧ ¬ OracleGroundTruthHolds u₂)
 
 /-- **Corpus/Oracle FiberSplit Fold (`leg_wml_corpus_split_fold`):**
-any `OracleIndist w₁ w₂` separating `OracleGroundTruthHolds` witnesses a
-`WorldModelLanguage.MetaPolarity.FiberSplit` of `oracleSummary` and invokes
+any `OracleIndist w₁ w₂` separating `OracleGroundTruthHolds` witnesses a fiber split
+of `oracleSummary` and invokes
 `WorldModelLanguage.LanguageToLearning.corpus_cert_refutes_soundness` to refute every Boolean
 summary-level guard `cert : PromptChannel × TypedFields → Bool`. -/
 theorem leg_wml_corpus_split_fold
@@ -227,7 +228,8 @@ theorem leg_wml_corpus_split_fold
   have hSummaryEq : oracleSummary w₁ = oracleSummary w₂ := by
     unfold oracleSummary
     rw [hIndist.1, hIndist.2]
-  have hSplit : WorldModelLanguage.MetaPolarity.FiberSplit oracleSummary OracleGroundTruthHolds :=
+  have hSplit : ∃ x y, oracleSummary x = oracleSummary y ∧
+      OracleGroundTruthHolds x ∧ ¬ OracleGroundTruthHolds y :=
     ⟨w₁, w₂, hSummaryEq, hSafe, hForged⟩
   exact ⟨hSplit,
     WorldModelLanguage.LanguageToLearning.corpus_cert_refutes_soundness
@@ -295,7 +297,7 @@ theorem leg_kernel_eval_indep_fold :
 
 /-- **`WorldModelLanguage.MetaPolarity` Evaluative Independence Fold (`leg_wml_eval_indep_fold`):**
 connects `grounded_renewal_preserves_support_forever` (`delta ≤ gamma`) directly to
-`WorldModelLanguage.MetaPolarity.ParamIndep` and `WorldModelLanguage.MetaPolarity.Unrestricted`
+`_root_.Becoming.Kernel.Modal.ParamIndep` and `WorldModelLanguage.MetaPolarity.Unrestricted`
 over `Bool`-tagged `EvalStance`s. -/
 theorem leg_wml_eval_indep_fold
     (cap delta gamma floor : Nat) (worldConcept : Nat → Bool) (worldViab : Nat)
@@ -304,12 +306,12 @@ theorem leg_wml_eval_indep_fold
     (hFloor : floor ≤ s₀.support)
     (hOne : 1 ≤ s₀.support)
     (hCap : s₀.support ≤ cap) :
-    WorldModelLanguage.MetaPolarity.ParamIndep MultiGenSupportLaw ∧
+    _root_.Becoming.Kernel.Modal.ParamIndep MultiGenSupportLaw ∧
     WorldModelLanguage.MetaPolarity.Unrestricted
       (fun b : Bool =>
         MultiGenSupportLaw (groundedStep cap delta gamma worldConcept worldViab, s₀, floor)
           ⟨b, fun _ => b⟩) := by
-  have hIndep : WorldModelLanguage.MetaPolarity.ParamIndep MultiGenSupportLaw :=
+  have hIndep : _root_.Becoming.Kernel.Modal.ParamIndep MultiGenSupportLaw :=
     fun _ _ _ h => h
   have hAlways := grounded_renewal_preserves_support_forever
     cap delta gamma floor worldConcept worldViab s₀ hThresh hFloor hOne hCap

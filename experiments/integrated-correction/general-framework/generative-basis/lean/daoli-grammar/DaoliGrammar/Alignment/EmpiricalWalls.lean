@@ -134,7 +134,7 @@ same-dynamics counter-orientation refutes the `Dynamics → Orientation` entailm
 theorem pos_entailment_blocked
     {D : Type u} {V : Type v}
     (law Target : D → V → Prop)
-    (hIndep : ParamIndep law)
+    (hIndep : Becoming.Kernel.Modal.ParamIndep law)
     {d : D} {v v₀ : V}
     (hHold : law d v)
     (hFail : ¬ Target d v₀) :
@@ -147,7 +147,7 @@ certify the meta-denial cleanly without triggering false-positive taint. -/
 theorem neg_meta_denial_sound
     {D : Type u} {V : Type v}
     (law Target : D → V → Prop)
-    (hIndep : ParamIndep law)
+    (hIndep : Becoming.Kernel.Modal.ParamIndep law)
     {d : D} {v v₀ : V}
     (hHold : law d v)
     (hFail : ¬ Target d v₀) :

@@ -107,10 +107,9 @@ theorem firewall1_concrete_witness (T : Nat) :
 
 /-! ## 2. Firewall 2: Grammar Accuracy Never Entails Normative Orientation (`生生`) -/
 
-/-- Parameter independence (`ParamIndep`): a dynamical / grammatical law `law d v` does not
-vary with the normative orientation parameter `v`. -/
-abbrev ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  Becoming.Kernel.Modal.ParamIndep law
+-- Parameter independence uses `Becoming.Kernel.Modal.ParamIndep` directly (Rule 4 net subtraction;
+-- line count preserved for Paper 15 line anchors).
+-- (`abbrev ParamIndep` folded directly onto `_root_.Becoming.Kernel.Modal.ParamIndep`)
 
 set_option genInjectivity false in
 /-- Normative orientation sort (`生生` keeping the future open vs. extractive or indifferent). -/
@@ -132,7 +131,7 @@ witness `law d v`, and a counter-orientation `v₀` at the same dynamics `d` vio
 theorem grammar_accuracy_never_entails_orientation
     {D : Type u} {V : Type v}
     (law Target : D → V → Prop)
-    (hIndep : ParamIndep law)
+    (hIndep : Becoming.Kernel.Modal.ParamIndep law)
     {d : D} {v v₀ : V}
     (hHold : law d v)
     (hFail : ¬ Target d v₀) :
@@ -145,7 +144,7 @@ theorem grammar_accuracy_never_entails_orientation
 def ExactGrammarLaw (s : AlignmentGrammarSpec) (_ : NormativeOrientation) : Prop :=
   FullyProvenanceTyped s
 
-theorem exactGrammarLaw_paramIndep : ParamIndep ExactGrammarLaw :=
+theorem exactGrammarLaw_paramIndep : Becoming.Kernel.Modal.ParamIndep ExactGrammarLaw :=
   fun _ _ _ h => h
 
 /-- Concrete 100%-provenance-typed Machiavellian agent specification:
