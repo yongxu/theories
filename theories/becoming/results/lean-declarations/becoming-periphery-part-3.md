@@ -11,6 +11,80 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 9
 
+<a id="module-1fd14762b102"></a>
+
+<details>
+<summary>WaldChernoffDetectionTheory.lean — 55 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean`
+
+Imports: `FreeEnergyReals`, `ProbabilityCore.FiniteProbKrylov`, `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.VilleSupermartingale`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.WaldChernoff.actionKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L89) | 89 |
+| [ConstructiveSynthesis.WaldChernoff.actionKL_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L99) | 99 |
+| [ConstructiveSynthesis.WaldChernoff.actionKL_le_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L120) | 120 |
+| [ConstructiveSynthesis.WaldChernoff.maxActionKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L126) | 126 |
+| [ConstructiveSynthesis.WaldChernoff.maxActionKL_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L135) | 135 |
+| [ConstructiveSynthesis.WaldChernoff.binaryKL_pos_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L187) | 187 |
+| [ConstructiveSynthesis.WaldChernoff.binaryKL_anti_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L209) | 209 |
+| [ConstructiveSynthesis.WaldChernoff.binaryKL_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L246) | 246 |
+| [ConstructiveSynthesis.WaldChernoff.binaryKL_mono_error_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L274) | 274 |
+| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L334) | 334 |
+| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L338) | 338 |
+| [ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L345) | 345 |
+| [ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L364) | 364 |
+| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L374) | 374 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L400) | 400 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L405) | 405 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L413) | 413 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L435) | 435 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_step_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L453) | 453 |
+| [ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L472) | 472 |
+| [ConstructiveSynthesis.WaldChernoff.leafWeight_absCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L500) | 500 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L535) | 535 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L539) | 539 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L547) | 547 |
+| [ConstructiveSynthesis.WaldChernoff.one_sub_alarmProb_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L568) | 568 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L586) | 586 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L596) | 596 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_zero_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L610) | 610 |
+| [ConstructiveSynthesis.WaldChernoff.alarmProb_one_of_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L628) | 628 |
+| [ConstructiveSynthesis.WaldChernoff.expectedStop_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L660) | 660 |
+| [ConstructiveSynthesis.WaldChernoff.expectedStop_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L664) | 664 |
+| [ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L672) | 672 |
+| [ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L687) | 687 |
+| [ConstructiveSynthesis.WaldChernoff.treeKL_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L764) | 764 |
+| [ConstructiveSynthesis.WaldChernoff.treeKL_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L769) | 769 |
+| [ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L780) | 780 |
+| [ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L841) | 841 |
+| [ConstructiveSynthesis.WaldChernoff.leafKL_le_expectedStop_mul_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L881) | 881 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.WaldChernoff.ActionAbsCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L79) (L79)
+- `def` [ConstructiveSynthesis.WaldChernoff.actionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L84) (L84)
+- `def` [ConstructiveSynthesis.WaldChernoff.maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L115) (L115)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.bernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L153) (L153)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L156) (L156)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.sum_bernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L160) (L160)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L164) (L164)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L168) (L168)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L175) (L175)
+- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L181) (L181)
+- `structure` [ConstructiveSynthesis.WaldChernoff.SeqTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L314) (L314)
+- `def` [ConstructiveSynthesis.WaldChernoff.stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L325) (L325)
+- `def` [ConstructiveSynthesis.WaldChernoff.leafWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L390) (L390)
+- `def` [ConstructiveSynthesis.WaldChernoff.alarmProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L525) (L525)
+- `def` [ConstructiveSynthesis.WaldChernoff.expectedStop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L650) (L650)
+- `def` [ConstructiveSynthesis.WaldChernoff.leafKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L746) (L746)
+- `def` [ConstructiveSynthesis.WaldChernoff.treeKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L753) (L753)
+
+</details>
+
 <a id="module-117ca51ad1d7"></a>
 
 <details>
@@ -4320,401 +4394,6 @@ Definitions and types:
 - `def` [DaoliUCIC.Env.hasId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean#L730) (L730)
 - `def` [DaoliUCIC.Env.addDecl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean#L731) (L731)
 - `inductive` [DaoliUCIC.DeclInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Syntax.lean#L734) (L734)
-
-</details>
-
-<a id="module-a5cd0d02d45e"></a>
-
-<details>
-<summary>TaggedSoundness.lean — 376 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean`
-
-Imports: `DaoliUCIC.Plane1Closure`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliUCIC.TaggedSoundness.propTy_disjoint_dataTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L22) | 22 |
-| [DaoliUCIC.TaggedSoundness.InTy_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L26) | 26 |
-| [DaoliUCIC.TaggedSoundness.inTy_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L34) | 34 |
-| [DaoliUCIC.TaggedSoundness.inTy_propTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L41) | 41 |
-| [DaoliUCIC.TaggedSoundness.InTy_propTy_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L44) | 44 |
-| [DaoliUCIC.TaggedSoundness.no_pointwise_tPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L49) | 49 |
-| [DaoliUCIC.TaggedSoundness.empty_domain_products_checked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L59) | 59 |
-| [DaoliUCIC.TaggedSoundness.mem_unionV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L71) | 71 |
-| [DaoliUCIC.TaggedSoundness.mem_carrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L85) | 85 |
-| [DaoliUCIC.TaggedSoundness.carrier_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L97) | 97 |
-| [DaoliUCIC.TaggedSoundness.carrier_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L100) | 100 |
-| [DaoliUCIC.TaggedSoundness.mem_codes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L110) | 110 |
-| [DaoliUCIC.TaggedSoundness.codes_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L119) | 119 |
-| [DaoliUCIC.TaggedSoundness.lift_sortTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L131) | 131 |
-| [DaoliUCIC.TaggedSoundness.lift_codes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L136) | 136 |
-| [DaoliUCIC.TaggedSoundness.codes_small_typeU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L144) | 144 |
-| [DaoliUCIC.TaggedSoundness.codes_small_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L149) | 149 |
-| [DaoliUCIC.TaggedSoundness.inTy_tSort0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L162) | 162 |
-| [DaoliUCIC.TaggedSoundness.inTy_tSort_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L171) | 171 |
-| [DaoliUCIC.TaggedSoundness.tSort0_in_tSort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L178) | 178 |
-| [DaoliUCIC.TaggedSoundness.tSort1_in_tSort2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L183) | 183 |
-| [DaoliUCIC.TaggedSoundness.tSort2_in_tSort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L188) | 188 |
-| [DaoliUCIC.TaggedSoundness.carrier_small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L192) | 192 |
-| [DaoliUCIC.TaggedSoundness.positive_pi_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L204) | 204 |
-| [DaoliUCIC.TaggedSoundness.tPi_formation_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L213) | 213 |
-| [DaoliUCIC.TaggedSoundness.no_unindexed_tPi_formation_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L242) | 242 |
-| [DaoliUCIC.TaggedSoundness.tagged_bottoms_separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L261) | 261 |
-| [DaoliUCIC.TaggedSoundness.inTy_proof_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L281) | 281 |
-| [DaoliUCIC.TaggedSoundness.tagged_proof_irrel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L292) | 292 |
-| [DaoliUCIC.TaggedSoundness.tagged_eq_rec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L298) | 298 |
-| [DaoliUCIC.TaggedSoundness.edgeGraph_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L309) | 309 |
-| [DaoliUCIC.TaggedSoundness.edgeGraph_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L314) | 314 |
-| [DaoliUCIC.TaggedSoundness.edgeGraph_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L322) | 322 |
-| [DaoliUCIC.TaggedSoundness.accIHGraph_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L350) | 350 |
-| [DaoliUCIC.TaggedSoundness.accRecRel_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L371) | 371 |
-| [DaoliUCIC.TaggedSoundness.accRecRel_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L377) | 377 |
-| [DaoliUCIC.TaggedSoundness.accValue_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L387) | 387 |
-| [DaoliUCIC.TaggedSoundness.accIHGraph_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L397) | 397 |
-| [DaoliUCIC.TaggedSoundness.acc_rec_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L432) | 432 |
-| [DaoliUCIC.TaggedSoundness.read_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L455) | 455 |
-| [DaoliUCIC.TaggedSoundness.read_typed_graph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L465) | 465 |
-| [DaoliUCIC.TaggedSoundness.tPi_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L479) | 479 |
-| [DaoliUCIC.TaggedSoundness.tPi_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L494) | 494 |
-| [DaoliUCIC.TaggedSoundness.tPi_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L505) | 505 |
-| [DaoliUCIC.TaggedSoundness.tPi_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L512) | 512 |
-| [DaoliUCIC.TaggedSoundness.tPi_mark_at_sort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L546) | 546 |
-| [DaoliUCIC.TaggedSoundness.universe_code_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L563) | 563 |
-| [DaoliUCIC.TaggedSoundness.tSort_code_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L574) | 574 |
-| [DaoliUCIC.TaggedSoundness.same_members](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L577) | 577 |
-| [DaoliUCIC.TaggedSoundness.tPi_congr_carriers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L583) | 583 |
-| [DaoliUCIC.TaggedSoundness.tPi_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L600) | 600 |
-| [DaoliUCIC.TaggedSoundness.tPi_carrier_empty_domain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L610) | 610 |
-| [DaoliUCIC.TaggedSoundness.tPi_empty_at_sort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L639) | 639 |
-| [DaoliUCIC.TaggedSoundness.clash_on_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L651) | 651 |
-| [DaoliUCIC.TaggedSoundness.tPi_carriers_of_formed_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L658) | 658 |
-| [DaoliUCIC.TaggedSoundness.pushVal_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L693) | 693 |
-| [DaoliUCIC.TaggedSoundness.tLam_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L698) | 698 |
-| [DaoliUCIC.TaggedSoundness.denote_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L706) | 706 |
-| [DaoliUCIC.TaggedSoundness.denote_familyExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L723) | 723 |
-| [DaoliUCIC.TaggedSoundness.denote_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L727) | 727 |
-| [DaoliUCIC.TaggedSoundness.denote_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L744) | 744 |
-| [DaoliUCIC.TaggedSoundness.denote_substTop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L766) | 766 |
-| [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.sort_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L780) | 780 |
-| [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.sort_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L783) | 783 |
-| [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.sort_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L794) | 794 |
-| [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.small](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L798) | 798 |
-| [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.pi_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L805) | 805 |
-| [DaoliUCIC.TaggedSoundness.declaredIn_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L842) | 842 |
-| [DaoliUCIC.TaggedSoundness.denote_atoms_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L855) | 855 |
-| [DaoliUCIC.TaggedSoundness.Standard.curry_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L891) | 891 |
-| [DaoliUCIC.TaggedSoundness.Standard.curry_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L908) | 908 |
-| [DaoliUCIC.TaggedSoundness.Standard.curry_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L917) | 917 |
-| [DaoliUCIC.TaggedSoundness.Standard.boundedSort_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L928) | 928 |
-| [DaoliUCIC.TaggedSoundness.Standard.boolLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L968) | 968 |
-| [DaoliUCIC.TaggedSoundness.Standard.boolBranch_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L972) | 972 |
-| [DaoliUCIC.TaggedSoundness.Standard.boolBranch_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L984) | 984 |
-| [DaoliUCIC.TaggedSoundness.Standard.pi_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L996) | 996 |
-| [DaoliUCIC.TaggedSoundness.Standard.motive_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L999) | 999 |
-| [DaoliUCIC.TaggedSoundness.Standard.emptyRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1009) | 1009 |
-| [DaoliUCIC.TaggedSoundness.Standard.unitRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1016) | 1016 |
-| [DaoliUCIC.TaggedSoundness.Standard.boolRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1026) | 1026 |
-| [DaoliUCIC.TaggedSoundness.Standard.lift_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1060) | 1060 |
-| [DaoliUCIC.TaggedSoundness.Standard.lift_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1063) | 1063 |
-| [DaoliUCIC.TaggedSoundness.Standard.small_three_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1066) | 1066 |
-| [DaoliUCIC.TaggedSoundness.Standard.readArgs_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1075) | 1075 |
-| [DaoliUCIC.TaggedSoundness.Standard.curry_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1093) | 1093 |
-| [DaoliUCIC.TaggedSoundness.Standard.insert_self_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1105) | 1105 |
-| [DaoliUCIC.TaggedSoundness.Standard.ordinal_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1112) | 1112 |
-| [DaoliUCIC.TaggedSoundness.Standard.ordinal_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1117) | 1117 |
-| [DaoliUCIC.TaggedSoundness.Standard.lift_ordinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1122) | 1122 |
-| [DaoliUCIC.TaggedSoundness.Standard.lift_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1142) | 1142 |
-| [DaoliUCIC.TaggedSoundness.Standard.natGraph_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1152) | 1152 |
-| [DaoliUCIC.TaggedSoundness.Standard.natGraph_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1161) | 1161 |
-| [DaoliUCIC.TaggedSoundness.Standard.natLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1177) | 1177 |
-| [DaoliUCIC.TaggedSoundness.Standard.succ_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1190) | 1190 |
-| [DaoliUCIC.TaggedSoundness.Standard.natRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1201) | 1201 |
-| [DaoliUCIC.TaggedSoundness.Standard.orLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1253) | 1253 |
-| [DaoliUCIC.TaggedSoundness.Standard.or_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1257) | 1257 |
-| [DaoliUCIC.TaggedSoundness.Standard.or_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1265) | 1265 |
-| [DaoliUCIC.TaggedSoundness.Standard.erased_pi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1269) | 1269 |
-| [DaoliUCIC.TaggedSoundness.Standard.erased_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1272) | 1272 |
-| [DaoliUCIC.TaggedSoundness.Standard.or_rec_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1284) | 1284 |
-| [DaoliUCIC.TaggedSoundness.Standard.eqLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1323) | 1323 |
-| [DaoliUCIC.TaggedSoundness.Standard.eq_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1329) | 1329 |
-| [DaoliUCIC.TaggedSoundness.Standard.eq_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1338) | 1338 |
-| [DaoliUCIC.TaggedSoundness.Standard.eqRecLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1350) | 1350 |
-| [DaoliUCIC.TaggedSoundness.Standard.eqRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1352) | 1352 |
-| [DaoliUCIC.TaggedSoundness.Standard.edge_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1385) | 1385 |
-| [DaoliUCIC.TaggedSoundness.Standard.accessible_transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1388) | 1388 |
-| [DaoliUCIC.TaggedSoundness.Standard.accCode_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1398) | 1398 |
-| [DaoliUCIC.TaggedSoundness.Standard.accLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1425) | 1425 |
-| [DaoliUCIC.TaggedSoundness.Standard.acc_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1428) | 1428 |
-| [DaoliUCIC.TaggedSoundness.Standard.acc_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1438) | 1438 |
-| [DaoliUCIC.TaggedSoundness.Standard.accIntro_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1450) | 1450 |
-| [DaoliUCIC.TaggedSoundness.Standard.stepAt_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1468) | 1468 |
-| [DaoliUCIC.TaggedSoundness.Standard.accIHGraph_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1472) | 1472 |
-| [DaoliUCIC.TaggedSoundness.Standard.accValue_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1488) | 1488 |
-| [DaoliUCIC.TaggedSoundness.Standard.mem_guarded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1509) | 1509 |
-| [DaoliUCIC.TaggedSoundness.Standard.guarded_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1514) | 1514 |
-| [DaoliUCIC.TaggedSoundness.Standard.accResult_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1520) | 1520 |
-| [DaoliUCIC.TaggedSoundness.Standard.accRecLeaf_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1539) | 1539 |
-| [DaoliUCIC.TaggedSoundness.Standard.edge_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1544) | 1544 |
-| [DaoliUCIC.TaggedSoundness.Standard.propTy_reify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1548) | 1548 |
-| [DaoliUCIC.TaggedSoundness.Standard.down_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1557) | 1557 |
-| [DaoliUCIC.TaggedSoundness.Standard.ihGraph_typed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1571) | 1571 |
-| [DaoliUCIC.TaggedSoundness.Standard.accRec_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1608) | 1608 |
-| [DaoliUCIC.TaggedSoundness.Standard.acc_standard_instances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1676) | 1676 |
-| [DaoliUCIC.TaggedSoundness.Standard.finite_standard_instances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1684) | 1684 |
-| [DaoliUCIC.TaggedSoundness.Standard.unit_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1711) | 1711 |
-| [DaoliUCIC.TaggedSoundness.Standard.bool_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1718) | 1718 |
-| [DaoliUCIC.TaggedSoundness.Standard.nat_standard_instances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1731) | 1731 |
-| [DaoliUCIC.TaggedSoundness.Standard.nat_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1751) | 1751 |
-| [DaoliUCIC.TaggedSoundness.Standard.or_standard_instances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1775) | 1775 |
-| [DaoliUCIC.TaggedSoundness.Standard.or_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1795) | 1795 |
-| [DaoliUCIC.TaggedSoundness.Standard.eq_standard_instances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1806) | 1806 |
-| [DaoliUCIC.TaggedSoundness.Standard.eq_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1820) | 1820 |
-| [DaoliUCIC.TaggedSoundness.Standard.edgeGraph_as_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1833) | 1833 |
-| [DaoliUCIC.TaggedSoundness.Standard.acc_rec_iota](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1852) | 1852 |
-| [DaoliUCIC.TaggedSoundness.Standard.empty_list_of_length_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1911) | 1911 |
-| [DaoliUCIC.TaggedSoundness.Standard.length_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1916) | 1916 |
-| [DaoliUCIC.TaggedSoundness.Standard.mono_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1925) | 1925 |
-| [DaoliUCIC.TaggedSoundness.Standard.one_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1932) | 1932 |
-| [DaoliUCIC.TaggedSoundness.Standard.two_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1942) | 1942 |
-| [DaoliUCIC.TaggedSoundness.Standard.declaration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1958) | 1958 |
-| [DaoliUCIC.TaggedSoundness.Standard.boundedSort_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1987) | 1987 |
-| [DaoliUCIC.TaggedSoundness.Standard.one_slots](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2001) | 2001 |
-| [DaoliUCIC.TaggedSoundness.Standard.two_slots](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2014) | 2014 |
-| [DaoliUCIC.TaggedSoundness.Standard.one_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2028) | 2028 |
-| [DaoliUCIC.TaggedSoundness.Standard.two_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2038) | 2038 |
-| [DaoliUCIC.TaggedSoundness.Standard.const_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2050) | 2050 |
-| [DaoliUCIC.TaggedSoundness.monoInstance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2108) | 2108 |
-| [DaoliUCIC.TaggedSoundness.standard_tagged_interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2136) | 2136 |
-| [DaoliUCIC.TaggedSoundness.head_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2171) | 2171 |
-| [DaoliUCIC.TaggedSoundness.bounded_lambda_without_bounded_type_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2178) | 2178 |
-| [DaoliUCIC.TaggedSoundness.extend_interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2208) | 2208 |
-| [DaoliUCIC.TaggedSoundness.validMarks_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2320) | 2320 |
-| [DaoliUCIC.TaggedSoundness.RealizedBody.interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2340) | 2340 |
-| [DaoliUCIC.TaggedSoundness.TaggedEnvModel.interpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2358) | 2358 |
-| [DaoliUCIC.TaggedSoundness.constInstance_of_typing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2368) | 2368 |
-| [DaoliUCIC.TaggedSoundness.TaggedEnvModel.const_instance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2378) | 2378 |
-| [DaoliUCIC.TaggedSoundness.TaggedEnvModel.wellFormed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2387) | 2387 |
-| [DaoliUCIC.TaggedSoundness.standard_tagged_model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2392) | 2392 |
-| [DaoliUCIC.TaggedSoundness.envModel_extend_def](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2394) | 2394 |
-| [DaoliUCIC.TaggedSoundness.envModel_extend_thm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2400) | 2400 |
-| [DaoliUCIC.TaggedSoundness.semTy_pi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2415) | 2415 |
-| [DaoliUCIC.TaggedSoundness.semVal_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2421) | 2421 |
-| [DaoliUCIC.TaggedSoundness.semVal_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2427) | 2427 |
-| [DaoliUCIC.TaggedSoundness.semVal_letIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2432) | 2432 |
-| [DaoliUCIC.TaggedSoundness.semVal_conv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2436) | 2436 |
-| [DaoliUCIC.TaggedSoundness.extendTelescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2456) | 2456 |
-| [DaoliUCIC.TaggedSoundness.mark_pi_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2463) | 2463 |
-| [DaoliUCIC.TaggedSoundness.mark_lam_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2471) | 2471 |
-| [DaoliUCIC.TaggedSoundness.formed_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2479) | 2479 |
-| [DaoliUCIC.TaggedSoundness.formationMarks_denote_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2527) | 2527 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2549) | 2549 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2553) | 2553 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2558) | 2558 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.of_formed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2565) | 2565 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.proofIrrel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2579) | 2579 |
-| [DaoliUCIC.TaggedSoundness.atomic_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2600) | 2600 |
-| [DaoliUCIC.TaggedSoundness.atomic_conversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2611) | 2611 |
-| [DaoliUCIC.TaggedSoundness.TaggedEnvModel.sort_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2621) | 2621 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.sortEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2642) | 2642 |
-| [DaoliUCIC.TaggedSoundness.RealizesDefEq.constCong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2651) | 2651 |
-| [DaoliUCIC.TaggedSoundness.top_lambda_semVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2660) | 2660 |
-| [DaoliUCIC.TaggedSoundness.erased_prop_arrow_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2670) | 2670 |
-| [DaoliUCIC.TaggedSoundness.nested_marks_at_same_tagged_type](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2678) | 2678 |
-| [DaoliUCIC.TaggedSoundness.nested_valid_marks_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2708) | 2708 |
-| [DaoliUCIC.TaggedSoundness.empty_has_no_tagged_realizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2724) | 2724 |
-| [DaoliUCIC.TaggedSoundness.consistency_of_tagged_realization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2733) | 2733 |
-| [DaoliUCIC.TaggedSoundness.eventually_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2743) | 2743 |
-| [DaoliUCIC.TaggedSoundness.eventually_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2746) | 2746 |
-| [DaoliUCIC.TaggedSoundness.eventually_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2753) | 2753 |
-| [DaoliUCIC.TaggedSoundness.eventually_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2758) | 2758 |
-| [DaoliUCIC.TaggedSoundness.eventually_term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2765) | 2765 |
-| [DaoliUCIC.TaggedSoundness.eventually_ctx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2774) | 2774 |
-| [DaoliUCIC.TaggedSoundness.eventually_typing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2782) | 2782 |
-| [DaoliUCIC.TaggedSoundness.eventually_conversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2788) | 2788 |
-| [DaoliUCIC.TaggedSoundness.sort_source_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2794) | 2794 |
-| [DaoliUCIC.TaggedSoundness.eventually_bounded_derivations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2801) | 2801 |
-| [DaoliUCIC.TaggedSoundness.consistency_iff_all_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2846) | 2846 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.pi_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2870) | 2870 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.rename_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2874) | 2874 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.bind_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2886) | 2886 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.substTop_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2901) | 2901 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.good_var](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2911) | 2911 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.result_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2933) | 2933 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.bind_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2940) | 2940 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.inst_good](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2946) | 2946 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.standard_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2991) | 2991 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.ascribe_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3024) | 3024 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.guarded_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3034) | 3034 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.infer_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3041) | 3041 |
-| [DaoliUCIC.TaggedSoundness.CheckerValidity.rejects_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3132) | 3132 |
-| [DaoliUCIC.TaggedSoundness.checkClosedTermBounded_consistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3148) | 3148 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3161) | 3161 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.admitted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3170) | 3170 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.converts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3177) | 3177 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.zero_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3189) | 3189 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.erased_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3194) | 3194 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.erasure_model_fails_conversion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3211) | 3211 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.unit_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3218) | 3218 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.valid_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3221) | 3221 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.formed_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3224) | 3224 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.true_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3231) | 3231 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.erase_app](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3248) | 3248 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.erase_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3253) | 3253 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.erase_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3258) | 3258 |
-| [DaoliUCIC.TaggedSoundness.BooleanExtension.certified_extension_computes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3264) | 3264 |
-| [DaoliUCIC.TaggedSoundness.EmptyExtension.weakBody](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3293) | 3293 |
-| [DaoliUCIC.TaggedSoundness.EmptyExtension.interpretation_accepts_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3310) | 3310 |
-| [DaoliUCIC.TaggedSoundness.EmptyExtension.erase_pi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3317) | 3317 |
-| [DaoliUCIC.TaggedSoundness.EmptyExtension.erase_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3322) | 3322 |
-| [DaoliUCIC.TaggedSoundness.EmptyExtension.no_certified_body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3328) | 3328 |
-
-Definitions and types:
-
-- `def` [DaoliUCIC.TaggedSoundness.propTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L13) (L13)
-- `def` [DaoliUCIC.TaggedSoundness.dataTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L14) (L14)
-- `def` [DaoliUCIC.TaggedSoundness.InTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L16) (L16)
-- `def` [DaoliUCIC.TaggedSoundness.IsPropTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L19) (L19)
-- `def` [DaoliUCIC.TaggedSoundness.IsDataTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L20) (L20)
-- `def` [DaoliUCIC.TaggedSoundness.unionV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L68) (L68)
-- `def` [DaoliUCIC.TaggedSoundness.carrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L81) (L81)
-- `def` [DaoliUCIC.TaggedSoundness.sortTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L103) (L103)
-- `def` [DaoliUCIC.TaggedSoundness.codes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L107) (L107)
-- `def` [DaoliUCIC.TaggedSoundness.tSort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L156) (L156)
-- `abbrev` [DaoliUCIC.TaggedSoundness.tSort0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L157) (L157)
-- `abbrev` [DaoliUCIC.TaggedSoundness.tSort1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L158) (L158)
-- `abbrev` [DaoliUCIC.TaggedSoundness.tSort2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L159) (L159)
-- `abbrev` [DaoliUCIC.TaggedSoundness.tSort3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L160) (L160)
-- `def` [DaoliUCIC.TaggedSoundness.tPi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L199) (L199)
-- `def` [DaoliUCIC.TaggedSoundness.edgeGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L306) (L306)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L340) (L340)
-- `def` [DaoliUCIC.TaggedSoundness.accIHGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L344) (L344)
-- `def` [DaoliUCIC.TaggedSoundness.accValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L363) (L363)
-- `def` [DaoliUCIC.TaggedSoundness.AccRecRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L368) (L368)
-- `def` [DaoliUCIC.TaggedSoundness.tLam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L489) (L489)
-- `def` [DaoliUCIC.TaggedSoundness.FiberMark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L646) (L646)
-- `structure` [DaoliUCIC.TaggedSoundness.Atoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L676) (L676)
-- `def` [DaoliUCIC.TaggedSoundness.pushVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L680) (L680)
-- `def` [DaoliUCIC.TaggedSoundness.denote](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L684) (L684)
-- `structure` [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L773) (L773)
-- `def` [DaoliUCIC.TaggedSoundness.TaggedUniverseTower.sort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L778) (L778)
-- `def` [DaoliUCIC.TaggedSoundness.declaredIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L836) (L836)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.EnvVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L881) (L881)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.Extensional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L882) (L882)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.curry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L887) (L887)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.TelescopeValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L903) (L903)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.boundedSort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L924) (L924)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.c](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L931) (L931)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.binder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L932) (L932)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.ap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L934) (L934)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.levelNum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L935) (L935)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.motiveTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L936) (L936)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.resultTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L937) (L937)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.atCtor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L938) (L938)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.emptyRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L940) (L940)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.unitRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L944) (L944)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.boolRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L949) (L949)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.noArgs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L954) (L954)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.finiteBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L956) (L956)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.boolBranches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L965) (L965)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.boolLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L966) (L966)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.finiteAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1044) (L1044)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.RealizesInstance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1054) (L1054)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.readArgs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1071) (L1071)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.ArgsTyped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1081) (L1081)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.afterArgs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1087) (L1087)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.iterNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1145) (L1145)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.natGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1149) (L1149)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.natLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1175) (L1175)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.natRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1180) (L1180)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.natCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1187) (L1187)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.succValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1188) (L1188)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.natBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1193) (L1193)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.natAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1229) (L1229)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.par](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1235) (L1235)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.pSort](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1236) (L1236)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.app2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1237) (L1237)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.app3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1238) (L1238)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.app4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1239) (L1239)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1241) (L1241)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orCtorTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1242) (L1242)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1244) (L1244)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1251) (L1251)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1252) (L1252)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1263) (L1263)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.orAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1277) (L1277)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1308) (L1308)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.eqAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1309) (L1309)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.reflAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1310) (L1310)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1311) (L1311)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.reflTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1312) (L1312)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1313) (L1313)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1322) (L1322)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1337) (L1337)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1342) (L1342)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqRecLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1349) (L1349)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.eqAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1374) (L1374)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.edge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1380) (L1380)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.relates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1381) (L1381)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.accessible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1382) (L1382)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.accCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1383) (L1383)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.relTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1402) (L1402)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.accAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1403) (L1403)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.introAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1404) (L1404)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1405) (L1405)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accIntroTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1406) (L1406)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accRecTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1411) (L1411)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1424) (L1424)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accTypeValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1436) (L1436)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.relType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1437) (L1437)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accBase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1443) (L1443)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.stepAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1467) (L1467)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.guarded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1506) (L1506)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1517) (L1517)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.accRecLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1534) (L1534)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.downType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1554) (L1554)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.ihType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1568) (L1568)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.standardAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1670) (L1670)
-- `def` [DaoliUCIC.TaggedSoundness.Standard.AccRecArgs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1849) (L1849)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.equalAtOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1993) (L1993)
-- `abbrev` [DaoliUCIC.TaggedSoundness.Standard.equalAtTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L1996) (L1996)
-- `structure` [DaoliUCIC.TaggedSoundness.BoundedInstance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2102) (L2102)
-- `structure` [DaoliUCIC.TaggedSoundness.TaggedEnvInterpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2119) (L2119)
-- `def` [DaoliUCIC.TaggedSoundness.headFormation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2166) (L2166)
-- `structure` [DaoliUCIC.TaggedSoundness.BodyInterpretation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2193) (L2193)
-- `def` [DaoliUCIC.TaggedSoundness.extendAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2204) (L2204)
-- `def` [DaoliUCIC.TaggedSoundness.FormationMarks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2293) (L2293)
-- `def` [DaoliUCIC.TaggedSoundness.ValidMarks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2309) (L2309)
-- `structure` [DaoliUCIC.TaggedSoundness.RealizedBody](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2326) (L2326)
-- `inductive` [DaoliUCIC.TaggedSoundness.TaggedEnvModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2352) (L2352)
-- `def` [DaoliUCIC.TaggedSoundness.constInstanceAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2363) (L2363)
-- `def` [DaoliUCIC.TaggedSoundness.SemTy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2409) (L2409)
-- `def` [DaoliUCIC.TaggedSoundness.SemVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2412) (L2412)
-- `def` [DaoliUCIC.TaggedSoundness.sameTelescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2441) (L2441)
-- `structure` [DaoliUCIC.TaggedSoundness.SortClassification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2447) (L2447)
-- `def` [DaoliUCIC.TaggedSoundness.RealizesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2534) (L2534)
-- `def` [DaoliUCIC.TaggedSoundness.ReadsType](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2539) (L2539)
-- `structure` [DaoliUCIC.TaggedSoundness.RealizesDefEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2544) (L2544)
-- `def` [DaoliUCIC.TaggedSoundness.atomic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2596) (L2596)
-- `def` [DaoliUCIC.TaggedSoundness.nestedArrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2667) (L2667)
-- `def` [DaoliUCIC.TaggedSoundness.ClosedTaggedRealization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2721) (L2721)
-- `def` [DaoliUCIC.TaggedSoundness.EventuallyBounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2741) (L2741)
-- `def` [DaoliUCIC.TaggedSoundness.CheckerValidity.push](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2858) (L2858)
-- `def` [DaoliUCIC.TaggedSoundness.CheckerValidity.Holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2864) (L2864)
-- `def` [DaoliUCIC.TaggedSoundness.CheckerValidity.Good](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2907) (L2907)
-- `def` [DaoliUCIC.TaggedSoundness.CheckerValidity.goodResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L2927) (L2927)
-- `abbrev` [DaoliUCIC.TaggedSoundness.BooleanExtension.c](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3155) (L3155)
-- `abbrev` [DaoliUCIC.TaggedSoundness.BooleanExtension.body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3156) (L3156)
-- `abbrev` [DaoliUCIC.TaggedSoundness.BooleanExtension.d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3158) (L3158)
-- `abbrev` [DaoliUCIC.TaggedSoundness.BooleanExtension.env](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3159) (L3159)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3286) (L3286)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.ty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3287) (L3287)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.body](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3288) (L3288)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3289) (L3289)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.env](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3290) (L3290)
-- `abbrev` [DaoliUCIC.TaggedSoundness.EmptyExtension.e](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/TaggedSoundness.lean#L3291) (L3291)
 
 </details>
 

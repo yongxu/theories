@@ -11,6 +11,10 @@
         "StatisticalLearningBounds.ImplicitBias",
         "StatisticalLearningBounds.UniformStability",
         "StatisticalLearningBounds.AlmostSureConsistency",
+        "StatisticalLearningBounds.NoStaticRegularizerWall",
+        "StatisticalLearningBounds.LazyRichPhaseTransition",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
+        "StatisticalLearningBounds.FlatnessStability",
         "StatisticalLearningBounds"
       ]
     },
@@ -77,7 +81,7 @@
     {
       "name": "positive_all_flagship_signatures",
       "kind": "lean_positive",
-      "body": "import StatisticalLearningBounds\nopen StatisticalLearningBounds.VCRademacher StatisticalLearningBounds.PACBayes StatisticalLearningBounds.BanditBlindness StatisticalLearningBounds.ImplicitBias StatisticalLearningBounds.UniformStability StatisticalLearningBounds.AlmostSureConsistency\n#check @sauer_shelah_trace_card_le\n#check @massart_finite_bound\n#check @vc_expected_uniform_generalization\n#check @vc_uniform_error_le\n#check @univ_not_finite_vcDim\n#check @traceFamily_shatters_univ_to_freeMass_shattering_wall\n#check @infinite_vcDim_univ_hits_shattering_wall\n#check @pac_bayes_catoni_high_prob\n#check @pac_bayes_gibbs_minimizes_bound\n#check @dv_fails_without_full_support\n#check @kl_blows_up_as_prior_vanishes\n#check @bandit_blindness_modal_refutation\n#check @binary_pinsker\n#check @finite_pinsker\n#check @detBandit_event_wald_binary_kl_dpi\n#check @transcript_kl_chain_rule\n#check @bandit_minimax_regret_lower_bound\n#check @etc_expected_regret_le\n#check @active_probe_widening_separation\n#check @locked_arm0_policy_blind_and_linear_regret\n#check @min_norm_interpolant_iff_in_span\n#check @least_squares_gram_cocoercive_on_span\n#check @witness_2_1_gram_cocoercive\n#check @gd_least_squares_converges_to_min_norm\n#check @two_layer_variational_l2_equals_l1_norm\n#check @linear_l2_vs_twolayer_l1_strict_separation\n#check @off_span_init_defeats_min_norm\n#check @uniform_stability_expected_gen_gap_le\n#check @mcdiarmid_bounded_diff_tail_le\n#check @uniform_stability_high_prob_le\n#check @strongly_convex_reg_erm_uniform_stability\n#check @memorizing_interpolator_unstable_overfits\n#check @stability_vs_vc_separation\n#check @vc_countable_uniform_error_le\n#check @vc_tail_summable\n#check @vc_countable_almost_sure_uniform_convergence\n#check @erm_almost_sure_risk_consistency\n#check @infinite_vc_almost_sure_consistency_wall\n"
+      "body": "import StatisticalLearningBounds\nopen StatisticalLearningBounds.VCRademacher StatisticalLearningBounds.PACBayes StatisticalLearningBounds.BanditBlindness StatisticalLearningBounds.ImplicitBias StatisticalLearningBounds.UniformStability StatisticalLearningBounds.AlmostSureConsistency StatisticalLearningBounds.NoStaticRegularizerWall StatisticalLearningBounds.LazyRichPhaseTransition StatisticalLearningBounds.MaxMarginOptimizerGeometry StatisticalLearningBounds.FlatnessStability\n#check @sauer_shelah_trace_card_le\n#check @massart_finite_bound\n#check @vc_expected_uniform_generalization\n#check @vc_uniform_error_le\n#check @univ_not_finite_vcDim\n#check @traceFamily_shatters_univ_to_freeMass_shattering_wall\n#check @infinite_vcDim_univ_hits_shattering_wall\n#check @pac_bayes_catoni_high_prob\n#check @pac_bayes_gibbs_minimizes_bound\n#check @dv_fails_without_full_support\n#check @kl_blows_up_as_prior_vanishes\n#check @bandit_blindness_modal_refutation\n#check @binary_pinsker\n#check @finite_pinsker\n#check @detBandit_event_wald_binary_kl_dpi\n#check @transcript_kl_chain_rule\n#check @bandit_minimax_regret_lower_bound\n#check @etc_expected_regret_le\n#check @active_probe_widening_separation\n#check @locked_arm0_policy_blind_and_linear_regret\n#check @min_norm_interpolant_iff_in_span\n#check @least_squares_gram_cocoercive_on_span\n#check @witness_2_1_gram_cocoercive\n#check @gd_least_squares_converges_to_min_norm\n#check @two_layer_variational_l2_equals_l1_norm\n#check @linear_l2_vs_twolayer_l1_strict_separation\n#check @off_span_init_defeats_min_norm\n#check @uniform_stability_expected_gen_gap_le\n#check @mcdiarmid_bounded_diff_tail_le\n#check @uniform_stability_high_prob_le\n#check @strongly_convex_reg_erm_uniform_stability\n#check @memorizing_interpolator_unstable_overfits\n#check @stability_vs_vc_separation\n#check @vc_countable_uniform_error_le\n#check @vc_tail_summable\n#check @vc_countable_almost_sure_uniform_convergence\n#check @erm_almost_sure_risk_consistency\n#check @infinite_vc_almost_sure_consistency_wall\n#check @mc_interpolant_never_rank_one\n#check @razin_cohen_rank1_loss_vanishes_norm_diverges\n#check @no_coercive_static_regularizer_explains_rank1_limit\n#check @no_static_regularizer_for_path_dependent_choice\n#check @cyclic_choice_refutes_any_static_regularizer\n#check @qAlpha_hasDerivAt\n#check @qAlpha_strictConvexOn\n#check @diagonal_gf_ode_preserves_sinh_form\n#check @diagonal_gf_limit_unique_QAlpha_minimizer\n#check @QAlpha_lazy_limit_l2\n#check @QAlpha_rich_limit_l1\n#check @lazy_rich_phase_separation_witness\n#check @exp_loss_vanishing_forces_norm_unbounded\n#check @exp_loss_directional_margin_lower_bound\n#check @gd_exp_loss_grad_dot_margin_pos\n#check @signgd_exp_loss_descent_l1\n#check @exact_l2_max_margin\n#check @exact_lInf_max_margin\n#check @gd_vs_signgd_max_margin_strict_separation\n#check @gd_linear_stability_iff_curvature_lt_two_div_eta\n#check @sharp_mode_escapes_above_two_div_eta\n#check @hyperbola_normal_curvature_eq\n#check @balanced_flat_minimum_unique_widest_eta\n#check @label_noise_strictly_tightens_flatness_bound\n#check @nonnormal_flat_minimum_transient_kickout_wall\n"
     },
     {
       "name": "neg_vc_drop_m_ge_one_in_massart",
@@ -151,6 +155,82 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.AlmostSureConsistency\nopen StatisticalLearningBounds.AlmostSureConsistency StatisticalLearningBounds.VCRademacher\nexample : ¬ HasVCDimAtMost (Set.univ : Set (ℝ → Bool)) 3 :=\n  infinite_vc_almost_sure_consistency_wall.infinite_vc 3\n",
       "body": "import StatisticalLearningBounds.AlmostSureConsistency\nopen StatisticalLearningBounds.AlmostSureConsistency StatisticalLearningBounds.VCRademacher\nexample : HasVCDimAtMost (Set.univ : Set (ℝ → Bool)) 3 := by\n  have h := infinite_vc_almost_sure_consistency_wall.infinite_vc 3\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "reject_sorry_in_no_static_regularizer",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.NoStaticRegularizerWall",
+      "source_rel": "StatisticalLearningBounds/NoStaticRegularizerWall.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem bad_nsr_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_private_in_lazy_rich",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.LazyRichPhaseTransition",
+      "source_rel": "StatisticalLearningBounds/LazyRichPhaseTransition.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate def badLrPriv : Nat := 0\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "reject_unnamed_instance_in_max_margin_opt",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
+      "source_rel": "StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ninstance : Inhabited Bool := ⟨true⟩\n"
+      },
+      "expect_error": "Unnamed"
+    },
+    {
+      "name": "reject_market_word_in_flatness_stability",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.FlatnessStability",
+      "source_rel": "StatisticalLearningBounds/FlatnessStability.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef budgetProbeFlatness : Nat := 0\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "neg_no_static_reg_rank_one_interpolant",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.NoStaticRegularizerWall\nopen StatisticalLearningBounds.NoStaticRegularizerWall\nexample (W : Fin 2 → Fin 2 → ℝ) (h : mcLoss W = 0) : det2 W ≠ 0 :=\n  (mc_interpolant_never_rank_one W h).2.1\n",
+      "body": "import StatisticalLearningBounds.NoStaticRegularizerWall\nopen StatisticalLearningBounds.NoStaticRegularizerWall\nexample : ∃ W : Fin 2 → Fin 2 → ℝ, mcLoss W = 0 ∧ det2 W = 0 := by\n  refine ⟨![![0, 1], ![1, 0]], ?_, ?_⟩\n  · norm_num [mcLoss]\n  · norm_num [det2]\n"
+    },
+    {
+      "name": "neg_lazy_rich_phase_inversion",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.LazyRichPhaseTransition\nopen StatisticalLearningBounds.LazyRichPhaseTransition\nexample : ∀ᶠ α : ℝ in Filter.atTop, QAlpha α ![4 / 5, 2 / 5] < QAlpha α ![1, 0] :=\n  lazy_rich_phase_separation_witness.2.2.2.2.2.1\n",
+      "body": "import StatisticalLearningBounds.LazyRichPhaseTransition\nopen StatisticalLearningBounds.LazyRichPhaseTransition\nexample : ∀ᶠ α : ℝ in Filter.atTop, QAlpha α ![1, 0] < QAlpha α ![4 / 5, 2 / 5] := by\n  have h := lazy_rich_phase_separation_witness.2.2.2.2.2.1\n  filter_upwards [h] with α hα\n  linarith\n"
+    },
+    {
+      "name": "neg_max_margin_test_sign_flip",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.MaxMarginOptimizerGeometry\nopen StatisticalLearningBounds.MaxMarginOptimizerGeometry PassThrough\nexample : witnessTestY2D * eucDot witnessTestX2D witnessUL2 < 0 :=\n  (gd_vs_signgd_max_margin_strict_separation (η := 1) zero_lt_one).2.2.1.2\n",
+      "body": "import StatisticalLearningBounds.MaxMarginOptimizerGeometry\nopen StatisticalLearningBounds.MaxMarginOptimizerGeometry PassThrough\nexample : 0 < witnessTestY2D * eucDot witnessTestX2D witnessUL2 := by\n  have h := (gd_vs_signgd_max_margin_strict_separation (η := 1) zero_lt_one).2.2.1.2\n  linarith\n"
+    },
+    {
+      "name": "neg_flatness_sharp_mode_stable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : 1 < Becoming.Representation.rate (1 - (1 : ℝ) * 3) :=\n  (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n",
+      "body": "import StatisticalLearningBounds.FlatnessStability\nopen StatisticalLearningBounds.FlatnessStability\nexample : Becoming.Representation.rate (1 - (1 : ℝ) * 3) < 1 := by\n  have h := (sharp_mode_escapes_above_two_div_eta (η := 1) (lam := 3) zero_lt_one (by norm_num)).1\n  linarith\n"
     }
   ]
 }
