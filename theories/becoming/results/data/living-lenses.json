@@ -1057,7 +1057,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -2952,7 +2952,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 7,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2967,7 +2967,8 @@
         "ProbabilisticLearning.Agnostic",
         "ProbabilisticLearning.UpdatesKeepFree",
         "ProbabilityCore",
-        "RealDynamics"
+        "RealDynamics",
+        "Representation"
       ]
     },
     {

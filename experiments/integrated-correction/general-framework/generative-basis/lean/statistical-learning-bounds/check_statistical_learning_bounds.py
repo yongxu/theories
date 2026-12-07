@@ -20,7 +20,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "StatisticalLearningBounds (Frontier F1, Row WF0, L2-statistical-learning over Mathlib): "
+    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2, L2-statistical-learning over Mathlib): "
     "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
     "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
     "joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound "
@@ -34,10 +34,21 @@ SCOPE = (
     "cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer "
     "variational l2-to-l1 identity & strict separation, Wall D off-span init via "
     "probabilistic-learning-backed generalization bounds, algorithmic uniform stability "
-    "(Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), and countable finite-VC "
-    "Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F); and import-only root "
+    "(Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC "
+    "Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); "
+    "NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, "
+    "path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin "
+    "impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, "
+    "KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] "
+    "separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry "
+    "log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and "
+    "2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta "
+    "spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter "
+    "label-noise SGD bound, and Wall H non-normal transient kickout via "
+    "Becoming.Representation.nonnormal_damped_transient_amplification_wall); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
-    "uncountable unmeasurable suprema, general deep nonconvex trajectory convergence, and normative claims."
+    "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
+    "arbitrary architectures, and normative claims."
 )
 
 SUBMODULES = [
@@ -47,6 +58,10 @@ SUBMODULES = [
     "StatisticalLearningBounds.ImplicitBias",
     "StatisticalLearningBounds.UniformStability",
     "StatisticalLearningBounds.AlmostSureConsistency",
+    "StatisticalLearningBounds.NoStaticRegularizerWall",
+    "StatisticalLearningBounds.LazyRichPhaseTransition",
+    "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
+    "StatisticalLearningBounds.FlatnessStability",
 ]
 
 ISOLATION_RULES = {
@@ -112,6 +127,54 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.AlmostSureConsistency.vc_countable_almost_sure_uniform_convergence",
         "StatisticalLearningBounds.AlmostSureConsistency.erm_almost_sure_risk_consistency",
         "StatisticalLearningBounds.AlmostSureConsistency.infinite_vc_almost_sure_consistency_wall",
+    ],
+    "StatisticalLearningBounds.NoStaticRegularizerWall": [
+        "StatisticalLearningBounds.NoStaticRegularizerWall.mc_interpolant_never_rank_one",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.razin_cohen_rank1_loss_vanishes_norm_diverges",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.no_coercive_static_regularizer_explains_rank1_limit",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.no_static_regularizer_for_path_dependent_choice",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.witness_gd_path_dependent_no_unique_regularizer",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.cyclic_choice_refutes_any_static_regularizer",
+        "StatisticalLearningBounds.NoStaticRegularizerWall.overlapping_choice_cycle_refutes_static_regularizer",
+    ],
+    "StatisticalLearningBounds.LazyRichPhaseTransition": [
+        "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_hasDerivAt",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_strictConvexOn",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_strictConvexOn",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_nonneg",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_ode_preserves_sinh_form",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_limit_unique_QAlpha_minimizer",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_lazy_limit_l2",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_rich_limit_l1",
+        "StatisticalLearningBounds.LazyRichPhaseTransition.lazy_rich_phase_separation_witness",
+    ],
+    "StatisticalLearningBounds.MaxMarginOptimizerGeometry": [
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_pos",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_vanishing_forces_norm_unbounded",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_log_margin_ratio_tendsto_one",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_directional_margin_lower_bound",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLoss_hasFDerivAt",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_exp_loss_grad_dot_margin_pos",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgd_exp_loss_descent_l1",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucNorm_lt_l1Norm_of_two_nonzero",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_l2_max_margin",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_lInf_max_margin",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_vs_signgd_max_margin_strict_separation",
+    ],
+    "StatisticalLearningBounds.FlatnessStability": [
+        "StatisticalLearningBounds.FlatnessStability.gd_error_step_rate_eq_abs",
+        "StatisticalLearningBounds.FlatnessStability.gd_linear_stability_iff_curvature_lt_two_div_eta",
+        "StatisticalLearningBounds.FlatnessStability.gd_error_vanishes_iff_curvature_lt_two_div_eta",
+        "StatisticalLearningBounds.FlatnessStability.sharp_mode_escapes_above_two_div_eta",
+        "StatisticalLearningBounds.FlatnessStability.hyperCurvature_ge_two",
+        "StatisticalLearningBounds.FlatnessStability.hyperbola_normal_curvature_eq",
+        "StatisticalLearningBounds.FlatnessStability.hyperbola_flatness_stability_iff",
+        "StatisticalLearningBounds.FlatnessStability.sharp_unbalanced_interpolants_ejected",
+        "StatisticalLearningBounds.FlatnessStability.balanced_flat_minimum_unique_widest_eta",
+        "StatisticalLearningBounds.FlatnessStability.label_noise_sgd_stability_iff",
+        "StatisticalLearningBounds.FlatnessStability.label_noise_strictly_tightens_flatness_bound",
+        "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_transient_kickout_wall",
+        "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_escapes_any_ball",
     ],
 }
 
