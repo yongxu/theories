@@ -87,17 +87,15 @@ theorem riemann4_antisymm_last_two (g gInv : MetricField4) (x : Fin 4 → ℝ)
     (rho sig μ ν : Fin 4) :
     riemann4 g gInv x rho sig μ ν = -riemann4 g gInv x rho sig ν μ := by
   unfold riemann4
-  simp only [← Finset.sum_neg_distrib]
-  rw [show -((coordDeriv4 (fun y => christoffel4 g gInv y rho μ sig) ν x -
-      coordDeriv4 (fun y => christoffel4 g gInv y rho ν sig) μ x) +
-      ∑ lam : Fin 4, (christoffel4 g gInv x rho ν lam * christoffel4 g gInv x lam μ sig -
-        christoffel4 g gInv x rho μ lam * christoffel4 g gInv x lam ν sig)) =
-    coordDeriv4 (fun y => christoffel4 g gInv y rho ν sig) μ x -
-      coordDeriv4 (fun y => christoffel4 g gInv y rho μ sig) ν x +
-      ∑ lam : Fin 4, (-(christoffel4 g gInv x rho ν lam * christoffel4 g gInv x lam μ sig -
-        christoffel4 g gInv x rho μ lam * christoffel4 g gInv x lam ν sig)) by ring]
-  congr 1
-  refine Finset.sum_congr rfl fun lam _ => ?_
+  have hNegSum :
+      -(∑ lam : Fin 4, (christoffel4 g gInv x rho ν lam * christoffel4 g gInv x lam μ sig -
+          christoffel4 g gInv x rho μ lam * christoffel4 g gInv x lam ν sig)) =
+      ∑ lam : Fin 4, (christoffel4 g gInv x rho μ lam * christoffel4 g gInv x lam ν sig -
+          christoffel4 g gInv x rho ν lam * christoffel4 g gInv x lam μ sig) := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun lam _ => ?_
+    ring
+  rw [neg_add, hNegSum]
   ring
 
 /-- Nonlinear Ricci tensor `R_{μν} = ∑_ρ R^ρ_{μρν}`. -/
@@ -163,17 +161,17 @@ theorem palatini_metricity_algebraic_uniqueness
     (lam μ ν : Fin 4) :
     Gamma lam μ ν = (1 / 2 : ℝ) * ∑ sig : Fin 4,
       gInv lam sig * (dg μ ν sig + dg ν μ sig - dg sig μ ν) := by
-  have eq1 : dg μ ν · = fun sig => ∑ rho : Fin 4, (Gamma rho μ ν * g rho sig + Gamma rho μ sig * g ν rho) := by
+  have eq1 : (fun sig => dg μ ν sig) = fun sig => ∑ rho : Fin 4, (Gamma rho μ ν * g rho sig + Gamma rho μ sig * g ν rho) := by
     ext sig
     have h0 := hMet μ ν sig
     unfold palatiniMetricityResidual at h0
     linarith
-  have eq2 : dg ν μ · = fun sig => ∑ rho : Fin 4, (Gamma rho ν μ * g rho sig + Gamma rho ν sig * g μ rho) := by
+  have eq2 : (fun sig => dg ν μ sig) = fun sig => ∑ rho : Fin 4, (Gamma rho ν μ * g rho sig + Gamma rho ν sig * g μ rho) := by
     ext sig
     have h0 := hMet ν μ sig
     unfold palatiniMetricityResidual at h0
     linarith
-  have eq3 : dg · μ ν = fun sig => ∑ rho : Fin 4, (Gamma rho sig μ * g rho ν + Gamma rho sig ν * g μ rho) := by
+  have eq3 : (fun sig => dg sig μ ν) = fun sig => ∑ rho : Fin 4, (Gamma rho sig μ * g rho ν + Gamma rho sig ν * g μ rho) := by
     ext sig
     have h0 := hMet sig μ ν
     unfold palatiniMetricityResidual at h0
@@ -375,11 +373,9 @@ theorem contracted_bianchi_normal_frame
       _ = ∑ m : Fin 4, ∑ b : Fin 4, gInv m b * dRicci m b nu := by
                 refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun b _ => ?_
                 dsimp [dRicci]
-                rw [Finset.mul_sum, Finset.sum_comm]
+                rw [Finset.mul_sum]
                 refine Finset.sum_congr rfl fun c _ => ?_
                 rw [Finset.mul_sum]
-                refine Finset.sum_congr rfl fun a _ => ?_
-                ring
   have hTerm3 :
       (∑ a : Fin 4, ∑ c : Fin 4, gInv a c *
         (∑ b : Fin 4, ∑ m : Fin 4, gInv b m * dR nu b c a m)) =
@@ -407,7 +403,7 @@ def weakFieldIsotropicMetric (Φ : (Fin 3 → ℝ) → ℝ) (y : Fin 4 → ℝ) 
 
 /-- For `i : Fin 3`, `Fin.tail (Function.update (Fin.cons t x) i.succ s) = Function.update x i s`. -/
 theorem tail_update_succ (t s : ℝ) (x : Fin 3 → ℝ) (i : Fin 3) :
-    Fin.tail (Function.update (Fin.cons t x) i.succ s) = Function.update x i s := by
+    Fin.tail (Function.update (Fin.cons t x : Fin 4 → ℝ) i.succ s) = Function.update x i s := by
   ext j
   by_cases hj : j = i
   · subst hj
@@ -416,7 +412,7 @@ theorem tail_update_succ (t s : ℝ) (x : Fin 3 → ℝ) (i : Fin 3) :
 
 /-- Time-coordinate update leaves `Fin.tail (Fin.cons t x)` equal to `x`. -/
 theorem tail_update_zero (t s : ℝ) (x : Fin 3 → ℝ) :
-    Fin.tail (Function.update (Fin.cons t x) 0 s) = x := by
+    Fin.tail (Function.update (Fin.cons t x : Fin 4 → ℝ) 0 s) = x := by
   ext j
   simp [Fin.tail, Fin.succ_ne_zero]
 
@@ -460,12 +456,13 @@ theorem weakField_christoffel_i00 (Φ : (Fin 3 → ℝ) → ℝ)
         unfold minkowskiEta
         exact Matrix.diagonal_apply_ne _ (Ne.symm hsig)
       rw [hEta, zero_mul, if_neg hsig]
-  simp_rw [hDiag, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  simp_rw [hDiag]
+  simp
   have hG00 :
-      (fun s => weakFieldIsotropicMetric Φ (Function.update (Fin.cons t x) i.succ s) 0 0) =
+      (fun s => weakFieldIsotropicMetric Φ (Function.update (Fin.cons t x : Fin 4 → ℝ) i.succ s) 0 0) =
       fun s => -(1 + 2 * Φ (Function.update x i s)) := by
     funext s
-    simp [weakFieldIsotropicMetric, tail_update_succ]
+    simp [weakFieldIsotropicMetric]
   have hDeriv :
       metricPartial4 (weakFieldIsotropicMetric Φ) i.succ 0 0 (Fin.cons t x) =
         -2 * deriv (fun s => Φ (Function.update x i s)) (x i) := by
@@ -473,10 +470,18 @@ theorem weakField_christoffel_i00 (Φ : (Fin 3 → ℝ) → ℝ)
     rw [hG00]
     have hxEq : (Fin.cons t x : Fin 4 → ℝ) i.succ = x i := rfl
     rw [hxEq]
-    have hd := (((hDiff x i).hasDerivAt.const_mul 2).const_add 1).neg
-    have hNeg : -(2 * deriv (fun s => Φ (Function.update x i s)) (x i)) =
-        -2 * deriv (fun s => Φ (Function.update x i s)) (x i) := by ring
-    simpa [hNeg] using hd.deriv
+    have hd1 : HasDerivAt (fun s => 2 * Φ (Function.update x i s))
+        (2 * deriv (fun s => Φ (Function.update x i s)) (x i)) (x i) :=
+      (hDiff x i).hasDerivAt.const_mul (2 : ℝ)
+    have hd2 : HasDerivAt (fun s => -(1 : ℝ) - 2 * Φ (Function.update x i s))
+        (0 - 2 * deriv (fun s => Φ (Function.update x i s)) (x i)) (x i) :=
+      (hasDerivAt_const (x i) (-(1 : ℝ))).sub hd1
+    have hEqFun : (fun s => -(1 + 2 * Φ (Function.update x i s))) =
+        (fun s => -(1 : ℝ) - 2 * Φ (Function.update x i s)) := by
+      funext s
+      ring
+    rw [hEqFun, hd2.deriv]
+    ring
   rw [hDeriv]
   ring
 
@@ -501,27 +506,21 @@ theorem weak_field_ricci00_eq_laplacian3D (Φ : (Fin 3 → ℝ) → ℝ)
   unfold coordDeriv4
   have hFun :
       (fun s => christoffel4 (weakFieldIsotropicMetric Φ) (fun _ => minkowskiEta)
-        (Function.update (Fin.cons 0 x) i.succ s) i.succ 0 0) =
-      (fun s => deriv (fun u => Φ (Function.update (Function.update x i s) i u)) s) := by
+        (Function.update (Fin.cons (0 : ℝ) x : Fin 4 → ℝ) i.succ s) i.succ 0 0) =
+      (fun s => deriv (fun u => Φ (Function.update x i u)) s) := by
     funext s
-    rw [show Function.update (Fin.cons 0 x) i.succ s = Fin.cons 0 (Function.update x i s) by
+    rw [show Function.update (Fin.cons (0 : ℝ) x : Fin 4 → ℝ) i.succ s =
+        (Fin.cons (0 : ℝ) (Function.update x i s) : Fin 4 → ℝ) by
       ext j
       cases j using Fin.cases with
-      | zero => simp
+      | zero => simp [(Fin.succ_ne_zero i).symm]
       | succ k =>
         by_cases hk : k = i
         · subst hk; simp
         · simp [hk, Fin.succ_inj]]
     rw [weakField_christoffel_i00 Φ hDiff 0 (Function.update x i s) i]
-    simp [Function.update_self]
-  have hUpdateEq :
-      (fun s => deriv (fun u => Φ (Function.update (Function.update x i s) i u)) s) =
-      (fun s => deriv (fun u => Φ (Function.update x i u)) s) := by
-    funext s
-    congr 1
-    funext u
-    simp [Function.update_idem]
-  rw [hFun, hUpdateEq]
+    simp [Function.update_self, Function.update_idem]
+  rw [hFun]
   rfl
 
 /-- **Nonlinear-to-`CFP10B` Poisson Closure (`nonlinear_weak_field_closes_cfp10b_poisson`):**

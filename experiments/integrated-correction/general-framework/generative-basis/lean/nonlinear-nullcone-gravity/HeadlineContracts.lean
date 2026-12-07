@@ -10,6 +10,7 @@ open OperationalSpace
 open InevitableLaws
 open GravityAttractionBridge
 open CFP9AnalyticFrontiers
+open ScaleRenormalization.RenormalizationCore
 open Filter
 open scoped Matrix BigOperators Topology
 
@@ -261,7 +262,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
     ¬ Becoming.Unrestricted w.adverseEval :=
   @NonlinearNullConeGravity.nonlinear_nullcone_evaluative_non_entails
 
-example : ∀ {Eval : Type} (target : Eval → Prop) (v v₀ : Eval), ¬ target v₀ →
+example : ∀ {Eval : Type} (target : Eval → Prop) (_ v₀ : Eval), ¬ target v₀ →
     ParamIndep (fun (cfg : NonlinearNullConeConfig) (_ : Eval) =>
       NonlinearNullConeGravityLaw cfg) ∧
     ¬ ∀ cfg e, NonlinearNullConeGravityLaw cfg → target e :=

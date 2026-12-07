@@ -234,7 +234,7 @@ theorem planckWallDeviation_breaks_subplanck {ell_min ell_max : ℝ}
   have hEq := hEt ellSub hSub_pos
   unfold planckWallDeviation at hEq
   have h1 : max 0 (ell_min - ellSub) = ell_min / 2 := by
-    dsimp [ellSub]
+    rw [show ell_min - ellSub = ell_min / 2 by dsimp [ellSub]; ring]
     exact max_eq_right (by linarith)
   have h2 : max 0 (ellSub - ell_max) = 0 := by
     dsimp [ellSub]

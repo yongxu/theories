@@ -32,7 +32,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   have h0 := h 1 1 one_pos one_pos
   have heq : (1 : ℝ) = 0 := tendsto_nhds_unique h1 h0
   norm_num at heq''',
-        '''intro c hbar _ _
+        '''intro _ _ _ _
   exact finite_GN_null_focusing_damps_uv''',
         r'type mismatch',
     ),
@@ -41,7 +41,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''intro h
   obtain ⟨N₀, hDiv⟩ := mogni_wall1_clock_cap_spectral_divergence (c₀ := 1) one_pos 10
   exact (hDiv N₀ (le_refl N₀)).2 (h 1 10 one_pos N₀)''',
-        '''intro c₀ C hc₀ N
+        '''intro c₀ C hc₀ _
   exact mogni_wall1_clock_cap_spectral_divergence hc₀ C''',
         r'type mismatch',
     ),
@@ -49,8 +49,8 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''∀ bg κ_comm, ClassicalBackgroundLaw bg κ_comm →
           0 ≤ effectiveNullFocusing bg.1 bg.2 κ_comm''',
         '''exact (mogni_wall2_classical_data_not_entails_zero_commutator 0 0 le_rfl le_rfl).2.2''',
-        '''intro bg κ_comm hBg
-  exact (mogni_wall2_shear_commutator_breaks_focusing hBg.1 hBg.2).1''',
+        '''intro bg _ hBg
+  exact mogni_wall2_shear_commutator_breaks_focusing hBg.1 hBg.2''',
         r'type mismatch',
     ),
     'mogni_identity_gluing_finite_dim_wall': (
@@ -60,7 +60,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   obtain ⟨B, hB⟩ := h id (fun N => ⟨N, le_refl N⟩)
   obtain ⟨n, hn⟩ := mogni_wall3_unbounded_ladder_diverges id (fun N => ⟨N, le_refl N⟩) B
   exact not_le_of_gt hn (hB n)''',
-        '''intro dims hUnb
+        '''intro dims _
   exact ⟨0, fun n => (mogni_wall3_identity_gluing_circularity (dims n) 0).mpr⟩''',
         r'type mismatch',
     ),
@@ -77,7 +77,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
     ⟨fun _ _ => trivial,
      h 1 2 (fun _ => True) one_pos (by norm_num)
        (fun _ _ _ _ => trivial) (fun _ _ => trivial)⟩''',
-        '''intro ell_min ell_max cert hmin hle hC _ f _
+        '''intro _ _ cert hmin hle hC _ _ _
   exact (finite_scale_window_cannot_certify_continuum_gr hmin hle cert hC).1''',
         r'type mismatch',
     ),
@@ -85,7 +85,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''∀ cfg (sig : Unit → Nat → Unit → Prop),
           NonlinearNullConeGravityLaw cfg → Becoming.Unrestricted sig''',
         '''exact (nonlinear_nullcone_evaluative_non_entails () ()).1''',
-        '''intro cfg sig law
+        '''intro _ _ law
   exact law''',
         r'type mismatch.*Unrestricted',
     ),

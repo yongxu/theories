@@ -1,6 +1,7 @@
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import GravityAttractionBridge.RaychaudhuriToEinstein
+import CFP9AnalyticFrontiers.UnifiedMotherLaw
 import Mathlib.Tactic
 
 /-!
@@ -41,6 +42,7 @@ namespace NonlinearNullConeGravity
 open scoped Topology
 open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
+open ScaleRenormalization.RenormalizationCore
 open Filter
 
 noncomputable section
@@ -67,6 +69,7 @@ theorem finite_GN_null_focusing_damps_uv {c G_N hbar : ℝ}
       hSq.const_mul_atTop hCoef
     have hNeg := tendsto_neg_atTop_atBot.comp hPos
     refine hNeg.congr (fun k => ?_)
+    dsimp
     ring
   exact Real.tendsto_exp_atBot.comp hExp
 

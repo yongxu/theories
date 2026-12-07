@@ -46,36 +46,30 @@ theorem schwarzschildF_derivs {G M r : ℝ} (hr : 0 < r) :
     HasDerivAt (fun x => 2 * G * M / x ^ 2) (-4 * G * M / r ^ 3) r ∧
     HasDerivAt (deriv (schwarzschildF G M)) (-4 * G * M / r ^ 3) r := by
   have hFirst : HasDerivAt (schwarzschildF G M) (2 * G * M / r ^ 2) r := by
-    have hInv := ((hasDerivAt_id r).inv hr.ne').const_mul (-2 * G * M)
+    have hInv := (hasDerivAt_inv hr.ne').const_mul (-2 * G * M)
     have hAdd := hInv.const_add (1 : ℝ)
-    have hFun : (fun x => (1 : ℝ) + (-2 * G * M) * (id x)⁻¹) = schwarzschildF G M := by
-      funext x
-      unfold schwarzschildF
-      ring
-    have hEq : (-2 * G * M) * (-1 / r ^ 2) = 2 * G * M / r ^ 2 := by ring
-    rw [hFun] at hAdd
-    exact hAdd.congr_deriv (by simpa [div_eq_mul_inv] using hEq)
+    have hEq : (-2 * G * M) * (-(r ^ 2)⁻¹) = 2 * G * M / r ^ 2 := by ring
+    exact (hAdd.congr_deriv hEq).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun x => by unfold schwarzschildF; ring)
   have hSecond : HasDerivAt (fun x => 2 * G * M / x ^ 2) (-4 * G * M / r ^ 3) r := by
     have hPow : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r) r := by
       simpa using hasDerivAt_pow 2 r
     have hDiv := (hPow.inv (pow_ne_zero 2 hr.ne')).const_mul (2 * G * M)
-    have hFun : (fun x => (2 * G * M) * (x ^ 2)⁻¹) = fun x => 2 * G * M / x ^ 2 := by
-      funext x; ring
     have hEq : (2 * G * M) * (-(2 * r) / (r ^ 2) ^ 2) = -4 * G * M / r ^ 3 := by
       field_simp [hr.ne']
       ring
-    rw [hFun] at hDiv
-    exact hDiv.congr_deriv (by simpa [div_eq_mul_inv] using hEq)
+    exact (hDiv.congr_deriv hEq).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun x => by dsimp; ring)
   have hEqOn : Set.EqOn (deriv (schwarzschildF G M)) (fun x => 2 * G * M / x ^ 2) (Set.Ioi 0) := by
     intro x hx
     have hxPos : 0 < x := hx
-    have hInv := ((hasDerivAt_id x).inv hxPos.ne').const_mul (-2 * G * M)
+    have hInv := (hasDerivAt_inv hxPos.ne').const_mul (-2 * G * M)
     have hAdd := hInv.const_add (1 : ℝ)
-    have hFun : (fun y => (1 : ℝ) + (-2 * G * M) * (id y)⁻¹) = schwarzschildF G M := by
-      funext y; unfold schwarzschildF; ring
-    have hEq : (-2 * G * M) * (-1 / x ^ 2) = 2 * G * M / x ^ 2 := by ring
-    rw [hFun] at hAdd
-    exact (hAdd.congr_deriv (by simpa [div_eq_mul_inv] using hEq)).deriv
+    have hEq : (-2 * G * M) * (-(x ^ 2)⁻¹) = 2 * G * M / x ^ 2 := by ring
+    have hAt : HasDerivAt (schwarzschildF G M) (2 * G * M / x ^ 2) x :=
+      (hAdd.congr_deriv hEq).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun y => by unfold schwarzschildF; ring)
+    exact hAt.deriv
   have hThird : HasDerivAt (deriv (schwarzschildF G M)) (-4 * G * M / r ^ 3) r :=
     hSecond.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem (isOpen_Ioi.mem_nhds hr) hEqOn)
   exact ⟨hFirst, hSecond, hThird⟩
@@ -121,8 +115,9 @@ theorem schwarzschild_ricci_thetatheta_zero {G M r : ℝ} (hr : 0 < r) :
     schwarzschildRicciThetaTheta (schwarzschildF G M r)
       (deriv (schwarzschildF G M) r) r = 0 := by
   have hd := schwarzschildF_derivs (G := G) (M := M) hr
-  unfold schwarzschildRicciThetaTheta schwarzschildF
+  unfold schwarzschildRicciThetaTheta
   rw [hd.1.deriv]
+  unfold schwarzschildF
   field_simp [hr.ne']
   ring
 
@@ -156,11 +151,11 @@ theorem schwarzschild_vacuum_einstein_exact {G M r th : ℝ}
     rw [hRzero, Matrix.mul_zero, Matrix.trace_zero]
   have hInv00 : gInv_mat 0 0 * (-f) = 1 := by
     dsimp [gInv_mat, f]
-    simp only [Matrix.diagonal_apply_eq]
+    simp only [Matrix.diagonal_apply_eq, Matrix.cons_val_zero]
     field_simp [hf]
   have hInv11 : gInv_mat 1 1 * (1 / f) = 1 := by
     dsimp [gInv_mat, f]
-    simp only [Matrix.diagonal_apply_eq]
+    simp only [Matrix.diagonal_apply_eq, Matrix.cons_val_one, Matrix.cons_val_zero]
     field_simp [hf]
   exact ⟨hRzero, hScal, hInv00, hInv11⟩
 
@@ -244,26 +239,20 @@ theorem pp_wave_quadrupole_exact_vacuum (A B : ℝ → ℝ) (u x y : ℝ) :
     have h1 := (((hasDerivAt_pow 2 s).sub_const (y ^ 2)).const_mul (A u))
     have h2 := (hasDerivAt_id s).const_mul (2 * B u * y)
     have hSum := h1.add h2
-    have hFun : (fun t => A u * (t ^ 2 - y ^ 2) + (2 * B u * y) * id t) =
-        fun t => ppWaveQuadrupole A B u t y := by
-      funext t; unfold ppWaveQuadrupole; ring
-    have hEq : A u * (↑2 * s ^ (2 - 1) - 0) + (2 * B u * y) * 1 =
-        2 * A u * s + 2 * B u * y := by ring
-    rw [hFun] at hSum
-    exact hSum.congr_deriv hEq
+    have hEq : A u * ((2 : ℕ) * s ^ (2 - 1)) + (2 * B u * y) * 1 =
+        2 * A u * s + 2 * B u * y := by norm_num; ring
+    exact (hSum.congr_deriv hEq).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by unfold ppWaveQuadrupole; dsimp; ring)
   have hy1 : ∀ s : ℝ,
       HasDerivAt (fun t => ppWaveQuadrupole A B u x t) (-2 * A u * s + 2 * B u * x) s := by
     intro s
     have h1 := ((hasDerivAt_pow 2 s).const_sub (x ^ 2)).const_mul (A u)
     have h2 := (hasDerivAt_id s).const_mul (2 * B u * x)
     have hSum := h1.add h2
-    have hFun : (fun t => A u * (x ^ 2 - t ^ 2) + (2 * B u * x) * id t) =
-        fun t => ppWaveQuadrupole A B u x t := by
-      funext t; unfold ppWaveQuadrupole; ring
-    have hEq : A u * (0 - ↑2 * s ^ (2 - 1)) + (2 * B u * x) * 1 =
-        -2 * A u * s + 2 * B u * x := by ring
-    rw [hFun] at hSum
-    exact hSum.congr_deriv hEq
+    have hEq : A u * -((2 : ℕ) * s ^ (2 - 1)) + (2 * B u * x) * 1 =
+        -2 * A u * s + 2 * B u * x := by norm_num; ring
+    exact (hSum.congr_deriv hEq).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by unfold ppWaveQuadrupole; dsimp)
   have hxxFun : (fun s => deriv (fun t => ppWaveQuadrupole A B u t y) s) =
       fun s => 2 * A u * s + 2 * B u * y :=
     funext fun s => (hx1 s).deriv
@@ -303,12 +292,13 @@ theorem flrw_friedmann_energy_balance
   have hDerivEq : 8 * Real.pi * G * rhodot = 6 * H t * Hdot :=
     hRHS.unique hLHS
   have h1t := hFried1 t
+  have h2t : 8 * Real.pi * G * p t = -(2 * Hdot + 3 * (H t) ^ 2) := by linarith
   have hScale : 8 * Real.pi * G * (rhodot + 3 * H t * (rho t + p t)) = 0 := by
     calc
       8 * Real.pi * G * (rhodot + 3 * H t * (rho t + p t))
           = 8 * Real.pi * G * rhodot + 3 * H t * (8 * Real.pi * G * rho t + 8 * Real.pi * G * p t) := by ring
       _ = 6 * H t * Hdot + 3 * H t * (3 * (H t) ^ 2 + -(2 * Hdot + 3 * (H t) ^ 2)) := by
-            rw [hDerivEq, h1t, ← hFried2]; ring
+            rw [hDerivEq, ← h1t, h2t]
       _ = 0 := by ring
   have hCoeff : 8 * Real.pi * G ≠ 0 := by
     exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) hG
