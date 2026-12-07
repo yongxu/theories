@@ -9,7 +9,7 @@ import {
   materializeOverlayToWen,
   materializeOverlayToClassicalElab,
 } from '../web/worker.mjs';
-import { examples, elabExamples, cggExamples } from '../web/examples.mjs';
+import { examples, stageExamples, elabExamples, cggExamples } from '../web/examples.mjs';
 
 assert.equal(process.versions.node.split('.')[0], '23', 'Use pinned Node 23');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,6 +137,50 @@ console.log('PASS materializeOverlayToClassicalElab compiles in daoli-elab and e
   const html = readFileSync(path.join(root, 'web/index.html'), 'utf8');
   assert.match(html, /Primer · 文 3\.0 速查/);
   assert.match(html, /二十前奏/);
+  assert.match(html, /可执行古典体（行）/);
+  assert.match(html, /入口 主。/);
   assert.doesNotMatch(html, /https?:\/\//i, 'offline IDE must contain zero remote URLs');
+
+  // 5. WEN4b IDE executable classical canons (Stage 0 + Stage 2 parity + live Primer)
+  assert.equal(examples.stage0, stageExamples['文 · 道枢运行篇 (纯文言全栈 · 擦除与污点)']);
+  for (const title of ['文 · 道枢运行篇 (纯文言全栈 · 擦除与污点)', '文 · 铸码篇 (纯文言 WASM 发射器)']) {
+    const src = stageExamples[title];
+    assert.ok(src, `missing stageExamples entry: ${title}`);
+    for (const forbidden of ['{', '}', ';', 'i64', 'i32', 'Bytes', 'Closure', 'fn ', 'let ', 'return ']) {
+      assert.ok(!src.includes(forbidden), `${title} must stay pure classical without ${JSON.stringify(forbidden)}`);
+    }
+  }
+  for (const compiler of ['stage0', 'stage2']) {
+    const panoramaOut = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples['文 · 道枢运行篇 (纯文言全栈 · 擦除与污点)'],
+      runtimeInput: '',
+    });
+    assert.equal(panoramaOut.valid, true, `${compiler} panorama compile/run failed: ${panoramaOut.error}`);
+    assert.equal(panoramaOut.result, '42', `${compiler} panorama must evaluate to 42`);
+    const entry = panoramaOut.audit?.functions?.find((f) => f.name === panoramaOut.audit.entry);
+    assert.deepEqual(entry?.anf_eff, { stratum: 'S2', offers: [15], eff_vars: [] }, `${compiler} panorama ANF effect`);
+
+    const emitterDefault = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples['文 · 铸码篇 (纯文言 WASM 发射器)'],
+      runtimeInput: '',
+    });
+    assert.equal(emitterDefault.valid, true, `${compiler} emitter default failed: ${emitterDefault.error}`);
+    const modDefault = new WebAssembly.Module(Uint8Array.from(emitterDefault.resultBytes));
+    assert.equal(new WebAssembly.Instance(modDefault).exports.run(), 42n, `${compiler} emitter empty input -> 42`);
+
+    const emitterEight = await handler({
+      tab: 'stage0',
+      compiler,
+      input: stageExamples['文 · 铸码篇 (纯文言 WASM 发射器)'],
+      runtimeInput: '8',
+    });
+    assert.equal(emitterEight.valid, true, `${compiler} emitter "8" failed: ${emitterEight.error}`);
+    const modEight = new WebAssembly.Module(Uint8Array.from(emitterEight.resultBytes));
+    assert.equal(new WebAssembly.Instance(modEight).exports.run(), 8n, `${compiler} emitter "8" -> 8`);
+  }
 }
-console.log('PASS all WEN4a examples, Op 15 CGG round-trips, and WEN3 Primer HTML verified');
+console.log('PASS all WEN4a/WEN4b IDE examples, Op 15 CGG round-trips, and WEN3+WEN4b Primer HTML verified');

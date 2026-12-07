@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3166,
-    "distinct_byte_contents": 2789,
+    "lean_paths": 3179,
+    "distinct_byte_contents": 2802,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1972
+      "working-source": 1985
     },
-    "working_named_theorem_lemma_occurrences": 56295,
-    "working_explicit_named_declaration_occurrences": 87764,
+    "working_named_theorem_lemma_occurrences": 56478,
+    "working_explicit_named_declaration_occurrences": 88057,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 597,
-      "becoming-periphery": 690,
+      "becoming-periphery": 702,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 187,
+      "core": 188,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18798,6 +18798,54 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean",
+      "sha256": "dea7cd375627251e695efdb9623648d28c6f23f8342496f9a8fff3361e1112dc",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean",
+      "sha256": "099a424e042945ab16e5995eab11e73b6f9b55aca1e5799046da9a3810dcd6ee",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
+      "sha256": "dd58d114b56c2548f6b7f01483cc6ec062b87c17e985ced2fb52ba774e0b0eea",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "sha256": "f76781e2f88cae6970652f60c626b3604c5fc950d093292d453b4e9aaf36a5b0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection.lean",
       "sha256": "534840cc52f5b76e3d599a96644361cdeaed3226bc1b3c615303cb11bc39f42a",
       "role": "working-source",
@@ -22287,7 +22335,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "RESULTS.md"
+        "RESULTS.md",
+        "theories/becoming/chapters/08-METHOD.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -22819,6 +22868,66 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "sha256": "aaf369901957729185b18920f232806dc71587386523bc18660eac0e307612ef",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "sha256": "63191908caca1d4ff53c87ee3df492eb3c61f1e024aa7f046dfd1bfc6cd7b53c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/RaychaudhuriToEinstein.lean",
+      "sha256": "0a1b9eadd20caa1c423cf0ac95ca13ead26717c5c90ff013b5eabe2b16eb56cf",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "sha256": "200e815def339146b865f5a9d14079ec97e1df2de401b8b6820c1531e55e5f83",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/HeadlineContracts.lean",
+      "sha256": "34793bc2736270243b1d9bcb782589809a46378619b3dc9418a144bfe08b8597",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24826,7 +24935,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/chapters/08-METHOD.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25483,7 +25594,9 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/chapters/08-METHOD.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -28088,7 +28201,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
-      "sha256": "e899360aca0c65e70ec48ae5688b334db02701c0420a4d74ae262324bfc3675a",
+      "sha256": "0d3b5430cce5cc8cec4ed412627cfc161be0ac26debffc8845b900271ac0a2ba",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -28119,8 +28232,44 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean",
+      "sha256": "94f9fcd1b98c1ff55d4ebc48ed23b2a95c441467b811f4481384b04e1b66fd61",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/ImplicitBias.lean",
       "sha256": "34b6a4e4d7fc922ef1e01fc764032ac16003e2b65efb4f6fd8a2432e65007f54",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LazyRichPhaseTransition.lean",
+      "sha256": "65c8dec79320a7d27b43f9d2fdbd5772df416d92f747628566663f4e9604ed2f",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/MaxMarginOptimizerGeometry.lean",
+      "sha256": "a936f8a2cb5b68950f86b03b180b93ebd46558c1e93cc1fa1540f3d1c9dfd675",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NoStaticRegularizerWall.lean",
+      "sha256": "7e6e9c7e875993ae1eadfd194be07f655f47173cc6d64bb4e92921ab19defe19",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -61904,6 +62053,237 @@
       },
       "print_axioms_commands": 0
     },
+    "099a424e042945ab16e5995eab11e73b6f9b55aca1e5799046da9a3810dcd6ee": {
+      "byte_size": 27408,
+      "line_count": 542,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CausalMetricEquivalence.CausalOrderToConformalMetric",
+        "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Spacelike",
+          "qualified_name_hint": "CausalMetricEquivalence.Spacelike",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "causalFuture",
+          "qualified_name_hint": "CausalMetricEquivalence.causalFuture",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "spacelike_no_causal_path",
+          "qualified_name_hint": "CausalMetricEquivalence.spacelike_no_causal_path",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "spacelike_future_past_disjoint",
+          "qualified_name_hint": "CausalMetricEquivalence.spacelike_future_past_disjoint",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "LocalCausalRule",
+          "qualified_name_hint": "CausalMetricEquivalence.LocalCausalRule",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "applyLocalUpdate",
+          "qualified_name_hint": "CausalMetricEquivalence.applyLocalUpdate",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "spacelike_cannot_influence",
+          "qualified_name_hint": "CausalMetricEquivalence.spacelike_cannot_influence",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "comparablePairsFrom",
+          "qualified_name_hint": "CausalMetricEquivalence.comparablePairsFrom",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "comparablePairs",
+          "qualified_name_hint": "CausalMetricEquivalence.comparablePairs",
+          "line": 174
+        },
+        {
+          "kind": "def",
+          "name": "totalPairs",
+          "qualified_name_hint": "CausalMetricEquivalence.totalPairs",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_preserves_comparablePairsFrom",
+          "qualified_name_hint": "CausalMetricEquivalence.causalIso_preserves_comparablePairsFrom",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_preserves_comparablePairs",
+          "qualified_name_hint": "CausalMetricEquivalence.causalIso_preserves_comparablePairs",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "chain1DRel",
+          "qualified_name_hint": "CausalMetricEquivalence.chain1DRel",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "chain1DPoset",
+          "qualified_name_hint": "CausalMetricEquivalence.chain1DPoset",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "grid2DRel",
+          "qualified_name_hint": "CausalMetricEquivalence.grid2DRel",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_left",
+          "qualified_name_hint": "CausalMetricEquivalence.bool_and_left",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "bool_and_right",
+          "qualified_name_hint": "CausalMetricEquivalence.bool_and_right",
+          "line": 270
+        },
+        {
+          "kind": "def",
+          "name": "grid2DPoset",
+          "qualified_name_hint": "CausalMetricEquivalence.grid2DPoset",
+          "line": 276
+        },
+        {
+          "kind": "def",
+          "name": "cube3DRel",
+          "qualified_name_hint": "CausalMetricEquivalence.cube3DRel",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "cube3DPoset",
+          "qualified_name_hint": "CausalMetricEquivalence.cube3DPoset",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "dimension_comparable_pair_counts",
+          "qualified_name_hint": "CausalMetricEquivalence.dimension_comparable_pair_counts",
+          "line": 368
+        },
+        {
+          "kind": "theorem",
+          "name": "dimension_split_1d_2d_3d",
+          "qualified_name_hint": "CausalMetricEquivalence.dimension_split_1d_2d_3d",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "seqGrowthStep_pred_lt",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowthStep_pred_lt",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "seqGrowth_liftChain",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowth_liftChain",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "seqGrowth_liftChain_len",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowth_liftChain_len",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "seqGrowth_restrictChain",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowth_restrictChain",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "seqGrowth_restrictChain_len",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowth_restrictChain_len",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "seqGrowthStep_preserves_properTime",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowthStep_preserves_properTime",
+          "line": 458
+        },
+        {
+          "kind": "def",
+          "name": "GeodesicTimeAnchor",
+          "qualified_name_hint": "CausalMetricEquivalence.GeodesicTimeAnchor",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "geodesic_persists_in_viability_kernel",
+          "qualified_name_hint": "CausalMetricEquivalence.geodesic_persists_in_viability_kernel",
+          "line": 485
+        },
+        {
+          "kind": "def",
+          "name": "CausalOpenFuture",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalOpenFuture",
+          "line": 506
+        },
+        {
+          "kind": "def",
+          "name": "UnboundedGrowthTarget",
+          "qualified_name_hint": "CausalMetricEquivalence.UnboundedGrowthTarget",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "isolated_growth_reach",
+          "qualified_name_hint": "CausalMetricEquivalence.isolated_growth_reach",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "seqGrowth_open_future_unbounded",
+          "qualified_name_hint": "CausalMetricEquivalence.seqGrowth_open_future_unbounded",
+          "line": 528
+        }
+      ],
+      "declaration_counts": {
+        "def": 18,
+        "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "099c64b04c2db3f0c27fc19697ae3de2f2b61ded502530fabcbb925e25795474": {
       "byte_size": 11202,
       "line_count": 205,
@@ -68232,6 +68612,77 @@
         "unsafe": []
       },
       "print_axioms_commands": 21
+    },
+    "0a1b9eadd20caa1c423cf0ac95ca13ead26717c5c90ff013b5eabe2b16eb56cf": {
+      "byte_size": 18711,
+      "line_count": 349,
+      "imports": [
+        "GravityAttractionBridge.QuantumFocusingAndQNEC",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Convex.Deriv"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "sqrt_area_first_deriv",
+          "qualified_name_hint": "GravityAttractionBridge.sqrt_area_first_deriv",
+          "line": 34
+        },
+        {
+          "kind": "theorem",
+          "name": "sqrt_area_second_deriv_raychaudhuri",
+          "qualified_name_hint": "GravityAttractionBridge.sqrt_area_second_deriv_raychaudhuri",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "raychaudhuri_sqrt_area_concave",
+          "qualified_name_hint": "GravityAttractionBridge.raychaudhuri_sqrt_area_concave",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "raychaudhuri_caustic_bound",
+          "qualified_name_hint": "GravityAttractionBridge.raychaudhuri_caustic_bound",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "causticSaturationArea",
+          "qualified_name_hint": "GravityAttractionBridge.causticSaturationArea",
+          "line": 223
+        },
+        {
+          "kind": "def",
+          "name": "causticSaturationTheta",
+          "qualified_name_hint": "GravityAttractionBridge.causticSaturationTheta",
+          "line": 226
+        },
+        {
+          "kind": "theorem",
+          "name": "raychaudhuri_caustic_saturation",
+          "qualified_name_hint": "GravityAttractionBridge.raychaudhuri_caustic_saturation",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "qnec_focusing_fixes_einstein_attraction_sign",
+          "qualified_name_hint": "GravityAttractionBridge.qnec_focusing_fixes_einstein_attraction_sign",
+          "line": 293
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "0a3304f39654e6bb1045c800594a53952bba90582ea69e1e3b68420d71f68965": {
       "byte_size": 48976,
@@ -82188,6 +82639,32 @@
         "unsafe": []
       },
       "print_axioms_commands": 1
+    },
+    "0d3b5430cce5cc8cec4ed412627cfc161be0ac26debffc8845b900271ac0a2ba": {
+      "byte_size": 3665,
+      "line_count": 49,
+      "imports": [
+        "StatisticalLearningBounds.VCRademacher",
+        "StatisticalLearningBounds.PACBayes",
+        "StatisticalLearningBounds.BanditBlindness",
+        "StatisticalLearningBounds.ImplicitBias",
+        "StatisticalLearningBounds.UniformStability",
+        "StatisticalLearningBounds.AlmostSureConsistency",
+        "StatisticalLearningBounds.NoStaticRegularizerWall",
+        "StatisticalLearningBounds.LazyRichPhaseTransition",
+        "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
+        "StatisticalLearningBounds.FlatnessStability"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "0d44303f8a6f5bf9c7ba3d7eecf5e77e7e28fb352cd2f4a40971c4037c496785": {
       "byte_size": 1603,
@@ -136806,6 +137283,159 @@
         "abbrev": 1,
         "def": 14,
         "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "200e815def339146b865f5a9d14079ec97e1df2de401b8b6820c1531e55e5f83": {
+      "byte_size": 21964,
+      "line_count": 435,
+      "imports": [
+        "GravityAttractionBridge.RaychaudhuriToEinstein"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "staticDustStress",
+          "qualified_name_hint": "GravityAttractionBridge.staticDustStress",
+          "line": 36
+        },
+        {
+          "kind": "theorem",
+          "name": "staticDustStress_symm",
+          "qualified_name_hint": "GravityAttractionBridge.staticDustStress_symm",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_add",
+          "qualified_name_hint": "GravityAttractionBridge.minkowskiTrace_add",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_sub",
+          "qualified_name_hint": "GravityAttractionBridge.minkowskiTrace_sub",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_smul",
+          "qualified_name_hint": "GravityAttractionBridge.minkowskiTrace_smul",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_einsteinTensor",
+          "qualified_name_hint": "GravityAttractionBridge.minkowskiTrace_einsteinTensor",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiTrace_staticDustStress",
+          "qualified_name_hint": "GravityAttractionBridge.minkowskiTrace_staticDustStress",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "einstein_dust_implies_ricci00_eq_4piG_rho",
+          "qualified_name_hint": "GravityAttractionBridge.einstein_dust_implies_ricci00_eq_4piG_rho",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "axisSecondDeriv",
+          "qualified_name_hint": "GravityAttractionBridge.axisSecondDeriv",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "laplacian3D",
+          "qualified_name_hint": "GravityAttractionBridge.laplacian3D",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "einstein_dust_to_poisson_equation",
+          "qualified_name_hint": "GravityAttractionBridge.einstein_dust_to_poisson_equation",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "normSq3D",
+          "qualified_name_hint": "GravityAttractionBridge.normSq3D",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "cartesianNewtonPotential",
+          "qualified_name_hint": "GravityAttractionBridge.cartesianNewtonPotential",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "axisSecondDeriv_cartesian_newton",
+          "qualified_name_hint": "GravityAttractionBridge.axisSecondDeriv_cartesian_newton",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "cartesian_newton_potential_harmonic_3d",
+          "qualified_name_hint": "GravityAttractionBridge.cartesian_newton_potential_harmonic_3d",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "newtonPotential",
+          "qualified_name_hint": "GravityAttractionBridge.newtonPotential",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "newton_potential_derivs",
+          "qualified_name_hint": "GravityAttractionBridge.newton_potential_derivs",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "newton_potential_harmonic_3d",
+          "qualified_name_hint": "GravityAttractionBridge.newton_potential_harmonic_3d",
+          "line": 290
+        },
+        {
+          "kind": "theorem",
+          "name": "newton_gauss_flux_radius_invariant",
+          "qualified_name_hint": "GravityAttractionBridge.newton_gauss_flux_radius_invariant",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "newton_radial_attraction_inverse_square",
+          "qualified_name_hint": "GravityAttractionBridge.newton_radial_attraction_inverse_square",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "harmonicPotentialDim",
+          "qualified_name_hint": "GravityAttractionBridge.harmonicPotentialDim",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "harmonic_potential_d_dim_force_law",
+          "qualified_name_hint": "GravityAttractionBridge.harmonic_potential_d_dim_force_law",
+          "line": 330
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],
@@ -197402,6 +198032,23 @@
         "structure": 1,
         "theorem": 51
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "34793bc2736270243b1d9bcb782589809a46378619b3dc9418a144bfe08b8597": {
+      "byte_size": 14980,
+      "line_count": 289,
+      "imports": [
+        "GravityAttractionBridge"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -350830,6 +351477,201 @@
       },
       "print_axioms_commands": 0
     },
+    "63191908caca1d4ff53c87ee3df492eb3c61f1e024aa7f046dfd1bfc6cd7b53c": {
+      "byte_size": 29748,
+      "line_count": 565,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "UmegakiDPI",
+        "QuantumOperatorLayer",
+        "QuantumMultiBody",
+        "CausalFlowPhysics.InternalEntropyProduction",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "partialTraceC",
+          "qualified_name_hint": "GravityAttractionBridge.partialTraceC",
+          "line": 45
+        },
+        {
+          "kind": "def",
+          "name": "traceCChannel",
+          "qualified_name_hint": "GravityAttractionBridge.traceCChannel",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "traceCChannel_apply",
+          "qualified_name_hint": "GravityAttractionBridge.traceCChannel_apply",
+          "line": 76
+        },
+        {
+          "kind": "def",
+          "name": "partialTraceC_density",
+          "qualified_name_hint": "GravityAttractionBridge.partialTraceC_density",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceC_density_mat",
+          "qualified_name_hint": "GravityAttractionBridge.partialTraceC_density_mat",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceB_partialTraceC_density",
+          "qualified_name_hint": "GravityAttractionBridge.partialTraceB_partialTraceC_density",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "partialTraceA_partialTraceC_density",
+          "qualified_name_hint": "GravityAttractionBridge.partialTraceA_partialTraceC_density",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "traceCChannel_apply_kronecker",
+          "qualified_name_hint": "GravityAttractionBridge.traceCChannel_apply_kronecker",
+          "line": 124
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_ssa_from_umegaki_dpi",
+          "qualified_name_hint": "GravityAttractionBridge.tripartite_ssa_from_umegaki_dpi",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_ssa_product_saturation",
+          "qualified_name_hint": "GravityAttractionBridge.tripartite_ssa_product_saturation",
+          "line": 171
+        },
+        {
+          "kind": "def",
+          "name": "threeQubitStrictSSAMat",
+          "qualified_name_hint": "GravityAttractionBridge.threeQubitStrictSSAMat",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "threeQubitStrictSSAMat_psd",
+          "qualified_name_hint": "GravityAttractionBridge.threeQubitStrictSSAMat_psd",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "threeQubitStrictSSAState",
+          "qualified_name_hint": "GravityAttractionBridge.threeQubitStrictSSAState",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "tripartite_ssa_three_qubit_witness",
+          "qualified_name_hint": "GravityAttractionBridge.tripartite_ssa_three_qubit_witness",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "cutCap",
+          "qualified_name_hint": "GravityAttractionBridge.cutCap",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "cutCap_eq_indicator_sum",
+          "qualified_name_hint": "GravityAttractionBridge.cutCap_eq_indicator_sum",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "cutCap_submodular",
+          "qualified_name_hint": "GravityAttractionBridge.cutCap_submodular",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "homologousCuts",
+          "qualified_name_hint": "GravityAttractionBridge.homologousCuts",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "homologousCuts_nonempty",
+          "qualified_name_hint": "GravityAttractionBridge.homologousCuts_nonempty",
+          "line": 362
+        },
+        {
+          "kind": "def",
+          "name": "minCut",
+          "qualified_name_hint": "GravityAttractionBridge.minCut",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "minCut_le_of_mem",
+          "qualified_name_hint": "GravityAttractionBridge.minCut_le_of_mem",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minCut_witness",
+          "qualified_name_hint": "GravityAttractionBridge.exists_minCut_witness",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "mincut_submodular_ssa",
+          "qualified_name_hint": "GravityAttractionBridge.mincut_submodular_ssa",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "qfc_and_raychaudhuri_entail_qnec",
+          "qualified_name_hint": "GravityAttractionBridge.qfc_and_raychaudhuri_entail_qnec",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "dpi_qnec_forces_null_focusing",
+          "qualified_name_hint": "GravityAttractionBridge.dpi_qnec_forces_null_focusing",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "negative_entropy_density_flips_to_repulsion",
+          "qualified_name_hint": "GravityAttractionBridge.negative_entropy_density_flips_to_repulsion",
+          "line": 493
+        },
+        {
+          "kind": "theorem",
+          "name": "infinite_entropy_capacity_decouples_gravity",
+          "qualified_name_hint": "GravityAttractionBridge.infinite_entropy_capacity_decouples_gravity",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "quantum_casimir_negative_energy_allowed_by_qnec",
+          "qualified_name_hint": "GravityAttractionBridge.quantum_casimir_negative_energy_allowed_by_qnec",
+          "line": 538
+        }
+      ],
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "632396ce5f005f7624c8ab192806607f049b7f9d2a999ad3690a8d1f6e9eb6b2": {
       "byte_size": 2017,
       "line_count": 64,
@@ -356904,6 +357746,137 @@
       "declaration_counts": {
         "def": 2,
         "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "65c8dec79320a7d27b43f9d2fdbd5772df416d92f747628566663f4e9604ed2f": {
+      "byte_size": 30257,
+      "line_count": 564,
+      "imports": [
+        "StatisticalLearningBounds.ImplicitBias",
+        "RealDynamics.FrobeniusResidual",
+        "Mathlib.Analysis.SpecialFunctions.Arsinh",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "qAlpha",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "QAlpha",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_zero",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_zero",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_abs",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_abs",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_hasDerivAt",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_hasDerivAt",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_strictConvexOn",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_strictConvexOn",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "QAlpha_strictConvexOn",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_strictConvexOn",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_bregman_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_bregman_pos",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_nonneg",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "QAlpha_bregman_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_bregman_pos",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_gf_ode_preserves_sinh_form",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_ode_preserves_sinh_form",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "diagonal_gf_limit_unique_QAlpha_minimizer",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.diagonal_gf_limit_unique_QAlpha_minimizer",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_lazy_limit_sq",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_lazy_limit_sq",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "QAlpha_lazy_limit_l2",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_lazy_limit_l2",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "qAlpha_rich_limit_abs",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.qAlpha_rich_limit_abs",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "QAlpha_rich_limit_l1",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.QAlpha_rich_limit_l1",
+          "line": 488
+        },
+        {
+          "kind": "theorem",
+          "name": "lazy_rich_phase_separation_witness",
+          "qualified_name_hint": "StatisticalLearningBounds.LazyRichPhaseTransition.lazy_rich_phase_separation_witness",
+          "line": 504
+        }
+      ],
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],
@@ -445313,6 +446286,173 @@
       },
       "print_axioms_commands": 0
     },
+    "7e6e9c7e875993ae1eadfd194be07f655f47173cc6d64bb4e92921ab19defe19": {
+      "byte_size": 21020,
+      "line_count": 418,
+      "imports": [
+        "StatisticalLearningBounds.ImplicitBias",
+        "RealDynamics.FrobeniusResidual",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "mcLoss",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "det2",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.det2",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "IsFrobCoercive",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.IsFrobCoercive",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.rankOnePath",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "mcLoss_eq_zero_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss_eq_zero_iff",
+          "line": 66
+        },
+        {
+          "kind": "theorem",
+          "name": "det2_outer_product",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.det2_outer_product",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "mc_interpolant_never_rank_one",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.mc_interpolant_never_rank_one",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "rankOnePath_outer_product",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.rankOnePath_outer_product",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "det2_rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.det2_rankOnePath",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "mcLoss_rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.mcLoss_rankOnePath",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "frobSqNorm_rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.frobSqNorm_rankOnePath",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_sq_le_frobSqNorm_rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.inv_sq_le_frobSqNorm_rankOnePath",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "inv_le_frobNorm_rankOnePath",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.inv_le_frobNorm_rankOnePath",
+          "line": 138
+        },
+        {
+          "kind": "theorem",
+          "name": "razin_cohen_rank1_loss_vanishes_norm_diverges",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.razin_cohen_rank1_loss_vanishes_norm_diverges",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "no_coercive_static_regularizer_explains_rank1_limit",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.no_coercive_static_regularizer_explains_rank1_limit",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "IsArgminOn",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.IsArgminOn",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "RepresentsViaArgmin",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.RepresentsViaArgmin",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "gdIter_eq_self_of_interpolates",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.gdIter_eq_self_of_interpolates",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "no_static_regularizer_for_path_dependent_choice",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.no_static_regularizer_for_path_dependent_choice",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "witness_gd_path_dependent_no_unique_regularizer",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.witness_gd_path_dependent_no_unique_regularizer",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_preference_of_choice_exclusion",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.strict_preference_of_choice_exclusion",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "strict_cycle_absurd",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.strict_cycle_absurd",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "cyclic_choice_refutes_any_static_regularizer",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.cyclic_choice_refutes_any_static_regularizer",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "overlapping_choice_cycle_refutes_static_regularizer",
+          "qualified_name_hint": "StatisticalLearningBounds.NoStaticRegularizerWall.overlapping_choice_cycle_refutes_static_regularizer",
+          "line": 408
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7e89d05ee9e54d1208a4f9f10354212ef2f01d6f50150ff370174ce9f0765873": {
       "byte_size": 229,
       "line_count": 6,
@@ -512713,6 +513853,180 @@
       },
       "print_axioms_commands": 7
     },
+    "94f9fcd1b98c1ff55d4ebc48ed23b2a95c441467b811f4481384b04e1b66fd61": {
+      "byte_size": 28208,
+      "line_count": 542,
+      "imports": [
+        "Representation",
+        "RealDynamics.FrobeniusResidual",
+        "StatisticalLearningBounds.ImplicitBias",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "gd_error_step_rate_eq_abs",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.gd_error_step_rate_eq_abs",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "gd_linear_stability_iff_curvature_lt_two_div_eta",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.gd_linear_stability_iff_curvature_lt_two_div_eta",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "gd_error_vanishes_iff_curvature_lt_two_div_eta",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.gd_error_vanishes_iff_curvature_lt_two_div_eta",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "sharp_mode_escapes_above_two_div_eta",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.sharp_mode_escapes_above_two_div_eta",
+          "line": 84
+        },
+        {
+          "kind": "def",
+          "name": "hyperLoss",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperLoss",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "hyperCurvature",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperCurvature",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "hyperNormal",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperNormal",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "hyperTangent",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperTangent",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "hyperHessian",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperHessian",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperLoss_zero_on_manifold",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperLoss_zero_on_manifold",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperCurvature_eq_add_inv_sq",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperCurvature_eq_add_inv_sq",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperCurvature_ge_two",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperCurvature_ge_two",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperCurvature_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperCurvature_pos",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperNormal_unit",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperNormal_unit",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperNormal_orth_hyperTangent",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperNormal_orth_hyperTangent",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperbola_second_dir_deriv",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperbola_second_dir_deriv",
+          "line": 192
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperbola_normal_curvature_eq",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperbola_normal_curvature_eq",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "hyperbola_flatness_stability_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.hyperbola_flatness_stability_iff",
+          "line": 301
+        },
+        {
+          "kind": "theorem",
+          "name": "sharp_unbalanced_interpolants_ejected",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.sharp_unbalanced_interpolants_ejected",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "balanced_flat_minimum_unique_widest_eta",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.balanced_flat_minimum_unique_widest_eta",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "label_noise_sgd_stability_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.label_noise_sgd_stability_iff",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "label_noise_strictly_tightens_flatness_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.label_noise_strictly_tightens_flatness_bound",
+          "line": 439
+        },
+        {
+          "kind": "theorem",
+          "name": "nonnormal_asymptotic_gelfand_envelope",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.nonnormal_asymptotic_gelfand_envelope",
+          "line": 482
+        },
+        {
+          "kind": "theorem",
+          "name": "nonnormal_flat_minimum_transient_kickout_wall",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_transient_kickout_wall",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "nonnormal_flat_minimum_escapes_any_ball",
+          "qualified_name_hint": "StatisticalLearningBounds.FlatnessStability.nonnormal_flat_minimum_escapes_any_ball",
+          "line": 527
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 20
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "952122d5bb14b32cd33dac60971efd162e603d33524509f15250645d05e4eed4": {
       "byte_size": 6669,
       "line_count": 137,
@@ -574557,6 +575871,287 @@
       },
       "print_axioms_commands": 0
     },
+    "a936f8a2cb5b68950f86b03b180b93ebd46558c1e93cc1fa1540f3d1c9dfd675": {
+      "byte_size": 50218,
+      "line_count": 979,
+      "imports": [
+        "StatisticalLearningBounds.ImplicitBias",
+        "RealDynamics.FrobeniusResidual",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "Mathlib.Analysis.Calculus.FDeriv.Linear",
+        "Mathlib.Topology.Algebra.Order.Field",
+        "Mathlib.Topology.Order.Lattice",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "expLoss",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLoss",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_loss_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_pos",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_loss_vanishing_forces_norm_unbounded",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_vanishing_forces_norm_unbounded",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "lInfNorm",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "lInfNorm_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_nonneg",
+          "line": 112
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_le_lInfNorm",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.abs_le_lInfNorm",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "lInfNorm_le_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_le_iff",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "lInfNorm_fin2",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNorm_fin2",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "margin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "margin_le",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_le",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "le_margin_iff",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.le_margin_iff",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_eq_margin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exists_eq_margin",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "margin_fin2",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_fin2",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "margin_smul_of_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_smul_of_nonneg",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "margin_continuous",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.margin_continuous",
+          "line": 200
+        },
+        {
+          "kind": "def",
+          "name": "l2NormalizedMargin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.l2NormalizedMargin",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "lInfNormalizedMargin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.lInfNormalizedMargin",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_loss_margin_log_bounds",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_margin_log_bounds",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_loss_log_margin_ratio_tendsto_one",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_log_margin_ratio_tendsto_one",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "exp_loss_directional_margin_lower_bound",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exp_loss_directional_margin_lower_bound",
+          "line": 314
+        },
+        {
+          "kind": "def",
+          "name": "expLossGrad",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLossGrad",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "eucDotCLM",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucDotCLM",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "expLoss_hasFDerivAt",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.expLoss_hasFDerivAt",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "signVec",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.signVec",
+          "line": 406
+        },
+        {
+          "kind": "def",
+          "name": "signgdStep",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgdStep",
+          "line": 410
+        },
+        {
+          "kind": "def",
+          "name": "signgdIter",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgdIter",
+          "line": 415
+        },
+        {
+          "kind": "theorem",
+          "name": "eucDot_neg_expLossGrad",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucDot_neg_expLossGrad",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "gd_exp_loss_grad_dot_margin_pos",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_exp_loss_grad_dot_margin_pos",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Norm_nonneg",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.l1Norm_nonneg",
+          "line": 475
+        },
+        {
+          "kind": "theorem",
+          "name": "eucNorm_le_l1Norm",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucNorm_le_l1Norm",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "l1Norm_le_sqrt_mul_eucNorm",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.l1Norm_le_sqrt_mul_eucNorm",
+          "line": 492
+        },
+        {
+          "kind": "theorem",
+          "name": "signgd_exp_loss_descent_l1",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.signgd_exp_loss_descent_l1",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "eucNorm_lt_l1Norm_of_two_nonzero",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.eucNorm_lt_l1Norm_of_two_nonzero",
+          "line": 559
+        },
+        {
+          "kind": "def",
+          "name": "witnessX2D",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessX2D",
+          "line": 602
+        },
+        {
+          "kind": "def",
+          "name": "witnessY2D",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessY2D",
+          "line": 606
+        },
+        {
+          "kind": "def",
+          "name": "witnessUL2",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessUL2",
+          "line": 610
+        },
+        {
+          "kind": "def",
+          "name": "witnessULInf",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessULInf",
+          "line": 614
+        },
+        {
+          "kind": "def",
+          "name": "witnessTestX2D",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessTestX2D",
+          "line": 618
+        },
+        {
+          "kind": "def",
+          "name": "witnessTestY2D",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.witnessTestY2D",
+          "line": 622
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_l2_max_margin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_l2_max_margin",
+          "line": 630
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_lInf_max_margin",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.exact_lInf_max_margin",
+          "line": 757
+        },
+        {
+          "kind": "theorem",
+          "name": "gd_vs_signgd_max_margin_strict_separation",
+          "qualified_name_hint": "StatisticalLearningBounds.MaxMarginOptimizerGeometry.gd_vs_signgd_max_margin_strict_separation",
+          "line": 808
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "a938a42f9100e8f80b98d6a8116f23b3a54d8dbc35ee5c9b0fc8948447d3d8a1": {
       "byte_size": 529,
       "line_count": 15,
@@ -580491,6 +582086,127 @@
         "def": 58,
         "inductive": 3,
         "theorem": 135
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "aaf369901957729185b18920f232806dc71587386523bc18660eac0e307612ef": {
+      "byte_size": 15336,
+      "line_count": 292,
+      "imports": [
+        "GravityAttractionBridge.WeakFieldPoissonNewton",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "GravityAttractionBridgeConfig",
+          "qualified_name_hint": "GravityAttractionBridge.GravityAttractionBridgeConfig",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "gravityAttractionBridgeConfigWitness",
+          "qualified_name_hint": "GravityAttractionBridge.gravityAttractionBridgeConfigWitness",
+          "line": 76
+        },
+        {
+          "kind": "structure",
+          "name": "GravityAttractionBridgeLaw",
+          "qualified_name_hint": "GravityAttractionBridge.GravityAttractionBridgeLaw",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "gravityAttractionBridgeLaw_holds",
+          "qualified_name_hint": "GravityAttractionBridge.gravityAttractionBridgeLaw_holds",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "gravityAttractionBridgeLaw_inhabited",
+          "qualified_name_hint": "GravityAttractionBridge.gravityAttractionBridgeLaw_inhabited",
+          "line": 130
+        },
+        {
+          "kind": "structure",
+          "name": "NewtonAttractionChainResult",
+          "qualified_name_hint": "GravityAttractionBridge.NewtonAttractionChainResult",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "dpi_to_newton_attraction_chain",
+          "qualified_name_hint": "GravityAttractionBridge.dpi_to_newton_attraction_chain",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "radialWindowAgree",
+          "qualified_name_hint": "GravityAttractionBridge.radialWindowAgree",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "eternalInverseSquareForce",
+          "qualified_name_hint": "GravityAttractionBridge.eternalInverseSquareForce",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "yukawaScreenedForce",
+          "qualified_name_hint": "GravityAttractionBridge.yukawaScreenedForce",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "yukawaScreenedForce_agrees",
+          "qualified_name_hint": "GravityAttractionBridge.yukawaScreenedForce_agrees",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "yukawaScreenedForce_breaks_at_far_radius",
+          "qualified_name_hint": "GravityAttractionBridge.yukawaScreenedForce_breaks_at_far_radius",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_radial_window_cannot_certify_inverse_square",
+          "qualified_name_hint": "GravityAttractionBridge.finite_radial_window_cannot_certify_inverse_square",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "gravityAttractionEvaluativeWitness",
+          "qualified_name_hint": "GravityAttractionBridge.gravityAttractionEvaluativeWitness",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "gravity_attraction_evaluative_non_entails",
+          "qualified_name_hint": "GravityAttractionBridge.gravity_attraction_evaluative_non_entails",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "gravity_attraction_cannot_entail_target",
+          "qualified_name_hint": "GravityAttractionBridge.gravity_attraction_cannot_entail_target",
+          "line": 277
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 3,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],
@@ -751264,6 +752980,271 @@
       },
       "print_axioms_commands": 0
     },
+    "dd58d114b56c2548f6b7f01483cc6ec062b87c17e985ced2fb52ba774e0b0eea": {
+      "byte_size": 31523,
+      "line_count": 663,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.FinitePrefixFirewall",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "CausalChain",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "CausalChain.len",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.len",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "CausalChain.append",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.append",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.len_append",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.len_append",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.prec",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.prec",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "CausalChain.vertices",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.vertices",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.vertices_length",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.vertices_length",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.vertices_lt",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.vertices_lt",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.head_prec_tail",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.head_prec_tail",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.vertices_distinct",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.vertices_distinct",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "CausalChain.len_lt_size",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalChain.len_lt_size",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "mapCausalChain",
+          "qualified_name_hint": "CausalMetricEquivalence.mapCausalChain",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "mapCausalChain_len",
+          "qualified_name_hint": "CausalMetricEquivalence.mapCausalChain_len",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "unmapCausalChain",
+          "qualified_name_hint": "CausalMetricEquivalence.unmapCausalChain",
+          "line": 208
+        },
+        {
+          "kind": "theorem",
+          "name": "unmapCausalChain_len",
+          "qualified_name_hint": "CausalMetricEquivalence.unmapCausalChain_len",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "longestChainAux",
+          "qualified_name_hint": "CausalMetricEquivalence.longestChainAux",
+          "line": 226
+        },
+        {
+          "kind": "def",
+          "name": "properTime",
+          "qualified_name_hint": "CausalMetricEquivalence.properTime",
+          "line": 240
+        },
+        {
+          "kind": "theorem",
+          "name": "natMax_eq_left_or_right",
+          "qualified_name_hint": "CausalMetricEquivalence.natMax_eq_left_or_right",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_mem_eq_foldNatMax",
+          "qualified_name_hint": "CausalMetricEquivalence.exists_mem_eq_foldNatMax",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_chain_of_longestChainAux",
+          "qualified_name_hint": "CausalMetricEquivalence.exists_chain_of_longestChainAux",
+          "line": 267
+        },
+        {
+          "kind": "theorem",
+          "name": "causalChain_len_le_longestChainAux",
+          "qualified_name_hint": "CausalMetricEquivalence.causalChain_len_le_longestChainAux",
+          "line": 325
+        },
+        {
+          "kind": "theorem",
+          "name": "causalChain_len_le_properTime",
+          "qualified_name_hint": "CausalMetricEquivalence.causalChain_len_le_properTime",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_max_causalChain",
+          "qualified_name_hint": "CausalMetricEquivalence.exists_max_causalChain",
+          "line": 383
+        },
+        {
+          "kind": "theorem",
+          "name": "properTime_eq_zero_of_not_prec",
+          "qualified_name_hint": "CausalMetricEquivalence.properTime_eq_zero_of_not_prec",
+          "line": 388
+        },
+        {
+          "kind": "theorem",
+          "name": "properTime_reverse_triangle",
+          "qualified_name_hint": "CausalMetricEquivalence.properTime_reverse_triangle",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_preserves_properTime",
+          "qualified_name_hint": "CausalMetricEquivalence.causalIso_preserves_properTime",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "IsCausalLink",
+          "qualified_name_hint": "CausalMetricEquivalence.IsCausalLink",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "isCausalLink_iff_card_zero",
+          "qualified_name_hint": "CausalMetricEquivalence.isCausalLink_iff_card_zero",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_preserves_links",
+          "qualified_name_hint": "CausalMetricEquivalence.causalIso_preserves_links",
+          "line": 480
+        },
+        {
+          "kind": "def",
+          "name": "thinDiamondRel",
+          "qualified_name_hint": "CausalMetricEquivalence.thinDiamondRel",
+          "line": 503
+        },
+        {
+          "kind": "def",
+          "name": "thinDiamondWitness",
+          "qualified_name_hint": "CausalMetricEquivalence.thinDiamondWitness",
+          "line": 511
+        },
+        {
+          "kind": "def",
+          "name": "wideDiamondRel",
+          "qualified_name_hint": "CausalMetricEquivalence.wideDiamondRel",
+          "line": 542
+        },
+        {
+          "kind": "def",
+          "name": "wideDiamondWitness",
+          "qualified_name_hint": "CausalMetricEquivalence.wideDiamondWitness",
+          "line": 552
+        },
+        {
+          "kind": "def",
+          "name": "BoundaryOrderAgree",
+          "qualified_name_hint": "CausalMetricEquivalence.BoundaryOrderAgree",
+          "line": 590
+        },
+        {
+          "kind": "def",
+          "name": "OrderAndVolumeAgree",
+          "qualified_name_hint": "CausalMetricEquivalence.OrderAndVolumeAgree",
+          "line": 594
+        },
+        {
+          "kind": "def",
+          "name": "UnitConformalVolume",
+          "qualified_name_hint": "CausalMetricEquivalence.UnitConformalVolume",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "thinDiamond_values",
+          "qualified_name_hint": "CausalMetricEquivalence.thinDiamond_values",
+          "line": 602
+        },
+        {
+          "kind": "theorem",
+          "name": "wideDiamond_values",
+          "qualified_name_hint": "CausalMetricEquivalence.wideDiamond_values",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "order_alone_misses_conformal_volume",
+          "qualified_name_hint": "CausalMetricEquivalence.order_alone_misses_conformal_volume",
+          "line": 618
+        },
+        {
+          "kind": "theorem",
+          "name": "order_plus_volume_separates_conformal_fibers",
+          "qualified_name_hint": "CausalMetricEquivalence.order_plus_volume_separates_conformal_fibers",
+          "line": 641
+        }
+      ],
+      "declaration_counts": {
+        "def": 15,
+        "inductive": 1,
+        "theorem": 24
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "dd59af1bcdb9097013e1f68b8348af09db0c3dae6e812e9ac813f0dbe4c50152": {
       "byte_size": 6773,
       "line_count": 125,
@@ -754657,6 +756638,66 @@
       ],
       "declarations": [],
       "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "dea7cd375627251e695efdb9623648d28c6f23f8342496f9a8fff3361e1112dc": {
+      "byte_size": 9862,
+      "line_count": 158,
+      "imports": [
+        "CausalMetricEquivalence.CausalOrderToConformalMetric",
+        "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+        "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
+        "Becoming.Significance"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "CausalMetricEquivalenceLaw",
+          "qualified_name_hint": "CausalMetricEquivalence.CausalMetricEquivalenceLaw",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "causalMetricEquivalenceLaw_holds",
+          "qualified_name_hint": "CausalMetricEquivalence.causalMetricEquivalenceLaw_holds",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_prefix_never_certifies_eternal_flatness",
+          "qualified_name_hint": "CausalMetricEquivalence.causal_prefix_never_certifies_eternal_flatness",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_metric_law_not_entails_unrestricted",
+          "qualified_name_hint": "CausalMetricEquivalence.causal_metric_law_not_entails_unrestricted",
+          "line": 121
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_metric_unrestricted_countermodel",
+          "qualified_name_hint": "CausalMetricEquivalence.causal_metric_unrestricted_countermodel",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "causal_metric_law_not_entails_privileged_labeling",
+          "qualified_name_hint": "CausalMetricEquivalence.causal_metric_law_not_entails_privileged_labeling",
+          "line": 149
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 5
+      },
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -785372,28 +787413,6 @@
         "inductive": 1,
         "theorem": 61
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "e899360aca0c65e70ec48ae5688b334db02701c0420a4d74ae262324bfc3675a": {
-      "byte_size": 2238,
-      "line_count": 32,
-      "imports": [
-        "StatisticalLearningBounds.VCRademacher",
-        "StatisticalLearningBounds.PACBayes",
-        "StatisticalLearningBounds.BanditBlindness",
-        "StatisticalLearningBounds.ImplicitBias",
-        "StatisticalLearningBounds.UniformStability",
-        "StatisticalLearningBounds.AlmostSureConsistency"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -835831,6 +837850,218 @@
         "def": 32,
         "inductive": 3,
         "theorem": 22
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f76781e2f88cae6970652f60c626b3604c5fc950d093292d453b4e9aaf36a5b0": {
+      "byte_size": 19794,
+      "line_count": 411,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CausalMetricEquivalence.CausalOrderToConformalMetric"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "IsInertialGeodesic",
+          "qualified_name_hint": "CausalMetricEquivalence.IsInertialGeodesic",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_inertial_geodesic",
+          "qualified_name_hint": "CausalMetricEquivalence.exists_inertial_geodesic",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "inertialGeodesic_maximizes",
+          "qualified_name_hint": "CausalMetricEquivalence.inertialGeodesic_maximizes",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "causalIso_preserves_inertialGeodesic",
+          "qualified_name_hint": "CausalMetricEquivalence.causalIso_preserves_inertialGeodesic",
+          "line": 59
+        },
+        {
+          "kind": "structure",
+          "name": "ParticleWorldline",
+          "qualified_name_hint": "CausalMetricEquivalence.ParticleWorldline",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "freeProperTime",
+          "qualified_name_hint": "CausalMetricEquivalence.freeProperTime",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "IsFreeGeodesic",
+          "qualified_name_hint": "CausalMetricEquivalence.IsFreeGeodesic",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "SameCausalChain",
+          "qualified_name_hint": "CausalMetricEquivalence.SameCausalChain",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "CarrierBlindObjective",
+          "qualified_name_hint": "CausalMetricEquivalence.CarrierBlindObjective",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "weak_equivalence_principle_from_carrier_blindness",
+          "qualified_name_hint": "CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness",
+          "line": 102
+        },
+        {
+          "kind": "inductive",
+          "name": "ChargeSpecies",
+          "qualified_name_hint": "CausalMetricEquivalence.ChargeSpecies",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "canonicalCharge",
+          "qualified_name_hint": "CausalMetricEquivalence.canonicalCharge",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "thinInertialChain",
+          "qualified_name_hint": "CausalMetricEquivalence.thinInertialChain",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "thinDirectChain",
+          "qualified_name_hint": "CausalMetricEquivalence.thinDirectChain",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "thinFieldFlux",
+          "qualified_name_hint": "CausalMetricEquivalence.thinFieldFlux",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "speciesCoupledAction",
+          "qualified_name_hint": "CausalMetricEquivalence.speciesCoupledAction",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "IsCoupledOptimal",
+          "qualified_name_hint": "CausalMetricEquivalence.IsCoupledOptimal",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "neutral_inertial_optimal",
+          "qualified_name_hint": "CausalMetricEquivalence.neutral_inertial_optimal",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_inertial_not_optimal",
+          "qualified_name_hint": "CausalMetricEquivalence.coupled_inertial_not_optimal",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "species_coupled_force_breaks_wep",
+          "qualified_name_hint": "CausalMetricEquivalence.species_coupled_force_breaks_wep",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "flatDiamond2DRel",
+          "qualified_name_hint": "CausalMetricEquivalence.flatDiamond2DRel",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "flatDiamond2D",
+          "qualified_name_hint": "CausalMetricEquivalence.flatDiamond2D",
+          "line": 256
+        },
+        {
+          "kind": "def",
+          "name": "curvedDiamond2DRel",
+          "qualified_name_hint": "CausalMetricEquivalence.curvedDiamond2DRel",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "curvedDiamond2D",
+          "qualified_name_hint": "CausalMetricEquivalence.curvedDiamond2D",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_vs_curved_curvature_values",
+          "qualified_name_hint": "CausalMetricEquivalence.flat_vs_curved_curvature_values",
+          "line": 335
+        },
+        {
+          "kind": "def",
+          "name": "SingleWorldlineAgree",
+          "qualified_name_hint": "CausalMetricEquivalence.SingleWorldlineAgree",
+          "line": 341
+        },
+        {
+          "kind": "def",
+          "name": "PairedTidalAgree",
+          "qualified_name_hint": "CausalMetricEquivalence.PairedTidalAgree",
+          "line": 350
+        },
+        {
+          "kind": "def",
+          "name": "IsZeroCurvature",
+          "qualified_name_hint": "CausalMetricEquivalence.IsZeroCurvature",
+          "line": 356
+        },
+        {
+          "kind": "def",
+          "name": "TidalUnlinkedPair",
+          "qualified_name_hint": "CausalMetricEquivalence.TidalUnlinkedPair",
+          "line": 360
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_curved_worldline_vs_tidal_values",
+          "qualified_name_hint": "CausalMetricEquivalence.flat_curved_worldline_vs_tidal_values",
+          "line": 364
+        },
+        {
+          "kind": "theorem",
+          "name": "local_flatness_vs_global_tidal_deviation",
+          "qualified_name_hint": "CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation",
+          "line": 383
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "inductive": 1,
+        "structure": 1,
+        "theorem": 10
       },
       "textual_markers": {
         "sorry": [],

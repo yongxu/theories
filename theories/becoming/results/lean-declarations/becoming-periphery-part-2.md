@@ -11,6 +11,119 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 9
 
+<a id="module-ad0b1a4f67e4"></a>
+
+<details>
+<summary>CharacterPolymorphism.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean) · [Theory](../../topics/CHARACTER-POLYMORPHISM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean`
+
+Imports: `CharacterPolymorphism.Core`, `CharacterPolymorphism.InformationBounds`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CharacterPolymorphism.character_polymorphism_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean#L99) | 99 |
+
+Definitions and types:
+
+- `structure` [CharacterPolymorphism.MasterSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean#L65) (L65)
+
+</details>
+
+<a id="module-780e3ad8fc8f"></a>
+
+<details>
+<summary>Core.lean — 73 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean) · [Theory](../../topics/CHARACTER-POLYMORPHISM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CharacterPolymorphism.Core.exactSummary_sense_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L92) | 92 |
+| [CharacterPolymorphism.Core.exactSummary_implies_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L119) | 119 |
+| [CharacterPolymorphism.Core.contextualDecodeExact_implies_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L126) | 126 |
+| [CharacterPolymorphism.Core.decodeList_exact_iff_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L152) | 152 |
+| [CharacterPolymorphism.Core.confusability_coloring_iff_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L197) | 197 |
+| [CharacterPolymorphism.Core.distinctUnder_not_ne_of_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L207) | 207 |
+| [CharacterPolymorphism.Core.confusable_clique_inventory_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L219) | 219 |
+| [CharacterPolymorphism.Core.poly_compression_strict_saving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L256) | 256 |
+| [CharacterPolymorphism.Core.operator_transfer_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L295) | 295 |
+| [CharacterPolymorphism.Core.polysemy_pareto_sweet_spot_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L334) | 334 |
+| [CharacterPolymorphism.Core.polysemy_sweet_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L420) | 420 |
+| [CharacterPolymorphism.Core.collision_refutes_deterministic_decoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L460) | 460 |
+| [CharacterPolymorphism.Core.collision_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L480) | 480 |
+| [CharacterPolymorphism.Core.context_underdetermination_breaks_decoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L501) | 501 |
+| [CharacterPolymorphism.Core.finite_context_prefix_cannot_certify_disambiguation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L534) | 534 |
+| [CharacterPolymorphism.Core.context_underdetermination_firewall1_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L552) | 552 |
+| [CharacterPolymorphism.Core.false_isomorphism_breaks_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L581) | 581 |
+| [CharacterPolymorphism.Core.accidental_homonym_decodable_yet_breaks_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L605) | 605 |
+| [CharacterPolymorphism.Core.lexical_law_not_entails_normative_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L640) | 640 |
+| [CharacterPolymorphism.Core.polysemyLexicalWitness_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L654) | 654 |
+| [CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L669) | 669 |
+| [CharacterPolymorphism.Core.collision_loses_utility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L708) | 708 |
+| [CharacterPolymorphism.Core.controlled_superposition_vs_accidental_collision_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L734) | 734 |
+| [CharacterPolymorphism.Core.cp1GlyphEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L776) | 776 |
+| [CharacterPolymorphism.Core.cp1_four_glyphs_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L863) | 863 |
+
+Definitions and types:
+
+- `def` [CharacterPolymorphism.Core.FiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L68) (L68)
+- `def` [CharacterPolymorphism.Core.ContextualDecodeExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L73) (L73)
+- `def` [CharacterPolymorphism.Core.senseLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L78) (L78)
+- `def` [CharacterPolymorphism.Core.charContextSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L82) (L82)
+- `def` [CharacterPolymorphism.Core.decodeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L143) (L143)
+- `def` [CharacterPolymorphism.Core.PolysemyConf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L183) (L183)
+- `def` [CharacterPolymorphism.Core.ProperPolysemyColoring](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L187) (L187)
+- `def` [CharacterPolymorphism.Core.PairwiseConfusable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L192) (L192)
+- `abbrev` [CharacterPolymorphism.Core.OpDomSense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L241) (L241)
+- `structure` [CharacterPolymorphism.Core.HomonymTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L244) (L244)
+- `def` [CharacterPolymorphism.Core.polyDescLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L248) (L248)
+- `def` [CharacterPolymorphism.Core.homonymDescLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L251) (L251)
+- `structure` [CharacterPolymorphism.Core.OperatorAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L266) (L266)
+- `def` [CharacterPolymorphism.Core.FactorsThroughOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L270) (L270)
+- `def` [CharacterPolymorphism.Core.decodePoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L275) (L275)
+- `def` [CharacterPolymorphism.Core.CrossDomainTransfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L284) (L284)
+- `structure` [CharacterPolymorphism.Core.CharSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L319) (L319)
+- `def` [CharacterPolymorphism.Core.fourSenseList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L363) (L363)
+- `def` [CharacterPolymorphism.Core.fourSenseDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L367) (L367)
+- `def` [CharacterPolymorphism.Core.fourSenseInventoryDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L371) (L371)
+- `def` [CharacterPolymorphism.Core.fourSenseCharSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L375) (L375)
+- `def` [CharacterPolymorphism.Core.partCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L384) (L384)
+- `def` [CharacterPolymorphism.Core.partPolyStar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L388) (L388)
+- `def` [CharacterPolymorphism.Core.partFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L392) (L392)
+- `structure` [CharacterPolymorphism.Core.SweetSpotWitnessSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L396) (L396)
+- `def` [CharacterPolymorphism.Core.StreamDisambiguated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L524) (L524)
+- `def` [CharacterPolymorphism.Core.RespectsTransfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L574) (L574)
+- `def` [CharacterPolymorphism.Core.accidentalHomonymTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L593) (L593)
+- `def` [CharacterPolymorphism.Core.accidentalHomonymValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L598) (L598)
+- `structure` [CharacterPolymorphism.Core.LexicalEncodingDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L627) (L627)
+- `def` [CharacterPolymorphism.Core.LexicalDisjointLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L632) (L632)
+- `def` [CharacterPolymorphism.Core.polysemyLexicalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L650) (L650)
+- `structure` [CharacterPolymorphism.Core.MultiSenseUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L685) (L685)
+- `def` [CharacterPolymorphism.Core.CollisionLosesUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L691) (L691)
+- `def` [CharacterPolymorphism.Core.ControlledSuperpositionGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L698) (L698)
+- `def` [CharacterPolymorphism.Core.classicalSuperpositionModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L722) (L722)
+- `inductive` [CharacterPolymorphism.Core.CP1Glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L759) (L759)
+- `def` [CharacterPolymorphism.Core.cp1GlyphCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L766) (L766)
+- `def` [CharacterPolymorphism.Core.cp1GlyphEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L773) (L773)
+- `inductive` [CharacterPolymorphism.Core.CP1Fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L783) (L783)
+- `def` [CharacterPolymorphism.Core.cp1FiberCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L795) (L795)
+- `def` [CharacterPolymorphism.Core.cp1FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L807) (L807)
+- `inductive` [CharacterPolymorphism.Core.CP1Sense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L811) (L811)
+- `def` [CharacterPolymorphism.Core.cp1AllSenses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L823) (L823)
+- `def` [CharacterPolymorphism.Core.cp1GlyphOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L828) (L828)
+- `def` [CharacterPolymorphism.Core.cp1FiberOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L840) (L840)
+- `def` [CharacterPolymorphism.Core.cp1Valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L852) (L852)
+- `def` [CharacterPolymorphism.Core.cp1ValidBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L856) (L856)
+
+</details>
+
 <a id="module-cc364e8e3c6d"></a>
 
 <details>
@@ -4168,80 +4281,6 @@ Definitions and types:
 Imports: `ConstructiveSynthesis.WaldChernoffDetectionTheory`, `ConstructiveSynthesis.WaldChernoffDetectionWitnesses`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-1fd14762b102"></a>
-
-<details>
-<summary>WaldChernoffDetectionTheory.lean — 55 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean`
-
-Imports: `FreeEnergyReals`, `ProbabilityCore.FiniteProbKrylov`, `ObservationalChannels.ObservationalFidelity`, `ConstructiveSynthesis.VilleSupermartingale`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ConstructiveSynthesis.WaldChernoff.actionKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L89) | 89 |
-| [ConstructiveSynthesis.WaldChernoff.actionKL_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L99) | 99 |
-| [ConstructiveSynthesis.WaldChernoff.actionKL_le_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L120) | 120 |
-| [ConstructiveSynthesis.WaldChernoff.maxActionKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L126) | 126 |
-| [ConstructiveSynthesis.WaldChernoff.maxActionKL_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L135) | 135 |
-| [ConstructiveSynthesis.WaldChernoff.binaryKL_pos_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L187) | 187 |
-| [ConstructiveSynthesis.WaldChernoff.binaryKL_anti_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L209) | 209 |
-| [ConstructiveSynthesis.WaldChernoff.binaryKL_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L246) | 246 |
-| [ConstructiveSynthesis.WaldChernoff.binaryKL_mono_error_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L274) | 274 |
-| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L334) | 334 |
-| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L338) | 338 |
-| [ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L345) | 345 |
-| [ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L364) | 364 |
-| [ConstructiveSynthesis.WaldChernoff.stoppedLeaves_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L374) | 374 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L400) | 400 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L405) | 405 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L413) | 413 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L435) | 435 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_step_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L453) | 453 |
-| [ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L472) | 472 |
-| [ConstructiveSynthesis.WaldChernoff.leafWeight_absCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L500) | 500 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L535) | 535 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L539) | 539 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L547) | 547 |
-| [ConstructiveSynthesis.WaldChernoff.one_sub_alarmProb_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L568) | 568 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L586) | 586 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L596) | 596 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_zero_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L610) | 610 |
-| [ConstructiveSynthesis.WaldChernoff.alarmProb_one_of_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L628) | 628 |
-| [ConstructiveSynthesis.WaldChernoff.expectedStop_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L660) | 660 |
-| [ConstructiveSynthesis.WaldChernoff.expectedStop_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L664) | 664 |
-| [ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L672) | 672 |
-| [ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L687) | 687 |
-| [ConstructiveSynthesis.WaldChernoff.treeKL_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L764) | 764 |
-| [ConstructiveSynthesis.WaldChernoff.treeKL_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L769) | 769 |
-| [ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L780) | 780 |
-| [ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L841) | 841 |
-| [ConstructiveSynthesis.WaldChernoff.leafKL_le_expectedStop_mul_maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L881) | 881 |
-
-Definitions and types:
-
-- `def` [ConstructiveSynthesis.WaldChernoff.ActionAbsCont](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L79) (L79)
-- `def` [ConstructiveSynthesis.WaldChernoff.actionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L84) (L84)
-- `def` [ConstructiveSynthesis.WaldChernoff.maxActionKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L115) (L115)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.bernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L153) (L153)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L156) (L156)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.sum_bernWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L160) (L160)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L164) (L164)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L168) (L168)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L175) (L175)
-- `abbrev` [ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L181) (L181)
-- `structure` [ConstructiveSynthesis.WaldChernoff.SeqTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L314) (L314)
-- `def` [ConstructiveSynthesis.WaldChernoff.stoppedLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L325) (L325)
-- `def` [ConstructiveSynthesis.WaldChernoff.leafWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L390) (L390)
-- `def` [ConstructiveSynthesis.WaldChernoff.alarmProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L525) (L525)
-- `def` [ConstructiveSynthesis.WaldChernoff.expectedStop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L650) (L650)
-- `def` [ConstructiveSynthesis.WaldChernoff.leafKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L746) (L746)
-- `def` [ConstructiveSynthesis.WaldChernoff.treeKL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetectionTheory.lean#L753) (L753)
 
 </details>
 

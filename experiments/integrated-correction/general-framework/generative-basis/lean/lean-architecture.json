@@ -147,7 +147,8 @@
         "Tier1UnifiedSpine",
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
-        "CFP9AnalyticFrontiers"
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -191,7 +192,8 @@
         "Tier1UnifiedSpine",
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
-        "CFP9AnalyticFrontiers"
+        "CFP9AnalyticFrontiers",
+        "GravityAttractionBridge"
       ]
     },
     "bridges-legacy": {
@@ -297,7 +299,8 @@
         "MetamathematicalMinimalBasis",
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
-        "RemainingFormalClosures"
+        "RemainingFormalClosures",
+        "CausalMetricEquivalence"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -384,7 +387,8 @@
         "MetamathematicalMinimalBasis",
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
-        "RemainingFormalClosures"
+        "RemainingFormalClosures",
+        "CausalMetricEquivalence"
       ],
       "compat_alias_modules": []
     }

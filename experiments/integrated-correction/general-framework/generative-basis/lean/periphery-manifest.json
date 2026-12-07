@@ -1960,6 +1960,34 @@
       "receipt": "remaining-formal-closures/remaining-formal-closures-verification.json",
       "checker": "remaining-formal-closures/check_remaining_formal_closures.py",
       "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py"
+    },
+    {
+      "module": "CausalMetricEquivalence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-causal-order-to-conformal-metric-wep-tidal-curvature-no-signaling-and-myrheim-meyer-dimension",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "causal-metric-equivalence/CausalMetricEquivalence.lean",
+      "receipt": "causal-metric-equivalence/causal-metric-equivalence-verification.json",
+      "checker": "causal-metric-equivalence/check_causal_metric_equivalence.py",
+      "tamper_test": "causal-metric-equivalence/test_causal_metric_equivalence_tampers.py"
+    },
+    {
+      "module": "GravityAttractionBridge",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "umegaki-dpi-tripartite-ssa-qfc-qnec-raychaudhuri-caustic-jacobson-einstein-and-weak-field-poisson-newton-attraction-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "receipt": "gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
+      "checker": "gravity-attraction-bridge/check_gravity_attraction_bridge.py",
+      "tamper_test": "gravity-attraction-bridge/test_gravity_attraction_bridge_tampers.py"
     }
   ]
 }
