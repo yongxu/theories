@@ -20,7 +20,7 @@
     "observed": {
       "FiberSplit": 5,
       "ParamIndep": 3,
-      "FinitePrefix": 2
+      "FinitePrefix": 1
     },
     "locations": {
       "FiberSplit": [
@@ -36,7 +36,6 @@
         "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
       ],
       "FinitePrefix": [
-        "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean (1)",
         "world-model-language/WorldModelLanguage/LanguageToLearning.lean (1)"
       ]
     }

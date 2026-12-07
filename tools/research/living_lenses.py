@@ -49,8 +49,10 @@ DUP_PATTERNS: dict[str, re.Pattern[str]] = {
         r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+ParamIndep\b",
         re.MULTILINE,
     ),
+    # Exclude domain-specific `FinitePrefixAgree` relations passed directly into
+    # `Becoming.Kernel.Modal.agree_refutes_closed_cert` / `Becoming.FinitePrefixFirewall`.
     "FinitePrefix": re.compile(
-        r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+FinitePrefix\w*\b",
+        r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+FinitePrefix(?!Agree\b)\w*\b",
         re.MULTILINE,
     ),
 }
