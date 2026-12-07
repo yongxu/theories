@@ -2,7 +2,7 @@
   "schema_version": 2,
   "id": "the-cost-of-acting-on-old-readings",
   "title": {
-    "en": "The cost of acting on old readings"
+    "en": "The error of acting on old readings"
   },
   "kind": "theorem",
   "status": "recorded-checked",

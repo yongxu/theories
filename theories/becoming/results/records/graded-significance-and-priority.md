@@ -5,7 +5,7 @@
 
 `graded-significance-and-priority` · **recorded-checked** · theorem · F07 · [record](graded-significance-and-priority.json) · [register](../../../../RESULTS.md)
 
-> Invariant grades give invariant standing, not conversely. On levels of continuation, a strictly increasing transform ranks every widening higher, one strictly concave up to a bound decides mixed transfers, of which C asks nothing, and a threshold of sufficiency ties above it.
+> Invariant grades give invariant standing; the converse fails. On levels of continuation, a strictly increasing transform ranks every widening higher, one strictly concave up to a bound decides mixed transfers, of which C asks nothing, and a threshold of sufficiency ties above it.
 
 <a id="laws--规律"></a>
 ## Laws

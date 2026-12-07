@@ -1568,6 +1568,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - To [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](h.md#endogenous-order-scope-coevolution-and-nash): sufficient, by `Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h`. Its edge: L-hop mediated feedback drives OrderUpdater convergence to Weighting.IncreasingInOwn when K + 1 <= 2h.. Records: [downstream-concern-and-mediated-return](../../records/downstream-concern-and-mediated-return.md) recorded-checked (theorem). ([downstream-concern-and-mediated-return.md#laws--规律](../../records/downstream-concern-and-mediated-return.md#laws--规律))
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [SGC-C1-C3](../BINDINGS.md#test-sgc-c1-c3) (no result)
 - **Open.**
   - Does not derive downstream protection from protective action: no mechanism keeps d in both twins; one has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first). ([downstream-concern-and-mediated-return.md#does-not-show--未表明](../../records/downstream-concern-and-mediated-return.md#does-not-show--未表明))
 - **Beyond its couplings.** 0-axiom Init core L2 module advancing 08 §12 item 12.
@@ -1595,6 +1596,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Exits.** None.
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [GV-H1-H5](../BINDINGS.md#test-gv-h1-h5) (the binding)
 - **Open.**
   - Pre-registered v2.3.0 empirical lab (5001..5040) keeps honest defeats on R3 near-floor lagged discovery (0.550 < 0.700), R5 clean counterfactual under high noise (0.675 < 0.700 vs 0.000 wall), and 1 coarse-fiber breach (seed 5029 tick 29) open for future work. ([RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach](../../../../../experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach))
 - **Beyond its couplings.** Tier B #21 constructive core package joining L1 zero-axiom Core, L2 Mathlib FEP bridges, and L3 Type I dynamic subalgebra boundaries.

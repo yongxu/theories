@@ -5,7 +5,7 @@
 
 `every-loss-passes-a-juncture` · **recorded-checked** · theorem · F01 · [record](every-loss-passes-a-juncture.json) · [register](../../../../RESULTS.md)
 
-> Where s returns, every course to a configuration that cannot have s again passes, not not, a juncture: one step there keeps s to be had and one loses it. Finding it is deciding reach (LPO for every process). Keeping the steps that keep s keeps s, the largest that does on its course from s.
+> Where s returns, every course to a configuration with s out of reach passes a juncture, up to double negation: one step there keeps s to be had and one loses it. Finding it is deciding reach (LPO for every process). Keeping the steps that keep s keeps s, the largest that does on its course from s.
 
 <a id="laws--规律"></a>
 ## Laws

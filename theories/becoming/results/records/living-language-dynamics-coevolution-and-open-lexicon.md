@@ -5,7 +5,7 @@
 
 `living-language-dynamics-coevolution-and-open-lexicon` · **recorded-checked** · theorem · F03 · [record](living-language-dynamics-coevolution-and-open-lexicon.json) · [register](../../../../RESULTS.md)
 
-> Formalizes arbiter-free two-layer co-lexicalization across heterogeneous agents, characterizes when reversible chunking resists diachronic `idiom_drift`, and captures provisional open analogy (`Ru`) that preserves residual open loci without forcing premature closure. (LivingLanguageDynamics: 4 verified Lean files, 43 authored theorems, 62 authored definitions and types under Lean v4.30.0-rc2).
+> Formalizes arbiter-free two-layer co-lexicalization across heterogeneous agents, characterizes when reversible chunking resists diachronic `idiom_drift`, and captures provisional open analogy (`Ru`) that preserves residual open loci and leaves closure unforced. (LivingLanguageDynamics: 4 verified Lean files, 43 authored theorems, 62 authored definitions and types under Lean v4.30.0-rc2).
 
 <a id="laws--规律"></a>
 ## Laws

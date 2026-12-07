@@ -622,6 +622,21 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
       "sha256": "71fc16fcd1665a335af2dd8bfa5eb1ec4c51d9088a64166af1daf188ae47f671"
+    },
+    {
+      "path": "experiments/cgg-empirical-falsification/README.md",
+      "role": "counterexample",
+      "sha256": "3ad74655dac88786475aae9bc93973e19cfbf936e7b246fa0f1db771fe3a7a0d"
+    },
+    {
+      "path": "experiments/cognitive-grammar-alignment/README.md",
+      "role": "integration",
+      "sha256": "4fc0bd3ab40fdbc5e29ffde3bca75422ecd05545fff898be9ff4fc8cb9f2d063"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/README.md",
+      "role": "integration",
+      "sha256": "24ec0a8821a86de153b53d4806fa7db0a6dc3235113deae237e08b9efca6f914"
     }
   ],
   "proof_bindings": [

@@ -5,7 +5,7 @@
 
 `world-model-language-colanguage-and-grounding` · **recorded-checked** · theorem · F03 · [record](world-model-language-colanguage-and-grounding.json) · [register](../../../../RESULTS.md)
 
-> Unifies twelve zero-axiom modules tracing neural-to-language condensation, language-to-learning reshaping, heterogeneous co-language without co-blindness (`WM2`), nonlinear parity breaks, path-residual compression-slack minimax, performative retraining fixed points (`WM8`), transformer attention routing, incentive-grounded signaling, grokking phase diagrams, and iterated Stein parity order reduction (`WM9`). (WorldModelLanguage: 13 verified Lean files, 816 authored theorems, 411 authored definitions and types under Lean v4.30.0-rc2).
+> Unifies twelve zero-axiom modules tracing neural-to-language condensation, language-to-learning reshaping, heterogeneous co-language free of co-blindness (`WM2`), nonlinear parity breaks, path-residual compression-slack minimax, performative retraining fixed points (`WM8`), transformer attention routing, incentive-grounded signaling, grokking phase diagrams, and iterated Stein parity order reduction (`WM9`). (WorldModelLanguage: 13 verified Lean files, 816 authored theorems, 411 authored definitions and types under Lean v4.30.0-rc2).
 
 <a id="laws--规律"></a>
 ## Laws
@@ -92,6 +92,7 @@ Formalizes Rows WM1, WM2, WM5, WM6, WM8, and WM9 alongside `co-language-without-
 | provenance | [RESULTS.md](../../../../experiments/co-language-without-coblindness-lab/RESULTS.md) | — |
 | provenance | [RESULTS.md](../../../../experiments/grokking-scaling-phase-lab/RESULTS.md) | — |
 | provenance | [RESULTS.md](../../../../experiments/parity-order-reduction-lab/RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/real-llm-colanguage-trial/RESULTS.md) | — |
 
 Aliases: `WorldModelLanguage.MetaPolarity.Certificate.viable`, `WorldModelLanguage.MetaPolarity.PullbackElem.ext`, `WorldModelLanguage.MetaPolarity.Reach.of_step`, `WorldModelLanguage.MetaPolarity.Reach.refl`, `WorldModelLanguage.MetaPolarity.Reach.trans`, `WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_half_le`, `WorldModelLanguage.MetaPolarity.ThreeLayerWitness.add_div2_le`, `WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_add_le_one`, `WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_half_plus_one`, `WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_le`
 

@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
-    "en": "For finitely many coupled conditions within a band under mutual support, a run comes to rest, and each condition's point of no return, given the others, is exact and does not rise as any other level rises.",
+    "en": "For finitely many coupled conditions within a band under mutual support, a run comes to rest; each condition's point of no return, given the others, is exact and does not rise as any other level rises.",
     "zh": "对带内相互支持下有限多个耦合条件，运行静止，每个条件在其他给定时的不可回返点是精确的，且不随任何其他水平上升而上升。"
   },
   "laws": [

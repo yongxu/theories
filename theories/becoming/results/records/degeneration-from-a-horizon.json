@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-12-05T03:45:00+00:00",
   "statement": {
-    "en": "At any class within activity, a line from an active occurrence of which nothing reached at a step not before its start is active ends on every branch (尽), constructively, and the three ending regimes degenerate; that the premise, or 尽 on the grammar, gives an end (有终) is exactly excluded middle.",
+    "en": "At any class within activity, a line from an active occurrence of which nothing reached at a step at or after its start is active ends on every branch (尽), constructively, and the three ending regimes degenerate; that the premise, or 尽 on the grammar, gives an end (有终) is exactly excluded middle.",
     "zh": "在活动之内的任一类上，自一活跃之事起、其线于不早于起点的某一步所及皆不活跃者，诸支皆尽，构造地成立；世界的三种终结之态皆退化；此前提（在文法上则诸支皆尽）总给出有终，恰等价于排中。"
   },
   "laws": [

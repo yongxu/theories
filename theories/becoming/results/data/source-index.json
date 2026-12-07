@@ -652,6 +652,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",

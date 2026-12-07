@@ -5,7 +5,7 @@
 
 `the-move-alone-underdetermines` · **recorded-checked** · theorem · F01 · [record](the-move-alone-underdetermines.json) · [register](../../../../RESULTS.md)
 
-> Where a step by a move has situations reaching two different configurations, the finer law takes both by the same move, and no law giving the next configuration from the configuration and the move alone is right on both.
+> Where a step by a move has situations reaching two different configurations, the finer law takes both by the same move; no law giving the next configuration from the configuration and the move alone is right on both.
 
 <a id="laws--规律"></a>
 ## Laws

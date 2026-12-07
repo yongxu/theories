@@ -5,7 +5,7 @@
 
 `what-a-center-can-know-by-a-step` · **recorded-checked** · theorem · F07 · [record](what-a-center-can-know-by-a-step.json) · [register](../../../../RESULTS.md)
 
-> From an act at step S, no answer a center gives through its couplings differs by T unless a condition coupled into it lies within T − S coupling links of the act: what it can come to know of what it reaches grows by at most one link a step, along coupling.
+> From an act at step S, an answer a center gives through its couplings differs by T only if a condition coupled into it lies within T − S coupling links of the act: what it can come to know of what it reaches grows by at most one link a step, along coupling.
 
 <a id="laws--规律"></a>
 ## Laws

@@ -5,7 +5,7 @@
 
 `closed-capture` · **recorded-checked** · theorem · F01 · [record](closed-capture.json) · [register](../../../../RESULTS.md)
 
-> In a selection whose rule, and how the rule is read, are read from the share it selects, a loss the loop does not read leaves it locked however large it grows, and a change of the reading is absorbed; what leaves is a change of the law, such as a reading of what lies beyond the share.
+> In a selection whose rule, and how the rule is read, are read from the share it selects, a loss unread by the loop leaves it locked however large the loss grows, and a change of the reading is absorbed; what leaves is a change of the law, such as a reading of what lies beyond the share.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -98,6 +98,7 @@ The meta-attractor (theories/meta-attractor): its 2025-08 formalisation separate
 | proof | [IdentificationRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| integration | [README.md](../../../../experiments/shared-grammar-coordination/README.md) | — |
 
 Aliases: `closed capture`, `闭合的捕获`, `the loop closed in its readings`, `the metric outlives its refutation`, `the meta-attractor loop`, `元吸引子回路`, `Becoming.ClosedCapture.lock_outlives_loss`, `Becoming.ClosedCapture.reading_absorbed`, `Becoming.ClosedCapture.turned_by_loss`, `Becoming.ClosedCapture.unread_course`, `the part that makes sense alone`, `Becoming.ClosedCapture.identifiesAlike_iff_unread`
 

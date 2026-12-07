@@ -256,6 +256,16 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/test_lrt_lean_tampers.py",
       "role": "provenance",
       "sha256": "e935537ba36fca03c1c7f49420346011a60a0da395fd91898ec1017c6f19b5b7"
+    },
+    {
+      "path": "experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
+      "role": "integration",
+      "sha256": "a70bedf91f5741471c66a0d8f0e3b530056012535b1b4ff8c00a57f7e79f5964"
+    },
+    {
+      "path": "experiments/prospective-daoli-neural-guard/RESULTS.md",
+      "role": "integration",
+      "sha256": "33c987aad3c7e6ae40ba9301bc89725665cdb93064b7753d65aa0ae0064af434"
     }
   ],
   "proof_bindings": [

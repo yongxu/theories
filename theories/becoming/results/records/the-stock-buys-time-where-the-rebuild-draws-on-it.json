@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-01T15:11:11+00:00",
   "statement": {
-    "en": "In one rule's family of readers, kept by reading a level and rebuilt when spent, the stock buys the reader time under a cut in the supply, and its end does not come back, exactly where the rebuild draws on the level it reads.",
+    "en": "In one rule's family of readers, kept by reading a level and rebuilt when drawn down, the stock buys the reader time under a cut in the supply, and its end does not come back, exactly where the rebuild draws on the level it reads.",
     "zh": "在一条规则所成的读者之族中，读者读一个位而得保，耗尽则重建；恰在重建取于其所读之储时，供应断后储为读者买时，且其终不复返。"
   },
   "laws": [

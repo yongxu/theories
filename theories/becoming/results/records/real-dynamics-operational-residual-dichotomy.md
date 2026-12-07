@@ -64,6 +64,7 @@ Provides the continuous-space operational and Frobenius-norm foundation for caus
 | proof | [OperationalDichotomy.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/OperationalDichotomy.lean) | `PassThrough.residualChannel_baseDist_upper`, `PassThrough.residualChannel_baseDist_lower`, `PassThrough.residualVec_bilipschitz_lower`, `PassThrough.residualVec_bilipschitz_upper`, `PassThrough.residualVecStack_lower_prod`, `PassThrough.residualVecStack_uniform_floor`, `PassThrough.residual_cancellation_wall` |
 | receipt | [real-dynamics-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json) | — |
 | integration | [check_real_dynamics.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/check_real_dynamics.py) | — |
+| counterexample | [RESULTS.md](../../../../experiments/passthrough-cancellation-lab/RESULTS.md) | — |
 
 Aliases: `PassThrough.residualVecStack_uniform_floor`, `PassThrough.nonlinStack_passthrough_uniform_floor`, `PassThrough.residual_cancellation_wall`
 

@@ -69,6 +69,7 @@ Connects institutional robustness directly to situational steering, anticipatory
 | receipt | [societal-allostasis-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/societal-allostasis-verification.json) | — |
 | integration | [check_societal_allostasis.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/check_societal_allostasis.py) | — |
 | provenance | [test_societal_allostasis_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/test_societal_allostasis_tampers.py) | — |
+| provenance | [RESULTS.md](../../../../experiments/societal-allostasis-lab/RESULTS.md) | — |
 
 Aliases: `SocietalAllostasis.societal_allostasis_core_master_theorem`, `SocietalAllostasis.complementary_public_witnesses_eliminate_guardian_blindness`, `SocietalAllostasisDynamics.big_bang_vs_staged_reform_dichotomy`, `SocietalAllostasisDynamics.guardian_free_active_probe_and_ville_safety`
 

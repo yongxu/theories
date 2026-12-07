@@ -44,10 +44,10 @@ Direct the same links outward from parent to child on the same positions and sta
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- WebEnsembles proves positive association under product weights that may vary by course position. The tree coding here preserves event mass for a common natural pair p:q. Its extension to separate weights for each link remains open here.
+- WebEnsembles proves positive association under product weights that may vary by course position. The tree coding here preserves event mass for a common natural pair p:q. Its extension to separate weights for each link is not given here.
 - The tree’s positive floor is not transferred to other webs containing a binary tree.
 - The codes and the courses have equal totals for every observation and each course occurs once among the codes; a permutation of lists between the two listings is not stated.
-- The exact weighted count of kept lines is proved in TreeThreshold. Equating lines t with the number of kept root-to-leaf chains on code t and deriving that count from the web’s kept-chain moment remain open here.
+- The exact weighted count of kept lines is proved in TreeThreshold. Equating lines t with the number of kept root-to-leaf chains on code t and deriving that count from the web’s kept-chain moment are not given here.
 - The tree's events here are reach at given steps; connection on the tree's web by a kept chain of any length is not stated as such.
 - That an actual lineage or network has one independent kept share for every link, so that these laws apply to it, is a correspondence the theorems do not show.
 

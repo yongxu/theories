@@ -199,6 +199,11 @@
       "role": "counterexample",
       "declarations": [],
       "sha256": "273dace50e81ccd640d7200b6e1775696a795d45796d54670ab9c068058bc88e"
+    },
+    {
+      "path": "experiments/cognitive-grammar-dissection/README.md",
+      "role": "review",
+      "sha256": "c5747c9a60516b98be01af685dd1f1ad0b43a3887a91d4c0fd062b5c21773cd0"
     }
   ],
   "related": [],

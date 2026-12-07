@@ -80,6 +80,7 @@ Separates thermodynamic entropy increase from computational circuit irreversibil
 | receipt | [computational-arrow-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/computational-arrow-verification.json) | — |
 | integration | [check_computational_arrow.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/check_computational_arrow.py) | — |
 | provenance | [test_computational_arrow_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/test_computational_arrow_tampers.py) | — |
+| integration | [RESULTS.md](../../../../experiments/computational-arrow-lab/RESULTS.md) | — |
 
 Aliases: `ComputationalArrow.two_arrows_independent`, `ComputationalArrow.nonlinearAmp_violates_cptp_dpi`, `ComputationalArrow.CompositionalScaffolding.no_sublinear_sound_complete_blackbox_trojan_detector`, `ComputationalArrow.computational_arrow_firewall_not_entails`
 

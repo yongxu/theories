@@ -82,6 +82,8 @@ Directly formalizes the boundary theorems governing the Alignment Guard runtime:
 | receipt | [lightweight-runtime-theory-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/lightweight-runtime-theory-verification.json) | — |
 | integration | [verify_lrt_lean.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/verify_lrt_lean.py) | — |
 | provenance | [test_lrt_lean_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lightweight-runtime-theory/test_lrt_lean_tampers.py) | — |
+| integration | [BENCH-RESULTS.md](../../../../experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/prospective-daoli-neural-guard/RESULTS.md) | — |
 
 Aliases: `LightweightRuntimeTheory.lightweight_runtime_v2_boundary_synthesis`, `LightweightRuntimeTheory.rollback_viable_iff_margin_exceeds_lag`, `LightweightRuntimeTheory.scoped_arg_taint_preserves_benign_and_blocks_hijack`, `LightweightRuntimeTheory.lightweight_runtime_firewall2_machiavellian_wall`
 

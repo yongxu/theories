@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Before overdraw (and globally on unending courses), LineOnAStock and WayUnderARule trajectories embed verbatim without clamping into Flow.BalancesOn, transferring finite-horizon drawdown trapping (Flow.never_returns_below_within) and matching Coupled.Indexed.step on constant-draw runs."
+    "en": "Before overdraw (and globally on unending courses), LineOnAStock and WayUnderARule trajectories embed verbatim, unclamped, into Flow.BalancesOn, transferring finite-horizon drawdown trapping (Flow.never_returns_below_within) and matching Coupled.Indexed.step on constant-draw runs."
   },
   "laws": [
     {

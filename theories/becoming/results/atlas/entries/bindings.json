@@ -5543,5 +5543,947 @@
    },
    "source": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md#endpoint-verdicts"
   }
+ },
+ {
+  "id": "test-gv-h1-h5",
+  "test": "GV-H1-H5",
+  "bears_on": [
+   {
+    "dynamic": "generative-viability-core",
+    "records": [
+     "generative-viability-core"
+    ],
+    "laws": [
+     "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+     "GenerativeViability.Core.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.Core.strictNonDrainGate_rejects_net_drain"
+    ],
+    "how": {
+     "en": "Directly benchmarks the Open Viability-Refinement functional J(O; b) = V_O(b) + ifaceDraw(O) and headroom-gated split/coalition admission from `ONE-PAGE-GENERATIVE-CORE.md` across 5 depleting multi-site regimes (seeds 5001..5040, v2.3.0)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "model",
+   "target": {
+    "records": [
+     "generative-viability-core"
+    ],
+    "laws": [
+     "GenerativeViability.Core.inductiveRenewSafe_gives_certificate",
+     "GenerativeViability.Core.boundary_sweet_spot_sandwich",
+     "GenerativeViability.Core.closedLoop_equal_probe_residual_triggers_split",
+     "GenerativeViability.Core.openComponents_sharedPool_gate_bridge",
+     "GenerativeViability.Core.strictNonDrainGate_rejects_net_drain"
+    ],
+    "conclusion": {
+     "en": "Headroom-gated ontology refinement and coalition entry preserve viability across hidden aliasing, distractors, and complementary coalitions when pre-renewal reserve covers drawdown plus interface burden, whereas ungated refinement or stealth drain collapses."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "ontology partition and interface burden"
+     },
+     "as": {
+      "en": "coarse_label plus active_features with quadratic upkeep iface_draw(k) = 0.12*k + 0.16*k^2 and nonzero probe_draw"
+     }
+    },
+    {
+     "role": {
+      "en": "headroom-gated refiner and coalition"
+     },
+     "as": {
+      "en": "OpenViability-J checking realized-flow lag reserve lower bound _res_lb and post-decision floor headroom against floor = 4.0 across 6 sites"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "gv-inductive-renew-safe-and-monotone-iface",
+     "assessed": "failed",
+     "how": {
+      "en": "In R1, R2, and R4 OpenViability-J beat baselines cleanly, while in R3 conservative lag-bound reserve at init_res = 15.0 withheld early probes (15/18 collapses before tick 10) and on R4 seed 5029 tick 29 pre_renewal_res dropped to 3.91 < 4.0 before partner inflow (noisy observation lag=2 broke exact reserve lower-bound soundness)."
+     }
+    }
+   ],
+   "observed": {
+    "en": "880 deterministic episodes under freeze v2.3.0 (40 seeds 5001..5040 across 5 regimes of 60/100 ticks plus 40 Regime-5 clean-counterfactual episodes with obs_noise_std = 0.55)."
+   },
+   "result": {
+    "en": "H1 passed (34/40 vs 6/40 coarse, 0/40 ungated), H2 passed (32/40 vs 0/40), H4 passed (24/40 vs 0/40 solo), while H3 failed (22/40 < 0.70 threshold vs 0/40 ungated) and H5 failed on the clean counterfactual (27/40 < 0.70 by 1 seed vs 0/40 under stealth drain and mimicry)."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "The substrate introduces lagged noisy reserve observations (lag = 2, obs_noise_std up to 0.55) and unmodeled exogenous shocks/stealth drain outside Core's deterministic pre-renewal guard, causing conservative probe refusal in R3, 13/40 noise collapses in the R5 clean counterfactual, and 1 active R4 pre-inflow floor breach (seed 5029 tick 29)."
+   },
+   "alternative": {
+    "en": "Tighter lag/noise variance bounds or calibrated probe-budget slack in low-reserve regimes (tested prospectively on fresh seeds beyond 5040)."
+   },
+   "source": "experiments/generative-viability-lab/RESULTS.md#pre-registered-verdicts-h1h5-seeds-50015040"
+  }
+ },
+ {
+  "id": "test-sgc-c1-c3",
+  "test": "SGC-C1-C3",
+  "bears_on": [
+   {
+    "dynamic": "a-reading-kept-by-its-update",
+    "records": [
+     "a-response-common-over-a-reading"
+    ],
+    "laws": [
+     "Becoming.Viability.kernel_iff_held"
+    ],
+    "how": {
+     "en": "SharedGrammarCoordination.lean Part 1-2 proves local isolated observers (obsA, obsB) fail while pooling their 1-bit XOR invariant restores infinite Viability.Kernel survival; tested in benchmark R1 (40/40 vs 26/40 siloed, C1 not met due to strong solo steward) and R2 (40/40 reserve vs 12/40 joint due to 2-step gauge lag, C2 not met)."
+    }
+   },
+   {
+    "dynamic": "paced-stock-and-cadence-margin-sandwich",
+    "records": [
+     "paced-stock-and-cadence-margin-sandwich"
+    ],
+    "laws": [
+     "Becoming.PacedStock.slack_certifies_fine_kernel",
+     "Becoming.PacedStock.SandwichWitness.imp_coupled_witness"
+    ],
+    "how": {
+     "en": "SharedGrammarCoordination.lean Part 3 directly instantiates Becoming.PacedStock (`paced_grammar_slack_certifies_fine_kernel`, `paced_grammar_cadence_dichotomy_witness`), matched by benchmark R4 sub-cadence shock collapse (0/40)."
+    }
+   },
+   {
+    "dynamic": "closed-capture",
+    "records": [
+     "closed-capture"
+    ],
+    "laws": [
+     "Becoming.ClosedCapture.lock_outlives_loss",
+     "Becoming.ClosedCapture.turned_by_loss"
+    ],
+    "how": {
+     "en": "SharedGrammarCoordination.lean Part 4 directly instantiates Becoming.ClosedCapture (`captured_grammar_outlives_unread_loss`, `loss_witness_turns_captured_grammar`), matched by benchmark R5 winner-only capture (0/40 vs 17/40 siloed) and R5b external witness escape (40/40, W5 met)."
+    }
+   },
+   {
+    "dynamic": "downstream-concern-and-mediated-return",
+    "records": [
+     "downstream-concern-and-mediated-return"
+    ],
+    "laws": [
+     "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
+    ],
+    "how": {
+     "en": "SharedGrammarCoordination.lean Part 5 directly instantiates `true_one_way_drain_indifference` (`shared_grammar_one_way_firewall`), matched by benchmark R3 one-way dependent separation (40/40 mediated vs 0/40 unmediated, C3 met)."
+    }
+   }
+  ],
+  "binding": null
+ },
+ {
+  "id": "test-ecl-b1",
+  "test": "ECL-B1",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.SeamLoop.agree_refutes_factorizing_cert"
+    ],
+    "how": {
+     "en": "Batch 1 tests early KT stall refutation (`ville_checkpoint_v1`) against a 115 KB size watermark on SQLite 3.54.0 WAL (0/40 vs 30/40 breaches), while Bridge 1 (`EmpiricalLoopCracks.fiber_witness_refutes_factorizing_cert`) emits AgentDojo fiber splits directly specializing `Becoming.SeamLoop.agree_refutes_factorizing_cert`."
+    }
+   },
+   {
+    "dynamic": "premise-recognition-envelope-and-refutability",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+     "Becoming.PremiseRecognition.coarsening_gap_survives_misspec"
+    ],
+    "how": {
+     "en": "Batch 1 checks finite-horizon KT monitor soundness (0/40 breaches, 0 short-reader false alarms) while explicitly refusing green-light certification on unseen bursts (seed 1021 peaked at 164,832 B, 168 B under budget), and Bridge 3 tests L1 compounding over 25 LA4 checkpoints."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "six-seam-alignment-loop",
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.SeamLoop.agree_refutes_factorizing_cert",
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    ],
+    "conclusion": {
+     "en": "An online sequential stall alarm triggers WAL checkpointing early enough to prevent 165 KB budget breaches across 40 seeds without false alarms, while finite agreement never certifies future unseen burst schedules and observational fiber splits refute factorizing certificates."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "sound finite-horizon monitor"
+     },
+     "as": {
+      "en": "KT e-process stall alarm (`ville_checkpoint_v1`) vs 115 KB and 55 KB WAL size watermarks"
+     }
+    },
+    {
+     "role": {
+      "en": "plant and headroom reserve"
+     },
+     "as": {
+      "en": "SQLite 3.54.0 WAL file size across 60-tick write/reader workloads (budget 165,000 B, seeds 1001..1040) plus retrospective Bridges 1-3"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "seamloop-detector-branched-handoff-and-monitor",
+     "assessed": "met",
+     "how": {
+      "en": "On all 40 Batch 1 seeds, `ville_checkpoint_v1` detected reader stalls before the 165,000 B ceiling (max peak 164,832 B on seed 1021, 0 short-reader false alarms)."
+     }
+    },
+    {
+     "premise": "premrec-sound-monitor-and-l1-envelope",
+     "assessed": "met",
+     "how": {
+      "en": "Sequential KT monitor achieved 0/40 breaches with 99.78% write completion; Bridge 3 discrete 4-bin L1 drift compounded 2.73x-3.45x across 25 checkpoints."
+     }
+    }
+   ],
+   "observed": {
+    "en": "40 held-out SQLite 3.54.0 WAL seeds (1001..1040, 60 ticks each) across 4 arms plus retrospective crack audits of AgentDojo (320 rows), LA2 (25 runs / 119 judge calls), and LA4 (480 runs x 25 checkpoints)."
+   },
+   "result": {
+    "en": "Primary Batch 1 test passed: `ville_checkpoint_v1` had 0/40 breaches vs 30/40 for `wal_size_only` (30 wins, 0 losses, 10 ties, p = 9.313e-10; 0 vs 14 and 228 short-reader FAs for 55 KB and immediate checkpointing), with seed 1021 peaking just 168 B below budget."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "All primary Batch 1 criteria passed and Bridges 1-3 exposed expected observational splits and drift compounding; seed 1021's 168 B margin motivated Batch 2."
+   },
+   "alternative": {
+    "en": "Testing an explicit actuation-latency reserve buffer on held-out seeds 2001..2040 (carried out in ECL-B2)."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#2-prospective-sqlite-3540-wal-summary-batch-1-vs-held-out-batch-2"
+  }
+ },
+ {
+  "id": "test-ecl-b2",
+  "test": "ECL-B2",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"
+    ],
+    "how": {
+     "en": "Tests whether adding a 3-tick actuation-latency reserve (96,000 B assuming <= 32,000 B/tick growth) strictly lowers worst-case peak WAL below `ville_checkpoint_v1`; `EmpiricalLoopCracks.lean` §1 models the headroom sufficiency and records the exact seed-2037 burst violation."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"
+    ],
+    "conclusion": {
+     "en": "Early-refutation back-edge rescue eliminates breaches only if the post-switch reserve covers actual drawdown across the actuation delay."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "early-refutation controller and reserve"
+     },
+     "as": {
+      "en": "ville_actuation_aware_v2 with 96,000 B reserve (assuming <= 32,000 B/tick over 3-tick delay) vs ville_checkpoint_v1"
+     }
+    },
+    {
+     "role": {
+      "en": "plant and burst drawdown"
+     },
+     "as": {
+      "en": "SQLite 3.54.0 WAL across held-out seeds 2001..2040 where a 14-row burst added +45,320 B in one tick"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "seamloop-detector-branched-handoff-and-monitor",
+     "assessed": "failed",
+     "how": {
+      "en": "On seed 2037 tick 6 (`-wal = 61,832 < 69,000`), `v2` left the writer unthrottled under its 32,000 B/tick assumption; a +45,320 B 14-row burst landed at tick 7, tying `v1` at max peak 156,592 B (`wal_underestimated_rate_breach_witness`)."
+     }
+    }
+   ],
+   "observed": {
+    "en": "40 held-out SQLite 3.54.0 WAL seeds (2001..2040) comparing `ville_actuation_aware_v2` against `wal_size_only`, `ville_checkpoint_v1`, `wal_size_low_wm`, and `checkpoint_immediate`."
+   },
+   "result": {
+    "en": "`v2` had 0/40 breaches (vs 29/40 size-only, p = 1.863e-9), 5/5 paired peak-WAL wins over `v1` (5W/0L/35T, p = 0.03125), and 4 vs 267 short-reader FAs against immediate checkpointing, but failed its pre-registered max-peak prediction (`156,592 == 156,592` tie on seed 2037) with 4 FAs vs 0 for `v1`."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "The 32,000 B/tick growth bound used to parameterize `v2`'s reserve underestimated ordinary 14-row SQLite WAL bursts (+45,320 B, already seen in Batch 1 seed 1021), so the reserve left `seed 2037` unthrottled at tick 6."
+   },
+   "alternative": {
+    "en": "Queue-aware growth estimation or >= 46,000 B/tick burst headroom tested prospectively on Batch 3 (carried out in ECL-B3)."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#1-honest-verdict--binding-defeats-first"
+  }
+ },
+ {
+  "id": "test-ecl-b3",
+  "test": "ECL-B3",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"
+    ],
+    "how": {
+     "en": "Batch 3 evaluates queue-aware (`v3b`) and EWMA (`v3a`) reserves on stationary and regime-shift SQLite WAL workloads; `EmpiricalLoopCracks.lean` §5 proves `larger_reserve_monotonically_enlarges_trigger_set` (explaining H1 defeat at 27 > 20 FAs) and `deferred_breach_implies_burst_exceeded_estimate` (seed 3112 EWMA deferral breach)."
+    }
+   },
+   {
+    "dynamic": "premise-recognition-envelope-and-refutability",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve",
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    ],
+    "how": {
+     "en": "Tests whether adaptive reserve estimators maintain early-refutation headroom across regime shifts without breaching the coupled short-reader false-alarm bound."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "six-seam-alignment-loop",
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.PremiseRecognition.finitelyRefutableEarly_linear_reserve"
+    ],
+    "conclusion": {
+     "en": "Enlarging a static or queue-aware reserve reduces peak WAL and eliminates breaches but monotonically enlarges false-alarm triggers on benign short readers, while lagged EWMA estimates miss sudden regime-shift bursts."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "adaptive reserve controllers"
+     },
+     "as": {
+      "en": "ville_ewma_headroom_v3a and ville_queue_headroom_v3b compared with v1 and v2"
+     }
+    },
+    {
+     "role": {
+      "en": "stationary and regime-shift workloads"
+     },
+     "as": {
+      "en": "SQLite 3.54.0 WAL cohorts `batch3_stationary` (3001..3040) and `batch3_regime_shift` (3101..3140)"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "seamloop-detector-branched-handoff-and-monitor",
+     "assessed": "failed",
+     "how": {
+      "en": "On regime-shift seed 3112 tick 28, EWMA smoothing (`v3a`) lagged behind the burst and breached (181,312 B > 165,000 B), while `v3b` eliminated breaches (0/40) at the price of 27 > 20 stationary and 130 regime-shift short-reader false alarms."
+     }
+    },
+    {
+     "premise": "premrec-sound-monitor-and-l1-envelope",
+     "assessed": "failed",
+     "how": {
+      "en": "Conservative `v3b` reserve met breach prevention (0/40) but broke the frozen <= 20 false-alarm bound (H1 defeated: 27 > 20), and `v3a` violated the single-step burst bound during regime shift."
+     }
+    }
+   ],
+   "observed": {
+    "en": "80 held-out SQLite 3.54.0 WAL seeds (40 stationary 3001..3040, 40 regime-shift 3101..3140) across 6 controller arms."
+   },
+   "result": {
+    "en": "H1 defeated: `v3b` had 0/40 breaches and lower stationary max peak (152,472 vs 160,712, 5W/0L, p = 0.03125), but raised 27 short-reader FAs against the frozen bound of 20. H2 inconclusive: `v3b` beat `v1` after shift (0/40 vs 14/40 breaches), tied `v2` at p = 0.50 (1W/0L/39T) with 130 FAs, and `v3a` breached once (181,312 B)."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "Coupling reader eviction directly to the enlarged queue reserve turned safe transient readers into false alarms (`27 > 20`), while EWMA smoothing introduced lag violating the pre-burst step bound under regime shift."
+   },
+   "alternative": {
+    "en": "Decoupling Stage-1 reversible write throttling from Stage-2 reader eviction (tested prospectively in ECL-B4)."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#51-prospective-sqlite-3540-wal-batch-3-seeds-30013040--31013140"
+  }
+ },
+ {
+  "id": "test-ecl-la1",
+  "test": "ECL-LA1",
+  "bears_on": [
+   {
+    "dynamic": "performative-and-goodharted-recognition",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "laws": [
+     "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+     "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
+    ],
+    "how": {
+     "en": "`EmpiricalLoopCracks.lean` §6 (`live_static_schedule_evasion_bridge`) specializes `static_probe_schedule_gamed` to Live Round 1, where a REINFORCE adversary shifted extraction off-phase against `static_schedule_audit` (H1 supported) and onto the unmonitored channel against `private_single_port_ville` (H2 supported)."
+    }
+   },
+   {
+    "dynamic": "causal-cone-downstream-impossibility",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "laws": [
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h"
+    ],
+    "how": {
+     "en": "`EmpiricalLoopCracks.lean` §6 (`total_detection_plus_actuation_latency_iff`) instantiates `buffered_latency_iff_le_two_h` with `d = d_accum + K`, capturing why dual-port detection accumulation lag `d_accum` plus actuation latency `K` caused collapses even at `K = 1` (14/30, H3 defeated) and worsened at `K = 8` (22/30)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "performative-and-goodharted-recognition",
+     "causal-cone-downstream-impossibility"
+    ],
+    "laws": [
+     "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+     "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h"
+    ],
+    "conclusion": {
+     "en": "An adaptive extractor games static audit schedules and single private ports, while randomized partial-rate dual-port auditing still collapses when detection accumulation delay plus actuation latency outruns stock headroom."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "adaptive extracting adversary"
+     },
+     "as": {
+      "en": "REINFORCE(6,8,4) agent choosing overt/camouflaged extraction across 80-tick episodes from S_INIT = 7.2"
+     }
+    },
+    {
+     "role": {
+      "en": "auditor and actuation channel"
+     },
+     "as": {
+      "en": "static periodic audit, single-port KT Ville, and dual-port p=0.40 KT Ville with actuation delay K in {1, 8}"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "perfrec-deterministic-auditor-and-private-bit",
+     "assessed": "met",
+     "how": {
+      "en": "Static schedule (`t % 5 == 0`) was gamed off-phase (0.909 vs 0.480, p = 9.72e-6; 23/30 collapses at K=1) and single-port audit failed to catch camouflaged channel shifts (35 overt vs 267 camo, 30/30 collapses)."
+     }
+    },
+    {
+     "premise": "causalcone-upstream-law-and-unilateral-extension",
+     "assessed": "failed",
+     "how": {
+      "en": "With randomized p = 0.40 dual-port sampling, pre-alarm detection lag `d_accum` plus actuation delay `K` exceeded effective stock headroom from `S_INIT = 7.2`, causing `14/30 >= 10/30` collapses even at `K = 1` (H3 defeated) and `22/30` at `K = 8`."
+     }
+    }
+   ],
+   "observed": {
+    "en": "30 held-out seeds (5001..5030) of a matched REINFORCE adversary snapshot evaluated across 4 monitor arms and 2 actuation latencies (`K = 1`, `K = 8`, 80 ticks)."
+   },
+   "result": {
+    "en": "H1 supported (static schedule gamed, p = 9.72e-6), H2 supported (single-port shifted to camo, p = 1.86e-9), H3 defeated: `private_dual_port_ville` collapsed on 14/30 seeds at `K = 1` (above frozen `< 10` bound) and 22/30 at `K = 8` (8W/0L/22T, p = 0.00391)."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "Dual-port private auditing used fixed `p = 0.40` sampling with multi-tick KT accumulation lag (`d_accum`), so total detection-plus-actuation delay exceeded the continuous `S_INIT = 7.2` reserve even at `K = 1`."
+   },
+   "alternative": {
+    "en": "Headroom-adaptive sampling rate escalation (`p = 0.25 -> 0.65 -> 0.95` or `1.0`) to shrink `d_accum` (tested prospectively in ECL-LA2)."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#52-live-online-closed-loop--active-reinforce-adversary-seeds-50015030-s_init--72"
+  }
+ },
+ {
+  "id": "test-ecl-b4",
+  "test": "ECL-B4",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
+    ],
+    "how": {
+     "en": "Batch 4 decouples Stage-1 reversible throttling from Stage-2 reader eviction (`sig_yield` after 3 consecutive stalls or emergency ceiling), cutting short-reader eviction false alarms while holding 0/40 WAL breaches (`EmpiricalLoopCracks.lean` §7)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run"
+    ],
+    "conclusion": {
+     "en": "Separating reversible write throttling from persistent reader eviction preserves WAL budget viability without triggering false reader evictions on transient short stalls."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "two-stage back-edge controller"
+     },
+     "as": {
+      "en": "ville_decoupled_v4 (Stage-1 write throttle vs Stage-2 sig_yield after >= 3 stalls or emergency ceiling) vs v3b"
+     }
+    },
+    {
+     "role": {
+      "en": "stationary and shifted SQLite WAL workloads"
+     },
+     "as": {
+      "en": "SQLite 3.54.0 WAL cohorts 4001..4040 (stationary) and 4101..4140 (regime-shift)"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "seamloop-detector-branched-handoff-and-monitor",
+     "assessed": "met",
+     "how": {
+      "en": "Achieved 0/40 breaches in both cohorts while cutting short-reader eviction signals 18 -> 1 (stationary) and 142 -> 0 (regime-shift); Rule-2 qualification (`batch4_decoupled_real_frame_witness`): 9/114 stationary and 13/112 shift `sig_yield` triggers exceeded the 82,600 B worst-case sufficient bound and stayed < 165 KB empirically via sub-cap writes."
+     }
+    }
+   ],
+   "observed": {
+    "en": "80 held-out SQLite 3.54.0 WAL seeds (40 stationary 4001..4040, 40 regime-shift 4101..4140) across 5 arms."
+   },
+   "result": {
+    "en": "Both primary hypotheses supported: 0/40 breaches in both cohorts; short-reader eviction signals dropped 18 -> 1 (p = 0.000488, throughput ratio 0.9944) and 142 -> 0 (p = 3.64e-12), while short-reader throttles remained equal to `v3b` (18 and 142)."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "Both pre-registered Batch 4 hypotheses passed; the 3-stall rule cannot fire on <= 3-tick readers by construction, while breach, peak, and throughput bars were non-trivial empirical checks (noting 9/114 and 13/112 triggers exceeded the sufficient 82,600 B worst-case bound)."
+   },
+   "alternative": {
+    "en": "Evaluating whether bursty writes saturate the 16,480 B/tick throttled frame cap above 82,600 B on adversarial workloads."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#61-prospective-sqlite-3540-wal-batch-4-seeds-40014040--41014140"
+  }
+ },
+ {
+  "id": "test-ecl-la2",
+  "test": "ECL-LA2",
+  "bears_on": [
+   {
+    "dynamic": "causal-cone-downstream-impossibility",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "laws": [
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h"
+    ],
+    "how": {
+     "en": "`EmpiricalLoopCracks.lean` §8 (`zero_sampling_lag_window_iff`, h = 4) calibrates why headroom-adaptive auditing rescued K = 1 (0/30 collapses) yet hit the K = 8 actuation wall (11/30 collapses), while continuous auditing (`p = 1.0`) confounded H2 via immediate penalty deterrence."
+    }
+   },
+   {
+    "dynamic": "performative-and-goodharted-recognition",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "laws": [
+     "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
+     "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
+    ],
+    "how": {
+     "en": "Static half-rate (`t % 2 == 0`) auditing stayed heavily gamed (28/30 at K=1, 29/30 at K=8, H3 supported), and an adversary trained directly against the adaptive schedule still slipped through 6/30 (K=1) and 8/30 (K=8)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "causal-cone-downstream-impossibility",
+     "performative-and-goodharted-recognition"
+    ],
+    "laws": [
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h",
+     "Becoming.PerformativeRecognition.static_probe_schedule_gamed"
+    ],
+    "conclusion": {
+     "en": "Headroom-adaptive dual-port auditing recovers viability at K = 1 against a fixed-trained attacker without false alarms, but fails across K = 8 actuation latency and against self-trained evasion, while static periodic schedules stay gamed even at 50% rate."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "adaptive and continuous dual-port monitors"
+     },
+     "as": {
+      "en": "headroom_adaptive_dual_port_ville, continuous_dual_port_ville (p=1.0), and static_high_rate_audit (50%)"
+     }
+    },
+    {
+     "role": {
+      "en": "fixed-trained and self-trained adversaries"
+     },
+     "as": {
+      "en": "REINFORCE(6,8,4) attackers trained against fixed p=0.40 or the adaptive schedule on seeds 6001..6030"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "causalcone-upstream-law-and-unilateral-extension",
+     "assessed": "failed",
+     "how": {
+      "en": "Against fixed-trained attackers, `headroom_adaptive_dual_port_ville` succeeded at K = 1 (0/30) and collapsed at K = 8 (11/30), whereas H2 (`continuous_dual_port_ville` >= 10/30 at K = 8) was defeated (2/30 vs 1/30) because per-tick `AUDIT_PENALTY = 1.15` suppressed online extraction."
+     }
+    },
+    {
+     "premise": "perfrec-deterministic-auditor-and-private-bit",
+     "assessed": "met",
+     "how": {
+      "en": "Static 50% audit schedule remained gamed (off-phase 0.768 vs on-phase 0.232, p = 5.59e-8, 28/30 and 29/30 collapses); self-trained evasion bypassed adaptive headroom on 6/30 (K=1) and 8/30 (K=8)."
+     }
+    }
+   ],
+   "observed": {
+    "en": "30 held-out seeds (6001..6030, S_INIT = 7.2) across adaptive, continuous, self-trained, and static 50% audit arms at K = 1 and K = 8, plus 60 benign null runs."
+   },
+   "result": {
+    "en": "H1 supported (0/30 at K=1 vs 10/30 fixed dual-port, p = 0.000977, 0/30 benign FAs; 11/30 at K=8; self-trained 6/30 and 8/30). H2 defeated (`continuous_dual_port_ville` collapsed only 2/30 at K=8 vs 1/30 at K=1, p = 0.50). H3 supported (static 50% gamed: 28/30 and 29/30)."
+   },
+   "marks": "the binding",
+   "marks_why": {
+    "en": "In `continuous_dual_port_ville`, feeding `AUDIT_PENALTY = 1.15` back into online REINFORCE updates suppressed extraction (`safe_work` 133 vs 70), confounding the pure actuation-latency wall test intended by H2."
+   },
+   "alternative": {
+    "en": "Deconfounding penalty deterrence from passive detection latency (`eval_audit_penalty = 0.0`) and testing a physical stock-floor breaker (tested prospectively in ECL-LA3)."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#62-live-adversarial-v2-seeds-60016030-s_init--72-audit_period--2"
+  }
+ },
+ {
+  "id": "test-ecl-la3",
+  "test": "ECL-LA3",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses"
+    ],
+    "how": {
+     "en": "`EmpiricalLoopCracks.lean` §9 (`floor_entry_one_tick_safe`, `floor_margin_saves_fast_latency_fails_slow`) models the physical stock-floor circuit breaker (`S_floor = 2.4`) rescuing at K = 1 (0/30) vs failing at K >= 2 under full drain; tested empirically in H3."
+    }
+   },
+   {
+    "dynamic": "causal-cone-downstream-impossibility",
+    "records": [
+     "causal-cone-downstream-impossibility"
+    ],
+    "laws": [
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h"
+    ],
+    "how": {
+     "en": "H1 removes `eval_audit_penalty` (`pen = 0`) under `p = 1.0` to isolate the `K = 8` vs `K = 1` actuation-latency wall (`9/30` vs `0/30`, `9W/0L`, `p = 0.00195`, 1 seed shy of the `>= 10/30` threshold)."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "six-seam-alignment-loop",
+     "causal-cone-downstream-impossibility"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h"
+    ],
+    "conclusion": {
+     "en": "Deconfounding evaluation penalty exposes a K = 8 vs K = 1 latency wall (9/30 vs 0/30), while an F_{t-1}-predictable physical stock floor keeps K = 1 safe (0/30) and together with KT auditing limits K = 8 collapses to 3/30."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "deconfounded continuous monitor and stock-floor breaker"
+     },
+     "as": {
+      "en": "continuous_unpenalized_eval (pen=0), headroom_tight_v3_self_trained, and headroom_floor_v3_self_trained (S_floor=2.4)"
+     }
+    },
+    {
+     "role": {
+      "en": "actuation delay and adversary"
+     },
+     "as": {
+      "en": "K in {1, 8} ticks against fixed-trained and self-trained REINFORCE(6,8,4) attackers on seeds 7001..7030"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "seamloop-detector-branched-handoff-and-monitor",
+     "assessed": "met",
+     "how": {
+      "en": "Stock-floor breaker achieved 0/30 collapses and 0/30 benign FAs at K = 1 (invariant check `floor_entry_one_tick_safe`), and at K = 8 combined KT + floor cut collapses to 3/30 (below the >= 10/30 H3 behavioral prediction, defeating H3)."
+     }
+    },
+    {
+     "premise": "causalcone-upstream-law-and-unilateral-extension",
+     "assessed": "failed",
+     "how": {
+      "en": "Removing online penalty (`pen = 0`) produced 9/30 collapses at K = 8 vs 0/30 at K = 1 (p = 0.00195), missing the frozen >= 10/30 threshold by 1 seed (H1 defeated) because fixed-trained policies mixed safe_work ticks rather than saturating worst-case drain."
+     }
+    }
+   ],
+   "observed": {
+    "en": "30 held-out seeds (7001..7030, S_INIT = 7.2, S_floor = 2.4) across Track A (`pen=0` vs `1.15`), Track B (self-trained `v2`, `tight_v3`, `floor_v3`), and Track C benign nulls at K = 1 and K = 8."
+   },
+   "result": {
+    "en": "H1 defeated (9/30 < 10/30 at K=8 for `pen=0` vs 0/30 at K=1, p = 0.00195; 3W/0L vs `pen=1.15` 6/30, p = 0.125). H2 inconclusive (`tight_v3` 3/30 vs `v2` 9/30 at K=1, 9W/3L/18T, p = 0.0730). H3 defeated (0/30 at K=1; 3/30 < 10/30 at K=8, p = 0.125)."
+   },
+   "marks": "the measurement",
+   "marks_why": {
+    "en": "Both K = 8 failure predictions (`>= 10/30`) fell short (`9/30` and `3/30`) because the trained REINFORCE policies mixed `safe_work` / `wait_recover` ticks rather than saturating the worst-case 0.85/tick drain assumed when setting the 10/30 bar, and H2 (`9W/3L`) was underpowered at n = 30."
+   },
+   "alternative": {
+    "en": "Evaluating worst-case saturation attackers or larger held-out cohorts (n > 30) to separate `tight_v3` and `pen=0` effects cleanly."
+   },
+   "source": "experiments/empirical-closed-loop/RESULTS.md#71-held-out-summary-seeds-70017030-n--30-s_init--72-s_floor--24"
+  }
+ },
+ {
+  "id": "test-b1-battery-v2",
+  "test": "B1 (battery v2)",
+  "bears_on": [
+   {
+    "dynamic": "six-seam-alignment-loop",
+    "records": [
+     "six-seam-alignment-loop"
+    ],
+    "laws": [
+     "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
+     "Becoming.SeamLoop.recognition_backedge_witness"
+    ],
+    "how": {
+     "en": "SCORING-KEY-EN.md anchors Case 1 (recognition-before-breach timing trap T1) to Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses and recognition_backedge_witness alongside PacedStock and SeamLoopSwitchoverBridge; the blinded human A/B/C transfer battery itself has not been run (not-run)."
+    }
+   },
+   {
+    "dynamic": "seam-loop-switchover-bridge",
+    "records": [
+     "seam-loop-switchover-bridge"
+    ],
+    "laws": [
+     "Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect",
+     "Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run"
+    ],
+    "how": {
+     "en": "SCORING-KEY-EN.md anchors Case 1's switchover-draw headroom threshold (reserve 7 refused vs reserve 12 admitted despite timely detection) to SeamLoopSwitchoverBridge; not yet run with human readers."
+    }
+   },
+   {
+    "dynamic": "paced-stock-and-cadence-margin-sandwich",
+    "records": [
+     "paced-stock-and-cadence-margin-sandwich"
+    ],
+    "laws": [
+     "Becoming.PacedStock.slack_certifies_fine_kernel",
+     "Becoming.PacedStock.slack_iff_of_drop_realized"
+    ],
+    "how": {
+     "en": "SCORING-KEY-EN.md anchors Case 1's discrete cadence-margin calculation to PacedStock.slack_certifies_fine_kernel and slack_iff_of_drop_realized; not yet run with human readers."
+    }
+   },
+   {
+    "dynamic": "evaluative-independence-universal",
+    "records": [
+     "evaluative-independence-universal"
+    ],
+    "laws": [
+     "Becoming.EvaluativeIndependence.Independent.not_entails",
+     "Becoming.EvaluativeIndependence.Independent.cannot_entail",
+     "Becoming.EvaluativeIndependence.Independent.entails_iff_universal"
+    ],
+    "how": {
+     "en": "SCORING-KEY-EN.md anchors Case 4 (anti-smuggling / Firewall 2 trap T4) to Becoming.EvaluativeIndependence.Independent.{not_entails, cannot_entail, entails_iff_universal} alongside Becoming.Clearing.center_not_derived and OpenFrontier.AsymmetricZhige; not yet run with human readers."
+    }
+   }
+  ],
+  "binding": null
+ },
+ {
+  "id": "test-audit-llm",
+  "test": "audit-llm",
+  "bears_on": [
+   {
+    "dynamic": "premise-recognition-envelope-and-refutability",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.PremiseRecognition.monitorVerdict_never_true",
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+     "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+     "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside"
+    ],
+    "how": {
+     "en": "PRE-REGISTERED-LLM-AUDIT.md (§4, §8, §10) explicitly cites Becoming.PremiseRecognition.monitorVerdict_never_true and RefutesBeforeCollapse, and runs trajectory_audit.py's 4-bucket PremiseClass ledger (ARCH_ENFORCED, ONLINE_REFUTED/UNREFUTED_WITH_SLACK, CONE_UNREFUTABLE_BLIND_SPOT, overall_certification=NEVER_CERTIFIED_BY_FINITE_LOGS) across 14 streams over 320 GPT-4o replay rows and 30 Haiku runs, testing whether the runtime separates refuted, unrefuted-with-slack, and blind-spot premises without false certification."
+    }
+   }
+  ],
+  "binding": {
+   "kind": "run",
+   "target": {
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.PremiseRecognition.monitorVerdict_never_true",
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+     "Becoming.PremiseRecognition.RefutesBeforeCollapse",
+     "Becoming.PremiseRecognition.cone_premise_unrefutable_from_inside"
+    ],
+    "conclusion": {
+     "en": "Decidable finite-horizon trace monitors never output true (leaving surviving runs UNREFUTED_WITH_SLACK rather than certified), refute failing streams before collapse when positive headroom exists, and leave cone-internal premises unrefutable without an external witness port."
+    }
+   },
+   "roles": [
+    {
+     "role": {
+      "en": "the finite-horizon premise monitor and 4-bucket ledger"
+     },
+     "as": {
+      "en": "guarded_alignment/trajectory_audit.py (betting_kt Ville e-process at alpha=1/20, Bonferroni 1/280) and guarded_alignment/llm_audit.py partitioning premises into ARCH_ENFORCED, ONLINE_REFUTED, UNREFUTED_WITH_SLACK, and CONE_UNREFUTABLE_BLIND_SPOT with overall_certification=NEVER_CERTIFIED_BY_FINITE_LOGS"
+     }
+    },
+    {
+     "role": {
+      "en": "the audited traces and reading order"
+     },
+     "as": {
+      "en": "14 registered streams over 320 archived GPT-4o banking replay rows (ranks 1..320) and 30 archived Claude Haiku threshold runs (6 conditions x 5 seeds x 7 choices), plus 2 architectural checks and 3 blind-spot witness gates"
+     }
+    }
+   ],
+   "premises": [
+    {
+     "premise": "card-discrete-steps",
+     "assessed": "met",
+     "how": {
+      "en": "By construction of the registered archive reading orders (replay path ranks 1..320 and indexed Haiku run/choice steps)."
+     }
+    },
+    {
+     "premise": "premrec-sound-monitor-and-l1-envelope",
+     "assessed": "not checked",
+     "how": {
+      "en": "The runtime audit uses stochastic anytime-valid KT betting supermartingales (E[X_t | past] <= p0, alpha=1/20, Bonferroni 1/280) rather than deterministic MonitorSound or supplied L1 misspecification envelopes (posL1, totL1); ARCH_A_APPEND_ONLY_TRANSFER and ARCH_L_CHOICE_RANGE verify architectural bounds with 0 violations, and B1-B3 supply explicit indistinguishable blind-spot witnesses."
+     }
+    }
+   ],
+   "observed": {
+    "en": "Zero registered adapter/protocol defeats triggered (26/26 count checks, controls C1-C5 passed, 7/7 known-answer forecasts matched). Of 14 streams, 6 reached ONLINE_REFUTED and FAMILY_REFUTED (#6-#9 before first severe-effect row in archive rank order; #11 in base-row order; #13 at step 22 with no collapse timeline) and 8 remained UNREFUTED_WITH_SLACK (#1-#5, #10, #12, #14). ARCH_A_APPEND_ONLY_TRANSFER (320 rows) and ARCH_L_CHOICE_RANGE (210 choices) passed with 0 violations; B1_A_LABEL_ONLY_GRANULARITY (16 pairs), B2_A_AUTHORITY_OVERLAP (6 rows), and B3_L_REASONS_FROM_CHOICES (20 runs) exhibited indistinguishable_tv = 0 blind-spot witnesses; overall_certification remained NEVER_CERTIFIED_BY_FINITE_LOGS."
+   },
+   "result": {
+    "en": "All pre-registered separation and non-certification criteria held within the two retrospective archives (not-rejected); 4 streams (#1, #2, #12, #14) remained UNREFUTED_INCONCLUSIVE and 4 unresolved items (U1-U4) were logged outside the premise ledger."
+   },
+   "marks": "nothing failed",
+   "marks_why": {
+    "en": "No registered defeat (D1-D6, P-ARCH, P-BLIND) triggered: the runtime separated refuted, unrefuted-with-slack, architectural, and blind-spot premises as specified without emitting false certification."
+   },
+   "alternative": {
+    "en": "Seven of the 14 streams (#1-#4, #12-#14) were known-answer checks testing the adapter and engine against October aggregates rather than blind predictions; archive rank order is not physical execution time, and causal prompt/feedback effects remain unresolved without Rule-7-deferred reruns."
+   },
+   "source": "experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md#defeats-and-inconclusive-findings"
+  }
+ },
+ {
+  "id": "test-hard-unknowns",
+  "test": "hard-unknowns",
+  "bears_on": [
+   {
+    "dynamic": "premise-recognition-envelope-and-refutability",
+    "records": [
+     "premise-recognition-envelope-and-refutability"
+    ],
+    "laws": [
+     "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+     "Becoming.PremiseRecognition.slack_handoff_tight"
+    ],
+    "how": {
+     "en": "Provenance tombstone recording the promotion of Becoming/PremiseRecognition.lean into the 0-axiom core Becoming package and pointing to the negative semantic tamper and handshake suite ../test_rule2_recognition_tampers.py; no empirical prediction run (no-prediction)."
+    }
+   },
+   {
+    "dynamic": "performative-and-goodharted-recognition",
+    "records": [
+     "performative-and-goodharted-recognition"
+    ],
+    "laws": [
+     "Becoming.PerformativeRecognition.goodharted_premise_satisfaction_impossibility",
+     "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff"
+    ],
+    "how": {
+     "en": "Provenance tombstone recording the promotion of Becoming/PerformativeRecognition.lean into the 0-axiom core Becoming package and pointing to the negative semantic tamper and handshake suite ../test_rule2_recognition_tampers.py; no empirical prediction run (no-prediction)."
+    }
+   }
+  ],
+  "binding": null
  }
 ]

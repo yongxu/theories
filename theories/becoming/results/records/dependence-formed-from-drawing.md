@@ -61,6 +61,8 @@ Niche construction and developmental inheritance (Odling-Smee, Laland and Feldma
   - Preserved conditions: None. [Transmission.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Transmission.lean)
 - related, not a proved adapter: [forming-anew-necessary-and-sufficient](forming-anew-necessary-and-sufficient.md). The law of forming where depending and drawing coincide.
 
+**Used by:** [remaining-formal-closures-items-2-8-9-10-11](remaining-formal-closures-items-2-8-9-10-11.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -5,7 +5,7 @@
 
 `what-demand-leaves-of-renewal` · **recorded-checked** · theorem · F01 · [record](what-demand-leaves-of-renewal.json) · [register](../../../../RESULTS.md)
 
-> Where the next level is what the level's demand leaves of the renewal at that level, demand rising strictly and renewal not rising, either demand at level zero takes the whole renewal and every run is at zero after one step, or every start that is not a rest moves at every step for ever and, from a start up to R(0), is between the same two levels from step 2·R(0) on. Where the level instead adds what it takes, a run can climb to where renewal is nothing and stay there; in one conserving two-stock model whose level is the take, one run has period three.
+> Where the next level is what the level's demand leaves of the renewal at that level, demand rising strictly and renewal steady or falling, either demand at level zero takes the whole renewal and every run is at zero after one step, or every start other than a rest moves at every step for ever and, from a start up to R(0), is between the same two levels from step 2·R(0) on. Where the level instead adds what it takes, a run can climb to where renewal is nothing and stay there; in one conserving two-stock model whose level is the take, one run has period three.
 
 <a id="laws--规律"></a>
 ## Laws

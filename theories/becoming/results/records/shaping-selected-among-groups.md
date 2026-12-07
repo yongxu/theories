@@ -5,7 +5,7 @@
 
 `shaping-selected-among-groups` · **recorded-checked** · theorem · F01 · [record](shaping-selected-among-groups.json) · [register](../../../../RESULTS.md)
 
-> Where a group's shared part is what its shapers give, the whole selects for shaping exactly where the cost falls short of what comes back to the shapers alone with the group's part weighted by assortment: Hamilton's rule with what is kept added; without assortment, the step's direction c < s.
+> Where a group's shared part is what its shapers give, the whole selects for shaping exactly where the drag falls short of what comes back to the shapers alone with the group's part weighted by assortment: Hamilton's rule with what is kept added; without assortment, the step's direction c < s.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -18,13 +18,13 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. Groups alike in how many shape, shaping varying, select it exactly where c < s, whatever is shared; where c < s, shaping varying, every grouping selects it; groups uniform in shaping and differing select it exactly where c < s + m q. (`Becoming.RuleShaping.grouped_alike_iff`, `Becoming.RuleShaping.grouped_kept_rises`, `Becoming.RuleShaping.grouped_uniform_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-5. Witness: two groups of two, a = s = q = 1 and a cost of two, so that at a step the rule after shaping does not favour the shapers; with the shapers together each leaves four and each other three and the whole selects for shaping, and with each shaper beside an other the counts turn and it selects against. (`Becoming.RuleShaping.Assorting.assortedOffspring`, `Becoming.RuleShaping.Assorting.mixedOffspring`, `Becoming.RuleShaping.Assorting.assorted_grouped`, `Becoming.RuleShaping.Assorting.mixed_grouped`, `Becoming.RuleShaping.Assorting.either_verdict`)
+5. Witness: two groups of two, a = s = q = 1 and a drag of two, so that at a step the rule after shaping does not favour the shapers; with the shapers together each leaves four and each other three and the whole selects for shaping, and with each shaper beside an other the counts turn and it selects against. (`Becoming.RuleShaping.Assorting.assortedOffspring`, `Becoming.RuleShaping.Assorting.mixedOffspring`, `Becoming.RuleShaping.Assorting.assorted_grouped`, `Becoming.RuleShaping.Assorting.mixed_grouped`, `Becoming.RuleShaping.Assorting.either_verdict`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
-- No axiom and no premise beyond each law's own: discrete steps and natural counts; a positive; groups listed as given, of equal size m for the spread among groups and of any sizes, with a positive common multiple n of the sizes, for the covariance form; each member shaping (one) or not (none); in each group the rule after shaping with the shared part q times the group's shapers, the cost counted as extra offspring to the others; the whole read as the whole's spread with the step law's exact transmission.
+- No axiom and no premise beyond each law's own: discrete steps and natural counts; a positive; groups listed as given, of equal size m for the spread among groups and of any sizes, with a positive common multiple n of the sizes, for the covariance form; each member shaping (one) or not (none); in each group the rule after shaping with the shared part q times the group's shapers, the drag counted as extra offspring to the others; the whole read as the whole's spread with the step law's exact transmission.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -33,7 +33,7 @@
 - The verdict through the spread among groups for groups of unequal size, which holds only where what is shared is divided among the members; graded capacities to shape, and returns with synergy.
 - That a shared part given to those near the shapers leaves the step's direction: through assortment it becomes a return to them. Witness: `Becoming.RuleShaping.Assorting.either_verdict`.
 - That shaping is better where it is selected: no evaluation enters, and a result that ranks courses states the order its theorem takes.
-- **Counterexample:** A cost above what comes back alone need not leave shaping unselected: with a = s = q = 1 and a cost of two, the shapers together are selected for and apart against (Assorting.either_verdict). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean)
+- **Counterexample:** A drag above what comes back alone need not leave shaping unselected: with a = s = q = 1 and a drag of two, the shapers together are selected for and apart against (Assorting.either_verdict). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 

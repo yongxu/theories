@@ -22,7 +22,7 @@
       ]
     },
     {
-      "en": "Where a family without repetition containing the risen one gains nothing across the step, that formation takes from the containing family more than from the risen one; with equality of conditions decided, from a named condition of the containing family outside the risen one; under nothing from nothing, wherever the step is enclosed around the family. The rise is paid from beyond in full: the stock after the step is at most the stock before plus what is taken from the containing family beyond the risen one.",
+      "en": "Where a family without repetition containing the risen one gains nothing across the step, that formation takes from the containing family more than from the risen one; with equality of conditions decided, from a named condition of the containing family outside the risen one; under nothing from nothing, wherever the step is enclosed around the family. The rise is drawn from beyond in full: the stock after the step is at most the stock before plus what is taken from the containing family beyond the risen one.",
       "zh": "包含已升之族且无重复的族在该步不增益时，该形成从包含之族所取多于从已升之族所取；条件相等可判定时，取自包含之族中已升之族以外的一个具名条件；在无中不生有之下，凡该步围绕该族而封闭之处皆然。上升全部取自其外：该步之后的储量至多为之前的储量加上从包含之族中已升之族以外所取。",
       "declarations": [
         "Becoming.exists_outside_of_total_lt",
@@ -65,7 +65,7 @@
       "kind": "non-implication"
     },
     {
-      "en": "The share of what reaches beyond over generations is stated in Becoming.DrawnBeyond (record what-a-rise-draws-from-beyond), under the premise that more offspring go to raisers; that premise is not derived from the flow.",
+      "en": "The share of what reaches beyond over generations is stated in Becoming.DrawnBeyond (record what-a-rise-draws-from-beyond), under the premise that more offspring go to raisers; that premise does not follow from the flow.",
       "zh": "世代中伸向之外者的份额陈述于 Becoming.DrawnBeyond（记录 what-a-rise-draws-from-beyond），前提是后代更多者归于升高者；该前提不由流导出。",
       "kind": "scope"
     }

@@ -9,7 +9,7 @@
   "family": "F05",
   "reviewed_at_utc": "2026-12-06T21:44:22+00:00",
   "statement": {
-    "en": "Proves that role-symmetric harm predicates cannot erase underlying channel fiber splits, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2)."
+    "en": "Proves that underlying channel fiber splits survive every role-symmetric harm predicate, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2)."
   },
   "laws": [
     {
@@ -308,6 +308,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py",
       "role": "provenance",
       "sha256": "8601fcd7d08b2fe2059b83a1c113cd0a898c74eced5022a4df3c8fc67bdce4b5"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

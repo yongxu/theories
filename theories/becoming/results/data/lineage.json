@@ -1468,7 +1468,7 @@
     "zh": "脊柱上的经由规则的捕获，继而闭合的捕获"
    },
    "what": {
-    "en": "On 19 October 2026 the loop landed on the spine as capture through the rule: \"Where a selection's rule is read monotonically from the share it selects, the loop locks\", and \"Without the start condition, it fails.\" On 20 October closed capture, built on it, was proved with empty axiom reports: in a selection whose rule, and how the rule is read, are read from the share it selects, \"a loss the loop does not read leaves it locked however large it grows, and a change of the reading is absorbed\", while T7 states \"That actual metrics are so formed is conjectured.\"",
+    "en": "On 19 October 2026 the loop landed on the spine as capture through the rule: \"Where a selection's rule is read monotonically from the share it selects, the loop locks\", and \"Without the start condition, it fails.\" On 20 October closed capture, built on it, was proved with empty axiom reports: in a selection whose rule, and how the rule is read, are read from the share it selects, \"a loss unread by the loop leaves it locked however large the loss grows, and a change of the reading is absorbed\", while T7 states \"That actual metrics are so formed is conjectured.\"",
     "zh": "2026 年 10 月 19 日，此环以经由规则的捕获落在脊柱上：「Where a selection's rule is read monotonically from the share it selects, the loop locks」（在一个选择的规则从它所选出之份额单调地读出之处，环锁定），且「Without the start condition, it fails.」（没有起点条件，它就不成立。）10 月 20 日，建于其上的闭合的捕获得到证明，公理报告为空：在一个其规则以及规则如何被读都从它所选出之份额读出的选择中，「a loss the loop does not read leaves it locked however large it grows, and a change of the reading is absorbed」（环所不读的损失无论增长多大，都让它保持锁定，而读取的一次改变会被吸收）；论题 T7 则写明「That actual metrics are so formed is conjectured.」（实际的度量是这样形成的，这是猜想。）"
    },
    "evidence": [
@@ -1487,7 +1487,7 @@
     {
      "path": "theories/becoming/results/records/closed-capture.md",
      "locator": "summary, line 8",
-     "quote": "In a selection whose rule, and how the rule is read, are read from the share it selects, a loss the loop does not read leaves it locked however large it grows, and a change of the reading is absorbed",
+     "quote": "In a selection whose rule, and how the rule is read, are read from the share it selects, a loss unread by the loop leaves it locked however large the loss grows, and a change of the reading is absorbed",
      "private": false
     },
     {

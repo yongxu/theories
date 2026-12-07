@@ -118,13 +118,13 @@
   ],
   "does_not_show": [
     {
-      "en": "That more offspring go to raisers: a premise, not derived from the flow; the offspring relation is any listing of generations, not descent in the flow.",
+      "en": "That more offspring go to raisers: a premise, not a consequence of the flow; the offspring relation is any listing of generations, not descent in the flow.",
       "zh": "后代更多者归于升高者：这是前提，不由流导出；后代关系是任意列出的世代，不是流中的世系。",
       "kind": "scope"
     },
     {
-      "en": "That the selecting formation causes the break beyond the accounting; the break is read at the step's start, as in Becoming.Dependence. Which dependence breaks when several take at once is stated by the joint draw (Becoming.JointDraw), from the amounts each takes and gives, which the flow supplies.",
-      "zh": "除记账之外选择者导致了打断；打断按该步开始时读出，如 Becoming.Dependence。多个构成同时汲取时哪个依存被打断，由共同的汲取说明（Becoming.JointDraw），依据每个构成所取所给之量，这些由流给出。",
+      "en": "That the selecting formation causes the break beyond the tally; the break is read at the step's start, as in Becoming.Dependence. Which dependence breaks when several take at once is stated by the joint draw (Becoming.JointDraw), from the amounts each takes and gives, which the flow supplies.",
+      "zh": "除计数之外选择者导致了打断；打断按该步开始时读出，如 Becoming.Dependence。多个构成同时汲取时哪个依存被打断，由共同的汲取说明（Becoming.JointDraw），依据每个构成所取所给之量，这些由流给出。",
       "kind": "scope"
     },
     {

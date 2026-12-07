@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Under a law that merges nothing, possibilities no two alike, read by a part and a rest that tell them apart, number at most the part's count times the rest's at every step: a part's narrowing spreads the rest, and a part reset at every step needs a whole no list holds.",
+    "en": "Under a law keeping distinct possibilities distinct, distinct possibilities read by a part and a rest that tell them apart number at most the part's count times the rest's at every step: a part's narrowing spreads the rest, and a part reset at every step needs a whole no list holds.",
     "zh": "在不合并的律下，两两不同的可能性，由能把它们区分开的部分与其余部分读取，在每一步至多是部分之数乘以其余之数：部分的收窄由其余部分承接，每一步都被重置的部分需要没有列表容纳的整体。"
   },
   "laws": [
@@ -56,7 +56,7 @@
   ],
   "does_not_show": [
     {
-      "en": "Landauer's bound in energy: no energy, temperature, probability or bath is read, so kT ln 2 is not derived; the step from a count to heat (S = k ln W, heat at least T times the entropy a bath at temperature T receives) stays a physical premise.",
+      "en": "Landauer's bound in energy: no energy, temperature, probability or bath is read, so kT ln 2 does not follow; the step from a count to heat (S = k ln W, heat at least T times the entropy a bath at temperature T receives) stays a physical premise.",
       "zh": "Landauer 以能量计的下限：这里不读能量、温度、概率或热库，所以不推出 kT ln 2；由计数到热的一步（S = k ln W，温度为 T 的热库所得之热至少是 T 乘以它所得的熵）仍是物理前提。",
       "kind": "scope"
     },

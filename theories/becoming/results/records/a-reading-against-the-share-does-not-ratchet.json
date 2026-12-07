@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-10-22T06:48:43+00:00",
   "statement": {
-    "en": "Where the rule is read against the share and selection under a favouring rule does not lower the share, along a course whose rules favour the rule read at a later reading step is not above the rule read at an earlier one: the rise the lock rests on does not form.",
+    "en": "Where the rule is read against the share and selection under a favouring rule leaves the share at or above where it stood, along a course whose rules favour the rule read at a later reading step is at or below the rule read at an earlier one: the rise the lock rests on does not form.",
     "zh": "规则逆份额而读、偏向之规则下选择不降份额时，沿规则皆偏向之历程，后一读取步所读之规则不高于先者：锁之所恃之升不成。"
   },
   "laws": [

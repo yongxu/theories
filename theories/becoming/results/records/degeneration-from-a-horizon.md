@@ -5,7 +5,7 @@
 
 `degeneration-from-a-horizon` · **recorded-checked** · theorem · F01 · [record](degeneration-from-a-horizon.json) · [register](../../../../RESULTS.md)
 
-> At any class within activity, a line from an active occurrence of which nothing reached at a step not before its start is active ends on every branch (尽), constructively, and the three ending regimes degenerate; that the premise, or 尽 on the grammar, gives an end (有终) is exactly excluded middle.
+> At any class within activity, a line from an active occurrence of which nothing reached at a step at or after its start is active ends on every branch (尽), constructively, and the three ending regimes degenerate; that the premise, or 尽 on the grammar, gives an end (有终) is exactly excluded middle.
 
 <a id="laws--规律"></a>
 ## Laws

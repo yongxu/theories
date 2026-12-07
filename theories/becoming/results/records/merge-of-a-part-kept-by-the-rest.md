@@ -5,7 +5,7 @@
 
 `merge-of-a-part-kept-by-the-rest` · **recorded-checked** · theorem · F01 · [record](merge-of-a-part-kept-by-the-rest.json) · [register](../../../../RESULTS.md)
 
-> Under a law that merges nothing, possibilities no two alike, read by a part and a rest that tell them apart, number at most the part's count times the rest's at every step: a part's narrowing spreads the rest, and a part reset at every step needs a whole no list holds.
+> Under a law keeping distinct possibilities distinct, distinct possibilities read by a part and a rest that tell them apart number at most the part's count times the rest's at every step: a part's narrowing spreads the rest, and a part reset at every step needs a whole no list holds.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -27,7 +27,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Landauer's bound in energy: no energy, temperature, probability or bath is read, so kT ln 2 is not derived; the step from a count to heat (S = k ln W, heat at least T times the entropy a bath at temperature T receives) stays a physical premise.
+- Landauer's bound in energy: no energy, temperature, probability or bath is read, so kT ln 2 does not follow; the step from a count to heat (S = k ln W, heat at least T times the entropy a bath at temperature T receives) stays a physical premise.
 - That actual microscopic laws merge nothing: that is Liouville's theorem or unitarity, read by correspondence.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.

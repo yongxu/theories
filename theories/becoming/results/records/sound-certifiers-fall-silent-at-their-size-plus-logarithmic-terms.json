@@ -72,7 +72,7 @@
       "kind": "non-implication"
     },
     {
-      "en": "The optimal growth of the extra allowance above the index length remains open here. The module gives a logarithmic upper bound for its pairing and rules out every fixed constant for arbitrary injective pairings.",
+      "en": "The optimal growth of the extra allowance above the index length is not determined here. The module gives a logarithmic upper bound for its pairing and rules out every fixed constant for arbitrary injective pairings.",
       "kind": "scope"
     },
     {

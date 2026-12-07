@@ -172,7 +172,7 @@
       "kind": "scope"
     },
     {
-      "en": "That a becoming given with no step at all can be represented by discrete steps is not shown.",
+      "en": "That a becoming given with no step at all can be represented step by step is not shown.",
       "zh": "不表明全无步的生成能由离散的步表示。",
       "kind": "non-implication"
     },

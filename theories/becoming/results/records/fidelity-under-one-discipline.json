@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Under the coder of the authors' model family, full English statements in the 中华本's name-table discipline introduce no more referents the Lean lacks than the 經 (經 − CE +0.023, CI [-0.010, +0.055]); a coder of another family on 60 pairs leaves a residual for the 經 (-0.27); LLM-coded, provisional.",
+    "en": "Under the coder of the authors' model family, full English statements in the 中华本's name-table discipline introduce at most as many referents the Lean lacks as the 經 (經 − CE +0.023, CI [-0.010, +0.055]); a coder of another family on 60 pairs leaves a residual for the 經 (-0.27); LLM-coded, provisional.",
     "zh": "在 FC1 之 270 條、672 对上，以中华本之纪律（每名之所取、所不带、同样之锚）写成之完整英文陈述，依与作者同族之编码者，所引入之 Lean 所无之所指不多于经（差 +0.023）；另一族之编码者于 60 对上仍见经略少（−0.27），而二者于此不一致；大模型编码，暂定。"
   },
   "hypotheses": [

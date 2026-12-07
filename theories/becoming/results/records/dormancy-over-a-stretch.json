@@ -15,7 +15,7 @@
   },
   "laws": [
     {
-      "en": "Carried, decaying and unsupported across the n steps from S, a reserve has fallen by n or been spent; with a reserve at most n, the formation is inactive at S + n with its reserve spent. The from-S laws are their cases.",
+      "en": "Carried, decaying and unsupported across the n steps from S, a reserve has fallen by n or been exhausted; with a reserve at most n, the formation is inactive at S + n with its reserve exhausted. The from-S laws are their cases.",
       "zh": "自 S 起 n 步皆承载、衰减且无支持，储备降 n 或耗尽；储备至多 n 时，形成在 S + n 不活跃且储备耗尽；自 S 起之律为其情形。",
       "declarations": [
         "Becoming.Web.decays_by_on",
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "en": "Where from U on a formation inactive with its reserve spent neither arises nor regains reserve, one inactive and spent at U is inactive at every later step; so support returning after the reserve is spent finds no dependent.",
+      "en": "Where from U on a formation inactive with its reserve exhausted neither arises nor regains reserve, one inactive and exhausted at U is inactive at every later step; so support returning after the reserve is exhausted finds no dependent.",
       "zh": "自 U 起不活跃且储备耗尽之形成既不生起亦不复其储备，则 U 时如此者此后每步不活跃；所以储备耗尽之后之复足无依存者。",
       "declarations": [
         "Becoming.Web.ended_for_good",

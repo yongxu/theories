@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-10-22T06:48:43+00:00",
   "statement": {
-    "en": "Under BasicPriority two alternatives realizing the same claims are compared alike, neither better than the other, so a loss laid on someone by another's part and the same loss self-borne are not ordered; adjoined as a basic claim, the agent orders them.",
+    "en": "Under BasicPriority two alternatives realizing the same claims are compared alike: neither is better than the other, so a loss laid on someone by another's part and the same loss self-borne are left unordered; adjoined as a basic claim, the agent orders them.",
     "zh": "在 BasicPriority 下，实现同一主张之两选项比较相同，无一优于另一，所以他者之部分所加之损与自承之同一损不被排序；把动因加为基本主张，则排序之。"
   },
   "laws": [

@@ -22,7 +22,7 @@
 - Dated current statements are not frozen contemporaneous evidence or prospective predictions; undisclosed negotiations and ledgers cannot be supplied.
 - Operational adaptation, replacement of a dependency and changed control over later adaptation need separate evidence.
 - Only downstream rule influence is traced; the return loop is missing.
-- **Counterexample:** Retains Apache’s other continuation, restricted capital, reconstruction costs and beta scope; Narwhal limits universal third-party exit claims without establishing lost access control. Apollo’s ending does not prove every rescue impossible; Narwhal’s success does not establish replacement of all users’ losses. [source](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md)
+- **Counterexample:** Retains Apache’s other continuation, restricted capital, reconstruction burden and beta scope; Narwhal limits universal third-party exit claims without establishing lost access control. Apollo’s ending does not prove every rescue impossible; Narwhal’s success does not establish replacement of all users’ losses. [source](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md)
 
 <a id="progress--已接通"></a>
 ## Progress

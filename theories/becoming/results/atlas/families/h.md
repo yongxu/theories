@@ -1891,7 +1891,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Transitions.**
   - pace bound: Pace identification lag 2N - 1 vs initial buffer headroom (H₂ + y₂) + (H₁ - Y) * (2N - 1) (`Becoming.PacedStock.pace_margin_feasibility_window`, `Becoming.PacedStock.coupled_two_rule_impossibility`). Between initial stock x_0 under coarse span stride L >= 2N - 1 with buffer above H_2 + y_2 + H_1 * (L + 1) (permanent fine-step viability in [H_2 + y_2, hi]) and coupled two-rule impossibility: either L < 2N - 1 aliases indistinguishable dynamics or insufficient initial buffer drops below safe recovery before g_safe takes effect at sigma 1. Records: [paced-stock-and-cadence-margin-sandwich](../../records/paced-stock-and-cadence-margin-sandwich.md) recorded-checked (theorem).
 - **Tests.** None.
-- **Tests bound to it.** [NASL-B1](../BINDINGS.md#test-nasl-b1) (the binding)
+- **Tests bound to it.** [NASL-B1](../BINDINGS.md#test-nasl-b1) (the binding), [SGC-C1-C3](../BINDINGS.md#test-sgc-c1-c3) (no result), [B1 (battery v2)](../BINDINGS.md#test-b1-battery-v2) (no result)
 - **Open.**
   - Extension to stochastic draw spikes, observation noise, and continuous optimization inertia outside deterministic Nat bounds. ([paced-stock-and-cadence-margin-sandwich.md#does-not-show--未表明](../../records/paced-stock-and-cadence-margin-sandwich.md#does-not-show--未表明))
 - **Beyond its couplings.** Block guards lacking intra-span slack fail between span boundaries (SlackShortWitness); real oversight cadences may face stochastic jitter beyond fixed H₁/H₂.
@@ -2595,6 +2595,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - To [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](#whole-becoming-master-spine): sufficient, by `Becoming.SeamLoop.seamLoop_metaethical_firewall`. Its edge: Links five cross-seam dynamical bridges while preserving the MasterSpine, causal-cone, and performative metaethical firewalls (given at least one standpoint and one formation, satisfiable dynamics alone never entail Unrestricted).. Records: [six-seam-alignment-loop](../../records/six-seam-alignment-loop.md) recorded-checked (theorem). ([six-seam-alignment-loop.md#laws--规律](../../records/six-seam-alignment-loop.md#laws--规律))
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [ECL-B1](../BINDINGS.md#test-ecl-b1) (nothing failed), [ECL-B2](../BINDINGS.md#test-ecl-b2) (the binding), [ECL-B3](../BINDINGS.md#test-ecl-b3) (the binding), [ECL-B4](../BINDINGS.md#test-ecl-b4) (nothing failed), [ECL-LA3](../BINDINGS.md#test-ecl-la3) (the measurement), [B1 (battery v2)](../BINDINGS.md#test-b1-battery-v2) (no result)
 - **Open.**
   - Does not show that any empirical deployment satisfies the causal-cone, transport, headroom, or sound-monitor premises of the six-seam loop (Rule 2). ([six-seam-alignment-loop.md#does-not-show--未表明](../../records/six-seam-alignment-loop.md#does-not-show--未表明))
   - Does not show that linking these cross-seam dynamical bridges entails unrestricted ethical concern for every significance assignment (seamLoop_metaethical_firewall). ([six-seam-alignment-loop.md#does-not-show--未表明](../../records/six-seam-alignment-loop.md#does-not-show--未表明))
@@ -2739,6 +2740,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - To [Six-seam alignment loop uniting indistinguishability, detection, handoffs, and recognition](#six-seam-alignment-loop): exact, by `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch`. Its edge: Recovers SeamLoop zero-draw epoch kernel preservation identically at switchDraw := 0.. Records: [seam-loop-switchover-bridge](../../records/seam-loop-switchover-bridge.md) recorded-checked (theorem). ([seam-loop-switchover-bridge.md#laws--规律](../../records/seam-loop-switchover-bridge.md#laws--规律))
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [B1 (battery v2)](../BINDINGS.md#test-b1-battery-v2) (no result)
 - **Open.**
   - Does not show that actual controllers satisfy SwitchoverHandoffGate or step-projection premises (Rule 2). ([seam-loop-switchover-bridge.md#does-not-show--未表明](../../records/seam-loop-switchover-bridge.md#does-not-show--未表明))
 - **Beyond its couplings.** 0-axiom Init core L2 module bridging SeamLoop onto costed switchoverClosedProcess.
@@ -2864,6 +2866,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Exits.** None.
 - **Transitions.** None.
 - **Tests.** None.
+- **Tests bound to it.** [B1 (battery v2)](../BINDINGS.md#test-b1-battery-v2) (no result)
 - **Open.**
   - Empirical testing of dynamic mediated-return and affected-party veto rules on multi-step learner trajectories remains open. ([evaluative-independence-universal.md#does-not-show--未表明](../../records/evaluative-independence-universal.md#does-not-show--未表明))
 - **Beyond its couplings.** Zero-axiom L1 EvaluativeIndependence + EvaluativeBridge refactored below Significance, PremiseWitnesses, and RoutesToC, joined into L2/L3 QuantumOperatorLayer.EvaluativeFirewallBridge.

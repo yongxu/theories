@@ -5,7 +5,7 @@
 
 `what-would-give-c` · **recorded-checked** · theorem · F07 · [record](what-would-give-c.json) · [register](../../../../RESULTS.md)
 
-> Beside what reads no order and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.
+> Beside what is independent of orders and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -48,7 +48,7 @@
 - That more options are better: among several choosers a wider menu can lower what each gets at the pure Nash equilibrium of one play. Whether a wider course of what can form can do the same is open; if one can, the witness stands against C there too, with the shape T8's refuter had until 9 November 2026. Witness: `Becoming.Weighting.Restraint.each_falls`.
 - What is no one's own: not every such profile ranks a widening adding only that. With standpoints read as present ones a future beyond every present line is such an item, and so read the route does not do the step of invariance's work; which formations hold standpoints is open.
 - C on a frame of what can form, past the listing's frame: the routes end in an order on a listing, which gives C between level paths only with admission decided and both paths' admissions listed (not the converse), and no route here gives C on all of a web's level paths.
-- A chooser who learns across a deferred irreversible step: values are fixed and there is no time in what it reaches, so quasi-option value is not captured; nor refusal at a price.
+- A chooser who learns across a deferred irreversible step: values are fixed and there is no time in what it reaches, so quasi-option value is not captured; nor refusal carrying a drag.
 - That a premise weaker at other data is any easier to argue for: not a question the Lean can answer.
 - **Counterexample:** Against reading C as more options are better, and as what C does on the listing's frame: on two listed acts the wider menu widens the narrower, every order meeting C on that frame ranks it above, and at the only mutual best response of each what each gets falls from 2 to 1 (Weighting.Restraint.widens, Weighting.Restraint.comparison_ranks_wide, Weighting.Restraint.narrow_best, Weighting.Restraint.wide_best_iff, Weighting.Restraint.each_falls). On that frame it is a theorem; its bearing on courses of what can form stands until the full account is shown to remove it. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean)
 - **Counterexample:** Against the chooser route where admission is imposed: one item a net weighting counts below zero puts the widening below what it widens, while every order meeting C on the listing's frame ranks it above (Weighting.Refusing.imposed_below, Weighting.Refusing.comparison_ranks_wide). Nothing in a course's admitting a formation makes the formation chosen. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean)
@@ -67,7 +67,7 @@ Canonical source: [RoutesToC.lean](../../../../experiments/integrated-correction
 <a id="next--下一步"></a>
 ## Next
 
-Several choosers compared by C on courses, joining Optimum.MutualBest, which has them on a flow, to the menu witness, to say whether it bears on C and on the drains; a chooser who learns, joined to holding for a reading; refusal at a price; people who have read it saying whether any of these premises is easier to hold than C.
+Several choosers compared by C on courses, joining Optimum.MutualBest, which has them on a flow, to the menu witness, to say whether it bears on C and on the drains; a chooser who learns, joined to holding for a reading; refusal carrying a drag; people who have read it saying whether any of these premises is easier to hold than C.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

@@ -5,7 +5,7 @@
 
 `reach-through-a-shared-condition` · **recorded-checked** · theorem · F01 · [record](reach-through-a-shared-condition.json) · [register](../../../../RESULTS.md)
 
-> In witnesses of two family lines, one line's future reaches the other's along 缘 through a condition its members affect and that feeds the other, under the one and not under the class "a member or not"; through a common source none of them affects, under no relation.
+> In witnesses of two family lines, one line's future reaches the other's along 缘 through a condition its members affect and that feeds the other, under the one but only there, not under the class "a member or not"; through a common source none of them affects, under no relation.
 
 <a id="laws--规律"></a>
 ## Laws

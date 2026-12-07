@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Where a law commutes with a map moving every configuration, its runs from x and from the image of x are never at one configuration at the same step: to merge what a symmetry tells apart, a law must break it. The diagonal's never resting is the case of a map with itself.",
+    "en": "Where a law commutes with a map moving every configuration, its runs from x and from the image of x are at distinct configurations at every step: to merge what a symmetry tells apart, a law must break it. The diagonal's never resting is the case of a map with itself.",
     "zh": "律与一个移动每个配置的映射交换时，它从 x 与从 x 之像出发的运行在同一步从不在同一配置：要合并对称所分开者，律必须破此对称。对角线的从不停息是映射与自身交换的情形。"
   },
   "laws": [

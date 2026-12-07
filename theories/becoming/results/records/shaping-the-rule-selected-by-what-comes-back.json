@@ -10,13 +10,13 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Where the carriers of a selection shape its rule, at a step the rule favours them exactly where what comes back to them alone covers its cost, whatever all receive; across a stretch the counts of steps before and with it decide; monotone in their share and covering the cost, the loop locks.",
-    "zh": "选择之携带者塑其规则时，一步之内规则偏向之恰当独返于塑造者之所得覆盖其成本，与众人同得者无关；跨一段，有所返之前与之同时之步数定之；所返随份额单调且覆盖成本，则回路锁定。"
+    "en": "Where the carriers of a selection shape its rule, at a step the rule favours them exactly where what comes back to them alone covers its drag, whatever all receive; across a stretch the counts of steps before and with it decide; monotone in their share and covering the drag, the loop locks.",
+    "zh": "选择之携带者塑其规则时，一步之内规则偏向之恰当独返于塑造者之所得覆盖其拖累，与众人同得者无关；跨一段，有所返之前与之同时之步数定之；所返随份额单调且覆盖拖累，则回路锁定。"
   },
   "laws": [
     {
-      "en": "Shapers leave a + s + p offspring and others a + c + p, with s what comes back to the shapers alone, p what comes to every member alike, c the cost and a positive: at a step the rule favours the shapers (weakly) exactly where c ≤ s and disfavours them (weakly) exactly where s ≤ c, whatever p comes to every member alike.",
-      "zh": "塑造者各留 a + s + p 后代、他者各留 a + c + p（s 为独返于塑造者者，p 为众人同得者，c 为成本，a 为正）：一步之内，规则（弱）偏向塑造者恰当 c ≤ s，（弱）偏向他者恰当 s ≤ c，与众人同得之 p 无关。",
+      "en": "Shapers leave a + s + p offspring and others a + c + p, with s what comes back to the shapers alone, p what comes to every member alike, c the drag and a positive: at a step the rule favours the shapers (weakly) exactly where c ≤ s and disfavours them (weakly) exactly where s ≤ c, whatever p comes to every member alike.",
+      "zh": "塑造者各留 a + s + p 后代、他者各留 a + c + p（s 为独返于塑造者者，p 为众人同得者，c 为拖累，a 为正）：一步之内，规则（弱）偏向塑造者恰当 c ≤ s，（弱）偏向他者恰当 s ≤ c，与众人同得之 p 无关。",
       "declarations": [
         "Becoming.RuleShaping.shaped",
         "Becoming.RuleShaping.eq_of_counts",
@@ -26,8 +26,8 @@
       ]
     },
     {
-      "en": "The shared part pulls the rule toward even: a larger one gives a rule not higher in the share order where c ≤ s, strictly lower where c < s and it is strictly larger, and not lower where s ≤ c; a smaller cost gives a rule not lower, and a strictly smaller one a strictly higher rule; the rule with a shared part p is the rule over the base a + p with nothing shared.",
-      "zh": "同得部分使规则趋平：c ≤ s 时，同得愈大，规则于份额之序中不升，c < s 且严格更大时严格更低；s ≤ c 时不降；成本更低，规则不降，严格更低则严格更高；带同得部分 p 之规则，即以 a + p 为基而无同得之规则。",
+      "en": "The shared part pulls the rule toward even: a larger one gives a rule not higher in the share order where c ≤ s, strictly lower where c < s and it is strictly larger, and not lower where s ≤ c; a smaller drag gives a rule not lower, and a strictly smaller one a strictly higher rule; the rule with a shared part p is the rule over the base a + p with nothing shared.",
+      "zh": "同得部分使规则趋平：c ≤ s 时，同得愈大，规则于份额之序中不升，c < s 且严格更大时严格更低；s ≤ c 时不降；拖累更低，规则不降，严格更低则严格更高；带同得部分 p 之规则，即以 a + p 为基而无同得之规则。",
       "declarations": [
         "Becoming.RuleShaping.shared_lowers",
         "Becoming.RuleShaping.shared_lowers_strictly",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "en": "With nothing coming back and a positive cost, the shapers' share falls strictly at every step of the run, the shapers present at the start; with no cost to the shapers alone the rule favours them whatever comes back, and with nothing coming back as well selection leaves the share where it is.",
-      "zh": "无所独返而成本为正，塑造者之份额沿此进程每步皆严格下降（初时有塑造者）；塑造者无独担之成本时，规则偏向之，无论所返几何；若亦无所独返，选择使份额不变。",
+      "en": "With nothing coming back and a positive drag, the shapers' share falls strictly at every step of the run, the shapers present at the start; with no drag on the shapers alone the rule favours them whatever comes back, and with nothing coming back as well selection leaves the share where it is.",
+      "zh": "无所独返而拖累为正，塑造者之份额沿此进程每步皆严格下降（初时有塑造者）；塑造者无独担之拖累时，规则偏向之，无论所返几何；若亦无所独返，选择使份额不变。",
       "declarations": [
         "Becoming.RuleShaping.falls_strictly",
         "Becoming.RuleShaping.present_along",
@@ -63,8 +63,8 @@
       ]
     },
     {
-      "en": "Across m steps before anything comes back and n steps with it, the shapers present, their share does not fall exactly where (a + c + p)^m (a + c + p)^n ≤ (a + p)^m (a + s + p)^n, and rises strictly exactly where the inequality is strict; only how many steps of each kind matters. One more step before anything comes back never helps the shapers; one more step with it never hurts them where it covers the cost.",
-      "zh": "先 m 步无所返、后 n 步有之，有塑造者时，其份额不降恰当 (a + c + p)^m (a + c + p)^n ≤ (a + p)^m (a + s + p)^n，严格升恰当不等式严格；唯各类步之数要紧。无所返之步多一步，于塑造者无益；所返覆盖成本时，有所返之步多一步，于塑造者无损。",
+      "en": "Across m steps before anything comes back and n steps with it, the shapers present, their share does not fall exactly where (a + c + p)^m (a + c + p)^n ≤ (a + p)^m (a + s + p)^n, and rises strictly exactly where the inequality is strict; only how many steps of each kind matters. One more step before anything comes back never helps the shapers; one more step with it never hurts them where it covers the drag.",
+      "zh": "先 m 步无所返、后 n 步有之，有塑造者时，其份额不降恰当 (a + c + p)^m (a + c + p)^n ≤ (a + p)^m (a + s + p)^n，严格升恰当不等式严格；唯各类步之数要紧。无所返之步多一步，于塑造者无益；所返覆盖拖累时，有所返之步多一步，于塑造者无损。",
       "declarations": [
         "Becoming.RuleShaping.stretch_eq",
         "Becoming.RuleShaping.stretch_iff",
@@ -74,8 +74,8 @@
       ]
     },
     {
-      "en": "On the reading of what comes back from the shapers' share at each reading step, the rule read is a monotone function of the share exactly where what comes back is monotone in it; monotone and covering the cost at every share, from a start whose rule covers it, the share falls at no step and the course is locked from the step after its first reading step.",
-      "zh": "所返于每读之步读自塑造者之份额时，所读之规则随份额单调，恰当所返随份额单调；所返单调且于每一份额皆覆盖成本，起点之规则亦覆盖之，则份额无一步下降，自首次读之步之后一步起进程锁定。",
+      "en": "On the reading of what comes back from the shapers' share at each reading step, the rule read is a monotone function of the share exactly where what comes back is monotone in it; monotone and covering the drag at every share, from a start whose rule covers it, the share falls at no step and the course is locked from the step after its first reading step.",
+      "zh": "所返于每读之步读自塑造者之份额时，所读之规则随份额单调，恰当所返随份额单调；所返单调且于每一份额皆覆盖拖累，起点之规则亦覆盖之，则份额无一步下降，自首次读之步之后一步起进程锁定。",
       "declarations": [
         "Becoming.RuleShaping.byBack",
         "Becoming.RuleShaping.byBack_reads_iff",
@@ -100,8 +100,8 @@
       ]
     },
     {
-      "en": "Witnesses: with s + p = 5 to each shaper and a cost of one, the rule favours the shapers where two of the five come back to them alone and disfavours them where none does, and from one shaper to each other their share rises in the first case and falls in the second. With a = 1, c = 1, s = 2, two steps before and three with what comes back lower the shapers' share with nothing shared and raise it with one to every member. With a = 2, c = 1, s = 2: one step before and two with it raise the share; two and two, or one and one, lower it; after five steps before, seven with it lower the share and eight raise it.",
-      "zh": "见证：每塑造者 s + p = 5、成本为一，五中二独返于塑造者时规则偏向之，无一独返时偏向他者；自一对一起，前者份额升，后者降。a = 1、c = 1、s = 2 时，先二步无所返、后三步有之：无同得则塑造者份额降，每人同得一则升。a = 2、c = 1、s = 2 时：先一后二则升；二与二、或一与一则降；先五步后，有所返七步则降，八步则升。",
+      "en": "Witnesses: with s + p = 5 to each shaper and a drag of one, the rule favours the shapers where two of the five come back to them alone and disfavours them where none does, and from one shaper to each other their share rises in the first case and falls in the second. With a = 1, c = 1, s = 2, two steps before and three with what comes back lower the shapers' share with nothing shared and raise it with one to every member. With a = 2, c = 1, s = 2: one step before and two with it raise the share; two and two, or one and one, lower it; after five steps before, seven with it lower the share and eight raise it.",
+      "zh": "见证：每塑造者 s + p = 5、拖累为一，五中二独返于塑造者时规则偏向之，无一独返时偏向他者；自一对一起，前者份额升，后者降。a = 1、c = 1、s = 2 时，先二步无所返、后三步有之：无同得则塑造者份额降，每人同得一则升。a = 2、c = 1、s = 2 时：先一后二则升；二与二、或一与一则降；先五步后，有所返七步则降，八步则升。",
       "declarations": [
         "Becoming.RuleShaping.Split.even",
         "Becoming.RuleShaping.Split.favours",
@@ -126,7 +126,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That actual practices, institutions or trained systems carry a capacity to shape their rule from parent to offspring, or that what comes back to them is read from their share: these are premises, and their calibration to the present world is not established.",
+      "en": "That actual practices, institutions or trained systems carry a capacity to shape their rule from parent to offspring, or that what comes back to them is read from their share: these are premises, and their calibration to the present world is not shown.",
       "zh": "实有之实践、制度或受训之系统由亲及子携带塑其规则之能，或其所返读自其份额：此皆前提，其与当今世界之校准未立。",
       "kind": "correspondence"
     },
@@ -151,8 +151,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "That the timing law's verdict is fixed by c, s, m and n alone: it depends on the base a, and so on whether the cost is read as what the others leave more or what the shapers leave less (with 3 left before shaping, c = 1, s = 2, three steps before and four with what comes back fall, the case a = 2 here).",
-      "zh": "时序律之结论唯由 c、s、m、n 所定：其依于基数 a，故依于成本读作他者多留或塑造者少留（塑规前各留 3、c = 1、s = 2，先三后四则降，即此处 a = 2 之情形）。",
+      "en": "That the timing law's verdict is fixed by c, s, m and n alone: it depends on the base a, and so on whether the drag is read as what the others leave more or what the shapers leave less (with 3 left before shaping, c = 1, s = 2, three steps before and four with what comes back fall, the case a = 2 here).",
+      "zh": "时序律之结论唯由 c、s、m、n 所定：其依于基数 a，故依于拖累读作他者多留或塑造者少留（塑规前各留 3、c = 1、s = 2，先三后四则降，即此处 a = 2 之情形）。",
       "kind": "non-implication"
     }
   ],
@@ -160,15 +160,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean",
       "detail": {
-        "en": "A large gain to each shaper does not select the capacity: with s + p = 5 to each shaper at a cost of one, the rule disfavours the shapers where none of the five comes back to them alone, and from one to one their share falls (Split.shared_disfavours, Split.falls), while two of the five coming back favours them (Split.favours, Split.rises).",
-        "zh": "每塑造者所得大，不必选此能：每塑造者 s + p = 5、成本为一，五中无一独返时规则偏向他者，自一对一起其份额降（Split.shared_disfavours、Split.falls）；五中二独返时则偏向塑造者（Split.favours、Split.rises）。"
+        "en": "A large gain to each shaper does not select the capacity: with s + p = 5 to each shaper at a drag of one, the rule disfavours the shapers where none of the five comes back to them alone, and from one to one their share falls (Split.shared_disfavours, Split.falls), while two of the five coming back favours them (Split.favours, Split.rises).",
+        "zh": "每塑造者所得大，不必选此能：每塑造者 s + p = 5、拖累为一，五中无一独返时规则偏向他者，自一对一起其份额降（Split.shared_disfavours、Split.falls）；五中二独返时则偏向塑造者（Split.favours、Split.rises）。"
       }
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean",
       "detail": {
-        "en": "What comes back exceeding the cost need not select the capacity across a stretch: with a = 2, c = 1, s = 2, one step before and two with it raise the shapers' share, while two before and two with it, or one and one, lower it (Timing.soon_rises, Timing.late_falls, Timing.shorter_falls).",
-        "zh": "所返超过成本，跨一段不必选此能：a = 2、c = 1、s = 2 时，先一后二则塑造者份额升，先二后二或一与一则降（Timing.soon_rises、Timing.late_falls、Timing.shorter_falls）。"
+        "en": "What comes back exceeding the drag need not select the capacity across a stretch: with a = 2, c = 1, s = 2, one step before and two with it raise the shapers' share, while two before and two with it, or one and one, lower it (Timing.soon_rises, Timing.late_falls, Timing.shorter_falls).",
+        "zh": "所返超过拖累，跨一段不必选此能：a = 2、c = 1、s = 2 时，先一后二则塑造者份额升，先二后二或一与一则降（Timing.soon_rises、Timing.late_falls、Timing.shorter_falls）。"
       }
     },
     {
@@ -234,8 +234,8 @@
     {
       "id": "several-optimizers-drain-by-their-joint-capacity",
       "detail": {
-        "en": "Capacity joined without coupling; here help that lowers the cost of shaping moves the rule toward the shapers.",
-        "zh": "能相合而无耦合；此处降低塑规成本之助使规则移向塑造者。"
+        "en": "Capacity joined without coupling; here help that lowers the drag of shaping moves the rule toward the shapers.",
+        "zh": "能相合而无耦合；此处降低塑规拖累之助使规则移向塑造者。"
       }
     },
     {
@@ -248,8 +248,8 @@
     {
       "id": "shaping-read-by-readers-drawn-from-the-selected",
       "detail": {
-        "en": "MA4: this module's rule after shaping read by readers drawn from the selected; the threshold assumed here (thresholdBack) is replaced there by a critical mass located by who reads and the cost.",
-        "zh": "MA4：本模块塑规后之规则由取自被选者之读者读之；此处所设之门槛（thresholdBack）于彼处代以由谁读与成本所定之临界量。"
+        "en": "MA4: this module's rule after shaping read by readers drawn from the selected; the threshold assumed here (thresholdBack) is replaced there by a critical mass located by who reads and the drag.",
+        "zh": "MA4：本模块塑规后之规则由取自被选者之读者读之；此处所设之门槛（thresholdBack）于彼处代以由谁读与拖累所定之临界量。"
       }
     },
     {

@@ -112,7 +112,7 @@
       "kind": "scope"
     },
     {
-      "en": "That MQ3's failed check F3 is explained: the reading that the point separates fates on the state, not the level alone, holds on the RAM stocks already read (development) and failed its frozen test on the 21 stocks no analysis had read (MQ7: a difference of 0.39 of the predicted sign, from 5 stocks, lower bound 0.00), so it is not established.",
+      "en": "That MQ3's failed check F3 is explained: the reading that the point separates fates on the state, not the level alone, holds on the RAM stocks already read (development) and failed its frozen test on the 21 stocks no analysis had read (MQ7: a difference of 0.39 of the predicted sign, from 5 stocks, lower bound 0.00), so it is not shown.",
       "zh": "MQ3 未通过的检验 F3 已被解释：此点按状态而非单按水平区分命运这一读法，在已读的 RAM 存量上成立（开发），在 21 个未经任何分析读过的存量上未通过其冻结检验（MQ7：差 0.39，符号如所预测，来自 5 个存量，下界 0.00），故未得确立。",
       "kind": "non-implication"
     }

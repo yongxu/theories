@@ -5,7 +5,7 @@
 
 `the-stock-buys-time-where-the-rebuild-draws-on-it` · **recorded-checked** · theorem · F01 · [record](the-stock-buys-time-where-the-rebuild-draws-on-it.json) · [register](../../../../RESULTS.md)
 
-> In one rule's family of readers, kept by reading a level and rebuilt when spent, the stock buys the reader time under a cut in the supply, and its end does not come back, exactly where the rebuild draws on the level it reads.
+> In one rule's family of readers, kept by reading a level and rebuilt when drawn down, the stock buys the reader time under a cut in the supply, and its end does not come back, exactly where the rebuild draws on the level it reads.
 
 <a id="laws--规律"></a>
 ## Laws

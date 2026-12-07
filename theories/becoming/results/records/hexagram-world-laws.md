@@ -5,7 +5,7 @@
 
 `hexagram-world-laws` · **recorded-checked** · theorem · F01 · [record](hexagram-world-laws.json) · [register](../../../../RESULTS.md)
 
-> With no premise, along the runs of the spine: 互 merges and draws every run within two steps into 乾, 坤 and the turns of 既濟 and 未濟, the ends of the received order; turning lines settle in one step; 錯 and 綜 form a four-group of twenty classes; adding one has one orbit, waxing and waning six.
+> Premise-free, along the runs of the spine: 互 merges and draws every run within two steps into 乾, 坤 and the turns of 既濟 and 未濟, the ends of the received order; turning lines settle in one step; 錯 and 綜 form a four-group of twenty classes; adding one has one orbit, waxing and waning six.
 
 <a id="laws--规律"></a>
 ## Laws

@@ -59,7 +59,7 @@
       ]
     },
     {
-      "en": "A merge decides a class: a formation drawing only on a condition kept at its need renews as named, and, merged with one drawing on a spent condition into a formation that draws on it, consumes along the merge and does not renew along it.",
+      "en": "A merge decides a class: a formation drawing only on a condition kept at its need renews as named, and, merged with one drawing on an exhausted condition into a formation that draws on it, consumes along the merge and does not renew along it.",
       "zh": "合并决定类：只汲取保持在其所需之上的条件的形成，作为名而更新；与一个汲取被耗尽条件的形成合并为一个汲取它的形成后，沿合并消耗，不沿合并更新。",
       "declarations": [
         "Becoming.MergeClass.web",
@@ -108,7 +108,7 @@
   ],
   "does_not_show": [
     {
-      "en": "Which continuation holds: it is supplied. Where it is read off a world's conservation (World.Conserves), it is fixed except where standings coincide after a step (World.fixed_iff), and there no record of the world decides (World.continues_as_alike); continuations read from informational or organizational relations are not derived.",
+      "en": "Which continuation holds: it is supplied. Where it is read off a world's conservation (World.Conserves), it is fixed except where standings coincide after a step (World.fixed_iff), and there no record of the world decides (World.continues_as_alike); continuations read from informational or organizational relations are likewise supplied.",
       "zh": "哪个延续关系成立：它是给定的。由世界的守恒读出时（World.Conserves），除在一步之后所立重合之处外是固定的（World.fixed_iff），而在那里世界的任何记录都不决定（World.continues_as_alike）；由信息或组织关系读出的延续关系没有导出。",
       "kind": "scope"
     },

@@ -77,6 +77,7 @@ Links measure-theoretic ontic exclusion, arbitrary-dimension complex local tomog
 | receipt | [quantum-deep-foundations-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/quantum-deep-foundations-verification.json) | — |
 | integration | [check_quantum_deep_foundations.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/check_quantum_deep_foundations.py) | — |
 | provenance | [test_quantum_deep_foundations_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/test_quantum_deep_foundations_tampers.py) | — |
+| integration | [RESULTS.md](../../../../experiments/deep-quantum-foundations-lab/RESULTS.md) | — |
 
 Aliases: `QuantumDeepFoundations.pbr_general_angle_measure_mutuallySingular`, `QuantumDeepFoundations.local_tomography_selects_complex`, `QuantumDeepFoundations.spatialCollapse_visibility_and_heating`, `QuantumDeepFoundations.microcausality_heisenberg_no_signaling`, `QuantumDeepFoundations.quantum_deep_evaluative_non_entails`
 

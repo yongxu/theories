@@ -5,7 +5,7 @@
 
 `what-bounds-offspring-numbers` · **recorded-checked** · theorem · F01 · [record](what-bounds-offspring-numbers.json) · [register](../../../../RESULTS.md)
 
-> Selection on offspring number itself is its spread over pairs, never negative; offspring numbers are bounded by what is given and taken; a lineage within a family dissipated on ends within its stock, so its transmission must lower offspring number by more than selection raises it.
+> Selection on offspring number itself is its spread over pairs, always at least zero; offspring numbers are bounded by what is given and taken; a lineage within a family dissipated on ends within its stock, so its transmission must lower offspring number by more than selection raises it.
 
 <a id="laws--规律"></a>
 ## Laws

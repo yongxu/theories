@@ -77,6 +77,7 @@ Connects circuit-depth composition, extended-resolution shortcuts, natural-proof
 | receipt | [compositional-depth-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/compositional-depth-verification.json) | — |
 | integration | [check_compositional_depth.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/check_compositional_depth.py) | — |
 | provenance | [test_compositional_depth_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/test_compositional_depth_tampers.py) | — |
+| integration | [README.md](../../../../experiments/compositional-depth-lab/README.md) | — |
 
 Aliases: `CompositionalDepth.universal_relation_compose_depth`, `CompositionalDepth.php_extRes_poly_refutation`, `CompositionalDepth.no_prf_below_log_negations`, `CompositionalDepth.compositional_depth_firewall_not_entails`
 

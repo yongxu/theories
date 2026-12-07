@@ -26,7 +26,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Robustness across a family of entries or under perturbations of either law remains open here.
+- Robustness across a family of entries or under perturbations of either law.
 - The comparison covers autonomous part dynamics along the held courses. Dynamics driven by changing inputs lie outside it.
 - The lists are supplied. Finding their sizes or establishing holding from a finite record is outside the result.
 - Identification supplies the prefix bound and its sharpness for bounded reading histories with two distinct output values available. The products of particular component-list lengths are sufficient bounds and may include repetitions or unreachable pairs.

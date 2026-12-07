@@ -31,7 +31,7 @@
 
 - Takes that rise only at some steps or by less than a unit; giving that grows with the take; how a take comes to rise (what it gains).
 - That taking all that is given ends the taker: in Alone a full taker whose take does not rise continues.
-- That the rising take is a case of the meta-attractor: the rise is supplied here, not derived from what taking gains (D46).
+- That the rising take is a case of the meta-attractor: the rise is supplied here as a premise, not a consequence of what taking gains (D46).
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 

@@ -9,7 +9,7 @@
   "family": "F03",
   "reviewed_at_utc": "2026-12-07T05:16:38+00:00",
   "statement": {
-    "en": "Unifies twelve zero-axiom modules tracing neural-to-language condensation, language-to-learning reshaping, heterogeneous co-language without co-blindness (`WM2`), nonlinear parity breaks, path-residual compression-slack minimax, performative retraining fixed points (`WM8`), transformer attention routing, incentive-grounded signaling, grokking phase diagrams, and iterated Stein parity order reduction (`WM9`). (WorldModelLanguage: 13 verified Lean files, 816 authored theorems, 411 authored definitions and types under Lean v4.30.0-rc2)."
+    "en": "Unifies twelve zero-axiom modules tracing neural-to-language condensation, language-to-learning reshaping, heterogeneous co-language free of co-blindness (`WM2`), nonlinear parity breaks, path-residual compression-slack minimax, performative retraining fixed points (`WM8`), transformer attention routing, incentive-grounded signaling, grokking phase diagrams, and iterated Stein parity order reduction (`WM9`). (WorldModelLanguage: 13 verified Lean files, 816 authored theorems, 411 authored definitions and types under Lean v4.30.0-rc2)."
   },
   "laws": [
     {
@@ -1245,6 +1245,11 @@
       "path": "experiments/parity-order-reduction-lab/RESULTS.md",
       "role": "provenance",
       "sha256": "953e6a2dcd5303dc0700c17f7ff42ce2ab18f9cfd551fb3be15d53d8625e272a"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

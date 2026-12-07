@@ -93,7 +93,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
       "detail": {
-        "en": "incompatible_probe_raises_l3_burden witnesses nonzero Luders disturbance cost on Pauli (Z, X) under positive disturbance weight."
+        "en": "incompatible_probe_raises_l3_burden witnesses nonzero Luders disturbance burden on Pauli (Z, X) under positive disturbance weight."
       }
     }
   ],
@@ -289,6 +289,16 @@
         "GenerativeViability.DynamicSubalgebraBoundary.operational_widening_qubit_witness"
       ],
       "sha256": "eafc0f3b9c6d2bc84c8a61260d63bf168d500fb8f4c4b5af6c2d7a10409a89a3"
+    },
+    {
+      "path": "experiments/generative-viability-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "fb0d709c88213a74cfddfc6fc672c90acb249976229d1d7386c196e06454bad0"
+    },
+    {
+      "path": "experiments/generative-viability-lab/README.md",
+      "role": "integration",
+      "sha256": "5d3695490004b0d893bc697b340e3ff62fbd1ade2b7a396240071605c3887147"
     }
   ],
   "proof_bindings": [

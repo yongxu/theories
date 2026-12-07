@@ -364,6 +364,11 @@
       "path": "experiments/ex8-wasm-grounding-lab/RESULTS.md",
       "role": "provenance",
       "sha256": "deb08d606915b4c9aad6c3659a91329ac63933157a892a5b5d1e83795567bdae"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

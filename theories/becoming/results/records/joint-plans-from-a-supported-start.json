@@ -32,7 +32,7 @@
       ]
     },
     {
-      "en": "In a shared renewal whose two sides each pass their activity to the other at every step, joint activity at any step is exactly joint activity at the start: an empty start stays empty, one side alone never becomes jointly active, a stored reserve ignites a start active at every step, and ignition, defined as spending a reserve, needs the reserve and uses it up (near-definitional).",
+      "en": "In a shared renewal whose two sides each pass their activity to the other at every step, joint activity at any step is exactly joint activity at the start: an empty start stays empty, one side alone never becomes jointly active, a stored reserve ignites a start active at every step, and ignition, defined as drawing down a reserve, needs the reserve and uses it up (near-definitional).",
       "zh": "两侧每步互把活动传给对方之共同更新中，任一步之共同活跃恰为起点之共同活跃：空之起点仍空，单侧永不成为共同活跃，所储之储备点燃一个每步皆活跃之起点；点燃按定义即用去储备，故需要储备并用尽之（近于定义）。",
       "declarations": [
         "SeededContinuation.Config",
@@ -164,7 +164,7 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "369a8706ec531f1a81594cfc5390dd9e842969dcd02b52f3062718ddcff73bcf"
+      "sha256": "af6f1f5b38d22d6e965b3a0a5ac54f7193b0d40bd1e4c4fcc2ac4ce53749219d"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SEEDED-CONTINUATION-INTEGRATION.md",

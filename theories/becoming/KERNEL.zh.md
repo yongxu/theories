@@ -27,7 +27,7 @@
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
 <a id="quotient-blindness"></a>
 1. **柱一（`P1`）· 观与盲（`Becoming.Kernel.Modal`、`Becoming.Soundness`、`Becoming.ClosedCapture`、`Becoming.RuleCapture`）：**
-   仅凭摘要读取者无法区分摘要所合并的两个状态（`merged_reads_alike` 统一收束至 `respecting_reads_alike`）；商转移函数性等价于步进保持商等价（`quotRel_functional_iff` 接通 `GrammarLaws.«像定后当且仅当同行»`），而由截面支撑的约化律 `Q → A → Q` 存在**当且仅当**一步转移保持 `q`-纤维一致（`realized_quotient_exists_iff` 接通 `Laws.ProjectedLaws.reduced_law_exists_iff`）。只要存在关系不可分辨却性质相异的一对见证，即同时证伪一切封闭证书的“兼顾可靠与完备”（`agree_refutes_closed_cert`）；而在存在权衡余地（`room`）时，沿可见信号递增的最优解会把所有未耦合条件压到允许下限（`Optimum`）。将同一套 `Closed.cannot_entail` 几何落到“时间前缀纤维”（`FinitePrefixFirewall`）与“评价参数纤维”（`ParamIndep.cannot_entail`），即得出第二节的两道不可推边界（`验 ⊭` 与 `独 ⊭`）。进一步，在三条清晰前提下——选择不压低既得份额、更高份额不弱化既偏规则、更高规则仍偏好同一份额——自重设规则构成闭不变集（`turn_locked`），一旦锁入即步步维持，不管外界未读损失增长到多大（`locked_stays`），唯开放噪声与跨信道扰动才能打穿这层闭锁。
+   凡摘要所合并的两个状态，经此摘要所作的任何判别都相同（`merged_reads_alike` 统一收束至 `respecting_reads_alike`）；商转移函数性等价于步进保持商等价（`quotRel_functional_iff` 接通 `GrammarLaws.«像定后当且仅当同行»`），而由截面支撑的约化律 `Q → A → Q` 存在**当且仅当**一步转移保持 `q`-纤维一致（`realized_quotient_exists_iff` 接通 `Laws.ProjectedLaws.reduced_law_exists_iff`）。只要存在关系不可分辨却性质相异的一对见证，即同时证伪一切封闭证书的“兼顾可靠与完备”（`agree_refutes_closed_cert`）；而在存在权衡余地（`room`）时，随所耦合者递增之序的每个最优解，都让每个未耦合条件处在任一可选结果所留的最低处（`Optimum`）。将同一套 `Closed.cannot_entail` 几何落到“时间前缀纤维”（`FinitePrefixFirewall`）与“评价参数纤维”（`ParamIndep.cannot_entail`），即得出第二节的两道不可推边界（`验 ⊭` 与 `独 ⊭`）。进一步，在三条清晰前提下——选择不压低既得份额、更高份额不弱化既偏规则、更高规则仍偏好同一份额——自重设规则构成闭不变集（`turn_locked`），一旦锁入即步步维持，不管外界未读损失增长到多大（`locked_stays`），唯开放噪声与跨信道扰动才能打穿这层闭锁。
 
 <a id="dissipative-open"></a>
 <a id="12-core-kernel-ii--操作基范空间与统一周期表operationalspace"></a>
