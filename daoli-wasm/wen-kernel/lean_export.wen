@@ -1,0 +1,601 @@
+// Deterministic Init-only Lean 4 proof export with FW2 clean-S1 transitive-cone gate.
+
+型 NameEntry { EName(id:i64, name:Bytes, family:i64); }
+型 NameList { NilName; ConsName(head:NameEntry, tail:NameList); }
+
+函 revNameList(xs:NameList, acc:NameList) -> NameList {
+  返 配 xs { NilName => acc; ConsName(h, t) => revNameList(t, ConsName(h, acc)); };
+}
+
+函 lookupExportName(ns:NameList, id:i64, b:Bytes) -> Bytes {
+  返 配 ns {
+    NilName => { 令 f = failKernel(b, 22, id, 0); 返 ""; };
+    ConsName(e, rest) => 配 e { EName(eid, ename, fam) =>
+      若(eq(eid, id), ename, lookupExportName(rest, id, b));
+    };
+  };
+}
+
+函 pushStrBudgeted(out:Vec, s:Bytes, b:Bytes) -> Vec {
+  令 slen = bytes.len(s);
+  令 ok = chargeAlloc(b, slen);
+  返 若(ok, vec.append(out, s), out);
+}
+
+函 pushByteBudgeted(out:Vec, c:i64, b:Bytes) -> Vec {
+  令 ok = chargeAlloc(b, 1);
+  返 若(ok, vec.push(out, c), out);
+}
+
+函 pushDecStr(out:Vec, n:i64, b:Bytes) -> Vec {
+  令 v = 若(lt(n, 10), out, pushDecStr(out, div(n, 10), b));
+  返 pushDigitHelper(v, n, b);
+}
+
+函 pushDigitHelper(out:Vec, n:i64, b:Bytes) -> Vec {
+  返 若(budgetErr(b), out, pushByteBudgeted(out, add(48, rem(n, 10)), b));
+}
+
+// Transitive dependency cone collection.
+型 ConeRes { ConeOk(cone:ListI64); ConeErr; }
+
+函 enqueueConst(id:i64, seen:ListI64, work:ListI64, b:Bytes) -> ConeRes {
+  返 若(setContains(seen, id), ConeOk(work),
+    若(eq(chargeAlloc(b, 16), 0), ConeErr, ConeOk(ConsI(id, work))));
+}
+
+型 ConeState { CS(seen:ListI64, work:ListI64); }
+
+函 collectTermConstsLoop(st:TermWork, seen:ListI64, work:ListI64, b:Bytes) -> ConeState {
+  返 配 st {
+    NilTW => CS(seen, work);
+    PushTW(node, depth, rest) =>
+      若(or(eq(checkDepth(b, depth), 0), eq(chargeTraversal(b), 0)), CS(seen, work),
+      配 node {
+        Sort(l) => collectTermConstsLoop(rest, seen, work, b);
+        Var(i) => collectTermConstsLoop(rest, seen, work, b);
+        Const(cid, ls, es) => 若(setContains(seen, cid),
+          collectTermConstsLoop(rest, seen, work, b),
+          若(eq(chargeAlloc(b, 16), 0), CS(seen, work),
+            collectTermConstsLoop(rest, setInsert(seen, cid), ConsI(cid, work), b)));
+        Pi(r, de, le, dom, cod) => collectTermConstsLoop(
+          PushTW(dom, add(depth, 1), PushTW(cod, add(depth, 1), rest)), seen, work, b);
+        Lam(r, de, ce, dom, body) => collectTermConstsLoop(
+          PushTW(dom, add(depth, 1), PushTW(body, add(depth, 1), rest)), seen, work, b);
+        App(f, a) => collectTermConstsLoop(
+          PushTW(f, add(depth, 1), PushTW(a, add(depth, 1), rest)), seen, work, b);
+        Let(dom, val, body) => collectTermConstsLoop(
+          PushTW(dom, add(depth, 1), PushTW(val, add(depth, 1), PushTW(body, add(depth, 1), rest))),
+          seen, work, b);
+      });
+  };
+}
+
+函 enqueueIdList(ids:ListI64, seen:ListI64, work:ListI64, b:Bytes) -> ConeState {
+  返 配 ids {
+    NilI => CS(seen, work);
+    ConsI(cid, rest) => 若(setContains(seen, cid),
+      enqueueIdList(rest, seen, work, b),
+      若(eq(chargeAlloc(b, 16), 0), CS(seen, work),
+        enqueueIdList(rest, setInsert(seen, cid), ConsI(cid, work), b)));
+  };
+}
+
+函 collectConeWorkLoop(env:Env, seen:ListI64, work:ListI64, b:Bytes) -> ListI64 {
+  返 配 work {
+    NilI => seen;
+    ConsI(id, restWork) => 配 envGet(env, id) {
+      NoDecl => { 令 f = failKernel(b, 22, id, 0); 返 seen; };
+      SomeDecl(decl) => 配 decl { EnvDecl(did, dn, lp, cs, ep, eff, ty, dk) =>
+        配 collectTermConstsLoop(PushTW(ty, 0, NilTW), seen, restWork, b) {
+          CS(s1, w1) => 若(budgetErr(b), s1, 配 dk {
+            KDef(val, tr) => 配 collectTermConstsLoop(PushTW(val, 0, NilTW), s1, w1, b) {
+              CS(s2, w2) => 若(budgetErr(b), s2, collectConeWorkLoop(env, s2, w2, b));
+            };
+            KThm(proof) => 配 collectTermConstsLoop(PushTW(proof, 0, NilTW), s1, w1, b) {
+              CS(s2, w2) => 若(budgetErr(b), s2, collectConeWorkLoop(env, s2, w2, b));
+            };
+            KInd(info) => 配 info { IInfo(np, ni, rl, ale, cids, rid) =>
+              配 enqueueIdList(ConsI(rid, cids), s1, w1, b) {
+                CS(s2, w2) => 若(budgetErr(b), s2, collectConeWorkLoop(env, s2, w2, b));
+              };
+            };
+            KCtor(cinfo) => 配 cinfo { CInfo(ii, ci, np, nf, fs, rfs, ri) =>
+              配 enqueueIdList(ConsI(ii, NilI), s1, w1, b) {
+                CS(s2, w2) => 若(budgetErr(b), s2, collectConeWorkLoop(env, s2, w2, b));
+              };
+            };
+            KRec(rinfo) => 配 rinfo { RInfo(ii, np, ni, nm, ale, mp, cids) =>
+              配 enqueueIdList(ConsI(ii, cids), s1, w1, b) {
+                CS(s2, w2) => 若(budgetErr(b), s2, collectConeWorkLoop(env, s2, w2, b));
+              };
+            };
+          });
+        };
+      };
+    };
+  };
+}
+
+函 filterConeOrder(ord:ListI64, seen:ListI64, acc:ListI64, b:Bytes) -> ListI64 {
+  返 配 ord {
+    NilI => revListI64(acc, NilI);
+    ConsI(id, rest) => 若(eq(chargeTraversal(b), 0), NilI,
+      filterConeOrder(rest, seen, 若(setContains(seen, id), ConsI(id, acc), acc), b));
+  };
+}
+
+函 checkConeFw2(env:Env, cone:ListI64, b:Bytes) -> i64 {
+  返 配 cone {
+    NilI => 1;
+    ConsI(id, rest) => 配 envGet(env, id) {
+      NoDecl => failKernel(b, 22, id, 0);
+      SomeDecl(decl) => 配 decl { EnvDecl(did, dn, lp, cs, ep, eff, ty, dk) =>
+        若(eq(taintStratum(eff), 3), failKernel(b, 8, 0, 0),
+          若(or(eq(isCleanS1(eff), 0), lt(0, ep)), failKernel(b, 5, 0, 0),
+            checkConeFw2(env, rest, b)));
+      };
+    };
+  };
+}
+
+// Name sanitation and collision resolution.
+函 isAsciiAlphaNum(c:i64) -> i64 {
+  返 or(and(le(48, c), le(c, 57)), or(and(le(65, c), le(c, 90)), and(le(97, c), le(c, 122))));
+}
+
+函 anyAlphaNum(s:Bytes, i:i64, len:i64) -> i64 {
+  返 若(eq(i, len), 0, 若(isAsciiAlphaNum(bytes.get(s, i)), 1, anyAlphaNum(s, add(i, 1), len)));
+}
+
+函 lastDotPos(s:Bytes, i:i64, last:i64) -> i64 {
+  返 若(eq(i, bytes.len(s)), last,
+    lastDotPos(s, add(i, 1), 若(eq(bytes.get(s, i), 46), add(i, 1), last)));
+}
+
+函 leafName(s:Bytes) -> Bytes {
+  令 start = lastDotPos(s, 0, 0);
+  返 bytes.slice(s, start, sub(bytes.len(s), start));
+}
+
+函 sanitizeIdentLoop(out:Vec, s:Bytes, i:i64, len:i64, b:Bytes) -> Vec {
+  返 若(eq(i, len), out, {
+    令 c = bytes.get(s, i);
+    // Non-ASCII UTF-8 scalars become single '_' per char; fast scan over UTF-8 lead bytes.
+    令 w = 若(lt(c, 128), 1, 若(lt(c, 224), 2, 若(lt(c, 240), 3, 4)));
+    令 ch = 若(lt(c, 128), 若(or(isAsciiAlphaNum(c), eq(c, 46)), c, 95), 95);
+    令 nextOut = pushByteBudgeted(out, ch, b);
+    返 若(budgetErr(b), nextOut, sanitizeIdentLoop(nextOut, s, 若(le(add(i, w), len), add(i, w), len), len, b));
+  });
+}
+
+函 sanitizeIdent(out:Vec, s:Bytes, b:Bytes) -> Vec {
+  令 len = bytes.len(s);
+  返 若(eq(len, 0), pushStrBudgeted(out, "d_anon", b), {
+    令 needD = or(eq(anyAlphaNum(s, 0, len), 0), and(le(48, bytes.get(s, 0)), le(bytes.get(s, 0), 57)));
+    令 out1 = 若(needD, pushByteBudgeted(out, 100, b), out);
+    返 若(budgetErr(b), out1, sanitizeIdentLoop(out1, s, 0, len, b));
+  });
+}
+
+函 isAuxSuffix(s:Bytes) -> i64 {
+  返 or(bytes.eq(s, ".rec"), or(bytes.eq(s, ".casesOn"), or(bytes.eq(s, ".recOn"),
+     or(bytes.eq(s, ".below"), or(bytes.eq(s, ".brecOn"), or(bytes.eq(s, ".ibelow"),
+     or(bytes.eq(s, ".binductionOn"), or(bytes.eq(s, ".noConfusion"), bytes.eq(s, ".noConfusionType")))))))));
+}
+
+函 auxiliaryOf(name:Bytes, family:Bytes) -> i64 {
+  令 flen = bytes.len(family);
+  令 nlen = bytes.len(name);
+  返 若(lt(nlen, flen), 0,
+    若(bytesSliceEq(name, 0, family, 0, flen, 0),
+      isAuxSuffix(bytes.slice(name, flen, sub(nlen, flen))), 0));
+}
+
+函 nameCollidesLoop(used:NameList, name:Bytes, family:i64, b:Bytes) -> i64 {
+  返 配 used {
+    NilName => 0;
+    ConsName(e, rest) => 若(eq(chargeTraversal(b), 0), 0,
+      配 e { EName(uid, uname, ufam) =>
+        若(or(bytes.eq(uname, name),
+           or(and(ufam, auxiliaryOf(name, uname)),
+              and(family, auxiliaryOf(uname, name)))),
+          1, nameCollidesLoop(rest, name, family, b));
+      });
+  };
+}
+
+函 disambiguateName(used:NameList, name:Bytes, family:i64, id:i64, b:Bytes) -> Bytes {
+  返 若(nameCollidesLoop(used, name, family, b),
+    若(budgetErr(b), name, {
+      令 next = vec.bytes(pushDecStr(pushStrBudgeted(vec.new(add(bytes.len(name), 16)), bytes.concat(name, "_c"), b), id, b));
+      返 若(budgetErr(b), name, disambiguateName(used, next, family, id, b));
+    }),
+    若(budgetErr(b), name, name));
+}
+
+函 buildNamesPass(env:Env, cone:ListI64, famFirst:i64, acc:NameList, b:Bytes) -> NameList {
+  返 配 cone {
+    NilI => acc;
+    ConsI(id, rest) => 配 envGet(env, id) {
+      NoDecl => acc;
+      SomeDecl(decl) => 配 decl { EnvDecl(did, dn, lp, cs, ep, eff, ty, dk) => {
+        令 isRec = 配 dk { KRec(r) => 1; KDef(v, t) => 0; KThm(p) => 0; KInd(i) => 0; KCtor(c) => 0; };
+        返 若(isRec, buildNamesPass(env, rest, famFirst, acc, b), {
+          令 isFam = 配 dk { KInd(i) => 1; KDef(v, t) => 0; KThm(p) => 0; KCtor(c) => 0; KRec(r) => 0; };
+          令 isCtor = 配 dk { KCtor(c) => 1; KDef(v, t) => 0; KThm(p) => 0; KInd(i) => 0; KRec(r) => 0; };
+          令 matchPass = eq(or(isFam, isCtor), famFirst);
+          返 若(eq(matchPass, 0), buildNamesPass(env, rest, famFirst, acc, b), {
+            令 v0 = vec.new(64);
+            令 v1 = 配 dk {
+              KCtor(cinfo) => 配 cinfo { CInfo(ii, ci, np, nf, fs, rfs, ri) =>
+                pushByteBudgeted(pushStrBudgeted(v0, lookupExportName(acc, ii, b), b), 46, b);
+              };
+              KDef(v, tr) => v0; KThm(p) => v0; KInd(i) => v0; KRec(r) => v0;
+            };
+            令 local = 配 dk {
+              KCtor(cinfo) => leafName(dn);
+              KDef(v, tr) => dn; KThm(p) => dn; KInd(i) => dn; KRec(r) => dn;
+            };
+            令 v2 = sanitizeIdent(v1, local, b);
+            返 若(budgetErr(b), acc, {
+              令 cand = vec.bytes(v2);
+              令 finalName = disambiguateName(acc, cand, isFam, id, b);
+              返 若(budgetErr(b), acc, {
+                令 acc1 = 配 dk {
+                  KInd(info) => 配 info { IInfo(np, ni, rl, ale, cids, rid) =>
+                    ConsName(EName(rid, bytes.concat(finalName, ".rec"), 0), acc);
+                  };
+                  KDef(v, tr) => acc; KThm(p) => acc; KCtor(c) => acc; KRec(r) => acc;
+                };
+                返 buildNamesPass(env, rest, famFirst, ConsName(EName(id, finalName, isFam), acc1), b);
+              });
+            });
+          });
+        });
+      }; };
+    };
+  };
+}
+
+// Level & term printers using explicit continuation stacks.
+型 PrintLvlFrame { NilPLF; PLVisit(l:Level, depth:i64, rest:PrintLvlFrame); PLText(s:Bytes, rest:PrintLvlFrame); }
+
+函 printLevelLoop(out:Vec, st:PrintLvlFrame, b:Bytes) -> Vec {
+  返 配 st {
+    NilPLF => out;
+    PLText(s, rest) => {
+      令 o1 = pushStrBudgeted(out, s, b);
+      返 若(budgetErr(b), o1, printLevelLoop(o1, rest, b));
+    };
+    PLVisit(l, depth, rest) =>
+      若(or(eq(checkDepth(b, depth), 0), eq(chargeTraversal(b), 0)), out,
+      配 l {
+        LZero => printLevelLoop(pushByteBudgeted(out, 48, b), rest, b);
+        LParam(p) => {
+          令 o1 = pushDecStr(pushByteBudgeted(out, 117, b), p, b);
+          返 若(budgetErr(b), o1, printLevelLoop(o1, rest, b));
+        };
+        LSucc(inner) => {
+          令 o1 = pushByteBudgeted(out, 40, b);
+          返 若(budgetErr(b), o1,
+            printLevelLoop(o1, PLVisit(inner, add(depth, 1), PLText(" + 1)", rest)), b));
+        };
+        LMax(a, bb) => {
+          令 o1 = pushStrBudgeted(out, "(max ", b);
+          返 若(budgetErr(b), o1,
+            printLevelLoop(o1, PLVisit(a, add(depth, 1), PLText(" ", PLVisit(bb, add(depth, 1), PLText(")", rest)))), b));
+        };
+        LIMax(a, bb) => {
+          令 o1 = pushStrBudgeted(out, "(imax ", b);
+          返 若(budgetErr(b), o1,
+            printLevelLoop(o1, PLVisit(a, add(depth, 1), PLText(" ", PLVisit(bb, add(depth, 1), PLText(")", rest)))), b));
+        };
+      });
+  };
+}
+
+函 printLevel(out:Vec, l:Level, nesting:i64, b:Bytes) -> Vec {
+  返 printLevelLoop(out, PLVisit(l, nesting, NilPLF), b);
+}
+
+型 AppArgItem { AArg(t:Term, depth:i64); }
+型 AppArgList { NilAArg; ConsAArg(head:AppArgItem, tail:AppArgList); }
+
+型 PrintTermFrame {
+  NilPTF;
+  PTVisit(t:Term, depth:i64, sdepth:i64, rest:PrintTermFrame);
+  PTText(s:Bytes, rest:PrintTermFrame);
+}
+
+型 UnfoldPrintRes { UPR(head:Term, headDepth:i64, args:AppArgList); }
+
+函 unfoldPrintApps(t:Term, sdepth:i64, curDepth:i64, acc:AppArgList, b:Bytes) -> UnfoldPrintRes {
+  返 配 t {
+    App(f, a) => 若(ne_cur(curDepth, sdepth),
+      若(or(eq(checkDepth(b, curDepth), 0), eq(chargeTraversal(b), 0)),
+        UPR(t, curDepth, acc),
+        unfoldPrintApps(f, sdepth, add(curDepth, 1), ConsAArg(AArg(a, add(curDepth, 1)), acc), b)),
+      unfoldPrintApps(f, sdepth, add(curDepth, 1), ConsAArg(AArg(a, add(curDepth, 1)), acc), b));
+    Sort(l) => UPR(t, curDepth, acc);
+    Var(i) => UPR(t, curDepth, acc);
+    Const(c, l, e) => UPR(t, curDepth, acc);
+    Pi(r, d, l, dm, cd) => UPR(t, curDepth, acc);
+    Lam(r, d, c, dm, bd) => UPR(t, curDepth, acc);
+    Let(d, v, bd) => UPR(t, curDepth, acc);
+  };
+}
+
+函 ne_cur(a:i64, b:i64) -> i64 { 返 eq(eq(a, b), 0); }
+
+函 pushAppPrintFrames(args:AppArgList, depth:i64, rest:PrintTermFrame) -> PrintTermFrame {
+  返 配 args {
+    NilAArg => rest;
+    ConsAArg(item, more) => 配 item { AArg(a, adepth) =>
+      PTText(" ", PTVisit(a, depth, adepth, pushAppPrintFrames(more, depth, rest)));
+    };
+  };
+}
+
+函 printLevelList(out:Vec, ls:LevelList, first:i64, sdepth:i64, b:Bytes) -> Vec {
+  返 配 ls {
+    NilLevel => out;
+    ConsLevel(l, rest) => {
+      令 o1 = 若(first, out, pushStrBudgeted(out, ", ", b));
+      令 o2 = 若(budgetErr(b), o1, printLevel(o1, l, add(sdepth, 1), b));
+      返 若(budgetErr(b), o2, printLevelList(o2, rest, 0, sdepth, b));
+    };
+  };
+}
+
+函 lastLevelAndPrefix(ls:LevelList, acc:LevelList) -> LevelList {
+  // Moves last element to front if non-empty.
+  返 配 ls {
+    NilLevel => NilLevel;
+    ConsLevel(l, rest) => 配 rest {
+      NilLevel => ConsLevel(l, revLevelList(acc, NilLevel));
+      ConsLevel(l2, r2) => lastLevelAndPrefix(rest, ConsLevel(l, acc));
+    };
+  };
+}
+
+函 isSortType0(l:Level) -> i64 {
+  返 配 l {
+    LSucc(inner) => 配 inner { LZero => 1; LSucc(x) => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+    LZero => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+  };
+}
+
+函 isSortProp(l:Level) -> i64 {
+  返 配 l { LZero => 1; LSucc(x) => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+}
+
+函 printTermLoop(out:Vec, env:Env, names:NameList, inductiveId:i64, st:PrintTermFrame, b:Bytes) -> Vec {
+  返 配 st {
+    NilPTF => out;
+    PTText(s, rest) => {
+      令 o1 = pushStrBudgeted(out, s, b);
+      返 若(budgetErr(b), o1, printTermLoop(o1, env, names, inductiveId, rest, b));
+    };
+    PTVisit(t, depth, sdepth, rest) =>
+      若(or(eq(checkDepth(b, sdepth), 0), eq(chargeTraversal(b), 0)), out,
+      配 t {
+        Sort(l) => 若(isSortProp(l),
+          printTermLoop(pushStrBudgeted(out, "Prop", b), env, names, inductiveId, rest, b),
+          若(isSortType0(l),
+            printTermLoop(pushStrBudgeted(out, "Type", b), env, names, inductiveId, rest, b), {
+              令 o1 = pushStrBudgeted(out, "(Sort ", b);
+              令 o2 = 若(budgetErr(b), o1, printLevel(o1, l, add(sdepth, 1), b));
+              令 o3 = 若(budgetErr(b), o2, pushByteBudgeted(o2, 41, b));
+              返 若(budgetErr(b), o3, printTermLoop(o3, env, names, inductiveId, rest, b));
+            }));
+        Var(i) => 若(le(depth, i), {
+          令 f = failKernel(b, 21, i, depth);
+          返 out;
+        }, {
+          令 o1 = pushDecStr(pushStrBudgeted(out, "_x", b), sub(sub(depth, 1), i), b);
+          返 若(budgetErr(b), o1, printTermLoop(o1, env, names, inductiveId, rest, b));
+        });
+        Const(id, ls, es) => 配 envGet(env, id) {
+          NoDecl => { 令 f = failKernel(b, 22, id, 0); 返 out; };
+          SomeDecl(decl) => {
+            令 o1 = pushByteBudgeted(out, 64, b);
+            令 nm = lookupExportName(names, id, b);
+            令 o2 = 若(budgetErr(b), o1, pushStrBudgeted(o1, nm, b));
+            返 若(budgetErr(b), o2, {
+              令 o3 = 若(and(ne_cur(levelListLen(ls, 0), 0), ne_cur(id, inductiveId)), {
+                令 isLargeRec = 配 decl {
+                  EnvDecl(did, dn, lp, cs, ep, ef, ty, dk) => 配 dk {
+                    KRec(ri) => 配 ri { RInfo(ii, np, ni, nm2, ale, mp, cids) => ale; };
+                    KDef(v, tr) => 0; KThm(p) => 0; KInd(i) => 0; KCtor(c) => 0;
+                  };
+                };
+                令 ordLs = 若(isLargeRec, lastLevelAndPrefix(ls, NilLevel), ls);
+                令 oa = pushStrBudgeted(o2, ".{", b);
+                令 ob = 若(budgetErr(b), oa, printLevelList(oa, ordLs, 1, sdepth, b));
+                返 若(budgetErr(b), ob, pushByteBudgeted(ob, 125, b));
+              }, o2);
+              返 若(budgetErr(b), o3, printTermLoop(o3, env, names, inductiveId, rest, b));
+            });
+          };
+        };
+        Pi(r, de, le, dom, cod) => {
+          令 o1 = pushStrBudgeted(out, "((", b);
+          令 o2 = 若(budgetErr(b), o1, pushDecStr(pushStrBudgeted(o1, "_x", b), depth, b));
+          令 o3 = 若(budgetErr(b), o2, pushStrBudgeted(o2, " : ", b));
+          返 若(budgetErr(b), o3,
+            printTermLoop(o3, env, names, inductiveId,
+              PTVisit(dom, depth, add(sdepth, 1),
+                PTText(") → ", PTVisit(cod, add(depth, 1), add(sdepth, 1), PTText(")", rest)))), b));
+        };
+        Lam(r, de, ce, dom, body) => {
+          令 o1 = pushStrBudgeted(out, "(fun (", b);
+          令 o2 = 若(budgetErr(b), o1, pushDecStr(pushStrBudgeted(o1, "_x", b), depth, b));
+          令 o3 = 若(budgetErr(b), o2, pushStrBudgeted(o2, " : ", b));
+          返 若(budgetErr(b), o3,
+            printTermLoop(o3, env, names, inductiveId,
+              PTVisit(dom, depth, add(sdepth, 1),
+                PTText(") => ", PTVisit(body, add(depth, 1), add(sdepth, 1), PTText(")", rest)))), b));
+        };
+        App(f, a) => 配 unfoldPrintApps(t, sdepth, sdepth, NilAArg, b) {
+          UPR(head, headDepth, args) => 若(budgetErr(b), out, {
+            令 o1 = pushByteBudgeted(out, 40, b);
+            令 nextSt = PTVisit(head, depth, headDepth, pushAppPrintFrames(args, depth, PTText(")", rest)));
+            返 若(budgetErr(b), o1, printTermLoop(o1, env, names, inductiveId, nextSt, b));
+          });
+        };
+        Let(dom, val, body) => {
+          令 o1 = pushStrBudgeted(out, "(let ", b);
+          令 o2 = 若(budgetErr(b), o1, pushDecStr(pushStrBudgeted(o1, "_x", b), depth, b));
+          令 o3 = 若(budgetErr(b), o2, pushStrBudgeted(o2, " : ", b));
+          返 若(budgetErr(b), o3,
+            printTermLoop(o3, env, names, inductiveId,
+              PTVisit(dom, depth, add(sdepth, 1),
+                PTText(" := ", PTVisit(val, depth, add(sdepth, 1),
+                  PTText("; ", PTVisit(body, add(depth, 1), add(sdepth, 1), PTText(")", rest)))))), b));
+        };
+      });
+  };
+}
+
+函 printTerm(out:Vec, env:Env, names:NameList, t:Term, depth:i64, indId:i64, nesting:i64, b:Bytes) -> Vec {
+  返 printTermLoop(out, env, names, indId, PTVisit(t, depth, nesting, NilPTF), b);
+}
+
+函 printInductiveTypeLoop(out:Vec, env:Env, names:NameList, ctx:Ctx, cur:Term,
+                          depth:i64, params:i64, ctorFam:i64, b:Bytes) -> Vec {
+  返 若(eq(depth, params), {
+    令 o1 = pushStrBudgeted(out, " : ", b);
+    返 若(budgetErr(b), o1, printTerm(o1, env, names, cur, params, ctorFam, params, b));
+  }, 若(or(eq(checkDepth(b, depth), 0), eq(chargeTraversal(b), 0)), out, {
+    令 norm = 配 cur {
+      Pi(r, d, l, dm, cd) => cur;
+      Sort(l) => whnfWithCtx(env, ctx, cur, b);
+      Var(i) => whnfWithCtx(env, ctx, cur, b);
+      Const(c, l, e) => whnfWithCtx(env, ctx, cur, b);
+      Lam(r, d, c, dm, bd) => whnfWithCtx(env, ctx, cur, b);
+      App(f, x) => whnfWithCtx(env, ctx, cur, b);
+      Let(d, v, bd) => whnfWithCtx(env, ctx, cur, b);
+    };
+    返 若(budgetErr(b), out, 配 norm {
+      Pi(r, de, le, dom, cod) => {
+        令 o1 = 若(eq(ctorFam, -1), {
+          令 oa = pushStrBudgeted(out, " (", b);
+          令 ob = 若(budgetErr(b), oa, pushDecStr(pushStrBudgeted(oa, "_x", b), depth, b));
+          令 oc = 若(budgetErr(b), ob, pushStrBudgeted(ob, " : ", b));
+          令 od = 若(budgetErr(b), oc, printTerm(oc, env, names, dom, depth, -1, depth, b));
+          返 若(budgetErr(b), od, pushByteBudgeted(od, 41, b));
+        }, out);
+        返 若(budgetErr(b), o1,
+          printInductiveTypeLoop(o1, env, names, ConsCtx(Local(dom, de, NoTerm), ctx),
+            cod, add(depth, 1), params, ctorFam, b));
+      };
+      Sort(l) => { 令 f = failKernel(b, 17, 0, 0); 返 out; };
+      Var(i) => { 令 f = failKernel(b, 17, 0, 0); 返 out; };
+      Const(c, l, e) => { 令 f = failKernel(b, 17, 0, 0); 返 out; };
+      Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 17, 0, 0); 返 out; };
+      App(f, x) => { 令 fl = failKernel(b, 17, 0, 0); 返 out; };
+      Let(d, v, bd) => { 令 f = failKernel(b, 17, 0, 0); 返 out; };
+    });
+  }));
+}
+
+函 printLevelParams(out:Vec, i:i64, lp:i64, b:Bytes) -> Vec {
+  返 若(eq(i, lp), out, {
+    令 o1 = 若(eq(i, 0), out, pushStrBudgeted(out, ", ", b));
+    令 o2 = 若(budgetErr(b), o1, pushDecStr(pushByteBudgeted(o1, 117, b), i, b));
+    返 若(budgetErr(b), o2, printLevelParams(o2, add(i, 1), lp, b));
+  });
+}
+
+函 printCtorsLoop(out:Vec, env:Env, names:NameList, cids:ListI64, indId:i64, numParams:i64, b:Bytes) -> Vec {
+  返 配 cids {
+    NilI => out;
+    ConsI(cid, rest) => 配 envGet(env, cid) {
+      NoDecl => { 令 f = failKernel(b, 22, cid, 0); 返 out; };
+      SomeDecl(cdecl) => 配 cdecl { EnvDecl(cdid, cdn, clp, ccs, cep, cef, cty, cdk) => {
+        令 o1 = pushStrBudgeted(out, "  | ", b);
+        令 o2 = 若(budgetErr(b), o1, pushStrBudgeted(o1, leafName(lookupExportName(names, cid, b)), b));
+        令 o3 = 若(budgetErr(b), o2, printInductiveTypeLoop(o2, env, names, NilCtx, cty, 0, numParams, indId, b));
+        令 o4 = 若(budgetErr(b), o3, pushByteBudgeted(o3, 10, b));
+        返 若(budgetErr(b), o4, printCtorsLoop(o4, env, names, rest, indId, numParams, b));
+      }; };
+    };
+  };
+}
+
+函 printConeLoop(out:Vec, env:Env, names:NameList, cone:ListI64, b:Bytes) -> Vec {
+  返 配 cone {
+    NilI => out;
+    ConsI(id, rest) => 配 envGet(env, id) {
+      NoDecl => { 令 f = failKernel(b, 22, id, 0); 返 out; };
+      SomeDecl(decl) => 配 decl { EnvDecl(did, dn, lp, cs, ep, eff, ty, dk) =>
+        配 dk {
+          KCtor(c) => printConeLoop(out, env, names, rest, b);
+          KRec(r) => printConeLoop(out, env, names, rest, b);
+          KInd(info) => 配 info { IInfo(np, ni, rl, ale, cids, rid) => {
+            令 o1 = pushStrBudgeted(out, "inductive ", b);
+            令 o2 = 若(budgetErr(b), o1, pushStrBudgeted(o1, lookupExportName(names, id, b), b));
+            令 o3 = 若(and(eq(budgetErr(b), 0), lt(0, lp)), {
+              令 oa = pushStrBudgeted(o2, ".{", b);
+              令 ob = 若(budgetErr(b), oa, printLevelParams(oa, 0, lp, b));
+              返 若(budgetErr(b), ob, pushByteBudgeted(ob, 125, b));
+            }, o2);
+            令 o4 = 若(budgetErr(b), o3, printInductiveTypeLoop(o3, env, names, NilCtx, ty, 0, np, -1, b));
+            令 o5 = 若(budgetErr(b), o4, pushStrBudgeted(o4, " where\n", b));
+            令 o6 = 若(budgetErr(b), o5, printCtorsLoop(o5, env, names, cids, id, np, b));
+            令 o7 = 若(budgetErr(b), o6, pushByteBudgeted(o6, 10, b));
+            返 若(budgetErr(b), o7, printConeLoop(o7, env, names, rest, b));
+          }; };
+          KDef(val, tr) => printValDecl(out, env, names, id, lp, ty, val, "def ", rest, b);
+          KThm(proof) => printValDecl(out, env, names, id, lp, ty, proof, "theorem ", rest, b);
+        };
+      };
+    };
+  };
+}
+
+函 printValDecl(out:Vec, env:Env, names:NameList, id:i64, lp:i64, ty:Term, body:Term,
+                kw:Bytes, rest:ListI64, b:Bytes) -> Vec {
+  令 o1 = pushStrBudgeted(out, kw, b);
+  令 o2 = 若(budgetErr(b), o1, pushStrBudgeted(o1, lookupExportName(names, id, b), b));
+  令 o3 = 若(and(eq(budgetErr(b), 0), lt(0, lp)), {
+    令 oa = pushStrBudgeted(o2, ".{", b);
+    令 ob = 若(budgetErr(b), oa, printLevelParams(oa, 0, lp, b));
+    返 若(budgetErr(b), ob, pushByteBudgeted(ob, 125, b));
+  }, o2);
+  令 o4 = 若(budgetErr(b), o3, pushStrBudgeted(o3, " : ", b));
+  令 o5 = 若(budgetErr(b), o4, printTerm(o4, env, names, ty, 0, -1, 0, b));
+  令 o6 = 若(budgetErr(b), o5, pushStrBudgeted(o5, " :=\n  ", b));
+  令 o7 = 若(budgetErr(b), o6, printTerm(o6, env, names, body, 0, -1, 0, b));
+  令 o8 = 若(budgetErr(b), o7, pushStrBudgeted(o7, "\n\n", b));
+  返 若(budgetErr(b), o8, printConeLoop(o8, env, names, rest, b));
+}
+
+型 LeanExportRes { LeanOk(src:Bytes); LeanErr; }
+
+函 exportEnvToLean4(env:Env, rootId:i64, b:Bytes) -> LeanExportRes {
+  返 配 envGet(env, rootId) {
+    NoDecl => { 令 f = failKernel(b, 46, rootId, 0); 返 LeanErr; };
+    SomeDecl(rd) => {
+      令 seen = collectConeWorkLoop(env, ConsI(rootId, NilI), ConsI(rootId, NilI), b);
+      返 若(budgetErr(b), LeanErr, {
+        令 cone = filterConeOrder(envDeclOrder(env), seen, NilI, b);
+        返 若(budgetErr(b), LeanErr,
+          若(eq(checkConeFw2(env, cone, b), 0), LeanErr, {
+            令 n1 = buildNamesPass(env, cone, 1, NilName, b);
+            令 names = 若(budgetErr(b), n1, buildNamesPass(env, cone, 0, n1, b));
+            返 若(budgetErr(b), LeanErr, {
+              令 v0 = pushStrBudgeted(vec.new(256),
+                "-- Auto-generated by Daoli-μCIC micro-kernel\nset_option autoImplicit false\nset_option genInjectivity false\n\nnamespace DaoliKernelExport\nnoncomputable section\n\n", b);
+              令 v1 = 若(budgetErr(b), v0, printConeLoop(v0, env, names, cone, b));
+              令 v2 = 若(budgetErr(b), v1, pushStrBudgeted(v1, "#print axioms ", b));
+              令 v3 = 若(budgetErr(b), v2, pushStrBudgeted(v2, lookupExportName(names, rootId, b), b));
+              令 v4 = 若(budgetErr(b), v3, pushStrBudgeted(v3, "\n\nend\nend DaoliKernelExport\n", b));
+              返 若(budgetErr(b), LeanErr, LeanOk(vec.bytes(v4)));
+            });
+          }));
+      });
+    };
+  };
+}

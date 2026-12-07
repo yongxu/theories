@@ -1,0 +1,1196 @@
+// Iterative continuation-frame type checker, WHNF reducer, is_def_eq, and
+// pre-reduction taint/scope scanner.
+
+型 OptTerm { NoTerm; SomeTerm(t:Term); }
+型 LocalEntry { Local(ty:Term, eff:Taint, val:OptTerm); }
+型 Ctx { NilCtx; ConsCtx(head:LocalEntry, tail:Ctx); }
+
+型 BinderEntry { BEntry(role:i64, domEff:Taint, latentEff:Taint, dom:Term); }
+型 BinderList { NilBinder; ConsBinder(head:BinderEntry, tail:BinderList); }
+
+型 RecFieldInfo { RFInfo(fieldIdx:i64, binderCount:i64, binders:BinderList, targetIndices:TermList); }
+型 RecFieldList { NilRFInfo; ConsRFInfo(head:RecFieldInfo, tail:RecFieldList); }
+
+型 CtorInfo { CInfo(indId:i64, ctorIdx:i64, numParams:i64, numFields:i64, fields:BinderList, recFields:RecFieldList, retIndices:TermList); }
+型 InductiveInfo { IInfo(numParams:i64, numIndices:i64, resultLevel:Level, allowsLargeElim:i64, ctorIds:ListI64, recId:i64); }
+型 RecInfo { RInfo(indId:i64, numParams:i64, numIndices:i64, numMinors:i64, allowsLargeElim:i64, majorArgPos:i64, ctorIds:ListI64); }
+
+型 DeclKind {
+  KDef(val:Term, trans:i64);
+  KThm(proof:Term);
+  KInd(info:InductiveInfo);
+  KCtor(info:CtorInfo);
+  KRec(info:RecInfo);
+}
+
+型 Decl { EnvDecl(id:i64, name:Bytes, lp:i64, cs:LevelConstr, ep:i64, eff:Taint, ty:Term, kind:DeclKind); }
+型 OptDecl { NoDecl; SomeDecl(d:Decl); }
+
+// Hash-keyed BST for O(log N) lookup by ConstId + insertion order list.
+型 EnvMap { EmptyMap; ForkMap(h:i64, id:i64, d:Decl, left:EnvMap, right:EnvMap); }
+型 Env { EnvState(tree:EnvMap, orderRev:ListI64); }
+
+函 envNew() -> Env { 返 EnvState(EmptyMap, NilI); }
+
+函 idHash(id:i64) -> i64 {
+  返 i32.mul(i32.xor(id, 2166136261), 16777619);
+}
+
+函 envMapGet(tree:EnvMap, h:i64, id:i64) -> OptDecl {
+  返 配 tree {
+    EmptyMap => NoDecl;
+    ForkMap(kh, kid, kd, l, r) => 若(lt(h, kh), envMapGet(l, h, id),
+      若(and(eq(h, kh), eq(id, kid)), SomeDecl(kd), envMapGet(r, h, id)));
+  };
+}
+
+函 envMapPut(tree:EnvMap, h:i64, id:i64, d:Decl) -> EnvMap {
+  返 配 tree {
+    EmptyMap => ForkMap(h, id, d, EmptyMap, EmptyMap);
+    ForkMap(kh, kid, kd, l, r) => 若(lt(h, kh), ForkMap(kh, kid, kd, envMapPut(l, h, id, d), r),
+      若(and(eq(h, kh), eq(id, kid)), ForkMap(h, id, d, l, r),
+        ForkMap(kh, kid, kd, l, envMapPut(r, h, id, d))));
+  };
+}
+
+函 envGet(env:Env, id:i64) -> OptDecl {
+  返 配 env { EnvState(tree, ord) => envMapGet(tree, idHash(id), id); };
+}
+
+函 envPutDecl(env:Env, d:Decl, recordOrder:i64) -> Env {
+  令 id = 配 d { EnvDecl(cid, n, lp, cs, ep, ef, ty, k) => cid; };
+  返 配 env {
+    EnvState(tree, ord) => EnvState(envMapPut(tree, idHash(id), id, d),
+      若(recordOrder, ConsI(id, ord), ord));
+  };
+}
+
+函 envDeclOrder(env:Env) -> ListI64 {
+  返 配 env { EnvState(tree, ord) => revListI64(ord, NilI); };
+}
+
+函 ctxNth(ctx:Ctx, idx:i64) -> LocalEntry {
+  返 配 ctx {
+    NilCtx => Local(termProp(), cleanS1(), NoTerm);
+    ConsCtx(h, t) => 若(eq(idx, 0), h, ctxNth(t, sub(idx, 1)));
+  };
+}
+
+函 ctxLen(ctx:Ctx, n:i64) -> i64 {
+  返 配 ctx { NilCtx => n; ConsCtx(h, t) => ctxLen(t, add(n, 1)); };
+}
+
+// Pre-reduction full scan of term taint and scope.
+函 scanLevels(ls:LevelList, lp:i64, b:Bytes) -> i64 {
+  返 配 ls {
+    NilLevel => 1;
+    ConsLevel(l, rest) => 若(levelCheckScope(l, lp, b), scanLevels(rest, lp, b), 0);
+  };
+}
+
+函 scanEffs(es:TaintList, ep:i64, acc:Taint, b:Bytes) -> Taint {
+  返 配 es {
+    NilTaint => acc;
+    ConsTaint(e, rest) => 若(eq(validateTaint(e, ep, b), 0), acc,
+      若(eq(forbidReadingU(e, b), 0), acc, {
+        令 next = joinTaint(acc, e, b);
+        返 若(budgetErr(b), acc, scanEffs(rest, ep, next, b));
+      }));
+  };
+}
+
+函 scanLoop(env:Env, st:TermWork, callerId:i64, lp:i64, ep:i64, allowSelf:i64, acc:Taint, b:Bytes) -> Taint {
+  返 配 st {
+    NilTW => acc;
+    PushTW(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), acc,
+      若(eq(chargeTraversal(b), 0), acc,
+      配 node {
+        Sort(l) => 若(levelCheckScope(l, lp, b),
+          scanLoop(env, rest, callerId, lp, ep, allowSelf, acc, b), acc);
+        Var(i) => scanLoop(env, rest, callerId, lp, ep, allowSelf, acc, b);
+        Const(cid, ls, es) =>
+          若(eq(scanLevels(ls, lp, b), 0), acc, {
+            令 acc1 = scanEffs(es, ep, acc, b);
+            返 若(budgetErr(b), acc1,
+              配 envGet(env, cid) {
+                NoDecl => {
+                  令 code = 若(eq(cid, allowSelf), 22, 若(le(callerId, cid), 24, 22));
+                  令 f = failKernel(b, code, 若(eq(code, 24), callerId, cid), cid);
+                  返 acc1;
+                };
+                SomeDecl(decl) => 配 decl {
+                  EnvDecl(did, dn, dlp, dcs, dep, deff, dty, dk) => {
+                    令 lGot = levelListLen(ls, 0);
+                    令 eGot = taintListLen(es, 0);
+                    返 若(eq(lGot, dlp),
+                      若(eq(eGot, dep), {
+                        令 inst = substEffVars(deff, es, b);
+                        返 若(budgetErr(b), acc1,
+                          若(eq(forbidReadingU(inst, b), 0), acc1, {
+                            令 acc2 = joinTaint(acc1, inst, b);
+                            返 若(budgetErr(b), acc2,
+                              scanLoop(env, rest, callerId, lp, ep, allowSelf, acc2, b));
+                          }));
+                      }, { 令 f = failKernel(b, 10, dep, eGot); 返 acc1; }),
+                      { 令 f = failKernel(b, 3, dlp, lGot); 返 acc1; });
+                  };
+                };
+              });
+          });
+        Pi(r, de, le, dom, cod) =>
+          若(or(eq(validateTaint(de, ep, b), 0), eq(forbidReadingU(de, b), 0)), acc,
+          若(or(eq(validateTaint(le, ep, b), 0), eq(forbidReadingU(le, b), 0)), acc, {
+            令 a1 = joinTaint(acc, de, b);
+            令 a2 = 若(budgetErr(b), a1, joinTaint(a1, le, b));
+            返 若(budgetErr(b), a2,
+              scanLoop(env, PushTW(dom, add(depth, 1), PushTW(cod, add(depth, 1), rest)),
+                callerId, lp, ep, allowSelf, a2, b));
+          }));
+        Lam(r, de, ce, dom, body) =>
+          若(or(eq(validateTaint(de, ep, b), 0), eq(forbidReadingU(de, b), 0)), acc,
+          若(or(eq(validateTaint(ce, ep, b), 0), eq(forbidReadingU(ce, b), 0)), acc, {
+            令 a1 = joinTaint(acc, de, b);
+            令 a2 = 若(budgetErr(b), a1, joinTaint(a1, ce, b));
+            返 若(budgetErr(b), a2,
+              scanLoop(env, PushTW(dom, add(depth, 1), PushTW(body, add(depth, 1), rest)),
+                callerId, lp, ep, allowSelf, a2, b));
+          }));
+        App(f, a) => scanLoop(env, PushTW(f, add(depth, 1), PushTW(a, add(depth, 1), rest)),
+          callerId, lp, ep, allowSelf, acc, b);
+        Let(dom, val, body) => scanLoop(env,
+          PushTW(dom, add(depth, 1), PushTW(val, add(depth, 1), PushTW(body, add(depth, 1), rest))),
+          callerId, lp, ep, allowSelf, acc, b);
+      }));
+  };
+}
+
+函 scanTermTaintAndScope(env:Env, t:Term, callerId:i64, lp:i64, ep:i64, allowSelf:i64, b:Bytes) -> Taint {
+  返 scanLoop(env, PushTW(t, 0, NilTW), callerId, lp, ep, allowSelf, cleanS1(), b);
+}
+
+// Build recursor IH callback for iota reduction.
+函 buildIhVars(bc:i64, i:i64, acc:TermList) -> TermList {
+  返 若(eq(i, bc), revTermList(acc, NilTerm),
+    buildIhVars(bc, add(i, 1), ConsTerm(Var(sub(sub(bc, 1), i)), acc)));
+}
+
+函 shiftTermList(xs:TermList, amt:i64, cut:i64, acc:TermList, b:Bytes) -> TermList {
+  返 配 xs {
+    NilTerm => revTermList(acc, NilTerm);
+    ConsTerm(t, rest) => {
+      令 st = termShift(t, amt, cut, b);
+      返 若(budgetErr(b), NilTerm, shiftTermList(rest, amt, cut, ConsTerm(st, acc), b));
+    };
+  };
+}
+
+函 substPrefixList(xs:TermList, keptInner:i64, ctorArgs:TermList, subCount:i64,
+                   recLvls:LevelList, recEffs:TaintList, acc:TermList, b:Bytes) -> TermList {
+  返 配 xs {
+    NilTerm => revTermList(acc, NilTerm);
+    ConsTerm(t, rest) => {
+      令 it = termInst(t, recLvls, recEffs, b);
+      令 st = 若(budgetErr(b), it, termSubstPrefix(it, keptInner, ctorArgs, subCount, b));
+      返 若(budgetErr(b), NilTerm,
+        substPrefixList(rest, keptInner, ctorArgs, subCount, recLvls, recEffs, ConsTerm(st, acc), b));
+    };
+  };
+}
+
+函 appendTermList(a:TermList, bb:TermList) -> TermList {
+  返 配 a { NilTerm => bb; ConsTerm(h, t) => ConsTerm(h, appendTermList(t, bb)); };
+}
+
+函 wrapIhLambdas(revBinders:BinderList, bIdx:i64, body:Term, captures:Taint,
+                 ctorArgs:TermList, subCount:i64, recLvls:LevelList, recEffs:TaintList, b:Bytes) -> Term {
+  返 配 revBinders {
+    NilBinder => body;
+    ConsBinder(be, rest) => 配 be {
+      BEntry(role, de, le, dom) => {
+        令 it = termInst(dom, recLvls, recEffs, b);
+        令 instDom = 若(budgetErr(b), it, termSubstPrefix(it, bIdx, ctorArgs, subCount, b));
+        令 domain = substEffVars(de, recEffs, b);
+        令 lat = substEffVars(le, recEffs, b);
+        令 cap1 = joinTaint(captures, domain, b);
+        令 cap2 = 若(budgetErr(b), cap1, joinTaint(cap1, lat, b));
+        返 若(budgetErr(b), body,
+          wrapIhLambdas(rest, sub(bIdx, 1), Lam(role, domain, cap2, instDom, body), cap2,
+            ctorArgs, subCount, recLvls, recEffs, b));
+      };
+    };
+  };
+}
+
+函 revBinders(xs:BinderList, acc:BinderList) -> BinderList {
+  返 配 xs { NilBinder => acc; ConsBinder(h, t) => revBinders(t, ConsBinder(h, acc)); };
+}
+
+函 joinEffList(es:TaintList, acc:Taint, b:Bytes) -> Taint {
+  返 配 es {
+    NilTaint => acc;
+    ConsTaint(e, rest) => joinEffList(rest, joinTaint(acc, e, b), b);
+  };
+}
+
+函 buildRecIhCallback(recId:i64, recLvls:LevelList, recEffs:TaintList, declEff:Taint,
+                      recPrefix:TermList, ctorArgs:TermList, numParams:i64, rf:RecFieldInfo, b:Bytes) -> Term {
+  返 配 rf {
+    RFInfo(fieldIdx, bc, binders, targetIndices) => {
+      令 subCount = add(numParams, fieldIdx);
+      令 shiftedPrefix = shiftTermList(recPrefix, bc, 0, NilTerm, b);
+      令 instIndices = substPrefixList(targetIndices, bc, ctorArgs, subCount, recLvls, recEffs, NilTerm, b);
+      令 fieldVal = termShift(nthTerm(ctorArgs, subCount), bc, 0, b);
+      令 major = mkApps(fieldVal, buildIhVars(bc, 0, NilTerm), b);
+      令 recArgs = appendTermList(shiftedPrefix, appendTermList(instIndices, ConsTerm(major, NilTerm)));
+      令 baseBody = mkApps(Const(recId, recLvls, recEffs), recArgs, b);
+      令 cap0 = joinEffList(recEffs, substEffVars(declEff, recEffs, b), b);
+      返 若(budgetErr(b), baseBody,
+        wrapIhLambdas(revBinders(binders, NilBinder), sub(bc, 1), baseBody, cap0,
+          ctorArgs, subCount, recLvls, recEffs, b));
+    };
+  };
+}
+
+函 dropTerms(xs:TermList, n:i64) -> TermList {
+  返 若(eq(n, 0), xs, 配 xs { NilTerm => NilTerm; ConsTerm(h, t) => dropTerms(t, sub(n, 1)); });
+}
+
+函 takeTermsRev(xs:TermList, n:i64, acc:TermList) -> TermList {
+  返 若(eq(n, 0), acc, 配 xs {
+    NilTerm => acc;
+    ConsTerm(h, t) => takeTermsRev(t, sub(n, 1), ConsTerm(h, acc));
+  });
+}
+
+// Consumes `n` items from spine, returning (rev_consumed_in_forward_order, remaining_spine).
+型 PopN { Popped(items:TermList, rest:TermList); }
+函 popTermsLoop(spine:TermList, n:i64, revAcc:TermList) -> PopN {
+  返 若(eq(n, 0), Popped(revTermList(revAcc, NilTerm), spine),
+    配 spine {
+      NilTerm => Popped(revTermList(revAcc, NilTerm), NilTerm);
+      ConsTerm(h, t) => popTermsLoop(t, sub(n, 1), ConsTerm(h, revAcc));
+    });
+}
+
+函 buildRecCallArgs(recId:i64, recLvls:LevelList, recEffs:TaintList, declEff:Taint,
+                    recPrefix:TermList, margs:TermList, numParams:i64, rfs:RecFieldList,
+                    accRev:TermList, b:Bytes) -> TermList {
+  返 配 rfs {
+    NilRFInfo => revTermList(accRev, NilTerm);
+    ConsRFInfo(rf, rest) => {
+      令 ih = buildRecIhCallback(recId, recLvls, recEffs, declEff, recPrefix, margs, numParams, rf, b);
+      返 若(budgetErr(b), NilTerm,
+        buildRecCallArgs(recId, recLvls, recEffs, declEff, recPrefix, margs, numParams, rest,
+          ConsTerm(ih, accRev), b));
+    };
+  };
+}
+
+// Iterative WHNF reduction (mode: 0 = Core, 1 = OneDelta, 2 = Full).
+函 whnfLoop(env:Env, ctx:Ctx, cur:Term, spine:TermList, depth:i64, mode:i64, b:Bytes) -> Term {
+  返 配 cur {
+    App(f, a) => 若(eq(chargeTraversal(b), 0), cur,
+      whnfLoop(env, ctx, f, ConsTerm(a, spine), depth, mode, b));
+    Let(dom, val, body) => 若(eq(chargeStep(b), 0), cur, {
+      令 next = termSubstTop(body, val, b);
+      返 若(budgetErr(b), cur, whnfLoop(env, ctx, next, spine, depth, mode, b));
+    });
+    Var(i) => {
+      令 cl = ctxLen(ctx, 0);
+      返 若(lt(i, cl), 配 ctxNth(ctx, i) {
+        Local(ty, ef, optVal) => 配 optVal {
+          NoTerm => mkApps(cur, spine, b);
+          SomeTerm(lv) => 若(eq(chargeStep(b), 0), cur, {
+            令 next = termShift(lv, add(i, 1), 0, b);
+            返 若(budgetErr(b), cur, whnfLoop(env, ctx, next, spine, depth, mode, b));
+          });
+        };
+      }, mkApps(cur, spine, b));
+    };
+    Lam(role, de, ce, dom, body) => 配 spine {
+      NilTerm => mkApps(cur, spine, b);
+      ConsTerm(arg, restSpine) => 若(eq(chargeStep(b), 0), cur, {
+        令 next = termSubstTop(body, arg, b);
+        返 若(budgetErr(b), cur, whnfLoop(env, ctx, next, restSpine, depth, mode, b));
+      });
+    };
+    Const(id, lvls, effs) => 配 envGet(env, id) {
+      NoDecl => mkApps(cur, spine, b);
+      SomeDecl(decl) => 配 decl {
+        EnvDecl(did, dn, dlp, dcs, dep, deff, dty, dk) => 配 dk {
+          KDef(val, trans) => 若(and(trans, ne_mode_core(mode)),
+            若(eq(chargeStep(b), 0), cur, {
+              令 next = termInst(val, lvls, effs, b);
+              返 若(budgetErr(b), cur,
+                whnfLoop(env, ctx, next, spine, depth, 若(eq(mode, 1), 0, mode), b));
+            }),
+            mkApps(cur, spine, b));
+          KRec(rinfo) => 配 rinfo {
+            RInfo(indId, numParams, numIndices, numMinors, allowsLargeElim, majorArgPos, ctorIds) => {
+              令 slen = termListLen(spine, 0);
+              返 若(lt(majorArgPos, slen), {
+                令 majorNorm = whnfMode(env, ctx, nthTerm(spine, majorArgPos), add(depth, 1), 2, b);
+                返 若(budgetErr(b), cur, 配 unfoldApps(majorNorm, b) {
+                  Unfolded(mhead, margs) => 配 mhead {
+                    Const(cid, cls, ces) => 配 envGet(env, cid) {
+                      SomeDecl(cd) => 配 cd {
+                        EnvDecl(cdid, cdn, clp, ccs, cep, ceff, cty, cdk) => 配 cdk {
+                          KCtor(cinfo) => 配 cinfo {
+                            CInfo(cindId, ctorIdx, cNumParams, cNumFields, cfields, crecFields, cretIdx) =>
+                              若(and(eq(cindId, indId), eq(termListLen(margs, 0), add(cNumParams, cNumFields))),
+                                若(eq(chargeStep(b), 0), cur, {
+                                  令 prefixLen = add(cNumParams, add(1, numMinors));
+                                  令 totalConsumed = add(majorArgPos, 1);
+                                  返 配 popTermsLoop(spine, totalConsumed, NilTerm) {
+                                    Popped(consumed, remSpine) => {
+                                      令 minor = nthTerm(consumed, add(cNumParams, add(1, ctorIdx)));
+                                      令 recPrefix = revTermList(takeTermsRev(consumed, prefixLen, NilTerm), NilTerm);
+                                      令 fieldArgs = dropTerms(margs, cNumParams);
+                                      令 ihArgs = buildRecCallArgs(id, lvls, effs, deff, recPrefix, margs,
+                                        cNumParams, crecFields, revTermList(fieldArgs, NilTerm), b);
+                                      返 若(budgetErr(b), cur,
+                                        whnfLoop(env, ctx, minor, appendTermList(ihArgs, remSpine), depth, mode, b));
+                                    };
+                                  };
+                                }),
+                                mkApps(cur, spine, b));
+                          };
+                          KDef(v, t) => mkApps(cur, spine, b);
+                          KThm(p) => mkApps(cur, spine, b);
+                          KInd(i) => mkApps(cur, spine, b);
+                          KRec(r) => mkApps(cur, spine, b);
+                        };
+                      };
+                      NoDecl => mkApps(cur, spine, b);
+                    };
+                    Sort(l) => mkApps(cur, spine, b);
+                    Var(i) => mkApps(cur, spine, b);
+                    Pi(r, d, l, dm, cd) => mkApps(cur, spine, b);
+                    Lam(r, d, c, dm, bd) => mkApps(cur, spine, b);
+                    App(f, a) => mkApps(cur, spine, b);
+                    Let(d, v, bd) => mkApps(cur, spine, b);
+                  };
+                });
+              }, mkApps(cur, spine, b));
+            };
+          };
+          KThm(p) => mkApps(cur, spine, b);
+          KInd(i) => mkApps(cur, spine, b);
+          KCtor(c) => mkApps(cur, spine, b);
+        };
+      };
+    };
+    Sort(l) => mkApps(cur, spine, b);
+    Pi(r, d, l, dm, cd) => mkApps(cur, spine, b);
+  };
+}
+
+函 ne_mode_core(mode:i64) -> i64 { 返 eq(eq(mode, 0), 0); }
+
+函 whnfMode(env:Env, ctx:Ctx, t:Term, depth:i64, mode:i64, b:Bytes) -> Term {
+  返 若(eq(checkDepth(b, depth), 0), t,
+    若(eq(chargeTraversal(b), 0), t,
+      whnfLoop(env, ctx, t, NilTerm, depth, mode, b)));
+}
+
+函 whnfWithCtx(env:Env, ctx:Ctx, t:Term, b:Bytes) -> Term {
+  返 whnfMode(env, ctx, t, 0, 2, b);
+}
+
+// Structural equality ignoring RoleSlot for sameApplication fast path.
+函 sameAppStep(a:Term, bb:Term, depth:i64, st:TermPairWork, b:Bytes) -> i64 {
+  返 若(eq(checkDepth(b, depth), 0), 0,
+    若(eq(chargeTraversal(b), 0), 0,
+    配 a {
+      Var(i1) => 配 bb {
+        Var(i2) => 若(eq(i1, i2), sameAppPop(st, b), 0);
+        Sort(l) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Sort(l1) => 配 bb {
+        Sort(l2) => 若(levelEq(l1, l2, b), sameAppPop(st, b), 0);
+        Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Const(c1, l1, e1) => 配 bb {
+        Const(c2, l2, e2) => 若(and(eq(c1, c2), and(taintListEq(e1, e2), levelListEq(l1, l2, b))),
+          sameAppPop(st, b), 0);
+        Sort(l) => 0; Var(i) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      App(f1, a1) => 配 bb {
+        App(f2, a2) => sameAppStep(f1, f2, add(depth, 1), PushTPW(a1, a2, add(depth, 1), st), b);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; Let(d, v, bd) => 0;
+      };
+      Pi(r1, de1, le1, d1, c1) => 配 bb {
+        Pi(r2, de2, le2, d2, c2) => 若(and(taintEq(de1, de2), taintEq(le1, le2)),
+          sameAppStep(d1, d2, add(depth, 1), PushTPW(c1, c2, add(depth, 1), st), b), 0);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Lam(r1, de1, ce1, d1, bd1) => 配 bb {
+        Lam(r2, de2, ce2, d2, bd2) => 若(and(taintEq(de1, de2), taintEq(ce1, ce2)),
+          sameAppStep(d1, d2, add(depth, 1), PushTPW(bd1, bd2, add(depth, 1), st), b), 0);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Let(d1, v1, b1) => 0;
+    }));
+}
+
+函 sameAppPop(st:TermPairWork, b:Bytes) -> i64 {
+  返 配 st {
+    NilTPW => 1;
+    PushTPW(a, bb, depth, rest) => sameAppStep(a, bb, depth, rest, b);
+  };
+}
+
+函 sameApplication(a:Term, bb:Term, depth:i64, b:Bytes) -> i64 {
+  返 sameAppStep(a, bb, depth, NilTPW, b);
+}
+
+// AppHeadInfo and helpers for is_def_eq.
+型 AppHeadInfo { HeadInfo(head:Term, argCount:i64, transId:i64, isPropCtorThm:i64, maybeProp:i64); }
+
+函 headTyCanReturnProp(env:Env, ty:Term, argCount:i64) -> i64 {
+  返 若(eq(argCount, 0), {
+    返 配 unfoldAppsHead(ty) {
+      Sort(l) => 0;
+      Const(cid, ls, es) => 配 envGet(env, cid) {
+        SomeDecl(d) => 配 d {
+          EnvDecl(did, dn, lp, cs, ep, ef, dty, dk) => 配 dk {
+            KInd(info) => 配 info { IInfo(np, ni, rl, ale, cids, rid) =>
+              配 rl { LSucc(x) => 0; LZero => 1; LMax(x, y) => 1; LIMax(x, y) => 1; LParam(p) => 1; };
+            };
+            KDef(v, t) => 1; KThm(p) => 1; KCtor(c) => 1; KRec(r) => 1;
+          };
+        };
+        NoDecl => 1;
+      };
+      Var(i) => 1; Pi(r, d, l, dm, cd) => 1; Lam(r, d, c, dm, bd) => 1; App(f, a) => 1; Let(d, v, bd) => 1;
+    };
+  }, 配 ty {
+    Pi(r, de, le, d, cod) => headTyCanReturnProp(env, cod, sub(argCount, 1));
+    Sort(l) => 1; Var(i) => 1; Const(c, l, e) => 1; Lam(r, d, c, dm, bd) => 1; App(f, a) => 1; Let(d, v, bd) => 1;
+  });
+}
+
+函 unfoldAppsHead(t:Term) -> Term {
+  返 配 t {
+    App(f, a) => unfoldAppsHead(f);
+    Sort(l) => t; Var(i) => t; Const(c, l, e) => t; Pi(r, d, l, dm, cd) => t; Lam(r, d, c, dm, bd) => t; Let(d, v, bd) => t;
+  };
+}
+
+函 appHeadInfoLoop(env:Env, t:Term, argCount:i64, depth:i64, b:Bytes) -> AppHeadInfo {
+  返 配 t {
+    App(f, a) => {
+      令 d1 = add(depth, 1);
+      返 若(or(eq(checkDepth(b, d1), 0), eq(chargeTraversal(b), 0)),
+        HeadInfo(t, argCount, -1, 0, 1),
+        appHeadInfoLoop(env, f, add(argCount, 1), d1, b));
+    };
+    Const(id, ls, es) => 配 envGet(env, id) {
+      NoDecl => HeadInfo(t, argCount, -1, 0, 0);
+      SomeDecl(d) => 配 d {
+        EnvDecl(did, dn, lp, cs, ep, ef, ty, dk) => 配 dk {
+          KDef(v, trans) => HeadInfo(t, argCount, 若(trans, id, -1), 0, headTyCanReturnProp(env, ty, argCount));
+          KThm(p) => HeadInfo(t, argCount, -1, 1, 1);
+          KCtor(cinfo) => {
+            令 indId = 配 cinfo { CInfo(ii, ci, np, nf, fs, rfs, ri) => ii; };
+            令 canBeProp = 配 envGet(env, indId) {
+              NoDecl => 1;
+              SomeDecl(idDecl) => 配 idDecl {
+                EnvDecl(i1, i2, i3, i4, i5, i6, i7, idk) => 配 idk {
+                  KInd(info) => 配 info { IInfo(np, ni, rl, ale, cids, rid) =>
+                    配 rl { LSucc(x) => 0; LZero => 1; LMax(x, y) => 1; LIMax(x, y) => 1; LParam(p) => 1; };
+                  };
+                  KDef(v, tr) => 1; KThm(p) => 1; KCtor(c) => 1; KRec(r) => 1;
+                };
+              };
+            };
+            返 HeadInfo(t, argCount, -1, canBeProp, canBeProp);
+          };
+          KRec(r) => HeadInfo(t, argCount, -1, 0, 1);
+          KInd(i) => HeadInfo(t, argCount, -1, 0, 0);
+        };
+      };
+    };
+    Sort(l) => HeadInfo(t, argCount, -1, 0, 0);
+    Pi(r, de, le, dm, cd) => HeadInfo(t, argCount, -1, 0, 0);
+    Var(i) => HeadInfo(t, argCount, -1, 0, 1);
+    Lam(r, de, ce, dm, bd) => HeadInfo(t, argCount, -1, 0, 1);
+    Let(dm, v, bd) => HeadInfo(t, argCount, -1, 0, 1);
+  };
+}
+
+函 headsCompatible(h1:Term, h2:Term, b:Bytes) -> i64 {
+  返 配 h1 {
+    Var(i) => 配 h2 { Var(j) => eq(i, j); Sort(l) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0; };
+    Sort(l1) => 配 h2 { Sort(l2) => levelEq(l1, l2, b); Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0; };
+    Const(c1, l1, e1) => 配 h2 {
+      Const(c2, l2, e2) => 若(and(eq(c1, c2), taintListEq(e1, e2)), levelListEq(l1, l2, b), 0);
+      Sort(l) => 0; Var(i) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+    };
+    Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+  };
+}
+
+函 isLimitCode(code:i64) -> i64 {
+  返 or(eq(code, 4), and(le(33, code), le(code, 37)));
+}
+
+函 isPropSortPair(a:Term, bb:Term) -> i64 {
+  返 配 a {
+    Sort(l1) => 配 bb { Sort(l2) => 1; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0; };
+    Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+  };
+}
+
+函 isAppPair(a:Term, bb:Term) -> i64 {
+  返 配 a {
+    App(f1, a1) => 配 bb { App(f2, a2) => 1; Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; Let(d, v, bd) => 0; };
+    Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; Let(d, v, bd) => 0;
+  };
+}
+
+函 termHeadMatches(a:Term, bb:Term) -> i64 {
+  返 配 a {
+    Sort(l1) => 配 bb { Sort(l2) => 1; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0; };
+    Var(i1) => 配 bb { Var(i2) => eq(i1, i2); Sort(l) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0; };
+    Const(c1, l1, e1) => 配 bb {
+      Const(c2, l2, e2) => and(eq(c1, c2), and(eq(levelListLen(l1, 0), levelListLen(l2, 0)), taintListEq(e1, e2)));
+      Sort(l) => 0; Var(i) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+    };
+    Pi(r1, de1, le1, d1, c1) => 配 bb {
+      Pi(r2, de2, le2, d2, c2) => and(eq(r1, r2), and(taintEq(de1, de2), taintEq(le1, le2)));
+      Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+    };
+    Lam(r1, de1, ce1, d1, b1) => 配 bb {
+      Lam(r2, de2, ce2, d2, b2) => and(eq(r1, r2), and(taintEq(de1, de2), taintEq(ce1, ce2)));
+      Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+    };
+    App(f1, a1) => 配 bb { App(f2, a2) => 1; Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; Let(d, v, bd) => 0; };
+    Let(d1, v1, b1) => 配 bb { Let(d2, v2, b2) => 1; Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; };
+  };
+}
+
+型 FailedCache { NilFC; ConsFC(epoch:i64, t1:Term, t2:Term, rest:FailedCache); }
+
+函 fcHit(fc:FailedCache, ep:i64, n1:Term, n2:Term, b:Bytes) -> i64 {
+  返 配 fc {
+    NilFC => 0;
+    ConsFC(fep, f1, f2, rest) =>
+      若(and(eq(fep, ep), and(termHeadMatches(f1, n1), termHeadMatches(f2, n2))),
+        若(and(termStructurallyEq(f1, n1, b), termStructurallyEq(f2, n2, b)), 1,
+          若(budgetErr(b), 0, fcHit(rest, ep, n1, n2, b))),
+        fcHit(rest, ep, n1, n2, b));
+  };
+}
+
+函 fcPrependCapped(fc:FailedCache, ep:i64, t1:Term, t2:Term, cap:i64) -> FailedCache {
+  返 ConsFC(ep, t1, t2, fcTrim(fc, sub(cap, 1)));
+}
+
+函 fcTrim(fc:FailedCache, rem:i64) -> FailedCache {
+  返 若(eq(rem, 0), NilFC, 配 fc {
+    NilFC => NilFC;
+    ConsFC(ep, a, b, rest) => ConsFC(ep, a, b, fcTrim(rest, sub(rem, 1)));
+  });
+}
+
+型 EqFrame {
+  NilEqF;
+  EqCheck(t1:Term, t2:Term, depth:i64, rest:EqFrame);
+  EqSetCtx(ctx:Ctx, epoch:i64, rest:EqFrame);
+  EqOrElseDelta(t1:Term, t2:Term, depth:i64, savedCtx:Ctx, savedEpoch:i64, rest:EqFrame);
+  EqMarkFail(epoch:i64, t1:Term, t2:Term, rest:EqFrame);
+}
+
+型 BacktrackRes { BtNone(fc:FailedCache); BtContinue(st:EqFrame, ctx:Ctx, ep:i64, fc:FailedCache); BtErr; }
+
+函 eqBacktrack(env:Env, st:EqFrame, fc:FailedCache, b:Bytes) -> BacktrackRes {
+  返 配 st {
+    NilEqF => BtNone(fc);
+    EqMarkFail(ep, t1, t2, rest) =>
+      eqBacktrack(env, rest, fcPrependCapped(fc, ep, t1, t2, 128), b);
+    EqOrElseDelta(t1, t2, depth, savedCtx, savedEp, rest) => {
+      令 u1 = whnfMode(env, savedCtx, t1, depth, 1, b);
+      返 若(budgetErr(b), BtErr, {
+        令 u2 = whnfMode(env, savedCtx, t2, depth, 1, b);
+        返 若(budgetErr(b), BtErr,
+          BtContinue(EqCheck(u1, u2, depth, EqMarkFail(savedEp, t1, t2, rest)), savedCtx, savedEp, fc));
+      });
+    };
+    EqCheck(a, bb, d, rest) => eqBacktrack(env, rest, fc, b);
+    EqSetCtx(c, e, rest) => eqBacktrack(env, rest, fc, b);
+  };
+}
+
+函 pushArgChecks(xs:TermList, ys:TermList, depth:i64, st:EqFrame) -> EqFrame {
+  返 配 xs {
+    NilTerm => st;
+    ConsTerm(x, rx) => 配 ys {
+      NilTerm => st;
+      ConsTerm(y, ry) => pushArgChecks(rx, ry, depth, EqCheck(x, y, depth, st));
+    };
+  };
+}
+
+函 tryProofIrrel(env:Env, ctx:Ctx, n1:Term, n2:Term, depth:i64, b:Bytes) -> i64 {
+  令 savedErr = bufReadU64(b, 72);
+  令 savedA1 = bufReadU64(b, 80);
+  令 savedA2 = bufReadU64(b, 88);
+  令 r1 = inferTypeInner(env, ctx, n1, add(depth, 1), b);
+  返 配 r1 {
+    InferErr => {
+      令 ec = budgetErr(b);
+      返 若(isLimitCode(ec), 0, {
+        令 clr = bufWriteU64(bufWriteU64(bufWriteU64(b, 72, savedErr), 80, savedA1), 88, savedA2);
+        返 0;
+      });
+    };
+    InferOk(ty1, ef1) => {
+      令 r2 = inferTypeInner(env, ctx, n2, add(depth, 1), b);
+      返 配 r2 {
+        InferErr => {
+          令 ec = budgetErr(b);
+          返 若(isLimitCode(ec), 0, {
+            令 clr = bufWriteU64(bufWriteU64(bufWriteU64(b, 72, savedErr), 80, savedA1), 88, savedA2);
+            返 0;
+          });
+        };
+        InferOk(ty2, ef2) => {
+          令 sl = checkTermIsSortInner(env, ctx, ty1, add(depth, 1), b);
+          返 配 sl {
+            SortErr => {
+              令 ec = budgetErr(b);
+              返 若(isLimitCode(ec), 0, {
+                令 clr = bufWriteU64(bufWriteU64(bufWriteU64(b, 72, savedErr), 80, savedA1), 88, savedA2);
+                返 0;
+              });
+            };
+            SortOk(sortLvl) => 若(levelIsAlwaysZero(sortLvl, b),
+              若(budgetErr(b), 0, isDefEqInner(env, ctx, ty1, ty2, add(depth, 1), b)),
+              0);
+          };
+        };
+      };
+    };
+  };
+}
+
+函 eqDoBacktrack(env:Env, ctx:Ctx, st:EqFrame, nextEp:i64, fc:FailedCache, b:Bytes) -> i64 {
+  返 配 eqBacktrack(env, st, fc, b) {
+    BtErr => 0;
+    BtNone(fc1) => 0;
+    BtContinue(st1, ctx1, ep1, fc1) => isDefEqLoop(env, ctx1, ep1, nextEp, st1, fc1, b);
+  };
+}
+
+函 eqEtaCheck(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+              lamFirst:i64, de1:Taint, ce1:Taint, dom1:Term, body1:Term, other:Term, depth:i64, b:Bytes) -> i64 {
+  返 配 inferTypeInner(env, ctx, other, add(depth, 1), b) {
+    InferErr => 0;
+    InferOk(otherTy, otEff) => {
+      令 oNorm = whnfMode(env, ctx, otherTy, add(depth, 1), 2, b);
+      返 若(budgetErr(b), 0, 配 oNorm {
+        Pi(orole, ode, ole, odom, ocod) =>
+          若(and(taintEq(ode, de1), and(taintEq(ole, ce1), isDefEqInner(env, ctx, dom1, odom, add(depth, 1), b))), {
+            令 shifted = termShift(other, 1, 0, b);
+            返 若(budgetErr(b), 0, {
+              令 applied = App(shifted, Var(0));
+              令 ne = add(nextEp, 1);
+              令 innerCtx = ConsCtx(Local(dom1, de1, NoTerm), ctx);
+              令 lhs = 若(lamFirst, body1, applied);
+              令 rhs = 若(lamFirst, applied, body1);
+              令 nextSt = EqCheck(lhs, rhs, add(depth, 1), EqSetCtx(ctx, ep, st));
+              返 isDefEqLoop(env, innerCtx, ne, ne, nextSt, fc, b);
+            });
+          }, 若(budgetErr(b), 0, eqDoBacktrack(env, ctx, st, nextEp, fc, b)));
+        Sort(l) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+        Var(i) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+        Const(c, l, e) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+        Lam(r, d, c, dm, bd) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+        App(f, x) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+        Let(d, v, bd) => eqDoBacktrack(env, ctx, st, nextEp, fc, b);
+      });
+    };
+  };
+}
+
+函 eqHeadFallthrough(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+                     n1:Term, n2:Term, depth:i64, b:Bytes) -> i64 {
+  令 info1 = appHeadInfoLoop(env, n1, 0, 0, b);
+  返 若(budgetErr(b), 0, {
+    令 info2 = appHeadInfoLoop(env, n2, 0, 0, b);
+    返 若(budgetErr(b), 0, 配 info1 { HeadInfo(h1, ac1, tid1, pc1, mp1) =>
+      配 info2 { HeadInfo(h2, ac2, tid2, pc2, mp2) => {
+        令 ranEarlyPi = or(pc1, pc2);
+        返 若(ranEarlyPi, 若(tryProofIrrel(env, ctx, n1, n2, depth, b),
+            isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+            若(budgetErr(b), 0, eqAfterEarlyPi(env, ctx, ep, nextEp, st, fc, n1, n2,
+              h1, ac1, tid1, mp1, h2, ac2, tid2, mp2, ranEarlyPi, depth, b))),
+          eqAfterEarlyPi(env, ctx, ep, nextEp, st, fc, n1, n2,
+            h1, ac1, tid1, mp1, h2, ac2, tid2, mp2, ranEarlyPi, depth, b));
+      }; }; });
+  });
+}
+
+函 eqAfterEarlyPi(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+                  n1:Term, n2:Term, h1:Term, ac1:i64, tid1:i64, mp1:i64,
+                  h2:Term, ac2:i64, tid2:i64, mp2:i64, ranEarlyPi:i64, depth:i64, b:Bytes) -> i64 {
+  返 若(and(ne_cur(tid1, -1), and(eq(tid1, tid2), and(eq(ac1, ac2), lt(0, ac1)))),
+    若(headsCompatible(h1, h2, b), {
+      令 fbSt = EqOrElseDelta(n1, n2, depth, ctx, ep, st);
+      令 u1 = unfoldAppsRev(n1, b);
+      令 u2 = unfoldAppsRev(n2, b);
+      返 若(budgetErr(b), 0, 配 u1 { Unfolded(uh1, revA1) => 配 u2 { Unfolded(uh2, revA2) =>
+        isDefEqLoop(env, ctx, ep, nextEp, pushArgChecks(revA1, revA2, add(depth, 1), fbSt), fc, b);
+      }; });
+    }, 若(budgetErr(b), 0, eqNonDeltaApp(env, ctx, ep, nextEp, st, fc, n1, n2, h1, ac1, tid1, mp1, h2, ac2, tid2, mp2, ranEarlyPi, depth, b))),
+    eqNonDeltaApp(env, ctx, ep, nextEp, st, fc, n1, n2, h1, ac1, tid1, mp1, h2, ac2, tid2, mp2, ranEarlyPi, depth, b));
+}
+
+函 eqNonDeltaApp(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+                 n1:Term, n2:Term, h1:Term, ac1:i64, tid1:i64, mp1:i64,
+                 h2:Term, ac2:i64, tid2:i64, mp2:i64, ranEarlyPi:i64, depth:i64, b:Bytes) -> i64 {
+  返 若(and(isAppPair(n1, n2), and(eq(tid1, -1), eq(tid2, -1))), {
+    返 若(and(eq(ranEarlyPi, 0), and(mp1, mp2)),
+      若(tryProofIrrel(env, ctx, n1, n2, depth, b),
+        isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+        若(budgetErr(b), 0, eqNonDeltaAppBody(env, ctx, ep, nextEp, st, fc, n1, n2, h1, ac1, h2, ac2, depth, b))),
+      eqNonDeltaAppBody(env, ctx, ep, nextEp, st, fc, n1, n2, h1, ac1, h2, ac2, depth, b));
+  }, eqDeltaStep(env, ctx, ep, nextEp, st, fc, n1, n2, tid1, mp1, tid2, mp2, ranEarlyPi, depth, b));
+}
+
+函 eqNonDeltaAppBody(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+                     n1:Term, n2:Term, h1:Term, ac1:i64, h2:Term, ac2:i64, depth:i64, b:Bytes) -> i64 {
+  返 若(and(eq(ac1, ac2), headsCompatible(h1, h2, b)), {
+    令 u1 = unfoldAppsRev(n1, b);
+    令 u2 = unfoldAppsRev(n2, b);
+    返 若(budgetErr(b), 0, 配 u1 { Unfolded(uh1, revA1) => 配 u2 { Unfolded(uh2, revA2) =>
+      isDefEqLoop(env, ctx, ep, nextEp, pushArgChecks(revA1, revA2, add(depth, 1), st), fc, b);
+    }; });
+  }, 若(budgetErr(b), 0, eqDoBacktrack(env, ctx, st, nextEp, fc, b)));
+}
+
+函 eqDeltaStep(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+               n1:Term, n2:Term, tid1:i64, mp1:i64, tid2:i64, mp2:i64, ranEarlyPi:i64, depth:i64, b:Bytes) -> i64 {
+  返 若(and(ne_cur(tid1, -1), ne_cur(tid2, -1)), {
+    令 u1 = 若(le(tid2, tid1), whnfMode(env, ctx, n1, depth, 1, b), n1);
+    令 u2 = 若(budgetErr(b), n2, 若(le(tid1, tid2), whnfMode(env, ctx, n2, depth, 1, b), n2));
+    返 若(budgetErr(b), 0, isDefEqLoop(env, ctx, ep, nextEp, EqCheck(u1, u2, depth, st), fc, b));
+  }, 若(ne_cur(tid1, -1), {
+    令 u1 = whnfMode(env, ctx, n1, depth, 1, b);
+    返 若(budgetErr(b), 0, isDefEqLoop(env, ctx, ep, nextEp, EqCheck(u1, n2, depth, st), fc, b));
+  }, 若(ne_cur(tid2, -1), {
+    令 u2 = whnfMode(env, ctx, n2, depth, 1, b);
+    返 若(budgetErr(b), 0, isDefEqLoop(env, ctx, ep, nextEp, EqCheck(n1, u2, depth, st), fc, b));
+  }, 若(and(eq(ranEarlyPi, 0), and(mp1, mp2)),
+    若(tryProofIrrel(env, ctx, n1, n2, depth, b),
+      isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+      若(budgetErr(b), 0, eqDoBacktrack(env, ctx, st, nextEp, fc, b))),
+    eqDoBacktrack(env, ctx, st, nextEp, fc, b)))));
+}
+
+函 eqMatchNodes(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache,
+                n1:Term, n2:Term, depth:i64, b:Bytes) -> i64 {
+  返 配 n1 {
+    Sort(l1) => 配 n2 {
+      Sort(l2) => 若(levelEq(l1, l2, b),
+        isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+        若(budgetErr(b), 0, eqDoBacktrack(env, ctx, st, nextEp, fc, b)));
+      Var(i) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Const(c, l, e) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+    Var(i1) => 配 n2 {
+      Var(i2) => 若(eq(i1, i2),
+        isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+        eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b));
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      Sort(l) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Const(c, l, e) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+    Const(c1, l1, e1) => 配 n2 {
+      Const(c2, l2, e2) => 若(and(eq(c1, c2), and(taintListEq(e1, e2), levelListEq(l1, l2, b))),
+        isDefEqLoop(env, ctx, ep, nextEp, st, fc, b),
+        若(budgetErr(b), 0, eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b)));
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      Sort(l) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Var(i) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+    Pi(r1, de1, le1, d1, c1) => 配 n2 {
+      Pi(r2, de2, le2, d2, c2) => 若(and(taintEq(de1, de2), taintEq(le1, le2)), {
+        令 ne = add(nextEp, 1);
+        令 innerCtx = ConsCtx(Local(d1, de1, NoTerm), ctx);
+        令 nextSt = EqCheck(d1, d2, add(depth, 1),
+          EqSetCtx(innerCtx, ne, EqCheck(c1, c2, add(depth, 1), EqSetCtx(ctx, ep, st))));
+        返 isDefEqLoop(env, ctx, ep, ne, nextSt, fc, b);
+      }, eqDoBacktrack(env, ctx, st, nextEp, fc, b));
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      Sort(l) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Var(i) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Const(c, l, e) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+    Lam(r1, de1, ce1, d1, bd1) => 配 n2 {
+      Lam(r2, de2, ce2, d2, bd2) => 若(and(taintEq(de1, de2), taintEq(ce1, ce2)), {
+        令 ne = add(nextEp, 1);
+        令 innerCtx = ConsCtx(Local(d1, de1, NoTerm), ctx);
+        令 nextSt = EqCheck(d1, d2, add(depth, 1),
+          EqSetCtx(innerCtx, ne, EqCheck(bd1, bd2, add(depth, 1), EqSetCtx(ctx, ep, st))));
+        返 isDefEqLoop(env, ctx, ep, ne, nextSt, fc, b);
+      }, eqDoBacktrack(env, ctx, st, nextEp, fc, b));
+      Sort(l) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+      Var(i) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+      Const(c, l, e) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+      App(f, x) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+      Let(d, v, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 1, de1, ce1, d1, bd1, n2, depth, b);
+    };
+    App(f1, a1) => 配 n2 {
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      Sort(l) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Var(i) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Const(c, l, e) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+    Let(d1, v1, bd1) => 配 n2 {
+      Lam(r, d, c, dm, bd) => eqEtaCheck(env, ctx, ep, nextEp, st, fc, 0, d, c, dm, bd, n1, depth, b);
+      Sort(l) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Var(i) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Const(c, l, e) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Pi(r, d, l, dm, cd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      App(f, x) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+      Let(d, v, bd) => eqHeadFallthrough(env, ctx, ep, nextEp, st, fc, n1, n2, depth, b);
+    };
+  };
+}
+
+函 isDefEqLoop(env:Env, ctx:Ctx, ep:i64, nextEp:i64, st:EqFrame, fc:FailedCache, b:Bytes) -> i64 {
+  返 配 st {
+    NilEqF => 1;
+    EqSetCtx(nc, nep, rest) => isDefEqLoop(env, nc, nep, nextEp, rest, fc, b);
+    EqOrElseDelta(t1, t2, d, sc, se, rest) => isDefEqLoop(env, ctx, ep, nextEp, rest, fc, b);
+    EqMarkFail(fep, t1, t2, rest) => isDefEqLoop(env, ctx, ep, nextEp, rest, fc, b);
+    EqCheck(t1, t2, depth, rest) =>
+      若(or(eq(checkDepth(b, depth), 0), eq(chargeStep(b), 0)), 0,
+      若(sameApplication(t1, t2, depth, b), isDefEqLoop(env, ctx, ep, nextEp, rest, fc, b),
+      若(budgetErr(b), 0,
+      若(isPropSortPair(t1, t2), eqDoBacktrack(env, ctx, rest, nextEp, fc, b), {
+        令 n1 = whnfMode(env, ctx, t1, depth, 0, b);
+        返 若(budgetErr(b), 0, {
+          令 n2 = whnfMode(env, ctx, t2, depth, 0, b);
+          返 若(budgetErr(b), 0,
+            若(fcHit(fc, ep, n1, n2, b),
+              若(budgetErr(b), 0, eqDoBacktrack(env, ctx, rest, nextEp, fc, b)),
+              若(budgetErr(b), 0,
+                若(sameApplication(n1, n2, depth, b),
+                  isDefEqLoop(env, ctx, ep, nextEp, rest, fc, b),
+                  若(budgetErr(b), 0, eqMatchNodes(env, ctx, ep, nextEp, rest, fc, n1, n2, depth, b))))));
+        });
+      }))));
+  };
+}
+
+函 isDefEqInner(env:Env, ctx:Ctx, a:Term, bb:Term, depth:i64, b:Bytes) -> i64 {
+  返 若(sameApplication(a, bb, depth, b), 1,
+    若(budgetErr(b), 0,
+      isDefEqLoop(env, ctx, 0, 0, EqCheck(a, bb, depth, NilEqF), NilFC, b)));
+}
+
+函 isDefEqWithCtx(env:Env, ctx:Ctx, a:Term, bb:Term, b:Bytes) -> i64 {
+  返 isDefEqInner(env, ctx, a, bb, 0, b);
+}
+
+// Type & taint inference.
+型 SortRes { SortOk(l:Level); SortErr; }
+型 InferRes { InferOk(ty:Term, eff:Taint); InferErr; }
+型 InferVal { IV(ty:Term, eff:Taint); }
+型 InferValList { NilIV; ConsIV(head:InferVal, tail:InferValList); }
+
+型 InferFrame {
+  NilIF;
+  IFVisit(node:Term, depth:i64, rest:InferFrame);
+  IFAfterPiDom(dom:Term, cod:Term, de:Taint, le:Taint, depth:i64, rest:InferFrame);
+  IFFinishPi(de:Taint, le:Taint, depth:i64, prevCtx:Ctx, rest:InferFrame);
+  IFAfterLamDom(role:i64, dom:Term, body:Term, de:Taint, ce:Taint, depth:i64, rest:InferFrame);
+  IFFinishLam(role:i64, de:Taint, ce:Taint, outerCap:Taint, domTy:Term, prevCtx:Ctx, rest:InferFrame);
+  IFFinishApp(arg:Term, depth:i64, rest:InferFrame);
+  IFAfterLetDom(dom:Term, val:Term, body:Term, depth:i64, rest:InferFrame);
+  IFAfterLetVal(dom:Term, val:Term, body:Term, depth:i64, rest:InferFrame);
+  IFFinishLet(val:Term, prevCtx:Ctx, rest:InferFrame);
+}
+
+函 outerCaptureEffLoop(fvs:ListI64, ctx:Ctx, cl:i64, acc:Taint, b:Bytes) -> Taint {
+  返 配 fvs {
+    NilI => acc;
+    ConsI(fv, rest) => 若(le(1, fv), {
+      令 outerIdx = sub(fv, 1);
+      返 若(lt(outerIdx, cl), 配 ctxNth(ctx, outerIdx) {
+        Local(ty, ef, v) => {
+          令 next = joinTaint(acc, ef, b);
+          返 若(budgetErr(b), acc, outerCaptureEffLoop(rest, ctx, cl, next, b));
+        };
+      }, outerCaptureEffLoop(rest, ctx, cl, acc, b));
+    }, outerCaptureEffLoop(rest, ctx, cl, acc, b));
+  };
+}
+
+函 inferLoop(env:Env, ctx:Ctx, st:InferFrame, res:InferValList, b:Bytes) -> InferRes {
+  返 配 st {
+    NilIF => 配 res { NilIV => InferErr; ConsIV(v, r) => 配 v { IV(ty, ef) => InferOk(ty, ef); }; };
+    IFVisit(node, depth, rest) =>
+      若(or(eq(checkDepth(b, depth), 0), eq(chargeStep(b), 0)), InferErr,
+      配 node {
+        Sort(l) => inferLoop(env, ctx, rest, ConsIV(IV(Sort(LSucc(l)), cleanS1()), res), b);
+        Var(i) => {
+          令 cl = ctxLen(ctx, 0);
+          返 若(le(cl, i), {
+            令 f = failKernel(b, 21, i, cl);
+            返 InferErr;
+          }, 配 ctxNth(ctx, i) {
+            Local(ty, ef, v) => {
+              令 sty = termShift(ty, add(i, 1), 0, b);
+              返 若(budgetErr(b), InferErr, inferLoop(env, ctx, rest, ConsIV(IV(sty, ef), res), b));
+            };
+          });
+        };
+        Const(cid, ls, es) => 配 envGet(env, cid) {
+          NoDecl => { 令 f = failKernel(b, 22, cid, 0); 返 InferErr; };
+          SomeDecl(decl) => 配 decl {
+            EnvDecl(did, dn, dlp, dcs, dep, deff, dty, dk) => {
+              令 lGot = levelListLen(ls, 0);
+              令 eGot = taintListLen(es, 0);
+              返 若(eq(lGot, dlp),
+                若(eq(eGot, dep), {
+                  令 eff0 = substEffVars(deff, es, b);
+                  返 若(budgetErr(b), InferErr, {
+                    令 eff1 = joinEffList(es, eff0, b);
+                    返 若(or(budgetErr(b), eq(forbidReadingU(eff1, b), 0)), InferErr, {
+                      令 instTy = termInst(dty, ls, es, b);
+                      返 若(budgetErr(b), InferErr,
+                        inferLoop(env, ctx, rest, ConsIV(IV(instTy, eff1), res), b));
+                    });
+                  });
+                }, { 令 f = failKernel(b, 10, dep, eGot); 返 InferErr; }),
+                { 令 f = failKernel(b, 3, dlp, lGot); 返 InferErr; });
+            };
+          };
+        };
+        Pi(r, de, le, dom, cod) =>
+          若(or(eq(forbidReadingU(de, b), 0), eq(forbidReadingU(le, b), 0)), InferErr,
+            inferLoop(env, ctx,
+              IFVisit(dom, add(depth, 1), IFAfterPiDom(dom, cod, de, le, depth, rest)), res, b));
+        Lam(role, de, ce, dom, body) =>
+          若(or(eq(forbidReadingU(de, b), 0), eq(forbidReadingU(ce, b), 0)), InferErr,
+            inferLoop(env, ctx,
+              IFVisit(dom, add(depth, 1), IFAfterLamDom(role, dom, body, de, ce, depth, rest)), res, b));
+        App(f, a) => inferLoop(env, ctx,
+          IFVisit(f, add(depth, 1), IFVisit(a, add(depth, 1), IFFinishApp(a, depth, rest))), res, b);
+        Let(dom, val, body) => inferLoop(env, ctx,
+          IFVisit(dom, add(depth, 1), IFAfterLetDom(dom, val, body, depth, rest)), res, b);
+      });
+    IFAfterPiDom(dom, cod, de, le, depth, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(v, rtail) => 配 v {
+        IV(domSortTy, domInfEff) => {
+          令 normDom = whnfMode(env, ctx, domSortTy, depth, 2, b);
+          返 若(budgetErr(b), InferErr, 配 normDom {
+            Sort(u1) => {
+              令 innerCtx = ConsCtx(Local(dom, de, NoTerm), ctx);
+              返 inferLoop(env, innerCtx,
+                IFVisit(cod, add(depth, 1), IFFinishPi(de, le, depth, ctx, rest)),
+                ConsIV(IV(Sort(u1), domInfEff), rtail), b);
+            };
+            Var(i) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Const(c, l, e) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Pi(r, d, l, dm, cd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            App(f, x) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Let(d, vl, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          });
+        };
+      };
+    };
+    IFFinishPi(de, le, depth, prevCtx, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(vcod, t1) => 配 t1 {
+        NilIV => InferErr;
+        ConsIV(vdom, t2) => 配 vcod { IV(codSortTy, codInfEff) => 配 vdom { IV(domSortW, domInfEff) => {
+          令 normCod = whnfMode(env, ctx, codSortTy, depth, 2, b);
+          返 若(budgetErr(b), InferErr, 配 normCod {
+            Sort(u2) => 配 domSortW {
+              Sort(u1) => {
+                令 e1 = joinTaint(domInfEff, codInfEff, b);
+                令 e2 = 若(budgetErr(b), e1, joinTaint(e1, de, b));
+                令 e3 = 若(budgetErr(b), e2, joinTaint(e2, le, b));
+                返 若(budgetErr(b), InferErr,
+                  inferLoop(env, prevCtx, rest, ConsIV(IV(Sort(LIMax(u1, u2)), e3), t2), b));
+              };
+              Var(i) => InferErr; Const(c, l, e) => InferErr; Pi(r, d, l, dm, cd) => InferErr;
+              Lam(r, d, c, dm, bd) => InferErr; App(f, x) => InferErr; Let(d, vl, bd) => InferErr;
+            };
+            Var(i) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Const(c, l, e) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Pi(r, d, l, dm, cd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            App(f, x) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+            Let(d, vl, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          });
+        }; }; };
+      };
+    };
+    IFAfterLamDom(role, dom, body, de, ce, depth, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(v, rtail) => 配 v { IV(domSortTy, domInfEff) => {
+        令 normDom = whnfMode(env, ctx, domSortTy, depth, 2, b);
+        返 若(budgetErr(b), InferErr, 配 normDom {
+          Sort(u1) => {
+            令 fvs = collectFreeVars(body, b);
+            令 outerCap = 若(budgetErr(b), cleanS1(), outerCaptureEffLoop(fvs, ctx, ctxLen(ctx, 0), cleanS1(), b));
+            返 若(budgetErr(b), InferErr, {
+              令 innerCtx = ConsCtx(Local(dom, de, NoTerm), ctx);
+              返 inferLoop(env, innerCtx,
+                IFVisit(body, add(depth, 1), IFFinishLam(role, de, ce, outerCap, dom, ctx, rest)),
+                ConsIV(IV(termProp(), domInfEff), rtail), b);
+            });
+          };
+          Var(i) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          Const(c, l, e) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          Pi(r, d, l, dm, cd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          App(f, x) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+          Let(d, vl, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 InferErr; };
+        });
+      }; };
+    };
+    IFFinishLam(role, de, ce, outerCap, domTy, prevCtx, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(vbody, t1) => 配 t1 {
+        NilIV => InferErr;
+        ConsIV(vdom, t2) => 配 vbody { IV(bodyTy, bodyEff) => 配 vdom { IV(ph, domInfEff) =>
+          若(and(leTaint(outerCap, ce), leTaint(bodyEff, ce)), {
+            令 e1 = joinTaint(domInfEff, de, b);
+            令 lamEff = 若(budgetErr(b), e1, joinTaint(e1, ce, b));
+            返 若(budgetErr(b), InferErr,
+              inferLoop(env, prevCtx, rest, ConsIV(IV(Pi(role, de, ce, domTy, bodyTy), lamEff), t2), b));
+          }, { 令 f = failKernel(b, 30, 0, 0); 返 InferErr; });
+        }; };
+      };
+    };
+    IFFinishApp(arg, depth, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(varg, t1) => 配 t1 {
+        NilIV => InferErr;
+        ConsIV(vfn, t2) => 配 varg { IV(argTy, argEff) => 配 vfn { IV(fnTy, fnEff) => {
+          令 normFn = whnfMode(env, ctx, fnTy, depth, 2, b);
+          返 若(budgetErr(b), InferErr, 配 normFn {
+            Pi(role, de, le, dom, cod) =>
+              若(isDefEqInner(env, ctx, argTy, dom, add(depth, 1), b),
+                若(leTaint(argEff, de), {
+                  令 resTy = termSubstTop(cod, arg, b);
+                  令 e1 = 若(budgetErr(b), fnEff, joinTaint(fnEff, argEff, b));
+                  令 resEff = 若(budgetErr(b), e1, joinTaint(e1, le, b));
+                  返 若(budgetErr(b), InferErr,
+                    inferLoop(env, ctx, rest, ConsIV(IV(resTy, resEff), t2), b));
+                }, { 令 f = failKernel(b, 29, 0, 0); 返 InferErr; }),
+                { 令 f = failKernel(b, 27, 0, 0); 返 InferErr; });
+            Sort(l) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+            Var(i) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+            Const(c, l, e) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+            Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+            App(f, x) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+            Let(d, vl, bd) => { 令 f = failKernel(b, 25, 0, 0); 返 InferErr; };
+          });
+        }; }; };
+      };
+    };
+    IFAfterLetDom(dom, val, body, depth, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(v, rtail) => 配 v { IV(domSortTy, domInfEff) => {
+        令 normDom = whnfMode(env, ctx, domSortTy, depth, 2, b);
+        返 若(budgetErr(b), InferErr, 配 normDom {
+          Sort(u) => inferLoop(env, ctx,
+            IFVisit(val, add(depth, 1), IFAfterLetVal(dom, val, body, depth, rest)),
+            ConsIV(IV(termProp(), domInfEff), rtail), b);
+          Var(i) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+          Const(c, l, e) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+          Pi(r, d, l, dm, cd) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+          Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+          App(f, x) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+          Let(d, vl, bd) => { 令 f = failKernel(b, 31, 0, 0); 返 InferErr; };
+        });
+      }; };
+    };
+    IFAfterLetVal(dom, val, body, depth, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(vval, t1) => 配 t1 {
+        NilIV => InferErr;
+        ConsIV(vdom, t2) => 配 vval { IV(valTy, valEff) => 配 vdom { IV(ph, domInfEff) =>
+          若(isDefEqInner(env, ctx, valTy, dom, add(depth, 1), b), {
+            令 prefixEff = joinTaint(domInfEff, valEff, b);
+            返 若(budgetErr(b), InferErr, {
+              令 innerCtx = ConsCtx(Local(dom, prefixEff, SomeTerm(val)), ctx);
+              返 inferLoop(env, innerCtx,
+                IFVisit(body, add(depth, 1), IFFinishLet(val, ctx, rest)),
+                ConsIV(IV(termProp(), prefixEff), t2), b);
+            });
+          }, { 令 f = failKernel(b, 27, 0, 0); 返 InferErr; });
+        }; };
+      };
+    };
+    IFFinishLet(val, prevCtx, rest) => 配 res {
+      NilIV => InferErr;
+      ConsIV(vbody, t1) => 配 t1 {
+        NilIV => InferErr;
+        ConsIV(vpref, t2) => 配 vbody { IV(bodyTy, bodyEff) => 配 vpref { IV(ph, prefixEff) => {
+          令 totalEff = joinTaint(prefixEff, bodyEff, b);
+          令 resTy = 若(budgetErr(b), bodyTy, termSubstTop(bodyTy, val, b));
+          返 若(budgetErr(b), InferErr,
+            inferLoop(env, prevCtx, rest, ConsIV(IV(resTy, totalEff), t2), b));
+        }; }; };
+      };
+    };
+  };
+}
+
+函 inferTypeInner(env:Env, ctx:Ctx, root:Term, baseDepth:i64, b:Bytes) -> InferRes {
+  返 inferLoop(env, ctx, IFVisit(root, baseDepth, NilIF), NilIV, b);
+}
+
+函 inferTypeWithCtx(env:Env, ctx:Ctx, root:Term, b:Bytes) -> InferRes {
+  返 inferTypeInner(env, ctx, root, 0, b);
+}
+
+函 checkTermIsSortInner(env:Env, ctx:Ctx, t:Term, depth:i64, b:Bytes) -> SortRes {
+  返 配 inferTypeInner(env, ctx, t, depth, b) {
+    InferErr => SortErr;
+    InferOk(ty, ef) => {
+      令 norm = whnfMode(env, ctx, ty, depth, 2, b);
+      返 若(budgetErr(b), SortErr, 配 norm {
+        Sort(l) => SortOk(l);
+        Var(i) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+        Const(c, l, e) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+        Pi(r, d, l, dm, cd) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+        Lam(r, d, c, dm, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+        App(f, x) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+        Let(d, v, bd) => { 令 f = failKernel(b, 26, 0, 0); 返 SortErr; };
+      });
+    };
+  };
+}
+
+函 checkTermIsSort(env:Env, ctx:Ctx, t:Term, b:Bytes) -> SortRes {
+  返 checkTermIsSortInner(env, ctx, t, 0, b);
+}

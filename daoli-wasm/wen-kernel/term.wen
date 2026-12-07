@@ -1,0 +1,386 @@
+// Strictly 7-constructor de Bruijn Term AST with RoleSlot and explicit taint annotations.
+
+型 Term {
+  Sort(l:Level);
+  Var(idx:i64);
+  Const(id:i64, lvls:LevelList, effs:TaintList);
+  Pi(role:i64, domEff:Taint, latentEff:Taint, dom:Term, cod:Term);
+  Lam(role:i64, domEff:Taint, captureEff:Taint, dom:Term, body:Term);
+  App(fn:Term, arg:Term);
+  Let(dom:Term, val:Term, body:Term);
+}
+
+型 TermList { NilTerm; ConsTerm(head:Term, tail:TermList); }
+
+函 revTermList(xs:TermList, acc:TermList) -> TermList {
+  返 配 xs { NilTerm => acc; ConsTerm(h, t) => revTermList(t, ConsTerm(h, acc)); };
+}
+
+函 termListLen(xs:TermList, n:i64) -> i64 {
+  返 配 xs { NilTerm => n; ConsTerm(h, t) => termListLen(t, add(n, 1)); };
+}
+
+函 nthTerm(xs:TermList, idx:i64) -> Term {
+  返 配 xs {
+    NilTerm => Sort(LZero);
+    ConsTerm(h, t) => 若(eq(idx, 0), h, nthTerm(t, sub(idx, 1)));
+  };
+}
+
+函 termProp() -> Term { 返 Sort(LZero); }
+函 termType0() -> Term { 返 Sort(LSucc(LZero)); }
+
+// Iterative rewrite engine supporting:
+//   mode = 0: shift(amount, cutoff)
+//   mode = 1: substTop(arg)
+//   mode = 2: instLevelsAndEffs(levels, effs)
+//   mode = 3: substPrefix(subCount, ctorArgs, recLvls, recEffs) (for BuildRecIhCallback)
+型 RewriteFrame {
+  NilRF;
+  RFVisit(node:Term, cut:i64, depth:i64, rest:RewriteFrame);
+  RFPi(role:i64, de:Taint, le:Taint, rest:RewriteFrame);
+  RFLam(role:i64, de:Taint, ce:Taint, rest:RewriteFrame);
+  RFApp(rest:RewriteFrame);
+  RFLet(rest:RewriteFrame);
+}
+
+函 instLevelListLoop(ls:LevelList, args:LevelList, acc:LevelList, b:Bytes) -> LevelList {
+  返 配 ls {
+    NilLevel => revLevelList(acc, NilLevel);
+    ConsLevel(l, rest) => {
+      令 nl = levelSubst(l, args, b);
+      返 若(budgetErr(b), NilLevel, instLevelListLoop(rest, args, ConsLevel(nl, acc), b));
+    };
+  };
+}
+
+函 instTaintListLoop(es:TaintList, args:TaintList, acc:TaintList, b:Bytes) -> TaintList {
+  返 配 es {
+    NilTaint => revTaintList(acc, NilTaint);
+    ConsTaint(e, rest) => {
+      令 ne = substEffVars(e, args, b);
+      返 若(budgetErr(b), NilTaint, instTaintListLoop(rest, args, ConsTaint(ne, acc), b));
+    };
+  };
+}
+
+函 rewriteVar(mode:i64, i:i64, cut:i64, argAmt:i64, argTerm:Term, argsList:TermList, subCount:i64, b:Bytes) -> Term {
+  返 若(eq(mode, 0), {
+    // shift(amount=argAmt, cutoff=initialCutoff; cut = initialCutoff + binderDepth)
+    返 若(le(cut, i), {
+      令 sum = add(i, argAmt);
+      返 若(lt(sum, i), {
+        令 f = failKernel(b, 37, 0, 0);
+        返 Var(0);
+      }, Var(sum));
+    }, Var(i));
+  }, 若(eq(mode, 1), {
+    // substTop: i == cut -> argTerm.shift(cut, 0); i > cut -> Var(i - 1); else Var(i)
+    返 若(eq(i, cut), 若(eq(cut, 0), argTerm, termShift(argTerm, cut, 0, b)),
+      Var(若(lt(cut, i), sub(i, 1), i)));
+  }, 若(eq(mode, 3), {
+    // substPrefix: i < cut -> Var(i); rel = i - cut; rel < subCount -> argsList[subCount-1-rel].shift(cut,0); else Var(i - subCount)
+    返 若(lt(i, cut), Var(i), {
+      令 rel = sub(i, cut);
+      返 若(lt(rel, subCount),
+        termShift(nthTerm(argsList, sub(sub(subCount, 1), rel)), cut, 0, b),
+        Var(sub(i, subCount)));
+    });
+  }, Var(i))));
+}
+
+函 rewriteLoop(st:RewriteFrame, vals:TermList, mode:i64, argAmt:i64, argTerm:Term,
+               argsList:TermList, subCount:i64, lvls:LevelList, effs:TaintList, b:Bytes) -> Term {
+  返 配 st {
+    NilRF => 配 vals { NilTerm => termProp(); ConsTerm(v, r) => v; };
+    RFVisit(node, cut, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), termProp(),
+      若(eq(chargeTraversal(b), 0), termProp(),
+      配 node {
+        Sort(l) => 若(eq(mode, 2), {
+          令 nl = levelSubst(l, lvls, b);
+          返 若(budgetErr(b), termProp(),
+            rewriteLoop(rest, ConsTerm(Sort(nl), vals), mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+        }, 若(eq(chargeAlloc(b, 24), 0), termProp(),
+          rewriteLoop(rest, ConsTerm(Sort(l), vals), mode, argAmt, argTerm, argsList, subCount, lvls, effs, b)));
+        Var(i) => {
+          令 nv = rewriteVar(mode, i, cut, argAmt, argTerm, argsList, subCount, b);
+          返 若(budgetErr(b), termProp(),
+            rewriteLoop(rest, ConsTerm(nv, vals), mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+        };
+        Const(id, cls, ces) => {
+          令 ncl = levelListLen(cls, 0);
+          令 nce = taintListLen(ces, 0);
+          令 allocSz = add(32, mul(add(ncl, nce), 24));
+          返 若(eq(chargeAlloc(b, allocSz), 0), termProp(),
+            若(eq(mode, 2), {
+              令 nls = instLevelListLoop(cls, lvls, NilLevel, b);
+              返 若(budgetErr(b), termProp(), {
+                令 nes = instTaintListLoop(ces, effs, NilTaint, b);
+                返 若(budgetErr(b), termProp(),
+                  rewriteLoop(rest, ConsTerm(Const(id, nls, nes), vals),
+                    mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+              });
+            }, rewriteLoop(rest, ConsTerm(Const(id, cls, ces), vals),
+              mode, argAmt, argTerm, argsList, subCount, lvls, effs, b)));
+        };
+        Pi(role, de, le, dom, cod) => {
+          令 nde = 若(eq(mode, 2), substEffVars(de, effs, b), de);
+          返 若(budgetErr(b), termProp(), {
+            令 nle = 若(eq(mode, 2), substEffVars(le, effs, b), le);
+            返 若(budgetErr(b), termProp(),
+              rewriteLoop(
+                RFVisit(dom, cut, add(depth, 1),
+                  RFVisit(cod, add(cut, 1), add(depth, 1), RFPi(role, nde, nle, rest))),
+                vals, mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+          });
+        };
+        Lam(role, de, ce, dom, body) => {
+          令 nde = 若(eq(mode, 2), substEffVars(de, effs, b), de);
+          返 若(budgetErr(b), termProp(), {
+            令 nce = 若(eq(mode, 2), substEffVars(ce, effs, b), ce);
+            返 若(budgetErr(b), termProp(),
+              rewriteLoop(
+                RFVisit(dom, cut, add(depth, 1),
+                  RFVisit(body, add(cut, 1), add(depth, 1), RFLam(role, nde, nce, rest))),
+                vals, mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+          });
+        };
+        App(f, a) => rewriteLoop(
+          RFVisit(f, cut, add(depth, 1), RFVisit(a, cut, add(depth, 1), RFApp(rest))),
+          vals, mode, argAmt, argTerm, argsList, subCount, lvls, effs, b);
+        Let(dom, val, body) => rewriteLoop(
+          RFVisit(dom, cut, add(depth, 1),
+            RFVisit(val, cut, add(depth, 1),
+              RFVisit(body, add(cut, 1), add(depth, 1), RFLet(rest)))),
+          vals, mode, argAmt, argTerm, argsList, subCount, lvls, effs, b);
+      }));
+    RFPi(role, de, le, rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(cod, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(dom, t2) => 若(eq(chargeAlloc(b, 64), 0), termProp(),
+          rewriteLoop(rest, ConsTerm(Pi(role, de, le, dom, cod), t2),
+            mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+      };
+    };
+    RFLam(role, de, ce, rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(body, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(dom, t2) => 若(eq(chargeAlloc(b, 64), 0), termProp(),
+          rewriteLoop(rest, ConsTerm(Lam(role, de, ce, dom, body), t2),
+            mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+      };
+    };
+    RFApp(rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(a, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(f, t2) => 若(eq(chargeAlloc(b, 32), 0), termProp(),
+          rewriteLoop(rest, ConsTerm(App(f, a), t2),
+            mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+      };
+    };
+    RFLet(rest) => 配 vals {
+      NilTerm => termProp();
+      ConsTerm(body, t1) => 配 t1 {
+        NilTerm => termProp();
+        ConsTerm(val, t2) => 配 t2 {
+          NilTerm => termProp();
+          ConsTerm(dom, t3) => 若(eq(chargeAlloc(b, 48), 0), termProp(),
+            rewriteLoop(rest, ConsTerm(Let(dom, val, body), t3),
+              mode, argAmt, argTerm, argsList, subCount, lvls, effs, b));
+        };
+      };
+    };
+  };
+}
+
+函 termShift(t:Term, amount:i64, cutoff:i64, b:Bytes) -> Term {
+  返 rewriteLoop(RFVisit(t, cutoff, 0, NilRF), NilTerm, 0, amount, t, NilTerm, 0, NilLevel, NilTaint, b);
+}
+
+函 termSubstTop(t:Term, arg:Term, b:Bytes) -> Term {
+  返 rewriteLoop(RFVisit(t, 0, 0, NilRF), NilTerm, 1, 0, arg, NilTerm, 0, NilLevel, NilTaint, b);
+}
+
+函 termInst(t:Term, lvls:LevelList, effs:TaintList, b:Bytes) -> Term {
+  返 rewriteLoop(RFVisit(t, 0, 0, NilRF), NilTerm, 2, 0, t, NilTerm, 0, lvls, effs, b);
+}
+
+函 termSubstPrefix(t:Term, keptInner:i64, ctorArgs:TermList, subCount:i64, b:Bytes) -> Term {
+  返 rewriteLoop(RFVisit(t, keptInner, 0, NilRF), NilTerm, 3, 0, t, ctorArgs, subCount, NilLevel, NilTaint, b);
+}
+
+型 TermWork { NilTW; PushTW(node:Term, depth:i64, rest:TermWork); }
+
+函 mentionsConstLoop(st:TermWork, target:i64, b:Bytes) -> i64 {
+  返 配 st {
+    NilTW => 0;
+    PushTW(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), 0,
+      若(eq(chargeTraversal(b), 0), 0,
+      配 node {
+        Sort(l) => mentionsConstLoop(rest, target, b);
+        Var(i) => mentionsConstLoop(rest, target, b);
+        Const(id, ls, es) => 若(eq(id, target), 1, mentionsConstLoop(rest, target, b));
+        Pi(r, de, le, dom, cod) => mentionsConstLoop(
+          PushTW(dom, add(depth, 1), PushTW(cod, add(depth, 1), rest)), target, b);
+        Lam(r, de, ce, dom, body) => mentionsConstLoop(
+          PushTW(dom, add(depth, 1), PushTW(body, add(depth, 1), rest)), target, b);
+        App(f, a) => mentionsConstLoop(
+          PushTW(f, add(depth, 1), PushTW(a, add(depth, 1), rest)), target, b);
+        Let(dom, val, body) => mentionsConstLoop(
+          PushTW(dom, add(depth, 1), PushTW(val, add(depth, 1), PushTW(body, add(depth, 1), rest))), target, b);
+      }));
+  };
+}
+
+函 mentionsConst(t:Term, target:i64, b:Bytes) -> i64 {
+  返 mentionsConstLoop(PushTW(t, 0, NilTW), target, b);
+}
+
+型 FvWork { NilFVW; PushFVW(node:Term, bd:i64, depth:i64, rest:FvWork); }
+
+函 collectFreeVarsLoop(st:FvWork, out:ListI64, b:Bytes) -> ListI64 {
+  返 配 st {
+    NilFVW => out;
+    PushFVW(node, bd, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), out,
+      若(eq(chargeTraversal(b), 0), out,
+      配 node {
+        Sort(l) => collectFreeVarsLoop(rest, out, b);
+        Const(id, ls, es) => collectFreeVarsLoop(rest, out, b);
+        Var(i) => collectFreeVarsLoop(rest, 若(le(bd, i), setInsert(out, sub(i, bd)), out), b);
+        Pi(r, de, le, dom, cod) => collectFreeVarsLoop(
+          PushFVW(dom, bd, add(depth, 1), PushFVW(cod, add(bd, 1), add(depth, 1), rest)), out, b);
+        Lam(r, de, ce, dom, body) => collectFreeVarsLoop(
+          PushFVW(dom, bd, add(depth, 1), PushFVW(body, add(bd, 1), add(depth, 1), rest)), out, b);
+        App(f, a) => collectFreeVarsLoop(
+          PushFVW(f, bd, add(depth, 1), PushFVW(a, bd, add(depth, 1), rest)), out, b);
+        Let(dom, val, body) => collectFreeVarsLoop(
+          PushFVW(dom, bd, add(depth, 1),
+            PushFVW(val, bd, add(depth, 1), PushFVW(body, add(bd, 1), add(depth, 1), rest))), out, b);
+      }));
+  };
+}
+
+函 collectFreeVars(t:Term, b:Bytes) -> ListI64 {
+  返 collectFreeVarsLoop(PushFVW(t, 0, 0, NilFVW), NilI, b);
+}
+
+型 UnfoldedApps { Unfolded(head:Term, args:TermList); }
+
+// Returns (head, args_in_forward_order).
+函 unfoldAppsLoop(cur:Term, revArgs:TermList, depth:i64, b:Bytes) -> UnfoldedApps {
+  返 配 cur {
+    App(f, a) => {
+      令 d1 = add(depth, 1);
+      返 若(eq(checkDepth(b, d1), 0), Unfolded(cur, NilTerm),
+        若(eq(chargeTraversal(b), 0), Unfolded(cur, NilTerm),
+          unfoldAppsLoop(f, ConsTerm(a, revArgs), d1, b)));
+    };
+    Sort(l) => Unfolded(cur, revArgs);
+    Var(i) => Unfolded(cur, revArgs);
+    Const(id, ls, es) => Unfolded(cur, revArgs);
+    Pi(r, de, le, d, c) => Unfolded(cur, revArgs);
+    Lam(r, de, ce, d, bd) => Unfolded(cur, revArgs);
+    Let(d, v, bd) => Unfolded(cur, revArgs);
+  };
+}
+
+函 unfoldApps(t:Term, b:Bytes) -> UnfoldedApps {
+  返 unfoldAppsLoop(t, NilTerm, 0, b);
+}
+
+// Returns (head, args_in_reverse_order) where head of list is outermost arg.
+函 unfoldAppsRevLoop(cur:Term, revArgs:TermList, depth:i64, b:Bytes) -> UnfoldedApps {
+  返 配 cur {
+    App(f, a) => {
+      令 d1 = add(depth, 1);
+      返 若(eq(checkDepth(b, d1), 0), Unfolded(cur, NilTerm),
+        若(eq(chargeTraversal(b), 0), Unfolded(cur, NilTerm),
+          unfoldAppsRevLoop(f, ConsTerm(a, revArgs), d1, b)));
+    };
+    Sort(l) => Unfolded(cur, revTermList(revArgs, NilTerm));
+    Var(i) => Unfolded(cur, revTermList(revArgs, NilTerm));
+    Const(id, ls, es) => Unfolded(cur, revTermList(revArgs, NilTerm));
+    Pi(r, de, le, d, c) => Unfolded(cur, revTermList(revArgs, NilTerm));
+    Lam(r, de, ce, d, bd) => Unfolded(cur, revTermList(revArgs, NilTerm));
+    Let(d, v, bd) => Unfolded(cur, revTermList(revArgs, NilTerm));
+  };
+}
+
+函 unfoldAppsRev(t:Term, b:Bytes) -> UnfoldedApps {
+  返 unfoldAppsRevLoop(t, NilTerm, 0, b);
+}
+
+函 mkApps(head:Term, args:TermList, b:Bytes) -> Term {
+  返 配 args {
+    NilTerm => head;
+    ConsTerm(a, rest) => 若(eq(chargeAlloc(b, 32), 0), head, mkApps(App(head, a), rest, b));
+  };
+}
+
+型 TermPairWork { NilTPW; PushTPW(a:Term, b:Term, depth:i64, rest:TermPairWork); }
+
+函 levelListStructEq(a:LevelList, bb:LevelList, b:Bytes) -> i64 {
+  返 配 a {
+    NilLevel => 配 bb { NilLevel => 1; ConsLevel(h, t) => 0; };
+    ConsLevel(ha, ta) => 配 bb {
+      NilLevel => 0;
+      ConsLevel(hb, tb) => 若(levelStructurallyEq(ha, hb, b), levelListStructEq(ta, tb, b), 0);
+    };
+  };
+}
+
+函 termStructEqStep(a:Term, bb:Term, depth:i64, st:TermPairWork, b:Bytes) -> i64 {
+  返 若(eq(checkDepth(b, depth), 0), 0,
+    若(eq(chargeTraversal(b), 0), 0,
+    配 a {
+      Sort(l1) => 配 bb {
+        Sort(l2) => 若(levelStructurallyEq(l1, l2, b), termStructEqPop(st, b), 0);
+        Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Var(i1) => 配 bb {
+        Var(i2) => 若(eq(i1, i2), termStructEqPop(st, b), 0);
+        Sort(l) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Const(c1, l1, e1) => 配 bb {
+        Const(c2, l2, e2) => 若(and(eq(c1, c2), and(taintListEq(e1, e2), levelListStructEq(l1, l2, b))),
+          termStructEqPop(st, b), 0);
+        Sort(l) => 0; Var(i) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Pi(r1, de1, le1, d1, c1) => 配 bb {
+        Pi(r2, de2, le2, d2, c2) => 若(and(eq(r1, r2), and(taintEq(de1, de2), taintEq(le1, le2))),
+          termStructEqStep(d1, d2, add(depth, 1), PushTPW(c1, c2, add(depth, 1), st), b), 0);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      Lam(r1, de1, ce1, d1, bd1) => 配 bb {
+        Lam(r2, de2, ce2, d2, bd2) => 若(and(eq(r1, r2), and(taintEq(de1, de2), taintEq(ce1, ce2))),
+          termStructEqStep(d1, d2, add(depth, 1), PushTPW(bd1, bd2, add(depth, 1), st), b), 0);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; App(f, x) => 0; Let(d, v, bd) => 0;
+      };
+      App(f1, a1) => 配 bb {
+        App(f2, a2) => termStructEqStep(f1, f2, add(depth, 1), PushTPW(a1, a2, add(depth, 1), st), b);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; Let(d, v, bd) => 0;
+      };
+      Let(d1, v1, b1) => 配 bb {
+        Let(d2, v2, b2) => termStructEqStep(d1, d2, add(depth, 1),
+          PushTPW(v1, v2, add(depth, 1), PushTPW(b1, b2, add(depth, 1), st)), b);
+        Sort(l) => 0; Var(i) => 0; Const(c, l, e) => 0; Pi(r, d, l, dm, cd) => 0; Lam(r, d, c, dm, bd) => 0; App(f, x) => 0;
+      };
+    }));
+}
+
+函 termStructEqPop(st:TermPairWork, b:Bytes) -> i64 {
+  返 配 st {
+    NilTPW => 1;
+    PushTPW(a, bb, depth, rest) => termStructEqStep(a, bb, depth, rest, b);
+  };
+}
+
+函 termStructurallyEq(a:Term, bb:Term, b:Bytes) -> i64 {
+  返 termStructEqStep(a, bb, 0, NilTPW, b);
+}

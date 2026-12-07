@@ -1,0 +1,240 @@
+// Entry point & buffer ABI dispatch for pure-Wen μCIC kernel.
+入口 主。
+
+函 pushDecLoop(v:Vec, n:i64) -> Vec {
+  令 p = 若(lt(n, 10), v, pushDecLoop(v, div(n, 10)));
+  返 vec.push(p, add(48, rem(n, 10)));
+}
+
+函 pushDec(v:Vec, n:i64) -> Vec {
+  返 pushDecLoop(v, n);
+}
+
+函 errCodeStr(code:i64) -> Bytes {
+  返 若(le(code, 16),
+    若(le(code, 8),
+      若(eq(code, 1), "E-KERNEL-LEVEL-CYCLE",
+      若(eq(code, 2), "E-KERNEL-LEVEL-SCOPE",
+      若(eq(code, 3), "E-KERNEL-LEVEL-ARITY",
+      若(eq(code, 4), "E-LIMIT:LEVEL_OVERFLOW",
+      若(eq(code, 5), "E-FW2-TAINT-DROP",
+      若(eq(code, 6), "E-READ-IMPORT",
+      若(eq(code, 7), "E-FW2-OFFER-LOGICAL",
+      "E-FW2-OFFER-LEAN-ANCHOR"))))))),
+      若(eq(code, 9), "E-KERNEL-EFF-SCOPE",
+      若(eq(code, 10), "E-KERNEL-EFF-ARITY",
+      若(eq(code, 11), "E-FW2-STRATUM-UPGRADE",
+      若(eq(code, 12), "E-KERNEL-PARTIAL-LOGICAL",
+      若(eq(code, 13), "E-KERNEL-NON-POSITIVE",
+      若(eq(code, 14), "E-KERNEL-UNSUPPORTED-MUTUAL-NESTED",
+      若(eq(code, 15), "E-KERNEL-SUBSINGLETON-ELIM",
+      "E-KERNEL-IND-HEAD")))))))),
+    若(le(code, 32),
+      若(le(code, 24),
+        若(eq(code, 17), "E-KERNEL-IND-UNIFORM-PARAM",
+        若(eq(code, 18), "E-KERNEL-IND-SORT",
+        若(eq(code, 19), "E-KERNEL-CTOR-TYPE",
+        若(eq(code, 20), "E-KERNEL-REC-APP",
+        若(eq(code, 21), "E-KERNEL-UNBOUND-VAR",
+        若(eq(code, 22), "E-KERNEL-UNKNOWN-CONST",
+        若(eq(code, 23), "E-KERNEL-DUPLICATE-CONST",
+        "E-KERNEL-FORWARD-REF"))))))),
+        若(eq(code, 25), "E-KERNEL-NOT-FN",
+        若(eq(code, 26), "E-KERNEL-NOT-SORT",
+        若(eq(code, 27), "E-KERNEL-TYPE-MISMATCH",
+        若(eq(code, 28), "E-KERNEL-ROLE-MISMATCH",
+        若(eq(code, 29), "E-KERNEL-DOM-EFF-MISMATCH",
+        若(eq(code, 30), "E-KERNEL-CAPTURE-EFF-MISMATCH",
+        若(eq(code, 31), "E-KERNEL-LET-TYPE",
+        "E-KERNEL-PROOF-IRREL")))))))),
+      若(le(code, 40),
+        若(eq(code, 33), "E-LIMIT:STEPS",
+        若(eq(code, 34), "E-LIMIT:LEVEL_BRANCH",
+        若(eq(code, 35), "E-LIMIT:TRAVERSAL",
+        若(eq(code, 36), "E-LIMIT:MEMORY_BUDGET",
+        若(eq(code, 37), "E-LIMIT:DEPTH",
+        若(eq(code, 38), "E-CERT-BAD-MAGIC",
+        若(eq(code, 39), "E-CERT-BAD-VERSION",
+        "E-CERT-BAD-CHECKSUM"))))))),
+        若(eq(code, 41), "E-CERT-TRAILING-BYTES",
+        若(eq(code, 42), "E-CERT-TRUNCATED",
+        若(eq(code, 43), "E-CERT-INVALID-TAG",
+        若(eq(code, 44), "E-CERT-INVALID-UTF8",
+        若(eq(code, 45), "E-CERT-ROOT-MISMATCH",
+        "E-CERT-MISSING-ROOT"))))))));
+}
+
+函 pushErrDetail(v:Vec, code:i64, a1:i64, a2:i64) -> Vec {
+  返 若(eq(code, 38), vec.append(v, "CertBadMagic"),
+    若(eq(code, 39), vec.append(pushDec(vec.append(v, "CertBadVersion { got: "), a1), " }"),
+    若(eq(code, 40), vec.append(v, "CertBadChecksum"),
+    若(eq(code, 41), vec.append(pushDec(vec.append(v, "CertTrailingBytes { extra: "), a1), " }"),
+    若(eq(code, 42), vec.append(v, "CertTruncated"),
+    若(eq(code, 43), vec.append(pushDec(vec.append(v, "CertInvalidTag { tag: "), a1), " }"),
+    若(eq(code, 44), vec.append(v, "CertInvalidUtf8"),
+    vec.append(v, errCodeStr(code)))))))));
+}
+
+函 errJson(b:Bytes) -> Bytes {
+  令 code = budgetErr(b);
+  令 v0 = vec.append(vec.new(128), "{\"ok\":false,\"code\":\"");
+  令 v1 = vec.append(vec.append(v0, errCodeStr(code)), "\",\"detail\":\"");
+  令 v2 = vec.append(pushErrDetail(v1, code, budgetErrArg1(b), budgetErrArg2(b)), "\"}");
+  返 vec.bytes(v2);
+}
+
+函 kernelInfoJson() -> Bytes {
+  返 "{\"ok\":true,\"kernel\":\"daoli-ucic\",\"version\":1,\"zero_wasi\":true,\"tcb\":\"pure-wen-self-hosted\",\"max_heap_bytes\":134217728,\"ceilings\":{\"max_steps\":200000000,\"max_level_branches\":16777216,\"max_traversals\":2000000000,\"max_depth\":2048,\"max_alloc_bytes\":1073741824},\"defaults\":{\"max_steps\":200000,\"max_level_branches\":4096,\"max_traversals\":2000000,\"max_depth\":1024,\"max_alloc_bytes\":33554432}}";
+}
+
+函 verifyFramed(input:Bytes, withAlloc:i64) -> Bytes {
+  令 len = bytes.len(input);
+  令 hdrWords = 若(withAlloc, 5, 4);
+  令 hdrBytes = mul(hdrWords, 4);
+  令 b0 = newBudget(0, 0, 0, 0, 0);
+  返 若(lt(len, add(hdrBytes, 4)), {
+    令 f = failKernel(b0, 42, 0, 0);
+    返 errJson(b0);
+  }, {
+    令 ms = bytes.u32_le(input, 0);
+    令 mb = bytes.u32_le(input, 4);
+    令 mt = bytes.u32_le(input, 8);
+    令 md = bytes.u32_le(input, 12);
+    令 ma = 若(withAlloc, bytes.u32_le(input, 16), 0);
+    令 b = newBudget(ms, mb, mt, md, ma);
+    令 dlen = bytes.u32_le(input, hdrBytes);
+    令 dStart = add(hdrBytes, 4);
+    返 若(lt(sub(len, dStart), dlen), {
+      令 f = failKernel(b, 42, 0, 0);
+      返 errJson(b);
+    }, {
+      令 gLenOff = add(dStart, dlen);
+      返 若(lt(sub(len, gLenOff), 4), {
+        令 f = failKernel(b, 42, 0, 0);
+        返 errJson(b);
+      }, {
+        令 glen = bytes.u32_le(input, gLenOff);
+        令 gStart = add(gLenOff, 4);
+        返 若(or(eq(glen, 0), lt(sub(len, gStart), glen)), {
+          令 f = failKernel(b, 45, 0, 0);
+          返 errJson(b);
+        }, {
+          令 trailing = sub(len, add(gStart, glen));
+          返 若(lt(0, trailing), {
+            令 f = failKernel(b, 41, trailing, 0);
+            返 errJson(b);
+          }, 配 verifyDcertSlices(input, dStart, dlen, input, gStart, glen, b) {
+            VerifiedErr => errJson(b);
+            VerifiedOk(rootId, rootEff, sha) => {
+              令 v0 = vec.append(vec.new(256), "{\"ok\":true,\"root_id\":");
+              令 v1 = vec.append(pushDec(v0, rootId), ",\"sha256\":\"");
+              令 v2 = vec.append(v1, sha256Hex(sha));
+              令 v3 = vec.append(vec.append(v2, "\",\"stratum\":\""), stratumName(taintStratum(rootEff)));
+              令 v4 = pushDec(vec.append(v3, "\",\"steps\":"), budgetSteps(b));
+              令 v5 = pushDec(vec.append(v4, ",\"level_branches\":"), budgetBranches(b));
+              令 v6 = pushDec(vec.append(v5, ",\"traversals\":"), budgetTraversals(b));
+              令 v7 = pushDec(vec.append(v6, ",\"alloc_bytes\":"), budgetAllocBytes(b));
+              返 vec.bytes(vec.append(v7, ",\"arena_used\":0}"));
+            };
+          });
+        });
+      });
+    });
+  });
+}
+
+函 jsonEscapedLenLoop(s:Bytes, i:i64, len:i64, acc:i64) -> i64 {
+  返 若(eq(i, len), acc, {
+    令 c = bytes.get(s, i);
+    令 step = 若(or(eq(c, 34), or(eq(c, 92), or(eq(c, 10), or(eq(c, 13), eq(c, 9))))), 2,
+      若(lt(c, 32), 6, 1));
+    返 jsonEscapedLenLoop(s, add(i, 1), len, add(acc, step));
+  });
+}
+
+函 pushJsonEscapedLoop(out:Vec, s:Bytes, i:i64, len:i64) -> Vec {
+  返 若(eq(i, len), out, {
+    令 c = bytes.get(s, i);
+    令 next = 若(eq(c, 34), vec.append(out, "\\\""),
+      若(eq(c, 92), vec.append(out, "\\\\"),
+      若(eq(c, 10), vec.append(out, "\\n"),
+      若(eq(c, 13), vec.append(out, "\\r"),
+      若(eq(c, 9), vec.append(out, "\\t"),
+      若(lt(c, 32), vec.push(vec.push(vec.append(out, "\\u00"), hexNibble(shr(c, 4))), hexNibble(and(c, 15))),
+        vec.push(out, c)))))));
+    返 pushJsonEscapedLoop(next, s, add(i, 1), len);
+  });
+}
+
+函 exportDcert(dcertBytes:Bytes, b:Bytes, includeMetrics:i64) -> Bytes {
+  返 exportDcertSlice(dcertBytes, 0, bytes.len(dcertBytes), b, includeMetrics);
+}
+
+函 exportDcertSlice(dcertBytes:Bytes, off:i64, len:i64, b:Bytes, includeMetrics:i64) -> Bytes {
+  返 配 decodeDcertSlice(dcertBytes, off, len, b) {
+    DecodedErr => errJson(b);
+    DecodedOk(bun) => 配 bun { Bundle(rootId, decls, sha) =>
+      配 envAddDeclsLoop(envNew(), decls, b) {
+        EnvErr => errJson(b);
+        EnvOk(env) => 配 exportEnvToLean4(env, rootId, b) {
+          LeanErr => errJson(b);
+          LeanOk(lean) => {
+            令 escLen = jsonEscapedLenLoop(lean, 0, bytes.len(lean), 0);
+            返 若(eq(chargeAlloc(b, add(escLen, 256)), 0), errJson(b), {
+              令 v0 = vec.append(vec.new(add(escLen, 256)), "{\"ok\":true,\"root_id\":");
+              令 v1 = vec.append(pushDec(v0, rootId), ",\"sha256\":\"");
+              令 v2 = vec.append(v1, sha256Hex(sha));
+              令 v3 = 若(includeMetrics, {
+                令 va = pushDec(vec.append(v2, "\",\"stratum\":\"S1\",\"steps\":"), budgetSteps(b));
+                令 vb = pushDec(vec.append(va, ",\"level_branches\":"), budgetBranches(b));
+                令 vc = pushDec(vec.append(vb, ",\"traversals\":"), budgetTraversals(b));
+                令 vd = pushDec(vec.append(vc, ",\"alloc_bytes\":"), budgetAllocBytes(b));
+                返 vec.append(vd, ",\"arena_used\":0");
+              }, vec.push(v2, 34));
+              令 v4 = vec.append(v3, ",\"lean4\":\"");
+              令 v5 = pushJsonEscapedLoop(v4, lean, 0, bytes.len(lean));
+              返 vec.bytes(vec.append(v5, "\"}"));
+            });
+          };
+        };
+      };
+    };
+  };
+}
+
+函 exportBudgeted(input:Bytes) -> Bytes {
+  令 len = bytes.len(input);
+  令 b0 = newBudget(0, 0, 0, 0, 0);
+  返 若(lt(len, 24), {
+    令 f = failKernel(b0, 42, 0, 0);
+    返 errJson(b0);
+  }, {
+    令 ms = bytes.u32_le(input, 0);
+    令 mb = bytes.u32_le(input, 4);
+    令 mt = bytes.u32_le(input, 8);
+    令 md = bytes.u32_le(input, 12);
+    令 ma = bytes.u32_le(input, 16);
+    令 b = newBudget(ms, mb, mt, md, ma);
+    令 dlen = bytes.u32_le(input, 20);
+    返 若(lt(sub(len, 24), dlen), {
+      令 f = failKernel(b, 42, 0, 0);
+      返 errJson(b);
+    }, {
+      令 trailing = sub(len, add(24, dlen));
+      返 若(lt(0, trailing), {
+        令 f = failKernel(b, 41, trailing, 0);
+        返 errJson(b);
+      }, exportDcertSlice(input, 24, dlen, b, 1));
+    });
+  });
+}
+
+函 主(op:i32, ptr:i32, len:i32) -> Bytes {
+  返 若(eq(op, 4), kernelInfoJson(),
+    若(eq(op, 3), sha256Hex(sha256Digest(bytes.from_buffer(ptr, len))),
+    若(eq(op, 1), verifyFramed(bytes.from_buffer(ptr, len), 0),
+    若(eq(op, 2), exportDcert(bytes.from_buffer(ptr, len), newBudget(0, 0, 0, 0, 0), 0),
+    若(eq(op, 5), verifyFramed(bytes.from_buffer(ptr, len), 1),
+    若(eq(op, 6), exportBudgeted(bytes.from_buffer(ptr, len)),
+    "{\"ok\":false,\"code\":\"E-ABI-UNKNOWN-OP\"}"))))));
+}

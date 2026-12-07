@@ -1,0 +1,537 @@
+// Symbolic universe level algebra: (0, succ, max, imax, param) decision
+// procedure & iterative 3-color cycle detection.
+
+型 Level {
+  LZero;
+  LSucc(inner:Level);
+  LMax(a:Level, b:Level);
+  LIMax(a:Level, b:Level);
+  LParam(p:i64);
+}
+型 LevelList { NilLevel; ConsLevel(head:Level, tail:LevelList); }
+型 LevelConstr { NilLC; ConsLC(param:i64, rhs:Level, rest:LevelConstr); }
+
+型 LevelWork { NilLW; PushLW(node:Level, depth:i64, rest:LevelWork); }
+
+函 revLevelList(xs:LevelList, acc:LevelList) -> LevelList {
+  返 配 xs { NilLevel => acc; ConsLevel(h, t) => revLevelList(t, ConsLevel(h, acc)); };
+}
+
+函 levelListLen(xs:LevelList, n:i64) -> i64 {
+  返 配 xs { NilLevel => n; ConsLevel(h, t) => levelListLen(t, add(n, 1)); };
+}
+
+函 nthLevel(xs:LevelList, idx:i64) -> Level {
+  返 配 xs {
+    NilLevel => LZero;
+    ConsLevel(h, t) => 若(eq(idx, 0), h, nthLevel(t, sub(idx, 1)));
+  };
+}
+
+函 levelConstrLen(cs:LevelConstr, n:i64) -> i64 {
+  返 配 cs { NilLC => n; ConsLC(p, r, rest) => levelConstrLen(rest, add(n, 1)); };
+}
+
+函 revLevelConstr(cs:LevelConstr, acc:LevelConstr) -> LevelConstr {
+  返 配 cs { NilLC => acc; ConsLC(p, r, rest) => revLevelConstr(rest, ConsLC(p, r, acc)); };
+}
+
+函 levelCheckScopeLoop(st:LevelWork, paramCount:i64, b:Bytes) -> i64 {
+  返 配 st {
+    NilLW => 1;
+    PushLW(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), 0,
+      若(eq(chargeTraversal(b), 0), 0,
+      配 node {
+        LZero => levelCheckScopeLoop(rest, paramCount, b);
+        LParam(p) => 若(le(paramCount, p), failKernel(b, 2, p, paramCount),
+          levelCheckScopeLoop(rest, paramCount, b));
+        LSucc(inner) => levelCheckScopeLoop(PushLW(inner, add(depth, 1), rest), paramCount, b);
+        LMax(a, bb) => levelCheckScopeLoop(
+          PushLW(a, add(depth, 1), PushLW(bb, add(depth, 1), rest)), paramCount, b);
+        LIMax(a, bb) => levelCheckScopeLoop(
+          PushLW(a, add(depth, 1), PushLW(bb, add(depth, 1), rest)), paramCount, b);
+      }));
+  };
+}
+
+函 levelCheckScope(lvl:Level, paramCount:i64, b:Bytes) -> i64 {
+  返 levelCheckScopeLoop(PushLW(lvl, 0, NilLW), paramCount, b);
+}
+
+型 LevelSubstFrame {
+  NilLSF;
+  LSVisit(node:Level, depth:i64, rest:LevelSubstFrame);
+  LSBuildSucc(rest:LevelSubstFrame);
+  LSBuildMax(rest:LevelSubstFrame);
+  LSBuildIMax(rest:LevelSubstFrame);
+}
+
+函 levelSubstLoop(st:LevelSubstFrame, vals:LevelList, args:LevelList, argLen:i64, b:Bytes) -> Level {
+  返 配 st {
+    NilLSF => 配 vals { NilLevel => LZero; ConsLevel(v, r) => v; };
+    LSVisit(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), LZero,
+      若(eq(chargeTraversal(b), 0), LZero,
+      配 node {
+        LZero => levelSubstLoop(rest, ConsLevel(LZero, vals), args, argLen, b);
+        LParam(p) => 若(le(argLen, p), {
+          令 f = failKernel(b, 2, p, argLen);
+          返 LZero;
+        }, 若(eq(chargeAlloc(b, 32), 0), LZero,
+          levelSubstLoop(rest, ConsLevel(nthLevel(args, p), vals), args, argLen, b)));
+        LSucc(inner) => levelSubstLoop(
+          LSVisit(inner, add(depth, 1), LSBuildSucc(rest)), vals, args, argLen, b);
+        LMax(a, bb) => levelSubstLoop(
+          LSVisit(a, add(depth, 1), LSVisit(bb, add(depth, 1), LSBuildMax(rest))),
+          vals, args, argLen, b);
+        LIMax(a, bb) => levelSubstLoop(
+          LSVisit(a, add(depth, 1), LSVisit(bb, add(depth, 1), LSBuildIMax(rest))),
+          vals, args, argLen, b);
+      }));
+    LSBuildSucc(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 37, 0, 0); 返 LZero; };
+      ConsLevel(v, tail) => 若(eq(chargeAlloc(b, 24), 0), LZero,
+        levelSubstLoop(rest, ConsLevel(LSucc(v), tail), args, argLen, b));
+    };
+    LSBuildMax(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 37, 0, 0); 返 LZero; };
+      ConsLevel(vb, t1) => 配 t1 {
+        NilLevel => { 令 f = failKernel(b, 37, 0, 0); 返 LZero; };
+        ConsLevel(va, t2) => 若(eq(chargeAlloc(b, 32), 0), LZero,
+          levelSubstLoop(rest, ConsLevel(LMax(va, vb), t2), args, argLen, b));
+      };
+    };
+    LSBuildIMax(rest) => 配 vals {
+      NilLevel => { 令 f = failKernel(b, 37, 0, 0); 返 LZero; };
+      ConsLevel(vb, t1) => 配 t1 {
+        NilLevel => { 令 f = failKernel(b, 37, 0, 0); 返 LZero; };
+        ConsLevel(va, t2) => 若(eq(chargeAlloc(b, 32), 0), LZero,
+          levelSubstLoop(rest, ConsLevel(LIMax(va, vb), t2), args, argLen, b));
+      };
+    };
+  };
+}
+
+函 levelSubst(lvl:Level, args:LevelList, b:Bytes) -> Level {
+  返 levelSubstLoop(LSVisit(lvl, 0, NilLSF), NilLevel, args, levelListLen(args, 0), b);
+}
+
+函 levelCollectParamsLoop(st:LevelWork, out:ListI64, b:Bytes) -> ListI64 {
+  返 配 st {
+    NilLW => out;
+    PushLW(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), out,
+      若(eq(chargeTraversal(b), 0), out,
+      配 node {
+        LZero => levelCollectParamsLoop(rest, out, b);
+        LParam(p) => levelCollectParamsLoop(rest, setInsert(out, p), b);
+        LSucc(inner) => levelCollectParamsLoop(PushLW(inner, add(depth, 1), rest), out, b);
+        LMax(a, bb) => levelCollectParamsLoop(
+          PushLW(a, add(depth, 1), PushLW(bb, add(depth, 1), rest)), out, b);
+        LIMax(a, bb) => levelCollectParamsLoop(
+          PushLW(a, add(depth, 1), PushLW(bb, add(depth, 1), rest)), out, b);
+      }));
+  };
+}
+
+函 levelCollectParams(lvl:Level, out:ListI64, b:Bytes) -> ListI64 {
+  返 levelCollectParamsLoop(PushLW(lvl, 0, NilLW), out, b);
+}
+
+型 LevelPairWork { NilLPW; PushLPW(a:Level, b:Level, depth:i64, rest:LevelPairWork); }
+
+函 levelStructurallyEqLoop(a:Level, bb:Level, depth:i64, st:LevelPairWork, bdg:Bytes) -> i64 {
+  返 若(eq(checkDepth(bdg, depth), 0), 0,
+    若(eq(chargeTraversal(bdg), 0), 0, {
+      令 stepOk = 配 a {
+        LZero => 配 bb { LZero => 1; LSucc(x) => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+        LParam(p1) => 配 bb { LParam(p2) => eq(p1, p2); LZero => 0; LSucc(x) => 0; LMax(x, y) => 0; LIMax(x, y) => 0; };
+        LSucc(l) => 配 bb { LSucc(r) => 2; LZero => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+        LMax(a1, b1) => 配 bb { LMax(a2, b2) => 3; LZero => 0; LSucc(x) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+        LIMax(a1, b1) => 配 bb { LIMax(a2, b2) => 4; LZero => 0; LSucc(x) => 0; LMax(x, y) => 0; LParam(p) => 0; };
+      };
+      返 若(eq(stepOk, 0), 0,
+        若(eq(stepOk, 1), 配 st {
+          NilLPW => 1;
+          PushLPW(na, nb, nd, rest) => levelStructurallyEqLoop(na, nb, nd, rest, bdg);
+        },
+        若(eq(stepOk, 2), 配 a {
+          LSucc(l) => 配 bb {
+            LSucc(r) => levelStructurallyEqLoop(l, r, add(depth, 1), st, bdg);
+            LZero => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+          };
+          LZero => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+        },
+        若(eq(stepOk, 3), 配 a {
+          LMax(a1, b1) => 配 bb {
+            LMax(a2, b2) => levelStructurallyEqLoop(a1, a2, add(depth, 1), PushLPW(b1, b2, add(depth, 1), st), bdg);
+            LZero => 0; LSucc(x) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+          };
+          LZero => 0; LSucc(x) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+        },
+        配 a {
+          LIMax(a1, b1) => 配 bb {
+            LIMax(a2, b2) => levelStructurallyEqLoop(a1, a2, add(depth, 1), PushLPW(b1, b2, add(depth, 1), st), bdg);
+            LZero => 0; LSucc(x) => 0; LMax(x, y) => 0; LParam(p) => 0;
+          };
+          LZero => 0; LSucc(x) => 0; LMax(x, y) => 0; LParam(p) => 0;
+        }))));
+    }));
+}
+
+函 levelStructurallyEq(a:Level, bb:Level, bdg:Bytes) -> i64 {
+  返 levelStructurallyEqLoop(a, bb, 0, NilLPW, bdg);
+}
+
+// Symbolic normal form inside a single {=0, >=1} branch.
+型 ParamOff { NilPO; ConsPO(p:i64, k:i64, tail:ParamOff); }
+型 NormLevel { NormL(c:i64, ps:ParamOff); }
+型 NormList { NilNorm; ConsNorm(head:NormLevel, tail:NormList); }
+
+函 revParamOff(xs:ParamOff, acc:ParamOff) -> ParamOff {
+  返 配 xs { NilPO => acc; ConsPO(p, k, t) => revParamOff(t, ConsPO(p, k, acc)); };
+}
+
+函 succParamOff(xs:ParamOff, revAcc:ParamOff, b:Bytes) -> ParamOff {
+  返 配 xs {
+    NilPO => revParamOff(revAcc, NilPO);
+    ConsPO(p, k, t) => 若(eq(k, -1), {
+      令 f = failKernel(b, 4, 0, 0);
+      返 NilPO;
+    }, succParamOff(t, ConsPO(p, add(k, 1), revAcc), b));
+  };
+}
+
+函 normSucc(n:NormLevel, b:Bytes) -> NormLevel {
+  返 配 n {
+    NormL(c, ps) => 若(eq(c, -1), {
+      令 f = failKernel(b, 4, 0, 0);
+      返 NormL(0, NilPO);
+    }, NormL(add(c, 1), succParamOff(ps, NilPO, b)));
+  };
+}
+
+函 maxParamOff(a:ParamOff, bb:ParamOff, revAcc:ParamOff) -> ParamOff {
+  返 配 a {
+    NilPO => 配 bb {
+      NilPO => revParamOff(revAcc, NilPO);
+      ConsPO(p, k, t) => maxParamOff(NilPO, t, ConsPO(p, k, revAcc));
+    };
+    ConsPO(pa, ka, ta) => 配 bb {
+      NilPO => maxParamOff(ta, NilPO, ConsPO(pa, ka, revAcc));
+      ConsPO(pb, kb, tb) => 若(lt(pa, pb), maxParamOff(ta, bb, ConsPO(pa, ka, revAcc)),
+        若(eq(pa, pb), maxParamOff(ta, tb, ConsPO(pa, 若(lt(ka, kb), kb, ka), revAcc)),
+          maxParamOff(a, tb, ConsPO(pb, kb, revAcc))));
+    };
+  };
+}
+
+函 normMax(a:NormLevel, bb:NormLevel) -> NormLevel {
+  返 配 a { NormL(ca, pa) => 配 bb { NormL(cb, pb) =>
+    NormL(若(lt(ca, cb), cb, ca), maxParamOff(pa, pb, NilPO));
+  }; };
+}
+
+函 maxPOVal(ps:ParamOff, m:i64) -> i64 {
+  返 配 ps { NilPO => m; ConsPO(p, k, t) => maxPOVal(t, 若(lt(m, k), k, m)); };
+}
+
+函 normMinValue(n:NormLevel) -> i64 {
+  返 配 n { NormL(c, ps) => maxPOVal(ps, c); };
+}
+
+函 normIsAlwaysZero(n:NormLevel) -> i64 {
+  返 配 n { NormL(c, ps) => 若(eq(c, 0), 配 ps { NilPO => 1; ConsPO(p, k, t) => 0; }, 0); };
+}
+
+函 poLeq(a:ParamOff, bb:ParamOff) -> i64 {
+  返 配 a {
+    NilPO => 1;
+    ConsPO(pa, ka, ta) => 配 bb {
+      NilPO => 0;
+      ConsPO(pb, kb, tb) => 若(lt(pa, pb), 0,
+        若(eq(pa, pb), 若(le(ka, kb), poLeq(ta, tb), 0), poLeq(a, tb)));
+    };
+  };
+}
+
+函 normLeq(lhs:NormLevel, rhs:NormLevel) -> i64 {
+  返 配 lhs { NormL(ca, pa) => 配 rhs { NormL(cb, pb) =>
+    若(lt(normMinValue(rhs), ca), 0, poLeq(pa, pb));
+  }; };
+}
+
+型 RhsWork { NilRW; PushRW(node:Level, depth:i64, inRhs:i64, rest:RhsWork); }
+
+函 collectImaxRhsLoop(st:RhsWork, out:ListI64, b:Bytes) -> ListI64 {
+  返 配 st {
+    NilRW => out;
+    PushRW(node, depth, inRhs, rest) =>
+      若(eq(checkDepth(b, depth), 0), out,
+      若(eq(chargeTraversal(b), 0), out,
+      配 node {
+        LZero => collectImaxRhsLoop(rest, out, b);
+        LParam(p) => collectImaxRhsLoop(rest, 若(inRhs, setInsert(out, p), out), b);
+        LSucc(inner) => collectImaxRhsLoop(PushRW(inner, add(depth, 1), inRhs, rest), out, b);
+        LMax(a, bb) => collectImaxRhsLoop(
+          PushRW(a, add(depth, 1), inRhs, PushRW(bb, add(depth, 1), inRhs, rest)), out, b);
+        LIMax(a, bb) => collectImaxRhsLoop(
+          PushRW(a, add(depth, 1), inRhs, PushRW(bb, add(depth, 1), 1, rest)), out, b);
+      }));
+  };
+}
+
+函 branchParamBit(ps:ListI64, target:i64, pos:i64) -> i64 {
+  返 配 ps {
+    NilI => -1;
+    ConsI(h, t) => 若(lt(target, h), -1, 若(eq(target, h), pos, branchParamBit(t, target, add(pos, 1))));
+  };
+}
+
+型 EvalFrame {
+  NilEF;
+  EFVisit(node:Level, depth:i64, rest:EvalFrame);
+  EFSucc(rest:EvalFrame);
+  EFMax(rest:EvalFrame);
+  EFIMax(rest:EvalFrame);
+}
+
+函 evalBranchLoop(st:EvalFrame, vals:NormList, bps:ListI64, mask:i64, b:Bytes) -> NormLevel {
+  返 配 st {
+    NilEF => 配 vals { NilNorm => NormL(0, NilPO); ConsNorm(v, r) => v; };
+    EFVisit(node, depth, rest) =>
+      若(eq(checkDepth(b, depth), 0), NormL(0, NilPO),
+      若(eq(chargeTraversal(b), 0), NormL(0, NilPO),
+      配 node {
+        LZero => evalBranchLoop(rest, ConsNorm(NormL(0, NilPO), vals), bps, mask, b);
+        LParam(p) => {
+          令 pos = branchParamBit(bps, p, 0);
+          令 nl = 若(eq(pos, -1), NormL(0, ConsPO(p, 0, NilPO)),
+            若(eq(and(shr(mask, pos), 1), 0), NormL(0, NilPO), NormL(0, ConsPO(p, 1, NilPO))));
+          返 evalBranchLoop(rest, ConsNorm(nl, vals), bps, mask, b);
+        };
+        LSucc(inner) => evalBranchLoop(
+          EFVisit(inner, add(depth, 1), EFSucc(rest)), vals, bps, mask, b);
+        LMax(a, bb) => evalBranchLoop(
+          EFVisit(a, add(depth, 1), EFVisit(bb, add(depth, 1), EFMax(rest))), vals, bps, mask, b);
+        LIMax(a, bb) => evalBranchLoop(
+          EFVisit(a, add(depth, 1), EFVisit(bb, add(depth, 1), EFIMax(rest))), vals, bps, mask, b);
+      }));
+    EFSucc(rest) => 配 vals {
+      NilNorm => NormL(0, NilPO);
+      ConsNorm(v, tail) => {
+        令 next = normSucc(v, b);
+        返 若(budgetErr(b), NormL(0, NilPO), evalBranchLoop(rest, ConsNorm(next, tail), bps, mask, b));
+      };
+    };
+    EFMax(rest) => 配 vals {
+      NilNorm => NormL(0, NilPO);
+      ConsNorm(vb, t1) => 配 t1 {
+        NilNorm => NormL(0, NilPO);
+        ConsNorm(va, t2) => evalBranchLoop(rest, ConsNorm(normMax(va, vb), t2), bps, mask, b);
+      };
+    };
+    EFIMax(rest) => 配 vals {
+      NilNorm => NormL(0, NilPO);
+      ConsNorm(vb, t1) => 配 t1 {
+        NilNorm => NormL(0, NilPO);
+        ConsNorm(va, t2) => {
+          令 nv = 若(normIsAlwaysZero(vb), NormL(0, NilPO), normMax(va, vb));
+          返 evalBranchLoop(rest, ConsNorm(nv, t2), bps, mask, b);
+        };
+      };
+    };
+  };
+}
+
+函 evalBranch(root:Level, bps:ListI64, mask:i64, b:Bytes) -> NormLevel {
+  返 evalBranchLoop(EFVisit(root, 0, NilEF), NilNorm, bps, mask, b);
+}
+
+函 compareBranchesLoop(a:Level, bb:Level, bps:ListI64, eqMode:i64, mask:i64, count:i64, b:Bytes) -> i64 {
+  返 若(eq(mask, count), 1,
+    若(and(lt(0, mask), eq(chargeBranch(b), 0)), 0, {
+      令 na = evalBranch(a, bps, mask, b);
+      返 若(budgetErr(b), 0, {
+        令 nb = evalBranch(bb, bps, mask, b);
+        返 若(budgetErr(b), 0,
+          若(eq(normLeq(na, nb), 0), 0,
+            若(and(eqMode, eq(normLeq(nb, na), 0)), 0,
+              compareBranchesLoop(a, bb, bps, eqMode, add(mask, 1), count, b))));
+      });
+    }));
+}
+
+函 compareBranches(a:Level, bb:Level, eqMode:i64, b:Bytes) -> i64 {
+  令 p0 = collectImaxRhsLoop(PushRW(a, 0, 0, NilRW), NilI, b);
+  返 若(budgetErr(b), 0, {
+    令 bps = collectImaxRhsLoop(PushRW(bb, 0, 0, NilRW), p0, b);
+    返 若(budgetErr(b), 0, {
+      令 n = listI64Len(bps, 0);
+      返 若(le(63, n), failKernel(b, 34, 0, 0),
+        compareBranchesLoop(a, bb, bps, eqMode, 0, shl(1, n), b));
+    });
+  });
+}
+
+函 levelLeq(a:Level, bb:Level, b:Bytes) -> i64 {
+  返 compareBranches(a, bb, 0, b);
+}
+
+函 isZeroSuccPair(a:Level, bb:Level) -> i64 {
+  返 配 a {
+    LZero => 配 bb { LSucc(x) => 1; LZero => 0; LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0; };
+    LSucc(x) => 配 bb { LZero => 1; LSucc(y) => 0; LMax(y, z) => 0; LIMax(y, z) => 0; LParam(p) => 0; };
+    LMax(x, y) => 0; LIMax(x, y) => 0; LParam(p) => 0;
+  };
+}
+
+函 levelEq(a:Level, bb:Level, b:Bytes) -> i64 {
+  返 若(isZeroSuccPair(a, bb), {
+    令 ok = chargeTraversal(b);
+    返 0;
+  }, 若(levelStructurallyEq(a, bb, b), 1,
+    若(budgetErr(b), 0, compareBranches(a, bb, 1, b))));
+}
+
+函 canBeZeroLoop(l:Level, bps:ListI64, mask:i64, count:i64, b:Bytes) -> i64 {
+  返 若(eq(mask, count), 0,
+    若(and(lt(0, mask), eq(chargeBranch(b), 0)), 0, {
+      令 nl = evalBranch(l, bps, mask, b);
+      返 若(budgetErr(b), 0,
+        若(eq(normMinValue(nl), 0), 1,
+          canBeZeroLoop(l, bps, add(mask, 1), count, b)));
+    }));
+}
+
+函 levelCanBeZero(l:Level, b:Bytes) -> i64 {
+  令 bps = collectImaxRhsLoop(PushRW(l, 0, 0, NilRW), NilI, b);
+  返 若(budgetErr(b), 0, {
+    令 n = listI64Len(bps, 0);
+    返 若(le(63, n), failKernel(b, 34, 0, 0),
+      canBeZeroLoop(l, bps, 0, shl(1, n), b));
+  });
+}
+
+函 levelIsAlwaysZero(l:Level, b:Bytes) -> i64 {
+  返 levelEq(l, LZero, b);
+}
+
+// Acyclicity check via iterative 3-color DFS.
+型 AdjList { NilAdj; ConsAdj(node:i64, deps:ListI64, rest:AdjList); }
+型 DfsWork { NilDfs; PushDfs(node:i64, exiting:i64, rest:DfsWork); }
+
+函 adjAdd(adj:AdjList, lhs:i64, deps:ListI64) -> AdjList {
+  返 配 adj {
+    NilAdj => ConsAdj(lhs, deps, NilAdj);
+    ConsAdj(n, ds, rest) => 若(eq(n, lhs),
+      ConsAdj(n, setUnion(ds, deps), rest),
+      ConsAdj(n, ds, adjAdd(rest, lhs, deps)));
+  };
+}
+
+函 adjGet(adj:AdjList, node:i64) -> ListI64 {
+  返 配 adj {
+    NilAdj => NilI;
+    ConsAdj(n, ds, rest) => 若(eq(n, node), ds, adjGet(rest, node));
+  };
+}
+
+函 buildAdj(cs:LevelConstr, acc:AdjList, b:Bytes) -> AdjList {
+  返 配 cs {
+    NilLC => acc;
+    ConsLC(lhs, rhs, rest) => {
+      令 deps = levelCollectParams(rhs, NilI, b);
+      返 若(budgetErr(b), acc, buildAdj(rest, adjAdd(acc, lhs, deps), b));
+    };
+  };
+}
+
+函 colorGet(cs:ParamOff, node:i64) -> i64 {
+  返 配 cs {
+    NilPO => 0;
+    ConsPO(p, c, rest) => 若(lt(node, p), 0, 若(eq(node, p), c, colorGet(rest, node)));
+  };
+}
+
+函 colorSet(cs:ParamOff, node:i64, col:i64) -> ParamOff {
+  返 配 cs {
+    NilPO => ConsPO(node, col, NilPO);
+    ConsPO(p, c, rest) => 若(lt(node, p), ConsPO(node, col, cs),
+      若(eq(node, p), ConsPO(node, col, rest), ConsPO(p, c, colorSet(rest, node, col))));
+  };
+}
+
+型 DfsRes { DfsOk(colors:ParamOff); DfsErr; }
+
+函 pushAdjNeighbors(ns:ListI64, colors:ParamOff, st:DfsWork, b:Bytes) -> DfsWork {
+  返 配 ns {
+    NilI => st;
+    ConsI(n, rest) => {
+      令 c = colorGet(colors, n);
+      返 若(eq(c, 1), {
+        令 f = failKernel(b, 1, 0, 0);
+        返 NilDfs;
+      }, 若(eq(c, 0), pushAdjNeighbors(rest, colors, PushDfs(n, 0, st), b),
+        pushAdjNeighbors(rest, colors, st, b)));
+    };
+  };
+}
+
+函 dfsLoop(st:DfsWork, adj:AdjList, colors:ParamOff, b:Bytes) -> DfsRes {
+  返 配 st {
+    NilDfs => DfsOk(colors);
+    PushDfs(node, exiting, rest) => 若(eq(chargeTraversal(b), 0), DfsErr,
+      若(exiting, dfsLoop(rest, adj, colorSet(colors, node, 2), b), {
+        令 c = colorGet(colors, node);
+        返 若(eq(c, 2), dfsLoop(rest, adj, colors, b),
+          若(eq(c, 1), {
+            令 f = failKernel(b, 1, 0, 0);
+            返 DfsErr;
+          }, {
+            令 c1 = colorSet(colors, node, 1);
+            令 st1 = pushAdjNeighbors(adjGet(adj, node), c1, PushDfs(node, 1, rest), b);
+            返 若(budgetErr(b), DfsErr, dfsLoop(st1, adj, c1, b));
+          }));
+      }));
+  };
+}
+
+函 checkRootsAcyclic(cur:AdjList, allAdj:AdjList, colors:ParamOff, b:Bytes) -> i64 {
+  返 配 cur {
+    NilAdj => 1;
+    ConsAdj(root, ds, rest) => 若(eq(colorGet(colors, root), 0),
+      配 dfsLoop(PushDfs(root, 0, NilDfs), allAdj, colors, b) {
+        DfsErr => 0;
+        DfsOk(nextColors) => checkRootsAcyclic(rest, allAdj, nextColors, b);
+      },
+      checkRootsAcyclic(rest, allAdj, colors, b));
+  };
+}
+
+函 checkConstraintsAcyclic(cs:LevelConstr, b:Bytes) -> i64 {
+  令 adj = buildAdj(cs, NilAdj, b);
+  返 若(budgetErr(b), 0, checkRootsAcyclic(adj, adj, NilPO, b));
+}
+
+函 levelListEq(a:LevelList, bb:LevelList, b:Bytes) -> i64 {
+  返 配 a {
+    NilLevel => 配 bb { NilLevel => 1; ConsLevel(h, t) => 0; };
+    ConsLevel(ha, ta) => 配 bb {
+      NilLevel => 0;
+      ConsLevel(hb, tb) => 若(levelEq(ha, hb, b), levelListEq(ta, tb, b), 0);
+    };
+  };
+}
+
+函 levelConstrEq(a:LevelConstr, bb:LevelConstr, b:Bytes) -> i64 {
+  返 配 a {
+    NilLC => 配 bb { NilLC => 1; ConsLC(p, r, t) => 0; };
+    ConsLC(pa, ra, ta) => 配 bb {
+      NilLC => 0;
+      ConsLC(pb, rb, tb) => 若(and(eq(pa, pb), levelStructurallyEq(ra, rb, b)),
+        levelConstrEq(ta, tb, b), 0);
+    };
+  };
+}
